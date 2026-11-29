@@ -206,7 +206,7 @@ export function DeepModeEasterEgg() {
             if (fromTouch) {
                 // pointerup.preventDefault alone cannot suppress the ensuing anchor click.
                 event.preventDefault();
-                touchClick = null;
+                // Retain the marker for browsers that deliver compatibility clicks in a batch.
             }
         };
 

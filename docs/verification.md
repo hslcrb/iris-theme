@@ -6,7 +6,7 @@ Touch-generated wordmark clicks are now intercepted while the gesture is classif
 
 The production build, ESLint, TypeScript, and whitespace checks passed. Headless Edge mobile touch tests compared scroll coordinates and the full URL after every tap and after a quiet period longer than the timer. Five-tap enable/disable preserved both under light and dark preferences, including with page animations enabled. Two-to-four taps, an extra sixth tap, and continuous ten taps behaved correctly. A second touch held across the original navigation deadline prevented the pending jump. Outside touch, keyboard input, blur, visibility changes, and wheel input canceled pending navigation. Isolated touch, mouse, and keyboard link navigation passed. The existing touch suite also passed persistence, automatic-theme restoration, keyboard interoperability, invalid-gesture guards, and blocked-storage checks. No JavaScript errors were observed.
 
-Local evidence: `.lemonade/verify-logo-navigation.cjs`, `.lemonade/logo-navigation-verification.json`, and `.lemonade/logo-taps-verification.json`.
+Local evidence: `.lemonade/verify-logo-navigation.cjs`, `.lemonade/logo-navigation-verification.json`, `.lemonade/logo-taps-verification.json`, and `.lemonade/verify-legacy-logo-clicks.cjs`. A synthetic batch of delayed legacy mouse compatibility clicks reproduced a second-click navigation leak; retaining the recent-touch marker through its expiry prevents that leak while a subsequent real mouse click still navigates normally.
 
 ## Mobile logo Easter egg — 30 November 2026
 
