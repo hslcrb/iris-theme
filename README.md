@@ -4,9 +4,9 @@ A personal universe, in bloom. An English-language art portal for **Rhee Creativ
 
 Black and white typography, an animated sculptural iris, scroll-controlled text wipes, a color interlude, a horizontal photographic essay, selected projects, writing, and doors to the wider personal site. The interface has no borders, shadows, emoji, or text-hover effects.
 
-The browser's `prefers-color-scheme` setting selects the original light edition or its inverse black edition automatically, including live appearance changes. This automatic behavior works without JavaScript. There is no visible theme switch or saved preference. Color photographs keep their original color and contrast.
+The browser's `prefers-color-scheme` setting selects the original light edition or its inverse black edition automatically, including live appearance changes. This automatic behavior works without JavaScript. There is no visible theme switch. Color photographs keep their original color and contrast.
 
-A hidden **second black mode** is available while the page has keyboard focus: hold **Alt** and type **D E E P**, then release Alt. Repeat to return to the current browser preference. This deep edition uses black or charcoal for every page, section, project panel, and dialog surface. Text selection and scroll-controlled text wipes retain their contrasting black/white inversion. The override lasts until toggled off or the page reloads; browser chrome follows it as well. Type each letter separately, with no more than three seconds between letters. Text fields, composition, Ctrl/Meta/AltGraph combinations, held-key repeats, and interrupted sequences do not activate it.
+A hidden **second black mode** is available while the page has keyboard focus: hold **Alt** and type **D E E P**, then release Alt. It is saved in local browser storage and restored before the first body paint, so it survives reloads and return visits. Repeat the shortcut to remove the saved override and return to the current browser preference; open tabs on the same origin follow the change. This deep edition uses black or charcoal for every page, section, project panel, and dialog surface. Text selection and scroll-controlled text wipes retain their contrasting black/white inversion, and browser chrome follows the mode. Type each letter separately, with no more than three seconds between letters. Text fields, composition, Ctrl/Meta/AltGraph combinations, held-key repeats, and interrupted sequences do not activate it. If the browser blocks local storage, the shortcut still works for the current page.
 
 ## Run locally
 
@@ -43,6 +43,8 @@ The production build exports to `out/`. It is a real Next.js application with cl
 ## Interaction and accessibility
 
 The chapter index is a native dialog with keyboard focus handling and Escape dismissal. Every navigation control has a real destination. Mobile uses native horizontal swipe and explicit gallery controls; desktop uses scroll-driven pinning. The Pause Motion control disables animations and restores the native gallery. `prefers-reduced-motion` also preserves all content without animated reveals. Contrasting background fills indicate focus without outlines. Deep mode uses charcoal focus fills on ordinary surfaces and preserves the fixed navigation's difference-blended focus treatment.
+
+Page, dialog, and native gallery scrollbars use transparent tracks and subtle monochrome thumbs matched to their own surface. WebKit-compatible scrollbars are 4px wide with a 112px minimum vertical thumb; other browsers use the native thin variant. Platform overlay behavior and available scroll space can affect the final dimensions. Scrollbars keep native dragging and keyboard behavior, with system colors in forced-color mode.
 
 ## Publication
 

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { DeepModeEasterEgg } from "@/components/deep-mode-easter-egg";
+import { automaticThemeColors, deepModeBootstrap } from "@/lib/color-mode";
 import "./globals.css";
 
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -14,10 +15,7 @@ const serif = Cormorant_Garamond({
 
 export const viewport: Viewport = {
     colorScheme: "light dark",
-    themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-        { media: "(prefers-color-scheme: dark)", color: "#000000" },
-    ],
+    themeColor: automaticThemeColors,
 };
 
 export const metadata: Metadata = {
@@ -39,7 +37,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+        <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+            <head>
+                <script id="iris-color-mode" dangerouslySetInnerHTML={{ __html: deepModeBootstrap }} />
+            </head>
             <body>
                 <DeepModeEasterEgg />
                 {children}

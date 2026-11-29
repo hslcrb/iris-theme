@@ -1,8 +1,18 @@
 # Verification
 
+## Persistent deep mode and custom scrollbars — 30 November 2026
+
+Deep mode now persists in the browser's `iris-color-mode` local-storage entry. Alt + D E E P removes that entry when disabling the mode, restoring the current automatic light/dark scheme. A synchronous head script restores the page palette before the body paints; browser theme-color metadata updates after hydration to avoid duplicate metadata. Open tabs on the same origin synchronize changes. Blocked browser storage leaves the in-page shortcut functional.
+
+The production build, ESLint, TypeScript, and whitespace checks passed. Headless Edge verified persistence across reloads under light and dark preferences, return visits in another tab, removal of the saved override, restoration of automatic appearance and browser chrome, cross-tab updates, and the blocked-storage fallback. With all Next.js JavaScript chunks blocked, the first observed body and animation frame already used deep mode. No hydration or JavaScript errors were observed, and metadata remained a single light/dark pair.
+
+All page, chapter-dialog, and native-gallery scrollbars have transparent tracks and surface-aware monochrome thumbs. Chromium screenshots with its default scrollbar-hiding flag disabled confirmed a 4px thickness, a minimum 112px vertical thumb, and a subtle 28% foreground tint. Standard scrollbar styling supplies a native thin fallback; actual thumb sizing and overlay visibility remain browser-dependent. The native gallery still advances one full panel, short-screen dialog scrolling works, forced-color thumbs remain visible, and mobile has no page-level horizontal overflow. Text selection and scroll-wipe inversion also passed the existing keyboard/theme regression checks.
+
+Local evidence: `.lemonade/verify-persistence.cjs`, `.lemonade/persistence-verification.json`, `.lemonade/persistent-*.png`, and the updated `.lemonade/verify-deep.cjs`.
+
 ## Hidden second black mode — 30 November 2026
 
-This supersedes the fully dark automatic palette below. Automatic appearance again uses the original light edition and its inverse black edition. Holding Alt and typing D E E P toggles a separate deep edition; repeating the sequence returns to the current browser preference, and reloading clears the override. There is no visible theme control or stored preference.
+Historical release; persistence is superseded by the update above. Automatic appearance uses the original light edition and its inverse black edition. Holding Alt and typing D E E P toggles a separate deep edition; repeating the sequence returns to the current browser preference. At this stage, reloading cleared the override and there was no stored preference or visible theme control.
 
 The production build, ESLint, TypeScript, and whitespace checks passed. Headless Edge through Playwright verified actual keyboard events for activation and return, including inside the chapter dialog. Ordinary typing, releasing Alt midway, wrong keys, held-key repeats, a three-second timeout, blur, visibility changes, text editors, composition, and Ctrl/Meta/AltGraph combinations do not activate the mode. Synthetic Korean-layout event characters with the same physical key codes also activate it; this is not a native IME certification.
 

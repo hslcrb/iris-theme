@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { applyDeepMode, deepModeStorageKey } from "@/lib/color-mode";
 
 const sequence = ["KeyD", "KeyE", "KeyE", "KeyP"];
 const maximumKeyGap = 3000;
@@ -8,19 +9,42 @@ const maximumKeyGap = 3000;
 export function DeepModeEasterEgg() {
     useEffect(() => {
         const root = document.documentElement;
-        const themeColors = Array.from(document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'));
-        const originalColors = themeColors.map((meta) => meta.content);
         let position = 0;
         let lastKeyAt = 0;
+
+        let storedDeepMode = root.dataset.colorMode === "deep";
+        try {
+            storedDeepMode = localStorage.getItem(deepModeStorageKey) === "deep";
+        } catch {
+            // The shortcut still works for this page when storage is unavailable.
+        }
+        applyDeepMode(storedDeepMode);
 
         const resetSequence = () => {
             position = 0;
             lastKeyAt = 0;
         };
 
-        const restoreTheme = () => {
-            root.removeAttribute("data-color-mode");
-            themeColors.forEach((meta, index) => { meta.content = originalColors[index]; });
+        const toggleTheme = () => {
+            const enabled = root.dataset.colorMode !== "deep";
+            applyDeepMode(enabled);
+            try {
+                if (enabled) localStorage.setItem(deepModeStorageKey, "deep");
+                else localStorage.removeItem(deepModeStorageKey);
+            } catch {
+                // Do not prevent an in-page toggle when browser storage is blocked.
+            }
+        };
+
+        const syncStoredTheme = (event: StorageEvent) => {
+            try {
+                if (event.storageArea === localStorage && (event.key === deepModeStorageKey || event.key === null)) {
+                    applyDeepMode(event.newValue === "deep");
+                    resetSequence();
+                }
+            } catch {
+                // Storage permissions can change while the page is open.
+            }
         };
 
         const handleKeyDown = (event: KeyboardEvent) => {
@@ -53,12 +77,7 @@ export function DeepModeEasterEgg() {
             position += 1;
 
             if (position === sequence.length) {
-                if (root.dataset.colorMode === "deep") {
-                    restoreTheme();
-                } else {
-                    root.dataset.colorMode = "deep";
-                    themeColors.forEach((meta) => { meta.content = "#000000"; });
-                }
+                toggleTheme();
                 resetSequence();
             }
         };
@@ -70,14 +89,15 @@ export function DeepModeEasterEgg() {
         window.addEventListener("keydown", handleKeyDown, true);
         window.addEventListener("keyup", handleKeyUp, true);
         window.addEventListener("blur", resetSequence);
+        window.addEventListener("storage", syncStoredTheme);
         document.addEventListener("visibilitychange", resetSequence);
 
         return () => {
             window.removeEventListener("keydown", handleKeyDown, true);
             window.removeEventListener("keyup", handleKeyUp, true);
             window.removeEventListener("blur", resetSequence);
+            window.removeEventListener("storage", syncStoredTheme);
             document.removeEventListener("visibilitychange", resetSequence);
-            restoreTheme();
         };
     }, []);
 
