@@ -5,14 +5,14 @@
 - Production: https://iristheme.rhee.life
 - Workers preview: https://iris-theme.dlghtp581.workers.dev
 - Worker: `iris-theme`
-- Deployment ID: `9658569c4edc43608ee51ce52e2f1aa8`
+- Deployment ID: `fa1672efec4a46e8bcb4b4c9bd60c488`
 - Released: November 30, 2026 (Asia/Seoul)
-- Application source: [eae7222](https://github.com/hslcrb/iris-theme/commit/eae7222ee17e2552251ca441b25d58f3a77c7244)
+- Application source: [ca165d9](https://github.com/hslcrb/iris-theme/commit/ca165d9728375a31bfa90164312964522d1026a9)
 
 This release follows the browser's light or dark appearance automatically,
 including changes while the page is open. Automatic dark mode preserves the
 alternating, inverted section treatment. The hidden `Alt+DEEP` shortcut or five
-rapid touch taps on the iris wordmark toggle the same persistent secondary deep
+touch taps on the iris wordmark toggle the same persistent secondary deep
 mode with dark section, panel, and dialog backgrounds. Text
 selection and animated text wipes retain their contrasting inversion in deep
 mode. The deep preference now survives reloads and is restored before hydration;
@@ -20,16 +20,17 @@ using either trigger again clears the override and returns to automatic appearan
 Thin custom scrollbars apply throughout the page and scrollable panels. There is
 no visible theme control.
 
-Five rapid logo taps now toggle deep mode in place without changing the scroll
+Five logo taps toggle deep mode in place without changing the scroll
 position or URL. A single touch tap waits 300 ms before normal logo navigation;
 two to four taps do nothing. A new touch or an interrupted gesture cancels the
 pending navigation. Mouse and keyboard activation remain immediate.
-The rapid-tap window is also 300 ms. Delayed compatibility clicks generated after
-touch retain a separate 1,000 ms guard, preventing a completed gesture from
+The first two taps must be within 300 ms; after that initial double tap, each
+continuation tap may arrive within 700 ms. Delayed compatibility clicks generated
+after touch retain a separate 1,000 ms guard, preventing a completed gesture from
 navigating afterward.
 
 The release used the authenticated Cloudflare connector and the direct
-assets upload API. It contains 48 files (2,757,255 bytes). Both HTTPS origins
+assets upload API. It contains 48 files (2,757,271 bytes). Both HTTPS origins
 returned 200, all 17 checked JavaScript, CSS, and image files matched the built
 file hashes, and an unknown route returned 404. HTTP also serves the site.
 Temporary upload and completion token files were removed after deployment.
