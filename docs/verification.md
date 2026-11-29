@@ -1,5 +1,13 @@
 # Verification
 
+## Mobile logo acknowledgment — 30 November 2026
+
+The initial second quick tap now gives the iris lettering a 240ms inward pulse. Only the inner lettering scales, so the link's touch area stays fixed. Reduced Motion and Pause Motion use a brief static dim. A timer removes the feedback, and interrupted gestures and unmounting clear it. No new controls or copy are added. The theme still changes only on the fifth tap, with the existing 300ms single-tap and 700ms continuation timing.
+
+The production build, ESLint, TypeScript, and whitespace checks passed. Headless Edge mobile touch checks confirmed the second-tap feedback, its cleanup, an unchanged link rectangle, and no change in visible text or control count. Theme and saved preference remained unchanged before the fifth tap, and continuous ten taps toggled twice without replaying the acknowledgment at tap seven. Reduced-motion, paused-motion, and interrupted feedback checks passed. The navigation regression suite measured about 302ms for single-tap navigation and verified enable/disable with later gaps of 632–650ms, unchanged scroll coordinates and URL, expiration, incomplete and extra taps, cancellation, and immediate native mouse/keyboard navigation. No JavaScript errors were observed.
+
+Local evidence: `.lemonade/verify-logo-feedback.cjs`, `.lemonade/logo-feedback-verification.json`, `.lemonade/logo-feedback-pulse.png`, and `.lemonade/logo-navigation-verification.json`.
+
 ## Easier five-tap gesture — 30 November 2026
 
 An isolated tap still navigates after 300ms. Completing the first two taps within that initial window switches the active burst to a 700ms continuation window. The same phase-aware timing is used for touch-start validation and the quiet-period timer, including extra taps after a completed toggle. An expired or interrupted burst resets to the initial 300ms window. Compatibility-click suppression remains independent at 1000ms.

@@ -282,7 +282,9 @@ export function IrisExperience() {
             </a>
             <header className="site-header">
                 <a href="#beginning" className="wordmark" aria-label="IRIS, back to beginning" data-deep-mode-trigger="logo">
-                    iris<span className="wordmark-dot">.</span>
+                    <span className="wordmark-glyph">
+                        iris<span className="wordmark-dot">.</span>
+                    </span>
                 </a>
                 <span className="header-caption">THE WORLD OF RHEE</span>
                 <nav className="desktop-nav" aria-label="Main navigation">

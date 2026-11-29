@@ -10,6 +10,8 @@ A hidden **second black mode** is available while the page has keyboard focus: h
 
 On touch devices, **tap the existing iris logo five times** to toggle the same saved mode at the current scroll position, without changing the URL. Start with two quick taps within 300ms; subsequent taps may be up to 700ms apart. Five more taps remove the override and restore automatic appearance. A single tap still waits 300ms, then follows the original back-to-beginning link. Further taps cancel that navigation: an incomplete two-to-four-tap burst does nothing, and extra taps after a completed gesture cannot cause a delayed jump. The longer window lasts until the burst ends or is interrupted. Mouse clicks and keyboard link activation still navigate immediately. Long presses, drags, multi-touch gestures, and interrupted sequences cancel pending touch actions. No extra control is shown; panning and pinch zoom remain available.
 
+The initial second tap acknowledges the gesture with a brief 240ms inward pulse of the iris lettering; the link's touch area stays fixed. Reduced Motion and Pause Motion use a brief static dim instead. This acknowledgment does not change the theme: only the fifth tap does. No button, hint text, border, shadow, or hover effect is added.
+
 ## Run locally
 
 Requires Node.js 20.9 or newer.

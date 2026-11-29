@@ -11,6 +11,7 @@ const continuationTapGap = 700;
 const compatibilityClickGrace = 1000;
 const maximumTapDuration = 500;
 const maximumTapMovement = 12;
+const logoFeedbackDuration = 240;
 
 type LogoTouch = {
     id: number;
@@ -32,6 +33,8 @@ export function DeepModeEasterEgg() {
         let allowSingleTapNavigation = true;
         let touchClick: { logo: HTMLAnchorElement; expiresAt: number } | null = null;
         let replayingLogoClick = false;
+        let feedbackLogo: HTMLAnchorElement | null = null;
+        let feedbackTimer: number | null = null;
 
         let storedDeepMode = root.dataset.colorMode === "deep";
         try {
@@ -51,8 +54,23 @@ export function DeepModeEasterEgg() {
             tapTimer = null;
         };
 
+        const clearLogoFeedback = () => {
+            if (feedbackTimer !== null) window.clearTimeout(feedbackTimer);
+            feedbackLogo?.removeAttribute("data-logo-feedback");
+            feedbackLogo = null;
+            feedbackTimer = null;
+        };
+
+        const acknowledgeLogoGesture = (logo: HTMLAnchorElement) => {
+            clearLogoFeedback();
+            feedbackLogo = logo;
+            logo.dataset.logoFeedback = "armed";
+            feedbackTimer = window.setTimeout(clearLogoFeedback, logoFeedbackDuration);
+        };
+
         const resetLogoTaps = () => {
             clearTapTimer();
+            clearLogoFeedback();
             logoTaps = 0;
             lastTapAt = 0;
             logoTouch = null;
@@ -177,6 +195,7 @@ export function DeepModeEasterEgg() {
 
             lastTapAt = now;
             logoTaps += 1;
+            if (allowSingleTapNavigation && logoTaps === 2) acknowledgeLogoGesture(touch.logo);
             if (logoTaps > 1) allowSingleTapNavigation = false;
             if (logoTaps === requiredLogoTaps) {
                 toggleTheme();
@@ -239,6 +258,7 @@ export function DeepModeEasterEgg() {
             window.removeEventListener("storage", syncStoredTheme);
             document.removeEventListener("visibilitychange", resetInputs);
             clearTapTimer();
+            clearLogoFeedback();
         };
     }, []);
 
