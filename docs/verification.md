@@ -1,5 +1,13 @@
 # Verification
 
+## Fully dark backgrounds — 30 November 2026
+
+This replaces the inverse dark palette described below. In OS dark mode, the page uses `#000`, section/panel/dialog surfaces use `#080808`, and focus/selection/text-wipe fills use `#242424`. Text remains light; the About flower keeps its original dark backdrop.
+
+The production build, ESLint, and TypeScript checks passed. A browser check inspected every section and all project, About, and dialog surfaces and found only dark backgrounds. Dialog backdrops, keyboard focus, text selection, and wipe fills at 0%, 50%, and 100% were also verified dark. Screenshots confirmed legible light text. Desktop and 390px mobile checks found no JavaScript errors or horizontal overflow, and the mobile gallery still advances correctly. Live OS appearance changes preserve scroll position, the original light palette still renders correctly, and JavaScript-disabled dark rendering works. No theme controls were added.
+
+Local evidence: `.lemonade/all-dark-verification.json` and `.lemonade/all-dark-*.png`.
+
 ## Automatic black edition — 30 November 2026
 
 The production build, ESLint, and TypeScript checks passed after the theme update. Headless Edge checks at 1440 × 1000 and 390 × 844 verified:

@@ -4,7 +4,7 @@ A personal universe, in bloom. An English-language art portal for **Rhee Creativ
 
 Black and white typography, an animated sculptural iris, scroll-controlled text wipes, a color interlude, a horizontal photographic essay, selected projects, writing, and doors to the wider personal site. The interface has no borders, shadows, emoji, or text-hover effects.
 
-The browser's `prefers-color-scheme` setting selects the white or inverse black edition automatically, including live setting changes. There is no theme switch, saved preference, or JavaScript theme initialization. Monochrome surfaces, artwork, focus states, and text wipes reverse together; color photography keeps its original color and contrast. Browser chrome uses matching light/dark theme metadata.
+The browser's `prefers-color-scheme` setting selects the original light edition or a fully dark edition automatically, including live OS appearance changes. There is no theme switch, saved preference, or JavaScript theme initialization. In dark mode, every section, project panel, dialog, focus background, and text wipe stays black or charcoal with light text; no inverse white panels appear. Flowers retain dark backdrops, and color photography keeps its original color and contrast. Browser chrome uses matching light/dark theme metadata.
 
 ## Run locally
 
@@ -40,7 +40,7 @@ The production build exports to `out/`. It is a real Next.js application with cl
 
 ## Interaction and accessibility
 
-The chapter index is a native dialog with keyboard focus handling and Escape dismissal. Every navigation control has a real destination. Mobile uses native horizontal swipe and explicit gallery controls; desktop uses scroll-driven pinning. The Pause Motion control disables animations and restores the native gallery. `prefers-reduced-motion` also preserves all content without animated reveals. Focus is indicated through black/white inversion rather than outlines.
+The chapter index is a native dialog with keyboard focus handling and Escape dismissal. Every navigation control has a real destination. Mobile uses native horizontal swipe and explicit gallery controls; desktop uses scroll-driven pinning. The Pause Motion control disables animations and restores the native gallery. `prefers-reduced-motion` also preserves all content without animated reveals. Contrasting background fills indicate focus without outlines; these fills stay charcoal in dark mode.
 
 ## Publication
 

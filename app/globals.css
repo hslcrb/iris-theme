@@ -2,9 +2,19 @@
     color-scheme: light;
     --paper: #fff;
     --ink: #000;
+    --panel-background: #000;
+    --panel-foreground: #fff;
+    --focus-background: #000;
+    --focus-foreground: #fff;
+    --panel-focus-background: #fff;
+    --panel-focus-foreground: #000;
+    --fixed-focus-background: #fff;
+    --fixed-focus-foreground: #000;
+    --wipe-fill: #fff;
+    --wipe-base: #000;
+    --wipe-blend: difference;
     --flower-filter: invert(1) grayscale(1);
     --flower-blend: multiply;
-    --study-filter: none;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -12,9 +22,19 @@
         color-scheme: dark;
         --paper: #000;
         --ink: #fff;
+        --panel-background: #080808;
+        --panel-foreground: #fff;
+        --focus-background: #242424;
+        --focus-foreground: #fff;
+        --panel-focus-background: #242424;
+        --panel-focus-foreground: #fff;
+        --fixed-focus-background: #242424;
+        --fixed-focus-foreground: #fff;
+        --wipe-fill: #242424;
+        --wipe-base: #080808;
+        --wipe-blend: normal;
         --flower-filter: grayscale(1);
         --flower-blend: screen;
-        --study-filter: invert(1);
     }
 }
 
@@ -36,8 +56,8 @@ body {
 }
 
 ::selection {
-    color: var(--paper);
-    background: var(--ink);
+    color: var(--focus-foreground);
+    background: var(--focus-background);
 }
 
 button,
@@ -62,16 +82,16 @@ a {
 a:focus-visible,
 button:focus-visible {
     outline: none;
-    color: var(--paper);
-    background: var(--ink);
+    color: var(--focus-foreground);
+    background: var(--focus-background);
 }
 
 .dark-section a:focus-visible,
 .dark-section button:focus-visible,
 .index-dialog a:focus-visible,
 .index-dialog button:focus-visible {
-    color: var(--ink);
-    background: var(--paper);
+    color: var(--panel-focus-foreground);
+    background: var(--panel-focus-background);
 }
 
 img {
@@ -152,8 +172,8 @@ section[id] {
 
 .site-header a:focus-visible,
 .site-header button:focus-visible {
-    color: #000;
-    background: #fff;
+    color: var(--fixed-focus-foreground);
+    background: var(--fixed-focus-background);
 }
 
 .wordmark {
@@ -217,12 +237,12 @@ section[id] {
     padding: 0;
     margin: 0;
     border: 0;
-    color: var(--paper);
-    background: var(--ink);
+    color: var(--panel-foreground);
+    background: var(--panel-background);
 }
 
 .index-dialog::backdrop {
-    background: var(--ink);
+    background: var(--panel-background);
 }
 
 .index-content {
@@ -387,14 +407,14 @@ section[id] {
 }
 
 .dark-section {
-    color: var(--paper);
-    background: var(--ink);
+    color: var(--panel-foreground);
+    background: var(--panel-background);
 }
 
 .dark-section ::selection,
 .index-dialog ::selection {
-    color: var(--ink);
-    background: var(--paper);
+    color: var(--panel-focus-foreground);
+    background: var(--panel-focus-background);
 }
 
 .section-meta {
@@ -432,11 +452,11 @@ section[id] {
     position: relative;
     isolation: isolate;
     color: #fff;
-    background: linear-gradient(90deg, var(--paper) var(--wipe), var(--ink) var(--wipe));
+    background: linear-gradient(90deg, var(--wipe-fill) var(--wipe), var(--wipe-base) var(--wipe));
 }
 
 .ink-line > span {
-    mix-blend-mode: difference;
+    mix-blend-mode: var(--wipe-blend);
 }
 
 .manifesto .ink-line.italic-line {
@@ -760,8 +780,8 @@ section[id] {
     display: flex;
     align-items: center;
     aspect-ratio: 1.2;
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--panel-background);
+    color: var(--panel-foreground);
     overflow: clip;
 }
 
@@ -899,20 +919,19 @@ section[id] {
 .about-photo {
     position: relative;
     aspect-ratio: 0.83;
-    background: var(--ink);
+    background: var(--panel-background);
     overflow: clip;
 }
 
 .about-photo img {
     object-fit: cover;
-    filter: var(--study-filter);
 }
 
 .image-caption {
     position: absolute;
     bottom: 25px;
     left: 25px;
-    color: var(--paper);
+    color: var(--panel-foreground);
     font-size: 8px;
 }
 
@@ -1162,8 +1181,8 @@ section[id] {
 }
 
 .reading-tools button:focus-visible {
-    color: #000;
-    background: #fff;
+    color: var(--fixed-focus-foreground);
+    background: var(--fixed-focus-background);
 }
 
 [data-motion="paused"] .rgb-scratch {
