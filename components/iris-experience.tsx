@@ -91,9 +91,9 @@ export function IrisExperience() {
                 gsap.utils.toArray<HTMLElement>(".ink-line").forEach((line) => {
                     gsap.fromTo(
                         line,
-                        { "--ink": "0%" },
+                        { "--wipe": "0%" },
                         {
-                            "--ink": "100%",
+                            "--wipe": "100%",
                             ease: "none",
                             scrollTrigger: { trigger: line, start: "top 85%", end: "top 43%", scrub: 0.5 },
                         },

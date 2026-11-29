@@ -14,8 +14,7 @@ returned 200, all 16 checked JavaScript, CSS, and image files matched the built
 file hashes, and an unknown route returned 404. HTTP also serves the site.
 Temporary upload and completion token files were removed after deployment.
 
-GitHub publication is deferred at the owner's request. The commands below are
-for a future release and do not indicate that a public repository exists.
+The public source repository is https://github.com/hslcrb/iris-theme.
 
 ## Architecture
 
@@ -46,7 +45,7 @@ account. Cloudflare provisions its DNS record and certificate when attached.
 
 ```sh
 gh auth status
-gh repo create iris-theme --public --source=. --remote=origin --push
+git push origin main
 ```
 
 The repository contains the application source and reproducible dependency

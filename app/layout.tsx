@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 
@@ -10,6 +10,14 @@ const serif = Cormorant_Garamond({
     variable: "--font-serif",
     display: "swap",
 });
+
+export const viewport: Viewport = {
+    colorScheme: "light dark",
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+        { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    ],
+};
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://iristheme.rhee.life"),

@@ -1,5 +1,22 @@
 # Verification
 
+## Automatic black edition — 30 November 2026
+
+The production build, ESLint, and TypeScript checks passed after the theme update. Headless Edge checks at 1440 × 1000 and 390 × 844 verified:
+
+- Light/dark browser preferences produce opposite page, inverse-section, gallery, project, and dialog foreground/background pairs.
+- Hero and closing artwork use the appropriate multiply/screen blend; the About artwork is inverted separately.
+- Text wipes remain legible at 0%, 50%, and 100% in both schemes.
+- Keyboard-visible focus in the chapter dialog uses the correct opposite color pair.
+- Live preference changes work without reloading or changing the scroll position.
+- Initial dark rendering works with JavaScript disabled.
+- No theme controls or storage overrides exist.
+- Color photographs keep their existing filters and original colors.
+- Desktop gallery navigation and the mobile gallery advance correctly in dark mode.
+- No JavaScript page errors or page-level horizontal overflow were observed.
+
+Screenshots and results are retained locally as `.lemonade/theme-*.png` and `.lemonade/theme-verification.json`.
+
 Verified on 29 November 2026, Asia/Seoul, against the production Next.js export.
 
 ## Build

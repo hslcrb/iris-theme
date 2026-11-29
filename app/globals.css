@@ -1,6 +1,21 @@
 :root {
+    color-scheme: light;
     --paper: #fff;
     --ink: #000;
+    --flower-filter: invert(1) grayscale(1);
+    --flower-blend: multiply;
+    --study-filter: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --paper: #000;
+        --ink: #fff;
+        --flower-filter: grayscale(1);
+        --flower-blend: screen;
+        --study-filter: invert(1);
+    }
 }
 
 * {
@@ -9,7 +24,7 @@
 
 html {
     scroll-behavior: smooth;
-    scrollbar-color: #000 #fff;
+    scrollbar-color: var(--ink) var(--paper);
 }
 
 body {
@@ -21,8 +36,8 @@ body {
 }
 
 ::selection {
-    color: #fff;
-    background: #000;
+    color: var(--paper);
+    background: var(--ink);
 }
 
 button,
@@ -47,16 +62,16 @@ a {
 a:focus-visible,
 button:focus-visible {
     outline: none;
-    color: #fff;
-    background: #000;
+    color: var(--paper);
+    background: var(--ink);
 }
 
 .dark-section a:focus-visible,
 .dark-section button:focus-visible,
 .index-dialog a:focus-visible,
 .index-dialog button:focus-visible {
-    color: #000;
-    background: #fff;
+    color: var(--ink);
+    background: var(--paper);
 }
 
 img {
@@ -202,12 +217,12 @@ section[id] {
     padding: 0;
     margin: 0;
     border: 0;
-    color: #fff;
-    background: #000;
+    color: var(--paper);
+    background: var(--ink);
 }
 
 .index-dialog::backdrop {
-    background: #000;
+    background: var(--ink);
 }
 
 .index-content {
@@ -302,7 +317,7 @@ section[id] {
     width: 48%;
     max-height: 80%;
     pointer-events: none;
-    mix-blend-mode: multiply;
+    mix-blend-mode: var(--flower-blend);
 }
 
 .flower-drift img {
@@ -310,7 +325,7 @@ section[id] {
     height: auto;
     max-height: 820px;
     object-fit: contain;
-    filter: invert(1) grayscale(1);
+    filter: var(--flower-filter);
 }
 
 .cover-side {
@@ -372,13 +387,14 @@ section[id] {
 }
 
 .dark-section {
-    color: #fff;
-    background: #000;
+    color: var(--paper);
+    background: var(--ink);
 }
 
-.dark-section ::selection {
-    color: #000;
-    background: #fff;
+.dark-section ::selection,
+.index-dialog ::selection {
+    color: var(--ink);
+    background: var(--paper);
 }
 
 .section-meta {
@@ -410,13 +426,13 @@ section[id] {
 }
 
 .ink-line {
-    --ink: 100%;
+    --wipe: 100%;
     display: inline-block;
     padding: 0 0.055em;
     position: relative;
     isolation: isolate;
     color: #fff;
-    background: linear-gradient(90deg, #fff var(--ink), transparent var(--ink));
+    background: linear-gradient(90deg, var(--paper) var(--wipe), var(--ink) var(--wipe));
 }
 
 .ink-line > span {
@@ -580,7 +596,7 @@ section[id] {
     min-height: 700px;
     max-height: 1100px;
     padding: 100px 0 30px;
-    background: #fff;
+    background: var(--paper);
     overflow: clip;
 }
 
@@ -744,8 +760,8 @@ section[id] {
     display: flex;
     align-items: center;
     aspect-ratio: 1.2;
-    background: #000;
-    color: #fff;
+    background: var(--ink);
+    color: var(--paper);
     overflow: clip;
 }
 
@@ -883,19 +899,20 @@ section[id] {
 .about-photo {
     position: relative;
     aspect-ratio: 0.83;
-    background: #000;
+    background: var(--ink);
     overflow: clip;
 }
 
 .about-photo img {
     object-fit: cover;
+    filter: var(--study-filter);
 }
 
 .image-caption {
     position: absolute;
     bottom: 25px;
     left: 25px;
-    color: #fff;
+    color: var(--paper);
     font-size: 8px;
 }
 
@@ -1024,11 +1041,11 @@ section[id] {
     top: 10%;
     right: 3%;
     width: 28%;
-    mix-blend-mode: multiply;
+    mix-blend-mode: var(--flower-blend);
 }
 
 .closing-flower img {
-    filter: invert(1) grayscale(1);
+    filter: var(--flower-filter);
     transform: rotate(20deg);
 }
 

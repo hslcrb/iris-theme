@@ -4,6 +4,8 @@ A personal universe, in bloom. An English-language art portal for **Rhee Creativ
 
 Black and white typography, an animated sculptural iris, scroll-controlled text wipes, a color interlude, a horizontal photographic essay, selected projects, writing, and doors to the wider personal site. The interface has no borders, shadows, emoji, or text-hover effects.
 
+The browser's `prefers-color-scheme` setting selects the white or inverse black edition automatically, including live setting changes. There is no theme switch, saved preference, or JavaScript theme initialization. Monochrome surfaces, artwork, focus states, and text wipes reverse together; color photography keeps its original color and contrast. Browser chrome uses matching light/dark theme metadata.
+
 ## Run locally
 
 Requires Node.js 20.9 or newer.
@@ -43,4 +45,4 @@ The chapter index is a native dialog with keyboard focus handling and Escape dis
 ## Publication
 
 Production target: `https://iristheme.rhee.life`.
-The public GitHub repository target is `hslcrb/iris-theme`; publication was deferred by the owner until GitHub authentication is restored. No secrets are included in source or assets.
+Public source: [hslcrb/iris-theme](https://github.com/hslcrb/iris-theme). No secrets are included in source or assets.
