@@ -5,9 +5,16 @@
 - Production: https://iristheme.rhee.life
 - Workers preview: https://iris-theme.dlghtp581.workers.dev
 - Worker: `iris-theme`
-- Deployment ID: `28582ff70cf8478ab90d08b6446c494e`
+- Deployment ID: `3df2b26dcc8c407788388b2d1c331bcb`
 - Released: November 30, 2026 (Asia/Seoul)
-- Application source: [4551946](https://github.com/hslcrb/iris-theme/commit/455194619add70dbdf8c15749708f633f63ca1c2)
+- Application source: [e4b5b8f](https://github.com/hslcrb/iris-theme/commit/e4b5b8ffa1ce52927e292ab0786bcc409f31d2c7)
+
+The release adds `/portfolio-shows/`, an English, three-minute presentation of
+the current Sejong Center renovation and the Hetras product-detail redesign.
+Each project has three Why, three How, and three What claims, with timed
+speaker notes and source evidence at `/portfolio-shows/transcript/`. The
+export normalizes Windows-generated RSC segment filenames so both routes also
+work through client navigation.
 
 This release follows the browser's light or dark appearance automatically,
 including changes while the page is open. Automatic dark mode preserves the
@@ -32,9 +39,10 @@ after touch retain a separate 1,000 ms guard, preventing a completed gesture fro
 navigating afterward.
 
 The release used the authenticated Cloudflare connector and the direct
-assets upload API. It contains 48 files (2,757,987 bytes). Both HTTPS origins
-returned 200, all 17 checked JavaScript, CSS, and image files matched the built
-file hashes, and an unknown route returned 404. HTTP also serves the site.
+assets upload API. It contains 84 files (4,698,212 bytes). Both HTTPS origins
+returned 200 for the landing page, presentation, transcript, and both route
+segment payloads. All 39 checked JavaScript, CSS, and image files on each origin
+matched the built file hashes, and an unknown route returned 404. HTTP also serves the site.
 Temporary upload and completion token files were removed after deployment.
 
 The public source repository is https://github.com/hslcrb/iris-theme.
