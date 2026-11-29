@@ -15,7 +15,7 @@ type LogoTouch = {
     x: number;
     y: number;
     startedAt: number;
-    logo: Element;
+    logo: HTMLAnchorElement;
 };
 
 export function DeepModeEasterEgg() {
@@ -26,6 +26,10 @@ export function DeepModeEasterEgg() {
         let logoTaps = 0;
         let lastTapAt = 0;
         let logoTouch: LogoTouch | null = null;
+        let tapTimer: number | null = null;
+        let allowSingleTapNavigation = true;
+        let touchClick: { logo: HTMLAnchorElement; expiresAt: number } | null = null;
+        let replayingLogoClick = false;
 
         let storedDeepMode = root.dataset.colorMode === "deep";
         try {
@@ -40,10 +44,17 @@ export function DeepModeEasterEgg() {
             lastKeyAt = 0;
         };
 
+        const clearTapTimer = () => {
+            if (tapTimer !== null) window.clearTimeout(tapTimer);
+            tapTimer = null;
+        };
+
         const resetLogoTaps = () => {
+            clearTapTimer();
             logoTaps = 0;
             lastTapAt = 0;
             logoTouch = null;
+            allowSingleTapNavigation = true;
         };
 
         const resetInputs = () => {
@@ -74,6 +85,7 @@ export function DeepModeEasterEgg() {
         };
 
         const handleKeyDown = (event: KeyboardEvent) => {
+            touchClick = null;
             resetLogoTaps();
             const editing = event.composedPath().some((target) => target instanceof HTMLElement && (
                 target.isContentEditable || target.matches('input, textarea, select, [role="textbox"]')
@@ -114,21 +126,27 @@ export function DeepModeEasterEgg() {
         };
 
         const findLogo = (target: EventTarget | null) => target instanceof Element
-            ? target.closest('[data-deep-mode-trigger="logo"]')
+            ? target.closest<HTMLAnchorElement>('a[data-deep-mode-trigger="logo"]')
             : null;
 
         const handlePointerDown = (event: PointerEvent) => {
             const logo = findLogo(event.target);
-            if (event.pointerType !== "touch" || !event.isPrimary || !logo) {
+            if (event.pointerType !== "touch" || !event.isPrimary || !logo || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+                touchClick = null;
                 resetLogoTaps();
                 return;
             }
             resetSequence();
+            const now = performance.now();
+            // A new contact cancels navigation before its eventual pointerup.
+            if (now - lastTapAt > maximumTapGap) resetLogoTaps();
+            else clearTapTimer();
+            touchClick = { logo, expiresAt: now + maximumTapDuration + maximumTapGap };
             logoTouch = {
                 id: event.pointerId,
                 x: event.clientX,
                 y: event.clientY,
-                startedAt: performance.now(),
+                startedAt: now,
                 logo,
             };
         };
@@ -146,20 +164,50 @@ export function DeepModeEasterEgg() {
             if (!touch || event.pointerId !== touch.id) return;
 
             const now = performance.now();
+            touchClick = { logo: touch.logo, expiresAt: now + maximumTapGap };
             const endedOnLogo = findLogo(document.elementFromPoint(event.clientX, event.clientY)) === touch.logo;
             if (!endedOnLogo || movedTooFar(event, touch) || now - touch.startedAt > maximumTapDuration) {
                 resetLogoTaps();
                 return;
             }
 
-            if (now - lastTapAt > maximumTapGap) logoTaps = 0;
             lastTapAt = now;
             logoTaps += 1;
+            if (logoTaps > 1) allowSingleTapNavigation = false;
             if (logoTaps === requiredLogoTaps) {
                 toggleTheme();
-                resetInputs();
+                resetSequence();
+                logoTaps = 0;
             }
-            // Keep the existing link's native back-to-beginning action on every tap.
+
+            // Only an isolated tap navigates. Incomplete or extra burst taps stay put.
+            tapTimer = window.setTimeout(() => {
+                const shouldNavigate = allowSingleTapNavigation && logoTaps === 1;
+                resetLogoTaps();
+                if (shouldNavigate && touch.logo.isConnected) {
+                    replayingLogoClick = true;
+                    try {
+                        touch.logo.click();
+                    } finally {
+                        replayingLogoClick = false;
+                    }
+                }
+            }, maximumTapGap);
+        };
+
+        const handleLogoClick = (event: MouseEvent) => {
+            const logo = findLogo(event.target);
+            if (!logo || replayingLogoClick || event.detail === 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+            const pointerType = event instanceof PointerEvent ? event.pointerType : "";
+            const fromTouch = pointerType === "touch" || (
+                !pointerType && touchClick?.logo === logo && performance.now() <= touchClick.expiresAt
+            );
+            if (fromTouch) {
+                // pointerup.preventDefault alone cannot suppress the ensuing anchor click.
+                event.preventDefault();
+                touchClick = null;
+            }
         };
 
         window.addEventListener("keydown", handleKeyDown, true);
@@ -168,6 +216,8 @@ export function DeepModeEasterEgg() {
         window.addEventListener("pointermove", handlePointerMove, { capture: true, passive: true });
         window.addEventListener("pointerup", handlePointerUp, { capture: true, passive: true });
         window.addEventListener("pointercancel", resetLogoTaps, true);
+        window.addEventListener("click", handleLogoClick, true);
+        window.addEventListener("wheel", resetInputs, { passive: true });
         window.addEventListener("blur", resetInputs);
         window.addEventListener("storage", syncStoredTheme);
         document.addEventListener("visibilitychange", resetInputs);
@@ -179,9 +229,12 @@ export function DeepModeEasterEgg() {
             window.removeEventListener("pointermove", handlePointerMove, true);
             window.removeEventListener("pointerup", handlePointerUp, true);
             window.removeEventListener("pointercancel", resetLogoTaps, true);
+            window.removeEventListener("click", handleLogoClick, true);
+            window.removeEventListener("wheel", resetInputs);
             window.removeEventListener("blur", resetInputs);
             window.removeEventListener("storage", syncStoredTheme);
             document.removeEventListener("visibilitychange", resetInputs);
+            clearTapTimer();
         };
     }, []);
 
