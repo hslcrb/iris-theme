@@ -24,6 +24,7 @@
         "components/**/*.tsx",
         "lib/**/*.ts",
         "lib/**/*.tsx",
+        "types/**/*.d.ts",
         "next.config.ts",
         "cloudflare.config.ts",
         ".next/types/**/*.ts",

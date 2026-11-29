@@ -117,7 +117,15 @@ Screenshots and machine-readable reports are retained locally under `.lemonade/`
 
 ## Visual and content constraints
 
-The page uses black and white surfaces, with color confined to photography and the brief RGB artwork accent. Source inspection found no hover, shadow, visible border, or text-stroke rules. Authored site copy is English. Korean-language project screenshots were researched but excluded from the published assets. Original art and source photographs are documented in `public/images/SOURCES.md`; factual content sources are in `docs/content-sources.md`.
+The original landing page uses black and white surfaces, with color confined to photography and the brief RGB artwork accent. Source inspection found no hover, shadow, visible border, or text-stroke rules. Authored site copy is English. Original art and source photographs are documented in `public/images/SOURCES.md`; factual content sources are in `docs/content-sources.md`. Portfolio Shows adds genuine project screenshots with their original Korean UI; all new presentation copy and captions are English.
+
+## Portfolio Shows — 30 November 2026
+
+Local Google Chrome verified the production export at 1440 × 1000, 390 × 844 and 320 × 640. All eight scenes and 18 claims render; real fullPage.js locks the viewport while GSAP reveals the next argument. Arrow reversal, focused buttons, wheel momentum, native touch input, restart during movement, route teardown/remount, reduced motion, no-JavaScript reading, persisted logo deep mode and absence of horizontal overflow passed. Short mobile reading panes follow the latest argument. The final run had no page errors, failed HTTP requests or missing images.
+
+Native timed playback traversed all 30 cue states in 180006.3ms, ending at 0:00 with playback stopped and physical section index 7. The model duration is exactly 180000ms. Pause/resume and manual-input pause passed. Hidden-tab pause remains unverified in the native headless test because the browser did not become hidden; no simulated visibility result is claimed.
+
+`npm run lint`, `npm run typecheck`, `npm run build` and all six `npm run test:presentation` cases passed. Build output retains upstream fullPage license notices. A postbuild correction for Next's Windows static segment filenames was verified through actual client route navigation. Screenshots and detailed machine reports remain under the ignored `.lemonade/` directory. Repository-source tests were read for evidence but were not executed as part of this site's checks.
 
 ## Production
 

@@ -288,6 +288,7 @@ export function IrisExperience() {
                 </a>
                 <span className="header-caption">THE WORLD OF RHEE</span>
                 <nav className="desktop-nav" aria-label="Main navigation">
+                    <a href="/portfolio-shows/">Portfolio shows</a>
                     <a href="#selected-work">Selected work</a>
                     <a href="#about">About</a>
                     <a href="#elsewhere">
@@ -604,6 +605,10 @@ export function IrisExperience() {
                             <br />
                             Making is how I follow it through.
                             <br />
+                            <a href="/portfolio-shows/">
+                                WATCH THE PORTFOLIO / 3:00 <ArrowUpRight size={17} />
+                            </a>
+                            <br />
                             <a href="https://rheehose.com/projects" target="_blank" rel="noreferrer">
                                 VIEW THE FULL PORTFOLIO <ArrowUpRight size={17} />
                             </a>
@@ -693,7 +698,7 @@ export function IrisExperience() {
                             <span className="image-caption">IRIS / A STUDY IN POSSIBILITY</span>
                         </div>
                         <div className="about-copy">
-                            <span className="eyebrow">I’M RHEE.</span>
+                            <span className="eyebrow">I’M RHEE. ALSO KNOWN AS IRIS.</span>
                             <p className="about-lead">
                                 A thinker by instinct.
                                 <br />

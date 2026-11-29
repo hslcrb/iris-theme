@@ -12,9 +12,19 @@ On touch devices, **tap the existing iris logo five times** to toggle the same s
 
 The initial second tap acknowledges the gesture with a brief 240ms inward pulse of the iris lettering; the link's touch area stays fixed. Reduced Motion and Pause Motion use a brief static dim instead. This acknowledgment does not change the theme: only the fifth tap does. No button, hint text, border, shadow, or hover effect is added.
 
+## Portfolio Shows
+
+The three-minute English presentation is at `/portfolio-shows/`, with its complete script and evidence at `/portfolio-shows/transcript/`. It covers the current Sejong Center renewal and Hetras, with three WHY, three HOW, and three WHAT arguments per project. Left/right arrows, wheel gestures, swipes, and the previous/next controls reveal one argument at a time before fullPage.js moves to the next scene. Space toggles timed playback; Home restarts. Manual input and hidden tabs pause playback. The eight scenes total exactly 180 seconds.
+
+IRIS is also a stage name for Rhee. The presentation extends the existing visual language and appearance settings. Its source trail is in [the development log](docs/portfolio-development-log.md), [repository research](docs/portfolio-repository-research.md), [Figma evidence](docs/portfolio-figma-research.md), and [personal-source research](docs/portfolio-personal-research.md). Read those records for coverage and source limitations; extracted source inventories are not presented as complete semantic review.
+
+The application code is open source under GPL-3.0-only, including its use of fullPage.js. See [LICENSE](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md). Screenshots and artwork retain their original rights.
+
+Run `npm run test:presentation` to verify cue navigation and the authored 180-second schedule. Run `npm run notes:presentation` to regenerate [the speaker script](docs/portfolio-script.md) from the same content model.
+
 ## Run locally
 
-Requires Node.js 20.9 or newer.
+Requires Node.js 22.18 or newer for the TypeScript-based presentation tools. This release was built with Node.js 24.
 
 ```sh
 npm ci

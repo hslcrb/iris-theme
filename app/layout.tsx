@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     metadataBase: new URL("https://iristheme.rhee.life"),
     title: "IRIS — The world of Rhee",
     description:
-        "Thought, art, and things made real. An unfolding introduction to Rhee Creative — a thinker, artist, and maker.",
+        "Thought, art, and things made real. An unfolding introduction to Rhee Creative, also known as IRIS — a thinker, artist, and maker.",
     alternates: { canonical: "/" },
     icons: { icon: "/images/iris-hero.webp" },
     openGraph: {
