@@ -1,8 +1,16 @@
 # Verification
 
+## Easier five-tap gesture — 30 November 2026
+
+An isolated tap still navigates after 300ms. Completing the first two taps within that initial window switches the active burst to a 700ms continuation window. The same phase-aware timing is used for touch-start validation and the quiet-period timer, including extra taps after a completed toggle. An expired or interrupted burst resets to the initial 300ms window. Compatibility-click suppression remains independent at 1000ms.
+
+The production build, ESLint, TypeScript, and whitespace checks passed. Headless Edge measured about 308ms for single-tap navigation. Actual touch input with later gaps of 632–650ms successfully enabled and disabled deep mode without changing scroll coordinates or the URL, under both automatic palettes and with animations enabled. An 850ms interruption expired an incomplete burst without retaining stale taps. Incomplete bursts, an extra sixth tap 600ms later, continuous ten taps, held contacts spanning either deadline, cancellation, and native mouse/keyboard navigation passed. No JavaScript errors were observed.
+
+Evidence: `.lemonade/verify-logo-navigation.cjs` and `.lemonade/logo-navigation-verification.json`.
+
 ## Faster mobile logo response — 30 November 2026
 
-The single-tap wait and rapid-tap gap are now 300ms, replacing the 700ms timing below. Five rapid taps still toggle the persisted deep mode in place. Compatibility-click suppression has its own 1000ms grace so delayed mobile clicks cannot escape after the shorter gesture window closes; this does not delay normal navigation.
+Historical timing; the continuation window is superseded by the update above. At this stage, both the single-tap wait and rapid-tap gap were 300ms. Five rapid taps toggled the persisted deep mode in place. Compatibility-click suppression has its own 1000ms grace so delayed mobile clicks cannot escape after the shorter gesture window closes; this does not delay normal navigation.
 
 The production build, ESLint, TypeScript, and whitespace checks passed. Headless Edge measured 301.5ms from touch release to the single-tap link activation. The full navigation suite verified unchanged scroll coordinates and URL after each tap and after the quiet period, under light/dark preferences and with animations enabled. Incomplete bursts, extra taps, interrupted gestures, and native mouse/keyboard navigation passed. Synthetic legacy clicks delayed by 400ms and 550ms remained suppressed, while later real mouse navigation worked. No JavaScript errors were observed.
 

@@ -6,7 +6,8 @@ import { applyDeepMode, deepModeStorageKey } from "@/lib/color-mode";
 const sequence = ["KeyD", "KeyE", "KeyE", "KeyP"];
 const maximumKeyGap = 3000;
 const requiredLogoTaps = 5;
-const maximumTapGap = 300;
+const initialTapGap = 300;
+const continuationTapGap = 700;
 const compatibilityClickGrace = 1000;
 const maximumTapDuration = 500;
 const maximumTapMovement = 12;
@@ -62,6 +63,8 @@ export function DeepModeEasterEgg() {
             resetSequence();
             resetLogoTaps();
         };
+
+        const currentTapGap = () => allowSingleTapNavigation ? initialTapGap : continuationTapGap;
 
         const toggleTheme = () => {
             const enabled = root.dataset.colorMode !== "deep";
@@ -140,7 +143,7 @@ export function DeepModeEasterEgg() {
             resetSequence();
             const now = performance.now();
             // A new contact cancels navigation before its eventual pointerup.
-            if (now - lastTapAt > maximumTapGap) resetLogoTaps();
+            if (now - lastTapAt > currentTapGap()) resetLogoTaps();
             else clearTapTimer();
             touchClick = { logo, expiresAt: now + maximumTapDuration + compatibilityClickGrace };
             logoTouch = {
@@ -193,7 +196,7 @@ export function DeepModeEasterEgg() {
                         replayingLogoClick = false;
                     }
                 }
-            }, maximumTapGap);
+            }, currentTapGap());
         };
 
         const handleLogoClick = (event: MouseEvent) => {
