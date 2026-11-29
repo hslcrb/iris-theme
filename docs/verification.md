@@ -1,0 +1,37 @@
+# Verification
+
+Verified on 29 November 2026, Asia/Seoul, against the production Next.js export.
+
+## Build
+
+- `npm run build`: passed; `/`, `/404`, `/robots.txt`, and `/sitemap.xml` exported.
+- `npm run lint`: passed.
+- `npm run typecheck`: passed.
+- TypeScript 6 is used because the installed ESLint integration does not support TypeScript 7.
+
+## Browser checks
+
+Automated interaction and screenshot inspection used local headless Microsoft Edge through Playwright. The in-app browser connection timed out, so no successful in-app preview is claimed.
+
+- Desktop 1440 × 1000, tablet 768 × 1024, mobile 390 × 844: no page-level horizontal overflow.
+- Desktop 1280 × 600: no horizontal overflow after the short-viewport gallery adjustment.
+- No JavaScript page errors or missing loaded images.
+- Chapter index opens; Escape closes it and returns focus to its trigger.
+- About anchor navigates to the correct fragment and settles below the fixed navigation.
+- Pinned gallery entry from the index begins at 01 / 03; Next moves to 02 / 03.
+- Gallery heading and controls clear the fixed site navigation.
+- Pause Motion restores native gallery scrolling.
+- A dispatched mobile touch swipe advances the gallery by 390px to 02 / 03.
+- Reduced-motion mode has visible headings and a native scroll gallery.
+- With JavaScript disabled at 320px, the main heading remains visible and no page-level horizontal overflow occurs.
+- IDs are unique; project and portal controls use actual public destinations.
+
+Screenshots and machine-readable reports are retained locally under `.lemonade/` and excluded from the public repository. Checks cover the interactions above; they are not a full assistive-technology or cross-browser certification.
+
+## Visual and content constraints
+
+The page uses black and white surfaces, with color confined to photography and the brief RGB artwork accent. Source inspection found no hover, shadow, visible border, or text-stroke rules. Authored site copy is English. Korean-language project screenshots were researched but excluded from the published assets. Original art and source photographs are documented in `public/images/SOURCES.md`; factual content sources are in `docs/content-sources.md`.
+
+## Production
+
+`https://iristheme.rhee.life/` returned HTTP 200. A fresh live-browser check verified the title, loaded hero image, no JavaScript page errors, and no horizontal overflow at 1440px. Sixteen live JavaScript, CSS, and image assets matched the final build hashes; missing routes returned 404. The deployment record is in `docs/deployment.md`.

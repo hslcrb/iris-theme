@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.wrangler/
+.cloudflare/
+.env*
+!.env.example
+*.tsbuildinfo
+.lemonade/
+lemonade-skills-main/
+artifacts/
+*.log
+.npmrc
