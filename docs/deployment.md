@@ -5,11 +5,15 @@
 - Production: https://iristheme.rhee.life
 - Workers preview: https://iris-theme.dlghtp581.workers.dev
 - Worker: `iris-theme`
-- Deployment ID: `eed22a47b1ce4ed297dfa560b7958f11`
-- Released: November 29, 2026 (Asia/Seoul)
+- Deployment ID: `865a4bb81e234832a709ba26961fc395`
+- Released: November 30, 2026 (Asia/Seoul)
+- Application source: [360c844](https://github.com/hslcrb/iris-theme/commit/360c84433d0812dac209464210ef83461438dd49)
 
-The initial release used the authenticated Cloudflare connector and the direct
-assets upload API. It contains 47 files (2,728,638 bytes). Both HTTPS origins
+This release follows the browser's light or dark appearance automatically,
+including changes while the page is open. It has no manual theme toggle.
+
+The release used the authenticated Cloudflare connector and the direct
+assets upload API. It contains 47 files (2,732,905 bytes). Both HTTPS origins
 returned 200, all 16 checked JavaScript, CSS, and image files matched the built
 file hashes, and an unknown route returned 404. HTTP also serves the site.
 Temporary upload and completion token files were removed after deployment.
