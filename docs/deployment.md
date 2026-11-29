@@ -5,9 +5,9 @@
 - Production: https://iristheme.rhee.life
 - Workers preview: https://iris-theme.dlghtp581.workers.dev
 - Worker: `iris-theme`
-- Deployment ID: `81e41657081f4ef7aa3dd7657ce55fe0`
+- Deployment ID: `9658569c4edc43608ee51ce52e2f1aa8`
 - Released: November 30, 2026 (Asia/Seoul)
-- Application source: [e6a7be7](https://github.com/hslcrb/iris-theme/commit/e6a7be71189fb25795bcecf47d3c17b1d0c0df10)
+- Application source: [eae7222](https://github.com/hslcrb/iris-theme/commit/eae7222ee17e2552251ca441b25d58f3a77c7244)
 
 This release follows the browser's light or dark appearance automatically,
 including changes while the page is open. Automatic dark mode preserves the
@@ -21,11 +21,12 @@ Thin custom scrollbars apply throughout the page and scrollable panels. There is
 no visible theme control.
 
 Five rapid logo taps now toggle deep mode in place without changing the scroll
-position or URL. A single touch tap waits 700 ms before normal logo navigation;
+position or URL. A single touch tap waits 300 ms before normal logo navigation;
 two to four taps do nothing. A new touch or an interrupted gesture cancels the
 pending navigation. Mouse and keyboard activation remain immediate.
-Delayed compatibility clicks generated after touch remain suppressed throughout
-their guard interval, preventing a completed gesture from navigating afterward.
+The rapid-tap window is also 300 ms. Delayed compatibility clicks generated after
+touch retain a separate 1,000 ms guard, preventing a completed gesture from
+navigating afterward.
 
 The release used the authenticated Cloudflare connector and the direct
 assets upload API. It contains 48 files (2,757,255 bytes). Both HTTPS origins
