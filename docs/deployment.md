@@ -5,18 +5,20 @@
 - Production: https://iristheme.rhee.life
 - Workers preview: https://iris-theme.dlghtp581.workers.dev
 - Worker: `iris-theme`
-- Deployment ID: `fc02aad0349548bb90212e57a2ad6c89`
+- Deployment ID: `9d418e77519647e19018f3032a3f5361`
 - Released: November 30, 2026 (Asia/Seoul)
-- Application source: [698100a](https://github.com/hslcrb/iris-theme/commit/698100a1fa396dac1f9c564b45b3ecd10478dc88)
+- Application source: [05245e6](https://github.com/hslcrb/iris-theme/commit/05245e6bdda4df924acbb684167b0b31c9a64ed0)
 
 This release follows the browser's light or dark appearance automatically,
-including changes while the page is open. In dark mode, every section, panel,
-and dialog uses a dark background with readable light text. Focus, selection,
-and wipe effects also stay dark. It has no manual theme toggle.
+including changes while the page is open. Automatic dark mode preserves the
+alternating, inverted section treatment. The hidden `Alt+DEEP` shortcut toggles
+a secondary deep mode with dark section, panel, and dialog backgrounds. Text
+selection and animated text wipes retain their contrasting inversion in deep
+mode. There is no visible theme control.
 
 The release used the authenticated Cloudflare connector and the direct
-assets upload API. It contains 47 files (2,733,741 bytes). Both HTTPS origins
-returned 200, all 16 checked JavaScript, CSS, and image files matched the built
+assets upload API. It contains 48 files (2,750,754 bytes). Both HTTPS origins
+returned 200, all 17 checked JavaScript, CSS, and image files matched the built
 file hashes, and an unknown route returned 404. HTTP also serves the site.
 Temporary upload and completion token files were removed after deployment.
 
