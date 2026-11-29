@@ -1,5 +1,13 @@
 # Verification
 
+## Mobile logo Easter egg — 30 November 2026
+
+Five quick taps on the existing iris wordmark now toggle the same persisted deep mode as Alt + D E E P. The gesture counts completed primary touch taps with gaps of at most 700ms. It preserves the logo's normal back-to-beginning link, adds no visible control, and shares the existing storage, browser-metadata, and automatic-theme restoration behavior. The wordmark uses `touch-action: manipulation` so repeated taps do not invoke double-tap zoom while panning and pinch zoom remain available.
+
+The production build, ESLint, TypeScript, and whitespace checks passed. Headless Edge mobile emulation, Playwright touchscreen input, and CDP touch streams verified: four taps do not activate; the fifth enables deep; reload preserves it; five more taps (including on the logo's child dot) clear the saved override and restore automatic light/dark appearance. One tap from a scrolled section still navigates to the beginning. Slow gaps, touches elsewhere, blur, visibility changes, mouse clicks, keyboard link activation, long presses, drag-away-and-back, cancellation, and multi-touch do not trigger the Easter egg. Touch and keyboard shortcuts can enable or disable each other's state, and touch toggling still works with browser storage blocked. Existing selection/wipe, keyboard, mobile-gallery, and 404 checks also passed. No JavaScript errors were observed. These checks do not substitute for a physical-device Safari test.
+
+Local evidence: `.lemonade/verify-logo-taps.cjs`, `.lemonade/logo-taps-verification.json`, and `.lemonade/deep-verification.json`.
+
 ## Persistent deep mode and custom scrollbars — 30 November 2026
 
 Deep mode now persists in the browser's `iris-color-mode` local-storage entry. Alt + D E E P removes that entry when disabling the mode, restoring the current automatic light/dark scheme. A synchronous head script restores the page palette before the body paints; browser theme-color metadata updates after hydration to avoid duplicate metadata. Open tabs on the same origin synchronize changes. Blocked browser storage leaves the in-page shortcut functional.

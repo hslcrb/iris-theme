@@ -281,7 +281,7 @@ export function IrisExperience() {
                 Skip to the story
             </a>
             <header className="site-header">
-                <a href="#beginning" className="wordmark" aria-label="IRIS, back to beginning">
+                <a href="#beginning" className="wordmark" aria-label="IRIS, back to beginning" data-deep-mode-trigger="logo">
                     iris<span className="wordmark-dot">.</span>
                 </a>
                 <span className="header-caption">THE WORLD OF RHEE</span>
