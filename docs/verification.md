@@ -1,8 +1,20 @@
 # Verification
 
+## Hidden second black mode — 30 November 2026
+
+This supersedes the fully dark automatic palette below. Automatic appearance again uses the original light edition and its inverse black edition. Holding Alt and typing D E E P toggles a separate deep edition; repeating the sequence returns to the current browser preference, and reloading clears the override. There is no visible theme control or stored preference.
+
+The production build, ESLint, TypeScript, and whitespace checks passed. Headless Edge through Playwright verified actual keyboard events for activation and return, including inside the chapter dialog. Ordinary typing, releasing Alt midway, wrong keys, held-key repeats, a three-second timeout, blur, visibility changes, text editors, composition, and Ctrl/Meta/AltGraph combinations do not activate the mode. Synthetic Korean-layout event characters with the same physical key codes also activate it; this is not a native IME certification.
+
+All section, project, About, and dialog surfaces resolve to black or `#080808` in deep mode. Browser theme-color metadata becomes black and restores correctly. Automatic preference changes preserve scroll position; deep stays active until explicitly toggled off. Automatic inverse dark rendering also works with JavaScript disabled. The built-in 404 honors deep mode.
+
+Actual mouse drag selection and screenshot inspection confirmed white selection with black letters on dark paragraphs. Completed white text wipes invert to black selection with white letters, preserving the existing difference-blend effect. Wipes were inspected at 0%, 50%, and 100%; dialog keyboard focus remains visible. At 390px there is no horizontal overflow, the native gallery still advances, and no theme controls appear. No JavaScript page errors were observed.
+
+Local evidence: `.lemonade/verify-deep.cjs`, `.lemonade/deep-verification.json`, and `.lemonade/deep-*.png`. These checks do not certify every browser or operating-system shortcut configuration.
+
 ## Fully dark backgrounds — 30 November 2026
 
-This replaces the inverse dark palette described below. In OS dark mode, the page uses `#000`, section/panel/dialog surfaces use `#080808`, and focus/selection/text-wipe fills use `#242424`. Text remains light; the About flower keeps its original dark backdrop.
+Historical release, superseded by the hidden second black mode above. At this stage, OS dark mode used `#000`, section/panel/dialog surfaces used `#080808`, and focus/selection/text-wipe fills used `#242424`. Text remained light and the About flower kept its original dark backdrop.
 
 The production build, ESLint, and TypeScript checks passed. A browser check inspected every section and all project, About, and dialog surfaces and found only dark backgrounds. Dialog backdrops, keyboard focus, text selection, and wipe fills at 0%, 50%, and 100% were also verified dark. Screenshots confirmed legible light text. Desktop and 390px mobile checks found no JavaScript errors or horizontal overflow, and the mobile gallery still advances correctly. Live OS appearance changes preserve scroll position, the original light palette still renders correctly, and JavaScript-disabled dark rendering works. No theme controls were added.
 

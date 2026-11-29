@@ -4,7 +4,9 @@ A personal universe, in bloom. An English-language art portal for **Rhee Creativ
 
 Black and white typography, an animated sculptural iris, scroll-controlled text wipes, a color interlude, a horizontal photographic essay, selected projects, writing, and doors to the wider personal site. The interface has no borders, shadows, emoji, or text-hover effects.
 
-The browser's `prefers-color-scheme` setting selects the original light edition or a fully dark edition automatically, including live OS appearance changes. There is no theme switch, saved preference, or JavaScript theme initialization. In dark mode, every section, project panel, dialog, focus background, and text wipe stays black or charcoal with light text; no inverse white panels appear. Flowers retain dark backdrops, and color photography keeps its original color and contrast. Browser chrome uses matching light/dark theme metadata.
+The browser's `prefers-color-scheme` setting selects the original light edition or its inverse black edition automatically, including live appearance changes. This automatic behavior works without JavaScript. There is no visible theme switch or saved preference. Color photographs keep their original color and contrast.
+
+A hidden **second black mode** is available while the page has keyboard focus: hold **Alt** and type **D E E P**, then release Alt. Repeat to return to the current browser preference. This deep edition uses black or charcoal for every page, section, project panel, and dialog surface. Text selection and scroll-controlled text wipes retain their contrasting black/white inversion. The override lasts until toggled off or the page reloads; browser chrome follows it as well. Type each letter separately, with no more than three seconds between letters. Text fields, composition, Ctrl/Meta/AltGraph combinations, held-key repeats, and interrupted sequences do not activate it.
 
 ## Run locally
 
@@ -40,7 +42,7 @@ The production build exports to `out/`. It is a real Next.js application with cl
 
 ## Interaction and accessibility
 
-The chapter index is a native dialog with keyboard focus handling and Escape dismissal. Every navigation control has a real destination. Mobile uses native horizontal swipe and explicit gallery controls; desktop uses scroll-driven pinning. The Pause Motion control disables animations and restores the native gallery. `prefers-reduced-motion` also preserves all content without animated reveals. Contrasting background fills indicate focus without outlines; these fills stay charcoal in dark mode.
+The chapter index is a native dialog with keyboard focus handling and Escape dismissal. Every navigation control has a real destination. Mobile uses native horizontal swipe and explicit gallery controls; desktop uses scroll-driven pinning. The Pause Motion control disables animations and restores the native gallery. `prefers-reduced-motion` also preserves all content without animated reveals. Contrasting background fills indicate focus without outlines. Deep mode uses charcoal focus fills on ordinary surfaces and preserves the fixed navigation's difference-blended focus treatment.
 
 ## Publication
 

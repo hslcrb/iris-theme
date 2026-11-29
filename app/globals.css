@@ -4,6 +4,10 @@
     --ink: #000;
     --panel-background: #000;
     --panel-foreground: #fff;
+    --selection-background: #000;
+    --selection-foreground: #fff;
+    --panel-selection-background: #fff;
+    --panel-selection-foreground: #000;
     --focus-background: #000;
     --focus-foreground: #fff;
     --panel-focus-background: #fff;
@@ -15,6 +19,7 @@
     --wipe-blend: difference;
     --flower-filter: invert(1) grayscale(1);
     --flower-blend: multiply;
+    --study-filter: none;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,20 +27,46 @@
         color-scheme: dark;
         --paper: #000;
         --ink: #fff;
-        --panel-background: #080808;
-        --panel-foreground: #fff;
-        --focus-background: #242424;
-        --focus-foreground: #fff;
-        --panel-focus-background: #242424;
+        --panel-background: #fff;
+        --panel-foreground: #000;
+        --selection-background: #fff;
+        --selection-foreground: #000;
+        --panel-selection-background: #000;
+        --panel-selection-foreground: #fff;
+        --focus-background: #fff;
+        --focus-foreground: #000;
+        --panel-focus-background: #000;
         --panel-focus-foreground: #fff;
-        --fixed-focus-background: #242424;
-        --fixed-focus-foreground: #fff;
-        --wipe-fill: #242424;
-        --wipe-base: #080808;
-        --wipe-blend: normal;
+        --wipe-fill: #000;
+        --wipe-base: #fff;
         --flower-filter: grayscale(1);
         --flower-blend: screen;
+        --study-filter: invert(1);
     }
+}
+
+:root[data-color-mode="deep"] {
+    color-scheme: dark;
+    --paper: #000;
+    --ink: #fff;
+    --panel-background: #080808;
+    --panel-foreground: #fff;
+    --selection-background: #fff;
+    --selection-foreground: #000;
+    --panel-selection-background: #fff;
+    --panel-selection-foreground: #000;
+    --focus-background: #242424;
+    --focus-foreground: #fff;
+    --panel-focus-background: #242424;
+    --panel-focus-foreground: #fff;
+    --fixed-focus-background: #fff;
+    --fixed-focus-foreground: #000;
+    --wipe-fill: #fff;
+    --wipe-base: #080808;
+    --wipe-blend: difference;
+    --flower-filter: grayscale(1);
+    --flower-blend: screen;
+    --study-filter: none;
 }
 
 * {
@@ -47,7 +78,8 @@ html {
     scrollbar-color: var(--ink) var(--paper);
 }
 
-body {
+body,
+:root[data-color-mode="deep"] body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
@@ -56,8 +88,8 @@ body {
 }
 
 ::selection {
-    color: var(--focus-foreground);
-    background: var(--focus-background);
+    color: var(--selection-foreground);
+    background: var(--selection-background);
 }
 
 button,
@@ -413,8 +445,8 @@ section[id] {
 
 .dark-section ::selection,
 .index-dialog ::selection {
-    color: var(--panel-focus-foreground);
-    background: var(--panel-focus-background);
+    color: var(--panel-selection-foreground);
+    background: var(--panel-selection-background);
 }
 
 .section-meta {
@@ -925,6 +957,7 @@ section[id] {
 
 .about-photo img {
     object-fit: cover;
+    filter: var(--study-filter);
 }
 
 .image-caption {
