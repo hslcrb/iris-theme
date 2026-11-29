@@ -1,5 +1,13 @@
 # Verification
 
+## Faster mobile logo response — 30 November 2026
+
+The single-tap wait and rapid-tap gap are now 300ms, replacing the 700ms timing below. Five rapid taps still toggle the persisted deep mode in place. Compatibility-click suppression has its own 1000ms grace so delayed mobile clicks cannot escape after the shorter gesture window closes; this does not delay normal navigation.
+
+The production build, ESLint, TypeScript, and whitespace checks passed. Headless Edge measured 301.5ms from touch release to the single-tap link activation. The full navigation suite verified unchanged scroll coordinates and URL after each tap and after the quiet period, under light/dark preferences and with animations enabled. Incomplete bursts, extra taps, interrupted gestures, and native mouse/keyboard navigation passed. Synthetic legacy clicks delayed by 400ms and 550ms remained suppressed, while later real mouse navigation worked. No JavaScript errors were observed.
+
+Evidence: `.lemonade/logo-navigation-verification.json` and `.lemonade/verify-legacy-logo-clicks.cjs`.
+
 ## In-place mobile theme gesture — 30 November 2026
 
 Touch-generated wordmark clicks are now intercepted while the gesture is classified. An isolated tap follows the original link after 700ms of quiet. A second tap cancels that navigation; incomplete two-to-four-tap bursts do nothing, and five taps toggle deep mode without changing scroll position or the URL. Extra burst taps cannot cause a delayed jump. Mouse clicks and keyboard activation still navigate immediately. Starting another touch cancels the timer before finger-up; interrupted gestures, other interactions, and unmounting clear pending work.

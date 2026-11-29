@@ -6,7 +6,8 @@ import { applyDeepMode, deepModeStorageKey } from "@/lib/color-mode";
 const sequence = ["KeyD", "KeyE", "KeyE", "KeyP"];
 const maximumKeyGap = 3000;
 const requiredLogoTaps = 5;
-const maximumTapGap = 700;
+const maximumTapGap = 300;
+const compatibilityClickGrace = 1000;
 const maximumTapDuration = 500;
 const maximumTapMovement = 12;
 
@@ -141,7 +142,7 @@ export function DeepModeEasterEgg() {
             // A new contact cancels navigation before its eventual pointerup.
             if (now - lastTapAt > maximumTapGap) resetLogoTaps();
             else clearTapTimer();
-            touchClick = { logo, expiresAt: now + maximumTapDuration + maximumTapGap };
+            touchClick = { logo, expiresAt: now + maximumTapDuration + compatibilityClickGrace };
             logoTouch = {
                 id: event.pointerId,
                 x: event.clientX,
@@ -164,7 +165,7 @@ export function DeepModeEasterEgg() {
             if (!touch || event.pointerId !== touch.id) return;
 
             const now = performance.now();
-            touchClick = { logo: touch.logo, expiresAt: now + maximumTapGap };
+            touchClick = { logo: touch.logo, expiresAt: now + compatibilityClickGrace };
             const endedOnLogo = findLogo(document.elementFromPoint(event.clientX, event.clientY)) === touch.logo;
             if (!endedOnLogo || movedTooFar(event, touch) || now - touch.startedAt > maximumTapDuration) {
                 resetLogoTaps();
