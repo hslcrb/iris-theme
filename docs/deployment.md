@@ -5,16 +5,18 @@
 - Production: https://iristheme.rhee.life
 - Workers preview: https://iris-theme.dlghtp581.workers.dev
 - Worker: `iris-theme`
-- Deployment ID: `3df2b26dcc8c407788388b2d1c331bcb`
-- Released: November 30, 2026 (Asia/Seoul)
-- Application source: [e4b5b8f](https://github.com/hslcrb/iris-theme/commit/e4b5b8ffa1ce52927e292ab0786bcc409f31d2c7)
+- Deployment ID: `436d90ef-710a-4c68-ae87-543485dbccb0`
+- Worker version: `7565825e-a1a2-493e-8624-b1b5b824ff02` (100% traffic)
+- Released: November 30, 2026, 11:42:22 Asia/Seoul (`2026-11-30T02:42:22.141581Z`)
+- Application source: [f2a199d](https://github.com/hslcrb/iris-theme/commit/f2a199de71bd0991e0c086f00a8e34fdfffe9e50)
 
-The release adds `/portfolio-shows/`, an English, three-minute presentation of
-the current Sejong Center renovation and the Hetras product-detail redesign.
-Each project has three Why, three How, and three What claims, with timed
-speaker notes and source evidence at `/portfolio-shows/transcript/`. The
-export normalizes Windows-generated RSC segment filenames so both routes also
-work through client navigation.
+The release adds `/development/`, a complete reading edition of the canonical
+development journal, with entry points on the main portal. It includes both
+evidence images, working contents links, automatic appearance and the existing
+persistent Deep mode. The three-minute presentation at `/portfolio-shows/`
+and its reading edition at `/portfolio-shows/transcript/` remain available.
+The export normalizes four Windows-generated nested RSC segment filenames
+for client navigation.
 
 This release follows the browser's light or dark appearance automatically,
 including changes while the page is open. Automatic dark mode preserves the
@@ -39,10 +41,12 @@ after touch retain a separate 1,000 ms guard, preventing a completed gesture fro
 navigating afterward.
 
 The release used the authenticated Cloudflare connector and the direct
-assets upload API. It contains 84 files (4,698,212 bytes). Both HTTPS origins
-returned 200 for the landing page, presentation, transcript, and both route
-segment payloads. All 39 checked JavaScript, CSS, and image files on each origin
-matched the built file hashes, and an unknown route returned 404. HTTP also serves the site.
+assets upload API. It contains 93 files (5,771,982 bytes). Both HTTPS origins
+returned 200 with matching build hashes for the landing page, journal,
+presentation, transcript, and five page payloads (four corrected nested payloads
+plus the root payload). All 58 checked JavaScript, CSS, image and font assets
+on each origin matched the frozen export, including both journal PNGs.
+An unknown route returned 404 on both origins.
 Temporary upload and completion token files were removed after deployment.
 
 The public source repository is https://github.com/hslcrb/iris-theme.
