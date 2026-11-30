@@ -8,7 +8,7 @@ The browser's `prefers-color-scheme` setting selects the original light edition 
 
 A hidden **second black mode** is available while the page has keyboard focus: hold **Alt** and type **D E E P**, then release Alt. It is saved in local browser storage and restored before the first body paint, so it survives reloads and return visits. Repeat the shortcut to remove the saved override and return to the current browser preference; open tabs on the same origin follow the change. This deep edition uses black or charcoal for every page, section, project panel, and dialog surface. Text selection and scroll-controlled text wipes retain their contrasting black/white inversion, and browser chrome follows the mode. Type each letter separately, with no more than three seconds between letters. Text fields, composition, Ctrl/Meta/AltGraph combinations, held-key repeats, and interrupted sequences do not activate it. If the browser blocks local storage, the shortcut still works for the current page.
 
-On touch devices, **tap the existing iris logo five times** to toggle the same saved mode at the current scroll position, without changing the URL. Start with two quick taps within 300ms; subsequent taps may be up to 700ms apart. Five more taps remove the override and restore automatic appearance. A single tap still waits 300ms, then follows the original back-to-beginning link. Further taps cancel that navigation: an incomplete two-to-four-tap burst does nothing, and extra taps after a completed gesture cannot cause a delayed jump. The longer window lasts until the burst ends or is interrupted. Mouse clicks and keyboard link activation still navigate immediately. Long presses, drags, multi-touch gestures, and interrupted sequences cancel pending touch actions. No extra control is shown; panning and pinch zoom remain available.
+On touch devices, **tap the existing iris logo five times** to toggle the same saved mode at the current scroll position, without changing the URL. Start with two quick taps within 300ms; subsequent taps may be up to 700ms apart. Five more taps remove the override and restore automatic appearance. A single tap still waits 300ms, then follows the logo's destination: the beginning on the portal, or home from the journal. Further taps cancel that navigation: an incomplete two-to-four-tap burst does nothing, and extra taps after a completed gesture cannot cause a delayed jump. The longer window lasts until the burst ends or is interrupted. Mouse clicks and keyboard link activation still navigate immediately. Long presses, drags, multi-touch gestures, and interrupted sequences cancel pending touch actions. No extra control is shown; panning and pinch zoom remain available.
 
 The initial second tap acknowledges the gesture with a brief 240ms inward pulse of the iris lettering; the link's touch area stays fixed. Reduced Motion and Pause Motion use a brief static dim instead. This acknowledgment does not change the theme: only the fifth tap does. No button, hint text, border, shadow, or hover effect is added.
 
@@ -50,7 +50,7 @@ The production build exports to `out/`. It is a real Next.js application with cl
 - Edit projects and chapter labels in `lib/content.ts`.
 - Edit the editorial composition in `components/iris-experience.tsx`.
 - The visible prose is English. Reflective statements are original editorial copy based on the owner's brief; factual claims use the public personal site and project repositories.
-- The journal links to the actual blog. No posts or excerpts have been invented.
+- The writing section links to the actual blog and to the [complete development journal](https://iristheme.rhee.life/development/). No blog posts or excerpts have been invented.
 - [Image provenance and licenses](public/images/SOURCES.md): one Magnific-generated iris and four Unsplash photographs, locally optimized as WebP.
 - The supplied `lemonade-skills-main/` reference archive is included in Git. It informed implementation and remains outside the website runtime and deployed export.
 
@@ -67,6 +67,12 @@ python -B lemonade-skills-main/lemonade-skills-main/scripts/verify_sources.py --
 ```
 
 `.lemonade/` is a separate, ignored directory containing local browser reports and private research work. It is not the skill package. Build output, dependencies, environment files, and raw research remain outside the public source.
+
+## Development journal
+
+The full record is readable at [`/development/`](https://iristheme.rhee.life/development/) and linked from the main page's writing section and chapter index. Edit `docs/portfolio-development-log.md`; the build renders that entire Markdown file into the server page, including its original fragments, evidence images, inline code, links and commit table. Repository-relative source links resolve against `docs/` and open their GitHub file. Build preparation copies the two canonical screenshots from `docs/images/development/` into the generated public image directory.
+
+The reader uses normal document scrolling, native contents links and a collapsible contents list. Its appearance comes from the same automatic and persistent Deep-mode tokens as the portal; the logo retains the hidden five-tap gesture. No separate theme state or visible switch is introduced. The Markdown parser runs during the build and is not sent to the browser. Run `npm run test:journal` for source structure, link resolution, fragment uniqueness and raw-HTML guard checks.
 
 ## Interaction and accessibility
 

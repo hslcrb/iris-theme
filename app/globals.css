@@ -398,6 +398,13 @@ section[id] {
     margin-left: 20px;
 }
 
+.index-content nav .index-journal {
+    margin-top: 12px;
+    font-size: clamp(18px, 2vw, 26px);
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+}
+
 .cover {
     position: relative;
     display: flex;
@@ -1134,6 +1141,21 @@ section[id] {
 .writing-note .text-link {
     display: flex;
     justify-content: space-between;
+}
+
+.writing-development {
+    max-width: 28rem;
+    margin-bottom: 24px;
+}
+
+.writing-note .text-link.development-link {
+    font-size: clamp(17px, 1.8vw, 24px);
+    letter-spacing: -0.03em;
+}
+
+.writing-development p {
+    max-width: 30ch;
+    margin-bottom: 0;
 }
 
 .archive-link {

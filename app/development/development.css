@@ -1,0 +1,315 @@
+.journal-page {
+    --journal-gutter: clamp(22px, 4.6vw, 88px);
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.journal-skip {
+    position: fixed;
+    top: 12px;
+    left: var(--journal-gutter);
+    z-index: 100;
+    padding: 16px;
+    transform: translateY(-160%);
+}
+
+.journal-skip:focus-visible {
+    transform: translateY(0);
+}
+
+.journal-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 90px;
+    padding: 18px var(--journal-gutter);
+    background: var(--paper);
+}
+
+.journal-header .wordmark {
+    flex-shrink: 0;
+    color: var(--ink);
+}
+
+.journal-header nav,
+.journal-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 30px;
+    align-items: center;
+    font-size: 12px;
+}
+
+.journal-header nav a,
+.journal-footer nav a {
+    padding-block: 8px;
+}
+
+.journal-layout {
+    display: grid;
+    grid-template-columns: minmax(180px, 240px) minmax(0, 760px);
+    justify-content: space-between;
+    align-items: start;
+    gap: clamp(36px, 7vw, 120px);
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: 80px var(--journal-gutter) 140px;
+}
+
+.journal-sidebar {
+    position: sticky;
+    top: 130px;
+    max-height: calc(100svh - 155px);
+    overflow-y: auto;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+.journal-eyebrow {
+    margin-bottom: 40px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+}
+
+.journal-contents summary {
+    width: fit-content;
+    padding: 8px 4px 8px 0;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.journal-contents ol {
+    display: grid;
+    gap: 18px;
+    margin: 24px 0 36px;
+    padding: 0;
+    list-style: none;
+}
+
+.journal-contents a {
+    display: block;
+    padding-block: 3px;
+}
+
+.journal-source {
+    display: inline-block;
+    padding-block: 8px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.journal-prose {
+    min-width: 0;
+    font-size: 17px;
+    line-height: 1.95;
+    overflow-wrap: anywhere;
+}
+
+.journal-prose,
+.journal-prose :is(h1, h2, h3, h4),
+.journal-anchor {
+    scroll-margin-top: 126px;
+}
+
+.journal-prose:focus,
+.journal-prose :is(h1, h2, h3, h4):focus,
+.journal-anchor:focus {
+    outline: none;
+}
+
+.journal-prose h1 {
+    max-width: 12ch;
+    margin: -14px 0 56px;
+    font-family: var(--font-serif), Georgia, serif;
+    font-size: clamp(64px, 6.5vw, 104px);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+
+.journal-prose h2 {
+    margin: 100px 0 42px;
+    font-family: var(--font-serif), Georgia, serif;
+    font-size: clamp(40px, 4vw, 62px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+.journal-prose h3 {
+    margin: 56px 0 24px;
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
+}
+
+.journal-prose p {
+    margin-bottom: 24px;
+}
+
+.journal-prose ul,
+.journal-prose ol {
+    margin-block: 28px;
+    padding-left: 24px;
+}
+
+.journal-prose li {
+    margin-block: 10px;
+    padding-left: 5px;
+}
+
+.journal-prose a[href] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.journal-prose code {
+    padding: 0.12em 0.25em;
+    background: color-mix(in srgb, var(--ink) 7%, var(--paper));
+    font-size: 0.84em;
+}
+
+.journal-prose img {
+    width: 100%;
+    margin-block: 40px;
+}
+
+.journal-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    margin-block: 32px;
+}
+
+.journal-table-scroll:focus-visible,
+.journal-contents summary:focus-visible {
+    outline: none;
+    background: var(--focus-background);
+    color: var(--focus-foreground);
+}
+
+.journal-prose table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.journal-prose th,
+.journal-prose td {
+    padding: 14px 16px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.journal-prose th {
+    font-weight: 600;
+}
+
+.journal-prose tbody tr:nth-child(odd) {
+    background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.journal-prose td:nth-child(2) {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.journal-footer {
+    padding: 80px var(--journal-gutter);
+    background: var(--panel-background);
+    color: var(--panel-foreground);
+}
+
+.journal-footer p {
+    margin-bottom: 40px;
+    font-family: var(--font-serif), Georgia, serif;
+    font-size: clamp(48px, 7vw, 100px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.journal-footer ::selection {
+    background: var(--panel-selection-background);
+    color: var(--panel-selection-foreground);
+}
+
+.journal-footer a:focus-visible {
+    background: var(--panel-focus-background);
+    color: var(--panel-focus-foreground);
+}
+
+@media (max-width: 850px) {
+    .journal-layout {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 800px;
+        padding-top: 40px;
+        gap: 56px;
+    }
+
+    .journal-sidebar {
+        position: static;
+        max-height: none;
+    }
+
+    .journal-eyebrow {
+        margin-bottom: 16px;
+    }
+
+    .journal-contents ol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 24px;
+        margin-block: 20px;
+    }
+
+    .journal-source {
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 460px) {
+    .journal-header {
+        min-height: 80px;
+        gap: 16px;
+    }
+
+    .journal-header nav {
+        gap: 12px;
+        font-size: 10px;
+    }
+
+    .journal-layout {
+        padding-bottom: 80px;
+    }
+
+    .journal-contents ol {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .journal-prose {
+        font-size: 16px;
+        line-height: 1.9;
+    }
+
+    .journal-prose h1 {
+        font-size: clamp(54px, 15vw, 69px);
+        margin-bottom: 38px;
+    }
+
+    .journal-prose h2 {
+        margin-top: 72px;
+    }
+
+    .journal-prose h3 {
+        font-size: 21px;
+    }
+}

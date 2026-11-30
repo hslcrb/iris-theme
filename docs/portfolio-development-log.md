@@ -1,6 +1,6 @@
 # IRIS development journal
 
-This is the development record of IRIS from the original portal request on 29 November 2026 through the theme and gesture revisions, the three-minute portfolio presentation, the source investigation, deployment, and publication of the supplied Lemonade package on 30 November. Dates and commit times use Asia/Seoul.
+This is the development record of IRIS from the original portal request on 29 November 2026 through the theme and gesture revisions, the three-minute portfolio presentation, the source investigation, deployment, publication of the supplied Lemonade package, and the on-site journal reader on 30 November. Dates and commit times use Asia/Seoul.
 
 The journal was expanded retrospectively on 30 November at the owner's request. It is grounded in the conversation requirements, committed implementations, dated release notes, source documents, and retained browser reports. Where an older report was overwritten by a later test, that distinction is stated. A commit timestamp identifies when a change was recorded; it does not establish the minute at which every preceding experiment happened. Missing experiments, measurements, and failure captures have not been reconstructed as though they were observed.
 
@@ -10,6 +10,7 @@ The original short Portfolio Shows log has been replaced by this continuous acco
 - [Part II — automatic appearance, Deep mode, and mobile gestures](#themes-and-gestures)
 - [Part III — Portfolio Shows, evidence, and deployment](#portfolio-shows)
 - [Part IV — publishing Lemonade and expanding this journal](#lemonade-publication)
+- [Part V — bringing the journal onto the site](#journal-reader)
 - [Recorded commit sequence](#recorded-commit-sequence)
 
 <a id="original-portal"></a>
@@ -366,9 +367,63 @@ Two existing public-site captures were copied into `docs/images/development/` to
 
 The final publication change consists of documentation, its two evidence images, Git preservation settings, and the supplied skill package. The running application remains the already verified release from e4b5b8f. No new application behavior is claimed by this documentation update. The checks for this update concern source preservation, staged contents, document links, whitespace in authored files, and the final repository push. Future code changes can use the same journal as an append-only account of the next decision and its evidence, rather than erasing the earlier iterations.
 
+<a id="journal-reader"></a>
+
+## Part V — bringing the journal onto the site
+
+### 30 November 2026 — keeping the entire record within reach
+
+After the long journal and supplied Lemonade archive had been pushed, the owner asked for the journal to be readable directly on the IRIS website. The request was specific: put the full text on a page, connect it from the main portal, carry over automatic appearance and the second black mode, and deploy it. A short release announcement or a set of excerpts would not meet that request. The repository document already held the account; the new work was to give that account a place in the website.
+
+The route became `/development/`. It has its own metadata and canonical URL and is listed in the sitemap. The main writing section now offers “Development journal” alongside the existing blog destination. The blog link was relabeled “READ THE BLOG” so the two destinations can be distinguished. Its original URL was preserved. A second, unnumbered journal entry was placed in the chapter index. It closes the existing dialog as navigation begins. The numbered chapter data was not changed, since the journal is a separate page rather than another scroll chapter in the main composition.
+
+There was no reason to force the long account into the presentation's slide system. The earlier fullPage requirement applies to Portfolio Shows, where each arrow advances an argument and eventually a scene. A reader needs to follow paragraphs, select text, use browser search, and return to a source. The journal therefore uses ordinary document scrolling. The original landing page retains its GSAP composition, the presentation retains fullPage.js, and the journal has a continuous reading column.
+
+### 30 November 2026 — one source for the repository and the reader
+
+The page reads [this Markdown file](portfolio-development-log.md) during the Next.js build. It does not hold a second edited version in a React string or a separately maintained content array. A future paragraph added to the source therefore becomes part of the next exported reader. The server component emits the complete article in HTML, which also makes it available when JavaScript is disabled. The browser receives the document and the shared site behavior; it does not receive a Markdown parser to reconstruct the article after loading.
+
+Marked 18.3.0 was installed as an exact dependency with its lockfile record. An isolated parser instance handles GitHub-style tables, headings, lists, emphasis, inline code, links and images. The renderer assigns stable, readable heading fragments and avoids duplicate IDs. It also preserves the four explicit part anchors already published in the original Markdown. The new fifth part receives its own anchor. The document's existing internal contents list remains in the article, while a separate navigation list is derived from the second-level headings. Both are ordinary links with fragment destinations.
+
+The journal is repository-owned content. Its only required raw HTML is the set of empty anchor elements. The renderer accepts those anchor tags and rejects unsupported raw HTML during the build. This is a deliberately narrow contract for this document, not a claim that arbitrary external Markdown has been sanitized for a general publishing service. The first parser check revealed that Marked delivers an anchor's opening and closing tags as separate inline tokens. The initial implementation expected the complete anchor as one token and rejected the actual source. The handler was corrected to accept the supported opening tag and its closing tag, then the complete source rendered successfully. Unsupported tags and event-bearing anchors still fail the regression checks.
+
+Repository-relative links required their own treatment. Inside a Markdown file under `docs/`, `content-sources.md` refers to another document in that directory, while `../lib/content.ts` refers to application source. Leaving those URLs unchanged in the web article would send a reader to nonexistent paths under `/development/`. The renderer resolves them against the original `docs/` location and produces GitHub file URLs. Fragment-only links remain local to the article. Existing external links retain their destinations.
+
+The two screenshots also needed published asset URLs. Their canonical files remain in `docs/images/development/`. Preparation before development and production builds copies those files into a generated public image directory, which is ignored by Git because it can be reproduced from the tracked sources. The exported article points to `/images/development/initial-portal.png` and `/images/development/portfolio-introduction.png`. The images keep their original alternative text and aspect ratios. They are the same evidence images already included in the journal, not new illustrations of past results.
+
+### 30 November 2026 — arranging a long document for reading
+
+The desktop layout gives the text a bounded column and puts the contents beside it. The serif title and part headings keep a connection to the main portal's typography, while the body uses the existing sans-serif face. Paragraph spacing and line height carry the reading rhythm. The design does not add card borders, decorative shadows, or text-hover movement. Source links have persistent underlines so their purpose remains visible without a hover effect.
+
+The header stays available while reading. It contains the iris wordmark, a presentation link, and a return to the top of the article. A skip link lets keyboard users move directly to the journal. The contents use native `details` and `summary`, with a real navigation list inside. The list starts open and can be collapsed without JavaScript. On narrower screens it moves above the article and returns to normal document flow. Heading and original-anchor scroll margins account for the sticky header so linked sections can land below it.
+
+The commit sequence remains a table. On a small screen it may be wider than the reading column, so only its wrapper scrolls horizontally. That wrapper is keyboard reachable and named as a record table. Long repository paths and inline code wrap within the prose rather than widening the whole page. The journal's footer offers routes back to the portal and the presentation, plus another top link. It uses the same opposite-surface tokens as other areas of the site.
+
+The same Lemonade code and markup contract used elsewhere informed this implementation: scoped styles within the existing foundation, native controls, stable fragments, meaningful headings, visible keyboard focus, and checks against actual rendered content. The supplied package remains in the repository as a reference archive. None of its archived installer instructions or agent configurations became part of the deployed reader.
+
+### 30 November 2026 — sharing appearance and the hidden gesture
+
+The reader uses the root layout's existing color-mode bootstrap and `DeepModeEasterEgg` component. No second storage key, page-specific preference, or visible theme switch was introduced. In automatic light appearance the reading surface is white with black text. In automatic dark appearance it is black with white text, while the footer follows the existing opposite-surface treatment. In Deep mode the reading surface stays black and the footer uses the shared near-black panel color. The source screenshots retain their own captured content in every mode.
+
+The wordmark is connected to the same delegated logo gesture as the main page. A normal activation returns home. A completed touch sequence uses the established timing: the first two taps must be within 300 milliseconds, and subsequent taps may be separated by up to 700 milliseconds. The brief response after the second tap comes from the existing wordmark animation. Only the fifth tap changes the theme, and that gesture must preserve the reader's current scroll position and fragment. The persistent override continues to use `iris-color-mode`; clearing it returns to the browser's automatic appearance.
+
+Text selection also comes from the existing tokens. Ordinary article text uses the global selection pair, while the footer uses the panel selection pair. The shared thin scrollbar rules apply to the document, the contents area when it needs to scroll, and the table wrapper. These choices keep the new page attached to the behavior already developed and corrected in Part II, rather than creating another mode with a similar name and different rules.
+
+### 30 November 2026 — checking the source before release
+
+The first complete reader build passed linting and TypeScript checks and exported the new route with the existing portal, presentation and transcript. The postbuild step normalized four Windows static-segment filenames, including the new route's payload. The three new journal tests checked the actual canonical file's headings, anchors, image references and table rows; checked source-relative URL resolution and rejected unsupported URL schemes; and exercised duplicate headings beside an existing fragment and rejection of unsupported raw HTML. The six existing presentation and static-segment tests also passed.
+
+An independent source review ran the renderer against the original journal snapshot before this reader chapter was appended. That snapshot contained 39 headings, five second-level contents entries, four explicit part anchors and two screenshots. Its generated heading IDs were unique, its fragment links resolved, and its article heading matched the accessible label. These counts describe that snapshot, not a permanent restriction on the journal. The tests derive their expectations from the current source so this ongoing account can grow without changing a hardcoded list of paragraphs.
+
+The initial browser run compared every text block against a frozen copy of the journal before this new part was appended. All 257 blocks matched in order at desktop width, at 320 pixels, and with JavaScript disabled. The comparison also covered 57 article links, 104 inline-code literals, 24 commit-table rows and the two source images. Contents links moved keyboard focus to their targets below the sticky header. The table scrolled within its own region instead of widening the page.
+
+The same run checked automatic light and dark appearance, stored Deep mode, contrasting selection, reload restoration and an in-page toggle with storage blocked. Native touch sequences exercised the 300/700-millisecond timing and preserved the current position while enabling and disabling Deep mode; an isolated tap followed the logo's home destination. Client navigation covered both main-page entry links, entry into the presentation, exit 100 milliseconds into a presentation transition, restored document scrolling, and a subsequent single-instance presentation remount. No page errors or failed local requests were recorded in that run. The final source check must compare the later expanded document again, because these initial block and row counts intentionally describe the earlier snapshot.
+
+The browser verification and release evidence for this page are recorded in [the verification notes](verification.md) and [the deployment record](deployment.md). Those records distinguish local interaction checks from the subsequent production upload and HTTP checks. The repository document and the live reader continue to share this source; recording a new implementation should extend the account rather than replace the preceding decisions with a shorter retrospective.
+
 ## Recorded commit sequence
 
-These are the repository records available before this journal-and-archive publication commit. Deployment-note commits record releases; they are kept separate from the application changes they describe.
+These are the repository records available before the on-site journal reader commit. Deployment-note commits record releases; they are kept separate from the application changes they describe.
 
 | Commit | Recorded time (Asia/Seoul) | Change |
 | --- | --- | --- |
@@ -396,3 +451,4 @@ These are the repository records available before this journal-and-archive publi
 | [e4b5b8f](https://github.com/hslcrb/iris-theme/commit/e4b5b8f) | 2026-11-30T04:52:44+09:00 | Add three-minute IRIS portfolio presentation with fullPage and evidence |
 | [b87dd9b](https://github.com/hslcrb/iris-theme/commit/b87dd9b) | 2026-11-30T05:00:30+09:00 | Record portfolio presentation production deployment |
 | [2777486](https://github.com/hslcrb/iris-theme/commit/2777486) | 2026-11-30T10:54:42+09:00 | Document complete portfolio research coverage and live verification |
+| [0ecf8e9](https://github.com/hslcrb/iris-theme/commit/0ecf8e9) | 30 November 2026 | Publish the supplied Lemonade package and full development journal |

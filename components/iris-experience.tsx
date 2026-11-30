@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Asterisk, Minus, Plus, X } from "lucide-react";
 import gsap from "gsap";
@@ -329,6 +330,9 @@ export function IrisExperience() {
                                 <ArrowUpRight />
                             </a>
                         ))}
+                        <Link className="index-journal" href="/development/" onNavigate={closeMenu}>
+                            Development journal <ArrowUpRight aria-hidden="true" />
+                        </Link>
                     </nav>
                     <div className="index-bottom">
                         <span>RHEE CREATIVE</span>
@@ -771,13 +775,19 @@ export function IrisExperience() {
                                 <br />
                                 for questions to stay a little longer.
                             </p>
+                            <div className="writing-development">
+                                <Link className="text-link development-link" href="/development/">
+                                    Development journal <ArrowUpRight size={22} aria-hidden="true" />
+                                </Link>
+                                <p>The decisions, experiments and checks behind IRIS.</p>
+                            </div>
                             <a
                                 className="text-link"
                                 href="https://rheehose.com/blog"
                                 target="_blank"
                                 rel="noreferrer"
                             >
-                                ENTER THE JOURNAL <ArrowUpRight size={19} />
+                                READ THE BLOG <ArrowUpRight size={19} />
                             </a>
                             <a
                                 className="text-link archive-link"

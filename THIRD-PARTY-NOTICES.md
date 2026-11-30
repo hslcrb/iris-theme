@@ -16,4 +16,6 @@ The complete supplied package is preserved under `lemonade-skills-main/lemonade-
 
 ## Other dependencies
 
+The development journal is rendered at build time with Marked 18.3.0, under the MIT license. Marked's copyright and license remain in its installed `LICENSE` file. Source: https://github.com/markedjs/marked. Its parser is not included in browser JavaScript.
+
 Next.js, React, GSAP, Lucide, and their dependencies retain their respective licenses. Their package notices remain with the installed source. The GPL declaration for this application's code does not replace a dependency's original attribution or terms.
