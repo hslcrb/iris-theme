@@ -5,16 +5,19 @@
 - Production: https://iristheme.rhee.life
 - Workers preview: https://iris-theme.dlghtp581.workers.dev
 - Worker: `iris-theme`
-- Deployment ID: `436d90ef-710a-4c68-ae87-543485dbccb0`
-- Worker version: `7565825e-a1a2-493e-8624-b1b5b824ff02` (100% traffic)
-- Released: November 30, 2026, 11:42:22 Asia/Seoul (`2026-11-30T02:42:22.141581Z`)
-- Application source: [f2a199d](https://github.com/hslcrb/iris-theme/commit/f2a199de71bd0991e0c086f00a8e34fdfffe9e50)
+- Deployment ID: `ac0e6538-ec64-4d13-aaf3-7151544bfb58`
+- Worker version: `aedbdb2b-898b-4404-99c4-999d67dcc946` (100% traffic)
+- Released: November 30, 2026, 12:12:55 Asia/Seoul (`2026-11-30T03:12:55.270256Z`)
+- Application source: [3fe0a70](https://github.com/hslcrb/iris-theme/commit/3fe0a70b18242d76ac0ada93ad12bf74f85b82fe)
 
-The release adds `/development/`, a complete reading edition of the canonical
-development journal, with entry points on the main portal. It includes both
-evidence images, working contents links, automatic appearance and the existing
-persistent Deep mode. The three-minute presentation at `/portfolio-shows/`
-and its reading edition at `/portfolio-shows/transcript/` remain available.
+The release publishes the expanded development journal, including “Making the
+journal and publication part of every task,” alongside the mandatory repository
+workflow in `AGENTS.md`. The canonical journal now contains 13,482 words and
+continues to render in full at `/development/`. Application behavior is unchanged.
+The reader retains both evidence images, working contents links, automatic
+appearance and persistent Deep mode. The three-minute presentation at
+`/portfolio-shows/` and its reading edition at `/portfolio-shows/transcript/`
+remain available.
 The export normalizes four Windows-generated nested RSC segment filenames
 for client navigation.
 
@@ -41,15 +44,27 @@ after touch retain a separate 1,000 ms guard, preventing a completed gesture fro
 navigating afterward.
 
 The release used the authenticated Cloudflare connector and the direct
-assets upload API. It contains 93 files (5,771,982 bytes). Both HTTPS origins
+assets upload API. It contains 93 files (5,814,910 bytes). Both HTTPS origins
 returned 200 with matching build hashes for the landing page, journal,
 presentation, transcript, and five page payloads (four corrected nested payloads
 plus the root payload). All 58 checked JavaScript, CSS, image and font assets
 on each origin matched the frozen export, including both journal PNGs.
 An unknown route returned 404 on both origins.
+The new journal heading was confirmed in the live HTML on both origins.
 Temporary upload and completion token files were removed after deployment.
 
 The public source repository is https://github.com/hslcrb/iris-theme.
+
+## Previous reader release
+
+The initial on-site journal release used source
+[f2a199d](https://github.com/hslcrb/iris-theme/commit/f2a199de71bd0991e0c086f00a8e34fdfffe9e50),
+deployment `436d90ef-710a-4c68-ae87-543485dbccb0` and Worker version
+`7565825e-a1a2-493e-8624-b1b5b824ff02`. It was published at
+`2026-11-30T02:42:22.141581Z` with 93 files and 5,771,982 bytes. Its page,
+payload and 58-asset checks passed on both origins. The 12,545-word source
+fidelity and live theme/navigation checks remain recorded in
+`docs/verification.md` as evidence for that earlier release.
 
 ## Architecture
 
