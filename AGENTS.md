@@ -7,3 +7,29 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Required development record and delivery
+
+The owner requires the following workflow for every task that changes this repository, including implementation, design, content, bug fixes, configuration, documentation, and agent instructions. Apply it to the current task as well as future work. A later explicit user instruction can change the scope or defer publication; do not infer such a deferral yourself.
+
+### Write the complete development account
+
+- Treat `docs/portfolio-development-log.md` as the canonical journal. The website renders this file in full at `/development/`; do not maintain a shorter web edition or a second copy of the narrative.
+- Add a dated entry for each task, using Asia/Seoul dates and English prose. Extend the chronological account before the commit ledger, update contents links when adding a part, and preserve existing public fragments.
+- Record the work as it happens so details are not lost between turns or handoffs. Before delivery, turn those observations into a complete, readable account. Do not replace the account with a summary, changelog bullets, a commit message, or a list of edited filenames. Do not shorten, discard, or rewrite earlier entries into summaries. Make factual corrections explicitly and retain the historical distinction between old and current behavior.
+- Cover all four areas in enough detail for a reader to follow what actually happened:
+    1. **Reason for the change:** the user's requirement, the previous behavior or limitation, why it mattered, and the intended result.
+    2. **Implementation process:** the relevant files and components, how the implementation works, decisions and their reasons, and meaningful intermediate changes. Describe alternatives or experiments only if they were actually considered or performed.
+    3. **Problems and solutions:** observed failures, their symptoms and causes when established, attempts that did not work, the correction, and why it addressed the problem. If no implementation failure occurred, say so without inventing one. Distinguish an anticipated risk from an observed defect.
+    4. **Verification results:** the checks actually run, commands or browser actions, tested conditions, observed results, failures and subsequent checks, and any remaining limits. Include relevant evidence links and screenshots for visual changes. Keep historical results separate from fresh verification.
+- Preserve concrete reasoning and chronology without filler. Do not fabricate measurements, debugging steps, research coverage, screenshots, successful checks, or release outcomes to make an entry look complete. Keep credentials and private raw research out of the public journal; link only to appropriate public evidence.
+
+### Finish the journal, release, and source publication together
+
+- A repository-changing task is not complete after editing code or updating `AGENTS.md`. The delivery includes the full journal entry, the corresponding live site update, and GitHub publication unless the user explicitly directs otherwise.
+- Run checks appropriate to the change. For a journal change, at minimum run `npm run test:journal`, build the production export with `npm run build`, and confirm the exported `/development/` contains the complete updated source with working links and images. For application changes, also run the applicable lint, type, behavior, responsive, theme, and regression checks. Reuse evidence only when clearly identified as historical; do not claim old runs tested new changes.
+- Preserve the shared automatic appearance and persistent Deep-mode behavior, the existing main-page links, native reader scrolling, and full source rendering. Verify affected behavior when modifying it.
+- Commit and push the intended changes to the existing public `hslcrb/iris-theme` repository. Use the configured Git/`gh` authentication and verify the remote branch matches the intended published commit. Keep unrelated work, private research, credentials, installed dependency directories, and generated build output out of the commit. Do not force-push or overwrite another contributor's work to finish delivery.
+- Deploy the verified `out/` export to the existing Cloudflare `iris-theme` Worker and `https://iristheme.rhee.life`. Follow `docs/deployment.md` and the established project deployment procedure. Confirm the live journal contains the new entry and that the affected routes and assets work; record actual production results.
+- Update `docs/deployment.md` and `docs/verification.md` with the source commit, release identifiers, and observed verification results, and push these records too. Keep the detailed task narrative in the journal and link to these release receipts. Receipt-only updates outside the rendered journal do not require another site build. If the journal or any deployed content changes after the export was frozen, rebuild and redeploy it; never leave the live reader behind the canonical source. This separates release receipts from the narrative without an endless cycle of embedding a release's own commit or deployment ID in itself.
+- Authentication or deployment failures do not permit a false completion claim. Continue independent authorized work, preserve the prepared changes, state the specific blocker and any necessary user action, and clearly distinguish what is local, pushed, and live. Do not ask again for routine deployment or push permission already provided by this rule and the user's instructions.
