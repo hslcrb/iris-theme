@@ -1,0 +1,2 @@
+# Preserve the supplied skill archive byte for byte, including original line endings.
+lemonade-skills-main/** -text

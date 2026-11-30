@@ -10,6 +10,10 @@ Source: https://github.com/alvarotrigo/fullPage.js
 
 The code license does not grant rights to third-party photography, product artwork, venue imagery, brand marks, or screenshots. Existing image provenance remains in `public/images/SOURCES.md`. Portfolio screenshot provenance is in `docs/portfolio-figma-research.md`; the captures document the user's project work and retain their original content.
 
+## Supplied Lemonade reference package
+
+The complete supplied package is preserved under `lemonade-skills-main/lemonade-skills-main/`. Its core retains the MIT license and Leonxlnx copyright notice, and its collected sources retain their individual notices, including MIT, Apache 2.0, and font licenses. The supplied limsflex import has no separate license file; its historical provenance is preserved without assigning it MIT or GPL terms. See the package's [LICENSE](lemonade-skills-main/lemonade-skills-main/LICENSE), [NOTICE](lemonade-skills-main/lemonade-skills-main/NOTICE.md), and [the preservation record](docs/lemonade-provenance.md). Inclusion in this repository does not relicense the collected material. The package is not part of the deployed website runtime.
+
 ## Other dependencies
 
 Next.js, React, GSAP, Lucide, and their dependencies retain their respective licenses. Their package notices remain with the installed source. The GPL declaration for this application's code does not replace a dependency's original attribution or terms.

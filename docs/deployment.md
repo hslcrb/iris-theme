@@ -79,9 +79,12 @@ gh auth status
 git push origin main
 ```
 
-The repository contains the application source and reproducible dependency
-lockfile. The supplied `lemonade-skills-main/` reference archive, dependencies,
-build output, and environment files remain local and are excluded by `.gitignore`.
+The repository contains the application source, reproducible dependency lockfile,
+and the complete supplied `lemonade-skills-main/` reference archive. The archive
+is source documentation, not part of the deployed `out/` tree. Its original
+notices and bytes are retained; see `docs/lemonade-provenance.md`. Dependencies,
+build output, environment files, and the separate `.lemonade/` research directory
+remain local and are excluded by `.gitignore`.
 
 For subsequent releases, commit and push the source, rebuild, and run
 `npx --yes cf@1.0.0-rc.6 deploy ./out`. GitHub publishing and Cloudflare deployment are independent;

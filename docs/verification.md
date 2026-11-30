@@ -134,3 +134,9 @@ The complete interaction suite also passed against `https://iristheme.rhee.life/
 ## Production
 
 The initial landing-page release returned HTTP 200 at `https://iristheme.rhee.life/`. Its live-browser check verified the title, loaded hero image, no JavaScript page errors, and no horizontal overflow at 1440px. Sixteen assets matched that release's build hashes. The Portfolio Shows release is covered above; the current deployment record is in `docs/deployment.md`.
+
+## Development journal and Lemonade publication — 30 November 2026
+
+This source-only update expands the development journal from the original portal through the current presentation, and includes the complete supplied Lemonade package. The application files and frozen production export are unchanged. The previously recorded application checks are historical results, not new runs for this documentation update.
+
+The supplied source-preservation verifier passed for 2,078 preserved files, 54 guides, both ZIP archives and their manifests. A separate Git-index comparison verified all 2,152 files in the full package against their filesystem bytes and audited SHA-256 values: 72,469,814 bytes, no omitted or extra archive paths, and no line-ending conversion. The package's original notices remain intact. Authored documentation receives separate local-link, commit-reference and whitespace checks; inherited source formatting is preserved rather than rewritten to satisfy a new style check.

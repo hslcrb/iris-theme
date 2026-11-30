@@ -16,7 +16,7 @@ The initial second tap acknowledges the gesture with a brief 240ms inward pulse 
 
 The three-minute English presentation is at `/portfolio-shows/`, with its complete script and evidence at `/portfolio-shows/transcript/`. It covers the current Sejong Center renewal and Hetras, with three WHY, three HOW, and three WHAT arguments per project. Left/right arrows, wheel gestures, swipes, and the previous/next controls reveal one argument at a time before fullPage.js moves to the next scene. Space toggles timed playback; Home restarts. Manual input and hidden tabs pause playback. The eight scenes total exactly 180 seconds.
 
-IRIS is also a stage name for Rhee. The presentation extends the existing visual language and appearance settings. Its source trail is in [the development log](docs/portfolio-development-log.md), [repository research](docs/portfolio-repository-research.md), [Figma evidence](docs/portfolio-figma-research.md), and [personal-source research](docs/portfolio-personal-research.md). Read those records for coverage and source limitations; extracted source inventories are not presented as complete semantic review.
+IRIS is also a stage name for Rhee. The presentation extends the existing visual language and appearance settings. The [complete development journal](docs/portfolio-development-log.md) follows the project from its original brief through the portal, theme revisions, mobile gestures, presentation, research, verification, and publication. It records the problems and corrections alongside the implementation decisions. [Repository research](docs/portfolio-repository-research.md), [Figma evidence](docs/portfolio-figma-research.md), and [personal-source research](docs/portfolio-personal-research.md) provide the detailed source trail and review boundaries.
 
 The application code is open source under GPL-3.0-only, including its use of fullPage.js. See [LICENSE](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md). Screenshots and artwork retain their original rights.
 
@@ -52,7 +52,21 @@ The production build exports to `out/`. It is a real Next.js application with cl
 - The visible prose is English. Reflective statements are original editorial copy based on the owner's brief; factual claims use the public personal site and project repositories.
 - The journal links to the actual blog. No posts or excerpts have been invented.
 - [Image provenance and licenses](public/images/SOURCES.md): one Magnific-generated iris and four Unsplash photographs, locally optimized as WebP.
-- The local `lemonade-skills-main/` reference archive is intentionally excluded from Git and production. It informed implementation but is not part of the website runtime.
+- The supplied `lemonade-skills-main/` reference archive is included in Git. It informed implementation and remains outside the website runtime and deployed export.
+
+## Included Lemonade skill
+
+The complete supplied package is preserved at [lemonade-skills-main/lemonade-skills-main](lemonade-skills-main/lemonade-skills-main/README.md), including its [active skill](lemonade-skills-main/lemonade-skills-main/SKILL.md), references, tools, manifests, readable original sources, and original-path ZIP files. The nested directory is the supplied layout. Git preserves its original bytes and line endings.
+
+Read [the provenance record](docs/lemonade-provenance.md) and the package's [LICENSE](lemonade-skills-main/lemonade-skills-main/LICENSE) and [NOTICE](lemonade-skills-main/lemonade-skills-main/NOTICE.md). This application's GPL declaration does not replace the archive's individual licenses or assign a new license to material supplied without one.
+
+The package's source-preservation check can be run without installing its optional tools:
+
+```sh
+python -B lemonade-skills-main/lemonade-skills-main/scripts/verify_sources.py --json
+```
+
+`.lemonade/` is a separate, ignored directory containing local browser reports and private research work. It is not the skill package. Build output, dependencies, environment files, and raw research remain outside the public source.
 
 ## Interaction and accessibility
 

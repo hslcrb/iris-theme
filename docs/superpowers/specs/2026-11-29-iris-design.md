@@ -6,6 +6,8 @@ The requested visual direction is an art exhibition in a browser: pure black and
 
 Implementation choice: genuine Next.js App Router and GSAP ScrollTrigger, statically exported with client interactions, deployed on Cloudflare Workers Static Assets at iristheme.rhee.life. A database is not needed for public editorial content. The public repository is iris-theme; the local reference-skill archive is excluded from publication.
 
+Historical note, 30 November 2026: the owner later explicitly requested publication of the supplied Lemonade archive. That publication choice is superseded by `docs/lemonade-provenance.md`; the archive still remains outside the website runtime and production export.
+
 Composition: white iris cover; black manifesto with reading highlights; horizontal photographic essay; selected real projects; a personal practice section; writing gateway; large typographic doors to the wider site. User choices establish the direction; routine composition details are implementation decisions.
 
 Alternatives considered: a conventional portfolio grid would understate the requested artistic introduction; a full WebGL world would create unnecessary loading and accessibility costs. The chosen editorial exhibition concentrates motion at section transitions and keeps genuine links usable.
