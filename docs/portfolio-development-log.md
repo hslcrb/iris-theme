@@ -33,3 +33,15 @@ A real, uninterrupted animation-frame run finished at 180006.3ms: the scheduled 
 Review caught a Windows Next.js static-export issue: nested route segments were emitted with directory separators although the router requests dotted filenames. The postbuild normalizer adds the expected filenames, preserves original payloads, and rejects conflicting content. The regression fixture and a fresh Chrome route round-trip passed; the final browser run reported no page errors or failed requests. Upstream issue: https://github.com/vercel/next.js/issues/92339.
 
 fullPage.js is served as its unmodified pinned distribution with its license comments, attribution, and GPL text. The presentation timing and exported filename behavior have six automated tests. Lint, type checking, and the production build passed. Source review remains separate from runtime verification of the projects being presented; reading their tests does not mean those tests were executed.
+
+## 30 November 2026 — publication
+
+Application commit `e4b5b8ffa1ce52927e292ab0786bcc409f31d2c7` was pushed to the public `hslcrb/iris-theme` repository and published to Cloudflare deployment `3df2b26dcc8c407788388b2d1c331bcb`. The frozen export contains 84 files and 4,698,212 bytes. The full browser interaction suite passed again on `https://iristheme.rhee.life/portfolio-shows/`, and final desktop/mobile screenshots were captured there. Both public origins served the pages and nested route payloads correctly; 39 checked assets per origin matched local hashes.
+
+Returning from the show restores the main portal's document scrolling. The existing automatic appearance and persistent deep mode remain available, including the logo gesture. The transcript contains the complete English narration, all 18 arguments, and their evidence. Later documentation commits do not change the deployed application.
+
+## 30 November 2026 — source review closeout
+
+The exact five-repository star list contains 11,581 tracked paths. Its 1,187 current text/code paths resolve to 690 distinct blobs, all accounted for in the review ledgers. Methods distinguish full source reads, complete deltas against reviewed bases, exact duplicate inheritance, and generated-record structure and source lineage. Sejong accounts for 454 complete source reads and three generated-record reviews. Hetras' generated Figma catalogue was parsed and its deduplicated text read in full, alongside the authored project files.
+
+All 1,101 commit messages were also read, with changed paths indexed separately. Upstream and merged history is not attributed wholesale to Rhee. The final claims remain grounded in the original Sejong rationale, current source, Figma frames and live screenshots. Earlier plans and retained implementations are labelled as historical. Repository inventory does not mean every binary image was visually inspected or every past file version reread. The precise scope and counts are in `docs/portfolio-repository-research.md`; raw research stays outside the public repository.

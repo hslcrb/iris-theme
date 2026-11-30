@@ -44,6 +44,8 @@ Implementation boundaries matter. The reservation system describes temporary hol
 
 The public [booking demonstration](https://renewsejongpac.rhee.life/booking/experience/) uses an instance-local memory gateway. Its `held` to `reserved_unpaid` transition is a demonstration and does not create a real reservation, payment or issued ticket. The current authenticated booking route uses separate server RPC calls. Test files include both current Next.js regressions and preserved legacy hash-route cases; reading those tests is not a claim that they were rerun or all pass together against the current site.
 
+The source history also shows a meaningful change in data handling. Preserved v4 code includes explicitly fictional local booking, rental-calendar and event records. Current content modules distinguish sourced notices, publication dates, unavailable records and unpaid requests. The checked-in catalog snapshot has no published sessions, and its 15 program records have booking disabled. It must not be presented as evidence of live ticket availability. The design-system registry and generated usage module connect 66 components to product routes; that is a source-analysis result, not 66 independently tested products.
+
 ## Hetras: making scent information readable
 
 Use the [live final detail page](https://first.sangse.rhee.life/detail) and [project book](https://first.sangse.rhee.life/project). The implementation is the final frame beneath the number **3**, Figma [`3203:594`](https://www.figma.com/design/01BomXur70DtiulVWCT0mE/?node-id=3203-594). The word `v2` inside that frame's title is a different naming system and does not identify another final screen.
@@ -85,10 +87,28 @@ Every current tracked path in the exact five-repository list was inventoried, an
 | resejongnewpac-himedia | 8,401 | 457 | 457 | 520 |
 | Total | 11,581 | 1,187 | 690 | 1,101 |
 
-Complete-path inventories separately identify images, design binaries, vectors, generated/vendor files, unclassified files and excluded sensitive paths. Sejong alone includes 7,872 files classified as vendor/generated assets. Catalog snapshots, seed records, font metadata and third-party licenses are distinguished within the extracted text. Binary inventory does not imply that every image was visually inspected. Full commit messages and changed-path histories were extracted, but every historical version of every blob was not read.
+The remaining 10,394 tracked paths comprise 7,874 vendor/generated files, 2,032 vectors, 387 binaries and 101 empty `.gitkeep` placeholders. Sejong alone accounts for 7,872 vendor/generated files. Binary and vector inventory does not imply that every image was visually inspected; generated bundles, lockfiles and third-party assets were not independently read as authored application source.
 
-Semantic review prioritizes the actual presentation claims, the original Sejong rationale, the current application path, Hetras planning and implementation, and the supporting coursework. All 97 unique `firstclass` text blobs were reviewed through 31 full-source reads, 65 complete delta reviews against covered bases, and one complete template factorization. Its 496 exact duplicates inherit that coverage. All 101 unique frontend text blobs were reviewed through 95 full-source reads and six complete CSS delta reviews; one duplicate inherits coverage. All four text files in the analysis-exercise repository were read fully. These methods are not hundreds of independent full-file reads.
+All 97 unique `firstclass` text blobs were reviewed through 31 full-source reads, 65 complete delta reviews against covered bases, and one complete template factorization. Its 496 exact duplicates inherit that coverage. All 101 unique frontend text blobs were reviewed through 95 full-source reads and six complete CSS delta reviews; one duplicate inherits coverage. All four text files in the analysis-exercise repository were read fully. These methods are not hundreds of independent full-file reads.
 
-Per-file full-read, partial-read, duplicate and structural-only status is maintained in ignored research ledgers; this report does not claim universal line-by-line understanding. The label “eclass” did not resolve to an exact repository or file path in the current five-repository list or the inspected main-portfolio tree. Authenticated code search also returned unrelated identifier matches, so it is not treated as evidence of a separate portfolio project.
+Hetras received 25 full-source reads and five complete HTML reads with only decorative SVG path geometry and asset hashes normalized out. Its generated Figma catalog received complete reading of the deduplicated node-text corpus across all 11 pages and 94 top-level nodes. Reviewer handoffs were checked with overlapping reads. Raw geometry and repeated layers were inventoried rather than independently interpreted as new text. This separates current final content from archived concepts, promotional copy and research hypotheses.
+
+Sejong has 454 complete source-text reads, including the current application, preserved v4 references, styles, tests, migrations, configuration and documentation. Three bulk generated data files received exhaustive record and statement-template analysis rather than independent raw-text reading: the catalog snapshot and two SQL seeds. Every JSON record and SQL line was parsed without execution. The review covered the complete record identities and schemas, all normalized SQL statement templates, and all 188 scalar strings absent from the other source text. Across those three files, 20,326 scalar instances contained 3,273 distinct strings; 3,085 also appeared in the fully read source corpus. That comparison establishes text overlap, not live database state or proof that every generated record equals current source. Generated token CSS and component-usage metadata were read fully but remain generated derivatives.
+
+The 690 distinct text blobs now have complete coverage under the following methods; no classified HEAD text/code path remains pending. The 497 exact duplicate paths inherit their corresponding blob's coverage.
+
+| Method | Distinct blobs |
+| --- | ---: |
+| Complete source-text reading | 609 |
+| Complete normalized HTML reading | 5 |
+| Complete delta review against covered bases | 71 |
+| Complete template factorization | 1 |
+| Complete deduplicated Figma node-text reading | 1 |
+| Generated-record and statement-template analysis | 3 |
+| Total | 690 |
+
+All 1,101 commit messages, including their bodies, were read across the fetched repository histories. Changed-path records were indexed separately. This includes upstream and merged history and is not a count of commits authored by Rhee. Messages establish chronology and recorded decisions, not independent proof of their test or deployment claims. Every historical version of every blob and every historical diff was not read. The repository applications and their test suites were not executed for this research; the new Iris presentation has separate build and browser verification.
+
+Per-file methods, hashes, duplicate mappings and reviewer provenance are maintained in ignored research ledgers. The label “eclass” did not resolve to an exact repository or file path in the current five-repository list or the inspected main-portfolio tree. Authenticated code search also returned unrelated identifier matches, so it is not treated as evidence of a separate portfolio project.
 
 Raw private materials, temporary research clones, credential-bearing files and unrelated working folders are excluded from publication.

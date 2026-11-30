@@ -28,9 +28,9 @@
 
 ## Tasks
 
-- [ ] Read the exact star-list repositories, history, project documents, Figma, and relevant personal records; record per-source coverage and exclusions.
-- [ ] Select major projects; write nine evidenced claims per project, an English rehearsal script, and a 180-second cue schedule.
-- [ ] Add the typed model and test its cue boundaries, forward/backward movement, and total duration independently of the UI.
-- [ ] Build the fullPage route, GSAP cues, screenshots, diagrams, timer, controls, transcript, metadata, and main-page entry.
-- [ ] Review content and visual composition; exercise keyboard, wheel, touch, themes, reduced motion, resize, focus, and lifecycle behavior.
-- [ ] Run build/lint/type checks, capture final screenshots, commit explicit paths, publish, and verify the live route and assets.
+- [x] Read the exact star-list repositories, history, project documents, Figma, and relevant personal records; record per-source coverage and exclusions.
+- [x] Select major projects; write nine evidenced claims per project, an English rehearsal script, and a 180-second cue schedule.
+- [x] Add the typed model and test its cue boundaries, forward/backward movement, and total duration independently of the UI.
+- [x] Build the fullPage route, GSAP cues, screenshots, diagrams, timer, controls, transcript, metadata, and main-page entry.
+- [x] Review content and visual composition; exercise keyboard, wheel, touch, themes, reduced motion, resize, focus, and lifecycle behavior.
+- [x] Run build/lint/type checks, capture final screenshots, commit explicit paths, publish, and verify the live route and assets.

@@ -123,10 +123,14 @@ The original landing page uses black and white surfaces, with color confined to 
 
 Local Google Chrome verified the production export at 1440 × 1000, 390 × 844 and 320 × 640. All eight scenes and 18 claims render; real fullPage.js locks the viewport while GSAP reveals the next argument. Arrow reversal, focused buttons, wheel momentum, native touch input, restart during movement, route teardown/remount, reduced motion, no-JavaScript reading, persisted logo deep mode and absence of horizontal overflow passed. Short mobile reading panes follow the latest argument. The final run had no page errors, failed HTTP requests or missing images.
 
+A separate return-to-portal regression verified restored document scrolling, the new presentation entry points, and the existing main page at widths 1440, 1024, 768 and 390 without horizontal overflow or page errors.
+
 Native timed playback traversed all 30 cue states in 180006.3ms, ending at 0:00 with playback stopped and physical section index 7. The model duration is exactly 180000ms. Pause/resume and manual-input pause passed. Hidden-tab pause remains unverified in the native headless test because the browser did not become hidden; no simulated visibility result is claimed.
 
 `npm run lint`, `npm run typecheck`, `npm run build` and all six `npm run test:presentation` cases passed. Build output retains upstream fullPage license notices. A postbuild correction for Next's Windows static segment filenames was verified through actual client route navigation. Screenshots and detailed machine reports remain under the ignored `.lemonade/` directory. Repository-source tests were read for evidence but were not executed as part of this site's checks.
 
+The complete interaction suite also passed against `https://iristheme.rhee.life/portfolio-shows/`, with no JavaScript page errors or failed requests. Final desktop and mobile screenshots were captured from that live origin. On both the custom domain and Workers preview, the landing page, presentation, transcript and two nested route payloads returned HTTP 200; all 39 checked JavaScript, CSS and image assets matched the frozen production export, and an unknown route returned 404. The deployed application commit is `e4b5b8ffa1ce52927e292ab0786bcc409f31d2c7`; subsequent commits only record research and verification.
+
 ## Production
 
-`https://iristheme.rhee.life/` returned HTTP 200. A fresh live-browser check verified the title, loaded hero image, no JavaScript page errors, and no horizontal overflow at 1440px. Sixteen live JavaScript, CSS, and image assets matched the final build hashes; missing routes returned 404. The deployment record is in `docs/deployment.md`.
+The initial landing-page release returned HTTP 200 at `https://iristheme.rhee.life/`. Its live-browser check verified the title, loaded hero image, no JavaScript page errors, and no horizontal overflow at 1440px. Sixteen assets matched that release's build hashes. The Portfolio Shows release is covered above; the current deployment record is in `docs/deployment.md`.

@@ -57,11 +57,12 @@ The smaller `figma-hetras-scents.webp` is a review preview, not a full-resolutio
 
 ## Live Chrome screenshot evidence
 
-The following files were captured from the live public sites in headless Google Chrome on 2026-11-30. Each returned HTTP 200 without changing the requested URL. All five were visually inspected: no loading overlay, browser error, or missing primary image was present. Only screenshot stabilisation (`animations: disabled`) and WebP format conversion were used; the UI and text were not altered.
+The following files were captured from the live public sites in headless Google Chrome on 2026-11-30. Each returned HTTP 200 without changing the requested URL. All six were visually inspected: no loading overlay, browser error, or missing primary image was present. Only screenshot stabilisation (`animations: disabled`) and WebP format conversion were used; the UI and text were not altered.
 
 | Public file | Viewport | Source |
 | --- | --- | --- |
 | `public/images/portfolio/sejong-home.webp` | 1440 × 1000 | `https://renewsejongpac.rhee.life/` — current root; exhibition slide selected by the live rotating carousel |
+| `public/images/portfolio/sejong-home-ilmu.webp` | 1440 × 1000 | `https://renewsejongpac.rhee.life/` — current root; the existing carousel was selected through its live UI to show Seoul Metropolitan Dance Theatre’s Ilmu, slide 1 of 3. This is the Sejong WHY scene’s main image; original capture: `.lemonade/portfolio-research/figma-sejong-home-ilmu-live.png`. |
 | `public/images/portfolio/sejong-programs.webp` | 1440 × 1000 | `https://renewsejongpac.rhee.life/programs/` — categories, programme search and catalogue |
 | `public/images/portfolio/sejong-visit.webp` | 1440 × 1000 | `https://renewsejongpac.rhee.life/visit/` — practical arrival, access and visit information |
 | `public/images/portfolio/hetras-desktop.webp` | 1440 × 1000 | `https://first.sangse.rhee.life/detail` — desktop product-first page |
