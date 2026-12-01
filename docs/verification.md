@@ -1,5 +1,54 @@
 # Verification
 
+## Immediate stationary dots and supplied diagonal review — 1 December 2026
+
+**Status: accepted in the production browser.** Application and illustrated-journal source: [afd55364f732ae7e7a05f4ef977de997da0f4068](https://github.com/hslcrb/iris-theme/commit/afd55364f732ae7e7a05f4ef977de997da0f4068). The complete implementation account is Part XIII of the [canonical development journal](portfolio-development-log.md#stationary-dots-and-supplied-review-drift). The [deployment receipt](deployment.md) binds this source to Worker version `e401cba6-986e-4351-8621-597ea2ed5bb7` and deployment `ebe64e0c-c3a8-4c32-a0b5-3a130d4b20de` at 100% traffic.
+
+### Source fidelity and build checks
+
+The uploaded text consists of one complete component and its demonstration wrapper. The component's 544 logical lines were copied without editing its implementation; separator material and platform line endings were excluded. Its SHA-256 is `c6786050cc5bca8145f38dbae751de63ab782aba262354d66bb4b43f943c7a29`. The wrapper adds only the local stylesheet import and its scope class. All eight original sample reviews, three original image URLs, typography, color values, scroll geometry and the explicit sample label remain. The prior lower portfolio sections are absent from the active composition, while separate case-study routes remain available.
+
+The completed historical renderer at `0c40a472a7bfb303fddf92dca9b4a526cc47b234` was compared with the extracted renderer in eight desktop/mobile, idle/contact and normal/reduced combinations. Dot coordinates, radii, colors and alpha matched exactly at the original completed 6500-millisecond frame. Its ambient time is deliberately fixed at zero in the new implementation to satisfy the requested stationary idle state. Eight-circle path batching from the later rasterization correction remains; the entire old hero was not reverted.
+
+| Check | Observed result |
+| --- | --- |
+| ESLint | 0 errors; 2 existing warnings in the unchanged supplied component for an ordinary image and its Google Fonts stylesheet |
+| TypeScript | Passed |
+| Journal tests | 5 passed |
+| Historical hero/role-clock tests | 12 passed; historical opening model retained but bypassed by the active start state |
+| Stationary-dot tests | 5 passed |
+| Locale tests | 4 passed |
+| Presentation/static-segment tests | 6 passed |
+| Total automated tests | 32 passed |
+| Production build | Passed; 15 routes, 220 frozen asset paths |
+| Authored-source whitespace | Passed; unrelated generated vendor line-ending changes restored |
+
+The three main entrances each exported one main landmark, one h1, an initial live phase and the supplied review content. Former lower-section IDs and ASCII replay/skip controls were absent. The final canonical journal rendering occurs verbatim inside the exported reader: 472,184 JavaScript-string characters, 472,623 UTF-8 bytes, 191 headings, 176 indexed tasks and 54 image elements. Removing only the new Part XIII and its contents link reconstructs the previous `294e27b4a76285245831c358bfd221902b638d3b` journal exactly. Its 89-line insertion removes or modifies no earlier line.
+
+### Actual browser interaction and responsive results
+
+The first implementation candidate `d0961d3e60d92eb3abd8e70e84a1265264cf346f` was tested in the connected production Chrome session. It opened immediately on the dots and readable HTML identity; all four role illustrations and three review photographs decoded. Pause changed to Resume with its pressed state set. Native Reviews navigation reached `#work`, and native scrolling traversed the first, middle and final review cards with the original diagonal tilt and pinned stage. The measured 1536-by-742 desktop and 390-by-844 mobile viewports did not overflow horizontally. On mobile the photo card stacked vertically, measured about 304.4 pixels wide, and retained its complete quote and byline. Native Korean navigation preserved `#work`; the localized shell remained Korean and the supplied sample remained explicitly English. These candidate screenshots are labeled as candidate evidence in the structured record and journal.
+
+The 900-by-400 candidate exposed an actual integration defect: the sticky header ended at y74, while the quote began at y62. The final source changes the shell header to relative positioning at heights of 500 pixels or less. In the final deployed pass, its bounds were y−896 to y−822 after scrolling, so the first card at y40–360, quote at y62–110.3 and byline at y302.25–338 were unobscured. The document width was 896 pixels within the 900-pixel viewport. At normal desktop height the header remained sticky at y0–74. The original supplied card component was not changed to obtain this clearance.
+
+![The final deployed card remains fully readable in the measured 900-by-400 landscape viewport.](evidence/stationary-dots/reviews-landscape-final.jpg)
+
+The final hero pass captured complete original images at the same viewport and scroll position. The inspected rectangle spans x10–290 and y90–520, containing 120,400 decoded pixels and excluding the animated role text. A second idle capture changed zero pixels. Native pointer contact at x150, y250 changed 50,551 pixels. The pointer was then moved into the header, and a separate subsequent browser call captured the settled frame: zero pixels differed from the original idle baseline. This closes the earlier candidate's same-call departure-capture ambiguity and establishes exact visible restoration for the inspected region. It does not claim a measured frame rate or pixel equality over the animated role.
+
+![The final deployed hero shows the immediate dot field with the retained HTML identity.](evidence/stationary-dots/hero-final-baseline.jpg)
+
+Original baseline, second idle, contact and settled-release captures are retained with hashes in the [structured evidence](evidence/stationary-dots-review-drift-2026-12-01.json). The tool labeled their content as PNG, but inspection identified JPEG bytes; the files use the correct `.jpg` extension without re-encoding. Some inline previews omitted small header labels, so conclusions use the original decoded files, not the preview. The final portfolio and reader console checkpoints both returned empty warning/error lists. The viewport override was reset, and the useful portfolio tab was marked for delivery.
+
+### Complete live journal and publication boundary
+
+The production reader's entire article text was collected from the DOM in bounded chunks, normalized by collapsing whitespace, and compared with the same normalization of the frozen exported article. All **409,447 characters matched exactly**. Both normalized SHA-256 digests are `77ebf0757f4f871c373b9c2d434a41bc82bef84358cdbe1b232c6f0ecaedd637`. The DOM exposed all 191 headings. Native scrolling brought all seven new journal figures into loading range; all decoded at their expected natural dimensions. The reader had no horizontal overflow. Initial distant lazy-image observations were not misreported as failed loads. The first comparison attempt encountered unavailable hashing support in the browser evaluation surface, and the local comparison initially found no BeautifulSoup installation; bounded text collection and the Python standard-library HTML parser completed the exact comparison without adding a dependency.
+
+![The final production reader renders the complete account and original dot-restoration evidence.](evidence/stationary-dots/journal-final.jpg)
+
+The separate ordinary HTTP probe checked five page paths, two stylesheets, eleven script bundles and seven new journal images. All 25 responses were 403 with the same 17-byte `error code: 1010` body; none established a byte match. The exact paths, statuses, hashes and relevant headers are preserved in the structured evidence. No bypass was attempted. This blocked probe is separate from the successful production-browser and deployment-API evidence.
+
+Coverage is desktop Chrome with documented viewport emulation. Reduced-motion renderer behavior and the retained component branch received source/model checks, but this browser surface offered no media-preference override; no fresh reduced-motion browser pass is claimed. Physical phones, Safari, assistive technology, browser text zoom and rendering-performance measurements were not certified by this pass. Final receipts and original final captures are outside the rendered journal, so their publication leaves the accepted website export unchanged.
+
 ## Suwon interaction stop checkpoint — 1 December 2026
 
 **Status: draft, not visually accepted.** The owner requested an end to development and deployment. The retained single-canvas application candidate previously passed lint, TypeScript, 12 hero tests and the production build. Earlier task runs also passed five journal tests and six presentation/static-segment tests. The final stop entry and receipt edits were not rebuilt or deployed, and those earlier journal checks are not claimed as fresh checks of this closing text.

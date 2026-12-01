@@ -1,6 +1,32 @@
 # Deployment
 
-## Current candidate — Suwon interaction work stopped before acceptance
+## Current accepted release — immediate dots and the supplied diagonal review
+
+- Production: https://iristheme.rhee.life/third-portfolio/en/
+- Complete journal: https://iristheme.rhee.life/development/#stationary-dots-and-supplied-review-drift
+- Worker: `iris-theme`
+- Application and journal source: [afd55364f732ae7e7a05f4ef977de997da0f4068](https://github.com/hslcrb/iris-theme/commit/afd55364f732ae7e7a05f4ef977de997da0f4068).
+- Source tree: `35ddee48180d891e58bdfd3c25c3a810ca7c4fb9`, identical to the verified local Git index.
+- Worker version: `e401cba6-986e-4351-8621-597ea2ed5bb7`.
+- Deployment: `ebe64e0c-c3a8-4c32-a0b5-3a130d4b20de`, confirmed at 100% traffic.
+- Released: 1 December 2026, 23:49:21 Asia/Seoul (`2026-12-01T14:49:21.716405Z`).
+- Frozen static export: 220 paths, 23,949,949 bytes; 15 routes exported successfully.
+
+This release opens the Third Portfolio directly on the restored colored dots and retains its current HTML identity and role sequence. The ASCII opening and the previous lower main-page composition are removed from the active page. The supplied diagonal review component and its demonstration wrapper appear once directly below the retained landing. The original contact calculation is extracted from `0c40a472a7bfb303fddf92dca9b4a526cc47b234`; its ambient clock is fixed so that the dots stay still until pointer contact. The original supplied component remains unchanged. A scoped stylesheet supplies its utility rules, and the portfolio header scrolls normally on viewports no more than 500 pixels tall so it cannot obscure the reference card stage.
+
+The source publication preserves the newer production ancestry through `294e27b4a76285245831c358bfd221902b638d3b`. The first implementation was published as `d0961d3e60d92eb3abd8e70e84a1265264cf346f` and inspected in a source-bound production candidate. The final source adds the observed landscape correction and the complete illustrated Part XIII. Both GitHub trees matched the reviewed local trees; main was updated with the observed expected parent and without force. No GitHub Actions workflow was introduced or invoked.
+
+The final asset session uploaded the frozen export through the existing direct-assets helper. A metadata-only Worker version retained the established compatibility date, empty bindings, trailing-slash handling and static 404 behavior. A fresh deployment guard found the expected candidate before activation, and a subsequent independent read confirmed the final version at 100% traffic. Temporary completion credentials were removed. The exact version creation time was `2026-12-01T14:49:20.729906Z`.
+
+Actual production Chrome inspection confirmed the corrected 900-by-400 layout: the header had relative positioning and scrolled above the stage, while the first card, complete quote and byline remained visible. At 1536 by 742, the header retained its ordinary sticky position and the hero entered the live state immediately. Two separated idle captures had identical pixels in the inspected dot region; contact changed 50,551 pixels, and a separately settled departure capture exactly matched the baseline again. The final inspected console contained no warnings or errors.
+
+The live Development Journal contained all 409,447 normalized article-text characters, exactly matching the complete local export. It exposed 191 headings and loaded all seven new figures after native scrolling. Its canonical source preserves the prior journal exactly apart from the new Part XIII and its contents entry: 89 inserted lines and no removed or modified lines. The [verification receipt](verification.md), [structured evidence](evidence/stationary-dots-review-drift-2026-12-01.json), and [final landscape capture](evidence/stationary-dots/reviews-landscape-final.jpg) record the measurements and limits.
+
+A separate bounded non-browser HTTP probe requested 25 ordinary production paths. Every request returned 403 with the same 17-byte `error code: 1010` response; this probe established no public byte matches. No retry, alternative user agent, cache bypass or access-control change was used. Successful browser rendering and full journal-text comparison, together with the confirmed Cloudflare version, are the live acceptance evidence. The export's 220-path count is not a count of passing HTTP requests.
+
+These final receipts, machine-readable observations and six original final browser captures are repository evidence outside the rendered canonical journal. Their publication does not alter the verified export and does not require another deployment. The deployed application source remains the fixed `afd55364f732ae7e7a05f4ef977de997da0f4068` commit even when main advances to the receipt commit.
+
+## Historical stopped candidate — Suwon interaction work stopped before acceptance
 
 - Production: https://iristheme.rhee.life/third-portfolio/en/
 - Worker: `iris-theme`
