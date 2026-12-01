@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { PortfolioEdition } from "./edition";
-import { ChooseBrowserLanguage } from "./locale-links";
 
 export const metadata: Metadata = {
-    title: "Third Portfolio / IRIS",
-    alternates: { canonical: "/third-portfolio/en/", languages: { en: "/third-portfolio/en/", ko: "/third-portfolio/ko/" } },
+    title: "Hose Rhee — AI native / IRIS",
+    description: "A new-generation AI native. Publisher, developer, and your next creative partner.",
+    alternates: { canonical: "/third-portfolio/en/" },
 };
 
 export default function Page() {
-    return <><ChooseBrowserLanguage /><PortfolioEdition locale="en" /></>;
+    return <PortfolioEdition />;
 }

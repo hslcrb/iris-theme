@@ -9,16 +9,15 @@ export function generateStaticParams() {
     return [{ locale: "en" }, { locale: "ko" }];
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-    const { locale } = await params;
-    return {
-        title: locale === "ko" ? "제3 포트폴리오 / IRIS" : "Third Portfolio / IRIS",
-        alternates: { canonical: `/third-portfolio/${locale}/`, languages: { en: "/third-portfolio/en/", ko: "/third-portfolio/ko/" } },
-    };
-}
+export const metadata: Metadata = {
+    title: "Hose Rhee — AI native / IRIS",
+    description: "A new-generation AI native. Publisher, developer, and your next creative partner.",
+    alternates: { canonical: "/third-portfolio/en/" },
+    openGraph: { title: "Hose Rhee — AI native / IRIS", description: "Independent mind. Infinite possibility.", locale: "en_US", url: "/third-portfolio/en/" },
+};
 
 export default async function Page({ params }: PageProps) {
     const { locale } = await params;
     if (locale !== "en" && locale !== "ko") notFound();
-    return <PortfolioEdition locale={locale} />;
+    return <PortfolioEdition />;
 }

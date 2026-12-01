@@ -12,6 +12,7 @@ The original short Portfolio Shows log has been replaced by this continuous acco
 - [Part IV — publishing Lemonade and expanding this journal](#lemonade-publication)
 - [Part V — bringing the journal onto the site](#journal-reader)
 - [Part VI — date index and the third portfolio](#date-index-and-third-portfolio)
+- [Part VII — rebuilding the Third Portfolio as an AI-native hero](#ai-native-third-portfolio)
 - [Recorded commit sequence](#recorded-commit-sequence)
 
 <a id="original-portal"></a>
@@ -461,6 +462,60 @@ The interactive work belongs in the public IRIS repository rather than the separ
 The ASCII panel generates printable characters, not a video. Its last frame exists before hydration; the controls then offer start, stop, replay, and three fixed scenes. Reduced-motion visitors can move between stills, while visibility and tab storage prevent automatic playback from repeatedly taking control. The native image dialog supports arrows, zoom, a direct-image fallback, and return of focus on close. English and Korean paths are generated at build time. The Korean edition uses the renamed, locally hosted Pretendard subset with its SIL OFL notice, so there is no cross-origin font request on that route. Explicit language paths win; only the neutral entrance consults the previously selected language and supported browser preferences. Without scripting, both language links, direct image links, and the ASCII fallback remain available.
 
 The first lint pass flagged raw links to Next.js pages. Those links now use the IRIS router; local article fragments and the external artwork reference remain ordinary anchors. Production verification is separate from the verified local build.
+
+<a id="ai-native-third-portfolio"></a>
+
+## Part VII — rebuilding the Third Portfolio as an AI-native hero
+
+### 1 December 2026 — replacing the previous portfolio composition
+
+The next request changed the Third Portfolio's direction substantially. At the starting revision, [0bedb777](https://github.com/hslcrb/iris-theme/commit/0bedb777), its separate route contained an inset Big Bang ASCII player, artwork gallery, image inspector, and localized editions. The owner now wanted an English-only entrance at `/third-portfolio/en/`, with the hero occupying the experience. The brief described a city being built in ASCII, blue AI infrastructure coming alive, a collapse, and an interactive colored-dot composition surrounding continuously changing introductory text. The earlier gallery and language controls therefore left the rendered Third Portfolio. The previous account remains above because it describes a real, earlier implementation.
+
+The scope stayed inside `hslcrb/iris-theme`. The main portal, presentation, and journal remain separate experiences. The neutral Third Portfolio route and its existing Korean path now render the same English hero, with canonical metadata identifying the English address. This preserves existing entrances without offering a language selector that contradicts the new brief. The route wiring lives in [the shared edition](../app/third-portfolio/edition.tsx) and [the localized route](../app/third-portfolio/[locale]/page.tsx).
+
+### Establishing the visual target and the motion sequence
+
+The supplied screenshot established the composition: a narrow black header, a dense and regular lattice of colored dots extending to the edges, an irregular black center, and white typography within that quiet space. Blue and cyan dominate the upper field; lime, yellow, cyan, and orange become stronger below. The owner's accompanying [Framer design-template reference](https://www.framer.com/marketplace/templates/categories/design/) provided context, but the attachment was the selected visual target. The screenshot was not republished as a website asset.
+
+The relevant supplied Lemonade guidance and Product Design image-to-code instructions were read before implementation. Their role was to support the chosen composition, native semantics, and verification process. They did not justify adding another collection of sections or selecting a different visual direction. [The design record](superpowers/specs/2026-12-01-ai-native-hero-design.md) captures these decisions. The tall hero uses the existing Manrope typeface and permits ordinary document overflow on short screens instead of manufacturing length through empty sections.
+
+### Building the city, the dot field, and the identity
+
+[AiNativeHero](../app/third-portfolio/AiNativeHero.tsx) coordinates the HTML, controls, and Canvas 2D artwork. Meaningful copy remains selectable HTML; the canvas is decorative. [The scene renderer](../app/third-portfolio/hero-scene.ts) constructs a perspective ground plane, overlapping layers of towers, windows, rooflines, antennas, connected data paths, and server racks from characters. Blue and cyan highlights distinguish the AI infrastructure from the earlier construction. The city then contracts toward the center before the dot composition expands into place.
+
+The dots occupy a regular grid rather than an unconstrained particle cloud. Cached noise fields determine their color and detail, while an irregular radial mask preserves the black reading area. A modest pointer influence displaces nearby dots and changes their color without moving the actual introduction. Typed arrays retain the scene data, and fills are grouped by color. These are implementation choices intended to bound repeated work; they are not measured frame-rate claims. Resize observation rebuilds the scene for its new dimensions while retaining elapsed time.
+
+[The timeline model](../app/third-portfolio/hero-timeline.ts) places construction, connection, collapse, reveal, and the live composition on one clock. The initial sequence lasts 6.5 seconds. The introduction types “A new-generation” and “AI native.” while rising and fading into view. The subsequent 4.2-second role cycles type, hold, erase, and move downward before the next role rises: Publisher, Developer, (your) Partner, and A-HumanResource. The requested “Parther” spelling was normalized to “Partner”; the distinctive final role was retained.
+
+The [scoped styles](../app/third-portfolio/AiNativeHero.module.css) reserve space during typing, keep the clay icon at the right of its role, and size its height at `0.7em`, following the requested proportion. Four separately generated transparent illustrations represent publishing, development, partnership, and talent. The normal asset pipeline trims empty padding, preserves aspect ratio and alpha, and encodes compact WebP files within a 290-by-160-pixel box. [The asset-source record](../public/images/third-portfolio/SOURCES.md) documents the subjects and conversion. Their empty alternatives avoid repeating the adjacent role names.
+
+### Correcting intermediate defects and checking fallback behavior
+
+The initial city renderer was too dim. Its architecture and infrastructure needed clearer separation from black, so the palette, illuminated windows, and rack details were strengthened in blue and cyan. This was a correction to the generated scene, not evidence of a completed browser review. An independent source review also found that the keyboard skip link could focus the introductory heading while its parent still had zero opacity. Its activation now calls the same `skipIntro` function as the visible control, advancing to the readable introduction before fragment focus.
+
+Pause and resume share the timeline clock; replay resets it, and skip advances it. Hidden-tab handling suspends animation and clears the previous timestamp so returning cannot fast-forward through unseen scenes. Reduced-motion preference selects the completed still and a stable Publisher role. The initial HTML supplies the complete identity and real destinations before scripting. These behaviors were implemented explicitly; browser confirmation is distinguished below from model tests and source inspection.
+
+### Verification before release
+
+The release preparation passed `npm run lint`, `npm run typecheck`, four `npm run test:hero` tests, five `npm run test:journal` tests, and `npm run build`. [The hero tests](../scripts/test-ai-native-hero.mjs) check phase boundaries, all four role cycles, reduced-motion output, and clock behavior around pausing and delayed frames. The journal checks cover the existing reader contract. The successful build establishes that the static export compiles; it does not establish visual fidelity or working browser interactions.
+
+Local browser inspection encountered two concrete environment blockers. The connected Chrome attempt to open `terminal.local:4173` returned `ERR_BLOCKED_BY_CLIENT`. The cloud preview attempt returned “Site Unavailable” with HTTP 403. Neither attempt produced a rendered local hero suitable for visual approval. Consequently, this entry makes no local browser verification claim. The existing Cloudflare target is the next release-verification surface, with observed outcomes to be recorded in [Verification](verification.md) and [Deployment](deployment.md).
+
+### Release verification
+
+The release candidate was inspected on the real production origin in connected Chrome. The desktop review observed the ASCII skyline and blue infrastructure, the subsequent dot field, and all four fully typed roles with their matching decoded clay images. Native replay, pause, resume, and skip controls were exercised. Activating the keyboard skip link brought the page to the live phase with the heading at full opacity. The Publisher icon measured approximately 51.8 pixels high beside 74-pixel role text, consistent with the authored `0.7em` ratio. The desktop page had no horizontal overflow and its recorded console contained no warnings or errors.
+
+The browser's viewport override did not change its reported width, so that control was not accepted as responsive evidence. A temporary same-origin verification page instead embedded the actual production route in unscaled frames at 320 by 740, 390 by 844, 768 by 1024, and 1024 by 663 CSS pixels. The resulting images have those exact pixel dimensions. The longest role and its star remained inside the 320-pixel view, and the 390-pixel and tablet views retained visible footer controls and readable centered text. The narrow screenshots showed no page-level horizontal overflow. At the reference's shorter 663-pixel height, the intentionally tall hero continues below the fold through ordinary scrolling; it does not shrink the introduction to fit that height. The temporary helper is excluded from the final export.
+
+The supplied reference and the 1024-pixel implementation capture were placed together in [one comparison image](design/ai-native-hero-comparison.jpg). This comparison checks the requested composition and palette while recognizing the intentionally different IRIS identity, introductory copy, clay icons, and longer hero. [The visual QA report](../design-qa.md) records the comparison and remaining limits. The iframe session logged duplicate declarations from the browser extension's own `chrome-extension://` script; these are distinguished from site JavaScript errors. Physical-device Safari, measured frame-rate performance, and browser-level reduced-motion emulation were not certified. Reduced-motion output, visibility cleanup, and no-script fallback have the separately described model-test and source-review coverage.
+
+![The live ASCII city and connected AI infrastructure](images/development/ai-native-hero-city.jpg)
+
+![The live desktop dot field and Developer role](images/development/ai-native-hero-desktop.jpg)
+
+![The longest role and clay icon fitting a 320-pixel viewport](images/development/ai-native-hero-narrow.jpg)
+
+The final verification run also passed the six existing presentation and static-segment tests alongside lint, type checking, the four hero tests, and the five journal tests. The completed journal and screenshots are included in the final production export. The source commit, deployment identifiers, and exact post-release checks are recorded separately in [Deployment](deployment.md) and [Verification](verification.md), so release receipts can be published without rewriting the already deployed narrative.
 
 ## Recorded commit sequence
 

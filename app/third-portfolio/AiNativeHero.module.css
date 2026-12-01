@@ -1,0 +1,466 @@
+.hero {
+    --hero-white: #f8f8f5;
+    min-height: 100svh;
+    background: #000;
+    color: var(--hero-white);
+    color-scheme: dark;
+    font-family: var(--font-sans), Arial, sans-serif;
+}
+
+:global(html):has(.hero) {
+    background: #000;
+    scrollbar-gutter: auto;
+}
+
+.hero ::selection {
+    background: #b7fb63;
+    color: #000;
+}
+
+.header {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    height: 66px;
+    padding: 0 38px;
+    background: #000;
+}
+
+.wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    padding-bottom: 4px;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -3px;
+}
+
+.wordmark-dot {
+    color: #b7fb63;
+}
+
+.edition-label {
+    margin-right: auto;
+    color: #bcbcbf;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+}
+
+.edition-label span {
+    margin: 0 12px;
+    color: #666;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.navigation a {
+    padding: 12px 0;
+}
+
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    min-height: max(720px, calc(100svh - 66px));
+    padding: 150px 24px 184px;
+    overflow: clip;
+    background: #000;
+}
+
+.canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.center {
+    position: relative;
+    width: min(100%, 860px);
+    text-align: center;
+    will-change: transform, opacity;
+}
+
+.headline {
+    display: grid;
+    justify-items: center;
+    font-weight: 500;
+    letter-spacing: -2.7px;
+    line-height: 1.08;
+}
+
+.pretitle-line,
+.title-line,
+.role-word {
+    position: relative;
+    display: inline-grid;
+}
+
+.pretitle-line {
+    margin-bottom: 9px;
+    font-size: clamp(22px, 2.7vw, 42px);
+    letter-spacing: -1.4px;
+}
+
+.title-line {
+    font-size: clamp(56px, 6.4vw, 94px);
+    font-weight: 600;
+    letter-spacing: -5.2px;
+}
+
+.text-reserve {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    white-space: nowrap;
+}
+
+.typed-line {
+    grid-area: 1 / 1;
+    justify-self: start;
+    white-space: nowrap;
+}
+
+.role-window {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    min-height: 112px;
+    margin-top: 3px;
+}
+
+.role-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.22em;
+    font-size: clamp(35px, 5.1vw, 74px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -3.8px;
+    will-change: transform, opacity;
+}
+
+.role-line[data-role="talent"] {
+    font-size: clamp(30px, 4.6vw, 66px);
+    letter-spacing: -3px;
+}
+
+.typed-role {
+    position: absolute;
+    inset: 0 auto auto 0;
+    white-space: nowrap;
+}
+
+.caret {
+    position: absolute;
+    top: 15%;
+    width: 2px;
+    height: 72%;
+    margin-left: 5px;
+    background: #b7fb63;
+}
+
+.role-icon {
+    flex: 0 0 auto;
+    width: auto;
+    height: 0.7em;
+    object-fit: contain;
+    margin-top: 0.045em;
+}
+
+.description {
+    min-height: 24px;
+    margin-top: 12px;
+    color: #b9b9c1;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: -0.15px;
+}
+
+.role-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 25px;
+}
+
+.role-indicators span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #4d4d55;
+    transition: background-color 250ms;
+}
+
+.role-indicators span[data-active="true"] {
+    background: #f8f8f5;
+}
+
+.intro-caption {
+    position: absolute;
+    top: 15%;
+    left: 20px;
+    right: 20px;
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    color: #dbedff;
+    font-size: clamp(18px, 2.1vw, 28px);
+    font-weight: 400;
+    letter-spacing: -0.8px;
+    transition: opacity 200ms;
+}
+
+.intro-index {
+    color: #6d97ff;
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.stage-footer {
+    position: absolute;
+    inset: auto 38px 29px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 22px;
+    color: #f8f8f5;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.signature {
+    padding: 7px 10px;
+    margin: -7px -10px;
+    background: rgb(0 0 0 / 78%);
+}
+
+.interaction-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    padding: 7px 12px;
+    white-space: nowrap;
+    color: #e7e7e9;
+    background: rgb(0 0 0 / 78%);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #000;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 28px;
+    padding: 2px;
+}
+
+.controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 10px;
+    border-radius: 50%;
+    transition: background-color 160ms;
+}
+
+.controls .skip-button {
+    padding-inline: 13px;
+    border-radius: 24px;
+}
+
+.controls button:hover {
+    background: #252525;
+}
+
+.hero a:focus-visible,
+.hero button:focus-visible,
+.headline:focus-visible {
+    outline: 2px solid #b7fb63;
+    outline-offset: 5px;
+    color: #fff;
+    background: #000;
+}
+
+.intro-progress {
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: #426aff;
+    transform-origin: left;
+    transition: opacity 600ms;
+}
+
+.skip-link {
+    position: absolute;
+    z-index: 10;
+    top: 10px;
+    left: 20px;
+    padding: 14px;
+    background: #000;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (min-width: 1600px) {
+    .stage {
+        min-height: max(860px, calc(100svh - 66px));
+    }
+}
+
+@media (max-width: 900px) {
+    .header {
+        height: 60px;
+        padding-inline: 24px;
+    }
+
+    .stage {
+        min-height: max(680px, calc(100svh - 60px));
+        padding-block: 145px 175px;
+    }
+
+    .title-line {
+        letter-spacing: -3.6px;
+    }
+
+    .role-line {
+        letter-spacing: -2.3px;
+    }
+
+    .role-line[data-role="talent"] {
+        letter-spacing: -1.9px;
+    }
+
+    .role-window {
+        min-height: 85px;
+    }
+
+    .stage-footer {
+        inset-inline: 24px;
+    }
+
+    .interaction-hint {
+        display: none;
+    }
+}
+
+@media (max-width: 540px) {
+    .header {
+        height: 60px;
+        padding-inline: 20px;
+        gap: 18px;
+    }
+
+    .wordmark {
+        font-size: 35px;
+    }
+
+    .edition-label,
+    .journal-link {
+        display: none;
+    }
+
+    .navigation {
+        margin-left: auto;
+        font-size: 11px;
+    }
+
+    .stage {
+        min-height: max(640px, calc(100svh - 60px));
+        padding: 150px 18px 170px;
+    }
+
+    .pretitle-line {
+        font-size: clamp(19px, 5.7vw, 28px);
+        letter-spacing: -0.8px;
+        margin-bottom: 10px;
+    }
+
+    .title-line {
+        font-size: clamp(48px, 14.6vw, 76px);
+        letter-spacing: -3.4px;
+    }
+
+    .role-line {
+        font-size: clamp(29px, 8.6vw, 46px);
+        letter-spacing: -1.6px;
+    }
+
+    .role-line[data-role="talent"] {
+        font-size: clamp(24px, 7.1vw, 38px);
+        letter-spacing: -1.3px;
+    }
+
+    .role-window {
+        min-height: 68px;
+    }
+
+    .description {
+        margin-top: 8px;
+        font-size: 12px;
+    }
+
+    .role-indicators {
+        margin-top: 23px;
+    }
+
+    .stage-footer {
+        inset: auto 20px 23px;
+        font-size: 10px;
+    }
+
+    .intro-caption {
+        top: 15%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero *,
+    .hero *::before,
+    .hero *::after {
+        transition: none;
+        animation: none;
+        scroll-behavior: auto;
+    }
+}

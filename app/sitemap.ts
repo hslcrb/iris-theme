@@ -9,6 +9,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: "https://iristheme.rhee.life/portfolio-shows/transcript/", changeFrequency: "monthly", priority: 0.6 },
         { url: "https://iristheme.rhee.life/development/", changeFrequency: "monthly", priority: 0.7 },
         { url: "https://iristheme.rhee.life/third-portfolio/en/", changeFrequency: "monthly", priority: 0.6 },
-        { url: "https://iristheme.rhee.life/third-portfolio/ko/", changeFrequency: "monthly", priority: 0.6 },
     ];
 }
