@@ -1,5 +1,36 @@
 # Verification
 
+## English AI-native Third Portfolio — 1 December 2026
+
+Application source: [0c40a47](https://github.com/hslcrb/iris-theme/commit/0c40a472a7bfb303fddf92dca9b4a526cc47b234). The local staged tree and GitHub tree both equal `6363f02108fb708db83673d6fd351f93326c0e25`; all 14 binary publication objects matched their local Git blob digests. The deployed version and timestamp are in [Deployment](deployment.md).
+
+### Build and content verification
+
+- `npm run lint` and `npm run typecheck`: passed.
+- `npm run test:hero`: 4/4 passed, covering ordered scene boundaries, all four role cycles, stable reduced-motion output, and paused/delayed clock behavior.
+- `npm run test:journal`: 5/5 passed after the complete new narrative and screenshot references were added.
+- `npm run test:presentation`: 6/6 passed for the existing timeline and static-segment contracts.
+- `npm run build`: passed, exporting the portal, journal, presentation, transcript, and all three Third Portfolio entrances.
+- `git diff --check`: passed. Unrelated generated vendor line-ending changes were restored before publication.
+
+An independent export check found the complete rendered canonical journal HTML verbatim inside `out/development/index.html`, including 56 headings and all five referenced image files. The source journal SHA-256 is `bef86232bbd9f7773dfa883367f4eb59634f7ec0019be7def1099430196e2217`. English initial copy was present in the neutral, English and legacy Korean static entrances. The temporary QA helper was excluded from the final export.
+
+### Browser and visual verification
+
+The connected Chrome release-candidate session exercised the ASCII infrastructure scene, all four complete typed roles and decoded clay images, replay, pause, resume, and skip. Keyboard activation of “Skip to introduction” advanced to the live phase and made the heading's parent fully opaque. A desktop measurement confirmed the icon's approximately 51.8-pixel height beside 74-pixel text, matching the requested `0.7em` sizing. No desktop page-level horizontal overflow, warning, or error was recorded.
+
+Native browser screenshots at 320 × 740, 390 × 844, 768 × 1024, and 1024 × 663 CSS pixels came from the actual route in unscaled same-origin iframes. This method was used because the browser viewport override left the measured desktop width unchanged. The 320-pixel capture shows the complete `A-HumanResource` role and star within the viewport. Mobile and tablet captures show readable hierarchy and reachable controls. The 663-pixel-tall view intentionally scrolls through the taller hero. The exact source and implementation were placed together in [the normalized comparison](design/ai-native-hero-comparison.jpg); [design-qa.md](../design-qa.md) records a passing result with no actionable P0/P1/P2 finding. These are rendered browser images, not offline scene renders.
+
+The iframe session recorded duplicate `pickerOverlay` declarations from a `chrome-extension://` source. They are distinguished from site application errors. Some iframe locator waits timed out during capture; the completed roles and final dimensions were confirmed through observed screenshots and DOM measurements rather than treating those waits as successful checks.
+
+After the final deployment, the original public hero was reloaded and observed in the live phase, unpaused, with the Developer asset decoded and no desktop console warnings/errors. The public journal contained the new Part VII account and 56 headings. On scrolling to the new evidence, the city and desktop images decoded at 1916 × 917 and the narrow image at 320 × 740. Earlier images remained lazily unloaded while far outside the viewport; no failure claim is made about those unrequested loads. The removed verification helper displayed the site's 404 page.
+
+### Verification limits
+
+The bulk non-browser HTTP script did not verify production bytes. Most requests returned HTTP 403 with `error code: 1010`, while `robots.txt` returned differing content. The 122-file export count is a build/deployment manifest count, not a count of passing live HTTP checks. No WAF or other access controls were weakened in response. Final production confirmation uses the working browser surface and Cloudflare's 100% deployment record.
+
+Reduced-motion, no-script fallback, hidden-tab cleanup, and the existing Deep-mode trigger received the documented source/model coverage; this pass does not claim fresh physical-device, Safari, assistive-technology, browser text-zoom, or measured performance certification. The unrelated shared appearance/gesture implementation was preserved. The later commit updating this receipt and the completion checklist changes no rendered source and requires no rebuild.
+
 ## Third Portfolio, full journal and production stylesheet recovery — 1 December 2026
 
 Built with the locked Next.js 16.4.6 dependencies. TypeScript and ESLint passed. The journal suite passed 5 tests, the ASCII/locale suite passed 3 tests, and the presentation/static-path suite passed 6 tests. The exported reader contains the exact rendered journal body, both evidence images, and 41 indexed tasks in three date groups (6, 33, and 2). Existing heading IDs were preserved.

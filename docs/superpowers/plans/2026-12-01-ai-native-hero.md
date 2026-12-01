@@ -33,10 +33,12 @@
 - [x] Generate and integrate four transparent clay role icons under `public/images/third-portfolio/`.
 - [x] Build the semantic hero, time-driven role line, responsive CSS, native playback controls and English routes.
 - [x] Run lint, typecheck, journal and applicable existing tests, production export, and rendered desktop/mobile behavior checks; fix concrete defects.
-- [ ] Finish the English development account and visual QA, publish source, deploy the frozen export, verify production, and add release receipts.
+- [x] Finish the English development account and visual QA, publish source, deploy the frozen export, verify production, and add release receipts.
 
 ## Execution ledger
 
 The supplied visual and explicit instruction to work establish the target and authorization. Routine implementation decisions are documented here without an additional design-approval round. Independent subagents own the canvas module and image assets; the primary agent owns integration and release. The initial repository revision is `0bedb777c8ad324e86bf48a832e6606c8e7b9f9e`.
 
 The live release candidate supplied desktop and unscaled 320px, 390px, 768px and 1024px browser evidence. The final export includes the completed journal and screenshots; publication and receipt identifiers are recorded in `docs/deployment.md` and `docs/verification.md`.
+
+Publication completed with source `0c40a472a7bfb303fddf92dca9b4a526cc47b234`, Worker version `66ebd166-5bd7-4edd-b679-d8bcd11886ae`, and deployment `ef7daf0a-d466-4300-933c-d88c69ef62c5`. Browser production verification passed within the recorded scope; the bulk HTTP refetch was blocked and is not counted as a passing gate.

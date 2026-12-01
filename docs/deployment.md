@@ -1,6 +1,25 @@
 # Deployment
 
-## Current release — Third Portfolio and journal index
+## Current release — English AI-native hero
+
+- Production: https://iristheme.rhee.life/third-portfolio/en/
+- Worker: `iris-theme`
+- Deployment: `ef7daf0a-d466-4300-933c-d88c69ef62c5`
+- Worker version: `66ebd166-5bd7-4edd-b679-d8bcd11886ae` (100% traffic)
+- Released: 1 December 2026, 11:58:15 Asia/Seoul (`2026-12-01T02:58:15.866571Z`)
+- Application source: [0c40a47](https://github.com/hslcrb/iris-theme/commit/0c40a472a7bfb303fddf92dca9b4a526cc47b234)
+- Source tree: `6363f02108fb708db83673d6fd351f93326c0e25`, identical to the verified local Git index.
+- Frozen static export: 122 files, 8,504,041 bytes.
+
+This release replaces the Third Portfolio's localized player/gallery composition with the requested English-only hero. A character-built city connects its blue AI infrastructure, contracts, and reveals a full-bleed colored-dot field. HTML introductory text and four illustrated role cycles remain separate from the decorative canvas. The neutral and legacy Korean route render the same English experience with the English canonical URL. The main portal, presentation, transcript, and complete development reader remain in the export.
+
+The final source includes the complete new journal chapter, visual evidence, generated transparent clay assets and their provenance, the motion tests, and [design QA](../design-qa.md). The canonical journal's exact rendered HTML was found in the frozen export; all five referenced evidence images exist there. The temporary responsive-verification helper was absent from that export and returned the site's 404 screen in the final browser check.
+
+The Cloudflare API confirmed this version at 100% traffic with the application commit annotation above. The final public hero rendered in connected Chrome with its decoded Developer icon, a running timeline, no horizontal overflow, and no recorded site console warnings/errors. The live reader contained Part VII, its completed Release verification account, and 56 headings. Scrolling to the evidence caused all three new images to decode at their expected natural dimensions. Detailed desktop/mobile checks and image comparison were performed against the candidate with the same hero implementation; their evidence and limits are in [Verification](verification.md).
+
+A separate non-browser HTTP refetch could not establish a byte-for-byte public-origin match: most requests returned HTTP 403 with `error code: 1010`; `robots.txt` returned content different from the static file. These responses are recorded as an unsuccessful automated verification path, not as 122 passing checks. The browser-rendered outcome and Cloudflare deployment status are the production evidence for this release. No access-control settings were changed to bypass the response. No GitHub Actions workflow was added or used.
+
+## Previous release — Third Portfolio and journal index
 
 - Production: https://iristheme.rhee.life
 - Worker: `iris-theme`
