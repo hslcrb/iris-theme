@@ -1,5 +1,51 @@
 # Verification
 
+## Complete illustrated development journal — 1 December 2026
+
+Published source: [cf982886df1abab242355d5a99f7931033052ebd](https://github.com/hslcrb/iris-theme/commit/cf982886df1abab242355d5a99f7931033052ebd). The [change from the preceding receipt](https://github.com/hslcrb/iris-theme/compare/1bcd078ff3ab00130904b1bbb6c5342c2e2e3ca2...cf982886df1abab242355d5a99f7931033052ebd) contains only README, canonical-journal, and development-evidence changes. The exact Git tree is `f0d7470fb8dc17f6c97514230d78674b008ed9c0`. Release identifiers and source-publication procedure are in [Deployment](deployment.md).
+
+### Reconstructing and reviewing the development account
+
+The renderer, asset, code-review, and design-review contributors independently reconstructed their actual work or inspected the fixed implementation and retained evidence. One writer integrated their notes into Part VIII before the existing ledger. The chapter explains the overlapping timeline, Canvas/HTML division, city geometry and dot caching, lifecycle and controls, generated-image prompts and alpha preparation, the renderer's ESM/TypeScript inspection failures, the keyboard skip correction, blocked preview paths, real responsive-frame inspection, and the GitHub/Cloudflare publication chain. Failed HTTP results and unmeasured behaviors retain their actual limits.
+
+The assembled chapter then received separate technical and evidence audits. Three narrative corrections were applied: actual mobile icon dimensions replaced an unqualified art-direction size range; city hashing was distinguished from index-based roof/window rules; and pending documentation-release checks were framed as requirements until observed. The evidence review recomputed ten figure and four role-asset fingerprints and dimensions, checked six retained offline sources, verified fixed source links, and reconciled the historical release and failed HTTP totals. Neither reviewer reported a remaining blocker. No application change followed these narrative corrections.
+
+### Fresh source and export checks
+
+The first draft exported successfully. After review corrections, the journal suite and production build were run again on the exact source subsequently published:
+
+- `npm run test:journal`: 5 passed, 0 failed. The tests cover complete source rendering, source/image URL resolution, unique fragments, the raw-HTML guard, and complete date/task indexing.
+- `npm run build`: passed with Next.js 16.4.6; TypeScript completed and all 11 reported static outputs generated. The postbuild normalized 0 segment filenames.
+- `git diff --check`: passed after restoring the preparation step's unrelated fullPage license/CSS line-ending changes.
+- Earlier dated prose and the original commit ledger: compared against the pre-edit source and preserved byte-for-byte.
+- Local Markdown destinations: 34 distinct source paths checked; 13 distinct immutable GitHub source paths verified with the referenced Git object. All article fragments resolve and all generated IDs are unique.
+- Complete export: the canonical renderer's entire HTML appears verbatim in `out/development/index.html`. Every referenced evidence file is byte-identical to its canonical source in the export.
+- Evidence inventory: the ten figure and four role-asset SHA-256 values match their actual files; the six retained offline-source hashes match, and the paired comparison copy is byte-identical to its earlier repository source.
+
+The canonical Markdown SHA-256 is `04b2c8b7b3e7742d0b321dd092f2437cfbc69d1b539bca7d09a4354681855552`. It contains 25,116 whitespace-delimited words; the new part contains 9,644 words, 31 procedure headings, and ten figures. The full article has 88 headings, 78 tasks in three date groups (6, 33, 39), and 15 image elements referencing 12 unique files. The frozen export contains 124 files totaling 10,652,769 bytes. These are fresh documentation-release measurements, not the preceding hero release's 122-file/56-heading figures.
+
+The npm `http-proxy` environment warning and Node's module-type warning remained visible in the test/build tools. They did not fail the checks. The unchanged hero and presentation test suites were not rerun for this documentation-only change; their earlier results remain in their dated sections below.
+
+### Actual production-reader verification
+
+After the Cloudflare API confirmed the new version at 100% traffic, the connected Chrome browser opened the public Development Journal. The article's complete `textContent`, with whitespace collapsed and outer whitespace trimmed, matched the text extracted from the full canonical HTML: **170,636 characters, no first difference**. This comparison covered the entire article and preserved ledger, not selected excerpts. The structured [release evidence](evidence/development-journal-release-2026-12-01.json) records the normalized-text fingerprint and result.
+
+The DOM exposed the expected 88 headings. All fragment links had an existing destination. The December disclosure showed 39 tasks; native activation of the new chapter link updated the fragment and focused `1-december-2026-expanding-the-account-into-a-record-another-contributor-can-follow`. The task index retained ordinary collapsible date groups. Immediate measurements during the page's smooth scrolling did not describe its final resting position, so the subsequent visible state was used to inspect the destination and captures.
+
+The long document initially left distant lazy images undecoded. Native task navigation and scrolling brought the renderer studies, desktop roles, responsive captures, comparison, and older portal evidence into loading range. The final image observation found **all 15 elements loaded**, covering all 12 unique sources, with the natural dimensions recorded in the evidence JSON. The desktop/city/partner/talent sources decoded at 1916 × 917; mobile at 390 × 844; narrow at 320 × 740; tablet at 768 × 1024; reference-sized capture at 1024 × 663; comparison at 2048 × 703; renderer montage at 1440 × 1446; and both earlier PNGs at 1440 × 1000. The measured page did not overflow horizontally.
+
+At the console checkpoint, five `SyntaxError: Identifier 'pickerOverlay' has already been declared` entries came from the browser extension's `content.js`. No site-origin warning or error was recorded. This is a scoped observation, not an empty-console claim. The useful live tab was left on the new chapter for review.
+
+The following is a fresh screenshot of the published reader. Its central illustration is the explicitly labeled offline montage; the screenshot establishes how that evidence appears in the actual journal, not a new browser execution of the city renderer.
+
+![The published Development Journal, with its task index and labeled renderer studies](evidence/development-journal-2026-12-01.jpg)
+
+### Publication boundary and remaining limits
+
+GitHub's source tree matched the reviewed local index; the branch update used a fresh expected parent and no force. Cloudflare's deployment read confirmed the stated Worker version at 100% traffic. The browser checks establish full article text, functioning native navigation, loaded evidence, and the inspected desktop layout. They do not certify every public HTTP response byte, every cache, a physical mobile browser, Safari, assistive technology, or measured rendering performance.
+
+The earlier non-browser HTTP verification path had returned 121 blocked responses and a mismatched `robots.txt`. It was not repeated for this documentation release, and no security setting was changed to make it pass. No GitHub Actions workflow was used. The receipt, fresh reader screenshot, and structured release evidence are outside the canonical rendered source; their separate publication leaves the already verified website export unchanged.
+
 ## English AI-native Third Portfolio — 1 December 2026
 
 Application source: [0c40a47](https://github.com/hslcrb/iris-theme/commit/0c40a472a7bfb303fddf92dca9b4a526cc47b234). The local staged tree and GitHub tree both equal `6363f02108fb708db83673d6fd351f93326c0e25`; all 14 binary publication objects matched their local Git blob digests. The deployed version and timestamp are in [Deployment](deployment.md).

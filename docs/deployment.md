@@ -1,6 +1,29 @@
 # Deployment
 
-## Current release — English AI-native hero
+## Current release — complete illustrated development journal
+
+- Production: https://iristheme.rhee.life/development/#ai-native-hero-complete-account
+- Worker: `iris-theme`
+- Deployment: `31317de2-bc6f-499b-a2df-2ba4e4ca6499`
+- Worker version: `b8caeead-39ac-411e-b1a7-d76333575e61` (100% traffic)
+- Released: 1 December 2026, 12:28:21 Asia/Seoul (`2026-12-01T03:28:21.310734Z`)
+- Source: [cf982886df1abab242355d5a99f7931033052ebd](https://github.com/hslcrb/iris-theme/commit/cf982886df1abab242355d5a99f7931033052ebd), recorded at 12:27:14 Asia/Seoul.
+- Source tree: `f0d7470fb8dc17f6c97514230d78674b008ed9c0`, identical to the verified local Git index.
+- Frozen static export: 124 files, 10,652,769 bytes.
+
+This documentation release adds Part VIII to the shared canonical journal and publishes the same complete text in the Development Journal. The new chapter contains 9,644 whitespace-delimited words across 31 detailed procedure sections. It follows the original brief, repository scope, parallel ownership, animation and renderer mechanics, image generation and preparation, integration corrections, preview failures, actual browser checks, source publication, and the earlier hero deployment. The preceding dated prose and commit ledger are byte-preserved. The full canonical Markdown now contains 25,116 words.
+
+Ten figures accompany the new account: eight actual browser captures, the paired reference comparison, and a labeled montage of six corrected offline renderer studies. The comparison is copied unchanged into the reader's canonical image directory; the montage is explicitly identified as offline evidence. The complete article contains 15 image elements using 12 unique files because Part VII already included three of the captures. The README provides a direct reading path, fixed implementation and receipt commits, visual QA, and the structured historical evidence inventory.
+
+The reviewed five-file source change totaled 1,909,851 bytes. The existing comparison blob was reused at its new canonical path; the new montage blob matched its local Git digest. GitHub's created tree matched `git write-tree`, and the `main` update used the observed `1bcd078ff3ab00130904b1bbb6c5342c2e2e3ca2` parent with `force: false`. The local branch was aligned to the actual published commit after fetching it. No application components, route behavior, dependencies, or GitHub Actions workflow changed.
+
+The asset manifest described all 124 exported paths. Cloudflare requested 34 missing assets in buckets of 12, 11, and 11; upload responses were 202, 202, and 201. The assets-only Worker version was created at `2026-12-01T03:28:16.644377Z`, with the source commit annotation above and the existing compatibility date, trailing-slash handling, and 404 behavior. A subsequent deployment read confirmed 100% traffic on the stated version. Temporary upload and completion credential files were removed.
+
+In the connected production Chrome session, all 170,636 normalized article-text characters matched the text of the complete canonical rendering. The reader exposed 88 headings and 78 indexed tasks, with date-group counts of 6, 33, and 39. Native date/task navigation opened and focused the new chapter. All 15 image elements decoded with their expected natural dimensions after native navigation and scrolling. No horizontal overflow or unresolved fragment destination was found. The recorded console errors came from the browser extension's `pickerOverlay` declaration; no site-origin warning/error was recorded. This is not described as an empty console.
+
+The observed outcome, fresh build checks, image metadata, and browser limits are retained in [Verification](verification.md) and the [documentation release evidence record](evidence/development-journal-release-2026-12-01.json). An [actual reader capture](evidence/development-journal-2026-12-01.jpg) shows the published task index and renderer-study montage. These post-release receipts and their evidence are repository records outside the rendered canonical journal, so publishing them does not require another website build. The earlier unsuccessful bulk HTTP probe was not repeated or recast as a passing result.
+
+## Previous release — English AI-native hero
 
 - Production: https://iristheme.rhee.life/third-portfolio/en/
 - Worker: `iris-theme`
