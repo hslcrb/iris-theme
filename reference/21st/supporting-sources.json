@@ -133,7 +133,35 @@
       ],
       "aliases": {
         "@/components/ui/button": "registry/new-york-v4/ui/button.tsx"
-      }
+      },
+      "npmAliases": {
+        "lucide-react": "lucide-react-originals"
+      },
+      "dependencyCompatibility": [
+        {
+          "requestedModule": "lucide-react",
+          "runtimeAlias": "lucide-react-originals",
+          "package": "lucide-react",
+          "version": "0.468.0",
+          "source": "https://registry.npmjs.org/lucide-react/0.468.0",
+          "reason": "The first production build found missing Github, Linkedin, Twitter and Youtube brand exports in the installed main lucide-react 1.83.0. Only these two original packages bind to the compatible alias; original imports and the main dependency stay unchanged."
+        }
+      ]
+    },
+    "arunachalam-profile-card-testimonial-carousel": {
+      "npmAliases": {
+        "lucide-react": "lucide-react-originals"
+      },
+      "dependencyCompatibility": [
+        {
+          "requestedModule": "lucide-react",
+          "runtimeAlias": "lucide-react-originals",
+          "package": "lucide-react",
+          "version": "0.468.0",
+          "source": "https://registry.npmjs.org/lucide-react/0.468.0",
+          "reason": "The first production build found missing Github, Linkedin, Twitter and Youtube brand exports in the installed main lucide-react 1.83.0. Only these two original packages bind to the compatible alias; original imports and the main dependency stay unchanged."
+        }
+      ]
     }
   }
 }

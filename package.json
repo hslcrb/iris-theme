@@ -4,9 +4,9 @@
     "private": true,
     "license": "GPL-3.0-only",
     "scripts": {
-        "predev": "node scripts/prepare-development-journal.mjs",
+        "predev": "node scripts/prepare-development-journal.mjs && npm run prepare:21st",
         "dev": "next dev --hostname 0.0.0.0",
-        "prebuild": "node scripts/vendor-fullpage.mjs && node scripts/prepare-development-journal.mjs",
+        "prebuild": "node scripts/vendor-fullpage.mjs && node scripts/prepare-development-journal.mjs && npm run prepare:21st",
         "build": "next build",
         "postbuild": "node scripts/normalize-static-segments.mjs",
         "start": "node scripts/preview.mjs",
@@ -16,24 +16,39 @@
         "test:journal": "node --test scripts/test-development-journal.mjs",
         "test:hero": "node --test scripts/test-ai-native-hero.mjs scripts/test-stationary-dots.mjs",
         "test:portfolio": "node --test scripts/test-portfolio-locale.mjs",
-        "notes:presentation": "node scripts/export-presentation-notes.mjs"
+        "notes:presentation": "node scripts/export-presentation-notes.mjs",
+        "prepare:21st": "node scripts/build-21st-runtime.mjs",
+        "verify:21st": "npm run prepare:21st && node scripts/check-21st-runtime.mjs",
+        "pretypecheck": "npm run prepare:21st"
     },
     "dependencies": {
+        "class-variance-authority": "0.7.1",
+        "clsx": "2.1.1",
+        "cn": "0.5.2",
         "framer-motion": "14.14.0",
         "fullpage.js": "4.0.41",
         "gsap": "^3.15.1",
         "lucide-react": "^1.83.0",
+        "lucide-react-originals": "npm:lucide-react@0.468.0",
         "marked": "18.3.0",
+        "motion": "14.14.0",
         "next": "^16.4.6",
+        "radix-ui": "1.8.1",
         "react": "^19.3.1",
-        "react-dom": "^19.3.1"
+        "react-dom": "^19.3.1",
+        "tailwind-merge": "3.7.2",
+        "web-haptics": "0.0.6"
     },
     "devDependencies": {
+        "@tailwindcss/postcss": "4.3.5",
         "@types/node": "^26.6.11",
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
         "eslint": "^9.39.5",
         "eslint-config-next": "^16.4.6",
+        "postcss": "8.5.23",
+        "postcss-selector-parser": "7.2.1",
+        "tailwindcss": "4.3.5",
         "typescript": "^6.0.3"
     }
 }
