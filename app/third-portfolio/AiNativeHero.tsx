@@ -120,11 +120,7 @@ const HeroHeadline = memo(function HeroHeadline({ locale, pretitle, title, opaci
     );
 });
 
-export default function AiNativeHero({ locale = "en", headerY }: {
-    locale?: PortfolioLocale;
-    /** Parent-owned value driven by this hero's clock; reset offscreen, hidden, and on cleanup. */
-    headerY?: MotionValue<number>;
-}) {
+export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLocale }) {
     const copy = heroCopy[locale];
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const stageRef = useRef<HTMLDivElement>(null);
@@ -171,7 +167,6 @@ export default function AiNativeHero({ locale = "en", headerY }: {
             identityY.set(nextFrame.phase === "live" && !state.reduced
                 ? Math.sin((state.elapsed - INTRO_DURATION) / 6000 * Math.PI * 2) * 2
                 : (1 - nextFrame.headline) * 24);
-            headerY?.set(state.reduced ? 0 : Math.sin(state.elapsed / 6000 * Math.PI * 2) * 0.5);
             if (force || !sameUiFrame(lastUiFrame, nextFrame)) {
                 setFrame(nextFrame);
                 lastUiFrame = nextFrame;
@@ -214,10 +209,7 @@ export default function AiNativeHero({ locale = "en", headerY }: {
 
         function preferenceChanged() {
             state.reduced = motion.matches;
-            if (state.reduced) {
-                state.elapsed = INTRO_DURATION;
-                headerY?.set(0);
-            }
+            if (state.reduced) state.elapsed = INTRO_DURATION;
             pointer.current = { x: 0, y: 0, active: false };
             touch = null;
             setReduced(state.reduced);
@@ -228,8 +220,7 @@ export default function AiNativeHero({ locale = "en", headerY }: {
             cancelAnimationFrame(animation);
             lastTime = null;
             touch = null;
-            if (document.hidden) headerY?.set(0);
-            else refresh();
+            if (!document.hidden) refresh();
         }
 
         function intersectionChanged(entries: IntersectionObserverEntry[]) {
@@ -242,10 +233,8 @@ export default function AiNativeHero({ locale = "en", headerY }: {
             cancelAnimationFrame(animation);
             lastTime = null;
             touch = null;
-            if (!visible) {
-                pointer.current.active = false;
-                headerY?.set(0);
-            } else refresh();
+            if (!visible) pointer.current.active = false;
+            else refresh();
         }
 
         function contextUnavailable() {
@@ -341,9 +330,8 @@ export default function AiNativeHero({ locale = "en", headerY }: {
             stage.removeEventListener("pointerup", pointerReleased);
             stage.removeEventListener("pointercancel", pointerLeft);
             state.refresh = () => {};
-            headerY?.set(0);
         };
-    }, [headerY, identityY]);
+    }, [identityY]);
 
     function togglePlayback() {
         const next = !playback.current.paused;
