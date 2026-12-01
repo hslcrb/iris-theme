@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
+import { ArrowDown, Pause, Play } from "lucide-react";
 import { motion, useMotionValue, type MotionValue } from "framer-motion";
 import { memo, useEffect, useRef, useState } from "react";
 import { drawHeroScene, type HeroPointer } from "./hero-scene";
@@ -12,29 +12,20 @@ import {
 import type { PortfolioLocale } from "./locale";
 import styles from "./AiNativeHero.module.css";
 
+const LIVE_START = Math.max(INTRO_DURATION, ROLE_START + 1000);
+
 const heroCopy = {
     en: {
         pretitle: "A new-generation",
         title: "AI native",
         identity: "Hose Rhee — a new-generation AI native",
         skipLink: "Skip to introduction",
-        skip: "Skip intro",
-        replay: "Replay intro",
         pause: "Pause",
         resume: "Resume",
-        pauseLabel: "Pause animation",
-        resumeLabel: "Resume animation",
-        controls: "Introduction animation",
-        work: "Explore selected work",
-        phases: {
-            build: "A small town, before the skyline",
-            restore: "Restoring Hwaseong",
-            connect: "Building Suwon Station",
-            ascend: "Following Flying Suwon",
-            celebrate: "A city in celebration",
-            reveal: "A field of possibility",
-            live: "",
-        },
+        pauseLabel: "Pause role animation",
+        resumeLabel: "Resume role animation",
+        controls: "Role animation",
+        work: "Scroll to explore",
         roles: {
             publisher: { text: "Publisher", description: "Ideas, made visible" },
             developer: { text: "Developer", description: "Systems, built with intention" },
@@ -47,23 +38,12 @@ const heroCopy = {
         title: "AI 네이티브",
         identity: "호세 — 새로운 세대의 AI 네이티브",
         skipLink: "소개로 건너뛰기",
-        skip: "인트로 건너뛰기",
-        replay: "인트로 다시 보기",
         pause: "일시정지",
         resume: "계속 재생",
         pauseLabel: "애니메이션 일시정지",
         resumeLabel: "애니메이션 계속 재생",
-        controls: "소개 애니메이션",
-        work: "대표 프로젝트 보기",
-        phases: {
-            build: "도시가 자라기 전, 작은 마을",
-            restore: "수원화성을 다시 잇다",
-            connect: "수원역과 새로운 도시",
-            ascend: "플라잉수원을 따라 위로",
-            celebrate: "도시를 밝히는 축제",
-            reveal: "가능성이 펼쳐지는 순간",
-            live: "",
-        },
+        controls: "역할 애니메이션",
+        work: "스크롤로 둘러보기",
         roles: {
             publisher: { text: "퍼블리셔", description: "아이디어를 읽히는 화면으로" },
             developer: { text: "개발자", description: "의도를 담아 작동하는 시스템으로" },
@@ -125,9 +105,9 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const stageRef = useRef<HTMLDivElement>(null);
     const identityY = useMotionValue(0);
-    const playback = useRef({ elapsed: 0, paused: false, reduced: false, refresh: () => {} });
+    const playback = useRef({ elapsed: LIVE_START, paused: false, reduced: false, refresh: () => {} });
     const pointer = useRef<HeroPointer>({ x: 0, y: 0, active: false });
-    const [frame, setFrame] = useState(() => heroFrame(0, true));
+    const [frame, setFrame] = useState(() => heroFrame(LIVE_START));
     const [initialized, setInitialized] = useState(false);
     const [paused, setPaused] = useState(false);
     const [reduced, setReduced] = useState(false);
@@ -143,18 +123,18 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
         const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const state = playback.current;
         state.reduced = motion.matches;
-        if (state.reduced) state.elapsed = INTRO_DURATION;
+        if (state.reduced) state.elapsed = LIVE_START;
         let animation = 0;
         let width = 1;
         let height = 1;
         let lastTime: number | null = null;
         let canvasSchedule: HeroCanvasSchedule = { lastPaint: 0, readyAt: 0, yieldFrame: false };
         let disposed = false;
-        let lastUiFrame = heroFrame(0, true);
+        let lastUiFrame = heroFrame(LIVE_START);
+        let canvasDirty = true;
         const initialBounds = stage.getBoundingClientRect();
         let stageVisible = initialBounds.bottom > 0 && initialBounds.top < window.innerHeight;
         let contextLost = false;
-        let touch: { id: number; x: number; y: number; started: number } | null = null;
 
         function paint(now: number, force = false) {
             if (disposed || contextLost || document.hidden || !stageVisible) return;
@@ -174,10 +154,11 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             const interval = width < 600 ? 1000 / 30 : 1000 / 60;
             const turn = chooseHeroCanvasPaint(canvasSchedule, now, performance.now(), interval, force);
             canvasSchedule = turn.schedule;
-            if (turn.paint) {
+            if (turn.paint && (force || canvasDirty)) {
                 const startedAt = performance.now();
                 drawHeroScene(context, width, height, state.elapsed, pointer.current, state.reduced);
                 canvasSchedule = finishHeroCanvasPaint(now, startedAt, performance.now(), interval);
+                canvasDirty = false;
             }
         }
 
@@ -209,9 +190,8 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
 
         function preferenceChanged() {
             state.reduced = motion.matches;
-            if (state.reduced) state.elapsed = INTRO_DURATION;
+            if (state.reduced) state.elapsed = LIVE_START;
             pointer.current = { x: 0, y: 0, active: false };
-            touch = null;
             setReduced(state.reduced);
             refresh();
         }
@@ -219,7 +199,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
         function visibilityChanged() {
             cancelAnimationFrame(animation);
             lastTime = null;
-            touch = null;
             if (!document.hidden) refresh();
         }
 
@@ -232,7 +211,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             setInView(visible);
             cancelAnimationFrame(animation);
             lastTime = null;
-            touch = null;
             if (!visible) pointer.current.active = false;
             else refresh();
         }
@@ -250,47 +228,18 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
         }
 
         function pointerMoved(event: PointerEvent) {
-            if (event.pointerType === "touch") {
-                if (touch && Math.hypot(event.clientX - touch.x, event.clientY - touch.y) > 12) touch = null;
-                return;
-            }
-            // Track the latest target while paused; the frozen clock prevents drawing movement.
-            if (!stage || state.reduced) return;
+            // Restore the original direct contact response; touch keeps native scrolling.
+            if (!stage || state.reduced || event.pointerType === "touch") return;
             const bounds = stage.getBoundingClientRect();
-            pointer.current = { ...pointer.current, x: event.clientX - bounds.left, y: event.clientY - bounds.top, active: true };
+            pointer.current = { x: event.clientX - bounds.left, y: event.clientY - bounds.top, active: true };
+            canvasDirty = true;
+            if (state.paused) refresh();
         }
 
         function pointerLeft() {
             pointer.current.active = false;
-            touch = null;
-        }
-
-        function rippleAt(event: PointerEvent) {
-            if (!stage || state.paused || state.reduced) return;
-            const bounds = stage.getBoundingClientRect();
-            const x = event.clientX - bounds.left;
-            const y = event.clientY - bounds.top;
-            pointer.current = { ...pointer.current, ripple: { x, y, time: state.elapsed } };
-        }
-
-        function pointerPressed(event: PointerEvent) {
-            if (!event.isPrimary) {
-                touch = null;
-                return;
-            }
-            if (state.paused || state.reduced
-                || (event.target instanceof Element && event.target.closest("a, button"))) return;
-            if (event.pointerType === "touch") {
-                touch = { id: event.pointerId, x: event.clientX, y: event.clientY, started: event.timeStamp };
-            } else if (event.button === 0) {
-                rippleAt(event);
-            }
-        }
-
-        function pointerReleased(event: PointerEvent) {
-            if (touch && touch.id === event.pointerId && event.timeStamp - touch.started <= 500
-                && Math.hypot(event.clientX - touch.x, event.clientY - touch.y) <= 12) rippleAt(event);
-            touch = null;
+            canvasDirty = true;
+            if (state.paused) refresh();
         }
 
         state.refresh = refresh;
@@ -304,8 +253,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
         document.addEventListener("visibilitychange", visibilityChanged);
         stage.addEventListener("pointermove", pointerMoved, { passive: true });
         stage.addEventListener("pointerleave", pointerLeft);
-        stage.addEventListener("pointerdown", pointerPressed, { passive: true });
-        stage.addEventListener("pointerup", pointerReleased, { passive: true });
         stage.addEventListener("pointercancel", pointerLeft);
         const initialFrame = requestAnimationFrame(() => {
             setInitialized(true);
@@ -326,8 +273,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             document.removeEventListener("visibilitychange", visibilityChanged);
             stage.removeEventListener("pointermove", pointerMoved);
             stage.removeEventListener("pointerleave", pointerLeft);
-            stage.removeEventListener("pointerdown", pointerPressed);
-            stage.removeEventListener("pointerup", pointerReleased);
             stage.removeEventListener("pointercancel", pointerLeft);
             state.refresh = () => {};
         };
@@ -340,22 +285,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
         playback.current.refresh();
     }
 
-    function replay() {
-        playback.current.elapsed = 0;
-        playback.current.paused = false;
-        pointer.current = { x: 0, y: 0, active: false };
-        setPaused(false);
-        playback.current.refresh();
-    }
-
-    function skipIntro() {
-        playback.current.elapsed = Math.max(INTRO_DURATION, ROLE_START + 1000);
-        pointer.current = { x: 0, y: 0, active: false };
-        playback.current.refresh();
-    }
-
-    const intro = initialized && frame.phase !== "live";
-
     return (
         <section
             id="introduction"
@@ -367,13 +296,9 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             data-reduced={reduced}
             data-in-view={inView}
         >
-            <a className={styles["skip-link"]} href="#hero-introduction" onClick={skipIntro}>{copy.skipLink}</a>
+            <a className={styles["skip-link"]} href="#hero-introduction">{copy.skipLink}</a>
             <div ref={stageRef} className={styles.stage}>
                 <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
-
-                {intro && frame.phase !== "reveal" && (
-                    <p className={styles["intro-caption"]} aria-hidden="true">{copy.phases[frame.phase]}</p>
-                )}
 
                 <div className={styles.center}>
                     <HeroHeadline locale={locale} pretitle={frame.pretitle} title={frame.title} opacity={frame.headline} y={identityY} />
@@ -423,16 +348,11 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
                 </div>
 
                 <div className={styles["stage-footer"]}>
-                    <a className={styles["work-link"]} href="#work" onClick={skipIntro}>
+                    <a className={styles["work-link"]} href="#work">
                         {copy.work}<ArrowDown size={17} aria-hidden="true" />
                     </a>
                     {initialized && !reduced && (
                         <div className={styles.controls} role="group" aria-label={copy.controls}>
-                            {intro ? (
-                                <button type="button" onClick={skipIntro}>{copy.skip}<ArrowRight size={15} aria-hidden="true" /></button>
-                            ) : (
-                                <button type="button" onClick={replay}><RotateCcw size={15} aria-hidden="true" />{copy.replay}</button>
-                            )}
                             <button type="button" onClick={togglePlayback} aria-label={paused ? copy.resumeLabel : copy.pauseLabel} aria-pressed={paused}>
                                 {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
                                 {paused ? copy.resume : copy.pause}
@@ -440,7 +360,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
                         </div>
                     )}
                 </div>
-                <div className={styles["intro-progress"]} aria-hidden="true" style={{ transform: `scaleX(${frame.progress})`, opacity: intro ? 1 : 0 }} />
             </div>
         </section>
     );

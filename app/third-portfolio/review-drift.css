@@ -1,0 +1,178 @@
+/*
+ * Scoped equivalents of the utilities in the supplied two-file review demo.
+ * This application does not use Tailwind. Keeping the original class strings
+ * makes the copy auditable without installing a site-wide utility reset.
+ * Every rule is confined to this demo, including its small preflight subset.
+ */
+.review-drift-demo {
+    color: #000;
+    color-scheme: light;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-align: start;
+}
+
+.review-drift-demo,
+.review-drift-demo *,
+.review-drift-demo *::before,
+.review-drift-demo *::after {
+    box-sizing: border-box;
+    border: 0 solid;
+}
+
+.review-drift-demo :is(h1, h2, h3, h4, h5, h6, p, ul, ol, figure) {
+    margin: 0;
+    padding: 0;
+}
+
+.review-drift-demo :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+}
+
+/* The retained portfolio shell assigns all headings weight 550. The supplied
+ * serif demo inherits regular weight; retain it regardless of stylesheet order. */
+.review-drift-demo.review-drift-demo :is(h1, h2, h3, h4, h5, h6) {
+    font-weight: inherit;
+}
+
+.review-drift-demo :is(ul, ol) { list-style: none; }
+.review-drift-demo em { font-family: inherit; font-weight: inherit; font-style: italic; }
+.review-drift-demo img { display: block; max-width: 100%; height: auto; }
+
+:is(.review-drift-demo, .review-drift-demo *)[class~="pointer-events-none"] { pointer-events: none; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="absolute"] { position: absolute; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="relative"] { position: relative; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="sticky"] { position: sticky; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="inset-0"] { inset: 0; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="left-0"] { left: 0; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="top-0"] { top: 0; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="-z-10"] { z-index: -10; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="isolate"] { isolation: isolate; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="flex"] { display: flex; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="grid"] { display: grid; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="flex-1"] { flex: 1; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="shrink-0"] { flex-shrink: 0; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="flex-col"] { flex-direction: column; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="items-center"] { align-items: center; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="justify-between"] { justify-content: space-between; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="gap-3"] { gap: 0.75rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="gap-5"] { gap: 1.25rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="h-full"] { height: 100%; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="h-[40%]"] { height: 40%; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="h-[100svh]"] { height: 100svh; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="h-[min(440px,80cqh,max(320px,54cqh))]"] { height: min(440px, 80cqh, max(320px, 54cqh)); }
+:is(.review-drift-demo, .review-drift-demo *)[class~="min-h-screen"] { min-height: 100vh; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="min-h-[380px]"] { min-height: 380px; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="w-full"] { width: 100%; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="w-[min(400px,84cqw)]"] { width: min(400px, 84cqw); }
+:is(.review-drift-demo, .review-drift-demo *)[class~="min-w-0"] { min-width: 0; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="max-w-[1100px]"] { max-width: 1100px; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="max-w-[24ch]"] { max-width: 24ch; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="aspect-[4/3]"] { aspect-ratio: 4 / 3; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="mx-auto"] { margin-inline: auto; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="mt-2"] { margin-top: 0.5rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="mt-3"] { margin-top: 0.75rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="mt-5"] { margin-top: 1.25rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="mt-14"] { margin-top: 3.5rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="overflow-hidden"] { overflow: hidden; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="overflow-clip"] { overflow: clip; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="rounded-[10px]"] { border-radius: 10px; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="rounded-[16px]"] { border-radius: 16px; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="rounded-[20px]"] { border-radius: 20px; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="bg-[#f4f3ef]"] { background-color: #f4f3ef; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="p-2.5"] { padding: 0.625rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="p-5"] { padding: 1.25rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="px-3"] { padding-inline: 0.75rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="px-5"] { padding-inline: 1.25rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="px-6"] { padding-inline: 1.5rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="py-3"] { padding-block: 0.75rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="py-4"] { padding-block: 1rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="py-20"] { padding-block: 5rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="pb-3"] { padding-bottom: 0.75rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="pt-3"] { padding-top: 0.75rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="pt-10"] { padding-top: 2.5rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="text-center"] { text-align: center; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="text-xs"] { font-size: 0.75rem; line-height: 1rem; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="text-[12px]"] { font-size: 12px; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="text-[13px]"] { font-size: 13px; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="text-[14px]"] { font-size: 14px; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="text-[20px]"] { font-size: 20px; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="text-[21px]"] { font-size: 21px; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="text-[23px]"] { font-size: 23px; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="text-[48px]"] { font-size: 48px; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="text-[clamp(36px,6vw,88px)]"] { font-size: clamp(36px, 6vw, 88px); }
+:is(.review-drift-demo, .review-drift-demo *)[class~="font-medium"] { font-weight: 500; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="uppercase"] { text-transform: uppercase; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="leading-none"] { line-height: 1; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="leading-snug"] { line-height: 1.375; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="leading-[0.98]"] { line-height: 0.98; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="leading-[1.15]"] { line-height: 1.15; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="leading-[1.2]"] { line-height: 1.2; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="tracking-widest"] { letter-spacing: 0.1em; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="tracking-[-0.005em]"] { letter-spacing: -0.005em; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="tracking-[-0.01em]"] { letter-spacing: -0.01em; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="tracking-[-0.02em]"] { letter-spacing: -0.02em; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="tracking-[0.14em]"] { letter-spacing: 0.14em; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="text-neutral-600"] { color: oklch(43.9% 0 0); }
+:is(.review-drift-demo, .review-drift-demo *)[class~="text-white"] { color: #fff; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="text-white/55"] { color: rgb(255 255 255 / 55%); }
+:is(.review-drift-demo, .review-drift-demo *)[class~="opacity-[0.05]"] { opacity: 0.05; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="opacity-[0.46]"] { opacity: 0.46; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="mix-blend-multiply"] { mix-blend-mode: multiply; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="mix-blend-overlay"] { mix-blend-mode: overlay; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="object-cover"] { object-fit: cover; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="select-none"] { -webkit-user-select: none; user-select: none; }
+:is(.review-drift-demo, .review-drift-demo *)[class~="will-change-transform"] { will-change: transform; }
+
+:is(.review-drift-demo, .review-drift-demo *)[class~="sr-only"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+@media (min-width: 640px) {
+    .review-drift-demo [class~="sm:grid-cols-2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 768px) {
+    .review-drift-demo [class~="md:px-5"] { padding-inline: 1.25rem; }
+    .review-drift-demo [class~="md:px-12"] { padding-inline: 3rem; }
+    .review-drift-demo [class~="md:py-5"] { padding-block: 1.25rem; }
+    .review-drift-demo [class~="md:py-28"] { padding-block: 7rem; }
+    .review-drift-demo [class~="md:pt-20"] { padding-top: 5rem; }
+}
+
+@media (min-width: 1024px) {
+    .review-drift-demo [class~="lg:grid-cols-3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (min-width: 560px) {
+    .review-drift-demo [class~="@min-[560px]:flex-row-reverse"] { flex-direction: row-reverse; }
+    .review-drift-demo [class~="@min-[560px]:h-full"] { height: 100%; }
+    .review-drift-demo [class~="@min-[560px]:w-[46%]"] { width: 46%; }
+    .review-drift-demo [class~="@min-[560px]:w-[min(400px,60cqw)]"] { width: min(400px, 60cqw); }
+    .review-drift-demo [class~="@min-[560px]:w-[min(720px,76cqw)]"] { width: min(720px, 76cqw); }
+}
+
+/* Tailwind's @4xl container size is 56rem (896px at the default root size). */
+@container (min-width: 56rem) {
+    .review-drift-demo [class~="@4xl:w-[min(720px,52cqw)]"] { width: min(720px, 52cqw); }
+    .review-drift-demo [class~="@4xl:p-7"] { padding: 1.75rem; }
+    .review-drift-demo [class~="@4xl:px-5"] { padding-inline: 1.25rem; }
+    .review-drift-demo [class~="@4xl:py-5"] { padding-block: 1.25rem; }
+    .review-drift-demo [class~="@4xl:text-[23px]"] { font-size: 23px; }
+    .review-drift-demo [class~="@4xl:text-[30px]"] { font-size: 30px; }
+    .review-drift-demo [class~="@4xl:text-[76px]"] { font-size: 76px; }
+}
