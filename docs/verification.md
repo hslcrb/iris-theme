@@ -1,5 +1,57 @@
 # Verification
 
+## Native deployment recovery — 2 December 2026
+
+**Status: fresh local validation passed; native trigger saved; first build failed during cloning, and its dangling-submodule repair is locally verified.** The original tested application source is [b3e360b00a0f5bc4d8c4cbc620fc4493f3b0e061](https://github.com/hslcrb/iris-theme/commit/b3e360b00a0f5bc4d8c4cbc620fc4493f3b0e061), independently read from remote main before creating a detached sibling worktree. The original dirty stopped-design checkout was preserved. Application files and dependencies remain unchanged; one unused, unmapped Git submodule entry is now staged for removal. [Part XVII](portfolio-development-log.md#main-automatic-deployment) records the process and [Deployment](deployment.md) records the saved native commands and credential scope. Neither deployment success nor automatic push-event execution is claimed yet.
+
+### Fresh checks on the published main source
+
+| Command or inspection | Observed result |
+| --- | --- |
+| `npm ci --no-audit --no-fund` | Passed; 359 locked packages installed |
+| `npm run test:journal` | 5 passed |
+| `npm run test:hero` | 17 passed |
+| `npm run test:portfolio` | 4 passed |
+| `npm run test:presentation` | 6 passed |
+| `npm run typecheck` | Passed |
+| `npm run lint` | 0 errors; 2 historical warnings in `diagonal-review-drift.tsx` |
+| `npm run build` | Passed with Next.js 16.4.6; fifteen routes |
+| Frozen `b3e360b` export | 226 files; 24,918,858 bytes |
+
+The complete canonical rendering occurred verbatim inside the exported development reader: 516,553 JavaScript-string characters and 210 headings. All fifty-five unique article image paths existed in the output, and no article fragment link pointed to a missing ID. The source Markdown was 473,219 characters / 473,754 UTF-8 bytes, with SHA-256 `a3cf452d2b3f8103a0eafcbc7cdcdfe2494e6b93c347f8e41661b12cf8d7d80a`. These measurements precede the appended recovery account and are tied to the fixed main source, not the later enlarged journal.
+
+The neutral, English and Korean portfolio exports each contained one main landmark, one h1 and unique IDs. The hero, review, skills and glass sections were present. All five removed outline section IDs were absent, as were stale about/projects fragment links and the rendered portrait. The two incidental fullPage preparation changes were restored without a broader checkout reset. The stopped redesign was not built or published as this source.
+
+### Earlier dashboard preparation and verification boundary
+
+The specifically authorized Cloudflare account-dashboard tab was selected, the expected GitHub sign-in completed, and the existing Worker's native main-branch form was prepared. The default wide-permission token was not created. A narrower dedicated user token is at review with account Workers Scripts Write and Account Settings Read, plus Workers Routes Write and Zone Read limited to `rhee.life`, expiring 2 December 2027. Creation has not been submitted because the browser control requires per-action confirmation. No token, production trigger or build result is reported as completed.
+
+The active deployment remains `cc19ca6f-1e42-4dff-ae94-ee617b90398b`, version `9344d362-316c-422a-8fce-94fe03264406` at 100%, for application source `03c614a92623f265a534fbfc36669e4308899326`. Dashboard setup inspection is not a visual or interaction check of the public portfolio. No new screenshot, public HTTP byte comparison, production journal equality or new live release has been established by this recovery.
+
+### Subsequent token approval and saved native trigger
+
+The owner supplied the required action-time approval, after which the reviewed four-permission user token was created at `2026-12-01T19:15:06Z`. Verification reported it active and expiring `2027-12-02T14:59:59Z`. The first verification failed with HTTP 400 because the dashboard clipboard contained a full curl command instead of a raw token; extracting its Authorization value in memory resolved that format error. No extra permission or replacement token was needed. The raw credential and copied command are omitted from the public evidence.
+
+The Builds API registered user build-token record `9862c754-bf82-42e2-b18f-eec94d47fad1` and created trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc` at `2026-12-01T19:19:51Z`. Its production branch is `main`; all paths are watched with `*`, with no exclusions or other-branch trigger. The locked build command, pinned `cf` deploy command, disabled cache and two explicit build variables were saved. Native build `43007ccd-4207-4d09-a7bb-c2ec3839d76b` was started for `b3e360b` and queued at `2026-12-01T19:20:04.903Z`. This verifies setup and job acceptance, not a successful build or active replacement version. Push-event automation remains to be observed on the next main update.
+
+### Verification of the initial prepared recovery account
+
+After the four new dated subsections were appended, the five journal tests passed again and a new production build completed all fifteen routes. The complete enlarged canonical rendering occurs verbatim in the exported reader: 529,177 JavaScript-string characters / 529,720 UTF-8 bytes, with 214 headings. All fifty-five unique image paths exist, and all article fragment links resolve. Its rendered SHA-256 is `1410be3dbabf649df475687d29954e45ac557d13c7151fbb6d19e3bd3a5bacfd`; the canonical Markdown SHA-256 is `ed1786c3e4759b7502a00351427eb795c4da3b7ab0d3743ee56c208ea0bb5f6b`. The enlarged static export contains 226 files totaling 24,989,747 bytes. These are local measurements of the prepared documentation change, which has not yet been committed or deployed.
+
+The new narrative adds 1,554 words without changing the preceding journal or recorded commit ledger; an exact source comparison verified that preservation. Only the two incidental fullPage vendor changes were restored after the build. The authored diff passes `git diff --check`. Updating this verification receipt does not modify the rendered journal. Any later change to the prepared account must receive a new journal test, build and complete-render comparison before release.
+
+### First native build failure and the minimal repository repair
+
+Build `43007ccd-4207-4d09-a7bb-c2ec3839d76b` initialized its environment successfully, began cloning, and failed while updating repository submodules at `2026-12-01T19:20:15Z`. Neither the npm build command nor the deploy command ran. Git inspection found the sole mode-`160000` entry `rocket-music` pointing to `2a799d3389258ea4facdb3be05ad3e231860546e`, with no `.gitmodules` file. `git submodule status` reproduced the missing-mapping error. History identifies the entry's creation in `6d361cde78838cd1cd88da29253f0f17d4831e86`; no application or build configuration reference to it was found.
+
+Only that gitlink was removed from the index. `git submodule status` and `git submodule update --init --recursive` then completed with exit code zero. The original reference remains in history; no external repository or ordinary reference-file directory was deleted. The staged metadata repair and the complete updated account will be published together. A succeeding native clone, build and deployment still require observation after that push.
+
+### Final local freeze after the clone repair
+
+The complete six-subsection recovery account was frozen after the observed native failure and local metadata repair. The five journal tests passed again, and `npm run build` completed fifteen routes. The exact 537,096-character / 537,643-byte canonical HTML occurs verbatim in the exported reader, with 216 headings. All fifty-five unique article image paths exist, and every article fragment resolves. Rendered HTML SHA-256 is `df5c7ea55959c76b33d3a66df5034d41c2bc25c39818e8556c6484d4c0d51eef`; canonical Markdown SHA-256 is `2dcd6fd47f7427b568c413cfea85615f0824174f7c43c24d541d3812bcc3e25a`. The frozen local export contains 226 files totaling 25,033,482 bytes.
+
+The recovery now adds 2,507 words. An exact comparison again established that all preceding journal prose and the complete commit ledger remain unchanged. Only the two incidental fullPage vendor changes were restored after building. The final authored diff passes the whitespace check, and the root-owned staged `rocket-music` gitlink deletion remains intact. This freeze covers the source prepared for the next main push; it is not a remote build or live deployment receipt.
+
 ## Native main-branch deployment — closing check, 2 December 2026
 
 The GitHub repository connection was created, but no production build trigger exists. A fresh Cloudflare API read after the unsuccessful authorization and dashboard-access attempts confirmed an empty trigger list and zero build tokens named for iris-theme. The active deployment remains `cc19ca6f-1e42-4dff-ae94-ee617b90398b`, version `9344d362-316c-422a-8fce-94fe03264406` at 100%, created `2026-12-01T17:47:25.311954Z`. The outline removal and the subsequent journal are committed source only, not a newly verified live release. The account API token permissions endpoint returned 403 / 9109; the browser session had no write controls. No build, lint, typecheck, browser check, or new deployment was run in this closing documentation pass. Earlier tests below belong to their original release. See [Part XVII](portfolio-development-log.md#main-automatic-deployment) and [Deployment](deployment.md).

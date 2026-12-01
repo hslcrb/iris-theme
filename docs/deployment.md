@@ -1,6 +1,35 @@
 # Deployment
 
-## Required production workflow — native main-branch automatic deployment
+## Current recovery checkpoint — 2 December 2026
+
+**Status: dedicated user token active and native main-only trigger saved; first build failed during submodule checkout, with the local repair prepared for publication.** The owner approved the reviewed token creation and deployment at the action-time confirmation. The custom user token named `iris-theme main deployment` was created and verified active. The existing Worker's native trigger and environment variables are saved. The detailed account extends [Part XVII](portfolio-development-log.md#main-automatic-deployment); the earlier prepared state, failed authorization attempts and release receipts remain historical records.
+
+| Native production setting | Saved value |
+| --- | --- |
+| Worker | Existing `iris-theme` |
+| Repository and branch | `hslcrb/iris-theme`, `main` |
+| Root directory | `/` |
+| Build command | `npm ci && npm run build` |
+| Deploy command | `npx --yes cf@1.0.0-rc.6 deploy ./out` |
+| Node version | `NODE_VERSION=24.22.3` |
+| Dependency installation | `SKIP_DEPENDENCY_INSTALL=1`; the explicit `npm ci` uses the lockfile |
+| Watch scope | All paths, including Markdown |
+| Preview builds | Disabled |
+| Build caching | Disabled |
+
+The supported credential is a user token. The current [Workers Builds documentation](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token) says account-owned tokens are not yet supported, so the earlier `account-api-tokens.write` rejection is not itself a prescription for fixing the pipeline. The dashboard's broader default token was not created. The approved custom token contains account Workers Scripts Write and Account Settings Read, and Workers Routes Write plus Zone Read for `rhee.life`. It was created at `2026-12-01T19:15:06Z` and verified active, with expiry `2027-12-02T14:59:59Z`. No credential value is recorded or committed. The account-level script permission is not described as a per-Worker restriction.
+
+Build-token record `9862c754-bf82-42e2-b18f-eec94d47fad1` was registered, and production trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc` was created at `2026-12-01T19:19:51Z`. The first native build, `43007ccd-4207-4d09-a7bb-c2ec3839d76b`, was seeded through the trigger API for source `b3e360b00a0f5bc4d8c4cbc620fc4493f3b0e061` and queued at `2026-12-01T19:20:04.903Z`. It failed during repository submodule checkout at `2026-12-01T19:20:15Z`, before either configured command ran. A subsequent main-branch push must demonstrate automatic event-triggered execution; the manually seeded first native job alone does not establish that event path.
+
+The committed tree contained an unused `rocket-music` gitlink, mode `160000`, without any `.gitmodules` mapping. The same missing-mapping error was reproduced locally. Only that dangling index entry was removed; its original pointer and introduction in [6d361cd](https://github.com/hslcrb/iris-theme/commit/6d361cde78838cd1cd88da29253f0f17d4831e86) remain in history. Both recursive submodule initialization and submodule status then returned zero. This repair and the updated journal are prepared for the next main push; a successful native deployment has not yet been established.
+
+The independently verified main source [b3e360b00a0f5bc4d8c4cbc620fc4493f3b0e061](https://github.com/hslcrb/iris-theme/commit/b3e360b00a0f5bc4d8c4cbc620fc4493f3b0e061) was built in an isolated clean worktree, preserving the stopped draft in the original checkout. All thirty-two existing tests, TypeScript and the production build passed. ESLint had zero errors and its two historical review warnings. That source exported fifteen routes and 226 files totaling 24,918,858 bytes. The subsequent recovery account changes the journal; its updated export is recorded separately in [Verification](verification.md).
+
+After the first native clone failure and local gitlink correction were recorded, the final journal suite passed all five tests and the production rebuild completed fifteen routes. The frozen local release candidate contains 226 files totaling 25,033,482 bytes. Its complete canonical reader HTML matches the export verbatim, with 216 headings and all fifty-five unique evidence images present. The final Markdown SHA-256 is `2dcd6fd47f7427b568c413cfea85615f0824174f7c43c24d541d3812bcc3e25a`. The prepared publication consists of the three documentation files and the single dangling-gitlink deletion; no application component or dependency change is included.
+
+The last verified active production source remains `03c614a92623f265a534fbfc36669e4308899326`, version `9344d362-316c-422a-8fce-94fe03264406`, deployment `cc19ca6f-1e42-4dff-ae94-ee617b90398b` at 100%. The failed native job did not replace that release. The next build must be checked against its actual Git source and active Worker version before the removal or recovery account can be described as live. No manual asset upload or GitHub Actions substitution was used.
+
+## Earlier setup attempt — native main-branch automatic deployment
 
 **Status: repository connection created; production trigger blocked by build-token authorization.** The existing iris-theme Worker has no associated build configuration (404 / 12040) and its trigger list is empty. The repository connection for hslcrb/iris-theme is `71f806af-43cf-45e0-b4ff-75ce86e9e3e3`. The current connection lacks `account-api-tokens.write`; user token permission-group reads also returned 403. A dedicated authorized build token is needed to create the native production trigger. No other project's token was reused. See [Part XVII](portfolio-development-log.md#main-automatic-deployment).
 
