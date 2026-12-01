@@ -1710,6 +1710,17 @@ A fresh publication check found one more concurrent checkpoint, `2ae7c761a6e45c2
 
 The active landing retains the visible HTML identity used during this session's fixed-candidate checks. Importing the other renderer would have replaced that reviewed path with a new path whose acceptance was still pending in the published record. The outlined SVGs remain traceable experimental assets, not the visible heading used by this release. The merged history and Parts X and XI make the two implementations and their observations distinct. No claim is made that a later screenshot from one implementation verifies the other, and the other worktree and pull request were not reset or rewritten.
 
+
+### 1 December 2026 — final integration, release handoff and address correction
+
+The owner clarified that the official IRIS address is https://iristheme.rhee.life/ and that www.iris.rhee.life was supplied by mistake. The earlier DNS failure was an observation of the mistaken address, not a production outage. The existing Worker and correct custom domain remain the release target.
+
+The bilingual Third Portfolio was merged through [PR 2](https://github.com/hslcrb/iris-theme/pull/2) at 17:44:31 KST, with merge commit `054e24307864dd23b484d5c06a138fdae6bf5342`. The reviewed feature commit was `d488ee7a7306a04a8a1fddfc8c9b261085207a91`, tree `e989fea8feb56e664601ff73c046342f112f90f1`. The PR records 14 commits and 109 changed files. Concurrent hero experiments were retained in history, while the active HTML heading remained separate from the decorative canvas. The project-first landing, Sejong journey and IA controls, Hetras comparison and original image sequence, portrait, qualifications and bilingual navigation were integrated. Wanted Sans is used for Hangul while Latin text retains Manrope. The preview is activated on demand; explicit 44-pixel close controls handle the cross-origin focus limitation.
+
+The preceding implementation session reported lint, TypeScript, 27 tests and 15 static outputs passing. The version-bound production acceptance in PR 2 identifies Worker version `510a6ff9-8273-411e-81c5-7760b5682ad0` and deployment `09baca6f-14eb-4e9e-9fea-ffaa616da049` at 17:31:33 KST. The journal comparison matched 343,410 normalized text characters, 35 chunks, 171 headings and 158 indexed tasks. Concurrent deployment changes required separating observations by release. The final browser session reached the English identity with heading opacity one and navigated to the work section. These are historical implementation-session checks, not new tests of this documentation amendment. The temporary review environment was reported removed. The JobKorea resume was not accessed; no private raw document was republished. Safari, physical-phone and FPS certification remain outside the verified scope.
+
+At the owner's renewed instruction, this closing entry is inserted before the existing commit ledger without replacing prior chapters or their evidence. The scope is documentation only; no application behavior is changed. The website renders the canonical Markdown at `/development/` during a static build, so publication of this source amendment alone does not establish that the live reader has been rebuilt. No new build or deployment is claimed in this entry.
+
 ## Recorded commit sequence
 
 These are the repository records available before the mandatory journal-and-delivery rule was added. Deployment-note commits record releases; they are kept separate from the application changes they describe.
