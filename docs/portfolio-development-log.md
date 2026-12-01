@@ -1551,6 +1551,16 @@ The next correction separates the artwork's painted region from the identity's r
 
 *The second representation also failed. This later independent Publisher capture belongs to the outlined-heading candidate, not to the preceding complete-frame candidate.*
 
+### Confirming the failure in a second browser and simplifying the next correction
+
+The clipped-canvas candidate was published from `8ab7456` as Worker version `9cb56b26-b05e-43b0-b474-358a89443692`. Its initial Developer capture showed the complete identity, and computed style confirmed the intended even-odd clipping polygon. The same native pointer sequence was followed by another Publisher capture without the two lines. The cutout could not be accepted as a fix.
+
+The connected browser's console also contained repeated errors from an installed extension. Those errors were not treated as an application diagnosis. Because the render question remained unresolved, the same public page was compared in a separate cloud Chrome session, without relying on the user's local session. At its 1368-by-934 viewport, Skip produced a complete Publisher identity. Four native clicks through the field and heading area were followed by a separate Partner capture with both title lines absent again. This independent reproduction rules out attributing the observation solely to the reported local extension errors. It does not identify the underlying browser mechanism.
+
+The unsuccessful cutout and vector path are now withdrawn from the active implementation. Their code and source assets remain recoverable in the preceding commits; the current page returns to ordinary HTML heading text and the original role-asset provenance. The repeated observation has a useful narrower distinction: the changing role remains painted while the static identity disappears. The next bounded workaround makes the identity itself participate in the active motion updates. A Motion value supplies a small two-pixel vertical drift on a six-second cycle, using the existing elapsed clock. It updates outside React's text-render path. Pause, reduced motion and offscreen suspension use that same clock and therefore also govern this movement; no independent interval is added. The canvas remains responsible for the city and field only.
+
+This is a rendering workaround under inspection, not a claim that motion is inherently required for visible text or that the source review has proved a browser bug. The actual headline must survive the same later native-input captures before the implementation is accepted. The broader portfolio, its two live previews and the bilingual case studies retain their separately recorded passing results.
+
 ## Recorded commit sequence
 
 These are the repository records available before the mandatory journal-and-delivery rule was added. Deployment-note commits record releases; they are kept separate from the application changes they describe.

@@ -1,7 +1,5 @@
 .hero {
     --hero-white: #f8f8f5;
-    --identity-window-left: 35%;
-    --identity-window-right: 65%;
     min-height: 100svh;
     background: #000;
     color: var(--hero-white);
@@ -124,15 +122,6 @@
     pointer-events: none;
 }
 
-/* Keep an unpainted window behind the identity once the city becomes the field. */
-.hero:is([data-phase="reveal"], [data-phase="live"]) .canvas {
-    clip-path: polygon(evenodd,
-        0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-        var(--identity-window-left) 25%, var(--identity-window-left) 50%,
-        var(--identity-window-right) 50%, var(--identity-window-right) 25%,
-        var(--identity-window-left) 25%, 0 0);
-}
-
 .center {
     position: relative;
     z-index: 1;
@@ -151,6 +140,7 @@
     font-weight: 500;
     letter-spacing: -2.7px;
     line-height: 1.08;
+    will-change: transform;
 }
 
 .pretitle-line,
@@ -158,6 +148,7 @@
     position: relative;
     display: block;
     height: 1.08em;
+    white-space: nowrap;
 }
 
 .role-word {
@@ -183,26 +174,6 @@
     grid-area: 1 / 1;
     visibility: hidden;
     white-space: nowrap;
-}
-
-.headline-image {
-    position: absolute;
-    left: 0.02em;
-    max-width: none;
-    pointer-events: none;
-    user-select: none;
-}
-
-.pretitle-line .headline-image {
-    top: 0.1955em;
-    width: 7.7845em;
-    height: 0.9825em;
-}
-
-.title-line .headline-image {
-    top: 0.193em;
-    width: 3.769796em;
-    height: 0.745em;
 }
 
 .role-sequence {
@@ -461,11 +432,6 @@
 }
 
 @media (max-width: 900px) {
-    .hero {
-        --identity-window-left: 16%;
-        --identity-window-right: 84%;
-    }
-
     .header {
         gap: 20px;
         height: 68px;

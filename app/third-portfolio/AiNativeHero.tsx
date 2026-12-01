@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Pause, Play, RotateCcw } from "lucide-react";
+import { motion, useMotionValue, type MotionValue } from "motion/react";
 import { memo, useEffect, useRef, useState } from "react";
 import { drawHeroScene, type HeroPointer } from "./hero-scene";
 import { LanguageLinks } from "./locale-links";
@@ -93,31 +94,16 @@ function sameUiFrame(previous: HeroFrame, next: HeroFrame) {
         });
 }
 
-// The visible identity is ordinary image content, independent of the artwork renderer.
-const HeroHeadline = memo(function HeroHeadline({ pretitle, title }: { pretitle: string; title: string }) {
-    const [failed, setFailed] = useState({ pretitle: false, title: false });
+// The identity follows the same paused, offscreen-aware clock as the surrounding field.
+const HeroHeadline = memo(function HeroHeadline({ pretitle, title, y }: {
+    pretitle: string; title: string; y: MotionValue<number>;
+}) {
     return (
-        <h1 id="hero-introduction" className={styles.headline} tabIndex={-1} lang="en">
+        <motion.h1 id="hero-introduction" className={styles.headline} tabIndex={-1} lang="en" style={{ y }} initial={false}>
             <span className={styles["sr-only"]}>Hose Rhee. A new-generation AI native. Publisher, Developer, your Partner, A-HumanResource.</span>
-            <span className={styles["pretitle-line"]} aria-hidden="true">
-                {failed.pretitle ? "A new-generation" : <Image
-                    src="/images/third-portfolio/headline-pretitle.svg" alt="A new-generation"
-                    width={15569} height={1965} loading="eager" unoptimized draggable={false}
-                    className={styles["headline-image"]}
-                    style={pretitle.length < 16 ? { clipPath: `inset(0 ${(1 - pretitle.length / 16) * 100}% 0 0)` } : undefined}
-                    onError={() => setFailed(previous => ({ ...previous, pretitle: true }))}
-                />}
-            </span>
-            <span className={styles["title-line"]} aria-hidden="true">
-                {failed.title ? "AI native." : <Image
-                    src="/images/third-portfolio/headline-title.svg" alt="AI native."
-                    width={7540} height={1490} loading="eager" unoptimized draggable={false}
-                    className={styles["headline-image"]}
-                    style={title.length < 10 ? { clipPath: `inset(0 ${(1 - title.length / 10) * 100}% 0 0)` } : undefined}
-                    onError={() => setFailed(previous => ({ ...previous, title: true }))}
-                />}
-            </span>
-        </h1>
+            <span className={styles["pretitle-line"]} aria-hidden="true">{pretitle}</span>
+            <span className={styles["title-line"]} aria-hidden="true">{title}</span>
+        </motion.h1>
     );
 });
 
@@ -126,6 +112,7 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
     const portfolio = portfolioCopy[locale];
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const stageRef = useRef<HTMLDivElement>(null);
+    const identityY = useMotionValue(0);
     const playback = useRef({ elapsed: 0, paused: false, reduced: false, refresh: () => {} });
     const pointer = useRef<HeroPointer>({ x: 0, y: 0, active: false });
     const [frame, setFrame] = useState(() => heroFrame(0, true));
@@ -164,6 +151,9 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             lastTime = now;
             // Text movement follows RAF even when a compact canvas uses a lower draw budget.
             const nextFrame = heroFrame(state.elapsed, state.reduced);
+            identityY.set(nextFrame.phase === "live" && !state.reduced
+                ? Math.sin((state.elapsed - INTRO_DURATION) / 6000 * Math.PI * 2) * 2
+                : 0);
             if (force || !sameUiFrame(lastUiFrame, nextFrame)) {
                 setFrame(nextFrame);
                 lastUiFrame = nextFrame;
@@ -325,7 +315,7 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             stage.removeEventListener("pointercancel", pointerLeft);
             state.refresh = () => {};
         };
-    }, []);
+    }, [identityY]);
 
     function togglePlayback() {
         const next = !playback.current.paused;
@@ -380,7 +370,7 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
                 <div className={styles.center} style={frame.headline < 1
                     ? { opacity: frame.headline, transform: `translateY(${(1 - frame.headline) * 24}px)` }
                     : undefined}>
-                    <HeroHeadline pretitle={frame.pretitle} title={frame.title} />
+                    <HeroHeadline pretitle={frame.pretitle} title={frame.title} y={identityY} />
 
                     <div className={styles["role-sequence"]}>
                         <div className={styles["role-window"]} aria-hidden="true" lang="en">
