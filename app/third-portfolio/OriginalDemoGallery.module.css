@@ -50,3 +50,15 @@
         gap: 24px;
     }
 }
+
+.shelf { padding-top: 18px; border-top: 1px solid #303030; min-width: 0; }
+.shelfHead { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.shelfHead h3 { font-size: 14px; font-weight: 500; color: #d0d0d0; }
+.shelfHead > span { font-size: 11px; color: #999; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices button { display: inline-flex; align-items: center; justify-content: space-between; gap: 15px; max-width: 100%; min-height: 42px; padding: 9px 13px; background: #0e0e0e; border: 1px solid #353535; border-radius: 6px; color: #c9c9c9; font-size: 12px; text-align: left; transition: background 160ms, border-color 160ms; }
+.choices button[aria-expanded="true"], .choices button:hover { color: #fff; background: #262626; border-color: #777; }
+.choices button span:last-child { flex: 0 0 auto; font-size: 16px; }
+.preview { padding-top: 20px; min-width: 0; }
+.preview .demo { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) { .choices button { transition: none; } }
