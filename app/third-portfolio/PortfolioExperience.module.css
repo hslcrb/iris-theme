@@ -115,8 +115,7 @@
     min-height: 74px;
     padding: 12px 48px;
     border-bottom: 1px solid #1b1b1f;
-    background: rgb(5 5 5 / 92%);
-    backdrop-filter: blur(20px);
+    background: #050505;
 }
 
 .wordmark {
@@ -131,6 +130,7 @@
 }
 
 .wordmark span {
+    display: inline-flex;
     color: var(--accent);
     font-size: 23px;
     font-weight: 400;

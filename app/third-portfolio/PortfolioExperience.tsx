@@ -56,7 +56,7 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
             <div className={styles.portfolio} lang={locale}>
                 <a href="#work" className={styles["skip-link"]}>{l("Skip to selected work", "프로젝트로 바로 가기")}</a>
                 <header className={styles["site-header"]}>
-                    <Link href="/" className={styles.wordmark} data-deep-mode-trigger="logo" aria-label={l("IRIS home", "IRIS 홈")}>iris<span aria-hidden="true">↗</span></Link>
+                    <Link href="/" className={styles.wordmark} data-deep-mode-trigger="logo" aria-label={l("IRIS home", "IRIS 홈")}>iris<span aria-hidden="true"><ArrowUpRight size="1em" /></span></Link>
                     <nav aria-label={l("Portfolio navigation", "포트폴리오 메뉴")}>
                         <a href="#work">{l("Work", "프로젝트")}</a>
                         <a href="#about">{l("About", "소개")}</a>
