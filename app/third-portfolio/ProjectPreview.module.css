@@ -70,12 +70,6 @@
     letter-spacing: -0.025em;
     font-weight: 600;
 }
-.identity p {
-    color: #a4a6ac;
-    font-size: 13px;
-    line-height: 1.5;
-    margin-top: 3px;
-}
 .sizes {
     display: flex;
     gap: 4px;
@@ -87,8 +81,8 @@
 .close {
     display: grid;
     place-items: center;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border: 0;
     color: #abaeb6;
     background: transparent;
@@ -146,7 +140,7 @@
     padding: 9px 20px 13px;
     text-align: center;
     color: #adb0b8;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.4;
 }
 @media (max-width: 700px) {
@@ -172,17 +166,10 @@
     .original {
         order: 4;
         margin-left: auto;
-        font-size: 13px;
-    }
-    .close {
-        width: 40px;
-        height: 40px;
+        font-size: 14px;
     }
     .viewport {
         padding: 7px;
-    }
-    .fallback {
-        font-size: 12px;
     }
 }
 @media (prefers-reduced-motion: reduce) {

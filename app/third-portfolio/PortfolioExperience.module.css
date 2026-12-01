@@ -1352,6 +1352,9 @@
 }
 
 .dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1375,7 +1378,7 @@
 }
 
 .dialog-header :is(a, button) {
-    min-height: 40px;
+    min-height: 44px;
     padding: 7px 12px;
     border: 1px solid #555560;
     border-radius: 7px;
@@ -1978,12 +1981,12 @@
     .dialog-header :is(a, button) {
         gap: 5px;
         padding: 7px 8px;
-        font-size: 12px;
+        font-size: 14px;
     }
 
     .embed-note {
         padding: 12px;
-        font-size: 12px;
+        font-size: 14px;
     }
 
     .live-frame {

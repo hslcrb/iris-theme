@@ -10,6 +10,16 @@ The Third Portfolio completion task adds a narrow interactive-portfolio guide an
 
 The skill validator passed. `verify_sources.py` freshly verified 2,078 preserved source files and all 54 original guides against the archive bytes. The changed Markdown's 50 local links and three evaluation references resolved, and the evaluation JSON contained six unique scenarios. Those scenarios were written and validated as data; no six-scenario agent or browser evaluation run is claimed. The inventory below remains the historical 30 November snapshot and is not silently recalculated to erase that distinction.
 
+### Follow-up maintenance — observations from the production review
+
+The [canonical journal](portfolio-development-log.md) records the concrete observations behind a further narrow update to [interactive portfolios](../lemonade-skills-main/lemonade-skills-main/references/portfolio-experiences.md). The English review began on version `7e9485d3-0823-4898-9e87-acfcdabde14f`; a concurrent release replaced production with `b422b85d-d8f5-4a5d-912f-ce85e00b34e8` at 07:59:03 UTC on 1 December 2026 (16:59:03 Asia/Seoul). The subsequent Korean destination belonged to that other release. The guide now requires source and deployment identities beside observations and keeps different versions out of a single candidate's cross-route acceptance claim.
+
+The mobile review read back a 390 × 844 CSS-pixel viewport and a 386-pixel document width after the reserved scrollbar. This supports that measured surface, rather than treating a successful viewport-setting call as evidence of its requested dimensions. Real Sejong navigation worked inside the cross-origin preview, but Escape did not dismiss the parent dialog while focus remained in remote content. It worked after a parent control received focus. The guide therefore requires an accessible, persistent parent close control, navigation and reopen checks, and separate observations for remote-focus and parent-focus dismissal.
+
+The same update distinguishes preserved contributor reports from fresh primary-source verification. Their recorded facts and source identities remain usable as attributed inherited evidence; importing them does not imply a new private-record read or authorize retrying a denied request. These are additions to the maintained guidance only. The original source archive, manifests, notices and existing evaluation specifications are unchanged; no new browser run or scenario evaluation is claimed by this documentation update.
+
+For this follow-up, the preservation verifier passed again for 2,078 source files, 54 original guides and both archives. All 25 local Markdown links in the two changed documents resolved, including their fragments, and the scoped whitespace check passed.
+
 ## Inventory and preservation
 
 The complete supplied directory contains **2,152 files, 72,469,814 bytes (69.11 MiB), and 502 directories**. This count includes hidden files, duplicate distribution copies, the readable source tree, both original-path ZIPs, manifests, tools, examples, notices and current Lemonade guidance. There are 304 files beneath a hidden directory or with a hidden filename. No symbolic links or nested Git repository directories were found.

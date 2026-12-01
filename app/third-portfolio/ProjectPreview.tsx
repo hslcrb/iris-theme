@@ -74,11 +74,6 @@ export function ProjectPreview({
                         <header className={styles.header}>
                             <div className={styles.identity}>
                                 <h2 id={`preview-title-${projectId}`}>{localize(project.title, locale)}</h2>
-                                <p>
-                                    {locale === "en"
-                                        ? "Live project · original interface"
-                                        : "실제 프로젝트 · 원본 인터페이스"}
-                                </p>
                             </div>
                             <div
                                 className={styles.sizes}

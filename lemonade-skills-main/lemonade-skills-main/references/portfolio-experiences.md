@@ -8,6 +8,8 @@ Identify who is assessing the work and what they need to decide. For a hiring po
 
 Record each project as `name / visitor problem / author's role and contribution / decision / evidence / current delivery state / next action`. Use actual source, working behavior, original design material or attributed captures. Distinguish an individual contribution from a team result and a proposed improvement from an observed outcome. Do not manufacture clients, usage figures or performance gains.
 
+Preserve imported research reports with their recorded source identities, extracted facts and review limits. Attribute a supported claim to that inherited evidence unless the current reviewer actually inspected the primary source. A filename or blob hash improves traceability; it does not turn another contributor's read into a fresh verification. Do not retry a denied private-source read through another access path.
+
 Use labels that name the destination or action: for example, Work, About, Process, View project, Open live site and Contact. Keep expressive chapter names when useful, but pair them with understandable context. Preserve project identity and the primary action when optional details are closed.
 
 ## 2. Translate each reference into a useful relationship
@@ -29,6 +31,8 @@ Choose only patterns that serve the current content. When a user requests Toss-i
 Choose the preview from the evidence available. Declare whether it is the real deployed application, a scoped interactive demonstration, a recorded capture, or a still image. A hover transform on a screenshot does not make the depicted application operable.
 
 For a requested live project, provide a real destination. Embed it only if the actual site permits framing and the embedded experience is usable. Name the frame, reserve its space, load it deliberately and provide an ordinary Open live site link. Keep an understandable path when loading or framing fails; a cross-origin iframe's `load` event alone does not prove that its application rendered successfully. Do not bypass framing policies or imply that a decorative browser frame establishes a working integration.
+
+Navigate within the cross-origin application, then close and reopen the preview. Keep a named close control in the parent page visible and reachable throughout navigation, including narrow and short viewports. Test Escape with focus inside the remote content and on a parent control separately; do not promise that keys from the remote document reach the parent dialog. Check focus restoration and the intended iframe lifecycle after closing.
 
 Keep simulated actions local and label their scope where it matters. A demo may show selection, filtering or navigation, but must not imply that a real reservation, payment, message or publication occurred. Use a still as an honest fallback, with the live destination retained where available.
 
@@ -58,9 +62,11 @@ Keep the primary work and navigation reachable from the initial document. A scen
 
 ## 6. Verify the visitor's path and the running states
 
+Record the source commit or build identity, deployed version, URL, locale and observation time for each reviewed surface. Recheck the deployed version when moving between routes or reloading a mutable live URL. If a concurrent release replaces the site, separate the observations by version; they cannot establish one candidate's cross-route or language behavior. Continue on an authorized version-specific review surface or repeat the affected checks against a confirmed candidate.
+
 Define the intended project IDs, labels, order and destinations from the content source before testing. Then inspect a real path: find relevant work, open details, operate the available preview, reach the real project and return. Check pointer, keyboard and touch equivalents separately, including movement from trigger to detail and dismissal. A list of working URLs does not establish that a preview's controls operate.
 
-Inspect wide, intermediate and narrow layouts with actual dimensions, both language editions where present, loaded fonts, long project titles and enlarged text. Use [type guidance](type.md#mixed-script-and-localized-editions) for script-specific font ownership. If English is the explicit default, do not reintroduce automatic browser-language switching through an older locale helper.
+Inspect wide, intermediate and narrow layouts with measured CSS dimensions, both language editions where present, loaded fonts, long project titles and enlarged text. After setting a viewport, read `window.innerWidth` and `window.innerHeight` from the inspected document; a successful viewport-control call does not prove that the requested size took effect. Record the document's client width when checking overflow, and distinguish a measured frame from its browser wrapper. Use [type guidance](type.md#mixed-script-and-localized-editions) for script-specific font ownership. If English is the explicit default, do not reintroduce automatic browser-language switching through an older locale helper.
 
 For moving content, inspect initial, running, paused, interrupted, resumed and reduced-motion states. Repeat the input sequence that previously failed and inspect complete titles through the affected transitions; a paused capture is not evidence that those titles remain painted during playback. Compare the same candidate and conditions, and distinguish model tests, rendered observations and target-device performance measurements.
 
