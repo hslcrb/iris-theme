@@ -4,6 +4,12 @@ Audit date: 2026-11-30. This document records the supplied Lemonade archive incl
 
 The archive lives at [`lemonade-skills-main/lemonade-skills-main/`](../lemonade-skills-main/lemonade-skills-main/). The repeated directory name is the supplied extraction structure and is retained. The active entry document is [`SKILL.md`](../lemonade-skills-main/lemonade-skills-main/SKILL.md); the archive's [README](../lemonade-skills-main/lemonade-skills-main/README.md), [LICENSE](../lemonade-skills-main/lemonade-skills-main/LICENSE) and [NOTICE](../lemonade-skills-main/lemonade-skills-main/NOTICE.md) remain intact.
 
+## Maintenance note — 1 December 2026
+
+The Third Portfolio completion task adds a narrow interactive-portfolio guide and six evaluation specifications to the maintained Lemonade material. The router links that guide; typography guidance now distinguishes Hangul glyph selection from page language, and the learning loop records when later reproduced failures revoke provisional acceptance. Original `sources/`, `imports/`, archives, manifests and notices remain unchanged. This is a maintenance addition to the active guidance, not a replacement of the original collection.
+
+The skill validator passed. `verify_sources.py` freshly verified 2,078 preserved source files and all 54 original guides against the archive bytes. The changed Markdown's 50 local links and three evaluation references resolved, and the evaluation JSON contained six unique scenarios. Those scenarios were written and validated as data; no six-scenario agent or browser evaluation run is claimed. The inventory below remains the historical 30 November snapshot and is not silently recalculated to erase that distinction.
+
 ## Inventory and preservation
 
 The complete supplied directory contains **2,152 files, 72,469,814 bytes (69.11 MiB), and 502 directories**. This count includes hidden files, duplicate distribution copies, the readable source tree, both original-path ZIPs, manifests, tools, examples, notices and current Lemonade guidance. There are 304 files beneath a hidden directory or with a hidden filename. No symbolic links or nested Git repository directories were found.

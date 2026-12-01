@@ -4,7 +4,7 @@
 
 The owner asked to complete the Third Portfolio in `hslcrb/iris-theme`, with the 2026 employment-linked coursework as the first substantial work visitors see. The existing opening is followed by a long, dark, interactive page. English is the default; Korean is an explicitly selectable edition. The supplied Framer screenshots and live references establish the visual target. This is an implementation request with detailed direction, not a request to choose among speculative concepts.
 
-The page must let a recruiter inspect a result, understand why it was designed that way, and follow the evidence into a live site, source, wireframe, or presentation. It must also identify Hose Rhee, Hanbom High School and its Big Data Information department; show the supplied portrait; accurately list four supplied credentials; and explain software and AI-assisted working practice without invented proficiency percentages.
+The page must let a recruiter inspect a result, understand why it was designed that way, and follow the evidence into a live site, source, wireframe, or presentation. It must also identify Hose Rhee and Hanbom High School; show the supplied portrait; accurately list four supplied credentials; and explain software and AI-assisted working practice without invented proficiency percentages. The initial proposed department label was not substantiated by the reviewed sources. The current profile uses the documented 2026 Web Content Production program and leaves the school department for owner confirmation.
 
 ## Existing state and scope
 
