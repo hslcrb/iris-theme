@@ -11,3 +11,4 @@ artifacts/
 *.log
 .npmrc
 public/images/development/
+components/twentyfirst/generated/
