@@ -1519,6 +1519,29 @@ Both surfaces use the same backing dimensions. DPR scaling applies to the drawin
 The corrected implementation passed TypeScript, scoped lint and all 12 hero tests. A temporary simulation of the actual effect also checked scene-to-headline-to-presentation ordering, matching wide and compact DPR dimensions, recovery when both contexts are lost, explicit Pause, offscreen state and cleanup. Those checks mock drawing and cannot resolve the visual acceptance question. The next live candidate includes this targeted change together with the compact dialog title, image-focus correction, original browser captures and the complete current journal. The newly authored main and preview files were also formatted consistently for review; this formatting did not change their behavior.
 
 
+### Rejecting the complete-frame candidate and accepting the dialog correction
+
+The complete-frame candidate was published from `f51a4f5` as Worker version `b422b85d-d8f5-4a5d-912f-ce85e00b34e8`. At the browser's ordinary 1920-by-863 viewport, a fresh page load showed the construction sequence. Activating Skip scrolled its button into view, so the reviewer then scrolled back to the top before judging the complete composition. Both headline lines and the Developer role were visible in that top-of-page capture.
+
+The next native pointer sequence moved through viewport positions 286, 218; 702, 341; 1111, 423; and 1614, 678, then clicked at the final position. The resulting Partner capture showed the distorted dot field and role but neither static headline line. A separate later capture, now in Publisher, still lacked both lines. The complete-frame copy therefore did not resolve the observed failure. The valid build, simulated drawing order and initial correct frame did not justify accepting it.
+
+Read-only DOM inspection found the semantic heading intact, a nonzero rectangle around its expected position, parent opacity one, and the two decorative spans at opacity zero as intended by the canvas-text path. This confirmed which path was active, without establishing why its ink was absent. A proposed read-only canvas-pixel inspection could not run because the connected browser's DOM facade does not expose `getContext`; it returned a capability error and no pixel result. No injected script, public diagnostic helper or alternate browser-control path was used to work around that limitation.
+
+The independent preview correction could be accepted. Opening Sejong's actual embedded site showed the compact title at 20 pixels on desktop. At an applied 390-by-844 browser viewport it measured 18 pixels; the dark dialog and the real site's mobile interface fit the page without horizontal overflow. Escape closed the dialog, removed its iframe, restored focus to the preview trigger and restored the body's overflow value. The viewport override was reset. These positive dialog observations remain separate from the rejected landing candidate.
+
+![The complete-frame candidate after native input, with Publisher visible but both headline lines absent](images/development/third-portfolio-buffer-failure-2026-12-01.png)
+
+*Actual later browser capture of the rejected complete-frame candidate. The dot field and role remain visible; the missing identity lines are a failure, not a deliberately sparse composition.*
+
+### Giving the visible identity an independent vector representation
+
+A second source review checked the pointer handlers, live timeline values, canvas state restoration, headline drawing order and geometry invalidation. It found no supported code path that deliberately removes the two title strings after input. The live timeline retains full text and opacity one, while pointer events update only field coordinates and ripple data. The canvas-headline readiness flag has a weaker contract: it knows that valid metrics existed and drawing calls were made, not that the identity remains visible. Consequently it keeps the HTML decoration transparent during the observed failure. That explains why the fallback does not rescue this state; it does not identify the browser's internal cause.
+
+The next correction therefore changes the visible identity's representation instead of adding another speculative canvas flag. The existing Manrope shapes are being converted into two ordinary SVG outline assets, at the existing 500 and 600 weights. The source is the actual Latin font emitted by this build, with shaping, kerning and the intended tracking preserved. This keeps the typography recognizable while removing repeated text drawing and browser font measurement from the animation loop. The semantic heading remains HTML, and the two lines remain separately responsive. The role icons have stayed visible in the failing captures; a normal image representation is a bounded alternative with a concrete precedent in this page, not a guarantee inferred from that precedent.
+
+The now-unnecessary canvas headline helper, decorative-span hiding and extra full-size presentation buffer are to be removed. The Suwon artwork, focus and color modulation, pointer lens and ripple, shared clock, explicit controls and offscreen suspension remain part of the landing. Fresh native input must still establish whether the new representation holds in the actual browser. The previous passing stills and mock-renderer assertions are not reused as that acceptance evidence.
+
+
 <a id="employment-portfolio-completion"></a>
 
 ## Part XI — completing the employment portfolio in two languages
@@ -1680,6 +1703,12 @@ The landing's separate image/site inspector received the same minimum control he
 The Lemonade follow-up was updated with the lessons actually encountered: associate browser evidence with a source and deployed version, measure the viewport after requesting it, test remote-focus and parent-focus dismissal separately, and distinguish inherited research from a fresh primary-source read. A preservation check again verified the 2,078 archived source files, all 54 original guides and both archives; all 25 local links in the changed guidance and provenance documents resolved, including their fragments. These are maintained instructions backed by this work's observations. The evaluation scenarios were not represented as newly executed browser experiments.
 
 The fixed candidate had already passed lint, TypeScript, the five journal tests and a production export. The toolbar refinement changes deployed source, so those checks and the relevant final browser inspection are repeated for the frozen release rather than borrowing the old candidate's result. The release-specific results, publication tree, Worker version and temporary-review cleanup are recorded in [Verification](verification.md) and [Deployment](deployment.md). Keeping those receipts outside the rendered journal allows the final identifiers to be published without rewriting the built article after its export has been verified.
+
+### 1 December 2026 — preserving the last parallel experiment at the release boundary
+
+A fresh publication check found one more concurrent checkpoint, `2ae7c761a6e45c25f8e3fc5e4048fb23b2ff1985`, and production version `2174cbe3-eba2-42e8-94cf-804cdbed2445`, deployed at 17:19:09 Asia/Seoul. The new account explicitly rejected the earlier complete-frame candidate after later pointer input and introduced another identity representation using outlined SVGs. It did not include a fresh acceptance result for that representation or final release receipts. Its full account, failure capture, reproducible font assets, generator and additional evidence guidance were preserved in the integration. The unused canvas-headline helper was removed with that checkpoint.
+
+The active landing retains the visible HTML identity used during this session's fixed-candidate checks. Importing the other renderer would have replaced that reviewed path with a new path whose acceptance was still pending in the published record. The outlined SVGs remain traceable experimental assets, not the visible heading used by this release. The merged history and Parts X and XI make the two implementations and their observations distinct. No claim is made that a later screenshot from one implementation verifies the other, and the other worktree and pull request were not reset or rewritten.
 
 ## Recorded commit sequence
 

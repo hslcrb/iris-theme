@@ -116,3 +116,13 @@ in the actual project. Inspect mobile and intermediate widths. Record what was o
 not available. Compilation and JSON validation do not prove animation quality, font rendering or
 accessible interaction. Use [the evaluation scenarios](../evals/project-evidence-evals.json) for an
 independent review; they are specifications until an evaluator actually runs them.
+
+Persistent identity needs a separate visual check during animation. DOM text, nonzero geometry,
+computed styles and mocked draw-order checks establish structure or issued operations, not the
+painted result. Exercise relevant native pointer or keyboard input on the actual page, then inspect
+a later frame in a separate capture while the animation continues or changes state. Check that the
+required identity remains visibly present; one correct initial screenshot does not establish this.
+Retain failed captures with the build, viewport, observed state and actual input sequence, even if a
+later capture passes. Describe the observed failure separately from hypotheses about its cause.
+Do not infer a browser-engine cause from intact DOM state, or treat a changed rendering technique as
+proven until the corresponding visual check passes.
