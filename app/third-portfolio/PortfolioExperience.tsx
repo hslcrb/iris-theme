@@ -5,6 +5,7 @@ import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
 import AiNativeHero from "./AiNativeHero";
 import ReviewDriftDemo from "./ReviewDriftDemo";
+import GlassTilesDemo from "./GlassTilesDemo";
 import { LanguageLinks } from "./locale-links";
 import type { PortfolioLocale } from "./locale";
 import styles from "./PortfolioExperience.module.css";
@@ -32,10 +33,13 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
                     <div className={styles["language-switch"]} role="group" aria-label={l("Language", "언어")}><LanguageLinks locale={locale} /></div>
                 </header>
 
-                <AiNativeHero locale={locale} />
-                <div id="work" lang="en">
-                    <ReviewDriftDemo />
-                </div>
+                <main>
+                    <AiNativeHero locale={locale} />
+                    <div id="work" lang="en">
+                        <ReviewDriftDemo />
+                    </div>
+                    <GlassTilesDemo />
+                </main>
             </div>
         </MotionConfig>
     );

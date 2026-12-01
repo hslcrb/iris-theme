@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const korean = locale === "ko";
     const title = korean ? "이호세 — 2026 채용연계 포트폴리오 / IRIS" : "Hose Rhee — 2026 Portfolio / IRIS";
     const description = korean
-        ? "이호세의 2026 포트폴리오. 포인터에 반응하는 닷츠와 스크롤을 따라 이동하는 대각선 리뷰 카드를 살펴보세요."
-        : "Hose Rhee's 2026 portfolio. An immediate, pointer-responsive dot field and a scroll-driven diagonal review study.";
+        ? "이호세의 2026 포트폴리오. 포인터에 반응하는 닷츠, 대각선 리뷰 카드, Figma 아이콘을 담은 빛나는 유리 타일을 살펴보세요."
+        : "Hose Rhee's 2026 portfolio. Pointer-responsive dots, diagonal review cards, and a luminous glass tile wall filled with Figma icons.";
     return {
         title,
         description,

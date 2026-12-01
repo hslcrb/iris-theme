@@ -21,6 +21,7 @@ The 1 December additions continue the record through the Third Portfolio replace
 - [Part XI — completing the employment portfolio in two languages](#employment-portfolio-completion)
 - [Part XII — integrating the merged portfolio and the accepted headline](#merged-portfolio-and-headline-integration)
 - [Part XIII — immediate dots and the supplied diagonal review](#stationary-dots-and-supplied-review-drift)
+- [Part XIV — glass tiles carrying Figma icons](#glass-tiles-and-figma-icons)
 - [Recorded commit sequence](#recorded-commit-sequence)
 
 <a id="original-portal"></a>
@@ -1994,6 +1995,28 @@ The correction is confined to the existing portfolio shell stylesheet: when view
 The browser's temporary viewport override was reset after the candidate pass. No site console warnings or errors were recorded in the inspected tab. The source-level reduced-motion branch and stationary renderer checks remain valid, but this browser surface did not expose a media-preference override, so a newly executed reduced-motion browser pass is not claimed. The same applies to Safari, physical touch hardware and frame-rate measurements. The complete source-copy hash, original screenshot digests, measured viewports, pixel observations and the candidate release identity are retained in the [structured verification record](evidence/stationary-dots-review-drift-2026-12-01.json).
 
 This account and the short-screen correction are now frozen for the final production build. The final acceptance pass will verify the corrected landscape clearance and the settled pointer return against the deployed source, then bind the actual source, Worker version and deployment to the results in [Verification](verification.md) and [Deployment](deployment.md). Those final receipts and their original captures remain outside this rendered narrative so that publishing release identifiers does not leave the reader one build behind its canonical source.
+
+<a id="glass-tiles-and-figma-icons"></a>
+
+## Part XIV — glass tiles carrying Figma icons
+
+### 2 December 2026 — extending the accepted composition with the supplied glass wall
+
+The next request supplied another complete component and demonstration module. The owner asked for this Glass Tiles wall directly below the diagonal review already installed, with every tile carrying the Figma icon for now. The mention of other icons describes a later extension; it does not authorize filling the wall with an invented technology collection or replacing the supplied demonstration copy. The immediate task therefore keeps the violet palette and the words “Vitrine · Glassworks” and “Light, caught in the glass.” while repeating the same recognizable five-color mark throughout the tiles.
+
+Work began by reading the repository instructions, the complete latest Part XIII account and its final release receipts. The local and remote main branch were at `64c6bbbbefdd7d2664023a041121035c7ac73376`. A fresh read of the existing Cloudflare Worker confirmed deployment `ebe64e0c-c3a8-4c32-a0b5-3a130d4b20de`, serving version `e401cba6-986e-4351-8621-597ea2ed5bb7` at 100 percent and annotated with application source `afd55364f732ae7e7a05f4ef977de997da0f4068`. The branch's later receipt commit intentionally changed no deployed content, so this is the accepted same-source boundary rather than a new mismatch to resolve. No newer parallel branch or deployment was observed in that preflight.
+
+The supplied wall uses WebGL to draw rounded square glass blocks. Its fragment shader samples slow moving beams through a bevel-dependent displacement, adds a soft face contribution and a sharper rim, and places a lamp behind the pointer. Those shader strings, palette values, default eight columns, speed and demo copy are the visual reference. This scene is allowed to move: the previous request stopped the separate hero's dots, while the current request explicitly supplies a moving-light glass wall. The restored hero renderer is not changed to share this new clock.
+
+The referenced `glass-tiles-utils/glass-tiles.css` was not included in the message, and this repository has no Tailwind pipeline. The integration therefore needs the missing host/canvas/content rules and equivalents of the demo's existing utility classes, confined to this component. That is necessary supporting code for the supplied modules, not a replacement design. The existing Next.js documentation on browser-only client behavior and static exports was read before making changes; the shader remains inside a client effect and the result remains an ordinary static-export route.
+
+### 2 December 2026 — aligning real tile positions and keeping a single content landmark
+
+The Figma marks must follow the cells the shader actually draws. A generic top-aligned background pattern would drift because WebGL's fragment coordinates begin at the bottom, and the viewport usually ends in a partial row. The planned icon layer is therefore anchored to the bottom of the canvas and uses the same effective column count and rounded drawing-buffer dimensions. It contains one decorative mark per actual cell, including the partial row at the top. A per-tile render hook leaves a precise place for later icon choices without adding controls or inventing that future content now. The overlay does not intercept pointer movement, so the original lamp still follows the pointer over an icon.
+
+The page now places one main landmark around the retained hero, review and new glass section. The old review demonstration's outer main becomes a div with the same classes, style and children; its 544-line review component is untouched. This prevents a nested or incomplete main landmark while preserving the previous review layout and its `#work` destination. The new section follows it immediately and receives its own `#glass-tiles` anchor and a heading-derived accessible label. The supplied English copy remains explicitly English in either localized shell. Metadata is extended to describe the new glass wall alongside the existing dots and review cards.
+
+At this checkpoint the integration boundary is recorded while the component and stylesheet are being completed. Shader compilation, real viewport alignment, actual screenshots and production release results remain to be established. The previous task's passing checks are not treated as evidence for this new WebGL scene.
 
 ## Recorded commit sequence
 

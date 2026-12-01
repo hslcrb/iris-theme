@@ -1,0 +1,58 @@
+/* Local equivalents of the supplied demo's Tailwind utilities. */
+.glass-tiles-demo {
+  min-width: 0;
+  background: #07040e;
+  color: #fff;
+  color-scheme: dark;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: start;
+}
+
+.glass-tiles-demo,
+.glass-tiles-demo *,
+.glass-tiles-demo *::before,
+.glass-tiles-demo *::after {
+  box-sizing: border-box;
+}
+
+.glass-tiles-demo :is(p, h2) {
+  margin: 0;
+  padding: 0;
+}
+
+:is(.glass-tiles-demo, .glass-tiles-demo *)[class~="h-screen"] { height: 100vh; }
+:is(.glass-tiles-demo, .glass-tiles-demo *)[class~="h-full"] { height: 100%; }
+:is(.glass-tiles-demo, .glass-tiles-demo *)[class~="min-h-full"] { min-height: 100%; }
+:is(.glass-tiles-demo, .glass-tiles-demo *)[class~="w-full"] { width: 100%; }
+.glass-tiles-demo [class~="pointer-events-none"] { pointer-events: none; }
+.glass-tiles-demo [class~="flex"] { display: flex; }
+.glass-tiles-demo [class~="flex-col"] { flex-direction: column; }
+.glass-tiles-demo [class~="items-start"] { align-items: flex-start; }
+.glass-tiles-demo [class~="justify-end"] { justify-content: flex-end; }
+.glass-tiles-demo [class~="bg-[linear-gradient(to_top,rgb(0_0_0/0.7),transparent_50%)]"] {
+  background-image: linear-gradient(to top, rgb(0 0 0 / 70%), transparent 50%);
+}
+.glass-tiles-demo [class~="p-6"] { padding: 1.5rem; }
+.glass-tiles-demo [class~="font-mono"] {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+.glass-tiles-demo [class~="text-[11px]"] { font-size: 11px; }
+.glass-tiles-demo [class~="uppercase"] { text-transform: uppercase; }
+.glass-tiles-demo [class~="tracking-[0.18em]"] { letter-spacing: 0.18em; }
+.glass-tiles-demo [class~="text-white/55"] { color: rgb(255 255 255 / 55%); }
+.glass-tiles-demo [class~="mt-2"] { margin-top: 0.5rem; }
+.glass-tiles-demo [class~="max-w-[16ch]"] { max-width: 16ch; }
+.glass-tiles-demo [class~="text-[clamp(2rem,5vw,3.4rem)]"] { font-size: clamp(2rem, 5vw, 3.4rem); }
+/* Match the supplied weight despite the retained shell's heading selector. */
+.glass-tiles-demo.glass-tiles-demo [class~="font-semibold"] { font-weight: 600; }
+.glass-tiles-demo [class~="leading-[1.02]"] { line-height: 1.02; }
+.glass-tiles-demo [class~="tracking-[-0.035em]"] { letter-spacing: -0.035em; }
+.glass-tiles-demo [class~="text-white"] { color: #fff; }
+
+@media (min-width: 640px) {
+  .glass-tiles-demo [class~="sm:p-10"] { padding: 2.5rem; }
+}
