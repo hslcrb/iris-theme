@@ -116,6 +116,8 @@
     padding: 12px 48px;
     border-bottom: 1px solid #1b1b1f;
     background: #050505;
+    transform: translateZ(0);
+    will-change: transform;
 }
 
 .wordmark {
