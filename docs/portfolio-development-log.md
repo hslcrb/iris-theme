@@ -24,6 +24,7 @@ The 1 December additions continue the record through the Third Portfolio replace
 - [Part XIV — glass tiles carrying Figma icons](#glass-tiles-and-figma-icons)
 - [Part XV — arranging the portfolio from the supplied page outline](#portfolio-page-outline-composition)
 - [Part XVI — removing the specified outline sections](#remove-outline-sections)
+- [Part XVII — making main the automatic production source](#main-automatic-deployment)
 - [Recorded commit sequence](#recorded-commit-sequence)
 
 <a id="original-portal"></a>
@@ -2135,6 +2136,22 @@ The header project link would have become a dead fragment after removal, so it i
 ### 2 December 2026 — verification and publication boundary
 
 The implementation was prepared against the exact remote parent using the GitHub connector. A source-level check confirms that the five removed outline component names and the obsolete about and projects navigation fragments are absent from the shared composition, and the retained skills section is present. The previous journal is preserved apart from the new contents entry and this chapter inserted before the recorded commit sequence. The current execution environment has no existing project checkout, and a direct Git remote probe failed to resolve github.com. No fresh build, TypeScript, journal test, browser rendering, screenshot or Cloudflare deployment is established by those source checks. The earlier release's tests are historical and do not certify this removal. Browser work remains prohibited. Any subsequent successful build or deployment must be recorded as an observed result rather than inferred from the source commit.
+
+<a id="main-automatic-deployment"></a>
+
+## Part XVII — making main the automatic production source
+
+### 2 December 2026 — replacing the manual release workflow
+
+The owner reiterated that deployment must happen automatically from the GitHub main branch. Part XVI had removed the requested page sections and advanced main, but its execution environment could not build the export, so the old release remained active. That separation is the reason to remove the recurring dependency on an agent's local checkout and manual asset session. The new standing rule is native Cloudflare Workers Builds on the existing Worker, with main as the production branch, including changes to the canonical journal. GitHub Actions and browser work remain prohibited. No site design change is part of this task.
+
+The existing Cloudflare script named iris-theme was resolved to its system-generated script tag through the Workers API. A read of its Workers Builds configuration returned HTTP 404 with error 12040, meaning no associated build configuration existed. The corresponding trigger list was empty. This confirms that previous successful manual deployments did not establish automatic Git deployment. The existing build-token list had no iris-theme-specific token, so tokens named for other projects were not reused.
+
+The documented repository-connection API accepted the public GitHub repository's numeric repository and owner IDs, resolved from GitHub's repository metadata. It created repository connection `71f806af-43cf-45e0-b4ff-75ce86e9e3e3` for hslcrb/iris-theme. This is a completed connection record, but it does not itself constitute a production trigger. The documented build-trigger and Worker-build configuration endpoints require a build-token UUID. The account API token permission-group request returned HTTP 403, error 9109, with the missing account-api-tokens.write permission. The distinct user-token permission-group request also returned HTTP 403 and reported that the endpoint is not covered by the current OAuth connection. No token was minted, no trigger was created, and no build or deployment was started. No other project's credentials, settings or deployment were changed.
+
+The intended build configuration is repository root, production branch main, all paths including Markdown, npm run build, and deployment of the resulting out directory to the existing assets-only Worker using its established configuration. The precise supported CLI and Node runtime must be checked during activation. Preview builds are not required for this production-only request. A dedicated build token and an authorized Git installation are prerequisites to enabling and testing the production trigger. The first successful build must include the deletion commit from Part XVI and this journal entry; the current API results cannot certify either as live.
+
+AGENTS.md and the deployment instructions now make automatic deployment the standing requirement rather than manual asset uploads. The historical release notes remain unchanged. This documentation is committed to main, but its on-site reader cannot be described as updated until a successful build activates the new source. The blocker is a specific authorization issue, not a reason to report an incomplete connection as a working automatic deployment.
 
 ## Recorded commit sequence
 

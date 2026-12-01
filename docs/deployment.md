@@ -1,5 +1,11 @@
 # Deployment
 
+## Required production workflow — native main-branch automatic deployment
+
+**Status: repository connection created; production trigger blocked by build-token authorization.** The existing iris-theme Worker has no associated build configuration (404 / 12040) and its trigger list is empty. The repository connection for hslcrb/iris-theme is `71f806af-43cf-45e0-b4ff-75ce86e9e3e3`. The current connection lacks `account-api-tokens.write`; user token permission-group reads also returned 403. A dedicated authorized build token is needed to create the native production trigger. No other project's token was reused. See [Part XVII](portfolio-development-log.md#main-automatic-deployment).
+
+Required settings: existing Worker `iris-theme`, GitHub repository `hslcrb/iris-theme`, production branch `main`, repository root `/`, all paths including Markdown, build `npm run build`, deploy the generated `out/` static export with the established Cloudflare configuration. Confirm the CLI and Node runtime before activation. No GitHub Actions, browser automation, or routine manual upload. The deletion commit `5d37e1806d9080bb2da394cdb84e151b7c393f98` and subsequent journal changes are not yet confirmed live. The release record below describes the last previously verified deployment.
+
 ## Current release — supplied page outline, with original component import pending
 
 - Production: https://iristheme.rhee.life/third-portfolio/
@@ -246,6 +252,4 @@ notices and bytes are retained; see `docs/lemonade-provenance.md`. Dependencies,
 build output, environment files, and the separate `.lemonade/` research directory
 remain local and are excluded by `.gitignore`.
 
-For subsequent releases, commit and push the source, rebuild, and run
-`npx --yes cf@1.0.0-rc.6 deploy ./out`. GitHub publishing and Cloudflare deployment are independent;
-no automatic deployment workflow is enabled by this setup.
+The manual commands above document the historical release method. For subsequent production releases, commit and push to main and use the required native Git build trigger. Until the dedicated token and trigger are configured, automatic deployment remains blocked; do not treat the push as a live release.
