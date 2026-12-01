@@ -1,6 +1,20 @@
 # Deployment
 
-## Current release
+## Current release — Third Portfolio and journal index
+
+- Production: https://iristheme.rhee.life
+- Worker: `iris-theme`
+- Deployment: `131bce3b-d89a-4ee4-a6ae-68dfbefe82bb`
+- Worker version: `2ef8640d-1916-42a9-85b3-f6768d42fc3e` (100% traffic)
+- Released: December 1, 2026, approximately 10:58 KST
+- Application source: [f5e9245](https://github.com/hslcrb/iris-theme/commit/f5e92458b019bf85e0d7ecbb9beba83260909df8)
+- Verified static export: 109 paths.
+
+This release adds the localized Third Portfolio routes, the interactive ASCII sequence, the existing Hetras art in an inspectable gallery, and date/task navigation for the full development journal. The root portal and the existing presentation routes remain in the same Next.js static export.
+
+The first public sample showed a mix of previous and new HTML or a 404 on a new path during rollout. After the report of missing styling, exactly 13 IRIS URLs were purged; no zone-wide purge was performed. A subsequent clean check of the original public URLs returned HTTP 200 and byte-for-byte matches for 30 expected paths, including all six stylesheet URLs, the tested JS bundles, the Korean font and the two journal images. The stylesheets returned `text/css`. The Workers preview hostname was not verified from this environment.
+
+## Previous release — full development journal
 
 - Production: https://iristheme.rhee.life
 - Workers preview: https://iris-theme.dlghtp581.workers.dev

@@ -1,5 +1,13 @@
 # Verification
 
+## Third Portfolio, full journal and production stylesheet recovery — 1 December 2026
+
+Built with the locked Next.js 16.4.6 dependencies. TypeScript and ESLint passed. The journal suite passed 5 tests, the ASCII/locale suite passed 3 tests, and the presentation/static-path suite passed 6 tests. The exported reader contains the exact rendered journal body, both evidence images, and 41 indexed tasks in three date groups (6, 33, and 2). Existing heading IDs were preserved.
+
+Local Chromium at viewport widths 320, 390 and 1360 checked the Korean browser-language redirect, the explicit English path, a distinct ASCII still, native gallery arrow navigation and zoom, Escape and opener focus restoration, and journal task link focus. The no-script checks confirmed that the ASCII still, original image link and date disclosure remain available. Headline and section content were not replaced with a static mockup.
+
+The first production probes did not agree across URLs during rollout. Following a user report of broken CSS, the correction was a purge limited to the affected IRIS pages and selected assets, not a rebuild of an unrelated site. On the unmodified public URLs, 30 rechecked HTML and asset files returned HTTP 200 and matched the frozen export byte-for-byte; all six stylesheets had `text/css`. This confirms the tested edge responses, not the state of every previously cached browser. See [deployment receipt](deployment.md).
+
 ## Mobile logo acknowledgment — 30 November 2026
 
 The initial second quick tap now gives the iris lettering a 240ms inward pulse. Only the inner lettering scales, so the link's touch area stays fixed. Reduced Motion and Pause Motion use a brief static dim. A timer removes the feedback, and interrupted gestures and unmounting clear it. No new controls or copy are added. The theme still changes only on the fifth tap, with the existing 300ms single-tap and 700ms continuation timing.
