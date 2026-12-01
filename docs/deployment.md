@@ -1,6 +1,32 @@
 # Deployment
 
-## Current recovery checkpoint — 2 December 2026
+## Current release — successful native main-branch deployment
+
+**Status: production activated by an actual GitHub main push; the final success account is locally verified and ready for its own automatic documentation build.** Native Workers Builds completed successfully for [5aec6b7ba6ee7963e3d1afbd900fcd83c5384154](https://github.com/hslcrb/iris-theme/commit/5aec6b7ba6ee7963e3d1afbd900fcd83c5384154), whose tree `5b2aea389862964b77151f6fed9cc31c228556c4` matches the verified local candidate. The detailed account is [Part XVII](portfolio-development-log.md#main-automatic-deployment).
+
+| Release identity | Observed value |
+| --- | --- |
+| Production | https://iristheme.rhee.life/third-portfolio/ |
+| Complete reader | https://iristheme.rhee.life/development/#main-automatic-deployment |
+| Trigger | `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc` |
+| Native build | `4b0c6fdc-3e0a-49d8-8ba0-540cc763f279` |
+| Build event | `push_event`, branch `main` |
+| Build created | `2026-12-01T19:26:54.562Z` |
+| Build outcome | `success`, completed `2026-12-01T19:28:27.485Z` |
+| Active version | `59dd0fb7-79eb-4729-9f23-742bdb1cb4ca` |
+| Deployment | `50f17a81-2ce3-4e8f-854e-5d2e76ee551e` |
+| Deployment time | 2 December 2026, 04:28:20.669467 Asia/Seoul (`2026-12-01T19:28:20.669467Z`) |
+| Traffic | 100% on the stated version |
+
+The repaired repository cloned successfully. Locked installation completed, then Next.js 16.4.6 compiled in 7.7 seconds, completed TypeScript in 7.1 seconds and generated all fifteen routes. The pinned `cf` command reported 265 files scanned in its staging directory, 201 assets uploaded and twenty-five already uploaded. These remote CLI counters are separate from the locally measured 226-file export. The deploy log names the exact version found active by the deployment API, providing the source-to-release association together with the native build's commit metadata. Version metadata reports `cf_cli` without a commit-hash annotation; none is invented here.
+
+The version retains compatibility date `2026-11-29`, force-trailing-slash handling, static 404, base path `/` and empty bindings. The native configuration reports `auto_build_enabled: true`, `previews_enabled: false`, production `main`, watched paths `*` and no exclusions. The CLI warned that immutable version Preview URLs are enabled by default because `workers.dev` is true and `previewUrls` is unspecified. This differs from non-production branch preview builds, which remain disabled. The existing configuration was not changed to alter that default.
+
+An ordinary post-deployment HTTP check at 04:29:15.961 Asia/Seoul received the same seventeen-byte 403 / `error code: 1010` response for the portfolio, journal and Figma SVG. Those responses prevent public byte verification from this executor and are not evidence that the successful native release failed. No access-control workaround or new visual acceptance is claimed. [Verification](verification.md) records the exact boundary. The final success narrative is newer than this deployed source and will be published through a further documentation-only main push; its resulting identity will be recorded as a later receipt.
+
+The final 995-word success follow-up is frozen with all prior journal text and the ledger preserved. Its five journal tests and fifteen-route production build passed. The entire 545,194-character canonical rendering occurs verbatim in the exported reader, with 219 headings and all fifty-five unique image paths present. The local export contains 226 files totaling 25,079,825 bytes. Canonical Markdown SHA-256 is `7af325d05b51c7b1415c1ec71cba033e0712cc35ab2e1514be519cb5f1cbe23b`. These local results apply to the three-document follow-up awaiting its own native build, not retroactively to the already deployed source above.
+
+## Earlier recovery checkpoint — 2 December 2026
 
 **Status: dedicated user token active and native main-only trigger saved; first build failed during submodule checkout, with the local repair prepared for publication.** The owner approved the reviewed token creation and deployment at the action-time confirmation. The custom user token named `iris-theme main deployment` was created and verified active. The existing Worker's native trigger and environment variables are saved. The detailed account extends [Part XVII](portfolio-development-log.md#main-automatic-deployment); the earlier prepared state, failed authorization attempts and release receipts remain historical records.
 
@@ -39,7 +65,7 @@ Required settings: existing Worker `iris-theme`, GitHub repository `hslcrb/iris-
 
 The account token permission request was rejected again with HTTP 403 / 9109. Dashboard interaction was unavailable in the current read-only browser environment. A fresh Cloudflare read confirmed zero iris-theme-named build tokens, zero native triggers, and the unchanged active deployment `cc19ca6f-1e42-4dff-ae94-ee617b90398b` at 100% on version `9344d362-316c-422a-8fce-94fe03264406`. The active application source remains the Part XV release below. No first automatic build, new production deployment, or live journal update occurred. The complete closing account is in [Part XVII](portfolio-development-log.md#main-automatic-deployment). The source and receipt updates do not resolve the authorization blocker.
 
-## Current release — supplied page outline, with original component import pending
+## Previous release — supplied page outline, with original component import pending
 
 - Production: https://iristheme.rhee.life/third-portfolio/
 - Korean composition: https://iristheme.rhee.life/third-portfolio/ko/

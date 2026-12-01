@@ -1,5 +1,31 @@
 # Verification
 
+## Successful native main release — 2 December 2026
+
+**Status: actual main push, native build and production activation verified.** The successful source is [5aec6b7ba6ee7963e3d1afbd900fcd83c5384154](https://github.com/hslcrb/iris-theme/commit/5aec6b7ba6ee7963e3d1afbd900fcd83c5384154), tree `5b2aea389862964b77151f6fed9cc31c228556c4`. Native build `4b0c6fdc-3e0a-49d8-8ba0-540cc763f279` records `push_event` on `main`, created `2026-12-01T19:26:54.562Z` and completed successfully `2026-12-01T19:28:27.485Z`. Its deploy log reports version `59dd0fb7-79eb-4729-9f23-742bdb1cb4ca`; an independent API read found that version at 100% in deployment `50f17a81-2ce3-4e8f-854e-5d2e76ee551e`, created `2026-12-01T19:28:20.669467Z`.
+
+### Source publication, clone and actual native build
+
+The ordinary shell push could not obtain GitHub username credentials. The authenticated connector published the exact reviewed tree with the observed expected parent and no force. The local commit `1a7e09b` and published `5aec6b7` share the same source tree. The clean isolated worktree was then fetched and aligned to the actual remote commit without touching the stopped dirty checkout. The reusable local export review again found the complete canonical HTML verbatim, all fifty-five images and article fragments present, and all three portfolio entrances in the intended removed-section state.
+
+The native clone passed the earlier submodule failure point, completing at `2026-12-01T19:27:20.493Z`. Tool preparation completed at `2026-12-01T19:27:26.813Z`. The configured locked install added 359 packages, audited 360 and reported zero vulnerabilities in sixteen seconds. Next.js 16.4.6 compiled in 7.7 seconds, finished TypeScript in 7.1 seconds and generated fifteen routes. Prebuild journal preparation and postbuild segment normalization ran. The deploy stage scanned 265 files in its staging directory, uploaded 201 assets and reported twenty-five already uploaded. These remote counters are not a claimed remote byte-for-byte comparison with the local 226-file export.
+
+### Active runtime, trigger state and remaining HTTP limitation
+
+The active version retains compatibility date `2026-11-29`, force-trailing-slash handling, static 404, base path `/` and no bindings. Its metadata names source `cf_cli` and has no commit-hash annotation. The reliable source association is the build's commit metadata, that same build's exact reported version, and the independently active deployment version. The saved native configuration reports automatic builds enabled, `main`, all paths `*`, no exclusions and branch preview builds disabled.
+
+The CLI warned that immutable version Preview URLs were enabled because `workers.dev` is true and `previewUrls` is unspecified; version metadata confirms preview availability. That behavior is separate from disabled branch preview builds. No additional config edit was made. No portfolio browser interaction or screenshot is claimed from inspecting the deployment dashboard.
+
+At `2026-12-01T19:29:15.961089Z`, ordinary unauthenticated GETs to `/third-portfolio/`, `/development/` and `/images/third-portfolio/figma.svg` all returned HTTP 403 with the seventeen-byte `error code: 1010` response. The public page and asset bytes were not received, so exact local equality remains unverified rather than false. The pre-deployment probe had the same rejection. No user-agent substitution, credential injection, challenge bypass or WAF change was used. Native release success is verified by the build and active-version evidence; this blocked HTTP surface does not establish live visual acceptance or reader byte equality.
+
+### Final success-account freeze and required local gate
+
+The three successful-release subsections add 995 words after the previously frozen recovery. A source comparison established that all earlier journal prose and the complete ledger remain unchanged. The five journal tests passed, and a fresh production build completed fifteen routes. The canonical Markdown is 499,280 JavaScript-string characters / 499,833 UTF-8 bytes, with SHA-256 `7af325d05b51c7b1415c1ec71cba033e0712cc35ab2e1514be519cb5f1cbe23b`.
+
+Its complete 545,194-character / 545,747-byte rendering occurs verbatim in `out/development/index.html`, with 219 headings and unique IDs. All fifty-five unique article images exist and every article fragment resolves. The rendered HTML SHA-256 is `4eda8e95e83c8453c4f68fc799e0fd3a80e28c1e3f85b3e91fe5492facc1cf5f`. The three portfolio entrances retain their verified one-main, one-h1 composition and removed-section state. The local export contains 226 files totaling 25,079,825 bytes. Only the two incidental fullPage vendor changes were restored, and the authored whitespace check passed.
+
+These successful-release paragraphs are newly appended canonical content after the observed native build. Their required local gate is now complete. The next documentation-only main push must establish the final account's own native build and active source; its receipt will be kept outside the frozen journal. No application or dependency change is part of this final follow-up.
+
 ## Native deployment recovery — 2 December 2026
 
 **Status: fresh local validation passed; native trigger saved; first build failed during cloning, and its dangling-submodule repair is locally verified.** The original tested application source is [b3e360b00a0f5bc4d8c4cbc620fc4493f3b0e061](https://github.com/hslcrb/iris-theme/commit/b3e360b00a0f5bc4d8c4cbc620fc4493f3b0e061), independently read from remote main before creating a detached sibling worktree. The original dirty stopped-design checkout was preserved. Application files and dependencies remain unchanged; one unused, unmapped Git submodule entry is now staged for removal. [Part XVII](portfolio-development-log.md#main-automatic-deployment) records the process and [Deployment](deployment.md) records the saved native commands and credential scope. Neither deployment success nor automatic push-event execution is claimed yet.
