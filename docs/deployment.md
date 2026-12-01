@@ -333,3 +333,7 @@ build output, environment files, and the separate `.lemonade/` research director
 remain local and are excluded by `.gitignore`.
 
 The manual commands above document the historical release method. For subsequent production releases, commit and push to main and use the required native Git build trigger. Until the dedicated token and trigger are configured, automatic deployment remains blocked; do not treat the push as a live release.
+
+## Original component composition release — 2 December 2026
+
+Native Workers Builds deployed main source 0c7457fdef7e2a5120fd81d6c08d89098a214ddd (tree c367a0496447f91fd4c02ed79beff2e12e39343f) through successful build 8041a3cb-4085-4a45-9944-81e8796176d4, Worker version 3369ec46-2f78-49e6-90af-c046ae0152a7 and deployment 2a506d43-1755-47c5-b3fa-1993c48b4c49, 100% traffic, 05:42:41 KST. The native trigger is operational; the historical blocker statement above is superseded. PRs #3, #4 and #5 are merged. The subsequent owner-requested caption simplification and journal closure use the same native main trigger; its separate build outcome must be verified, not inferred from the preceding success.
