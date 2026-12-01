@@ -1,6 +1,28 @@
 # Deployment
 
-## Current accepted release — Glass Tiles with Figma icons
+## Current release — supplied page outline, with original component import pending
+
+- Production: https://iristheme.rhee.life/third-portfolio/
+- Korean composition: https://iristheme.rhee.life/third-portfolio/ko/
+- Complete journal: https://iristheme.rhee.life/development/#portfolio-page-outline-composition
+- Frozen application and journal source: [03c614a92623f265a534fbfc36669e4308899326](https://github.com/hslcrb/iris-theme/commit/03c614a92623f265a534fbfc36669e4308899326).
+- Source tree: `da746fe5c368cc41322d4c4b191fcec76a31ee87`, identical to the reviewed local index.
+- Worker version: `9344d362-316c-422a-8fce-94fe03264406`.
+- Deployment: `cc19ca6f-1e42-4dff-ae94-ee617b90398b`, independently confirmed at 100% traffic.
+- Released: 2 December 2026, 02:47:25 Asia/Seoul (`2026-12-01T17:47:25.311954Z`).
+- Frozen export: 226 paths, 24,869,694 bytes; fifteen routes.
+
+This release implements the independently available part of the owner's composition brief: retained dots hero, introduction facts, original project destinations, a presentation link, the certificate source and retained review demonstration, named tools and retained Glass Tiles, then the byte-preserved public portrait. The new sections are owned native composition scaffolding. No new 21st component bundle was obtained or installed: the actual source-copy action opened a paid-plan dialog, and the owner subsequently prohibited Browser work. The larger original-source import request remains open.
+
+The nine-file source commit was created against `2706af63e7b15d05d2135d90b880c5955836e56a`. GitHub's new tree matched the staged tree; main advanced with the observed expected parent and `force: false`. The portrait's Git blob already existed in the repository's retained source history, so the new public path reuses the same original blob. The local branch was fetched and aligned to the published source without overwriting other work. No GitHub Actions workflow was introduced or used.
+
+All 32 existing checks, TypeScript, full ESLint and the production build completed. ESLint retained two warnings in the unchanged review file and no errors. All three static portfolio entrances passed the structural review, the portrait bytes match the public source, and the complete canonical journal HTML occurs verbatim in the export. Detailed results and the new-source limitation are in [Verification](verification.md) and [the structured record](evidence/portfolio-composition-2026-12-02.json).
+
+Cloudflare requested 51 missing assets in three groups of seventeen. The existing helper validated and uploaded those frozen assets, then the metadata-only Worker version was created at `2026-12-01T17:47:17.447062Z`. The release retained the existing compatibility date, empty bindings, standard usage model, force-trailing-slash handling, static 404, base path `/` and assets-only service. A fresh guard matched deployment `e680d08c-2e7b-48de-80ef-5ea9bd4f553f` immediately before activation. The independent follow-up read confirmed the new version at 100% and its source annotation matched the commit above. Upload session and completion credential files were removed.
+
+No Browser verification or screenshots were performed after the user's prohibition, and the known previously blocked ordinary HTTP surface was not rerun. These API and static-export checks establish publication and activation; they do not establish live visual or interaction acceptance. The exact requested `/third-portfolio/pres` href is present, but that destination has not been implemented. This receipt and its evidence are outside the rendered journal; their publication leaves the frozen application and complete Part XV at the source above.
+
+## Previous accepted release — Glass Tiles with Figma icons
 
 - Production section: https://iristheme.rhee.life/third-portfolio/en/#glass-tiles
 - Complete journal: https://iristheme.rhee.life/development/#glass-tiles-and-figma-icons

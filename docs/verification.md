@@ -1,5 +1,33 @@
 # Verification
 
+## Supplied page outline — 2 December 2026
+
+**Status: structural update built, published and activated; original 21st component import remains blocked.** Frozen source is [03c614a92623f265a534fbfc36669e4308899326](https://github.com/hslcrb/iris-theme/commit/03c614a92623f265a534fbfc36669e4308899326), tree `da746fe5c368cc41322d4c4b191fcec76a31ee87`. Worker version `9344d362-316c-422a-8fce-94fe03264406` is active at 100% in deployment `cc19ca6f-1e42-4dff-ae94-ee617b90398b`. [Part XV](portfolio-development-log.md#portfolio-page-outline-composition) records the complete reasoning, actual copy restriction and subsequent Browser prohibition.
+
+### Source preservation and checks actually run
+
+The new native outline modules and the existing composition were checked with full ESLint, TypeScript and the existing test commands. ESLint completed with zero errors and the two unchanged review warnings. TypeScript passed. All 32 distinct tests passed: journal 5, hero 17, locale 4 and presentation/static segments 6. The final canonical-journal suite was repeated after the last prose additions and passed 5/5. `npm run build` completed with Next.js 16.4.6, TypeScript and fifteen exported routes. The usual unrelated fullPage vendor line-ending differences were restored, and authored/staged whitespace checks passed.
+
+Eleven retained hero, review, glass, stylesheet and icon files match the starting `2706af6` source exactly. These include the immediate dots renderer, accepted hero identity, original review component and its demo/styles, underlying glass shader/component and original Figma asset. Only the glass wrapper's preceding-element observation expands to cover the new full composition. No dependency, global reset, shader or sample testimonial copy was added or changed.
+
+The portrait is an unchanged 413-by-531 PNG of 326,016 bytes. Its SHA-256 is `188cfd301b26452ca178dbc02fdbc992dcfc6722450906b7d23ce2ea0a6ad83d`, and its Git blob `5e519445b5ed1c0eb6573238b7d3861f2b7a3804` matches the public reference. The exported image is byte-identical. The reference outline and source fingerprints are retained in [the source snapshot](reference/third-portfolio-page-2026-12-02.md).
+
+### Actual static-export inspection
+
+An independent HTML-parser review examined the neutral, English and Korean portfolio exports. Each contains the same ordered destinations: `introduction`, `about`, `projects`, `presentation`, `credentials`, `work`, `skills`, `glass-tiles`, `portrait`. Every page has exactly one main landmark, one h1 and twenty unique IDs. No same-page fragment points to a missing ID. All three project links, the exact presentation URL, the certificate source and the portrait source occur once per page. The original English glass caption and review language remain. Each page includes sixty-four server-rendered Figma references; this is an HTML count before runtime measurement, not a browser grid result.
+
+The generated portrait element reserves its original width and height on all three pages. The source module provides a one-column narrow layout and wrapping header navigation, but browser overflow, visual appearance and keyboard interaction were not tested. The exact presentation link is present once; `/third-portfolio/pres` does not exist in the generated routes. The outline explicitly requested the link only, so no unrequested presentation or substitute redirect was added.
+
+The canonical journal renderer's entire output occurs verbatim in `out/development/index.html`: 505,263 JavaScript-string characters, 505,780 UTF-8 bytes, 203 headings and 58 image elements. Its rendered SHA-256 is `cdba834f26c4fb8e8e543b36fcd02062327e01561db20038edc5e30ff28ab73c`. Every referenced journal image exists in the export. The new Part XV anchor and reference link are present. Removing only Part XV and its contents entry reconstructs the previous canonical journal exactly; earlier prose, fragments and ledger are preserved.
+
+### Publication, activation and explicit limits
+
+The GitHub source tree matched the local index, and main advanced with an expected-parent lease and no force. Cloudflare accepted the 226-path frozen export through the existing asset session and upload helper, requesting 51 missing hashes in three groups of seventeen. A fresh deployment guard matched the preceding glass release before activation; a separate API read confirmed the new version at 100% and the correct source annotation. The unchanged assets-only runtime configuration and removed temporary credentials were checked. The [deployment receipt](deployment.md) retains exact identifiers and release time.
+
+Before the prohibition, the requested 21st tab was inspected and a candidate's raw source-copy action opened a paid-plan dialog with an empty clipboard. No new full bundle was copied. No alternate extraction, purchase or bypass followed. The original-source import remains unfinished; native outline scaffolding is not represented as an imported component.
+
+After the owner prohibited Browser work, there were no Browser calls, screenshots, responsive viewport runs, direct-fragment interaction tests, manual-scrolling tests or live journal comparisons. Earlier glass screenshots remain evidence for their earlier source. The known prior blocked non-browser HTTP probe was not repeated or presented as fresh verification. Public-page visual acceptance and remote byte equality are therefore unverified. The [structured record](evidence/portfolio-composition-2026-12-02.json) contains the actual static review, hashes and coverage boundaries. These receipt-only changes do not alter the frozen canonical journal or deployed assets.
+
 ## Glass Tiles and Figma icons — 2 December 2026
 
 **Status: accepted in production Chrome.** Frozen source: [eb4b9b3e17ddc4e5dc1bb292f55dea66e728c7cc](https://github.com/hslcrb/iris-theme/commit/eb4b9b3e17ddc4e5dc1bb292f55dea66e728c7cc). Worker version `c007dcef-ba0c-4317-9fef-7efd98d54ab0` and deployment `e680d08c-2e7b-48de-80ef-5ea9bd4f553f` are bound to that source in [Deployment](deployment.md). The complete process, including the actual arrival defect and correction, is [Part XIV](portfolio-development-log.md#glass-tiles-and-figma-icons).
