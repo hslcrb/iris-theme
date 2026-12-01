@@ -128,6 +128,13 @@
     line-height: 1;
 }
 
+/* Keep the supplied full-height card stage unobscured on short landscape screens. */
+@media (max-height: 500px) {
+    .site-header {
+        position: relative;
+    }
+}
+
 .site-header nav,
 .language-switch {
     display: flex;

@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Seoul",
+  "candidateSource": "d0961d3e60d92eb3abd8e70e84a1265264cf346f",
+  "candidateVersion": "c00a2085-d75a-4d1f-86a8-aa2ea7004b56",
+  "candidateDeployment": "d09603f7-46ab-4fb6-b054-a79799613fa5",
+  "restorationSource": "0c40a472a7bfb303fddf92dca9b4a526cc47b234",
+  "componentSourceSha256": "c6786050cc5bca8145f38dbae751de63ab782aba262354d66bb4b43f943c7a29",
+  "tests": {
+    "total": 32,
+    "journal": 5,
+    "historicalHeroAndRoleClock": 12,
+    "stationaryDots": 5,
+    "locale": 4,
+    "presentationAndStaticSegments": 6
+  },
+  "images": [
+    {
+      "path": "docs/images/development/stationary-dots/hero-desktop.jpg",
+      "sha256": "1009dc0d10b8221381858deabf1eba423753a478fd438ce7891e1c18b91d03b9",
+      "width": 1532,
+      "height": 740,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    },
+    {
+      "path": "docs/images/development/stationary-dots/hero-contact.jpg",
+      "sha256": "da30a05222a2718d7c76c57eebc5473cb0044e0bcd0a318ef7cb867481c21ad2",
+      "width": 1532,
+      "height": 740,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    },
+    {
+      "path": "docs/images/development/stationary-dots/reviews-start.jpg",
+      "sha256": "f0179b636397fcbea852ff92d4d7c5f592a0f50f07d95a151bd4adafd3c9e176",
+      "width": 1532,
+      "height": 740,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    },
+    {
+      "path": "docs/images/development/stationary-dots/reviews-middle.jpg",
+      "sha256": "c8fa780bda2af831c06d3fe9accb0b9dd8be7bede44693bf9113daa1cda350d4",
+      "width": 1532,
+      "height": 740,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    },
+    {
+      "path": "docs/images/development/stationary-dots/reviews-end.jpg",
+      "sha256": "cb4352734d288234f7bf5a2bc3c0c44352e13bbbfa97d22c079968a3e1bc626d",
+      "width": 1532,
+      "height": 740,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    },
+    {
+      "path": "docs/images/development/stationary-dots/reviews-mobile.jpg",
+      "sha256": "96f72c349c2d7bfe1d29bc18c0dff09fbf9066e910d0e3286d44ebcdca4c640e",
+      "width": 386,
+      "height": 834,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    },
+    {
+      "path": "docs/images/development/stationary-dots/reviews-landscape-before.jpg",
+      "sha256": "fa7535ee1f8c1f52ea664591b35c6784a45ce9735ae8dbdc74e36fa700c40392",
+      "width": 896,
+      "height": 398,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    }
+  ],
+  "browser": {
+    "desktopViewport": [
+      1536,
+      742
+    ],
+    "desktopDocumentWidth": 1532,
+    "mobileViewport": [
+      390,
+      844
+    ],
+    "mobileDocumentWidth": 386,
+    "reviewStages": [
+      "start",
+      "middle",
+      "end"
+    ],
+    "mobilePhotoDirection": "column",
+    "mobilePhotoWidth": 304.4,
+    "languageSwitch": "/third-portfolio/ko/#work",
+    "sampleLanguage": "en",
+    "consoleWarningsAndErrors": [],
+    "landscape": {
+      "viewport": [
+        900,
+        400
+      ],
+      "headerBottom": 74,
+      "cardTop": 40,
+      "quoteTop": 62,
+      "problem": "Sticky header overlaps quote by 12 CSS pixels",
+      "correction": "Use a normally scrolling header at viewport heights of 500px or less; supplied card component remains unchanged",
+      "correctionStatus": "awaiting final deployed verification"
+    }
+  },
+  "pixelChecks": {
+    "rectangle": {
+      "left": 10,
+      "top": 90,
+      "right": 290,
+      "bottom": 520
+    },
+    "idleSamplesEqual": true,
+    "contactChangedPixels": 50551,
+    "headerBrightPixels": {
+      "hero-desktop": 1535,
+      "hero-idle": 1535,
+      "hero-contact": 1535,
+      "hero-departed": 1535
+    },
+    "departureCapture": "Immediate same-call screenshot still contained contact pixels; settled departure check is reserved for the final pass."
+  },
+  "limits": [
+    "Chrome desktop with viewport emulation; no physical-device or Safari claim",
+    "Reduced-motion branch retained and renderer tested, but browser media emulation was unavailable",
+    "First browser DOM read timed out; subsequent documented tab selection succeeded",
+    "Clipped screenshot returned a black crop while full capture retained the field; raw complete captures are used as evidence"
+  ]
+}

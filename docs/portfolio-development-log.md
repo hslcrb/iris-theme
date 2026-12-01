@@ -1957,6 +1957,44 @@ The build's existing vendor-copy step changed line endings in the checked-out fu
 
 The connected browser could not reach the container's local preview URL and returned a connection-refused response. Its documented browser controls were used, and the unavailable preview tab was closed. This is a preview-host connectivity limit, not an observed portfolio-rendering defect. The next visual pass will use the existing authorized public Worker with a source-bound candidate. The candidate's browser results and any resulting corrections will be added to this account before the final illustrated journal export; no local screenshot or responsive-browser result is invented here.
 
+### 1 December 2026 — observing the immediate field and the diagonal review in production
+
+The first complete replacement was published as `d0961d3e60d92eb3abd8e70e84a1265264cf346f`. Its GitHub tree matched the staged local tree exactly. Updating main was a normal forward-only update from the previously observed branch head; the later production ancestry and its complete journal were preserved. The frozen candidate contained 213 asset paths and 22,944,899 bytes. Cloudflare requested 57 missing assets in three groups. The existing helper verified and uploaded those groups before the metadata-only assets version `c00a2085-d75a-4d1f-86a8-aa2ea7004b56` was created. A fresh production read still found the previously observed deployment, so this candidate was activated through `d09603f7-46ab-4fb6-b054-a79799613fa5`. The same Worker, compatibility date, trailing-slash behavior and static 404 handling were retained.
+
+The connected Chrome page initially reported a timeout while obtaining its DOM snapshot. A fresh documented tab listing showed that the intended portfolio had loaded, and selecting that tab allowed inspection to continue. At a measured 1536 by 742 CSS-pixel viewport, the page was already in its live dot state with the identity and current role present. No opening city or ASCII sequence appeared. The document width was 1532 pixels with the reserved scrollbar, and there was no horizontal overflow. The four retained role illustrations and all three supplied review photographs had decoded successfully. There was one main landmark. The sample was visibly identified as Northbook sample reviews.
+
+![The retained hero opens directly onto the restored dot field.](images/development/stationary-dots/hero-desktop.jpg)
+
+The pointer was moved into the left field at x150, y250. Only the nearby dots displaced, while the identity remained visible. Complete screenshots from before input, after input and after moving away were retained as original JPEGs. A decoded-pixel check of the fixed rectangle x10–290, y90–520 found exact equality between two idle captures taken at different times and 50,551 changed pixels when the pointer contacted that region. This establishes an unchanged idle field and a real localized visual response in those captures. The immediate screenshot taken in the same call as pointer departure still contained the contact pixels; it is not used as proof of a settled reset. The command-level tests establish exact restoration in the renderer, and a separately settled browser check belongs in the final release receipt.
+
+![The original radial response displaces only the dots near the pointer.](images/development/stationary-dots/hero-contact.jpg)
+
+Some inline screenshot previews appeared to omit small header labels, echoing the historical capture-review issue. The saved full-image data did not support that interpretation: all four complete hero captures had the same 1,535 bright pixels in the inspected header area. No additional header repaint workaround was introduced from those previews. One requested cropped screenshot also returned an all-black crop while the next full screenshot retained the field. The evidence uses complete original captures and explicit pixel checks rather than treating that crop as an application failure.
+
+The native Pause action changed to Resume with its pressed state set. The Reviews link reached the new `#work` target after its normal smooth scroll settled. The reference header, typography, light outer surface and dark panel appeared with the first photo card. Continuing native scrolling pinned the stage at viewport y0 and moved the cards along the supplied diagonal. The middle capture showed the yoga photo card facing the viewer, with coral and lilac cards entering and leaving around it. Continuing to the end brought Ada Lin's orange review into the center. The document remained within its horizontal bounds throughout this pass. The original screen-reader review list was also present.
+
+![The supplied heading and first card directly follow the retained landing.](images/development/stationary-dots/reviews-start.jpg)
+
+![The middle of the scroll track preserves the source's diagonal geometry and card tilt.](images/development/stationary-dots/reviews-middle.jpg)
+
+![The final review reaches the center near the end of the original scroll track.](images/development/stationary-dots/reviews-end.jpg)
+
+The responsive pass used the browser's documented viewport capability and read the resulting dimensions back. At 390 by 844, the document width was 386 pixels with no horizontal overflow. The photo card changed to a column, measured about 304.4 pixels wide and gave its image the source's 168-pixel height. A later pinned capture showed the complete photograph, quote and byline inside the narrow panel. Switching through the native Korean language link preserved `#work`, changed the shell's document language to Korean and kept the supplied English review region explicitly marked as English. This is viewport emulation in desktop Chrome, not a physical-phone test.
+
+![The original photo card stacks vertically within the measured mobile viewport.](images/development/stationary-dots/reviews-mobile.jpg)
+
+### 1 December 2026 — correcting the short landscape header overlap and freezing the release
+
+A separate 900-by-400 viewport check confirmed the integration edge case identified in review. With the stage pinned at y0, the first card began at y40 and its quote began at y62, while the existing sticky header ended at y74. The first twelve pixels of that quote therefore sat beneath the header. This was an observed layout defect in the combination of the retained shell and the supplied full-height stage, not a failure of the component's diagonal calculation.
+
+![The first candidate's fixed header covers the top of the quote in a short landscape viewport.](images/development/stationary-dots/reviews-landscape-before.jpg)
+
+The correction is confined to the existing portfolio shell stylesheet: when viewport height is 500 pixels or less, the header uses normal relative positioning and scrolls away with the document. At taller sizes it retains its existing sticky behavior. The uploaded component, its 100svh stage, card dimensions, scroll speed and tilt remain unchanged. This avoids reducing the reference stage or placing a new offset into its measured path. The short-screen rule also leaves the initial top header visible in its usual layout; it changes only whether that header remains over later content while scrolling.
+
+The browser's temporary viewport override was reset after the candidate pass. No site console warnings or errors were recorded in the inspected tab. The source-level reduced-motion branch and stationary renderer checks remain valid, but this browser surface did not expose a media-preference override, so a newly executed reduced-motion browser pass is not claimed. The same applies to Safari, physical touch hardware and frame-rate measurements. The complete source-copy hash, original screenshot digests, measured viewports, pixel observations and the candidate release identity are retained in the [structured verification record](evidence/stationary-dots-review-drift-2026-12-01.json).
+
+This account and the short-screen correction are now frozen for the final production build. The final acceptance pass will verify the corrected landscape clearance and the settled pointer return against the deployed source, then bind the actual source, Worker version and deployment to the results in [Verification](verification.md) and [Deployment](deployment.md). Those final receipts and their original captures remain outside this rendered narrative so that publishing release identifiers does not leave the reader one build behind its canonical source.
+
 ## Recorded commit sequence
 
 These are the repository records available before the mandatory journal-and-delivery rule was added. Deployment-note commits record releases; they are kept separate from the application changes they describe.
