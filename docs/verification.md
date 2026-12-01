@@ -1,5 +1,45 @@
 # Verification
 
+## Glass Tiles and Figma icons — 2 December 2026
+
+**Status: accepted in production Chrome.** Frozen source: [eb4b9b3e17ddc4e5dc1bb292f55dea66e728c7cc](https://github.com/hslcrb/iris-theme/commit/eb4b9b3e17ddc4e5dc1bb292f55dea66e728c7cc). Worker version `c007dcef-ba0c-4317-9fef-7efd98d54ab0` and deployment `e680d08c-2e7b-48de-80ef-5ea9bd4f553f` are bound to that source in [Deployment](deployment.md). The complete process, including the actual arrival defect and correction, is [Part XIV](portfolio-development-log.md#glass-tiles-and-figma-icons).
+
+### Supplied source, assets and build
+
+Both shader strings match the user's code exactly: VERT is 65 bytes with SHA-256 `a0dbb0608a659e05e24f1b2cb823b4ce726e84813e01726710e727d54f103db2`; FRAG is 2,408 bytes with SHA-256 `d688033231e6c889d693310d675294747be0d9a8f0de89f1b107793ad05713ed`. The official Figma SVG's original five shape elements and fill colors also match the downloaded asset. The local crop and reusable group preserve its 2:3 proportions. Source URLs and asset fingerprints are in [SOURCES](../public/images/third-portfolio/SOURCES.md).
+
+The original demo copy, violet/ice/ember palettes, default violet setting and 100vh stage remain. The missing referenced CSS was supplied with scoped equivalents of the demo's utilities. A decorative SVG overlay adds the requested repeated marks. The former review demonstration's outer main was changed to a div, allowing one main to contain the hero, review and glass sections; the original review component and stationary-dot renderer remain unchanged.
+
+The complete initial implementation passed all 32 existing checks: journal 5, hero/role and stationary dots 17, locale 4, presentation/static segments 6. Full ESLint had zero errors and the same two warnings in the unchanged review component. The new component and demo each had zero scoped ESLint warnings. TypeScript passed. After the arrival correction, scoped lint and full TypeScript passed again. The complete final journal suite passed 5/5, and the production build passed after the final end-alignment adjustment; fifteen routes and 225 asset paths were exported. No extra test suite was added merely to mirror the new implementation.
+
+The final canonical HTML rendering occurs verbatim in the export: 489,913 JavaScript-string characters, 490,375 UTF-8 bytes, 197 headings and 58 image elements. Its rendered SHA-256 is `97986dfe577fd4f72b9c77099088c49d4ab591bbf30e315a7e860f44c86ac243`. Removing only Part XIV and its contents entry reconstructs the entire prior `64c6bbbbefdd7d2664023a041121035c7ac73376` journal exactly. All referenced local images exist in the export. Authored whitespace checks passed after restoring the unrelated vendor-copy line-ending differences.
+
+### Actual glass rendering and cell alignment
+
+The source-bound initial candidate was tested at 1536 × 742, 390 × 844 and 900 × 400. Its real WebGL shader rendered bright violet bevels, slow light beams and the native pointer lamp. The same-origin SVG fragment visibly appeared in every cell, while the accessibility snapshot exposed one labelled glass section and no repeated icon announcements. Scrolling away and back retained a working scene, and no console warnings/errors were recorded.
+
+At desktop size, 8 columns × 4 rows produced 32 marks with a 1628 × 788 buffer. Cell centers matched the shader-derived horizontal coordinates exactly; maximum vertical error was 0.390 CSS pixels. At mobile size, 4 × 9 produced 36 marks with a 328 × 717 buffer; maximum error was 0.000023 pixels horizontally and 0.101 pixels vertically. The 900 × 400 wall used 8 × 4 and retained the full bottom caption. No tested viewport overflowed horizontally. These measurements compare actual DOM cell bounds with the actual buffer dimensions, including the source's partial top row. The four journal figures retain the candidate source identity in the structured record.
+
+### Corrected fragment arrival and final acceptance
+
+The candidate's direct glass fragment initially ended about 1,547 pixels before the wall; mobile locale switching left it about 770 pixels below the viewport. The preceding review's measured height replaced its server-rendered 520svh value after native fragment navigation. The final wrapper observes that preceding container only during a requested glass arrival, aligns the full-height section's end, and cancels automatic alignment on scrolling input. End alignment also avoids inheriting the shell's 100-pixel top scroll margin. No timer or continual frame loop was added.
+
+In the final deployed reload of `/third-portfolio/ko/#glass-tiles`, the 1536 × 742 wall settled at y−0.375, with the heading ending at y702.025 inside the viewport. It reported WebGL, 8 columns, 4 rows and one main. At 390 × 844, native activation of English reached `/third-portfolio/en/#glass-tiles`; the wall settled at y0.35 and the heading ended at y820.35, inside the viewport. It reported WebGL with 4 columns and 9 rows. The supplied English copy remained English in the localized composition.
+
+![The final deployed glass wall after corrected direct-fragment arrival.](evidence/glass-tiles/final-desktop.jpg)
+
+A native wheel scroll of −600 moved the mobile wall to y600.35. A separate subsequent observation confirmed it remained there rather than snapping back, establishing that the arrival correction released manual scrolling. The final inspected portfolio console returned no warnings or errors. The temporary viewport override was reset, and the completed wall was left in a deliverable tab.
+
+![The final mobile wall after native language switching, with the full bottom caption visible.](evidence/glass-tiles/final-mobile.jpg)
+
+### Complete live journal and limits
+
+All **424,815 normalized characters** in the live article exactly matched the same normalization of the final local export. The shared text SHA-256 is `cf8bff44b6716d7660ae787a96a716af06ebd5106b8f088a714b2aa2a6e731c8`. The browser exposed 197 headings. Native scrolling loaded all four new figures at their expected natural sizes: desktop and pointer 1532 × 740, mobile 386 × 834, landscape 896 × 398. Distant lazy images were initially undecoded and were checked again after scrolling; those initial states are not recorded as asset failures. The reader had no horizontal overflow and no recorded console warnings/errors.
+
+![The published full journal displaying the original glass-wall interaction evidence.](evidence/glass-tiles/final-journal.jpg)
+
+The [structured evidence](evidence/glass-tiles-2026-12-02.json) contains the original candidate and final captures, measured positions, fingerprints and release identity. Coverage is connected desktop Chrome with viewport emulation. Source-reviewed reduced-motion, context-recovery and static-fallback branches were not forced through browser mutation. Physical phones, Safari and measured frame rates were not certified. The known blocked non-browser HTTP surface from the preceding task was not repeated or recast as a passing current probe. Final receipt-only publication changes neither the canonical article nor the frozen website assets.
+
 ## Immediate stationary dots and supplied diagonal review — 1 December 2026
 
 **Status: accepted in the production browser.** Application and illustrated-journal source: [afd55364f732ae7e7a05f4ef977de997da0f4068](https://github.com/hslcrb/iris-theme/commit/afd55364f732ae7e7a05f4ef977de997da0f4068). The complete implementation account is Part XIII of the [canonical development journal](portfolio-development-log.md#stationary-dots-and-supplied-review-drift). The [deployment receipt](deployment.md) binds this source to Worker version `e401cba6-986e-4351-8621-597ea2ed5bb7` and deployment `ebe64e0c-c3a8-4c32-a0b5-3a130d4b20de` at 100% traffic.

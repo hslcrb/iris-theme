@@ -1,6 +1,28 @@
 # Deployment
 
-## Current accepted release — immediate dots and the supplied diagonal review
+## Current accepted release — Glass Tiles with Figma icons
+
+- Production section: https://iristheme.rhee.life/third-portfolio/en/#glass-tiles
+- Complete journal: https://iristheme.rhee.life/development/#glass-tiles-and-figma-icons
+- Worker: `iris-theme`.
+- Frozen application and journal source: [eb4b9b3e17ddc4e5dc1bb292f55dea66e728c7cc](https://github.com/hslcrb/iris-theme/commit/eb4b9b3e17ddc4e5dc1bb292f55dea66e728c7cc).
+- Source tree: `d62e9594de784e3171bef6f1816f97e3ea5fc681`, matching the verified local index.
+- Worker version: `c007dcef-ba0c-4317-9fef-7efd98d54ab0`.
+- Deployment: `e680d08c-2e7b-48de-80ef-5ea9bd4f553f`, confirmed at 100% traffic.
+- Released: 2 December 2026, 02:13:13 Asia/Seoul (`2026-12-01T17:13:13.664947Z`).
+- Frozen export: 225 paths, 24,437,370 bytes; fifteen routes.
+
+The supplied violet Glass Tiles wall now follows the diagonal reviews. Its vertex and fragment shaders remain byte-for-byte identical to the supplied code. Each actual shader tile carries the same official Figma SVG, with the overlay aligned to the bottom-origin grid and the drawing buffer's rounded dimensions. The original demonstration copy, three palette options and full-viewport layout remain. The final wrapper also restores arrival at the new fragment after the preceding review measures its scroll length, while native scrolling intent cancels that restoration.
+
+The initial implementation `e4998a1bf2e69e64bf51be3e3cf2031379e77c6b` was inspected in production before the illustrated account and fragment correction were frozen. The final seven-file source change contains the corrected demo, complete Part XIV, structured candidate evidence and four original candidate captures. Created GitHub trees and image blobs matched their local digests, and main advanced using the observed expected parent without force. No GitHub Actions workflow was used.
+
+The final manifest requested 53 missing assets in groups of eighteen, eighteen and seventeen. The existing upload helper completed those groups; the metadata-only version retained the established compatibility date, empty bindings, trailing-slash HTML handling, static 404 and base path. A fresh guard matched candidate deployment `c98e9e80-73d1-46cd-b6db-a41bb4c2e83f` before final activation. The resulting version was created at `2026-12-01T17:13:12.491752Z`, and the deployment read confirmed it at 100% traffic. Temporary session and completion credentials were removed.
+
+Final production Chrome verification established direct Korean-fragment arrival at the wall, a visible bottom caption, mobile English language-switch continuity, and free manual scrolling away without a snap back. Both desktop and mobile reported the WebGL renderer and the intended eight/four columns. The full live journal's 424,815 normalized article-text characters exactly matched the local export; all four new figures decoded. The [verification receipt](verification.md) and [structured evidence](evidence/glass-tiles-2026-12-02.json) preserve actual dimensions, candidate/final identities and limits.
+
+The prior task's blocked non-browser HTTP surface was not rerun or represented as fresh byte verification. This release's live evidence comes from the production browser, exact journal-text comparison and confirmed Cloudflare version. The final receipts and three additional original captures are outside the rendered canonical journal; publishing them leaves the accepted application export at the fixed source above and does not require another deployment.
+
+## Previous accepted release — immediate dots and the supplied diagonal review
 
 - Production: https://iristheme.rhee.life/third-portfolio/en/
 - Complete journal: https://iristheme.rhee.life/development/#stationary-dots-and-supplied-review-drift
