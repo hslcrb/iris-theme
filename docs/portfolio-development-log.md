@@ -1517,6 +1517,28 @@ Both surfaces use the same backing dimensions. DPR scaling applies to the drawin
 
 The corrected implementation passed TypeScript, scoped lint and all 12 hero tests. A temporary simulation of the actual effect also checked scene-to-headline-to-presentation ordering, matching wide and compact DPR dimensions, recovery when both contexts are lost, explicit Pause, offscreen state and cleanup. Those checks mock drawing and cannot resolve the visual acceptance question. The next live candidate includes this targeted change together with the compact dialog title, image-focus correction, original browser captures and the complete current journal. The newly authored main and preview files were also formatted consistently for review; this formatting did not change their behavior.
 
+### Rejecting the complete-frame candidate and accepting the dialog correction
+
+The complete-frame candidate was published from `f51a4f5` as Worker version `b422b85d-d8f5-4a5d-912f-ce85e00b34e8`. At the browser's ordinary 1920-by-863 viewport, a fresh page load showed the construction sequence. Activating Skip scrolled its button into view, so the reviewer then scrolled back to the top before judging the complete composition. Both headline lines and the Developer role were visible in that top-of-page capture.
+
+The next native pointer sequence moved through viewport positions 286, 218; 702, 341; 1111, 423; and 1614, 678, then clicked at the final position. The resulting Partner capture showed the distorted dot field and role but neither static headline line. A separate later capture, now in Publisher, still lacked both lines. The complete-frame copy therefore did not resolve the observed failure. The valid build, simulated drawing order and initial correct frame did not justify accepting it.
+
+Read-only DOM inspection found the semantic heading intact, a nonzero rectangle around its expected position, parent opacity one, and the two decorative spans at opacity zero as intended by the canvas-text path. This confirmed which path was active, without establishing why its ink was absent. A proposed read-only canvas-pixel inspection could not run because the connected browser's DOM facade does not expose `getContext`; it returned a capability error and no pixel result. No injected script, public diagnostic helper or alternate browser-control path was used to work around that limitation.
+
+The independent preview correction could be accepted. Opening Sejong's actual embedded site showed the compact title at 20 pixels on desktop. At an applied 390-by-844 browser viewport it measured 18 pixels; the dark dialog and the real site's mobile interface fit the page without horizontal overflow. Escape closed the dialog, removed its iframe, restored focus to the preview trigger and restored the body's overflow value. The viewport override was reset. These positive dialog observations remain separate from the rejected landing candidate.
+
+![The complete-frame candidate after native input, with Publisher visible but both headline lines absent](images/development/third-portfolio-buffer-failure-2026-12-01.png)
+
+*Actual later browser capture of the rejected complete-frame candidate. The dot field and role remain visible; the missing identity lines are a failure, not a deliberately sparse composition.*
+
+### Giving the visible identity an independent vector representation
+
+A second source review checked the pointer handlers, live timeline values, canvas state restoration, headline drawing order and geometry invalidation. It found no supported code path that deliberately removes the two title strings after input. The live timeline retains full text and opacity one, while pointer events update only field coordinates and ripple data. The canvas-headline readiness flag has a weaker contract: it knows that valid metrics existed and drawing calls were made, not that the identity remains visible. Consequently it keeps the HTML decoration transparent during the observed failure. That explains why the fallback does not rescue this state; it does not identify the browser's internal cause.
+
+The next correction therefore changes the visible identity's representation instead of adding another speculative canvas flag. The existing Manrope shapes are being converted into two ordinary SVG outline assets, at the existing 500 and 600 weights. The source is the actual Latin font emitted by this build, with shaping, kerning and the intended tracking preserved. This keeps the typography recognizable while removing repeated text drawing and browser font measurement from the animation loop. The semantic heading remains HTML, and the two lines remain separately responsive. The role icons have stayed visible in the failing captures; a normal image representation is a bounded alternative with a concrete precedent in this page, not a guarantee inferred from that precedent.
+
+The now-unnecessary canvas headline helper, decorative-span hiding and extra full-size presentation buffer are to be removed. The Suwon artwork, focus and color modulation, pointer lens and ripple, shared clock, explicit controls and offscreen suspension remain part of the landing. Fresh native input must still establish whether the new representation holds in the actual browser. The previous passing stills and mock-renderer assertions are not reused as that acceptance evidence.
+
 ## Recorded commit sequence
 
 These are the repository records available before the mandatory journal-and-delivery rule was added. Deployment-note commits record releases; they are kept separate from the application changes they describe.

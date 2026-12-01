@@ -3,9 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Pause, Play, RotateCcw } from "lucide-react";
-import { memo, useEffect, useRef, useState, type RefObject } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { drawHeroScene, type HeroPointer } from "./hero-scene";
-import { drawHeroHeadline, measureHeroHeadline, type HeroHeadlineLayout } from "./hero-headline";
 import { LanguageLinks } from "./locale-links";
 import type { PortfolioLocale } from "./locale";
 import { portfolioCopy } from "./portfolio-content";
@@ -94,16 +93,30 @@ function sameUiFrame(previous: HeroFrame, next: HeroFrame) {
         });
 }
 
-// Static semantic identity and no-canvas fallback; these spans also define the ink geometry.
-const HeroHeadline = memo(function HeroHeadline({ pretitleRef, titleRef }: {
-    pretitleRef: RefObject<HTMLSpanElement | null>;
-    titleRef: RefObject<HTMLSpanElement | null>;
-}) {
+// The visible identity is ordinary image content, independent of the artwork renderer.
+const HeroHeadline = memo(function HeroHeadline({ pretitle, title }: { pretitle: string; title: string }) {
+    const [failed, setFailed] = useState({ pretitle: false, title: false });
     return (
         <h1 id="hero-introduction" className={styles.headline} tabIndex={-1} lang="en">
             <span className={styles["sr-only"]}>Hose Rhee. A new-generation AI native. Publisher, Developer, your Partner, A-HumanResource.</span>
-            <span ref={pretitleRef} className={styles["pretitle-line"]} aria-hidden="true">A new-generation</span>
-            <span ref={titleRef} className={styles["title-line"]} aria-hidden="true">AI native.</span>
+            <span className={styles["pretitle-line"]} aria-hidden="true">
+                {failed.pretitle ? "A new-generation" : <Image
+                    src="/images/third-portfolio/headline-pretitle.svg" alt="A new-generation"
+                    width={15569} height={1965} loading="eager" unoptimized draggable={false}
+                    className={styles["headline-image"]}
+                    style={pretitle.length < 16 ? { clipPath: `inset(0 ${(1 - pretitle.length / 16) * 100}% 0 0)` } : undefined}
+                    onError={() => setFailed(previous => ({ ...previous, pretitle: true }))}
+                />}
+            </span>
+            <span className={styles["title-line"]} aria-hidden="true">
+                {failed.title ? "AI native." : <Image
+                    src="/images/third-portfolio/headline-title.svg" alt="AI native."
+                    width={7540} height={1490} loading="eager" unoptimized draggable={false}
+                    className={styles["headline-image"]}
+                    style={title.length < 10 ? { clipPath: `inset(0 ${(1 - title.length / 10) * 100}% 0 0)` } : undefined}
+                    onError={() => setFailed(previous => ({ ...previous, title: true }))}
+                />}
+            </span>
         </h1>
     );
 });
@@ -113,29 +126,20 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
     const portfolio = portfolioCopy[locale];
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const stageRef = useRef<HTMLDivElement>(null);
-    const centerRef = useRef<HTMLDivElement>(null);
-    const pretitleRef = useRef<HTMLSpanElement>(null);
-    const titleRef = useRef<HTMLSpanElement>(null);
     const playback = useRef({ elapsed: 0, paused: false, reduced: false, refresh: () => {} });
     const pointer = useRef<HeroPointer>({ x: 0, y: 0, active: false });
     const [frame, setFrame] = useState(() => heroFrame(0, true));
     const [initialized, setInitialized] = useState(false);
     const [paused, setPaused] = useState(false);
     const [reduced, setReduced] = useState(false);
-    const [canvasHeadline, setCanvasHeadline] = useState(false);
 
     useEffect(() => {
         const canvas = canvasRef.current;
         const stage = stageRef.current;
         if (!canvas || !stage) return;
-        const display = canvas.getContext("2d", { alpha: false });
-        if (!display) return;
-        const frameBuffer = document.createElement("canvas");
-        const drawing = frameBuffer.getContext("2d", { alpha: false });
-        if (!drawing) return;
-        // Capture checked contexts so every nested callback has non-null bindings.
-        const visibleContext: CanvasRenderingContext2D = display;
-        const context: CanvasRenderingContext2D = drawing;
+        const availableContext = canvas.getContext("2d", { alpha: false });
+        if (!availableContext) return;
+        const context: CanvasRenderingContext2D = availableContext;
         const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const state = playback.current;
         state.reduced = motion.matches;
@@ -147,12 +151,9 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
         let canvasSchedule: HeroCanvasSchedule = { lastPaint: 0, readyAt: 0, yieldFrame: false };
         let disposed = false;
         let lastUiFrame = heroFrame(0, true);
-        let headlineLayout: HeroHeadlineLayout | null = null;
-        let lastCanvasHeadline = false;
         let touch: { id: number; x: number; y: number; started: number } | null = null;
         const initialBounds = stage.getBoundingClientRect();
         let inViewport = initialBounds.bottom > 0 && initialBounds.top < window.innerHeight;
-        const lostSurfaces = new Set<EventTarget | null>();
         let contextLost = false;
 
         function paint(now: number, force = false) {
@@ -173,13 +174,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             if (turn.paint) {
                 const startedAt = performance.now();
                 drawHeroScene(context, width, height, state.elapsed, pointer.current, state.reduced);
-                const headlinePainted = drawHeroHeadline(context, headlineLayout, nextFrame);
-                // Present only the completed artwork and headline, in backing-store pixels.
-                visibleContext.drawImage(frameBuffer, 0, 0);
-                if (headlinePainted !== lastCanvasHeadline) {
-                    setCanvasHeadline(headlinePainted);
-                    lastCanvasHeadline = headlinePainted;
-                }
                 canvasSchedule = finishHeroCanvasPaint(now, startedAt, performance.now(), interval);
             }
         }
@@ -206,15 +200,7 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             const ratio = Math.min(window.devicePixelRatio || 1, width < 600 ? 1.5 : 1.75);
             canvas.width = Math.round(width * ratio);
             canvas.height = Math.round(height * ratio);
-            frameBuffer.width = canvas.width;
-            frameBuffer.height = canvas.height;
             context.setTransform(ratio, 0, 0, ratio, 0, 0);
-            visibleContext.setTransform(1, 0, 0, 1, 0, 0);
-            const center = centerRef.current;
-            const pretitle = pretitleRef.current;
-            const title = titleRef.current;
-            headlineLayout = center && pretitle && title
-                ? measureHeroHeadline(context, stage, center, pretitle, title) : null;
             refresh();
         }
 
@@ -246,19 +232,14 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             else pointer.current.active = false;
         }
 
-        function contextUnavailable(event: Event) {
-            lostSurfaces.add(event.currentTarget);
+        function contextUnavailable() {
             contextLost = true;
             cancelAnimationFrame(animation);
             lastTime = null;
-            lastCanvasHeadline = false;
-            setCanvasHeadline(false);
         }
 
-        function contextRestored(event: Event) {
-            lostSurfaces.delete(event.currentTarget);
-            contextLost = lostSurfaces.size > 0;
-            if (contextLost) return;
+        function contextRestored() {
+            contextLost = false;
             canvasSchedule = { lastPaint: 0, readyAt: 0, yieldFrame: false };
             resize();
         }
@@ -314,8 +295,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
         viewportObserver.observe(stage);
         canvas.addEventListener("contextlost", contextUnavailable);
         canvas.addEventListener("contextrestored", contextRestored);
-        frameBuffer.addEventListener("contextlost", contextUnavailable);
-        frameBuffer.addEventListener("contextrestored", contextRestored);
         motion.addEventListener("change", preferenceChanged);
         document.addEventListener("visibilitychange", visibilityChanged);
         stage.addEventListener("pointermove", pointerMoved, { passive: true });
@@ -328,9 +307,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             setReduced(state.reduced);
             resize();
         });
-        void document.fonts.ready.then(() => {
-            if (!disposed) resize();
-        });
 
         return () => {
             disposed = true;
@@ -340,9 +316,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             viewportObserver.disconnect();
             canvas.removeEventListener("contextlost", contextUnavailable);
             canvas.removeEventListener("contextrestored", contextRestored);
-            frameBuffer.removeEventListener("contextlost", contextUnavailable);
-            frameBuffer.removeEventListener("contextrestored", contextRestored);
-            frameBuffer.width = frameBuffer.height = 0;
             motion.removeEventListener("change", preferenceChanged);
             document.removeEventListener("visibilitychange", visibilityChanged);
             stage.removeEventListener("pointermove", pointerMoved);
@@ -396,7 +369,7 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
                 </nav>
             </header>
 
-            <div ref={stageRef} className={`${styles.stage}${canvasHeadline ? ` ${styles["canvas-headline"]}` : ""}`}>
+            <div ref={stageRef} className={styles.stage}>
                 <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
 
                 <div className={styles["intro-caption"]} aria-hidden="true" style={{ opacity: intro && frame.phase !== "reveal" ? 1 : 0 }}>
@@ -404,10 +377,10 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
                     <span>{phaseLabels[locale][frame.phase]}</span>
                 </div>
 
-                <div ref={centerRef} className={styles.center} style={frame.headline < 1
+                <div className={styles.center} style={frame.headline < 1
                     ? { opacity: frame.headline, transform: `translateY(${(1 - frame.headline) * 24}px)` }
                     : undefined}>
-                    <HeroHeadline pretitleRef={pretitleRef} titleRef={titleRef} />
+                    <HeroHeadline pretitle={frame.pretitle} title={frame.title} />
 
                     <div className={styles["role-sequence"]}>
                         <div className={styles["role-window"]} aria-hidden="true" lang="en">
