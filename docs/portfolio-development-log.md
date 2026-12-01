@@ -1539,6 +1539,18 @@ The next correction therefore changes the visible identity's representation inst
 
 The now-unnecessary canvas headline helper, decorative-span hiding and extra full-size presentation buffer are to be removed. The Suwon artwork, focus and color modulation, pointer lens and ripple, shared clock, explicit controls and offscreen suspension remain part of the landing. Fresh native input must still establish whether the new representation holds in the actual browser. The previous passing stills and mock-renderer assertions are not reused as that acceptance evidence.
 
+### Rejecting a representation-only fix and separating the painted regions
+
+The outline implementation replaced the canvas headline helper with two normal SVG images, retained the full semantic heading and added an image-error text fallback. Its pinned Manrope source, original license and reproducible FontTools/HarfBuzz generator are kept outside the public export. Both paths passed XML and local rendered inspection. Typecheck, scoped lint, all twelve hero tests, all five journal tests and the fifteen-route production build passed. The authored-file whitespace check excludes one trailing space in the untouched upstream font license; the license was preserved byte for byte.
+
+That candidate was published from `2ae7c76` as Worker version `2174cbe3-eba2-42e8-94cf-804cdbed2445`. After the city sequence completed naturally, the initial Developer capture showed both outlined lines. The reviewer repeated the same four pointer positions and final click used for the previous failure. A separate later Publisher screenshot again lacked both identity lines. DOM inspection found both SVG images decoded at their expected rectangles, with opacity one, visible display, no transform and no remaining clip. A hit test at the title's position returned its enclosing span. The representation-only change therefore also failed visual acceptance. The evidence does not support a font-specific explanation.
+
+The next correction separates the artwork's painted region from the identity's rectangle. During the reveal and live phases, an even-odd CSS clip leaves a window in the canvas behind the heading. The earlier city sequence retains its full surface. At the measured desktop stage, the window spans 35–65 percent horizontally and 25–50 percent vertically, including the headline's entrance displacement. A review caught that the desktop width would be too narrow at intermediate widths around 541–713 pixels; the wider window is therefore selected at the existing 900-pixel breakpoint. This makes the separation part of the actual composition without an extra diagnostic control. It still requires fresh visual inspection and is not presented as an established browser diagnosis.
+
+![Actual vector-heading candidate after the repeated pointer sequence, with the identity absent again](images/development/third-portfolio-vector-failure-2026-12-01.png)
+
+*The second representation also failed. This later independent Publisher capture belongs to the outlined-heading candidate, not to the preceding complete-frame candidate.*
+
 ## Recorded commit sequence
 
 These are the repository records available before the mandatory journal-and-delivery rule was added. Deployment-note commits record releases; they are kept separate from the application changes they describe.
