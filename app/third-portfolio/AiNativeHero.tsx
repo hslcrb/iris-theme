@@ -128,8 +128,14 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
         const canvas = canvasRef.current;
         const stage = stageRef.current;
         if (!canvas || !stage) return;
-        const context = canvas.getContext("2d", { alpha: false });
-        if (!context) return;
+        const display = canvas.getContext("2d", { alpha: false });
+        if (!display) return;
+        const frameBuffer = document.createElement("canvas");
+        const drawing = frameBuffer.getContext("2d", { alpha: false });
+        if (!drawing) return;
+        // Capture checked contexts so every nested callback has non-null bindings.
+        const visibleContext: CanvasRenderingContext2D = display;
+        const context: CanvasRenderingContext2D = drawing;
         const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const state = playback.current;
         state.reduced = motion.matches;
@@ -146,6 +152,7 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
         let touch: { id: number; x: number; y: number; started: number } | null = null;
         const initialBounds = stage.getBoundingClientRect();
         let inViewport = initialBounds.bottom > 0 && initialBounds.top < window.innerHeight;
+        const lostSurfaces = new Set<EventTarget | null>();
         let contextLost = false;
 
         function paint(now: number, force = false) {
@@ -167,6 +174,8 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
                 const startedAt = performance.now();
                 drawHeroScene(context, width, height, state.elapsed, pointer.current, state.reduced);
                 const headlinePainted = drawHeroHeadline(context, headlineLayout, nextFrame);
+                // Present only the completed artwork and headline, in backing-store pixels.
+                visibleContext.drawImage(frameBuffer, 0, 0);
                 if (headlinePainted !== lastCanvasHeadline) {
                     setCanvasHeadline(headlinePainted);
                     lastCanvasHeadline = headlinePainted;
@@ -197,7 +206,10 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             const ratio = Math.min(window.devicePixelRatio || 1, width < 600 ? 1.5 : 1.75);
             canvas.width = Math.round(width * ratio);
             canvas.height = Math.round(height * ratio);
+            frameBuffer.width = canvas.width;
+            frameBuffer.height = canvas.height;
             context.setTransform(ratio, 0, 0, ratio, 0, 0);
+            visibleContext.setTransform(1, 0, 0, 1, 0, 0);
             const center = centerRef.current;
             const pretitle = pretitleRef.current;
             const title = titleRef.current;
@@ -234,7 +246,8 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             else pointer.current.active = false;
         }
 
-        function contextUnavailable() {
+        function contextUnavailable(event: Event) {
+            lostSurfaces.add(event.currentTarget);
             contextLost = true;
             cancelAnimationFrame(animation);
             lastTime = null;
@@ -242,8 +255,10 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             setCanvasHeadline(false);
         }
 
-        function contextRestored() {
-            contextLost = false;
+        function contextRestored(event: Event) {
+            lostSurfaces.delete(event.currentTarget);
+            contextLost = lostSurfaces.size > 0;
+            if (contextLost) return;
             canvasSchedule = { lastPaint: 0, readyAt: 0, yieldFrame: false };
             resize();
         }
@@ -299,6 +314,8 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
         viewportObserver.observe(stage);
         canvas.addEventListener("contextlost", contextUnavailable);
         canvas.addEventListener("contextrestored", contextRestored);
+        frameBuffer.addEventListener("contextlost", contextUnavailable);
+        frameBuffer.addEventListener("contextrestored", contextRestored);
         motion.addEventListener("change", preferenceChanged);
         document.addEventListener("visibilitychange", visibilityChanged);
         stage.addEventListener("pointermove", pointerMoved, { passive: true });
@@ -323,6 +340,9 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             viewportObserver.disconnect();
             canvas.removeEventListener("contextlost", contextUnavailable);
             canvas.removeEventListener("contextrestored", contextRestored);
+            frameBuffer.removeEventListener("contextlost", contextUnavailable);
+            frameBuffer.removeEventListener("contextrestored", contextRestored);
+            frameBuffer.width = frameBuffer.height = 0;
             motion.removeEventListener("change", preferenceChanged);
             document.removeEventListener("visibilitychange", visibilityChanged);
             stage.removeEventListener("pointermove", pointerMoved);

@@ -37,6 +37,10 @@
     color: #000;
 }
 
+.case-shell .evidence-open:focus-visible {
+    outline-offset: -5px;
+}
+
 .case-shell :where(section, main, [id="case-preview"]) {
     scroll-margin-top: 7rem;
 }
