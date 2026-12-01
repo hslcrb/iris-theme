@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, MotionConfig, useReducedMotion } from "framer-motion";
+import { motion, MotionConfig, useMotionValue, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Expand, FileText, GitBranch, Layers3, Network, Play, Radio } from "lucide-react";
 import { useEffect, useState } from "react";
 import AiNativeHero from "./AiNativeHero";
@@ -39,6 +39,7 @@ const artSequence = [
 export default function PortfolioExperience({ locale }: { locale: PortfolioLocale }) {
     const [viewer, setViewer] = useState<ViewerItem | null>(null);
     const reduced = useReducedMotion();
+    const headerY = useMotionValue(0);
     const l = (en: string, ko: string) => locale === "en" ? en : ko;
 
     useEffect(() => {
@@ -55,7 +56,7 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
         <MotionConfig reducedMotion="user">
             <div className={styles.portfolio} lang={locale}>
                 <a href="#work" className={styles["skip-link"]}>{l("Skip to selected work", "프로젝트로 바로 가기")}</a>
-                <header className={styles["site-header"]}>
+                <motion.header className={styles["site-header"]} style={{ y: headerY }} initial={false}>
                     <Link href="/" className={styles.wordmark} data-deep-mode-trigger="logo" aria-label={l("IRIS home", "IRIS 홈")}>iris<span aria-hidden="true"><ArrowUpRight size="1em" /></span></Link>
                     <nav aria-label={l("Portfolio navigation", "포트폴리오 메뉴")}>
                         <a href="#work">{l("Work", "프로젝트")}</a>
@@ -63,10 +64,10 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
                         <a href="/development/">{l("Journal", "개발기")}</a>
                     </nav>
                     <div className={styles["language-switch"]} role="group" aria-label={l("Language", "언어")}><LanguageLinks locale={locale} /></div>
-                </header>
+                </motion.header>
 
                 <main>
-                    <AiNativeHero locale={locale} />
+                    <AiNativeHero locale={locale} headerY={headerY} />
 
                     <section id="work" className={styles["work-section"]} aria-labelledby="work-title">
                         <div className={styles.container}>

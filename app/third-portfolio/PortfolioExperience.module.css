@@ -149,7 +149,6 @@
 .site-header nav a {
     padding-block: 8px;
     color: #c7c7cd;
-    background: #050505;
     transition: color 180ms;
 }
 
@@ -169,7 +168,6 @@
     padding: 5px 10px;
     border-radius: 5px;
     color: #aaaab2;
-    background: #050505;
 }
 
 .language-switch a[aria-current="page"] {
