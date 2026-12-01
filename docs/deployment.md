@@ -6,6 +6,10 @@
 
 Required settings: existing Worker `iris-theme`, GitHub repository `hslcrb/iris-theme`, production branch `main`, repository root `/`, all paths including Markdown, build `npm run build`, deploy the generated `out/` static export with the established Cloudflare configuration. Confirm the CLI and Node runtime before activation. No GitHub Actions, browser automation, or routine manual upload. The deletion commit `5d37e1806d9080bb2da394cdb84e151b7c393f98` and subsequent journal changes are not yet confirmed live. The release record below describes the last previously verified deployment.
 
+### Closing verification — 2 December 2026
+
+The account token permission request was rejected again with HTTP 403 / 9109. Dashboard interaction was unavailable in the current read-only browser environment. A fresh Cloudflare read confirmed zero iris-theme-named build tokens, zero native triggers, and the unchanged active deployment `cc19ca6f-1e42-4dff-ae94-ee617b90398b` at 100% on version `9344d362-316c-422a-8fce-94fe03264406`. The active application source remains the Part XV release below. No first automatic build, new production deployment, or live journal update occurred. The complete closing account is in [Part XVII](portfolio-development-log.md#main-automatic-deployment). The source and receipt updates do not resolve the authorization blocker.
+
 ## Current release — supplied page outline, with original component import pending
 
 - Production: https://iristheme.rhee.life/third-portfolio/

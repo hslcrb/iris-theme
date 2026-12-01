@@ -1,5 +1,9 @@
 # Verification
 
+## Native main-branch deployment — closing check, 2 December 2026
+
+The GitHub repository connection was created, but no production build trigger exists. A fresh Cloudflare API read after the unsuccessful authorization and dashboard-access attempts confirmed an empty trigger list and zero build tokens named for iris-theme. The active deployment remains `cc19ca6f-1e42-4dff-ae94-ee617b90398b`, version `9344d362-316c-422a-8fce-94fe03264406` at 100%, created `2026-12-01T17:47:25.311954Z`. The outline removal and the subsequent journal are committed source only, not a newly verified live release. The account API token permissions endpoint returned 403 / 9109; the browser session had no write controls. No build, lint, typecheck, browser check, or new deployment was run in this closing documentation pass. Earlier tests below belong to their original release. See [Part XVII](portfolio-development-log.md#main-automatic-deployment) and [Deployment](deployment.md).
+
 ## Supplied page outline — 2 December 2026
 
 **Status: structural update built, published and activated; original 21st component import remains blocked.** Frozen source is [03c614a92623f265a534fbfc36669e4308899326](https://github.com/hslcrb/iris-theme/commit/03c614a92623f265a534fbfc36669e4308899326), tree `da746fe5c368cc41322d4c4b191fcec76a31ee87`. Worker version `9344d362-316c-422a-8fce-94fe03264406` is active at 100% in deployment `cc19ca6f-1e42-4dff-ae94-ee617b90398b`. [Part XV](portfolio-development-log.md#portfolio-page-outline-composition) records the complete reasoning, actual copy restriction and subsequent Browser prohibition.
