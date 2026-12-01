@@ -5,16 +5,40 @@ import Link from "next/link";
 import { ArrowUpRight, Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { drawHeroScene, type HeroPointer } from "./hero-scene";
-import { advanceHeroTime, heroFrame, HERO_ROLES, INTRO_DURATION, ROLE_START } from "./hero-timeline";
+import { advanceHeroTime, heroFrame, HERO_ROLES, INTRO_DURATION, ROLE_START, type HeroFrame } from "./hero-timeline";
 import styles from "./AiNativeHero.module.css";
 
 const phaseLabels = {
-    build: "A world takes shape.",
-    connect: "Intelligence comes alive.",
-    collapse: "Everything becomes possibility.",
+    build: "Every possibility begins somewhere.",
+    restore: "The past finds a future.",
+    connect: "A city builds what comes next.",
+    ascend: "A different point of view.",
+    celebrate: "Possibility, in every direction.",
     reveal: "And then, a new perspective.",
-    live: "Move a little. Make a difference.",
+    live: "Move a little. Leave a ripple.",
 };
+
+const phaseIndexes = {
+    build: "01 / ORIGIN",
+    restore: "02 / RESTORE",
+    connect: "03 / BUILD",
+    ascend: "04 / ASCEND",
+    celebrate: "05 / IMAGINE",
+    reveal: "06 / BECOME",
+    live: "",
+};
+
+function sameUiFrame(previous: HeroFrame, next: HeroFrame) {
+    return previous.phase === next.phase && previous.progress === next.progress
+        && previous.headline === next.headline && previous.pretitle === next.pretitle
+        && previous.title === next.title && previous.roleIndex === next.roleIndex
+        && previous.roleLayers.every((layer, index) => {
+            const other = next.roleLayers[index];
+            return layer.text === other.text && layer.opacity === other.opacity
+                && layer.y === other.y && layer.captionOpacity === other.captionOpacity
+                && layer.caretVisible === other.caretVisible;
+        });
+}
 
 export default function AiNativeHero() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -33,18 +57,17 @@ export default function AiNativeHero() {
         const context = canvas.getContext("2d", { alpha: false });
         if (!context) return;
         const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        for (const role of HERO_ROLES) {
-            const image = new window.Image();
-            image.src = `/images/third-portfolio/${role.image}.webp`;
-        }
         const state = playback.current;
         state.reduced = motion.matches;
+        if (state.reduced) state.elapsed = INTRO_DURATION;
         let animation = 0;
         let width = 1;
         let height = 1;
         let lastTime: number | null = null;
         let lastPaint = 0;
         let disposed = false;
+        let lastUiFrame = heroFrame(0, true);
+        let touch: { id: number; x: number; y: number; started: number } | null = null;
 
         function paint(now: number, force = false) {
             if (disposed || !context) return;
@@ -52,10 +75,15 @@ export default function AiNativeHero() {
                 state.elapsed = advanceHeroTime(state.elapsed, now - lastTime, state.paused || state.reduced);
             }
             lastTime = now;
-            const interval = width < 600 ? 1000 / 24 : 1000 / 30;
-            if (force || now - lastPaint >= interval) {
+            // Text movement follows RAF even when a compact canvas uses a lower draw budget.
+            const nextFrame = heroFrame(state.elapsed, state.reduced);
+            if (force || !sameUiFrame(lastUiFrame, nextFrame)) {
+                setFrame(nextFrame);
+                lastUiFrame = nextFrame;
+            }
+            const interval = width < 600 ? 1000 / 30 : 1000 / 60;
+            if (force || now - lastPaint >= interval - 0.5) {
                 drawHeroScene(context, width, height, state.elapsed, pointer.current, state.reduced);
-                setFrame(heroFrame(state.elapsed, state.reduced));
                 lastPaint = now;
             }
         }
@@ -89,6 +117,8 @@ export default function AiNativeHero() {
         function preferenceChanged() {
             state.reduced = motion.matches;
             if (state.reduced) state.elapsed = INTRO_DURATION;
+            pointer.current = { x: 0, y: 0, active: false };
+            touch = null;
             setReduced(state.reduced);
             refresh();
         }
@@ -96,17 +126,52 @@ export default function AiNativeHero() {
         function visibilityChanged() {
             cancelAnimationFrame(animation);
             lastTime = null;
+            touch = null;
             if (!document.hidden) refresh();
         }
 
         function pointerMoved(event: PointerEvent) {
-            if (!stage || event.pointerType === "touch") return;
+            if (event.pointerType === "touch") {
+                if (touch && Math.hypot(event.clientX - touch.x, event.clientY - touch.y) > 12) touch = null;
+                return;
+            }
+            // Track the latest target while paused; the frozen clock prevents drawing movement.
+            if (!stage || state.reduced) return;
             const bounds = stage.getBoundingClientRect();
-            pointer.current = { x: event.clientX - bounds.left, y: event.clientY - bounds.top, active: true };
+            pointer.current = { ...pointer.current, x: event.clientX - bounds.left, y: event.clientY - bounds.top, active: true };
         }
 
         function pointerLeft() {
             pointer.current.active = false;
+            touch = null;
+        }
+
+        function rippleAt(event: PointerEvent) {
+            if (!stage || state.paused || state.reduced) return;
+            const bounds = stage.getBoundingClientRect();
+            const x = event.clientX - bounds.left;
+            const y = event.clientY - bounds.top;
+            pointer.current = { ...pointer.current, ripple: { x, y, time: state.elapsed } };
+        }
+
+        function pointerPressed(event: PointerEvent) {
+            if (!event.isPrimary) {
+                touch = null;
+                return;
+            }
+            if (state.paused || state.reduced
+                || (event.target instanceof Element && event.target.closest("a, button"))) return;
+            if (event.pointerType === "touch") {
+                touch = { id: event.pointerId, x: event.clientX, y: event.clientY, started: event.timeStamp };
+            } else if (event.button === 0) {
+                rippleAt(event);
+            }
+        }
+
+        function pointerReleased(event: PointerEvent) {
+            if (touch && touch.id === event.pointerId && event.timeStamp - touch.started <= 500
+                && Math.hypot(event.clientX - touch.x, event.clientY - touch.y) <= 12) rippleAt(event);
+            touch = null;
         }
 
         state.refresh = refresh;
@@ -116,6 +181,9 @@ export default function AiNativeHero() {
         document.addEventListener("visibilitychange", visibilityChanged);
         stage.addEventListener("pointermove", pointerMoved, { passive: true });
         stage.addEventListener("pointerleave", pointerLeft);
+        stage.addEventListener("pointerdown", pointerPressed, { passive: true });
+        stage.addEventListener("pointerup", pointerReleased, { passive: true });
+        stage.addEventListener("pointercancel", pointerLeft);
         const initialFrame = requestAnimationFrame(() => {
             setInitialized(true);
             setReduced(state.reduced);
@@ -131,6 +199,9 @@ export default function AiNativeHero() {
             document.removeEventListener("visibilitychange", visibilityChanged);
             stage.removeEventListener("pointermove", pointerMoved);
             stage.removeEventListener("pointerleave", pointerLeft);
+            stage.removeEventListener("pointerdown", pointerPressed);
+            stage.removeEventListener("pointerup", pointerReleased);
+            stage.removeEventListener("pointercancel", pointerLeft);
             state.refresh = () => {};
         };
     }, []);
@@ -145,12 +216,14 @@ export default function AiNativeHero() {
     function replay() {
         playback.current.elapsed = 0;
         playback.current.paused = false;
+        pointer.current = { x: 0, y: 0, active: false };
         setPaused(false);
         playback.current.refresh();
     }
 
     function skipIntro() {
-        playback.current.elapsed = ROLE_START + 1400;
+        playback.current.elapsed = Math.max(INTRO_DURATION, ROLE_START + 1000);
+        pointer.current = { x: 0, y: 0, active: false };
         playback.current.refresh();
     }
 
@@ -176,47 +249,64 @@ export default function AiNativeHero() {
                 <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
 
                 <div className={styles["intro-caption"]} aria-hidden="true" style={{ opacity: intro && frame.phase !== "reveal" ? 1 : 0 }}>
-                    <span className={styles["intro-index"]}>{frame.phase === "build" ? "01 / CONSTRUCT" : frame.phase === "connect" ? "02 / CONNECT" : "03 / REIMAGINE"}</span>
+                    <span className={styles["intro-index"]}>{phaseIndexes[frame.phase]}</span>
                     <span>{phaseLabels[frame.phase]}</span>
                 </div>
 
-                <div className={styles.center} style={{ opacity: frame.headline, transform: `translateY(${(1 - frame.headline) * 24}px)` }}>
+                <div className={styles.center} style={frame.headline < 1
+                    ? { opacity: frame.headline, transform: `translateY(${(1 - frame.headline) * 24}px)` }
+                    : undefined}>
                     <h1 id="hero-introduction" className={styles.headline} tabIndex={-1}>
                         <span className={styles["sr-only"]}>Hose Rhee. A new-generation AI native. Publisher, Developer, your Partner, A-HumanResource.</span>
                         <span className={styles["pretitle-line"]} aria-hidden="true">
-                            <span className={styles["text-reserve"]}>A new-generation</span>
+                            {frame.pretitle !== "A new-generation" && <span className={styles["text-reserve"]}>A new-generation</span>}
                             <span className={styles["typed-line"]}>{frame.pretitle}</span>
                         </span>
                         <span className={styles["title-line"]} aria-hidden="true">
-                            <span className={styles["text-reserve"]}>AI native.</span>
+                            {frame.title !== "AI native." && <span className={styles["text-reserve"]}>AI native.</span>}
                             <span className={styles["typed-line"]}>{frame.title}</span>
                         </span>
                     </h1>
 
                     <div className={styles["role-window"]} aria-hidden="true">
-                        <div
-                            className={styles["role-line"]}
-                            data-role={frame.role.image}
-                            style={{ opacity: frame.roleOpacity, transform: `translateY(${frame.roleY}px)` }}
-                        >
-                            <span className={styles["role-word"]}>
-                                <span className={styles["text-reserve"]}>{frame.role.text}</span>
-                                <span className={styles["typed-role"]}>{frame.text}<span className={styles.caret} style={{ opacity: frame.caretVisible ? 1 : 0 }} /></span>
-                            </span>
-                            <Image
-                                className={styles["role-icon"]}
-                                src={`/images/third-portfolio/${frame.role.image}.webp`}
-                                alt=""
-                                width={frame.role.width}
-                                height={160}
-                                unoptimized
-                            />
-                        </div>
+                        {frame.roleLayers.map(layer => (
+                            <div
+                                key={layer.role.image}
+                                className={styles["role-line"]}
+                                data-role={layer.role.image}
+                                style={{ opacity: layer.opacity, transform: `translateY(${layer.y}%)` }}
+                            >
+                                <span className={styles["role-word"]}>
+                                    <span className={styles["text-reserve"]}>{layer.role.text}</span>
+                                    <span className={styles["typed-role"]}>{layer.text}<span className={styles.caret} style={{ opacity: layer.caretVisible ? 1 : 0 }} /></span>
+                                </span>
+                                <Image
+                                    className={styles["role-icon"]}
+                                    src={`/images/third-portfolio/${layer.role.image}.webp`}
+                                    alt=""
+                                    width={layer.role.width}
+                                    height={160}
+                                    loading="eager"
+                                    unoptimized
+                                />
+                            </div>
+                        ))}
                     </div>
 
-                    <p className={styles.description} style={{ opacity: frame.captionOpacity }}>{frame.role.description}</p>
+                    <div className={styles["caption-window"]} aria-hidden="true">
+                        {frame.roleLayers.map(layer => (
+                            <p
+                                key={layer.role.image}
+                                className={styles.description}
+                                style={{ opacity: layer.captionOpacity, transform: `translateY(${layer.y}%)` }}
+                            >
+                                {layer.role.description}
+                            </p>
+                        ))}
+                    </div>
+                    <p className={styles["sr-only"]}>{HERO_ROLES.map(role => role.description).join(" ")}</p>
                     <div className={styles["role-indicators"]} aria-hidden="true">
-                        {[0, 1, 2, 3].map(index => <span key={index} data-active={frame.roleIndex === index} />)}
+                        {HERO_ROLES.map((role, index) => <span key={role.image} data-active={frame.roleIndex === index} />)}
                     </div>
                 </div>
 

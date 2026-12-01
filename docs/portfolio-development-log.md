@@ -16,6 +16,7 @@ The 1 December additions continue the record through the Third Portfolio replace
 - [Part VI — date index and the third portfolio](#date-index-and-third-portfolio)
 - [Part VII — rebuilding the Third Portfolio as an AI-native hero](#ai-native-third-portfolio)
 - [Part VIII — the complete AI-native hero implementation and release account](#ai-native-hero-complete-account)
+- [Part IX — Suwon, from restoration to a living field](#suwon-narrative-hero)
 - [Recorded commit sequence](#recorded-commit-sequence)
 
 <a id="original-portal"></a>
@@ -862,6 +863,426 @@ An agent continuing the hero should first read the fixed [design specification](
 For an asset change, start with [the four-icon source record](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fddf92dca9b4a526cc47b234/public/images/third-portfolio/SOURCES.md), retain alpha and native proportions, and inspect the role at the narrow width with its full text. For a motion change, examine the actual assertions in `scripts/test-ai-native-hero.mjs` before assuming they mount the component or certify the browser. For a visual change, open the reference and relevant browser evidence together, then capture the changed state under comparable dimensions. A saved still, a model test, a runtime observation, and a successful deployment each answer a different question.
 
 For a documentation change, edit this canonical journal and keep older accounts intact. Put appropriate images in the canonical evidence directory, update the contents entry when adding a part, run the journal tests and export check, publish the source with a fresh main-head guard, deploy the frozen export, and record the resulting release separately. Do not copy the previous release's counts or call the failed HTTP probe successful. The historical boundary is intentional: the evidence is useful precisely because a later contributor can tell what was built, what was seen, what failed, what was corrected, and what remains unmeasured.
+
+<a id="suwon-narrative-hero"></a>
+
+## Part IX — Suwon, from restoration to a living field
+
+### 1 December 2026 — continuing the existing hero with a local narrative
+
+This task began at `99aa1670b614722d2617df6442df5e73b87a713f`, after the previous hero and its expanded implementation account had been published. The owner asked to strengthen the existing interactions: the dense dots should breathe in luminance, come into and out of focus, carry a more visible color flow, and respond more richly to the pointer. The four roles should transition smoothly at approximately one and a half times their original speed. The opening should gain a specific sequence: an existing small town, cranes restoring Hwaseong, new buildings and Suwon Station, Flying Suwon rising with a following camera, and celebratory sparks becoming the final dots. The personal significance was part of the artistic brief; no claim about local pride was added to the interface.
+
+Before editing, the repository agreement, chronological journal, current release records, active hero components and the supplied nested Lemonade entry point were inspected. The exact initial remote main ref and tree were recorded. A shallow public clone succeeded and the work moved to `feat/suwon-narrative-interactions` inside the same repository. The locked dependencies installed successfully with `npm ci`; the command printed an npm proxy-configuration warning and an ESLint deprecation warning, neither of which was treated as an application build failure. The installed Next.js client-boundary documentation was consulted. An initial attempt used a `.mdx` documentation suffix; the installed guide is `.md`, which was then read successfully.
+
+### Finding the discontinuities before changing the speed
+
+The current browser showed the established full-width dot lattice, irregular dark center, white introductory hierarchy, clay illustrations, native controls and English navigation. The supplied Framer design-template tab was also inspected as context. It was not downloaded, purchased or used to replace the selected layout. Product Design's existing-target guidance and Lemonade's animation, markup and narrative resources informed this scoped extension. Magnific's operating guidance was read, but the requested artwork is a live procedural character scene; no paid media generation was needed.
+
+Source inspection established two concrete causes of stepping. The component gated both Canvas drawing and React state to 24 frames per second on compact screens or 30 on wider screens. The role model also erased each word late in a 4200ms cycle and then left an interval before the next entrance. Simply dividing the interval by one and a half would speed up the gaps as well as the words. The implementation therefore separates the text cadence from the canvas budget and overlaps the outgoing and incoming role layers. The requested rate corresponds to 2800ms per role and an 11.2-second complete loop.
+
+The visual target stays the existing hero. A video sequence was considered but would separate the opening from live interaction and require a different playback surface. A new WebGL renderer would add an unnecessary runtime and fallback. Extending Canvas 2D lets landmarks, fireworks, pointer response and the dot field share the existing clock. The recorded [design specification](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/docs/superpowers/specs/2026-12-01-suwon-narrative-design.md) and [implementation plan](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/docs/superpowers/plans/2026-12-01-suwon-narrative.md) make those implementer choices explicit.
+
+### Assigning ownership and preserving the surrounding application
+
+The work was divided by file responsibility before implementation. One contributor created `suwon-scene.ts` for landmark geometry, construction, camera and sparks. Another owned the role timeline, component, scoped stylesheet and timeline tests. The integration contributor retained `hero-scene.ts` for the final field and coordinated evidence, the canonical journal, publication and deployment. A separate contributor read the complete history and verified the established release path through read-only Cloudflare calls. The latter initially described a deployment helper as new after looking at its clone-time timestamp, then corrected the observation: `scripts/cloudflare-assets.mjs` was already tracked and byte-identical to the initial commit.
+
+The shared scene interface uses elapsed milliseconds and CSS-pixel dimensions. `drawSuwonScene` draws transparent artwork into the caller's canvas; `getSuwonSpark` supplies deterministic ember coordinates for the last scene and the first dot-transition frame. The original page routes, main portal, presentation, transcript, appearance/Deep-mode behavior, role assets and native journal renderer remain outside the implementation scope. All public interface text remains English. The brief's geographical sequence is an artistic construction narrative, not a claim that the landmarks were literally built together in that order.
+
+### Giving each part of the story enough time to be understood
+
+The previous 6.5-second opening had four main visual actions: generic construction, connection, contraction, and reveal. The new brief had several more specific subjects whose order mattered. Compressing a damaged wall, restoration cranes, a station, new towers, a balloon ascent, and fireworks into that same interval would make their presence difficult to distinguish. The implementer chose a 13.2-second introduction, with the existing skip control available throughout. This is a pacing decision for the requested narrative, not a requirement to make every later visitor watch a long animation before reaching readable content.
+
+The [updated timeline](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/hero-timeline.ts) divides its labels at the following elapsed times. The labels describe the dominant action; individual layers overlap those boundaries so the scene does not cut to a different drawing whenever a label changes.
+
+| Elapsed interval | Dominant scene | Reason for the allocation |
+| --- | --- | --- |
+| 0–1,600 ms | Existing small town | Establish a place already inhabited before the larger construction begins |
+| 1,600–4,300 ms | Hwaseong restoration | Give the stonework, scaffolding, gate and roof tiers a readable construction order |
+| 4,300–7,000 ms | Contemporary construction and Suwon Station | Let separate towers rise and station spans assemble after the restored landmark is recognizable |
+| 7,000–9,200 ms | Balloon ascent | Shift attention from the city to a moving subject and carry the camera with it |
+| 9,200–10,800 ms | Celebration | Launch three distinct bursts instead of replacing the whole sky with one flash |
+| 10,800–13,200 ms | Sparks becoming the field | Move from shared ember positions into the established lattice while the HTML identity appears |
+| From 13,200 ms | Live field | Continue ambient light, color, focus and pointer response around the readable introduction |
+
+The headline's opacity uses a smoothstep from 11,000 to 11,850 milliseconds. “A new-generation” types from 11,100 over 530 milliseconds; “AI native.” types from 11,500 over 550 milliseconds. The first role starts at 12,200, while the field is still settling. These overlapping times are deliberate. There is no second page load or separate introductory player between the city and the identity. The same elapsed value determines what the canvas draws, which phase caption appears, and how much of the semantic HTML introduction is visible.
+
+### Starting with an inhabited place and restoring the fortress in layers
+
+The new [Suwon renderer](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/suwon-scene.ts) stores character records rather than drawing a pre-rendered movie. Each glyph has CSS-pixel coordinates, its text, a shade, an appearance time, a completion duration, and a flag distinguishing existing material from new work. Rooflines, small windows, a street plane and a low ridge are already present in the first frame. Their darker blue makes the later cyan construction legible without suggesting that the city begins as an empty black site.
+
+The fortress silhouette combines staggered masonry, an arched opening, explicit keystones, battlements, columns and two upturned roof tiers. Lower portions exist before restoration starts; missing portions receive later appearance times. Completed masonry therefore persists while the work advances upward. The roof tiers finish separately, giving the viewer a recognizable sequence instead of one global opacity fade applied to a finished building. The shapes are an interpretive ASCII image of Hwaseong, not a measured elevation or a survey of a particular gate.
+
+Scaffolding is drawn in front of the restoration and retires after its work is complete. The cranes have more than a vertical line and a horizontal boom: their braced masts, counterweights, moving trolleys, suspended hooks and small character cargo units establish how the pictured work is happening. The restoration crane and the later tower/station cranes have separate activity intervals. Because their positions derive from elapsed time, pause stops the work at the displayed instant, and replay reconstructs it without leaving an old crane animation running behind the new one.
+
+### Building the later skyline and station without losing the earlier town
+
+Modern towers begin their schedules from 4,300 milliseconds. They do not all scale upward together. Their floors follow one another, with return faces, roof details and antennas arriving as the physical forms complete. Fine aerial data connections finish after the structures, keeping the technological character of the earlier hero while making its construction order easier to read. The existing town remains a separate layer beneath this development.
+
+Suwon Station is expressed through a long glass facade, repeated roof spans, an overhead name, a platform edge, and converging tracks with sleepers. The spans assemble in order. The small `SUWON STATION` marking identifies the depicted building; it is not an additional portfolio claim or a paragraph explaining the author's relationship to the city. Likewise, the balloon's small `SUWON` marking belongs to the object. No sentence stating that the author is the pride of Suwon was added to the page. The landmarks and the progression carry the meaning the owner supplied.
+
+The narrow composition was authored separately where necessary. On a wide canvas, the station is to the fortress's right. On a compact canvas it moves below the fortress, allowing both to remain readable instead of treating a phone as a crop of the desktop skyline. A later narrow-frame inspection also found that the balloon's initial position overlapped the gate's right roof. Its compact horizontal position moved to 78% of scene width; the wide composition retained 57%. This is a concrete responsive correction within the scene geometry, separate from the responsive CSS of the HTML heading and controls.
+
+### Following the balloon with the same camera clock
+
+Inflation begins before ascent, so the balloon is visibly part of the completed city before it becomes the camera's subject. Its perimeter, internal ribs, equator, suspension lines, basket and tether are characters. The tether remains an identifiable connection to the city rather than letting the object appear abruptly as an unrelated circle in the sky.
+
+The ascent uses one smoothstep from 7,000 to 9,320 milliseconds. That value moves the balloon upward in world coordinates and also drives camera translation and zoom. The scene's label changes to celebration at 9,200, but the final part of the lift still overlaps that boundary. Zoom reaches a factor of 2.18 on compact scenes and 2.42 on wider scenes. The horizontal focus approaches the balloon's position while the vertical focus rises, so the architecture drops away as the subject becomes larger. These are transformations of the same character world, not a replacement with a second close-up asset.
+
+Camera values are recomputed from the requested elapsed time. No independent camera timer or accumulated transform is retained between frames. This matters for replay, direct inspection at a later time, and resizing during the sequence. The renderer saves and restores the caller's canvas state around its transforms; screen-space fireworks can then remain in their intended positions without inheriting the city zoom.
+
+### Making the celebration and the final dots share positions
+
+Three fireworks begin at 9,220, 9,580 and 9,930 milliseconds. A short rising spark precedes each burst. Cyan, gold and lavender give the celebration variation while anticipating colors already used in the final field. Their offsets and expansion are deterministic, so successive development captures can inspect the same state rather than compare unrelated random arrangements.
+
+The first burst design filled a radial disc. In the offline image it read more like a cloud of dots than an explosion with a visible direction. The correction organized each burst into forty rays with five beads along each ray. Three bursts therefore produce 600 shared ember positions. Limited plus signs and dim inward tails reinforce the early expansion without turning the whole scene into a solid disc. Each burst reaches its final geometry at 10,800 milliseconds, when the dot-field reveal begins.
+
+`getSuwonSpark(index, width, height)` is used by both the firework drawing and the field's initial-position arrays. Its index repeats every 600 entries. A much larger lattice can therefore start from the same set of firework origins and spread into its destination cells. This is a deterministic many-to-one correspondence, not a claim that a physical simulation conserves one particle for every final dot. It provides the continuity the design needs: the next drawing begins from the ending geometry of the preceding one.
+
+From 10,800 to 13,200 milliseconds, the field uses an eased expansion from those origins toward its regular positions. Firework opacity decreases over 10,800–11,300, the remaining city and balloon fade through their own overlapping intervals, and `drawSuwonScene` stops drawing from 11,600. The parent releases its construction cache when the overall intro reaches 13,200 or reduced motion selects the final still. Describing these separate intervals avoids the misleading impression that the entire city disappears at one exact phase boundary.
+
+### Correcting transparent wireframes and preserving real intermediate evidence
+
+The first offline city captures established that the masonry and roof geometry existed, but also exposed a readability problem: background house roofs and tower windows remained visible through the fortress, station and balloon. The image resembled several transparent wireframes placed over one another. The primary contributor independently identified the same issue in a narrow capture. This was a visual integration defect in the scene, not evidence that the underlying landmark records were missing.
+
+The correction separated skyline, town, fortress and station layers, added black backings only within the foreground landmark silhouettes, and strengthened the blue/cyan palette. Restored roof edges and keystones received near-white highlights. The balloon gained its own elliptical backing before its contour and ribs were drawn. The backing shapes do not cover the entire canvas; they remove competing detail where a foreground object should occlude what is behind it. The scene remains predominantly character-built.
+
+The renderer contributor retained early captures under their original names. Later files use `-v3` and `-final` suffixes, including the revised narrow balloon position. Unlike the overwritten early dim studies described in Part VIII, these files retain actual intermediate states. They can support a real before/after discussion if published with those distinctions. A final filename alone does not turn an offline canvas image into a browser screenshot, and this account keeps the two evidence types separate.
+
+### Caching completed characters and then bounding their surfaces
+
+Directly drawing every finished character on every frame exposed a software-rendering cost. A 45-frame Node Canvas sample around late construction at 1440 by 850 measured approximately 72.78 milliseconds at the median and 85.48 at its sampled 95th percentile. Thousands of already completed glyphs were being shaped and painted repeatedly. This was an offline diagnostic of the renderer under `@napi-rs/canvas`; it was not a browser frame-rate measurement.
+
+The correction keeps four transparent `OffscreenCanvas` layers for the town, skyline, fortress and station. Each layer sorts glyphs by completion time and advances a cursor as characters finish. Completed glyphs are rasterized once into that layer; the current construction front is still drawn directly with its settling motion. The parent can then transform and composite the accumulated surfaces while only unfinished work changes. If elapsed time moves backward, the affected accumulated layers clear and their cursors reset before reconstruction, making replay deterministic.
+
+An adapted Node Canvas run measured about 20.01 milliseconds at the median and 37.53 at the sampled 95th percentile. The corrected palette and foreground backings were also present in that version, so the two samples are not a controlled benchmark isolating only the cache. Their practical value was narrower: they showed that repeatedly painting completed text was avoidable, and that the revised offline path reduced the observed cost in that inspection setup.
+
+Independent review then identified a resource risk in four unrestricted full-size rasters at high device pixel ratio. Each construction layer now has a two-million-pixel allocation budget. The chosen ratio is bounded by 1.5 and by the square root of that pixel budget divided by scene area. The ratio is captured when the scene is constructed, before its zoom transforms. An earlier approach reading scale inside the transformed drawing context could select a different cache resolution when a direct inspection began midway through ascent. That was a source-review correction; no browser defect was invented to justify it.
+
+`releaseSuwonScene(context)` sets both dimensions of each allocated surface to zero, clears the layer map, and removes the weakly keyed scene entry. Resizing invokes release before replacing geometry. Repeated release is harmless. Without `OffscreenCanvas`, the glyph renderer retains its direct-drawing fallback. The allocation budget describes each authored surface, not the complete browser or GPU memory footprint, and the direct fallback has no measured device-performance certification in this work.
+
+### Adding living light without losing the recognizable lattice
+
+The integration remained in [hero-scene.ts](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/hero-scene.ts). Cached positions, multiscale noise, the existing irregular center mask and a 64-color palette continue to establish the field's composition. The pitch is at least 7.5 pixels on compact scenes or 8.5 on wider ones and grows with viewport area. Its sampling formula targets roughly 17,500 cells, with boundary rows and columns making the actual count somewhat larger. It is therefore not described as an exact hard maximum of 17,500 particles.
+
+Three related variations make the field less static. Traveling waves shift color through neighboring palette entries; a separate breathing value changes apparent light and radius; a focus wave trades sharp core strength against a softer surrounding glow. Their phases come from cached spatial data, so adjacent points respond coherently rather than flickering independently. Small positional drift adds movement while preserving the visual reading of square lattice cells.
+
+The center remains a protected reading area. The existing irregular elliptical mask is applied before pointer and ripple effects. Nearly empty mask values are omitted instead of being repopulated whenever the user presses near the heading. The headline stays in HTML and is not displaced with the canvas. The interaction can move and brighten light around the identity without making the words chase the pointer or placing a new interface layer over them.
+
+### Replacing a costly per-dot glow path with one bounded composite
+
+The first new focus treatment used a small sprite atlas and copied a soft image for individual dots. It was intended to avoid creating a blur filter for every particle, but the software inspection path exposed a substantial cost. Some rendering attempts ended with process exit 137. A separate three-frame probe recorded approximately 2,047, 1,700 and 133 milliseconds, with reported resident memory around 2.16 GB. Exit 137 records how those processes ended; it is not, by itself, proof of a browser out-of-memory diagnosis or a complete explanation of the operating system's decision.
+
+The integration contributor replaced that approach instead of treating a successful final still as sufficient. The revised field reuses linked-list buckets across 64 colors and eight luminance bands. Softer halos are drawn as batched paths into one reduced-resolution surface, then composited onto the main canvas once with a blur. Sharp cores use the same buckets and retain the distinct lattice. This removes the per-dot image-copy path and keeps focus variation in the artwork.
+
+The glow surface uses a maximum scale of one half and a 400,000-pixel budget. Its dimensions shrink further for large viewports. Replacing a field cache on resize zeros the old glow surface before creating another. If an auxiliary 2D surface cannot be obtained, the sharp-core field still draws; the readable HTML is independent of either surface. No generated video, downloaded texture or extra runtime package was introduced to create the glow.
+
+Repeating the same three-frame software probe after the change produced approximately 84, 68 and 65 milliseconds, with reported resident memory about 92.7 MB. These values describe the same diagnostic method, not an achieved browser refresh rate. A separate retained 1440-by-850 integrated-renderer sample recorded its own minimum, mean and maximum times of about 90.90, 101.91 and 133.23 milliseconds. It was a different sample and is kept separate rather than selecting only the fastest number as a general performance claim. The concrete conclusion is that the revised inspection no longer showed the earlier per-dot copying cost and memory growth; actual device smoothness still required browser observation.
+
+### Smoothing pointer response and letting a press leave a wave
+
+The existing outward distortion was retained and expanded. The pointer lens reaches 23% of the smaller scene dimension. Within that region, dots receive radial displacement, a small tangential component and a bounded contribution from recent movement. They also sharpen and brighten, and their palette position shifts. This couples motion and light so the interaction is visible even where a particular displacement is small.
+
+Following and fading use elapsed-time-based exponential factors rather than a fixed amount per frame. The position follows with a 72-millisecond scale and the strength fades with a 230-millisecond scale. Those values let the lens continue with a short decaying wake after departure while reducing dependence on whether a particular canvas is drawn at 30 or 60 scheduled frames per second. They are authored response constants, not measured input-latency results.
+
+A primary left-button press on the non-control portion of the stage records a ripple origin and the current animation time. A radial front expands over 2.4 seconds, with a diminishing displacement, brightness, focus and hue effect. The ripple uses the shared elapsed clock, so pause also pauses its age. Only one current ripple is retained; a later accepted press replaces that record rather than accumulating an unbounded collection of particle effects.
+
+Touch input is more selective. A touch becomes a ripple only after release within 500 milliseconds and within 12 CSS pixels of its starting point. Movement beyond that distance, cancellation, departure or an additional non-primary contact clears eligibility. Touch movement does not operate the hover lens, and the handlers do not prevent native scrolling. Links and buttons are excluded from starting a ripple. These rules implement the requested interaction without turning an ordinary scroll or control activation into an unintended burst.
+
+### Making the role cadence exactly one and a half times faster
+
+The role period changes from 4,200 to exactly 2,800 milliseconds. Its complete four-role loop therefore changes from 16,800 to 11,200 milliseconds. The four strings remain Publisher, Developer, (your) Partner and A-HumanResource, with the same descriptions and clay assets. The implementation does not substitute shorter wording merely to fit the faster motion.
+
+Typing retains the preceding length-dependent completion formula, `(340 + 44 × character count)`, divided by 1.5, with a 70-millisecond initial offset. Every role is complete by local time 700 milliseconds and remains complete through the rest of its period until the handoff. The final model therefore provides more than two seconds of full wording in each cycle. Erasure moves into the outgoing layer during the overlap instead of removing the current role and leaving an empty tail before the next role exists.
+
+The model returns four stable `roleLayers`, with one entering and the preceding one leaving during a 480-millisecond smoothstep. After the first entrance, their opacity weights sum to one. The previous role begins its exit from its complete resting state at the exact cycle boundary. The fourth-to-first handoff uses the same rule as every other boundary. There is no special reset frame after Talent that would briefly empty the role area.
+
+### Keeping role images, width and descriptions continuous in the DOM
+
+The [component](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/AiNativeHero.tsx) now mounts each role line with a stable key and its own image. All four occupy the same CSS grid area. Invisible full strings continue to reserve typing width, and the shared slot accommodates the widest line. Each role retains its own centered relationship between word and illustration. The existing `0.7em` image height, natural image proportions and smaller responsive Talent type remain in the [scoped stylesheet](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/AiNativeHero.module.css).
+
+The four small WebP images are eager-loaded rather than repeatedly changing the source of one image node at the role boundary. That makes the outgoing illustration available until its motion is complete. The earlier separate `new Image()` preloading loop became redundant and was removed. Descriptions use their own layered slot, keeping its height stable while the outgoing sentence and incoming sentence transition.
+
+Animated role and caption layers are hidden from accessibility APIs. A single complete semantic identity and a stable sentence containing the role descriptions remain available in ordinary HTML. This avoids turning each typed letter and overlapping caption into repeated announcements. The server-rendered initial state and the reduced-motion state both expose complete Publisher wording, its image and a stable description. Canvas availability remains irrelevant to whether the main introduction can be read.
+
+### Correcting overlapping lines after the first continuity test passed
+
+The first role implementation solved the empty interval but did not yet provide enough physical separation during the overlap. Its 22-pixel cubic entrance and exit placed the two role baselines only 5.5 pixels apart at the midpoint, when each line had opacity 0.5. Caption offsets were reduced by another factor of 0.3, leaving only 1.65 pixels between their baselines. Independent review correctly identified that constant summed opacity establishes coverage, not legibility. Two partially visible sentences can still sit almost on top of one another.
+
+A fixed 52-pixel travel was considered. The actual type ranges from a 24-pixel Talent line on a narrow phone to 74-pixel regular text on large screens, however, so one pixel distance would not track the relevant line boxes across those layouts. The correction introduced `ROLE_TRAVEL_PERCENT = 120`. Incoming lines move from +120% of their own border-box height to zero; outgoing lines move from zero to -120%, using the same smoothstep. Role and caption windows clip their overflow, and captions use the same percentage rule rather than multiplying a small pixel offset.
+
+The numeric `y` values returned by the model are consequently percentages consumed by `translateY(...%)`, not pixel distances. That unit change is part of the interface between the model and component. The new eighth test checks the resulting boxes at 8-millisecond intervals while both layers have opacity above 0.2. It exercises the current regular/Talent line-height pairs for desktop and narrow/wider mobile layouts, requiring the incoming top edge to remain below the outgoing bottom edge. Caption boxes receive a separate check. This supplements the earlier continuity test instead of rewriting it as though it had always checked geometric separation.
+
+### Separating HTML motion from the canvas paint budget
+
+The old animation callback advanced elapsed time but evaluated the entire visible frame only when the canvas's 24/30-rate gate admitted a paint. The updated component evaluates the UI model at `requestAnimationFrame` cadence. A `sameUiFrame` comparison avoids scheduling a React update during unchanged holds, while allowing typing, opacity and transforms to advance on each relevant callback. This separates the smoothness of the real text from the artwork's drawing budget.
+
+The canvas now targets a 60-frame schedule at widths of at least 600 pixels and a 30-frame schedule below that width. A half-millisecond tolerance avoids rejecting a nominal 60 Hz callback solely because its timestamp is fractionally short of the interval. These values are scheduling targets; neither the constants nor the Node software samples establish that a particular device achieves them. The device-pixel-ratio caps remain 1.75 for the main wider canvas and 1.5 for the compact canvas.
+
+There is still one animation owner. Refresh cancels the pending callback before painting and scheduling another. The elapsed-time helper caps a delayed accepted increment to 100 milliseconds and rejects negative or nonfinite deltas. The updated helper also normalizes an invalid accumulated time safely. Visibility changes clear the prior timestamp and pending touch gesture; returning resumes from retained elapsed time instead of interpreting time spent in another tab as unseen narrative progress.
+
+### Recording a pointer target during pause without moving the paused frame
+
+Review found a specific stale-target sequence: pause with the keyboard, move the pointer within the stage, then resume with the keyboard without moving it again. The first component revision discarded coordinates while paused. On resume, the renderer could still follow an obsolete target because no new pointer event arrived to correct it.
+
+The correction records the latest non-touch coordinates while paused but does not request a paint or advance the clock. The renderer's smoothing factors use the difference between successive elapsed values; a zero difference produces no following or fading. The displayed frame therefore remains frozen while the future target stays current. On resume the next advancing frame moves toward the latest observed position. New click/tap ripples remain disabled while paused, and reduced motion continues to ignore pointer input.
+
+This distinction between recording input and animating its response is intentional. It also avoids treating a pointer departure as permission to animate a paused field. Resize remains a legitimate reason to redraw the current state at new geometry. The review established the stale-target issue through source behavior and a reproducible input sequence; actual keyboard/pointer execution in the connected browser remains a separate integration check.
+
+### Preserving skip, replay, reduced motion and cleanup through the new sequence
+
+Replay resets elapsed time, clears pointer/ripple state and resumes playback. Skip clears that interaction state and sets the clock to `max(INTRO_DURATION, ROLE_START + 1000)`, which is 13,200 milliseconds in this version. That gives a live frame with a complete Publisher line. Skip continues to preserve an existing pause, and the keyboard skip link still invokes the same function before native fragment focus reaches the heading.
+
+A reduced-motion preference selects the completed still immediately and stops scheduling animation. Its drawing fixes ambient time and ignores pointer and ripple input. The complete reduced-motion model is independent of requested elapsed time. Changing the preference clears pending touch and pointer effects so resuming ordinary motion does not inherit a stale press. When a canvas context is unavailable, initialization returns with the readable server state intact; there is still no assertion that a static screenshot of the decorative field appears without scripting.
+
+Cleanup removes the new pointerdown, pointerup and pointercancel handlers as well as the existing movement, departure, visibility, media-query and resize observers. Both regular and initial animation callbacks are canceled, and the exposed refresh function becomes a no-op. These ownership rules preserve route exit and remount behavior without adding a global timer, a second animation library or a page-specific appearance preference.
+
+### Recording implementation failures without turning them into product defects
+
+The role contributor's first attempt to replace the timeline submitted delete and add operations for the same path in one patch. The patch tool rejected that request before modifying the file. An ordinary update patch then succeeded. This was an editing-tool correction, not a runtime failure of the website.
+
+The first fresh seven-test role run passed six cases and failed an exact numeric boundary assertion: multiplying `-22` by zero produced JavaScript negative zero. There was no observed visible displacement; negative-zero and positive-zero pixel transforms are visually equivalent. The model now normalizes zero displacement to positive zero, making its returned boundary representation stable. The next seven-test run passed. The later separation correction added the eighth geometric test described above.
+
+One integrated typecheck ran before the concurrently edited `HeroPointer` type contained the agreed optional `ripple` property. The component did not add an unsafe cast to conceal the mismatch. After the shared renderer type arrived, the complete typecheck passed. The dependency tools also printed their existing npm proxy and Node module-type warnings; those messages were not labeled as compiler failures. A whole-tree whitespace check separately caught the build preparation's generated FullPage license/CSS line-ending changes. Those files are unrelated to the new scene and require exclusion or restoration before source publication, rather than inclusion as an accidental part of the visual work.
+
+### Inspecting actual renderer output and stating what those studies prove
+
+The scene contributor rendered wide and narrow states through `@napi-rs/canvas`, registering DejaVu Sans Mono under the renderer's Consolas fallback for the inspection process. The first montage, desktop construction and narrow construction images were opened. Revised city, ascent and fireworks images were then rendered and inspected after the silhouette, brightness, radial-ray and mobile-position corrections. The tool-side font registration did not add a downloadable font to the application.
+
+An ephemeral scene assertion rendered eleven distinct times from zero to 11,500 milliseconds and obtained eleven different output hashes. Rendering 6,850 again after later frames reproduced its earlier hash, exercising the cache's backward-time reset. All 600 shared spark coordinates were finite, and adding 600 to the index reproduced each position. A recording context separately checked the real renderer's requested layer allocations at 3840 by 2160, the per-layer budget, release to zero, repeated release and reconstruction at a narrow size. That allocation check did not create another large set of software bitmap buffers.
+
+The integration contributor also rendered the combined narrative-to-field path and final live field, retaining `handoff-start`, `handoff-mid`, `handoff-end`, ordinary dots, later ambient dots, pointer, ripple, mobile and reduced-motion still studies. The retained integrated report records exact dimensions and hashes for those outputs. Its pixel checks establish that ambient time, pointer input and a tap ripple change ordinary rendered output, that reduced-motion output remains identical across time and input, and that the same elapsed value freezes pointer following. They do not mount the React component, load the role images or execute native pointer events.
+
+An independent reviewer exercised seventeen phase-boundary states at each of five sizes: 320 by 640, 390 by 778, 834 by 680, 1440 by 850, and 3840 by 2160, for 85 instrumented renderer frames. Coordinates and alpha values remained finite, reduced-motion command sequences were identical, and the four narrative layers released and were recreated on replay. After the narrative, only the glow surface within its 400,000-pixel budget remained. Instrumented canvas calls can detect invalid geometry and allocation/lifecycle errors without proving a particular browser's visual quality or refresh rate. The scene-only and integrated-canvas images likewise contain no browser header, HTML identity, native controls or role layout. Their captions and eventual evidence links must preserve that scope.
+
+### Running the assembled source checks before browser publication
+
+After the role separation and paused-pointer corrections, the assembled application passed `npm run lint`, `npm run typecheck`, all eight hero tests, all five journal tests, all six presentation/static-segment tests, and `npm run build`. These are fresh checks of the application work at this checkpoint. The hero tests cover narrative boundaries, exact cadence, reading holds, opacity/text coverage through repeated handoffs, boundary continuity, responsive line separation, reduced-motion equality, skip output and paused/delayed/invalid clock inputs. The presentation suite protects the unaffected timing and export-normalization contracts.
+
+The pure tests do not establish browser screenshots, measured frame rate, native touch scrolling or production availability. The production build establishes that the route and export compile. The journal was subsequently expanded with this detailed account, so its final source must be tested and exported again before release. The earlier successful journal/build run is not silently treated as verification of prose and images written after that run.
+
+The connected local preview attempt at `terminal.local` was blocked. It did not produce a rendered local page suitable for claiming completion of browser QA. The previously inspected production page was useful as a baseline, but it still showed the preceding implementation. The established public origin therefore became the surface for a candidate deployment and actual integrated inspection of the changed code. Candidate observations are recorded separately below; they do not establish that the later final source and reader have already been released.
+
+### Checking the established uploader without changing the release machinery
+
+The release reconnaissance initially inferred that `scripts/cloudflare-assets.mjs` was a new helper from its filesystem timestamp. Git corrected that inference: the file was already tracked and its bytes matched the starting HEAD. The timestamp came from the clone. The helper was retained unchanged rather than extending infrastructure scope during a motion task.
+
+An isolated copy was exercised against small local fixtures with networking explicitly forbidden. An independent Python calculation matched the helper's manifest hashes and byte sizes. Host configuration files were excluded as intended. An empty-bucket session produced a completion file without a request; that file used mode 0600, the session file was removed, and the fixture token did not appear in output. Unknown requested hashes and requested files changed after manifest preparation were rejected before any network call. These checks verified the helper's local contracts, not a successful remote upload.
+
+The established sequence remains: freeze the verified export, prepare a complete manifest, create an upload session through the authenticated connector, upload only the requested missing buckets, create an assets-only Worker version with the completion token and source annotation, then activate that version separately. Read-only checks at the start still showed the preceding journal release at 100% traffic. The later candidate publication was a distinct action; it is not inferred from those earlier reads or from the offline fixture checks.
+
+### Inspecting the first browser candidate and retaining its unresolved timing concern
+
+The primary contributor published a candidate on the existing Worker and inspected the actual route in connected Chrome. Unscaled same-origin frames supplied measured 1440-by-900 and 390-by-844 CSS viewports. The inspected layouts had no horizontal overflow, and the role images loaded. These observations establish that the composed page rendered in those tested sizes; they are stronger evidence for integrated layout than the earlier canvas-only studies.
+
+The same inspection raised a separate concern. Sampled animation-frame intervals averaged about 315 milliseconds in the desktop frame and 256 milliseconds in the mobile frame. Those are the observed browser samples and are not recorded as a performance pass. Background scheduling in the inspection surface was one possible explanation, but the cause had not been established at this checkpoint. The primary contributor continued isolating scheduling and rendering cost rather than treating a correct screenshot as proof of smooth animation. The offline cache improvements above remain valid observations of their own software test; they do not resolve or replace this browser result.
+
+The candidate precedes the final illustrated journal and final release freeze. Its public version and deployment identifiers belong with the release receipts, and its intermediate measurements must remain distinguishable from any subsequent corrected run. Screenshot selection was also deferred until the next inspection, so this chapter does not refer to invented final filenames or relabel an intermediate capture as the completed release.
+
+### Completing browser evidence, the full reader and the detailed pull request
+
+At this writing checkpoint, the implementation, offline checks and first candidate observations above are recorded; the browser timing investigation and final publication remain in progress. The remaining browser review includes the recognizable restoration and station states, camera-following ascent, distinct fireworks, the shared-position field transition, all four full roles, their overlapping line separation, hover and press response, pause/resume, replay and both skip entrances. The paused-keyboard-pointer sequence identified in review needs an actual interaction check. Narrow views must show the complete longest role and reachable controls, with measured viewport dimensions rather than an assumed emulation result.
+
+Final evidence should distinguish a canvas study from an integrated browser capture, a software timing sample from a device-performance observation, and a candidate check from the subsequently frozen release. Relevant figures belong in `docs/images/development/`, where the existing preparation script can copy them into the reader. The canonical Markdown remains the only narrative source; the date index and full article continue to be derived from it. No abbreviated website edition is being created.
+
+The feature branch is `feat/suwon-narrative-interactions`. Its pull request should explain the original motion limitations, the Suwon scene sequence, exact role-speed change, cache and interaction decisions, real corrections and check results, with direct paths to the evidence. The source commit, Worker version, deployment identifier and actual post-release observations belong in [Deployment](deployment.md) and [Verification](verification.md). Those receipt files can be published after release without repeatedly changing the rendered journal. Any later change to this chapter or its deployed figures requires another export and deployment; the final live reader must not lag behind the canonical account.
+
+### Establishing a paused baseline for the browser timing investigation
+
+The investigation continued after the checkpoint above by pausing the hero and sampling the connected browser's own animation-frame delivery. In that condition, the measurement collected nine intervals across 5,422 milliseconds: the average interval was 602.4 milliseconds and the 95th percentile was 1,001.1 milliseconds. The document reported `visibilityState: "visible"`, document focus was true, and the measured iframe was visible. Pausing stopped the hero's advancing render loop; it did not remove the timing irregularity from the inspection environment.
+
+This comparison changes what can reasonably be concluded from the preceding 315- and 256-millisecond running samples. The paused baseline was itself slower, so those browser intervals cannot isolate the cost of the hero renderer. The result does not establish the precise source of scheduling delays, and it does not establish that drawing is inexpensive. It establishes that this connected inspection surface is unsuitable for assigning its sampled RAF intervals directly to the animation. The visibility and focus observations are retained because assuming the tab was merely hidden would be another unsupported explanation.
+
+The next step therefore separated two questions. Integrated Chrome review could still establish recognizable scenes, DOM layout, loaded assets and actual control behavior. A controlled software drawing comparison could locate a specific expensive operation and check whether changing that operation preserved the intended output. Neither kind of evidence was promoted into an unmeasured device frame-rate claim.
+
+### Finding the cost inside large compound circle paths
+
+The independent renderer review reproduced the live field through `@napi-rs/canvas` at a 1440-by-850 CSS viewport and device-pixel ratio 1.75. The field already grouped dots into the established color and light buckets. Each bucket, however, placed many spatially scattered circles into a single compound path before filling it. Reducing the number of JavaScript `fill()` calls had not guaranteed a cheap path for the software rasterizer to process. Isolating that operation identified the large compound paths as the dominant cost in this particular reproduction.
+
+The correction in [the field renderer](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/hero-scene.ts) introduces `PATH_BATCH_SIZE = 8` in both drawing passes. After eight circles, the glow or sharp-core context fills the path, starts a new one, and continues through the same bucket. It also fills the remaining partial batch. The linked lists, bucket selection, order of dots, coordinates, color values, opacity values, radii, focus calculations and shared narrative clock remain unchanged. The change bounds the complexity of each submitted path without reducing the lattice or removing its moving light.
+
+Six frames were measured before and after that one path-submission change in the same software setup. The first two frames are included in the record rather than silently discarded; the last four provide the stated settled comparison.
+
+| Software sample | Before, milliseconds | After, milliseconds |
+| --- | ---: | ---: |
+| Frame 1 | 579.1 | 270.3 |
+| Frame 2 | 444.7 | 230.5 |
+| Frame 3 | 414.6 | 219.1 |
+| Frame 4 | 410.1 | 214.1 |
+| Frame 5 | 410.8 | 210.7 |
+| Frame 6 | 419.6 | 220.6 |
+| Mean of the final four frames, from the retained precision | 413.79 | 216.15 |
+
+The final-four-frame mean fell by about 47.8% in this controlled software comparison. Process RSS was approximately 237.7 MB before and 238.1 MB after. That pair does not support a memory-reduction claim, and the code change was not presented as one. These values also belong to a different reproduction from the earlier three-frame glow investigation. Combining their fastest numbers would lose the conditions that make each result interpretable.
+
+### Checking the small visual difference introduced by bounded paths
+
+Submitting the same circles in separate fills can change rasterization where shapes overlap. The review therefore compared both the drawing inputs and their rendered pixels. At 390 by 778 and 1440 by 850, across six reveal/live times, the recorded per-circle coordinates, colors and alpha values matched the preceding implementation. The largest observed paths, previously 169 circles in one tested configuration and 469 in the other, were bounded to eight. This check directly addressed the risk that the optimization might accidentally change the wave math, bucket membership or reveal positions.
+
+The resulting bitmap was close but not byte-identical. Mean absolute RGB difference was 0.169 on a 0–255 channel scale; 1.264% of pixels differed by more than three when the channel differences were averaged, and aggregate brightness increased by approximately 0.605%. Those measurements are recorded as a small rasterization difference caused by fill grouping, rather than erased by a claim of exact visual equality. The field's point geometry and animation calculations were preserved; overlap compositing could still differ slightly.
+
+The input, replay, pause and reduced-motion hash checks also passed after the change. The reduced still remained independent of elapsed time and pointer/ripple input. Repeating a paused elapsed value retained the frozen result, and replay continued to reconstruct the earlier scene instead of reusing later narrative state incorrectly. These are renderer checks. They supplement the component tests and actual browser controls below, but do not imply that an operating-system motion preference or a physical touchscreen was exercised.
+
+### Retaining the offline scene study beside the browser evidence
+
+The earlier scene work is retained in one canonical montage so that the construction, restoration, ascent and celebration decisions can be reviewed together. The 1862-by-1630 image combines six 1440-by-850 scene studies and two 390-by-778 scene studies. It was rendered offline through the canvas adapter and arranged for inspection. Its panels are scaled within the montage; the montage's overall dimensions are not another browser viewport.
+
+![Offline Suwon narrative study showing construction, restoration, ascent and fireworks at wide and narrow scene sizes](images/development/suwon-narrative-study-2026-12-01.png)
+
+*Offline renderer study, 1862 by 1630 overall, assembled from six 1440-by-850 and two 390-by-778 scene images. This figure shows the narrative artwork and its responsive composition. It does not contain the mounted page, HTML role transitions or native controls, and it is not a browser-performance recording.*
+
+Keeping this figure distinct from the following Chrome captures makes the development sequence inspectable. The scene studies helped adjust silhouettes and framing before the composed page could be reviewed. The browser captures then checked whether the same artwork remained legible inside the actual header, stage and controls. Both kinds of evidence are useful, provided their different scope remains visible in the account.
+
+### Inspecting the connected city, ascent and fireworks in Chrome
+
+The candidate review returned to the actual Chrome page and paused the animation at distinct narrative states. The connected-city state showed the restored fortress pavilion and arch, construction crane, taller buildings, the station's roof and label, and the balloon within the same scene. This established the intended coexistence of the older place and later construction in the browser, beyond the offline glyph study. It also gave the station and restoration enough visible identity to inspect rather than treating the scene as a generic skyline.
+
+![Chrome candidate at the connected-city state, with Hwaseong, the construction crane, towers, Suwon Station and the balloon](images/development/suwon-city-browser-2026-12-01.jpg)
+
+*Actual Chrome candidate, paused during the connected-city phase. The 1440-by-834 capture is cropped from a measured 1440-by-900 iframe, excluding its footer. The capture records a composed browser state; it is not the complete 900-pixel-high frame.*
+
+The ascent was then inspected while paused. The balloon's increased scale and changed framing were visible in the actual stage, checking that camera-following survived integration with the responsive canvas. A still cannot demonstrate the entire easing curve, but it can reveal a broken transform, an absent balloon or framing that loses the intended subject. The moving transition remains governed by the common clock documented earlier in this chapter.
+
+![Chrome candidate paused during the balloon's close approach and upward camera movement](images/development/suwon-ascent-browser-2026-12-01.jpg)
+
+*Actual Chrome candidate at a paused ascent state, 1440 by 834, cropped from the same measured 1440-by-900 iframe with the footer excluded. This is evidence of the ascent composition and scale, not a frame-rate measurement.*
+
+The celebration state was also paused and captured. The visible radial bursts confirmed that the fireworks read as a distinct narrative event after the balloon's rise. Their relationship to the later field still comes from the shared spark positions and reveal logic, rather than a hard switch between unrelated visual assets. The browser frame documents the celebration's actual rendering; the source checks and earlier integrated reveal studies document the transition contract.
+
+![Chrome candidate paused on the colored fireworks celebration above Suwon](images/development/suwon-fireworks-browser-2026-12-01.jpg)
+
+*Actual Chrome candidate at a paused celebration state, 1440 by 834, cropped from the measured 1440-by-900 iframe with the footer excluded. Colors and burst structure are browser output. The still does not by itself establish motion smoothness or the complete handoff into the live field.*
+
+### Exercising the controls and checking the narrow role layout
+
+Actual candidate interaction covered pause, resume, replay and skip. In the pause-to-skip sequence, skipping reached the live field while preserving the paused state, matching the intended component contract. Resume then continued motion, and replay restarted the narrative. The review separately observed Publisher, Developer, Partner and Talent in the real DOM, and all four role images decoded. These checks establish that the retained images and role states were available in the integrated page; a static canvas study could not establish either result.
+
+Measured responsive inspections covered the following frame sizes. The distinction between the requested frame and the measured document is retained for the intermediate desktop size, where vertical scrolling affected the available document width.
+
+| Inspected frame | Candidate observation |
+| --- | --- |
+| 1440 by 900 | No horizontal overflow; wide scene and controls inspected |
+| 1024 by 768 | No horizontal overflow; document measured 1020 by 786 with vertical scrolling |
+| 768 by 1024 | No horizontal overflow at the portrait tablet size |
+| 390 by 844 | No horizontal overflow; mobile celebration and controls inspected |
+| 320 by 740 | No horizontal overflow; narrow Partner role and controls inspected |
+
+The mobile celebration frame retains its full measured dimensions, including the controls. It therefore records the space the actual scene occupied and the controls available around it, instead of cropping a desktop composition into an apparent phone view.
+
+![Full Chrome candidate mobile frame showing the Suwon fireworks and animation controls](images/development/suwon-mobile-fireworks-browser-2026-12-01.jpg)
+
+*Actual Chrome candidate, full 390-by-844 frame, including controls. This is a measured narrow browser viewport; it is not a physical-device or touch-performance test.*
+
+At the narrowest reviewed width, Partner was captured with the full page frame and controls. This state exercises a real role line after the revised percentage-based travel and clipping work. Its value is the observed composition at 320 pixels: the role, surrounding identity and controls can be reviewed together. It does not replace the geometric boundary tests that examine every stage of the overlapping handoff.
+
+![Full narrow Chrome candidate frame with the Partner role and animation controls](images/development/suwon-narrow-partner-browser-2026-12-01.jpg)
+
+*Actual Chrome candidate, full 320-by-740 frame, showing the Partner state and controls without horizontal overflow. Later review identified that the main headline is absent in this capture; it is retained as failure evidence for the investigation below. The role is visible, but this figure does not establish that the complete identity was painted. The eight hero tests and renderer checks provide the separate continuity evidence.*
+
+The review tab log contained no errors or warnings during these checks. That observation is limited to the inspected tab and review period. No operating-system reduced-motion emulation, physical-touch session, general device-performance certification or achieved-FPS pass is claimed. At this intermediate checkpoint, the earlier paused-pointer issue was supported by its source correction and frozen-input checks. Native pointer and keyboard follow-through was the next targeted check, recorded below.
+
+### Reviewing the patched living field and executing the pointer sequence
+
+After the bounded-path correction reached a new candidate, the primary contributor inspected the live page in the actual Chrome tab at 1916 by 917. The canvas measured 1916 by 860, and the document width was 1916. The live Publisher state was readable above the field, with the populated lattice, softer regions and shifting color present in the integrated composition. This wider capture extends the viewport evidence rather than replacing the earlier measured desktop, tablet and narrow inspections.
+
+![Actual Chrome candidate showing the live Publisher role above the living dot field](images/development/suwon-living-dots-browser-2026-12-01.jpg)
+
+*Actual Chrome candidate after the path-batching correction, full 1916-by-917 tab capture. The canvas occupies 1916 by 860 and the document width is 1916. This figure records the live Publisher composition and field appearance, without asserting an achieved frame rate.*
+
+The native interaction check moved and clicked the pointer at viewport coordinates 360, 700, waited approximately 650 milliseconds, and then activated Pause through the keyboard. The captured state showed pronounced lens/ripple distortion and warmer color in the lower-left field, with Partner still clear in the identity area. The coordinates and delay describe the actual review sequence; the delay is not a timing benchmark for ripple duration or device responsiveness. The click response was now observed in the mounted page, supplementing the earlier renderer hashes that could establish input sensitivity without dispatching a browser event.
+
+![Actual Chrome candidate after pointer movement and click, paused with a visible lower-left ripple and the Partner role](images/development/suwon-pointer-ripple-browser-2026-12-01.jpg)
+
+*Actual Chrome candidate, full 1916-by-917 capture, after pointer movement and a click near 360, 700 followed by a roughly 650-millisecond wait and keyboard Pause. The visible distortion and warm lower-left region record an actual input response; Partner remains readable above it. Later review identified the absent main headline. This earlier capture is retained as failure evidence, not as proof that every identity line was painted.*
+
+The targeted stale-pointer sequence then used the native controls. Resume was visibly available in the paused state. Moving the pointer to 1270, 700 left the paused state true; activating Resume through the keyboard changed it to false. This exercises the previously problematic order of pause, pointer movement and keyboard resume in the integrated page. The observed control state and input response support the correction without claiming that a screenshot alone measures the exact smoothing trajectory. The review tab again contained no errors or warnings.
+
+These final interactions close the specific candidate checks that were still pending in the earlier checkpoint. They provide direct browser evidence for the live field, a click-induced response and the native paused-pointer/resume sequence. Reduced-motion behavior remains supported by the model and renderer checks, and physical touch remains outside the performed review. The paused-baseline scheduling limitation also remains in force: successful native controls and visible deformation are not a measured smoothness certificate.
+
+### Freezing the illustrated narrative before the final release checks
+
+This continuation resolves the candidate investigation into distinct recorded outcomes: the connected-browser RAF samples cannot attribute their delays to hero painting, the bounded-path software comparison demonstrates a specific drawing-cost improvement under stated conditions, and the actual browser review establishes the listed visual, layout, asset and control behavior. The software result does not certify device frame rate, and the browser captures do not certify the later source commit or its export.
+
+The eight figures now live beside the canonical journal assets and use the reader's existing relative-image path. The whole account, including the initial concern and the subsequent investigation, remains in this Markdown source. The earlier checkpoints are deliberately retained: they show why the additional measurement and correction happened, rather than rewriting the process to appear successful from the first candidate.
+
+After the path-batching change, the assembled source again passed lint, typecheck, all eight hero tests, all five journal tests, all six presentation/static-segment tests, and the production build. The patched candidate's visual and native-input checks are recorded immediately above. This gives the canonical freeze a verified implementation and concrete browser evidence. The completed illustrated journal still requires its final verification and export after this append; the earlier build is not relabeled as a build of subsequently written prose.
+
+The final source commit, pull-request result, Worker version, traffic deployment and post-release checks remain reserved for the release receipts. This chapter is ready to hand off for that canonical freeze, without asserting the outcome of a later release step. Keeping those exact identifiers in [Deployment](deployment.md) and [Verification](verification.md) allows the final candidate, source and deployed reader to be compared without repeatedly changing the narrative merely to insert its own new release identifier.
+
+### Reopening the freeze when screenshot review found an absent headline
+
+The preceding freeze checkpoint was reopened after independent visual review noticed that the main headline was missing from the earlier Partner pointer/ripple capture and the narrow Partner capture. The animated role remained visible, which had made those images useful for their original interaction and width checks, but it did not establish that the complete identity was present. Both images are retained above, with captions identifying the failure. Replacing them silently with later captures would obscure the reason for this additional investigation.
+
+Browser inspection found the expected full headline strings in the DOM. The headline and its typed lines had nonzero bounding rectangles, computed visibility was visible, opacity was one, and text fill was white. No mask, filter or animation explained the disappearance. A hit test with `elementFromPoint` returned the typed line at its expected position. These observations ruled out a missing string or a simple zero-size/hidden-style explanation in that inspected state; they did not establish what the browser had actually painted.
+
+Pausing and taking a fresh capture restored the headline with Partner. During other observed running frames, the continuously changing canvas remained visible while the static heading disappeared. The evidence therefore demanded a paint-sensitive integration check beyond the existing model and DOM assertions. It did not prove a particular browser-engine defect, compositing bug or universal canvas interaction. The account records what changed the observed result without assigning an unverified internal cause.
+
+### Testing paint and stacking changes without mistaking an experiment for a fix
+
+The first attempt gave the heading its own transform with `translateZ(0)`. That change alone did not prevent the missing headline and was reverted. The next attempt made the canvas and HTML order explicit with canvas `z-index: 0` and identity `z-index: 1`, removed the center's permanent `will-change`, and stopped retaining the headline's inline entrance opacity/transform after its reveal reached one. Those changes clarified the final stacking and removed an unnecessary continuing entrance style, but they also failed to solve the observed disappearance by themselves. The explicit stacking and completed-entrance cleanup were retained for their clearer ownership, without being credited as a demonstrated standalone fix.
+
+A native review button in an ignored temporary harness, labeled “Outline headline,” then applied an opaque `#552020` background and a two-pixel yellow outline. With that diagnostic styling, the headline persisted across a complete role cycle. This was evidence that a paint-affecting change could alter the symptom; it was not an acceptable final visual treatment and did not isolate which part of that change mattered. The next production-shaped attempt used only a black, text-sized opaque heading background. The headline still disappeared in an observed Developer state. An opaque background alone was therefore insufficient under the tested conditions.
+
+These failed attempts matter because each was plausible from the initial screenshots. Keeping their actual outcomes avoids turning a collection of CSS changes into an unsupported causal story. The temporary colored diagnostic treatment also remained distinct from the intended black landing design. The final candidate retained explicit stacking and the text-sized black backing, but its remaining correction needed a more specific test.
+
+### Isolating the completed headline's hidden reserve copies
+
+On a fresh candidate, another native harness button, “Plain headline,” removed only the hidden `text-reserve` spans inside the `h1`. At that point the visible typed strings were already complete. The button did not apply the yellow outline or red background; the black heading treatment remained. After this isolated DOM change, the headline persisted through pointer movement and a click/ripple, an observed Developer state, and a complete role cycle returning to Publisher. Three screenshots recorded that diagnostic sequence.
+
+The distinction between the heading's reserves and the role reserves is essential. The heading uses hidden full strings to reserve space while its two visible lines type in. Once a visible line equals that full string, its hidden duplicate adds no necessary width. The rotating role strings, in contrast, continue to type, erase and exchange positions across repeated cycles. The diagnostic removed only the completed heading duplicates, leaving the role layout and its reserves intact.
+
+This experiment identifies a reproducible trigger/workaround within the observed candidate. It does not prove why hidden overlapping grid text affected paint in this browser session, and it does not justify a broad claim that hidden reserve spans are generally defective. The intervention was narrow enough to guide a corresponding source correction, while the unmodified production candidate still needed its own browser inspection.
+
+### Moving the reserve workaround into the completed-heading lifecycle
+
+The source correction in [the hero component](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/AiNativeHero.tsx) makes each heading reserve conditional on its own visible string. The pretitle keeps its reserve until `frame.pretitle` equals `"A new-generation"`; the title keeps its reserve until `frame.title` equals `"AI native."`. Completing a line removes that line's exact hidden duplicate. During typing, the reserve still holds the final dimensions. After completion, the visible text supplies those same dimensions itself. Replay can therefore restore the reserves for the incomplete lines through the ordinary render model, without introducing another timer or a one-way DOM mutation.
+
+The semantic identity sentence and role reserves are unchanged. The existing black, text-sized heading background and explicit canvas/HTML order remain, while the failed `translateZ(0)`-only experiment is absent. The source now expresses the diagnostic's useful condition as part of the component lifecycle instead of depending on a review button or a manual browser edit.
+
+At this writing checkpoint, the conditional-reserve change had been inspected in source and the unmodified candidate was building. The successful temporary-harness sequence above is not relabeled as verification of that new export. Fresh browser captures of the candidate, its full check results and the final release freeze remain to be recorded after they occur. The eight preceding figures remain available, including the two explicitly identified failure captures, so the later result can be assessed against the actual observation that reopened review.
+
+### Recording that the reserve-only candidate still failed
+
+The unmodified candidate with conditional heading reserves did not reproduce the apparent stability of the temporary DOM experiment. After an observed Developer state, the live headline disappeared again. Inspection confirmed that the completed heading contained zero reserve spans and that its full text was still present. The source change had applied; the observed symptom nevertheless remained.
+
+This result limits the conclusion from the three earlier diagnostic screenshots. Removing the spans through the review button had appeared stable over that short sequence, but it was not sufficient to establish the conditional-reserve change as a complete production fix. A transient invalidation or repaint caused by the manual DOM change was one possible explanation, not a demonstrated mechanism. The completed-heading lifecycle remained a reasonable way to retire redundant layout copies, but it could not be credited with resolving the browser observation on its own.
+
+### Keeping blur on detached surfaces and measuring that change separately
+
+The next isolation step examined a different change from the preceding hero: the live canvas had been using the 2D context's blur filter for its glow composite. The renderer was revised so that blur work stays on detached, bounded canvases. One surface draws the glow circles; a second surface receives their blurred image. The visible DOM canvas then draws that prepared image without a blur filter. The sharp cores retain their existing drawing pass and eight-circle path limit.
+
+Each detached surface has a maximum allocation of 400,000 pixels. This is a later change to the earlier single-surface design: the final live glow can retain two bounded surfaces, rather than the one surface recorded at the earlier reviewer checkpoint. Both backing canvases are released by setting their dimensions to zero when a resize replaces the cached scene. The blur radius is expressed in the smaller buffer's pixel scale so that the subsequent upscale preserves the intended CSS-sized effect. The narrative's separate four-layer cache and its release at completion remain governed by the lifecycle described earlier.
+
+This filter isolation also had an independently measured software benefit. In the paired `@napi-rs/canvas` reproduction, the warm drawing mean fell from 206.31 to 164.70 milliseconds, approximately 20.2%, while the observed process RSS fell from about 207 MB to 122.7 MB. These are measurements of that reproduction, not a general browser-memory guarantee or a device-FPS result. They are a separate comparison from the earlier 413.79-to-216.15-millisecond path-batching experiment. Per-circle geometry and alpha matched at the five reviewed sizes, and the allocation check confirmed that both glow buffers released on resize.
+
+Moving the blur was not immediately sufficient to make the headline persist in every observed frame. The first check of that candidate still showed missing text while the older review iframe continued running the preceding renderer in another review tab. That failure is retained here because attributing the eventual visual result solely to filter isolation would omit a material change in the inspection conditions.
+
+### Repeating the review with one active candidate and ordinary controls
+
+The primary contributor closed the older review tab, then paused and resumed the remaining active hero. Under those conditions, the headline persisted through Publisher, the Developer/Partner handoff, and Talent while native pointer clicks continued. This was followed by a fresh reload with a single active hero. Native Skip, pointer movement and clicks at 360, 700 and 1250, 700 again left the headline visible through Publisher and the Developer handoff. No diagnostic outline, colored background button or DOM-removal button was used in this final review.
+
+The corrected desktop capture records the complete Talent identity with the headline present. It retains the full 1916-by-917 browser frame so the heading, role, field and controls can be judged together. The earlier Partner failure figures remain above for comparison.
+
+![Corrected Chrome candidate showing the complete headline and Talent role above the living dot field](images/development/suwon-corrected-desktop-browser-2026-12-01.jpg)
+
+*Final inspected candidate, full 1916-by-917 desktop capture, showing the main headline and complete Talent state. This observation used the final source and one active hero after the older running review tab was closed. No diagnostic CSS or DOM button was used. The result establishes the visible composition in those conditions, not a proven browser-engine cause or a measured frame-rate guarantee.*
+
+For the narrow check, the desktop hero was paused and a fresh review iframe loaded the latest same candidate. At 320 by 740, the full Partner role, main headline and controls were visible together. The inspected state was paused rather than running. There was no horizontal overflow, and all four role images had decoded. This newly created iframe avoids treating a retained frame from an earlier candidate as evidence for the final code.
+
+![Corrected narrow Chrome candidate showing the full headline, Partner role and animation controls](images/development/suwon-corrected-narrow-browser-2026-12-01.jpg)
+
+*Final inspected candidate in a fresh 320-by-740 iframe, paused with the headline, full Partner role and controls visible. The desktop instance was paused during this narrow review. No horizontal overflow was observed and all four role icons decoded. This is browser viewport evidence, not a physical-touch or device-performance test.*
+
+The final visual review therefore passed in the conditions actually inspected: the revised renderer and heading lifecycle, ordinary native controls, and one actively running hero at a time. Because the code and the presence of the older concurrent candidate both changed during the investigation, the result cannot be attributed conclusively to one alteration. The evidence supports the final observed behavior and the independent filter-cost improvement; it does not prove which change, or combination of changes, resolved the headline symptom. That distinction remains part of the release record.
+
+### Retaining the final timing limitation and handing off the canonical source
+
+A final paired timing sample in the 320-pixel review frame again showed why this environment cannot provide a reliable FPS certification. With the desktop hero paused, the running narrow hero produced 77 measured RAF intervals across 5,038.4 milliseconds, with a mean of 65.43 milliseconds and a 95th percentile of 233.6 milliseconds. The paused narrow baseline produced seven intervals across 5,105 milliseconds, with a mean of 729.29 milliseconds and a 95th percentile of 1,001.1 milliseconds. Both samples reported visible, focused documents. The markedly slower paused baseline remains inconsistent with treating these raw callback intervals as an isolated measure of hero rendering cost.
+
+The final site's review log contained no warnings or errors. After evidence collection, the temporary final review frame was closed and the main hero was resumed. The latest code passed lint, typecheck, all eight hero tests and the production build. The earlier journal and presentation-suite passes remain recorded at their actual checkpoints; they are not silently moved to a later source revision. The illustrated journal's own final export follows this completed append.
+
+The [structured evidence record](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/docs/evidence/suwon-narrative-hero-2026-12-01.json) accompanies the narrative with the reproducible conditions and results. This chapter now retains ten figures: the offline montage, earlier browser states, explicitly labeled headline failures and the two corrected final captures. Keeping those artifacts together makes the progression reviewable without removing the intermediate mistakes or overstating the software and browser measurements.
+
+The canonical narrative is frozen at this point for the final source checks, export and detailed pull request. The exact source commit, Worker version, active traffic deployment and post-release reader checks belong in [Deployment](deployment.md) and [Verification](verification.md). The final candidate behavior above has been observed; those subsequent publication results remain separate receipts rather than promises embedded in the history.
 
 ## Recorded commit sequence
 
