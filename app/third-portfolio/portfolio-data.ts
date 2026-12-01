@@ -37,7 +37,7 @@ type AdditionalProject = {
 export const profile = {
     name: { en: "Hose Rhee", ko: "이호세" },
     school: { en: "Hanbom High School", ko: "한봄고등학교" },
-    department: { en: "2026 Web Content Production Program", ko: "2026 웹콘텐츠 실무양성 과정" },
+    department: { en: "Big Data Information Department", ko: "빅데이터정보과" },
     intro: {
         en: "I organize information, design the interface, and build it into a working page.",
         ko: "정보를 정리하고 화면을 설계해 직접 구현합니다.",

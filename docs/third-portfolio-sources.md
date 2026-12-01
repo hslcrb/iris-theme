@@ -88,6 +88,8 @@ Actual Sejong evidence is the owner's selected analysis document pages and repos
 
 ## Portrait provenance
 
+The integrated profile's school and department wording also uses the preserved contributor's [education source record](research/2026-12-01-portfolio-source-evidence.md#identity-and-education). That record explicitly transcribes Hanbom High School and 빅데이터정보과 from a named school-record file and identifies its Git blob. The English department name is a translation, not a claimed official English title. This is inherited research evidence; the integrating session did not independently retrieve that private record, and did not retry its rejected resume-origin read. No graduation date, current enrollment status or unrelated personal fields are added.
+
 The owner explicitly requested `2026-1_KakaoTalk_20260522_171942204.png`. The source Git blob SHA is `5e519445b5ed1c0eb6573238b7d3861f2b7a3804`. The acquired source matched the requested image exactly and measured 413 × 531 pixels. The public WebP retains those dimensions and was produced without retouching or upscaling; it has SHA-256 `6a15bf8def2bcdc17b892cc68bcd164c5b92987dbd4ce130247cff8b49ffae18`.
 
 Suggested alt text: “Portrait of Rhee Hose” in English and “이호세 프로필 사진” in Korean. The photograph is not evidence for additional personal facts such as current grade, graduation date or qualifications. No private contact fields or certificate numbers are included in these assets.
