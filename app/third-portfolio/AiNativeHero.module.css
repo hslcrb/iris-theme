@@ -102,12 +102,14 @@
 }
 
 .headline {
-    display: grid;
-    justify-items: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     width: max-content;
     max-width: 100%;
     margin-inline: auto;
-    /* An opaque backing keeps the identity painted above the continuously changing field. */
+    contain: layout paint;
     background: #000;
     font-weight: 500;
     letter-spacing: -2.7px;
@@ -115,7 +117,10 @@
 }
 
 .pretitle-line,
-.title-line,
+.title-line {
+    display: block;
+}
+
 .role-word {
     position: relative;
     display: inline-grid;
@@ -139,10 +144,19 @@
     white-space: nowrap;
 }
 
-.typed-line {
-    grid-area: 1 / 1;
-    justify-self: start;
-    white-space: nowrap;
+.canvas-headline .pretitle-line,
+.canvas-headline .title-line {
+    opacity: 0;
+}
+
+.canvas-headline .headline {
+    background: transparent;
+}
+
+.role-sequence {
+    position: relative;
+    /* Keep transformed role layers in their own paint boundary, with full content height. */
+    contain: layout paint;
 }
 
 .role-window {
@@ -323,6 +337,10 @@
 .headline:focus-visible {
     outline: 2px solid #b7fb63;
     outline-offset: 5px;
+}
+
+.hero a:focus-visible,
+.hero button:focus-visible {
     color: #fff;
     background: #000;
 }

@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { advanceHeroTime, heroFrame, HERO_ROLES, INTRO_DURATION, ROLE_DURATION, ROLE_HANDOFF, ROLE_START } from "../app/third-portfolio/hero-timeline.ts";
+import {
+    advanceHeroTime, chooseHeroCanvasPaint, finishHeroCanvasPaint, heroFrame,
+    HERO_ROLES, INTRO_DURATION, ROLE_DURATION, ROLE_HANDOFF, ROLE_START,
+} from "../app/third-portfolio/hero-timeline.ts";
 
 test("the Suwon story moves through restoration, construction, ascent, celebration and the live field", () => {
     const times = [0, 1599, 1600, 4299, 4300, 6999, 7000, 9199, 9200, 10799, 10800, 13199, 13200];
@@ -132,4 +135,62 @@ test("pause freezes the shared clock and delayed frames cannot skip the story", 
     for (const time of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, -1]) {
         assert.deepEqual(heroFrame(time), heroFrame(0));
     }
+});
+
+test("cheap canvas drawing retains the wide 60 Hz and compact 30 Hz cadence", () => {
+    for (const [interval, expectedPaints] of [[1000 / 60, 60], [1000 / 30, 30]]) {
+        let schedule = finishHeroCanvasPaint(0, 0, 2, interval);
+        let paints = 0;
+        for (let frame = 1; frame <= 60; frame++) {
+            const now = frame * 1000 / 60;
+            const turn = chooseHeroCanvasPaint(schedule, now, now, interval);
+            schedule = turn.schedule;
+            if (turn.paint) {
+                paints++;
+                schedule = finishHeroCanvasPaint(now, now, now + 2, interval);
+            }
+        }
+        assert.equal(paints, expectedPaints);
+    }
+});
+
+test("an expensive paint leaves a canvas-free callback and a measured recovery window", () => {
+    const interval = 1000 / 60;
+    const expensive = finishHeroCanvasPaint(100, 100, 180, interval);
+    const first = chooseHeroCanvasPaint(expensive, 196, 196, interval);
+    assert.equal(first.paint, false);
+    assert.equal(chooseHeroCanvasPaint(first.schedule, 245, 245, interval).paint, false);
+    assert.equal(chooseHeroCanvasPaint(first.schedule, 260, 260, interval).paint, true);
+
+    // Even a delayed callback must yield once; an expired deadline alone is insufficient.
+    const delayed = chooseHeroCanvasPaint(expensive, 1000, 1000, interval);
+    assert.equal(delayed.paint, false);
+    assert.equal(chooseHeroCanvasPaint(delayed.schedule, 1017, 1017, interval).paint, true);
+});
+
+test("canvas recovery does not throttle the shared clock and HTML opportunities", () => {
+    const interval = 1000 / 60;
+    let schedule = finishHeroCanvasPaint(0, 0, 40, interval);
+    let elapsed = 0;
+    let lastFrame = 0;
+    const paints = [];
+    for (const now of [56, 72, 88, 144, 160, 176]) {
+        elapsed = advanceHeroTime(elapsed, now - lastFrame, false);
+        lastFrame = now;
+        const turn = chooseHeroCanvasPaint(schedule, now, now, interval);
+        schedule = turn.schedule;
+        paints.push(turn.paint);
+        if (turn.paint) schedule = finishHeroCanvasPaint(now, now, now + 40, interval);
+    }
+    assert.deepEqual(paints, [false, false, true, false, false, true]);
+    assert.equal(elapsed, 176);
+});
+
+test("forced control paints bypass canvas recovery and use the newest drawing cost", () => {
+    const interval = 1000 / 60;
+    const expensive = finishHeroCanvasPaint(100, 100, 180, interval);
+    assert.equal(chooseHeroCanvasPaint(expensive, 190, 190, interval, true).paint, true);
+    const refreshed = finishHeroCanvasPaint(190, 190, 192, interval);
+    assert.equal(chooseHeroCanvasPaint(refreshed, 190, 192, interval).paint, false);
+    assert.equal(chooseHeroCanvasPaint(refreshed, 207, 207, interval).paint, true);
 });

@@ -3,9 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Pause, Play, RotateCcw } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState, type RefObject } from "react";
 import { drawHeroScene, type HeroPointer } from "./hero-scene";
-import { advanceHeroTime, heroFrame, HERO_ROLES, INTRO_DURATION, ROLE_START, type HeroFrame } from "./hero-timeline";
+import { drawHeroHeadline, measureHeroHeadline, type HeroHeadlineLayout } from "./hero-headline";
+import {
+    advanceHeroTime, chooseHeroCanvasPaint, finishHeroCanvasPaint, heroFrame, HERO_ROLES, INTRO_DURATION, ROLE_START,
+    type HeroCanvasSchedule, type HeroFrame,
+} from "./hero-timeline";
 import styles from "./AiNativeHero.module.css";
 
 const phaseLabels = {
@@ -40,15 +44,33 @@ function sameUiFrame(previous: HeroFrame, next: HeroFrame) {
         });
 }
 
+// Static semantic identity and no-canvas fallback; these spans also define the ink geometry.
+const HeroHeadline = memo(function HeroHeadline({ pretitleRef, titleRef }: {
+    pretitleRef: RefObject<HTMLSpanElement | null>;
+    titleRef: RefObject<HTMLSpanElement | null>;
+}) {
+    return (
+        <h1 id="hero-introduction" className={styles.headline} tabIndex={-1}>
+            <span className={styles["sr-only"]}>Hose Rhee. A new-generation AI native. Publisher, Developer, your Partner, A-HumanResource.</span>
+            <span ref={pretitleRef} className={styles["pretitle-line"]} aria-hidden="true">A new-generation</span>
+            <span ref={titleRef} className={styles["title-line"]} aria-hidden="true">AI native.</span>
+        </h1>
+    );
+});
+
 export default function AiNativeHero() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const stageRef = useRef<HTMLElement>(null);
+    const centerRef = useRef<HTMLDivElement>(null);
+    const pretitleRef = useRef<HTMLSpanElement>(null);
+    const titleRef = useRef<HTMLSpanElement>(null);
     const playback = useRef({ elapsed: 0, paused: false, reduced: false, refresh: () => {} });
     const pointer = useRef<HeroPointer>({ x: 0, y: 0, active: false });
     const [frame, setFrame] = useState(() => heroFrame(0, true));
     const [initialized, setInitialized] = useState(false);
     const [paused, setPaused] = useState(false);
     const [reduced, setReduced] = useState(false);
+    const [canvasHeadline, setCanvasHeadline] = useState(false);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -64,9 +86,11 @@ export default function AiNativeHero() {
         let width = 1;
         let height = 1;
         let lastTime: number | null = null;
-        let lastPaint = 0;
+        let canvasSchedule: HeroCanvasSchedule = { lastPaint: 0, readyAt: 0, yieldFrame: false };
         let disposed = false;
         let lastUiFrame = heroFrame(0, true);
+        let headlineLayout: HeroHeadlineLayout | null = null;
+        let lastCanvasHeadline = false;
         let touch: { id: number; x: number; y: number; started: number } | null = null;
 
         function paint(now: number, force = false) {
@@ -82,9 +106,17 @@ export default function AiNativeHero() {
                 lastUiFrame = nextFrame;
             }
             const interval = width < 600 ? 1000 / 30 : 1000 / 60;
-            if (force || now - lastPaint >= interval - 0.5) {
+            const turn = chooseHeroCanvasPaint(canvasSchedule, now, performance.now(), interval, force);
+            canvasSchedule = turn.schedule;
+            if (turn.paint) {
+                const startedAt = performance.now();
                 drawHeroScene(context, width, height, state.elapsed, pointer.current, state.reduced);
-                lastPaint = now;
+                const headlinePainted = drawHeroHeadline(context, headlineLayout, nextFrame);
+                if (headlinePainted !== lastCanvasHeadline) {
+                    setCanvasHeadline(headlinePainted);
+                    lastCanvasHeadline = headlinePainted;
+                }
+                canvasSchedule = finishHeroCanvasPaint(now, startedAt, performance.now(), interval);
             }
         }
 
@@ -111,6 +143,11 @@ export default function AiNativeHero() {
             canvas.width = Math.round(width * ratio);
             canvas.height = Math.round(height * ratio);
             context.setTransform(ratio, 0, 0, ratio, 0, 0);
+            const center = centerRef.current;
+            const pretitle = pretitleRef.current;
+            const title = titleRef.current;
+            headlineLayout = center && pretitle && title
+                ? measureHeroHeadline(context, stage, center, pretitle, title) : null;
             refresh();
         }
 
@@ -189,6 +226,9 @@ export default function AiNativeHero() {
             setReduced(state.reduced);
             resize();
         });
+        void document.fonts.ready.then(() => {
+            if (!disposed) resize();
+        });
 
         return () => {
             disposed = true;
@@ -245,7 +285,7 @@ export default function AiNativeHero() {
                 </nav>
             </header>
 
-            <section ref={stageRef} className={styles.stage} aria-labelledby="hero-introduction">
+            <section ref={stageRef} className={`${styles.stage}${canvasHeadline ? ` ${styles["canvas-headline"]}` : ""}`} aria-labelledby="hero-introduction">
                 <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
 
                 <div className={styles["intro-caption"]} aria-hidden="true" style={{ opacity: intro && frame.phase !== "reveal" ? 1 : 0 }}>
@@ -253,60 +293,52 @@ export default function AiNativeHero() {
                     <span>{phaseLabels[frame.phase]}</span>
                 </div>
 
-                <div className={styles.center} style={frame.headline < 1
+                <div ref={centerRef} className={styles.center} style={frame.headline < 1
                     ? { opacity: frame.headline, transform: `translateY(${(1 - frame.headline) * 24}px)` }
                     : undefined}>
-                    <h1 id="hero-introduction" className={styles.headline} tabIndex={-1}>
-                        <span className={styles["sr-only"]}>Hose Rhee. A new-generation AI native. Publisher, Developer, your Partner, A-HumanResource.</span>
-                        <span className={styles["pretitle-line"]} aria-hidden="true">
-                            {frame.pretitle !== "A new-generation" && <span className={styles["text-reserve"]}>A new-generation</span>}
-                            <span className={styles["typed-line"]}>{frame.pretitle}</span>
-                        </span>
-                        <span className={styles["title-line"]} aria-hidden="true">
-                            {frame.title !== "AI native." && <span className={styles["text-reserve"]}>AI native.</span>}
-                            <span className={styles["typed-line"]}>{frame.title}</span>
-                        </span>
-                    </h1>
+                    <HeroHeadline pretitleRef={pretitleRef} titleRef={titleRef} />
 
-                    <div className={styles["role-window"]} aria-hidden="true">
-                        {frame.roleLayers.map(layer => (
-                            <div
-                                key={layer.role.image}
-                                className={styles["role-line"]}
-                                data-role={layer.role.image}
-                                style={{ opacity: layer.opacity, transform: `translateY(${layer.y}%)` }}
-                            >
-                                <span className={styles["role-word"]}>
-                                    <span className={styles["text-reserve"]}>{layer.role.text}</span>
-                                    <span className={styles["typed-role"]}>{layer.text}<span className={styles.caret} style={{ opacity: layer.caretVisible ? 1 : 0 }} /></span>
-                                </span>
-                                <Image
-                                    className={styles["role-icon"]}
-                                    src={`/images/third-portfolio/${layer.role.image}.webp`}
-                                    alt=""
-                                    width={layer.role.width}
-                                    height={160}
-                                    loading="eager"
-                                    unoptimized
-                                />
-                            </div>
-                        ))}
-                    </div>
+                    <div className={styles["role-sequence"]}>
+                        <div className={styles["role-window"]} aria-hidden="true">
+                            {frame.roleLayers.map(layer => (
+                                <div
+                                    key={layer.role.image}
+                                    className={styles["role-line"]}
+                                    data-role={layer.role.image}
+                                    style={{ opacity: layer.opacity, transform: `translateY(${layer.y}%)` }}
+                                >
+                                    <span className={styles["role-word"]}>
+                                        <span className={styles["text-reserve"]}>{layer.role.text}</span>
+                                        <span className={styles["typed-role"]}>{layer.text}<span className={styles.caret} style={{ opacity: layer.caretVisible ? 1 : 0 }} /></span>
+                                    </span>
+                                    <Image
+                                        className={styles["role-icon"]}
+                                        src={`/images/third-portfolio/${layer.role.image}.webp`}
+                                        alt=""
+                                        width={layer.role.width}
+                                        height={160}
+                                        loading="eager"
+                                        unoptimized
+                                    />
+                                </div>
+                            ))}
+                        </div>
 
-                    <div className={styles["caption-window"]} aria-hidden="true">
-                        {frame.roleLayers.map(layer => (
-                            <p
-                                key={layer.role.image}
-                                className={styles.description}
-                                style={{ opacity: layer.captionOpacity, transform: `translateY(${layer.y}%)` }}
-                            >
-                                {layer.role.description}
-                            </p>
-                        ))}
-                    </div>
-                    <p className={styles["sr-only"]}>{HERO_ROLES.map(role => role.description).join(" ")}</p>
-                    <div className={styles["role-indicators"]} aria-hidden="true">
-                        {HERO_ROLES.map((role, index) => <span key={role.image} data-active={frame.roleIndex === index} />)}
+                        <div className={styles["caption-window"]} aria-hidden="true">
+                            {frame.roleLayers.map(layer => (
+                                <p
+                                    key={layer.role.image}
+                                    className={styles.description}
+                                    style={{ opacity: layer.captionOpacity, transform: `translateY(${layer.y}%)` }}
+                                >
+                                    {layer.role.description}
+                                </p>
+                            ))}
+                        </div>
+                        <p className={styles["sr-only"]}>{HERO_ROLES.map(role => role.description).join(" ")}</p>
+                        <div className={styles["role-indicators"]} aria-hidden="true">
+                            {HERO_ROLES.map((role, index) => <span key={role.image} data-active={frame.roleIndex === index} />)}
+                        </div>
                     </div>
                 </div>
 

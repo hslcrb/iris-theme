@@ -88,3 +88,29 @@ export function advanceHeroTime(elapsed: number, delta: number, paused: boolean)
     if (paused || !Number.isFinite(delta) || delta < 0) return current;
     return current + Math.min(delta, 100);
 }
+
+export type HeroCanvasSchedule = {
+    lastPaint: number;
+    readyAt: number;
+    yieldFrame: boolean;
+};
+
+/** The clock and HTML update before this decision, even when artwork must wait. */
+export function chooseHeroCanvasPaint(
+    schedule: HeroCanvasSchedule, frameTime: number, wallTime: number, interval: number, force = false,
+) {
+    if (!force && schedule.yieldFrame) {
+        return { paint: false, schedule: { ...schedule, yieldFrame: false } };
+    }
+    return {
+        paint: force || (frameTime - schedule.lastPaint >= interval - 0.5 && wallTime >= schedule.readyAt),
+        schedule,
+    };
+}
+
+/** Expensive synchronous drawing gets an equal recovery window and one canvas-free RAF. */
+export function finishHeroCanvasPaint(frameTime: number, startedAt: number, finishedAt: number, interval: number): HeroCanvasSchedule {
+    const cost = Math.max(0, finishedAt - startedAt);
+    const recovery = cost > interval / 2 ? cost : 0;
+    return { lastPaint: frameTime, readyAt: finishedAt + recovery, yieldFrame: recovery > 0 };
+}

@@ -1284,6 +1284,140 @@ The [structured evidence record](https://github.com/hslcrb/iris-theme/blob/feat/
 
 The canonical narrative is frozen at this point for the final source checks, export and detailed pull request. The exact source commit, Worker version, active traffic deployment and post-release reader checks belong in [Deployment](deployment.md) and [Verification](verification.md). The final candidate behavior above has been observed; those subsequent publication results remain separate receipts rather than promises embedded in the history.
 
+### 1 December 2026, after 14:40 Asia/Seoul — revoking acceptance after the published-page reproduction
+
+The previous freeze and visual acceptance were reopened after a concrete reproduction on the published page. The source was [0e37a735](https://github.com/hslcrb/iris-theme/commit/0e37a735), associated with Worker version prefix `19909fd3` and deployment prefix `f6c8ff8e`, published at 14:40:14 Asia/Seoul on 1 December 2026. These identifiers distinguish this observation from the earlier candidate checks; the complete publication identifiers belong in the release receipts. The newly observed failure occurred after publication, rather than being inferred from the retained intermediate screenshots.
+
+The primary contributor reloaded the live page and activated Skip. The first screenshot showed the complete Publisher role and both headline lines. A subsequent native pointer move and click at viewport coordinates 1500, 690 was followed by another screenshot during the Talent typing state, with `A-HumanRe` visible. In that capture, both “A new-generation” and “AI native.” were absent. The partially typed role records the observed moment in its ordinary animation; the defect was the disappearance of the already completed static headline.
+
+Inspection again found the full visible heading strings in the DOM, valid rectangles, and normal computed styles on the `h1`, its visible spans and their parent. Those DOM conditions did not establish successful painting. Native Pause followed by a later screenshot restored the full headline. The sequence records the temporal relationship between input, animation and the captures; it does not prove that the pointer click itself caused the disappearance or establish the browser's internal paint mechanism.
+
+No older review iframe was present in this reproduction. That detail directly weakens the earlier explanation that removing concurrent old-candidate rendering was sufficient to accept the final state. The prior corrected screenshots remain real observations of their captured states, but the subsequent single-page failure means that the previous combined-condition acceptance is historical and insufficient. **That acceptance is revoked, and the canonical freeze is revoked with it.** The issue remains open for the published implementation under investigation.
+
+The successful source checks, deterministic renderer checks and bounded-rendering measurements above retain their stated scope. They do not override an actual missing headline in the browser. Likewise, the brief stability of the outline, reserve-removal and later candidate checks cannot be promoted to a durable fix after this reproduction. The production export succeeding established a buildable release, not sustained visual correctness during native input and role motion.
+
+The primary contributor and reviewers resumed investigation of the final implementation. The earlier PR draft and release-acceptance wording must be updated after an actual correction and fresh observed results; they must not be used as evidence that this defect is closed. At this checkpoint, no further fix, final browser pass or replacement release is claimed. The preceding account and figures remain intact so the later resolution can be assessed against this explicit reopening.
+
+### Separating the completed headline from the changing role subtree
+
+The next structural trial made the heading's update ownership explicit. A memoized `HeroHeadline` receives only the pretitle and title strings. Once both strings are complete, it renders ordinary block text instead of retaining the nested typing grids. The `h1` and its identity/focus target remain stable. During the entrance, the typing markup still reserves the complete line widths; after completion, the headline has no dependency on the continuously changing role-layer values.
+
+The heading and a new `role-sequence` wrapper also received separate `contain: layout paint` boundaries. The wrapper keeps the role window, caption and progression indicators together in normal flow. It does not use size containment, which would require another way to preserve the content height, and it does not reintroduce the previously unsuccessful transform promotion. These changes tested whether separating the stable text from the animated subtree would prevent the visible disappearance while preserving the existing layout and semantic identity.
+
+Fresh lint, typecheck and all eight hero tests passed for this trial. Those results justified building and inspecting the candidate, but did not establish a browser-paint result. The trial was published around 14:51 Asia/Seoul as Worker version prefix `d8e74714`, deployment prefix `4704b801`. The version identifies the structural experiment and must not be confused with an accepted correction.
+
+### Rejecting the structural trial after another native-input reproduction
+
+On the fresh primary page, Skip and the first pointer interaction produced a Developer screenshot with the headline visible. The next pointer movement and click at 1590, 410 was followed by a screenshot in which the headline was absent. A later read-only capture still showed it missing during Talent while the page reported `paused: false`. The initial successful Developer frame therefore did not hold through the subsequent observed running states.
+
+This result rejected the structural trial as a complete solution to the visual defect. The memoized component, ordinary completed text and separate containment boundaries had been implemented, yet the symptom remained. The trial could still clarify ownership in the source, but that architectural clarity was not treated as proof of visual correctness. Acceptance remained revoked, and the investigation continued from this concrete failed run.
+
+### Testing canvas visibility in a measured review frame
+
+The primary page was paused before opening a 1440-by-900 review iframe. A native “Toggle canvas” control in the temporary review helper changed the canvas's CSS visibility to hidden while role animation continued. Screenshots taken at the start and after approximately 24 seconds of wall time showed the headline. The control then restored the canvas's visibility; after pointer interaction and another approximately 12-second wait, the headline was still visible in that 1440-pixel frame.
+
+This diagnostic did not reproduce a repeatable visible-canvas failure followed by hidden-canvas recovery and renewed failure when restored. It therefore did not isolate canvas visibility as the cause. The review size also differed from the primary page that had just failed, and changing visibility could itself alter painting. The observations are useful boundaries on this particular test, not a final acceptance or a demonstrated causal mechanism.
+
+The waits are recorded as wall time only. The shared animation clock caps delayed increments, and the connected browser had already shown irregular RAF delivery. A 24-second wait consequently does not establish that two complete 11.2-second role cycles were observed. The screenshots prove the visible state at their capture times; the recorded continued role activity does not expand that evidence into uninterrupted frame-by-frame coverage.
+
+A subsequent whole-browser viewport request for 320 pixels returned, but the readback still reported `innerWidth` of 1920. The override was reset. That ineffective request was not counted as a narrow-viewport test, and further narrow inspection was assigned to a measured iframe. The next implementation trial would request a fresh 2D context with `alpha: true` instead of `alpha: false`. At this checkpoint that change was a new hypothesis under preparation, with no browser outcome claimed. The headline defect and release acceptance remained open.
+
+### Rejecting the alpha-enabled context after a separately captured failure
+
+The `alpha: true` trial was published at 15:00:49 Asia/Seoul on 1 December 2026 as Worker version `adaf83e9-da46-4345-b0ff-5539c86ab4de`, deployment `d11c6a23-c225-4918-a60e-9ce874525b87`. A fresh page reload and Skip were followed by a later read-only screenshot showing the complete Developer role and headline. The new context option therefore produced a normal visible state at that checkpoint, but that first capture was not accepted as a sustained correction.
+
+The primary contributor then performed native pointer movement and clicks at 1500, 690, then 290, 300, then 1590, 410. A separate later screenshot again showed Developer with the main headline absent. The native actions and screenshot were issued in distinct review calls. The recurrence consequently could not be dismissed solely as taking a screenshot in the same call as the immediately preceding input action. The observed sequence still did not identify the browser's internal paint cause.
+
+This result rejected the alpha-enabled context as a solution by itself. The complete strings had appeared after the fresh reload, then the static headline disappeared again during the observed live interaction. Acceptance remained revoked. No previously successful still, passing model test or context-option change overrode this latest browser result.
+
+### Preparing separate paint and role controls at the failing width
+
+The next diagnostic preparation moved to a temporary 1920-by-919 review helper, matching the wide case more closely than the earlier 1440-by-900 frame. It added a native “Freeze canvas paint” control intended to suppress the main context's `fillRect`, `fill` and `drawImage` operations while the animation clock and role updates continued. A complementary “Toggle roles” control would hide the role content while retaining its layout space. These controls were designed to distinguish ongoing canvas drawing from the animated HTML subtree without relying only on CSS visibility of the canvas.
+
+At this writing checkpoint, the controls were diagnostic preparation rather than an observed solution. No result from them is claimed here, and they are not part of the intended production interface. The review team was also examining whether drawing cost justified a scheduling correction, but any such change still required its own evidence and browser checks. The issue remained open, and the next account must distinguish what these controlled interventions actually showed from what they were intended to test.
+
+### Stopping the additional public diagnostic upload after automatic review
+
+Automatic approval review rejected the attempted upload of the new temporary review helper containing “Freeze canvas paint” and “Toggle roles.” The stated reason was that it would create an unrequested public test surface. The primary contributor informed the owner of the rejected action and its reason. The upload was not retried or routed through another mechanism.
+
+The new 1920-by-919 helper had only been prepared. There are no browser results from its proposed independent paint and role controls, and the intended experiment above must not be read as a completed investigation. This rejection is a publication boundary in the working process, not evidence for or against a particular rendering hypothesis.
+
+Work continued through a safer path within the existing task: remove the diagnostic helper from the public export, discard the blocked upload's temporary credentials, and use the actual hero candidate's native browser controls alongside internal checks. The continuation did not depend on asking for permission to publish the rejected helper. It preserved the ability to investigate and improve the requested page without introducing another public diagnostic interface. No temporary credential values belong in this account or the repository.
+
+### Addressing measured drawing cost without claiming a headline cause
+
+The reviewer next began implementing scheduling based on measured drawing cost. The intended policy retains the existing 60 Hz wide-screen and 30 Hz compact-screen canvas budgets when drawing is inexpensive, while yielding additional frames to the DOM when canvas work is costly. This responds to a concrete resource concern identified in the software and browser investigation: the changing artwork and HTML must share the rendering opportunity. It is a scheduling correction to be checked on its own terms, not a demonstrated explanation of the missing headline.
+
+The unsuccessful `alpha: true` trial was also assigned to return to the original `alpha: false` context option. Its failed live check supplied no reason to retain that option as a presumed fix. At this checkpoint, scheduling work and the reversion were the next implementation direction; their final code, tests and native-browser results had not yet been recorded. Acceptance remained revoked, and no outcome from the unpublished diagnostic helper was used to justify a closure.
+
+### Removing the public helper before the next candidate
+
+The public review helper was removed in Worker version prefix `5c5b5600`, deployment prefix `b677418b`, at 15:08:10 Asia/Seoul on 1 December 2026. Subsequent prepared manifests contained no review helper. This completed the safer continuation after the blocked diagnostic upload: later candidates could be inspected through the actual page and ordinary native controls, without publishing the proposed additional control surface.
+
+The removal does not create a result for the unpublished “Freeze canvas paint” or “Toggle roles” experiment. Those controls remained preparation only. Keeping the removal and the absence of experimental results explicit prevents the later rendering decision from appearing to rest on a diagnostic that never ran.
+
+### Retaining the drawing budget while rejecting it as a headline fix
+
+The cost-aware drawing policy reached the next candidate at 15:12:18 Asia/Seoul, Worker version `4b72359a-a4f5-429b-a841-27d367ee3e76`, deployment `aaff84c7-ce1c-4f92-92c8-6cef3fc03c82`. The implementation measures each synchronous draw. If its cost exceeds half the selected frame interval, it adds a recovery window equal to that cost and yields at least one canvas-free animation callback. The clock and HTML model update before this decision. Inexpensive work retains the 60 Hz wide-screen or 30 Hz compact-screen schedule, and forced control/resize paints can bypass recovery.
+
+Four additional tests raised the hero suite to twelve. They check the inexpensive 60/30 cadence model, the explicit canvas-free callback and measured recovery after an expensive draw, continued clock/HTML opportunities while artwork waits, and forced paints using the latest measured cost. The twelve tests passed. These checks establish the scheduling policy's behavior, not a measured frame rate or a guarantee that static HTML will paint correctly in the inspected browser.
+
+The actual primary-page check again began with a complete Publisher role and visible headline. Native input then moved and clicked at 1500, 690, then 290, 300, then 1590, 410. A separate capture showed Partner with the headline absent while the page reported `paused: false`. The cost-budget candidate therefore also failed the concrete headline acceptance check.
+
+The drawing budget was retained as a verified resource correction: expensive canvas work should leave opportunities for HTML updates rather than immediately demand another costly draw. It was not retained under a claim that it solved the headline defect. The latest observed failure remained controlling evidence, and acceptance stayed revoked.
+
+### Choosing one drawing owner for the artwork and decorative headline
+
+After the repeated failure with normal DOM content and styles, the next architectural decision moved the two visible decorative headline lines into the main canvas's own final drawing pass. The intended order is artwork first, then headline ink. This assigns the visible text and its surrounding animated field to the same frame owner instead of depending on the separately painted static text over that field. It is a deliberate rendering boundary change, not proof of the browser mechanism behind the earlier disappearance.
+
+The complete semantic `h1` remains in HTML, including server-rendered output and a readable fallback if no canvas context is available. Roles, descriptions and controls remain HTML. Only the decorative headline spans are intended to become transparent after the canvas path is ready; their geometry is retained, and the old opaque heading backing is removed so it cannot cover the canvas text. This keeps the accessibility identity and ordinary control surface separate from the decorative drawing responsibility.
+
+The planned canvas text uses font and layout metrics read from the DOM and cached on resize and when fonts are ready, rather than measuring layout on every animation frame. Typed strings, entrance alpha and the existing 24-pixel vertical entrance shift come from the same timeline as the scene. The change therefore preserves the authored entrance instead of adding another clock or replacing the requested typing sequence with a permanently visible label.
+
+At this checkpoint the role contributor was implementing that ownership change. Exact source details, text-metric checks, fallback behavior and browser evidence still needed to follow. Drawing the headline last states the intended ordering inside an artwork frame; it is not yet a claim that the new candidate has passed native-input review. The canonical journal remains open for those results, with the budget failure and all prior acceptance reversals intact.
+
+### Recording the private narrow-wrapper limitation
+
+A private, script-free `data:` HTML wrapper was prepared in the browser with only a 320-by-740 iframe of the real public hero. It required no public upload. The browser's security policy rejected the navigation because only HTTP and HTTPS protocols were allowed. The attempt was not retried through another URL, protocol or surface, and the policy was not weakened. It produced no responsive result.
+
+This is a limitation of the attempted review method, not an application failure. Native inspection of the actual HTTPS hero continued. The earlier measured 320- and 390-pixel browser captures remain historical evidence for their earlier candidates; they do not establish narrow-layout acceptance of the new canvas-headline architecture. A supported fresh narrow inspection is still required before making that later responsive claim.
+
+### Implementing and checking the canvas headline's measurement contract
+
+The implementation added [a dedicated headline measurement and drawing module](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/hero-headline.ts). Measurement runs during the existing resize work and a guarded `document.fonts.ready` callback. It reads the full-label spans' DOM rectangles and computed font style, weight, size, family, kerning, letter spacing, color and line height. It subtracts the center's actual `DOMMatrix` translation from those rectangles so the cached coordinates preserve fractional CSS positions without applying the entrance displacement twice.
+
+The baseline uses the measured font bounding-box ascent and descent within the CSS line height: `top + (lineHeight - ascent - descent) / 2 + ascent`. Drawing uses the common frame's typed strings, headline opacity and `24 * (1 - opacity)` vertical shift. The text pass saves and restores the context, retains the existing DPR transform, and selects ordinary source-over composition without a filter. Native letter spacing is used where supported; the fallback uses cached glyph offsets. No per-frame layout read or text remeasurement is introduced.
+
+The headline is drawn after the artwork and before the cost-aware scheduling measurement finishes, so its work counts toward the same drawing budget. The HTML heading retains complete static labels and the full semantic sentence. The decorative spans become transparent only after valid metrics and a drawing path are available; geometry remains. The opaque heading background is removed, including the focus-visible background, while the focus outline remains. Null or unsupported metrics preserve the HTML fallback. Roles, descriptions and controls keep their HTML rendering.
+
+The first typecheck exposed a compatibility-branch issue: TypeScript's canvas declarations treated `letterSpacing` as mandatory, so an `in` check narrowed the older-context branch to `never` and produced TS2339. Runtime detection was changed to `Reflect.has`. The subsequent lint, typecheck, twelve hero tests and whitespace check passed, and an independent recording-context review passed the measurement/drawing contracts. These were internal checks, not browser acceptance. The implementation also has a stated interaction tradeoff: the hidden decorative spans no longer show a native selection highlight, although their semantic content remains in HTML. The initial server-rendered and no-context fallback behavior is supported by the source, without claiming a new JavaScript-disabled browser session.
+
+### Rejecting the canvas-ink candidate after the second pointer pass
+
+The canvas-ink candidate was published at 15:26:03 Asia/Seoul on 1 December 2026 as Worker version `9c751047-118a-45db-9522-cbdc23de782d`, deployment `df7af037-27dc-43d4-b73f-f213c7830328`. DOM inspection confirmed the active canvas-headline class, decorative-span opacity zero, a transparent heading background and complete semantic text. The inspected page had entered the intended canvas-text path rather than merely retaining its visible HTML fallback.
+
+The initial Publisher capture showed the full headline ink. The first repetition of the native pointer sequence also produced a frame with a partially typed Partner role and both headline lines present. Those good frames establish that the new text pass could render the intended identity in the integrated page. The partial role was an ordinary typing state and was not treated as a defect.
+
+The second pointer pass clicked at 650, 730 and then 1690, 550. A separate subsequent screenshot showed Developer while both headline lines were absent. This failed the sustained acceptance check despite the earlier visible frames and the confirmed canvas-text activation. The candidate was not accepted, and no claim was made that moving the text into the artwork had solved the symptom.
+
+Native Pause, Replay, Pause and Skip were then exercised; the resulting state still reported `paused: true` and phase `live`. That confirms the observed control/state sequence. It is not evidence that the missing headline had been corrected, and it does not expand the internal rendering contracts into a successful browser result. Acceptance and the canonical freeze remained revoked.
+
+### Preparing complete-frame presentation after the canvas-text recurrence
+
+The next trial changes how a finished artwork frame reaches the visible canvas. Its intended design draws the entire artwork and the final headline into a detached canvas with the same dimensions as the visible canvas, then presents the completed result with one image copy. The visible canvas would no longer be cleared before the separate scene and text operations are performed. This moves the presentation boundary from a sequence of visible-canvas operations to one completed-frame blit.
+
+The decision addresses rendering ownership and presentation order. It does not establish that a partially presented frame caused the preceding screenshot, nor does it identify a browser-engine mechanism. The new backing surface, resize handling, complete-frame draw and final copy still require source review and actual native-input inspection. At this checkpoint they were the next implementation trial, with no corrected browser outcome claimed. The initial good canvas-ink frames and the later failed Developer frame remain part of the same observed candidate history.
+
+### 1 December 2026 — Stopping at the owner's request and preserving an honest review boundary
+
+The owner explicitly asked to stop and finish the session. Further development, browser experiments and production deployments were therefore stopped. The work is being preserved as a draft pull request rather than described as a fully accepted release. The implemented Suwon narrative, living-dot interactions, faster role cadence, measured drawing schedule and semantic/canvas headline architecture remain available for review; the intermittent missing-headline capture is still unresolved.
+
+Immediately before that instruction, the complete-frame buffer trial had compiled its application bundle but failed the production TypeScript gate with TS18047: the nested paint function could not treat `visibleContext` as definitely non-null. The candidate was never uploaded or deployed. During stop cleanup, only that final unverified buffer patch was reversed. The retained application source returns to the preceding single-canvas candidate whose lint, typecheck, twelve hero tests and production build had passed. Those passing source checks do not reverse its failed sustained visual acceptance. No new passing build is claimed for the final journal-and-receipt checkpoint, and no further implementation trial was started after the stop instruction.
+
+The most recent public candidate is Worker version `9c751047-118a-45db-9522-cbdc23de782d`, deployment `df7af037-27dc-43d4-b73f-f213c7830328`. The version was created at 15:26:03 Asia/Seoul. Its initial Publisher and first pointer-response captures retained the heading, while the later repeated-input capture did not. This is the live candidate, not a declared resolution. The temporary public review page had already been removed; it is absent from this and subsequent prepared production manifests. No blocked diagnostic upload or private-protocol navigation was retried.
+
+The feature branch remains separate from `main`. The final checkpoint includes this complete chronological record, the new headline helper, the twelve-test scheduling source, an explicit supersession of the earlier acceptance in the structured evidence, and current deployment/verification status. The original dated account and commit ledger remain intact. The stop request also ends the normal release loop: this closing entry is preserved in GitHub, but is not newly built into or deployed to the live reader. Future work must resume from the known visual failure and current source, not from the earlier provisional passing screenshots. The draft PR must remain unmerged until that acceptance boundary is deliberately revisited.
+
 ## Recorded commit sequence
 
 These are the repository records available before the mandatory journal-and-delivery rule was added. Deployment-note commits record releases; they are kept separate from the application changes they describe.
