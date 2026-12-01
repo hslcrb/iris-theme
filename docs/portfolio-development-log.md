@@ -23,6 +23,7 @@ The 1 December additions continue the record through the Third Portfolio replace
 - [Part XIII — immediate dots and the supplied diagonal review](#stationary-dots-and-supplied-review-drift)
 - [Part XIV — glass tiles carrying Figma icons](#glass-tiles-and-figma-icons)
 - [Part XV — arranging the portfolio from the supplied page outline](#portfolio-page-outline-composition)
+- [Part XVI — removing the specified outline sections](#remove-outline-sections)
 - [Recorded commit sequence](#recorded-commit-sequence)
 
 <a id="original-portal"></a>
@@ -2116,6 +2117,24 @@ No new permanent tests were added merely to restate the six static section names
 This chapter is frozen with the composition before production export and source publication. Its previous fourteen parts, existing public fragments and commit ledger remain intact. Final build output, exact journal comparison, GitHub source commit, asset upload and active Cloudflare version belong in the [deployment receipt](deployment.md) and verification record, outside the rendered narrative. Updating those receipts after deployment does not change the published page or require another export of the unchanged journal. If an implementation correction becomes necessary, the chapter and application must be frozen again before a replacement deployment.
 
 The outstanding work is specific: this release cannot include newly selected 21st component bundles because the actual copy operation was restricted and no such files were received. The remaining path is to obtain the complete original files through an authorized source, for example as files supplied by the owner, and then integrate them with their demonstration content intact. No browser handoff is requested under the later prohibition. Browser screenshots, visual acceptance, direct fragment arrival and responsive interaction checks for this arrangement remain unperformed; earlier glass evidence stays clearly attached to its own release.
+
+<a id="remove-outline-sections"></a>
+
+## Part XVI — removing the specified outline sections
+
+### 2 December 2026 — stopping the redesign and narrowing the work
+
+After Part XV, the owner asked for an original interactive composition without reference browsing, then explicitly stopped that redesign and requested its development record instead. The subsequent instruction supersedes the redesign: remove the displayed self-introduction facts, website and detail-page project links, presentation link, qualifications link, and public portrait with its original-image link. The remote main ref was read at the beginning of this removal and still pointed to `ef24a1b9030fedcee969145ee8c02398d00705d5`, the Part XV receipt. No completed redesign commit or release was established by that read. The interrupted redesign is not included in this change; its local experiments and verification status cannot be established from the available repository source.
+
+### 2 December 2026 — removing the actual rendered sections
+
+The shared PortfolioExperience composition was read at the fixed parent commit. Its five outline components corresponded exactly to the requested removals. The implementation removes their imports and JSX invocations rather than concealing them with CSS. The IntroductionOutline, ProjectsOutline, PresentationOutline, CredentialsOutline and PortraitOutline definitions and their associated local copy and outbound links are removed from PortfolioOutline. SkillsOutline remains as the only exported outline component because the tools and AI section was not included in the removal request. The existing hero, review demonstration, skills list and Glass Tiles remain in their prior order. The hero and review components, underlying glass shader, Figma marks, language switch and historical case-study routes are not changed.
+
+The header project link would have become a dead fragment after removal, so it is removed with its destination. The keyboard skip link now targets the existing introduction hero instead of the removed about section. The existing predecessor container remains in place for the glass arrival observer; only its child composition changes. The removal applies to the common composition used by the neutral, Korean and English entrances. The portrait is no longer rendered and its source-image hyperlink is removed from the active outline. Historical assets and development records are deliberately retained; no source file in a separate repository is deleted. This is a page-content removal, not a request to erase historical Git objects or remove the photograph from every public location.
+
+### 2 December 2026 — verification and publication boundary
+
+The implementation was prepared against the exact remote parent using the GitHub connector. A source-level check confirms that the five removed outline component names and the obsolete about and projects navigation fragments are absent from the shared composition, and the retained skills section is present. The previous journal is preserved apart from the new contents entry and this chapter inserted before the recorded commit sequence. The current execution environment has no existing project checkout, and a direct Git remote probe failed to resolve github.com. No fresh build, TypeScript, journal test, browser rendering, screenshot or Cloudflare deployment is established by those source checks. The earlier release's tests are historical and do not certify this removal. Browser work remains prohibited. Any subsequent successful build or deployment must be recorded as an observed result rather than inferred from the source commit.
 
 ## Recorded commit sequence
 
