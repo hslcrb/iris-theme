@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "packages": {
+    "xubohuah-flow-button": {
+      "demoExport": ["default", "FlowButtonDemo"]
+    },
+    "dillionverma-interactive-hover-button": {
+      "demoExport": ["InteractiveHoverButtonDemo"]
+    },
+    "isaiahbjork-profile-hover-card": {
+      "registries": [
+        {
+          "path": "reference/21st/registries/isaiahbjork-profile-hover-card.json",
+          "source": "https://ui.isaiahbjork.com/profile-hover-card.json"
+        }
+      ],
+      "files": [
+        {
+          "registry": "reference/21st/registries/isaiahbjork-profile-hover-card.json",
+          "path": "components/bjork-ui/primitives/button.tsx"
+        },
+        {
+          "registry": "reference/21st/registries/isaiahbjork-profile-hover-card.json",
+          "path": "lib/utils.ts"
+        }
+      ],
+      "aliases": {
+        "@/components/ui/profile-hover-card-utils/button": "components/bjork-ui/primitives/button.tsx"
+      },
+      "cssRegistries": [
+        "reference/21st/registries/isaiahbjork-profile-hover-card.json"
+      ]
+    }
+  }
+}

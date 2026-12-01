@@ -1,0 +1,323 @@
+{
+  "version": 1,
+  "extraction": "Exact source blocks between the captured Component and Demo markers; the two separator newlines are packaging, not module source.",
+  "packages": [
+    {
+      "id": "unlumen-github-graph",
+      "title": "GitHub Graph",
+      "source": "https://21st.dev/@unlumen/components/github-graph",
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-01.json",
+      "captureMethod": "Copy all files",
+      "raw": {
+        "bytes": 24602,
+        "sha256": "376b4e8e1f64dd9944bdd4f887c80e773b4ce302ab713e880fa398e7bf66063f"
+      },
+      "componentImport": "@/components/ui/github-graph",
+      "observedDependencies": [
+        "motion"
+      ],
+      "registry": "https://ui.unlumen.com/r/github-graph.json",
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/github-graph.tsx",
+          "path": "reference/21st/packages/unlumen-github-graph/components/ui/github-graph.tsx",
+          "bytes": 21722,
+          "sha256": "78d4ea961178d99d401ca48d778d3177f9ed298b2511c3aa5954e2ac55d4c5d5"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/unlumen-github-graph/demo.tsx",
+          "bytes": 2841,
+          "sha256": "7ea6de62a450a3dffd044ea7ed23777fb48daecb6a3c1da4f9caae2b8caf0e76"
+        }
+      ]
+    },
+    {
+      "id": "lavikatiyar-freelancer-profile-card",
+      "title": "Freelancer Profile Card",
+      "source": "https://21st.dev/@lavikatiyar/components/freelancer-profile-card",
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-02.json",
+      "captureMethod": "Copy all files",
+      "raw": {
+        "bytes": 7234,
+        "sha256": "ee820dfc841561de73d10d191496ee2b29e1ba185599eed72e38039c53f6a3b6"
+      },
+      "componentImport": "@/components/ui/freelancer-profile-card",
+      "observedDependencies": null,
+      "registry": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/freelancer-profile-card.tsx",
+          "path": "reference/21st/packages/lavikatiyar-freelancer-profile-card/components/ui/freelancer-profile-card.tsx",
+          "bytes": 5788,
+          "sha256": "fb36b37d437eae9b4b2cf8d031f94726e50df3853fadd565dcd822fb4b622de9"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/lavikatiyar-freelancer-profile-card/demo.tsx",
+          "bytes": 1407,
+          "sha256": "814e457266d4135de4c7e0d22ed41b65b9accfa5796834584a783bc72f81e371"
+        }
+      ]
+    },
+    {
+      "id": "isaiahbjork-profile-hover-card",
+      "title": "Profile Hover Card",
+      "source": "https://21st.dev/@isaiahbjork/components/profile-hover-card",
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-02.json",
+      "captureMethod": "Copy all files",
+      "raw": {
+        "bytes": 6892,
+        "sha256": "b5c5c57908fe912692a315bc08801015debdc1b45b3372122e47f0e3a3187393"
+      },
+      "componentImport": "@/components/ui/profile-hover-card",
+      "observedDependencies": null,
+      "registry": null,
+      "supportingRegistries": [
+        {
+          "path": "reference/21st/registries/isaiahbjork-profile-hover-card.json",
+          "source": "https://ui.isaiahbjork.com/profile-hover-card.json",
+          "bytes": 19785,
+          "sha256": "0c5fef8813bff89b407064a530313ca200337abdd1803694380b9dc08fec427c",
+          "declaredDependencies": [
+            "class-variance-authority",
+            "clsx",
+            "framer-motion",
+            "lucide-react",
+            "tailwind-merge",
+            "web-haptics"
+          ]
+        }
+      ],
+      "integration": {
+        "aliases": {
+          "@/components/ui/profile-hover-card-utils/button": "components/bjork-ui/primitives/button.tsx"
+        },
+        "cssRegistries": [
+          "reference/21st/registries/isaiahbjork-profile-hover-card.json"
+        ],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/profile-hover-card.tsx",
+          "path": "reference/21st/packages/isaiahbjork-profile-hover-card/components/ui/profile-hover-card.tsx",
+          "bytes": 6572,
+          "sha256": "b3ca0b5843b4787003cde45c73b61a538c97238a0f4b1d8db7501ac32df89629"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/isaiahbjork-profile-hover-card/demo.tsx",
+          "bytes": 281,
+          "sha256": "760e8229499b47c1caa0fcec0b13558523af385160ffa5933fa48ddc520ac455"
+        },
+        {
+          "role": "support",
+          "target": "components/bjork-ui/primitives/button.tsx",
+          "source": "https://ui.isaiahbjork.com/profile-hover-card.json",
+          "registry": "reference/21st/registries/isaiahbjork-profile-hover-card.json",
+          "registryPath": "components/bjork-ui/primitives/button.tsx",
+          "path": "reference/21st/packages/isaiahbjork-profile-hover-card/components/bjork-ui/primitives/button.tsx",
+          "bytes": 3952,
+          "sha256": "91b5845d6779552e24ad252ed2815f9f264d64b0378d37cfcfdc54f20b25176d"
+        },
+        {
+          "role": "support",
+          "target": "lib/utils.ts",
+          "source": "https://ui.isaiahbjork.com/profile-hover-card.json",
+          "registry": "reference/21st/registries/isaiahbjork-profile-hover-card.json",
+          "registryPath": "lib/utils.ts",
+          "path": "reference/21st/packages/isaiahbjork-profile-hover-card/lib/utils.ts",
+          "bytes": 166,
+          "sha256": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d"
+        }
+      ]
+    },
+    {
+      "id": "maudbenaddi-notched-project-card",
+      "title": "Notched Project Card",
+      "source": "https://21st.dev/@maudbenaddi/components/notched-project-card",
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-03.json",
+      "captureMethod": "Separate Component Copy code and Usage Copy controls",
+      "raw": {
+        "bytes": 8477,
+        "sha256": "09fc8edafd4e39914990b915abce046253eddf0565d2a12324d576a8e366f85f"
+      },
+      "componentImport": "@/components/ui/notched-project-card",
+      "observedDependencies": [
+        "lucide-react"
+      ],
+      "registry": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/notched-project-card.tsx",
+          "path": "reference/21st/packages/maudbenaddi-notched-project-card/components/ui/notched-project-card.tsx",
+          "bytes": 6406,
+          "sha256": "f9d4af8b572a8b9b24a2ec7eb8b3574a86248de75b6036e96da2b9f28e0d962e"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/maudbenaddi-notched-project-card/demo.tsx",
+          "bytes": 2032,
+          "sha256": "25f881bee55159c2d03a456ff7c9462ad942ba2265369423ac1e6fd0e0617023"
+        }
+      ]
+    },
+    {
+      "id": "xubohuah-flow-button",
+      "title": "FlowButton",
+      "source": "https://21st.dev/@xubohuah/components/flow-button",
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-04.json",
+      "captureMethod": "Copy all files",
+      "raw": {
+        "bytes": 2042,
+        "sha256": "476f6dc20547f9c976a611862c7fa2230fa73847a4e3d8fa938dd88c32b4f14b"
+      },
+      "componentImport": "@/components/ui/flow-button",
+      "observedDependencies": null,
+      "registry": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "cssRegistries": [],
+        "demoExport": [
+          "default",
+          "FlowButtonDemo"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/flow-button.tsx",
+          "path": "reference/21st/packages/xubohuah-flow-button/components/ui/flow-button.tsx",
+          "bytes": 1632,
+          "sha256": "51ea98e2fbeec07accb3b74f3c6edd45b86e10ceec323d832ea84c4d6e32fb35"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/xubohuah-flow-button/demo.tsx",
+          "bytes": 371,
+          "sha256": "55c44cfcfda9fe45d1916577f13477dc1be7d1707d9f4122cfefbb4fd664c136"
+        }
+      ]
+    },
+    {
+      "id": "dillionverma-interactive-hover-button",
+      "title": "Interactive Hover Button",
+      "source": "https://21st.dev/@dillionverma/components/interactive-hover-button",
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-04.json",
+      "captureMethod": "Copy all files",
+      "raw": {
+        "bytes": 1750,
+        "sha256": "c3dda7950d260aa0e754b8c9994b869952a090f538cf890a46032c5bab5376e0"
+      },
+      "componentImport": "@/components/ui/interactive-hover-button",
+      "observedDependencies": null,
+      "registry": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "cssRegistries": [],
+        "demoExport": [
+          "InteractiveHoverButtonDemo"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/interactive-hover-button.tsx",
+          "path": "reference/21st/packages/dillionverma-interactive-hover-button/components/ui/interactive-hover-button.tsx",
+          "bytes": 1439,
+          "sha256": "7f38ae89b2da59a3d4fa37280f28806cc016c2ad65eb263b12ecdd9bcbea8648"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/dillionverma-interactive-hover-button/demo.tsx",
+          "bytes": 272,
+          "sha256": "9034646a5f9ce5b4abd7e8f3b8fe7ae6cfa3dfa683903acf031b5b456deaf482"
+        }
+      ]
+    },
+    {
+      "id": "dev-yadhakim-animated-state-icons",
+      "title": "Animated State Icons",
+      "source": "https://21st.dev/@dev.yadhakim/components/animated-state-icons",
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-04.json",
+      "captureMethod": "Copy all files",
+      "raw": {
+        "bytes": 15967,
+        "sha256": "1ff89294621fe747ca8b190772f90d4033fa7eabaa9ef33147effe0dca449e29"
+      },
+      "componentImport": "@/components/ui/animated-state-icons",
+      "observedDependencies": null,
+      "registry": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/animated-state-icons.tsx",
+          "path": "reference/21st/packages/dev-yadhakim-animated-state-icons/components/ui/animated-state-icons.tsx",
+          "bytes": 15698,
+          "sha256": "0bf375882fcd8344a244d7e642e969bfe5609bab21f66a01ab1006e5f5273cf0"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/dev-yadhakim-animated-state-icons/demo.tsx",
+          "bytes": 230,
+          "sha256": "c015a31b5e93f993a89057a2e0f321c1e68b86d632baefb4c76def38f7252739"
+        }
+      ]
+    }
+  ]
+}
