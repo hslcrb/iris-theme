@@ -1,5 +1,16 @@
 # Verification
 
+## Suwon interaction stop checkpoint — 1 December 2026
+
+**Status: draft, not visually accepted.** The owner requested an end to development and deployment. The retained single-canvas application candidate previously passed lint, TypeScript, 12 hero tests and the production build. Earlier task runs also passed five journal tests and six presentation/static-segment tests. The final stop entry and receipt edits were not rebuilt or deployed, and those earlier journal checks are not claimed as fresh checks of this closing text.
+
+Connected Chrome established the requested scene progression, pointer response, role transitions and native playback controls. Final canvas-headline inspection confirmed the stable semantic h1, active canvas-headline class, transparent heading backing, decoded role images and no horizontal overflow. Initial and first pointer-response frames showed the complete title. A later capture after clicks at 650,730 and 1690,550 showed Developer and the moving field without the title. The repeated visual failure remains unresolved. Paused Skip still reached the live state with pause preserved.
+
+The proposed complete-frame buffer change failed production TypeScript with TS18047 for possibly-null `visibleContext` in the nested paint function. It was never uploaded and was reversed during stop cleanup. No successful final verification is inferred from its separate recording-context checks. No reliable browser FPS, physical-mobile, Safari, OS-level reduced-motion or JavaScript-disabled certification is claimed. Earlier 320/390-pixel captures remain historical for the final headline architecture.
+
+The detailed sequence, unsuccessful corrections, policy-blocked review methods and the owner's stop instruction are preserved in Part IX and the structured evidence. The latest public candidate is version `9c751047-118a-45db-9522-cbdc23de782d`, deployment `df7af037-27dc-43d4-b73f-f213c7830328`. The feature branch is intended for a draft PR into main, with no merge or further deployment after the stop request.
+
+
 ## Complete illustrated development journal — 1 December 2026
 
 Published source: [cf982886df1abab242355d5a99f7931033052ebd](https://github.com/hslcrb/iris-theme/commit/cf982886df1abab242355d5a99f7931033052ebd). The [change from the preceding receipt](https://github.com/hslcrb/iris-theme/compare/1bcd078ff3ab00130904b1bbb6c5342c2e2e3ca2...cf982886df1abab242355d5a99f7931033052ebd) contains only README, canonical-journal, and development-evidence changes. The exact Git tree is `f0d7470fb8dc17f6c97514230d78674b008ed9c0`. Release identifiers and source-publication procedure are in [Deployment](deployment.md).

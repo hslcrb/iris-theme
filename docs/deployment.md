@@ -1,6 +1,21 @@
 # Deployment
 
-## Current release — complete illustrated development journal
+## Current candidate — Suwon interaction work stopped before acceptance
+
+- Production: https://iristheme.rhee.life/third-portfolio/en/
+- Worker: `iris-theme`
+- Version: `9c751047-118a-45db-9522-cbdc23de782d`
+- Deployment: `df7af037-27dc-43d4-b73f-f213c7830328` (created with 100% traffic)
+- Version created: 1 December 2026, 15:26:03 Asia/Seoul (`2026-12-01T06:26:03.835668Z`).
+- Source checkpoint: [feat/suwon-narrative-interactions](https://github.com/hslcrb/iris-theme/tree/feat/suwon-narrative-interactions); initial published application commit `0e37a735a8152d643ea2f61d083ac1192dbc5f1e`.
+- Review status: **draft; sustained headline visibility remains unresolved; main is not merged**.
+
+This is the last candidate deployed before the owner requested a stop. It includes the Suwon sequence, living dots, 2800ms roles, measured canvas scheduling and canvas-owned decorative headline. Initial and first-pointer captures retained the title, but a later repeated-pointer capture lost it. Source checks are not a substitute for this failed visual acceptance.
+
+The temporary public diagnostic page was removed in version `5c5b5600-1afe-400c-b406-0e61ba62cf7a`, deployment `b677418b-5af4-4d75-a250-75f6720a5c65`, before the final two candidates. All subsequent manifests exclude it. The later complete-frame buffer experiment failed the TypeScript build, was not deployed, and was reverted during stop cleanup. No further deployment was performed after the stop request. The final journal closing entry and these status receipts are preserved in the feature branch; the live reader has not been rebuilt with that final closing entry.
+
+
+## Previous accepted release — complete illustrated development journal
 
 - Production: https://iristheme.rhee.life/development/#ai-native-hero-complete-account
 - Worker: `iris-theme`
