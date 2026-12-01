@@ -348,7 +348,7 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
                 </div>
 
                 <div className={styles["stage-footer"]}>
-                    <a className={styles["work-link"]} href="#work">
+                    <a className={styles["work-link"]} href="#about">
                         {copy.work}<ArrowDown size={17} aria-hidden="true" />
                     </a>
                     {initialized && !reduced && (

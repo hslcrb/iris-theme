@@ -173,15 +173,6 @@
     color: #fff;
 }
 
-.program-demos {
-    display: grid;
-    width: min(1184px, calc(100% - clamp(40px, 8vw, 144px)));
-    min-width: 0;
-    gap: clamp(28px, 4.5vw, 56px);
-    margin-inline: auto;
-    padding-block: clamp(28px, 4.5vw, 56px) clamp(36px, 5.5vw, 72px);
-}
-
 .work-section {
     padding-top: 140px;
 }
