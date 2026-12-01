@@ -1,10 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
-import { chooseLocale, type PortfolioLocale } from "./locale";
+import { usePathname } from "next/navigation";
+import { useEffect, useSyncExternalStore } from "react";
+import { chooseLocale, portfolioLocaleHref, type PortfolioLocale } from "./locale";
 
 const storageKey = "iris:third-portfolio:language";
+
+function subscribeToHash(onChange: () => void) {
+    window.addEventListener("hashchange", onChange);
+    window.addEventListener("popstate", onChange);
+    return () => {
+        window.removeEventListener("hashchange", onChange);
+        window.removeEventListener("popstate", onChange);
+    };
+}
+
+function getHash() {
+    return window.location.hash;
+}
+
+function getServerHash() {
+    return "";
+}
+
+export function PortfolioDocumentLanguage({ locale }: { locale: PortfolioLocale }) {
+    useEffect(() => {
+        const previous = document.documentElement.lang;
+        document.documentElement.lang = locale;
+        return () => {
+            document.documentElement.lang = previous;
+        };
+    }, [locale]);
+    return null;
+}
 
 export function ChooseBrowserLanguage() {
     useEffect(() => {
@@ -18,11 +47,33 @@ export function ChooseBrowserLanguage() {
 }
 
 export function LanguageLinks({ locale }: { locale: PortfolioLocale }) {
+    const pathname = usePathname();
+    const hash = useSyncExternalStore(subscribeToHash, getHash, getServerHash);
+
     function remember(next: PortfolioLocale) {
         try { window.localStorage.setItem(storageKey, next); } catch {}
     }
-    return <>
-        <Link href="/third-portfolio/en/" hrefLang="en" lang="en" aria-current={locale === "en" ? "page" : undefined} onClick={() => remember("en")}>English</Link>
-        <Link href="/third-portfolio/ko/" hrefLang="ko" lang="ko" aria-current={locale === "ko" ? "page" : undefined} onClick={() => remember("ko")}>한국어</Link>
-    </>;
+
+    return (
+        <>
+            <Link
+                href={portfolioLocaleHref("en", pathname, hash)}
+                hrefLang="en"
+                lang="en"
+                aria-current={locale === "en" ? "page" : undefined}
+                onClick={() => remember("en")}
+            >
+                English
+            </Link>
+            <Link
+                href={portfolioLocaleHref("ko", pathname, hash)}
+                hrefLang="ko"
+                lang="ko"
+                aria-current={locale === "ko" ? "page" : undefined}
+                onClick={() => remember("ko")}
+            >
+                한국어
+            </Link>
+        </>
+    );
 }
