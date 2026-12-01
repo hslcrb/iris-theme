@@ -1,6 +1,56 @@
 # Deployment
 
-## Current candidate — Suwon interaction work stopped before acceptance
+## Current publication — integrated bilingual portfolio and corrected evidence
+
+**Published and accepted within the recorded desktop interaction, exact-pixel and export-verification scope.** [PR 1](https://github.com/hslcrb/iris-theme/pull/1) is ready for review, open and unmerged. This entry supersedes the historical Suwon stop status below. It does not turn either parent branch's earlier acceptance into a fresh check of the combined application.
+
+| Release field | Recorded value |
+| --- | --- |
+| Official site | https://iristheme.rhee.life/ |
+| Portfolio | https://iristheme.rhee.life/third-portfolio/ |
+| Explicit editions | https://iristheme.rhee.life/third-portfolio/en/ and https://iristheme.rhee.life/third-portfolio/ko/ |
+| Complete development reader | https://iristheme.rhee.life/development/ |
+| Published application and journal source | [`294e27b4a76285245831c358bfd221902b638d3b`](https://github.com/hslcrb/iris-theme/commit/294e27b4a76285245831c358bfd221902b638d3b) |
+| Git tree | `117bf4a63e9b87b221a41ecc1f0bebdf086d8502` |
+| Parent | `72b6d0c08de0c1ea0787f55539561cdeca2392aa` |
+| Worker | `iris-theme` |
+| Worker version | `ea6f5f7a-855f-450d-9dde-568196ec2290` |
+| Version created | `2026-12-01T10:15:40.899094Z` / 1 December 2026, 19:15:40.899 Asia/Seoul |
+| Deployment | `1388827a-846c-405c-adbb-89bf46611ccd` |
+| Deployment created | `2026-12-01T10:15:51.566501Z` / 1 December 2026, 19:15:51.566 Asia/Seoul |
+| Traffic | 100% on the version above, confirmed by deployment readback |
+| Frozen static assets | 213 files, 22,981,385 bytes |
+| Review branch | `feat/suwon-narrative-interactions` into `main`, [PR 1](https://github.com/hslcrb/iris-theme/pull/1); ready for review, open and unmerged |
+
+The version annotation records this exact application commit and PR 1. Activation first checked that production still used deployment `2bbde50f-a898-4c92-871b-541a58657e06`; it did not unconditionally replace an unknown newer deployment. Short-lived upload-session and completion credential files were removed after publication. The generated export contains no temporary public review or diagnostic helper. GitHub source publication and Cloudflare deployment remain separate operations; no GitHub Actions deployment was used.
+
+### What this source contains
+
+This release combines the merged, bilingual `PortfolioExperience` composition with the Suwon narrative and accepted HTML identity behavior. It keeps the project rail, original Sejong and Hetras evidence, live embedded project preview, localized case routes, profile and qualifications, responsive inspector controls and locale navigation delivered through PR 2. The landing moves from a small town through fortress restoration, cranes, station and building construction, balloon ascent and celebration into the living dot field. Roles use a 2,800 ms cycle instead of 4,200 ms, with a 480 ms overlapping handoff. The identity remains ordinary semantic HTML; its bounded two-pixel movement uses the existing shared elapsed clock and honors Pause, reduced motion and offscreen suspension.
+
+The final application adjustment removes the optional arrow beside the iris home wordmark and its unused wrapper styles. The localized accessible name, portal destination and Deep-mode gesture marker remain. This is an intentional simplification, not a repair for a proven post-SVG arrow omission. Exact decoded-pixel comparisons contradicted the earlier omission interpretations, including interpretations made after opening the saved images. Part XII corrects the affected captions explicitly, preserves the trial chronology and links the [capture audit](evidence/third-portfolio-header-capture-audit-2026-12-01.json). The experimental header transforms, per-link backgrounds and header animation are absent from this source.
+
+### Frozen journal and release boundary
+
+The canonical Markdown contains 413,565 bytes with SHA-256 `1572c948a359342e3e739d940f4e098d88c31de3ae50f279a7519927dd78e360`. Its complete rendered HTML contains 450,978 characters, 184 headings, 170 indexed tasks in date groups of 6, 33 and 131, thirteen local contents destinations and 47 image elements. The local check at `2026-12-01T10:15:24.386Z` bound those results to `294e27b4` and found the full article verbatim in the exported reader. All six localized landing/case pages retain one main landmark and one h1. These are export facts; the rendered-character count is not a normalized live-DOM text count.
+
+Full ESLint and all 27 existing tests passed for the final application. After the last evidence-text correction, all five journal tests and the fifteen-route production build, including TypeScript, passed again. At `2026-12-01T10:16:49.014Z`, twelve public responses returned HTTP 200 and matched the frozen export byte for byte: nine HTML routes and the three restored-source journal JPGs. The 1,047,298-byte live reader contains the entire 450,978-character canonical rendering. An immediate root fetch after activation had differed; the deployment readback remained unchanged, a subsequent diagnostic sample matched, and the later complete twelve-response check passed. The initial mismatch is not recast as a successful check or assigned an established cause.
+
+Fresh cloud Chrome review then reloaded this final source at 1363 × 936, with document width 1359. Both English and Korean passed Skip, four native field clicks and later captures with the complete identity and a readable full role. Switching in either direction preserved `#work`; the final English Work capture records scroll position 816. Six header text regions in each final locale capture match the complete pre-simplification reference pixels exactly, while the removed decoration is absent by design. The three unedited final JPEGs are receipt evidence captured after the application freeze; they are not misrepresented as images included in the frozen 213-file website export.
+
+GitHub confirmed PR 1 as `draft: false`, `state: open`, `mergeable: true`, `merged: false` at `2026-12-01T10:19:52Z`, with the title “Integrate the completed portfolio and verify the Suwon hero.” The remaining limits include no fresh integrated mobile/device or browser-FPS certification. Final public HTTP hashes, original capture metadata and native observations are recorded in [Verification](verification.md), [design QA](../design-qa.md) and the [integrated release evidence](evidence/third-portfolio-integrated-release-2026-12-01.json). Receipt-only changes to these files are outside the rendered journal and do not require another site build.
+
+### Preserved publication history and main integration
+
+PR 2 was already merged at `2026-12-01T08:44:31Z` as `054e24307864dd23b484d5c06a138fdae6bf5342`, from reviewed source `d488ee7a7306a04a8a1fddfc8c9b261085207a91`. The subsequent main receipt/journal amendment was `8436c48ca7e6ee791a56216cf5fadeef2779d6a0`. The Part X source `3e2354dda830b1a73e7845132286664428583e64` and its version `810428a1-f544-4d07-b983-608cbd932a34`, deployment `4cfa011b-a867-4e39-b475-05a79aa58700`, were valid separate source/export checkpoints, but did not contain that newer main tree. Their eleven exact HTTP matches are retained as historical results, not relabelled as integrated verification.
+
+After discovering this boundary, production was conditionally restored to main's previously reviewed version `510a6ff9-8273-411e-81c5-7760b5682ad0` through deployment `cf40dc17-eeac-4951-8355-370b147a18ef`. The real two-parent integration commit `6b3e30927be807324cadcd4c45e0aad86d2389ac` then retained both `3e2354d` and `8436c48`, with tree `75728a566d7bbc79cc665882127579d67e93a5be`. Its 204-file export became version `74ccf6e5-3079-4999-bd60-84a9dbdc1177`, deployment `08a70fb5-259f-42a1-930e-b11b2a69706c`, and received the fresh integrated functional review described in Verification. Both complete parent journal accounts and their existing fragments were preserved. PR 2's merge is not a merge of PR 1; the latter remains a separate review.
+
+The restored `72b6d0c` checkpoint later published the 210-file, 22,319,783-byte export as version `79777288-98bd-46b9-99b9-dc4b50168926`, deployment `2bbde50f-a898-4c92-871b-541a58657e06`. Eleven responses matched that frozen export at `2026-12-01T10:00:06.088Z`. Its then-open header interpretation was subsequently corrected by the raw-pixel audit; this final `294e27b4` publication includes that correction and the simplified wordmark. Earlier observations remain tied to their own versions.
+
+## Historical candidate — Suwon interaction work stopped before acceptance
+
+*The following is the earlier Part IX stop receipt. Its draft status and “no further deployment” statement describe that checkpoint; the later resumed work and publication are recorded above.*
 
 - Production: https://iristheme.rhee.life/third-portfolio/en/
 - Worker: `iris-theme`

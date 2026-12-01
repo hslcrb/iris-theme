@@ -1,6 +1,75 @@
 # Verification
 
+## Current integrated portfolio — 1 December 2026
+
+**Status: accepted within the recorded desktop interaction, exact-pixel and export-verification scope.** Published source [`294e27b4a76285245831c358bfd221902b638d3b`](https://github.com/hslcrb/iris-theme/commit/294e27b4a76285245831c358bfd221902b638d3b), tree `117bf4a63e9b87b221a41ecc1f0bebdf086d8502`, is active at 100% as Worker version `ea6f5f7a-855f-450d-9dde-568196ec2290` through deployment `1388827a-846c-405c-adbb-89bf46611ccd`. Fresh public-response and native-browser results follow. PR 1 is ready for review and unmerged, confirmed by GitHub at `2026-12-01T10:19:52Z`. [Deployment](deployment.md) records publication timing, assets and the separate PR 1/PR 2 histories. The [structured release record](evidence/third-portfolio-integrated-release-2026-12-01.json) preserves the machine-readable results and their scope.
+
+### Fresh source checks and complete export
+
+The final application passed the full `npm run lint` check and all 27 existing tests: twelve hero model cases, four locale-navigation cases, six presentation/static-segment cases and five journal cases. The final change after those checks corrected evidence prose. The five journal tests and `npm run build` were then repeated on the frozen final text; the build passed TypeScript and generated all fifteen static routes. Earlier candidate runs are not counted as fresh runs of later journal revisions.
+
+The hero tests cover the narrative boundaries, exact role cadence, complete reading holds, overlapping handoff continuity and geometric separation, reduced-motion output, skip behavior, paused/delayed/invalid clock inputs and measured canvas scheduling. The locale tests cover edition choice and route/fragment preservation. Journal tests cover complete rendering, resolved source/image URLs, unique fragments, the raw-HTML guard and complete date/task indexing. Presentation/static-segment tests protect their own existing routes. These modeled contracts complement browser review; they do not certify a browser frame rate or every possible animation frame.
+
+The source-bound local check at `2026-12-01T10:15:24.386Z` confirmed:
+
+| Frozen source/export measure | Result |
+| --- | --- |
+| Canonical Markdown | 413,565 bytes |
+| Canonical SHA-256 | `1572c948a359342e3e739d940f4e098d88c31de3ae50f279a7519927dd78e360` |
+| Complete rendered article | 450,978 HTML-string characters, present verbatim in `/development/index.html` |
+| Headings and task index | 184 headings; 170 tasks in date groups of 6, 33 and 131 |
+| Local contents destinations | 13, all resolving |
+| Journal image elements | 47, with their referenced local files present in the export |
+| Localized landmark pages | Six landing/case pages, each with one main landmark and one h1 |
+| Static export | 213 files, 22,981,385 bytes |
+
+The count of rendered HTML characters differs intentionally from earlier normalized browser-text measurements. The image-element count includes repeated uses of a file. A file-presence check is not a claim that all 47 images were freshly scrolled into view and decoded in the final browser session.
+
+### Fresh final publication and native input
+
+At `2026-12-01T10:16:49.014Z`, all twelve selected public responses returned HTTP 200 and matched their frozen local files exactly: `/`, the neutral portfolio route, English and Korean landing routes, four localized Sejong/Hetras case routes, `/development/`, and three restored-source journal JPGs. The live journal response is 1,047,298 bytes with SHA-256 `2d1bdf8428e3e1fbf7f718c2382bd5bcf630adb1a16ee8eadda59cbd2fcd9ffc`; it contains the complete rendered canonical article verbatim. Every route's byte count and SHA-256 is retained in the structured record. An immediate first root fetch after activation differed. The Worker deployment readback did not change, a later root/English/journal diagnostic sample matched, and the complete twelve-response check then passed. This chronology is retained without treating the first attempt as successful or proving a particular propagation mechanism.
+
+Cloud Chrome freshly reloaded the final `294e27b4` source. Its inner viewport measured 1363 × 936, document width 1359, and the header transform was `none`. In each edition, native Skip was followed by field clicks at `(286, 218)`, `(702, 341)`, `(1111, 423)` and `(1136, 678)`, then a separate saved capture. The English frame retains both identity lines and A-HumanResource; the Korean frame retains both identity lines and Publisher. English-to-Korean and Korean-to-English navigation both retained `#work`. The final English Work frame was captured at scroll position 816. These checks used the actual page with its ordinary controls and no diagnostic DOM helpers.
+
+| Final-source original capture | Saved surface | Scope |
+| --- | --- | --- |
+| [English identity](evidence/third-portfolio-release-2026-12-01/third-portfolio-release-en-294e27b.jpg) | 1359 × 933 JPEG | Native repeated field input; complete identity and A-HumanResource |
+| [Korean identity](evidence/third-portfolio-release-2026-12-01/third-portfolio-release-ko-294e27b.jpg) | 1359 × 933 JPEG | Native repeated field input; complete Korean identity and Publisher |
+| [English work section](evidence/third-portfolio-release-2026-12-01/third-portfolio-release-work-294e27b.jpg) | 1359 × 933 JPEG | Actual integrated work layout at scroll position 816 |
+
+Each final English/Korean capture was compared with the corresponding complete `72b6d0c` reference in six fixed text regions: wordmark, three navigation labels and both language labels. All twelve regional equality checks passed. The former decorative-arrow region is blank by the final source's design. The original JPEG files and digests are retained in the release evidence. They were captured after the application/journal freeze and belong to the receipt-only publication; the three JPGs in the HTTP export sample above are the distinct restored-source journal images already included in `294e27b4`.
+
+### Version-bound integrated native review
+
+The fresh integration review used source `6b3e30927be807324cadcd4c45e0aad86d2389ac`, version `74ccf6e5-3079-4999-bd60-84a9dbdc1177`, in cloud Chrome at inner dimensions 1363 × 936 and document width 1359. The connected local browser was unavailable. The real portfolio route was reloaded before the following native actions:
+
+- Skip reached the live identity. A four-click field sequence and a separate two-click continuation were each followed by later screenshots retaining both headline lines, including the Partner role. A later resumed state showed A-HumanResource.
+- Pause held the identity transform at `matrix(1, 0, 0, 1, 0, 1.43858)` after further field input. Resume changed the transform and continued the role sequence. The paused frame establishes clock persistence, not a complete reading hold for every role.
+- The project rail's Next control moved its scroll position from 56 to 431 and paused automatic travel.
+- Sejong opened as the actual remote website inside the parent preview. Native Programs navigation reached its catalogue. The explicit parent Close removed both dialog and iframe and returned focus to the originating trigger.
+- English-to-Korean navigation retained `#work` and set the document language to Korean. Further native input retained the Korean identity and Partner role.
+
+These are integrated functional observations, preserved after the final change to only the decorative home wordmark and evidence text. They are not a new narrow-width test of that later source. The earlier main completion review's 360/390-pixel layouts, sticky preview controls, 44-pixel mobile targets, 14-pixel preview instructions and 1024-pixel Hetras comparison remain tied to their recorded Part XI candidates. The earlier Part X 390 × 844 headline review belongs to `8bcc6a2`, not to the final combined whole page.
+
+### Evidence correction: original pixels supersede omission interpretations
+
+The initial Part XII header review interpreted inline views, and later even independently opened images, as omitting particular labels or the arrow. Exact decoded-pixel analysis contradicted those interpretations. The [public capture audit](evidence/third-portfolio-header-capture-audit-2026-12-01.json) records nine original JPEG hashes, 63 fixed RGB-region hashes/counts and ten equality comparisons. A second contributor recomputed every stored value successfully without editing an image.
+
+The SVG-arrow rectangle `[97, 26, 120, 50]` has exactly the same RGB bytes in the opaque-header, layer, opaque-link, restored English, restored Korean and restored Work captures: SHA-256 `07f3f329032329e145da0d2bb6202b2feafb653fc758d67729f2bb9328690df0`. Each contains 66 pixels with a channel greater than 80. Their wordmark regions also match. All three English navigation regions match across the integrated English, opaque-header, restored English and Work captures; the Korean regions match across the integrated Korean, layer, opaque-link, shared-clock and restored Korean captures. The alleged saved-image omissions are therefore not supported. The English integrated Unicode-glyph observation is a separate earlier issue and is not conflated with these SVG comparisons.
+
+The misleading historical filenames remain stable, with corrected captions and an explicit retraction in Part XII. Neither the filenames nor the discarded interpretation is an outstanding current-source defect. The final wordmark arrow removal is a deliberate simplification; it is not claimed to repair an omission disproved by the pixels. No browser, GPU, canvas or capture-system cause is established by this audit.
+
+### Rendering and accessibility boundaries
+
+The live artwork uses two detached glow surfaces, each bounded to 400,000 pixels, with batches of at most eight circles. Narrative layers release after the 13.2-second reveal and can be recreated on replay. Canvas drawing follows the measured cost budget while HTML roles use the shared elapsed clock. The identity is a normal HTML h1 using the existing Motion value for a two-pixel, six-second drift; Pause, reduced motion and offscreen suspension apply. The final source contains no experimental vector font generator, visible canvas headline, cutout, whole-frame buffer or header animation.
+
+The earlier `@napi-rs/canvas` comparisons are explicitly software diagnostics: warm compound-path timing changed from 413.79 to 216.15 ms, and a separate detached-blur comparison from 206.31 to 164.70 ms. The baselines differ; the percentages are not added or converted to browser FPS. Counterintuitive paused browser RAF samples prevent a reliable frame-rate attribution. No physical mobile, Safari, OS-level reduced-motion switching, JavaScript-disabled session, assistive-technology session, text-zoom certification or device-power result is claimed.
+
+The earlier real iframe review also found that Escape originating inside a cross-origin project does not reliably reach the parent. Explicit Close was verified and restores focus; Escape from a parent control worked in the recorded case. This is not described as universal Escape propagation through embedded sites. The final twelve-response HTTP check verifies its selected responses, not every exported asset or every hydrated reader-index interaction. No outstanding post-SVG header-omission finding is carried forward from the disproved image interpretations.
+
 ## Suwon interaction stop checkpoint — 1 December 2026
+
+*Historical Part IX checkpoint, superseded by the resumed implementation, main integration and version-bound results above. The statements below describe the stop-time source rather than the current publication.*
 
 **Status: draft, not visually accepted.** The owner requested an end to development and deployment. The retained single-canvas application candidate previously passed lint, TypeScript, 12 hero tests and the production build. Earlier task runs also passed five journal tests and six presentation/static-segment tests. The final stop entry and receipt edits were not rebuilt or deployed, and those earlier journal checks are not claimed as fresh checks of this closing text.
 

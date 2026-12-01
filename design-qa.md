@@ -1,5 +1,7 @@
 # Third Portfolio AI-native hero — design QA
 
+**Reading this report:** the original hero comparison, Suwon follow-up and stop checkpoint are preserved below as historical reviews. The [integrated portfolio review](#integrated-portfolio-review) records the current source, corrected screenshot interpretation and precise limits; an older “passed” or “not accepted” label applies to its own checkpoint.
+
 Date: 1 December 2026 (Asia/Seoul)
 
 ## Findings
@@ -215,3 +217,66 @@ OS-level reduced-motion switching, a JavaScript-disabled browser, physical touch
 The owner requested that work stop. Earlier headline acceptance above is superseded by later live recurrence. Structural separation, an alpha-enabled context, measured canvas scheduling and canvas-owned headline ink did not establish sustained visual acceptance at the primary desktop viewport. The final buffer experiment failed TypeScript and was reversed before this checkpoint; it was not deployed. The retained application candidate previously passed lint, typecheck, twelve hero tests and production build, but its intermittent missing-headline capture remains unresolved.
 
 Current review status is **draft / not accepted**. Earlier narrow screenshots are historical for the final headline architecture; a fresh narrow test could not be completed through the available approved methods. The complete chronology and review-method limits are in Part IX. No further deployment follows the stop instruction.
+
+<a id="integrated-portfolio-review"></a>
+
+## 1 December 2026 — integrated portfolio review and evidence correction
+
+### Current source and publication scope
+
+Source [`294e27b4a76285245831c358bfd221902b638d3b`](https://github.com/hslcrb/iris-theme/commit/294e27b4a76285245831c358bfd221902b638d3b), tree `117bf4a63e9b87b221a41ecc1f0bebdf086d8502`, combines the merged bilingual portfolio with the Suwon hero and shared-clock HTML identity. It is deployed as version `ea6f5f7a-855f-450d-9dde-568196ec2290` through `1388827a-846c-405c-adbb-89bf46611ccd`. The final source passed the desktop native-input, exact-pixel and export checks described below. PR 1 is ready for review, open and unmerged; GitHub confirmed that state at `2026-12-01T10:19:52Z`. The complete source and release scope are in [Deployment](docs/deployment.md), [Verification](docs/verification.md) and the [integrated evidence record](docs/evidence/third-portfolio-integrated-release-2026-12-01.json).
+
+The original English-only comparison remains a record of the earlier brief. The current page is bilingual and project-first: the Suwon identity leads into the integrated project rail, original Sejong and Hetras work, live previews, case narratives, profile and qualifications. English is the default edition and Korean is explicit. Manrope serves Latin text and the scoped Wanted Sans Hangul face serves Korean. The current body is `PortfolioExperience`, preserved from merged main, rather than the alternate unmounted body implementation from the parallel branch.
+
+### Narrative, roles and visible interaction
+
+The authored 13.2-second narrative starts with a small town, restores the fortress and gate, adds cranes, taller buildings and the station, follows the balloon upward and closer, and carries celebration embers into the live dots. The landing communicates place and ambition through scene progression; it does not add a literal boast about the owner's hometown. The field retains pointer deformation and adds changing focus, softened glow, color movement and click ripples. The Suwon scene captures and labeled offline study earlier in this report remain historical evidence of this preserved artwork, not fresh final-source playback recordings.
+
+Role cadence is exactly 1.5 times the previous authored speed: 2,800 ms per role instead of 4,200 ms. The 480 ms handoff uses stable mounted layers and clipped windows with travel proportional to line height, separating incoming and outgoing text. The role captions and clay icons remain real HTML/image content. The final identity is an ordinary semantic h1, with a subtle two-pixel sinusoidal movement over six seconds driven by the existing shared elapsed clock. It honors native Pause, reduced motion and offscreen suspension without a second timer. The unsuccessful SVG/font-generator, cutout, canvas-headline and whole-frame-buffer experiments are absent from the active implementation.
+
+The last application adjustment removes the unnecessary northeast ornament from the iris home wordmark and its unused wrapper styles. The home link, localized accessible label, Deep-mode marker, sticky header grid and all navigation destinations remain. The header is static and opaque; discarded transform hints, per-link paint backgrounds and header animation were not retained. Arrow removal is an intentional visual simplification, not a claimed repair for a post-SVG omission.
+
+### Correcting the saved-image interpretation
+
+The initial header review produced inconsistent interpretations of small text and arrow visibility, including after reviewers opened saved JPEGs separately. It would be inaccurate to preserve those impressions as established defects. The subsequent [capture audit](docs/evidence/third-portfolio-header-capture-audit-2026-12-01.json) decoded the original files to RGB and compared exact pixels in fixed header regions. The second reviewer independently verified all nine file digests, all 63 region digests and bright-pixel counts, and all ten recorded equality comparisons. No evidence image was edited, replaced or regenerated.
+
+| Source-bound saved evidence | Corrected finding |
+| --- | --- |
+| `6b3e309` English and Korean integrated captures | The locale-specific navigation regions match the later complete references exactly. The original English Unicode arrow/glyph observation remains separate from later SVG evidence. |
+| `6cd0158` opaque-header capture, despite its `failure` filename | Wordmark, SVG arrow and navigation match complete references. The earlier omission caption was unsupported. |
+| `732f732` layer trial | The allegedly missing wordmark, arrow and Korean navigation have the same decoded pixels as complete references. No saved omission is established. |
+| `d06fc51` opaque-link trial | The arrow, wordmark and Korean navigation likewise match. Both broad text-omission and arrow-only interpretations are withdrawn for this image. |
+| `7285beb` shared-clock header frame | A complete saved frame with matching Korean navigation. It does not prove what appeared in an unsaved earlier frame. |
+| `72b6d0c` restored English, Korean and Work captures | Header regions match the complete references, including the SVG arrow. Contradictory EN-versus-KO arrow readings are withdrawn. |
+
+For the six post-SVG reference/trial/restored files used in the arrow equality group, the rectangle `[97, 26, 120, 50]` has identical decoded bytes and 66 pixels with at least one channel above 80. Matching wordmark and navigation regions corroborate the correction. This is stronger than relying on normal DOM styles or a filename. It does not identify why the visual readings differed, prove a browser-engine cause or certify every frame of an animation. The full trial chronology and corrected captions remain in Part XII.
+
+### Integrated browser interaction and responsive scope
+
+Fresh cloud Chrome inspection on integrated source `6b3e309` measured inner dimensions 1363 × 936 and document width 1359. Native Skip, two separate field-input sequences and later captures retained the identity, including Partner and A-HumanResource. Pause held the measured identity transform after further input; Resume advanced it. The project rail's Next control moved from scroll position 56 to 431 and paused autoplay. Sejong's actual remote Programs navigation worked inside the preview, and explicit Close removed the dialog/iframe and returned focus to the trigger. English-to-Korean navigation retained `#work`, changed the document language and preserved the Korean identity after input.
+
+At restored source `72b6d0c`, the Work rail's Pause control changed to Play; the saved Work, English and Korean captures preserve the complete header pixels established by the audit. These source-bound observations are useful functional evidence. They are not relabelled as final-source responsive coverage. The main completion branch's earlier 360/390-pixel and 1024-pixel preview checks remain in Part XI, and the Part X 390 × 844 headline check remains tied to `8bcc6a2`. No new supported narrow viewport was available in the integrated cloud session.
+
+Some earlier files with `.png` names contain JPEG-encoded browser bytes. Their published names and bytes remain stable, they decode, and their actual format is recorded rather than silently renamed. New captures use honest `.jpg` suffixes. The raw saved surface may be slightly smaller than the measured inner viewport because of browser UI/scrollbar cropping; image size and CSS viewport are not treated as interchangeable.
+
+### Fresh final-source review
+
+The final review reloaded `294e27b4` in cloud Chrome at inner dimensions 1363 × 936, document width 1359. The header was static with transform `none`. English and Korean each received native Skip and the four field clicks at `(286, 218)`, `(702, 341)`, `(1111, 423)` and `(1136, 678)`. Later separate captures retained the full identity with A-HumanResource in English and Publisher in Korean. Switching editions in both directions preserved `#work`. A further English Work capture records the integrated rail/body at scroll position 816.
+
+![Final English identity after native field input, with the simplified iris wordmark](docs/evidence/third-portfolio-release-2026-12-01/third-portfolio-release-en-294e27b.jpg)
+
+![Final Korean identity after native field input](docs/evidence/third-portfolio-release-2026-12-01/third-portfolio-release-ko-294e27b.jpg)
+
+![Final integrated English work section](docs/evidence/third-portfolio-release-2026-12-01/third-portfolio-release-work-294e27b.jpg)
+
+All three images preserve their original JPEG bytes at 1359 × 933. The six text regions in each final locale frame match its complete pre-simplification reference exactly: wordmark, three navigation labels and both language labels. The absent decorative arrow is the authored final design. These original-file comparisons support header completeness without repeating the inconsistent omission readings described above. No diagnostic page or altered heading styling was used for this final review. The images were captured after the frozen export and are published with the receipts rather than inserted into the already frozen canonical journal.
+
+### Source checks and remaining limits
+
+Full ESLint and all 27 model/locale/presentation/journal tests passed for the final application. After the final evidence-prose correction, the five journal tests and fifteen-route production build, including TypeScript, passed again. The full 450,978-character rendered canonical article, 184 headings, 170 indexed tasks, thirteen local contents destinations and 47 image elements are present in the frozen export. These verification results support source and publication integrity without replacing native input or image evidence.
+
+The final public check at `2026-12-01T10:16:49.014Z` returned twelve HTTP 200 responses with exact frozen-export bytes, including the complete canonical reader. An immediate root response after activation had differed; that initial observation remains in the verification chronology. The later successful sample comprises nine HTML routes and three restored-source journal JPGs, not every asset in the 213-file export and not the three post-freeze review images above.
+
+The software canvas measurements reported earlier retain their original scope. Neither their timing reductions nor the browser's unreliable paused RAF baseline establish a device FPS result. The two glow surfaces each have their own 400,000-pixel cap; the total is not misreported as a single 400,000-pixel budget. Stills do not establish uninterrupted animation at every instant. No physical touch device, Safari, OS-level reduced-motion toggle, JavaScript-disabled session, screen-reader session or text-zoom pass is claimed. Cross-origin iframe Escape propagation is limited; the tested explicit parent Close is the reliable recorded exit path.
+
+**Current result: accepted within the recorded desktop interaction, exact-pixel and export-verification scope.** The unsupported post-SVG header-omission finding is withdrawn, the final native checks passed and the selected public files match the frozen source. PR 1 is ready for review and unmerged. The historical responsive checks remain source-bound; this result is not a new whole-page mobile, cross-browser, assistive-technology or performance certification.
