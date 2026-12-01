@@ -1,36 +1,82 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight, Pause, Play, RotateCcw } from "lucide-react";
-import { memo, useEffect, useRef, useState, type RefObject } from "react";
+import { ArrowDown, ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
+import { memo, useEffect, useRef, useState } from "react";
 import { drawHeroScene, type HeroPointer } from "./hero-scene";
-import { drawHeroHeadline, measureHeroHeadline, type HeroHeadlineLayout } from "./hero-headline";
 import {
     advanceHeroTime, chooseHeroCanvasPaint, finishHeroCanvasPaint, heroFrame, HERO_ROLES, INTRO_DURATION, ROLE_START,
     type HeroCanvasSchedule, type HeroFrame,
 } from "./hero-timeline";
+import type { PortfolioLocale } from "./locale";
 import styles from "./AiNativeHero.module.css";
 
-const phaseLabels = {
-    build: "Every possibility begins somewhere.",
-    restore: "The past finds a future.",
-    connect: "A city builds what comes next.",
-    ascend: "A different point of view.",
-    celebrate: "Possibility, in every direction.",
-    reveal: "And then, a new perspective.",
-    live: "Move a little. Leave a ripple.",
-};
+const heroCopy = {
+    en: {
+        pretitle: "A new-generation",
+        title: "AI native",
+        identity: "Hose Rhee — a new-generation AI native",
+        skipLink: "Skip to introduction",
+        skip: "Skip intro",
+        replay: "Replay intro",
+        pause: "Pause",
+        resume: "Resume",
+        pauseLabel: "Pause animation",
+        resumeLabel: "Resume animation",
+        controls: "Introduction animation",
+        work: "Explore selected work",
+        phases: {
+            build: "A small town, before the skyline",
+            restore: "Restoring Hwaseong",
+            connect: "Building Suwon Station",
+            ascend: "Following Flying Suwon",
+            celebrate: "A city in celebration",
+            reveal: "A field of possibility",
+            live: "",
+        },
+        roles: {
+            publisher: { text: "Publisher", description: "Ideas, made visible" },
+            developer: { text: "Developer", description: "Systems, built with intention" },
+            partner: { text: "(your) Partner", description: "Better things, made together" },
+            talent: { text: "A-HumanResource", description: "Human at heart. AI at hand" },
+        },
+    },
+    ko: {
+        pretitle: "새로운 세대의",
+        title: "AI 네이티브",
+        identity: "호세 — 새로운 세대의 AI 네이티브",
+        skipLink: "소개로 건너뛰기",
+        skip: "인트로 건너뛰기",
+        replay: "인트로 다시 보기",
+        pause: "일시정지",
+        resume: "계속 재생",
+        pauseLabel: "애니메이션 일시정지",
+        resumeLabel: "애니메이션 계속 재생",
+        controls: "소개 애니메이션",
+        work: "대표 프로젝트 보기",
+        phases: {
+            build: "도시가 자라기 전, 작은 마을",
+            restore: "수원화성을 다시 잇다",
+            connect: "수원역과 새로운 도시",
+            ascend: "플라잉수원을 따라 위로",
+            celebrate: "도시를 밝히는 축제",
+            reveal: "가능성이 펼쳐지는 순간",
+            live: "",
+        },
+        roles: {
+            publisher: { text: "퍼블리셔", description: "아이디어를 읽히는 화면으로" },
+            developer: { text: "개발자", description: "의도를 담아 작동하는 시스템으로" },
+            partner: { text: "함께하는 파트너", description: "함께 생각하고 더 나은 결과로" },
+            talent: { text: "AI와 일하는 인재", description: "중심에는 사람, 손에는 AI" },
+        },
+    },
+} as const;
 
-const phaseIndexes = {
-    build: "01 / ORIGIN",
-    restore: "02 / RESTORE",
-    connect: "03 / BUILD",
-    ascend: "04 / ASCEND",
-    celebrate: "05 / IMAGINE",
-    reveal: "06 / BECOME",
-    live: "",
-};
+function typedTranslation(source: string, fullSource: string, translated: string) {
+    const characters = Array.from(translated);
+    const progress = Math.min(1, source.length / fullSource.length);
+    return characters.slice(0, Math.ceil(progress * characters.length)).join("");
+}
 
 function sameUiFrame(previous: HeroFrame, next: HeroFrame) {
     return previous.phase === next.phase && previous.progress === next.progress
@@ -44,33 +90,44 @@ function sameUiFrame(previous: HeroFrame, next: HeroFrame) {
         });
 }
 
-// Static semantic identity and no-canvas fallback; these spans also define the ink geometry.
-const HeroHeadline = memo(function HeroHeadline({ pretitleRef, titleRef }: {
-    pretitleRef: RefObject<HTMLSpanElement | null>;
-    titleRef: RefObject<HTMLSpanElement | null>;
+// Completed headline props stop changing when only the decorative scene or roles advance.
+const HeroHeadline = memo(function HeroHeadline({ locale, pretitle, title, opacity }: {
+    locale: PortfolioLocale;
+    pretitle: string;
+    title: string;
+    opacity: number;
 }) {
+    const copy = heroCopy[locale];
+    const complete = pretitle === "A new-generation" && title === "AI native." && opacity === 1;
     return (
-        <h1 id="hero-introduction" className={styles.headline} tabIndex={-1}>
-            <span className={styles["sr-only"]}>Hose Rhee. A new-generation AI native. Publisher, Developer, your Partner, A-HumanResource.</span>
-            <span ref={pretitleRef} className={styles["pretitle-line"]} aria-hidden="true">A new-generation</span>
-            <span ref={titleRef} className={styles["title-line"]} aria-hidden="true">AI native.</span>
+        <h1
+            id="hero-introduction"
+            className={styles.headline}
+            tabIndex={-1}
+            style={complete ? undefined : { opacity, transform: `translateY(${(1 - opacity) * 24}px)` }}
+        >
+            <span className={styles["sr-only"]}>{copy.identity}</span>
+            <span className={styles["pretitle-line"]} aria-hidden="true">
+                {complete ? copy.pretitle : typedTranslation(pretitle, "A new-generation", copy.pretitle)}
+            </span>
+            <span className={styles["title-line"]} aria-hidden="true">
+                {complete ? copy.title : typedTranslation(title, "AI native.", copy.title)}
+            </span>
         </h1>
     );
 });
 
-export default function AiNativeHero() {
+export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLocale }) {
+    const copy = heroCopy[locale];
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const stageRef = useRef<HTMLElement>(null);
-    const centerRef = useRef<HTMLDivElement>(null);
-    const pretitleRef = useRef<HTMLSpanElement>(null);
-    const titleRef = useRef<HTMLSpanElement>(null);
+    const stageRef = useRef<HTMLDivElement>(null);
     const playback = useRef({ elapsed: 0, paused: false, reduced: false, refresh: () => {} });
     const pointer = useRef<HeroPointer>({ x: 0, y: 0, active: false });
     const [frame, setFrame] = useState(() => heroFrame(0, true));
     const [initialized, setInitialized] = useState(false);
     const [paused, setPaused] = useState(false);
     const [reduced, setReduced] = useState(false);
-    const [canvasHeadline, setCanvasHeadline] = useState(false);
+    const [inView, setInView] = useState(true);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -89,12 +146,12 @@ export default function AiNativeHero() {
         let canvasSchedule: HeroCanvasSchedule = { lastPaint: 0, readyAt: 0, yieldFrame: false };
         let disposed = false;
         let lastUiFrame = heroFrame(0, true);
-        let headlineLayout: HeroHeadlineLayout | null = null;
-        let lastCanvasHeadline = false;
+        const initialBounds = stage.getBoundingClientRect();
+        let stageVisible = initialBounds.bottom > 0 && initialBounds.top < window.innerHeight;
         let touch: { id: number; x: number; y: number; started: number } | null = null;
 
         function paint(now: number, force = false) {
-            if (disposed || !context) return;
+            if (disposed || !context || document.hidden || !stageVisible) return;
             if (lastTime !== null) {
                 state.elapsed = advanceHeroTime(state.elapsed, now - lastTime, state.paused || state.reduced);
             }
@@ -111,17 +168,12 @@ export default function AiNativeHero() {
             if (turn.paint) {
                 const startedAt = performance.now();
                 drawHeroScene(context, width, height, state.elapsed, pointer.current, state.reduced);
-                const headlinePainted = drawHeroHeadline(context, headlineLayout, nextFrame);
-                if (headlinePainted !== lastCanvasHeadline) {
-                    setCanvasHeadline(headlinePainted);
-                    lastCanvasHeadline = headlinePainted;
-                }
                 canvasSchedule = finishHeroCanvasPaint(now, startedAt, performance.now(), interval);
             }
         }
 
         function tick(now: number) {
-            if (disposed || document.hidden || state.paused || state.reduced) return;
+            if (disposed || document.hidden || !stageVisible || state.paused || state.reduced) return;
             paint(now);
             animation = requestAnimationFrame(tick);
         }
@@ -129,7 +181,7 @@ export default function AiNativeHero() {
         function refresh() {
             cancelAnimationFrame(animation);
             lastTime = null;
-            if (disposed || document.hidden) return;
+            if (disposed || document.hidden || !stageVisible) return;
             paint(performance.now(), true);
             if (!state.paused && !state.reduced) animation = requestAnimationFrame(tick);
         }
@@ -143,11 +195,6 @@ export default function AiNativeHero() {
             canvas.width = Math.round(width * ratio);
             canvas.height = Math.round(height * ratio);
             context.setTransform(ratio, 0, 0, ratio, 0, 0);
-            const center = centerRef.current;
-            const pretitle = pretitleRef.current;
-            const title = titleRef.current;
-            headlineLayout = center && pretitle && title
-                ? measureHeroHeadline(context, stage, center, pretitle, title) : null;
             refresh();
         }
 
@@ -165,6 +212,20 @@ export default function AiNativeHero() {
             lastTime = null;
             touch = null;
             if (!document.hidden) refresh();
+        }
+
+        function intersectionChanged(entries: IntersectionObserverEntry[]) {
+            const entry = entries.find(item => item.target === stage);
+            if (!entry) return;
+            const visible = entry.isIntersecting && entry.intersectionRect.height > 0;
+            if (visible === stageVisible) return;
+            stageVisible = visible;
+            setInView(visible);
+            cancelAnimationFrame(animation);
+            lastTime = null;
+            touch = null;
+            if (!visible) pointer.current.active = false;
+            else refresh();
         }
 
         function pointerMoved(event: PointerEvent) {
@@ -214,6 +275,8 @@ export default function AiNativeHero() {
         state.refresh = refresh;
         const observer = new ResizeObserver(resize);
         observer.observe(stage);
+        const intersection = new IntersectionObserver(intersectionChanged, { threshold: 0 });
+        intersection.observe(stage);
         motion.addEventListener("change", preferenceChanged);
         document.addEventListener("visibilitychange", visibilityChanged);
         stage.addEventListener("pointermove", pointerMoved, { passive: true });
@@ -224,10 +287,8 @@ export default function AiNativeHero() {
         const initialFrame = requestAnimationFrame(() => {
             setInitialized(true);
             setReduced(state.reduced);
+            setInView(stageVisible);
             resize();
-        });
-        void document.fonts.ready.then(() => {
-            if (!disposed) resize();
         });
 
         return () => {
@@ -235,6 +296,7 @@ export default function AiNativeHero() {
             cancelAnimationFrame(animation);
             cancelAnimationFrame(initialFrame);
             observer.disconnect();
+            intersection.disconnect();
             motion.removeEventListener("change", preferenceChanged);
             document.removeEventListener("visibilitychange", visibilityChanged);
             stage.removeEventListener("pointermove", pointerMoved);
@@ -270,33 +332,26 @@ export default function AiNativeHero() {
     const intro = initialized && frame.phase !== "live";
 
     return (
-        <main className={styles.hero} lang="en" data-phase={frame.phase} data-paused={paused} data-reduced={reduced}>
-            <a className={styles["skip-link"]} href="#hero-introduction" onClick={skipIntro}>Skip to introduction</a>
-            <header className={styles.header}>
-                <Link className={styles.wordmark} href="/" aria-label="IRIS home" data-deep-mode-trigger="logo">
-                    iris<span className={styles["wordmark-dot"]}>.</span>
-                </Link>
-                <span className={styles["edition-label"]}>Hose Rhee <span>/</span> Portfolio 03</span>
-                <nav className={styles.navigation} aria-label="Portfolio navigation">
-                    <Link href="/development/" className={styles["journal-link"]}>The process</Link>
-                    <a href="https://www.rheehose.com/" className={styles["contact-link"]}>
-                        Let’s connect <ArrowUpRight size={16} aria-hidden="true" />
-                    </a>
-                </nav>
-            </header>
-
-            <section ref={stageRef} className={`${styles.stage}${canvasHeadline ? ` ${styles["canvas-headline"]}` : ""}`} aria-labelledby="hero-introduction">
+        <section
+            id="introduction"
+            className={styles.hero}
+            lang={locale}
+            aria-labelledby="hero-introduction"
+            data-phase={frame.phase}
+            data-paused={paused}
+            data-reduced={reduced}
+            data-in-view={inView}
+        >
+            <a className={styles["skip-link"]} href="#hero-introduction" onClick={skipIntro}>{copy.skipLink}</a>
+            <div ref={stageRef} className={styles.stage}>
                 <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
 
-                <div className={styles["intro-caption"]} aria-hidden="true" style={{ opacity: intro && frame.phase !== "reveal" ? 1 : 0 }}>
-                    <span className={styles["intro-index"]}>{phaseIndexes[frame.phase]}</span>
-                    <span>{phaseLabels[frame.phase]}</span>
-                </div>
+                {intro && frame.phase !== "reveal" && (
+                    <p className={styles["intro-caption"]} aria-hidden="true">{copy.phases[frame.phase]}</p>
+                )}
 
-                <div ref={centerRef} className={styles.center} style={frame.headline < 1
-                    ? { opacity: frame.headline, transform: `translateY(${(1 - frame.headline) * 24}px)` }
-                    : undefined}>
-                    <HeroHeadline pretitleRef={pretitleRef} titleRef={titleRef} />
+                <div className={styles.center}>
+                    <HeroHeadline locale={locale} pretitle={frame.pretitle} title={frame.title} opacity={frame.headline} />
 
                     <div className={styles["role-sequence"]}>
                         <div className={styles["role-window"]} aria-hidden="true">
@@ -308,8 +363,11 @@ export default function AiNativeHero() {
                                     style={{ opacity: layer.opacity, transform: `translateY(${layer.y}%)` }}
                                 >
                                     <span className={styles["role-word"]}>
-                                        <span className={styles["text-reserve"]}>{layer.role.text}</span>
-                                        <span className={styles["typed-role"]}>{layer.text}<span className={styles.caret} style={{ opacity: layer.caretVisible ? 1 : 0 }} /></span>
+                                        <span className={styles["text-reserve"]}>{copy.roles[layer.role.image].text}</span>
+                                        <span className={styles["typed-role"]}>
+                                            {typedTranslation(layer.text, layer.role.text, copy.roles[layer.role.image].text)}
+                                            <span className={styles.caret} style={{ opacity: layer.caretVisible ? 1 : 0 }} />
+                                        </span>
                                     </span>
                                     <Image
                                         className={styles["role-icon"]}
@@ -331,35 +389,34 @@ export default function AiNativeHero() {
                                     className={styles.description}
                                     style={{ opacity: layer.captionOpacity, transform: `translateY(${layer.y}%)` }}
                                 >
-                                    {layer.role.description}
+                                    {copy.roles[layer.role.image].description}
                                 </p>
                             ))}
                         </div>
-                        <p className={styles["sr-only"]}>{HERO_ROLES.map(role => role.description).join(" ")}</p>
-                        <div className={styles["role-indicators"]} aria-hidden="true">
-                            {HERO_ROLES.map((role, index) => <span key={role.image} data-active={frame.roleIndex === index} />)}
-                        </div>
+                        <p className={styles["sr-only"]}>{HERO_ROLES.map(role => `${copy.roles[role.image].text}. ${copy.roles[role.image].description}.`).join(" ")}</p>
                     </div>
                 </div>
 
                 <div className={styles["stage-footer"]}>
-                    <p className={styles.signature}>Independent mind.<br />Infinite possibility.</p>
-                    <span className={styles["interaction-hint"]}>{reduced ? "A world of possibility." : phaseLabels[frame.phase]}</span>
+                    <a className={styles["work-link"]} href="#work" onClick={skipIntro}>
+                        {copy.work}<ArrowDown size={17} aria-hidden="true" />
+                    </a>
                     {initialized && !reduced && (
-                        <div className={styles.controls}>
+                        <div className={styles.controls} role="group" aria-label={copy.controls}>
                             {intro ? (
-                                <button type="button" onClick={skipIntro} className={styles["skip-button"]}>Skip intro <ArrowUpRight size={14} aria-hidden="true" /></button>
+                                <button type="button" onClick={skipIntro}>{copy.skip}<ArrowRight size={15} aria-hidden="true" /></button>
                             ) : (
-                                <button type="button" onClick={replay} aria-label="Replay intro" title="Replay intro"><RotateCcw size={15} aria-hidden="true" /></button>
+                                <button type="button" onClick={replay}><RotateCcw size={15} aria-hidden="true" />{copy.replay}</button>
                             )}
-                            <button type="button" onClick={togglePlayback} aria-label={paused ? "Resume animation" : "Pause animation"} title={paused ? "Resume animation" : "Pause animation"} aria-pressed={paused}>
+                            <button type="button" onClick={togglePlayback} aria-label={paused ? copy.resumeLabel : copy.pauseLabel} aria-pressed={paused}>
                                 {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+                                {paused ? copy.resume : copy.pause}
                             </button>
                         </div>
                     )}
                 </div>
                 <div className={styles["intro-progress"]} aria-hidden="true" style={{ transform: `scaleX(${frame.progress})`, opacity: intro ? 1 : 0 }} />
-            </section>
-        </main>
+            </div>
+        </section>
     );
 }

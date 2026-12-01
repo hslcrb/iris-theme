@@ -18,6 +18,7 @@
         "notes:presentation": "node scripts/export-presentation-notes.mjs"
     },
     "dependencies": {
+        "framer-motion": "14.14.0",
         "fullpage.js": "4.0.41",
         "gsap": "^3.15.1",
         "lucide-react": "^1.83.0",

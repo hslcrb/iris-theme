@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { chooseLocale, type PortfolioLocale } from "./locale";
 
 const storageKey = "iris:third-portfolio:language";
@@ -18,11 +17,19 @@ export function ChooseBrowserLanguage() {
 }
 
 export function LanguageLinks({ locale }: { locale: PortfolioLocale }) {
+    const [fragment, setFragment] = useState("");
+    useEffect(() => {
+        const update = () => setFragment(window.location.hash);
+        update();
+        window.addEventListener("hashchange", update);
+        return () => window.removeEventListener("hashchange", update);
+    }, []);
+
     function remember(next: PortfolioLocale) {
         try { window.localStorage.setItem(storageKey, next); } catch {}
     }
     return <>
-        <Link href="/third-portfolio/en/" hrefLang="en" lang="en" aria-current={locale === "en" ? "page" : undefined} onClick={() => remember("en")}>English</Link>
-        <Link href="/third-portfolio/ko/" hrefLang="ko" lang="ko" aria-current={locale === "ko" ? "page" : undefined} onClick={() => remember("ko")}>한국어</Link>
+        <a href={`/third-portfolio/en/${fragment}`} hrefLang="en" lang="en" aria-label="English" aria-current={locale === "en" ? "page" : undefined} onClick={() => remember("en")}>EN</a>
+        <a href={`/third-portfolio/ko/${fragment}`} hrefLang="ko" lang="ko" aria-current={locale === "ko" ? "page" : undefined} onClick={() => remember("ko")}>한국어</a>
     </>;
 }
