@@ -121,20 +121,11 @@
 .wordmark {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
     justify-self: start;
     font-size: 32px;
     font-weight: 750;
     letter-spacing: -2px;
     line-height: 1;
-}
-
-.wordmark span {
-    display: inline-flex;
-    color: var(--accent);
-    font-size: 23px;
-    font-weight: 400;
-    letter-spacing: 0;
 }
 
 .site-header nav,
@@ -1510,10 +1501,6 @@
 
     .wordmark {
         font-size: 28px;
-    }
-
-    .wordmark span {
-        font-size: 19px;
     }
 
     .site-header nav {
