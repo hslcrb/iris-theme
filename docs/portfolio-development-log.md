@@ -17,6 +17,7 @@ The 1 December additions continue the record through the Third Portfolio replace
 - [Part VII — rebuilding the Third Portfolio as an AI-native hero](#ai-native-third-portfolio)
 - [Part VIII — the complete AI-native hero implementation and release account](#ai-native-hero-complete-account)
 - [Part IX — Suwon, from restoration to a living field](#suwon-narrative-hero)
+- [Part X — completing the employment portfolio in two languages](#employment-portfolio-completion)
 - [Recorded commit sequence](#recorded-commit-sequence)
 
 <a id="original-portal"></a>
@@ -1417,6 +1418,30 @@ Immediately before that instruction, the complete-frame buffer trial had compile
 The most recent public candidate is Worker version `9c751047-118a-45db-9522-cbdc23de782d`, deployment `df7af037-27dc-43d4-b73f-f213c7830328`. The version was created at 15:26:03 Asia/Seoul. Its initial Publisher and first pointer-response captures retained the heading, while the later repeated-input capture did not. This is the live candidate, not a declared resolution. The temporary public review page had already been removed; it is absent from this and subsequent prepared production manifests. No blocked diagnostic upload or private-protocol navigation was retried.
 
 The feature branch remains separate from `main`. The final checkpoint includes this complete chronological record, the new headline helper, the twelve-test scheduling source, an explicit supersession of the earlier acceptance in the structured evidence, and current deployment/verification status. The original dated account and commit ledger remain intact. The stop request also ends the normal release loop: this closing entry is preserved in GitHub, but is not newly built into or deployed to the live reader. Future work must resume from the known visual failure and current source, not from the earlier provisional passing screenshots. The draft PR must remain unmerged until that acceptance boundary is deliberately revisited.
+
+<a id="employment-portfolio-completion"></a>
+
+## Part X — completing the employment portfolio in two languages
+
+### 1 December 2026 — resuming from the actual source and the revoked acceptance
+
+The owner returned with a comprehensive brief to finish the Third Portfolio. The requirement was specific: the 2026 employment-linked projects must lead, the page must remain dark, and real work should be inspectable through moving project cards, purposeful hover interactions, live previews or adapted UI. The owner supplied Framer captures and live tabs, the Sejong analysis deck and wireframe board, a profile photograph, four credential records and two Figma nodes carrying teacher guidance. English remained the default, while this request explicitly added a Korean edition. It also asked for a Hangul-only font choice, clear design reasoning, continual Lemonade improvements and frequent source commits with a PR.
+
+The work began by reading the repository agreement and the canonical development account. Independent source researchers read all 1,453 lines of the preserved journal before inspecting Figma, presentation assets or skill guidance. Remote `main` still pointed to `99aa1670b614722d2617df6442df5e73b87a713f`; the prior worktree retained `9ca117c` on the Suwon feature branch. That distinction mattered: the latest public candidate had a known sustained-headline failure, and its previous acceptance had been revoked. It was not reasonable to call the newest deployed screen a verified starting point.
+
+An isolated `feat/third-portfolio-2026` worktree was created from the preserved checkpoint. This retains the earlier narrative and scene work without changing the stopped session's checkout. The implementation scope is the Third Portfolio and the shared records needed to publish it. The existing root portal, presentation and complete development reader remain part of the application. The proposed composition and implementation sequence are recorded in the [completion design](superpowers/specs/2026-12-01-third-portfolio-completion-design.md) and [implementation plan](superpowers/plans/2026-12-01-third-portfolio-completion.md).
+
+### Reading interaction references and recovering the original project evidence
+
+The connected Chrome browser exposed the exact Framer and Framer Stories tabs supplied by the owner. The reference review inspected the rotating image component, dragged across its displayed artwork, scrolled to the alternating showcase rows and the large story cards, and followed the Perplexity story link into its detail page. The visible reference establishes large visual evidence, restrained surrounding text and a path from overview to explanation. It does not establish a particular implementation library, animation duration or measured performance. Those values must be chosen and tested for this portfolio.
+
+The supplied Toss tab could not be claimed because another browser session already owned it. This is recorded as a tab-ownership limitation, not a site failure. The Framer review succeeded independently. The source Figma connector also rejected reads of the shared design file with an edit-access error; the user had already explained that some files are readable but not editable. Research therefore continued with the available read-only board operations and a browser fallback for teacher text, rather than treating a connector restriction as proof that the underlying source was unavailable.
+
+The asset researcher verified that the requested profile photograph matches the image already retained in the repository by its Git blob digest. The exact Sejong PPTX, companion PDF and original journey/IA SVGs were retrieved into private working research through connector-provided download URLs, with their bytes checked against the source blobs. The presentation is substantial, so reading and selection precede publication. Only relevant evidence belongs on the page; an unrelated board fragment or placeholder program name must not become a current project claim.
+
+The new design combines locally hosted evidence with deliberately activated live previews. This gives visitors an immediate view of the work and a way to operate a real site without loading several external applications on arrival. The first two case studies are Sejong Center and Hetras. Their rationale will be written from the original analysis, design and working page, with direct source links. The four qualifications will preserve the dates, issuers and grades shown by the owner. Additional certificates from earlier conversational memory are outside this supplied evidence set.
+
+This is the first writing checkpoint of the completion task. The source investigation, implementation, checks and release observations continue below as they occur. No completed interface, fixed headline or new deployment is claimed at this checkpoint.
 
 ## Recorded commit sequence
 
