@@ -1511,9 +1511,11 @@
     }
 
     .site-header nav {
+        min-width: 0;
+        flex-wrap: wrap;
         justify-content: center;
-        gap: 18px;
-        font-size: 13px;
+        gap: 0 14px;
+        font-size: 12px;
     }
 
     .site-header nav a:last-child {

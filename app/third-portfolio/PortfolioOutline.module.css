@@ -1,0 +1,180 @@
+.section {
+    width: min(1184px, calc(100% - clamp(40px, 8vw, 144px)));
+    margin-inline: auto;
+    padding-block: clamp(36px, 5.5vw, 72px);
+    border-bottom: 1px solid #29292e;
+    color: #f4f4f6;
+}
+
+.section .heading {
+    margin: 0 0 28px;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 550;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+}
+
+.section .subheading {
+    margin: 0 0 12px;
+    color: #b6b6bf;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 40px;
+    margin: 0;
+}
+
+.facts dt {
+    margin-bottom: 8px;
+    color: #a5a5af;
+    font-size: 13px;
+}
+
+.facts dd {
+    margin: 0;
+    font-size: clamp(17px, 1.8vw, 21px);
+    line-height: 1.5;
+}
+
+.projectGroups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 64px;
+}
+
+.links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.links li {
+    border-top: 1px solid #323238;
+}
+
+.linkRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 100px;
+    padding-block: 19px;
+}
+
+.linkRow > span:first-child {
+    min-width: 0;
+}
+
+.linkName {
+    display: block;
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+.address {
+    display: block;
+    margin-top: 7px;
+    color: #a5a5af;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.arrow {
+    flex: 0 0 auto;
+    color: #c5c5ce;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.presentationLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 50px;
+    max-width: 100%;
+    padding: 14px 20px;
+    border: 1px solid #52525a;
+    border-radius: 4px;
+    background: #101012;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.section .linkHeading {
+    margin-bottom: 0;
+}
+
+.headingLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    min-height: 44px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skills li {
+    padding-block: 6px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.portrait {
+    width: min(100%, 248px);
+    margin: 0;
+}
+
+.portraitImage {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.sourceLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 10px;
+    color: #b6b6bf;
+    font-size: 13px;
+}
+
+.section a:focus-visible {
+    outline: 2px solid #bdc7ff;
+    outline-offset: 5px;
+}
+
+@media (max-width: 640px) {
+    .facts,
+    .projectGroups {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .facts {
+        gap: 20px;
+    }
+
+    .section .heading {
+        margin-bottom: 24px;
+    }
+
+    .section .linkHeading {
+        margin-bottom: 0;
+    }
+}

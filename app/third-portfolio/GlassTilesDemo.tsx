@@ -24,7 +24,7 @@ export default function Demo({ variant = "violet" }: { variant?: string }) {
       endArrival?.();
       endArrival = undefined;
       const target = section.current;
-      const preceding = document.getElementById("work");
+      const preceding = document.getElementById("portfolio-before-glass") ?? document.getElementById("work");
       if (window.location.hash !== "#glass-tiles" || !target || !preceding) return;
 
       let active = true, raf = 0;
@@ -50,7 +50,8 @@ export default function Demo({ variant = "violet" }: { variant?: string }) {
       const schedule = () => {
         if (active && !raf) raf = requestAnimationFrame(align);
       };
-      // The preceding review changes height after hydration measures its scroll track.
+      // The review measures its scroll track after hydration; observe the whole
+      // preceding composition so every earlier section's height is accounted for.
       const observer = new ResizeObserver(schedule);
       observer.observe(preceding);
       window.addEventListener("wheel", stop, { passive: true, capture: true });
