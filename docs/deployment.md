@@ -1,6 +1,27 @@
 # Deployment
 
-## Current release — successful native main-branch deployment
+## Final journal release receipt — verified automatic deployment
+
+**Status: the completed recovery and success account is deployed from main.** This release changed only three Markdown files, so its observed `push_event` verifies that journal-only changes trigger the native production pipeline.
+
+| Release identity | Observed value |
+| --- | --- |
+| Source | [0ef47f87c11d21cee15f5ffb6e6afed3195dceb8](https://github.com/hslcrb/iris-theme/commit/0ef47f87c11d21cee15f5ffb6e6afed3195dceb8) |
+| Tree | `e757c10fe58ae011af33104ef34491ce4d60b143` |
+| Native build | `a422c535-e132-41aa-b82a-7829e1a35945` |
+| Build event | `push_event`, branch `main` |
+| Created | `2026-12-01T19:32:41.894Z` |
+| Completed | `success`, `2026-12-01T19:35:14.111Z` |
+| Verified active version | `1b99b004-0f09-4a4f-a0b0-2e67c70f6546` |
+| Deployment | `f2a2f230-bda3-49ad-ac95-908f59854f6f` |
+| Activated | 2 December 2026, 04:35:09.475228 Asia/Seoul (`2026-12-01T19:35:09.475228Z`) |
+| Traffic | 100% on the stated version |
+
+The deploy log explicitly includes `/development/index.html` among the updated assets and reports forty-eight new uploads with 178 already uploaded. Its reported version matches the independently active deployment. Runtime inspection retains the compatibility date, trailing-slash behavior, static 404, base path and empty bindings. The canonical journal SHA-256 remains `7af325d05b51c7b1415c1ec71cba033e0712cc35ab2e1514be519cb5f1cbe23b`.
+
+The final reader is at https://iristheme.rhee.life/development/#main-automatic-deployment. The earlier ordinary HTTP 403 / 1010 limitation still applies; no new public-byte or visual verification is claimed. This receipt updates only non-rendered release records and leaves the complete journal frozen. Its publication also triggers the all-path native pipeline, so the identities above record the verified journal-release checkpoint rather than a live query of whichever receipt-only version is active later. Earlier deployment checkpoints below retain their original chronology.
+
+## Earlier release — first successful native main-branch deployment
 
 **Status: production activated by an actual GitHub main push; the final success account is locally verified and ready for its own automatic documentation build.** Native Workers Builds completed successfully for [5aec6b7ba6ee7963e3d1afbd900fcd83c5384154](https://github.com/hslcrb/iris-theme/commit/5aec6b7ba6ee7963e3d1afbd900fcd83c5384154), whose tree `5b2aea389862964b77151f6fed9cc31c228556c4` matches the verified local candidate. The detailed account is [Part XVII](portfolio-development-log.md#main-automatic-deployment).
 

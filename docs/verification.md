@@ -1,6 +1,14 @@
 # Verification
 
-## Successful native main release — 2 December 2026
+## Final journal deployment — 2 December 2026
+
+**Status: the complete final account was verified active at 100% through a documentation-only main push.** Source `0ef47f87c11d21cee15f5ffb6e6afed3195dceb8` changed only the canonical journal and its two release receipts. Native build `a422c535-e132-41aa-b82a-7829e1a35945` records `push_event` and completed successfully at `2026-12-01T19:35:14.111Z`. Its exact logged version matches the version and deployment observed at the checkpoint in the [final journal release table](deployment.md).
+
+The upload list explicitly includes the development reader. Forty-eight assets were uploaded and 178 were already present. The journal's frozen SHA-256 remains `7af325d05b51c7b1415c1ec71cba033e0712cc35ab2e1514be519cb5f1cbe23b`, preserving the final local gate below: five journal tests, fifteen routes, complete rendering, 219 headings and fifty-five unique images. Existing runtime behavior is unchanged.
+
+The previously blocked ordinary HTTP surface was not retried, and no new browser or visual result is inferred. These two receipt-only edits do not alter rendered content, so no additional local build is required by the repository's receipt exception. The journal remains frozen; the all-path native trigger still applies to subsequent receipt publication.
+
+## First successful native main release — 2 December 2026
 
 **Status: actual main push, native build and production activation verified.** The successful source is [5aec6b7ba6ee7963e3d1afbd900fcd83c5384154](https://github.com/hslcrb/iris-theme/commit/5aec6b7ba6ee7963e3d1afbd900fcd83c5384154), tree `5b2aea389862964b77151f6fed9cc31c228556c4`. Native build `4b0c6fdc-3e0a-49d8-8ba0-540cc763f279` records `push_event` on `main`, created `2026-12-01T19:26:54.562Z` and completed successfully `2026-12-01T19:28:27.485Z`. Its deploy log reports version `59dd0fb7-79eb-4729-9f23-742bdb1cb4ca`; an independent API read found that version at 100% in deployment `50f17a81-2ce3-4e8f-854e-5d2e76ee551e`, created `2026-12-01T19:28:20.669467Z`.
 
