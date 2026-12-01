@@ -15,6 +15,7 @@
         "test:presentation": "node --test scripts/test-presentation-timeline.mjs scripts/test-static-segments.mjs",
         "test:journal": "node --test scripts/test-development-journal.mjs",
         "test:hero": "node --test scripts/test-ai-native-hero.mjs",
+        "test:portfolio": "node --test scripts/test-portfolio-locale.mjs",
         "notes:presentation": "node scripts/export-presentation-notes.mjs"
     },
     "dependencies": {

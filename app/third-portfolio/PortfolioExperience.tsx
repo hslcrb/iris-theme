@@ -107,6 +107,7 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
                             </Reveal>
 
                             <div className={styles["case-links"]}>
+                                <Link href={`/third-portfolio/${locale}/work/sejong/`}><ArrowRight size={18} aria-hidden="true" />{l("Read the full case study", "전체 프로젝트 상세 보기")}</Link>
                                 <a href={sejongBoard}><Layers3 size={18} aria-hidden="true" />{l("Wireframe & FigJam", "와이어프레임·FigJam")}<ArrowUpRight size={16} aria-hidden="true" /></a>
                                 <a href={sourceDeck} title={l("Access depends on the source repository's permissions", "원본 저장소의 접근 권한이 적용됩니다")}><FileText size={18} aria-hidden="true" />{l("PPTX · source access", "PPTX · 원본 접근 권한 필요")}<ArrowUpRight size={16} aria-hidden="true" /></a>
                                 <a href={sourceDeck.replace(/\.pptx$/, ".pdf")} title={l("Access depends on the source repository's permissions", "원본 저장소의 접근 권한이 적용됩니다")}><FileText size={18} aria-hidden="true" />{l("PDF · source access", "PDF · 원본 접근 권한 필요")}<ArrowUpRight size={16} aria-hidden="true" /></a>
@@ -166,6 +167,7 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
                                 {hetrasDecisions.map(item => <Reveal key={item.title.en} className={styles["decision-item"]}><h3>{textFor(item.title, locale)}</h3><p>{textFor(item.detail, locale)}</p><a href={item.source}>{l("See the evidence", "근거 자료 보기")}<ArrowUpRight size={16} aria-hidden="true" /></a></Reveal>)}
                             </div>
                             <div className={styles["case-links"]}>
+                                <Link href={`/third-portfolio/${locale}/work/hetras/`}><ArrowRight size={18} aria-hidden="true" />{l("Read the full case study", "전체 프로젝트 상세 보기")}</Link>
                                 <a href={hetrasDesign}><Layers3 size={18} aria-hidden="true" />{l("Original Figma design", "Figma 디자인 원본")}<ArrowUpRight size={16} aria-hidden="true" /></a>
                                 <a href="https://first.sangse.rhee.life/project"><FileText size={18} aria-hidden="true" />{l("Project book", "프로젝트 북")}<ArrowUpRight size={16} aria-hidden="true" /></a>
                                 <a href="https://github.com/hslcrb/hifive-himedia-sangse"><GitBranch size={18} aria-hidden="true" />{l("Source code", "소스 코드")}<ArrowUpRight size={16} aria-hidden="true" /></a>

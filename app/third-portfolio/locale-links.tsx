@@ -1,9 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { chooseLocale, type PortfolioLocale } from "./locale";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useSyncExternalStore } from "react";
+import { chooseLocale, portfolioLocaleHref, type PortfolioLocale } from "./locale";
 
 const storageKey = "iris:third-portfolio:language";
+
+function subscribeToHash(onChange: () => void) {
+    window.addEventListener("hashchange", onChange);
+    window.addEventListener("popstate", onChange);
+    return () => {
+        window.removeEventListener("hashchange", onChange);
+        window.removeEventListener("popstate", onChange);
+    };
+}
+
+function getHash() {
+    return window.location.hash;
+}
+
+function getServerHash() {
+    return "";
+}
+
+export function PortfolioDocumentLanguage({ locale }: { locale: PortfolioLocale }) {
+    useEffect(() => {
+        const previous = document.documentElement.lang;
+        document.documentElement.lang = locale;
+        return () => {
+            document.documentElement.lang = previous;
+        };
+    }, [locale]);
+    return null;
+}
 
 export function ChooseBrowserLanguage() {
     useEffect(() => {
@@ -17,19 +47,34 @@ export function ChooseBrowserLanguage() {
 }
 
 export function LanguageLinks({ locale }: { locale: PortfolioLocale }) {
-    const [fragment, setFragment] = useState("");
-    useEffect(() => {
-        const update = () => setFragment(window.location.hash);
-        update();
-        window.addEventListener("hashchange", update);
-        return () => window.removeEventListener("hashchange", update);
-    }, []);
+    const pathname = usePathname();
+    const hash = useSyncExternalStore(subscribeToHash, getHash, getServerHash);
 
     function remember(next: PortfolioLocale) {
         try { window.localStorage.setItem(storageKey, next); } catch {}
     }
-    return <>
-        <a href={`/third-portfolio/en/${fragment}`} hrefLang="en" lang="en" aria-label="English" aria-current={locale === "en" ? "page" : undefined} onClick={() => remember("en")}>EN</a>
-        <a href={`/third-portfolio/ko/${fragment}`} hrefLang="ko" lang="ko" aria-current={locale === "ko" ? "page" : undefined} onClick={() => remember("ko")}>한국어</a>
-    </>;
+
+    return (
+        <>
+            <Link
+                href={portfolioLocaleHref("en", pathname, hash)}
+                hrefLang="en"
+                lang="en"
+                aria-label="English"
+                aria-current={locale === "en" ? "page" : undefined}
+                onClick={() => remember("en")}
+            >
+                EN
+            </Link>
+            <Link
+                href={portfolioLocaleHref("ko", pathname, hash)}
+                hrefLang="ko"
+                lang="ko"
+                aria-current={locale === "ko" ? "page" : undefined}
+                onClick={() => remember("ko")}
+            >
+                한국어
+            </Link>
+        </>
+    );
 }

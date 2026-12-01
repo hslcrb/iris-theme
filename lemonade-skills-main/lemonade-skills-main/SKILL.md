@@ -31,6 +31,7 @@ In commands, `<skill>` is the absolute path to this installed skill directory.
 | Dropdowns, forms, popups, focus, size changes, calendars, state boundaries | [Interaction contracts](references/interaction-edge-cases.md), then the relevant selection or date guide |
 | UI/UX search, branding, tokens, components, logos, banners, slides | [UI knowledge and brand production](references/ui-and-brand.md) |
 | Web motion, SVG, GSAP, Lottie, ASCII, effects, performance, accessibility | [Motion and native interfaces](references/motion-and-native.md) |
+| Portfolios, project galleries, source-backed case studies, interactive previews, mixed-language type | [Project evidence and previews](references/project-evidence.md), then the relevant motion and type guides |
 | Mobile web, Expo, Swift, SwiftUI, GPU shaders | The platform distinctions in [motion and native interfaces](references/motion-and-native.md) |
 | Image-based implementation, image generation, brand boards, selected styles | The original modes in the [capability map](references/capabilities.md) |
 | Finding sources, tools, data and licenses; verifying preservation | [Source library guide](references/source-library.md) |
@@ -155,6 +156,7 @@ Use [learning-loop.md](references/learning-loop.md) for updates. Do not promise 
 | [portfolio-experiences.md](references/portfolio-experiences.md) | Project evidence, live previews, discoverable interactions, motion ownership and portfolio acceptance cases |
 | [code-and-markup.md](references/code-and-markup.md) | Required web code conventions, semantic markup, baseline CSS and standards verification; no visual presets |
 | [interaction-edge-cases.md](references/interaction-edge-cases.md) | Size, state and data contracts; selection/date guides and counterexamples |
+| [project-evidence.md](references/project-evidence.md) | Project order, mixed-source selection, honest previews, qualifications and language-specific font coverage |
 | [critique.md](references/critique.md) · [tells.md](references/tells.md) | Render inspection and review of style intent |
 | [research.md](references/research.md) | Methods and limitations of inherited research |
 
