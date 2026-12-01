@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Monitor, Play, Smartphone, X } from "lucide-react";
 import { featuredProjects, localize, portfolioCopy } from "./portfolio-content";
 import type { PortfolioLocale } from "./locale";
@@ -74,11 +74,6 @@ export function ProjectPreview({
                         <header className={styles.header}>
                             <div className={styles.identity}>
                                 <h2 id={`preview-title-${projectId}`}>{localize(project.title, locale)}</h2>
-                                <p>
-                                    {locale === "en"
-                                        ? "Live project · original interface"
-                                        : "실제 프로젝트 · 원본 인터페이스"}
-                                </p>
                             </div>
                             <div
                                 className={styles.sizes}

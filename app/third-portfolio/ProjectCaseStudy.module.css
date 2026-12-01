@@ -14,6 +14,20 @@
     line-height: 1.6;
 }
 
+:global(html):has(.case-shell) {
+    background: #000;
+    color-scheme: dark;
+    scrollbar-gutter: stable;
+}
+
+:global(body):has(.case-shell) {
+    background: #000;
+}
+
+:global(html):has(.case-shell dialog[open]) {
+    overflow: hidden;
+}
+
 .case-shell :where(h1, h2, h3, p, figure, dl, dd) {
     margin: 0;
 }

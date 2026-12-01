@@ -60,10 +60,11 @@ export function LanguageLinks({ locale }: { locale: PortfolioLocale }) {
                 href={portfolioLocaleHref("en", pathname, hash)}
                 hrefLang="en"
                 lang="en"
+                aria-label="English"
                 aria-current={locale === "en" ? "page" : undefined}
                 onClick={() => remember("en")}
             >
-                English
+                EN
             </Link>
             <Link
                 href={portfolioLocaleHref("ko", pathname, hash)}

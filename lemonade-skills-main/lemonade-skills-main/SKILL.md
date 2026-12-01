@@ -25,6 +25,7 @@ In commands, `<skill>` is the absolute path to this installed skill directory.
 | Request | Read |
 | --- | --- |
 | Web composition, Korean typography, reference images, redesign | The web workflow below and [implementation review](references/implementation-review.md) |
+| Hiring portfolios, explorable project cards, live project previews, moving work indexes | [Interactive portfolios](references/portfolio-experiences.md), then the relevant motion and interaction contracts |
 | Named-site inspiration, including Toss or Sejong Center style | [Named-style translation](references/named-styles.md), then only the matching archive-based profile; preserve the customer's identity and compose original work |
 | Any authored or reviewed web markup, CSS, or JavaScript | Required [code and markup contract](references/code-and-markup.md); code conventions and standards checks without a new visual direction |
 | Dropdowns, forms, popups, focus, size changes, calendars, state boundaries | [Interaction contracts](references/interaction-edge-cases.md), then the relevant selection or date guide |
@@ -105,6 +106,7 @@ Implement menu closed/open/focus states, filter selection/empty states, calendar
 Define the [interaction contract](references/interaction-edge-cases.md) before implementing selection-dependent sizing, native/custom popup UI, positioning, focus and date arithmetic.
 Distinguish stable axes from allowed growth, and active items from committed and submitted values. Separate a calendar's visible month, navigation date and selected date.
 Give buttons real destinations or honest demo behavior. Do not describe a local demo as a completed save, booking or payment.
+For portfolios, connect each project claim to the author's contribution, inspectable evidence and a useful next action. Distinguish a working project, a local demonstration and a screenshot; use [interactive portfolios](references/portfolio-experiences.md) for previews, hover disclosures and reference-led motion.
 Check carousel previous/next controls, current position, keyboard support and autoplay pause. Do not hide essential content behind slide navigation.
 Use motion to aid communication and interaction feedback; preserve content and actions with reduced motion.
 If needed, use `node <skill>/scripts/assets.mjs --help` to find assets in open collections. Generate images only when a suitable tool is available.
@@ -151,6 +153,7 @@ Use [learning-loop.md](references/learning-loop.md) for updates. Do not promise 
 | [layout.md](references/layout.md) · [colour.md](references/colour.md) | Grids, mobile composition and color |
 | [imagery.md](references/imagery.md) · [motion.md](references/motion.md) | Assets, crops, attribution and motion |
 | [implementation-review.md](references/implementation-review.md) | Images, typography, state implementation, browser verification and handoff |
+| [portfolio-experiences.md](references/portfolio-experiences.md) | Project evidence, live previews, discoverable interactions, motion ownership and portfolio acceptance cases |
 | [code-and-markup.md](references/code-and-markup.md) | Required web code conventions, semantic markup, baseline CSS and standards verification; no visual presets |
 | [interaction-edge-cases.md](references/interaction-edge-cases.md) | Size, state and data contracts; selection/date guides and counterexamples |
 | [project-evidence.md](references/project-evidence.md) | Project order, mixed-source selection, honest previews, qualifications and language-specific font coverage |
