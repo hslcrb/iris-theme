@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import {
   GlassTiles,
   type GlassTilesPalette,
@@ -13,8 +15,65 @@ const P: Record<string, GlassTilesPalette> = {
 };
 
 export default function Demo({ variant = "violet" }: { variant?: string }) {
+  const section = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    let endArrival: (() => void) | undefined;
+    const arrive = () => {
+      endArrival?.();
+      endArrival = undefined;
+      const target = section.current;
+      const preceding = document.getElementById("work");
+      if (window.location.hash !== "#glass-tiles" || !target || !preceding) return;
+
+      let active = true, raf = 0;
+      const stop = () => {
+        active = false;
+        cancelAnimationFrame(raf);
+        observer.disconnect();
+        window.removeEventListener("wheel", stop, true);
+        window.removeEventListener("touchstart", stop, true);
+        window.removeEventListener("pointerdown", stop, true);
+        window.removeEventListener("keydown", onKey, true);
+      };
+      const onKey = (event: KeyboardEvent) => {
+        if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) stop();
+      };
+      const align = () => {
+        raf = 0;
+        if (!active) return;
+        if (window.location.hash !== "#glass-tiles") return stop();
+        // The wall fills one viewport; end alignment avoids the shell's top scroll margin.
+        target.scrollIntoView({ block: "end", behavior: "instant" });
+      };
+      const schedule = () => {
+        if (active && !raf) raf = requestAnimationFrame(align);
+      };
+      // The preceding review changes height after hydration measures its scroll track.
+      const observer = new ResizeObserver(schedule);
+      observer.observe(preceding);
+      window.addEventListener("wheel", stop, { passive: true, capture: true });
+      window.addEventListener("touchstart", stop, { passive: true, capture: true });
+      window.addEventListener("pointerdown", stop, { passive: true, capture: true });
+      window.addEventListener("keydown", onKey, true);
+      endArrival = stop;
+      schedule();
+    };
+
+    arrive();
+    window.addEventListener("hashchange", arrive);
+    window.addEventListener("popstate", arrive);
+    return () => {
+      endArrival?.();
+      window.removeEventListener("hashchange", arrive);
+      window.removeEventListener("popstate", arrive);
+    };
+  }, [pathname]);
+
   return (
     <section
+      ref={section}
       id="glass-tiles"
       lang="en"
       aria-labelledby="glass-tiles-title"

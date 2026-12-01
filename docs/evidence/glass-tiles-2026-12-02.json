@@ -1,0 +1,84 @@
+{
+  "taskDate": "2026-12-02",
+  "timezone": "Asia/Seoul",
+  "candidateSource": "e4998a1bf2e69e64bf51be3e3cf2031379e77c6b",
+  "candidateVersion": "46eb6c0f-4368-45af-8f09-f3d22cdb70aa",
+  "candidateDeployment": "c98e9e80-73d1-46cd-b6db-a41bb4c2e83f",
+  "candidateExport": {
+    "paths": 221,
+    "bytes": 24037187
+  },
+  "shaderSha256": {
+    "VERT": "a0dbb0608a659e05e24f1b2cb823b4ce726e84813e01726710e727d54f103db2",
+    "FRAG": "d688033231e6c889d693310d675294747be0d9a8f0de89f1b107793ad05713ed"
+  },
+  "figmaSvgSha256": "2e18bbf5225a80e8b4305c7fad4856ada0dc929e694794184c9ce76b3fe2c19e",
+  "checks": {
+    "lintErrors": 0,
+    "lintWarnings": 2,
+    "newFileLintWarnings": 0,
+    "typecheck": "passed",
+    "tests": 32,
+    "productionBuild": "passed"
+  },
+  "images": [
+    {
+      "path": "docs/images/development/glass-tiles/desktop.jpg",
+      "sha256": "3cc7309ebc2c3c0d73b51c7c2fd8a9071233aaa3640adb2526decc933f75125d",
+      "bytes": 115566,
+      "width": 1532,
+      "height": 740,
+      "source": "e4998a1bf2e69e64bf51be3e3cf2031379e77c6b",
+      "observations": [
+        "{\"buffer\":[1628,788],\"columns\":8,\"host\":{\"height\":742.4000244140625,\"width\":1532,\"y\":-0.375},\"iconRect\":{\"bottom\":103.95000457763672,\"height\":65.13750457763672,\"left\":74.0374984741211,\"right\":117.46249771118164,\"top\":38.8125,\"width\":43.42499923706055,\"x\":74.0374984741211,\"y\":38.8125},\"icons\":32,\"langLinks\":[\"/third-portfolio/en/#glass-tiles\",\"/third-portfolio/ko/#glass-tiles\"],\"logo\":\"/images/third-portfolio/figma.svg#figma-logo\",\"maxCenterError\":{\"x\":0,\"y\":0.3897505726306463},\"overflow\":-4,\"renderer\":\"webgl\",\"rows\":4}"
+      ]
+    },
+    {
+      "path": "docs/images/development/glass-tiles/pointer.jpg",
+      "sha256": "0da5f2824839b7cdabd9771d278a699059ecd1815e9f7342453c4b17859af431",
+      "bytes": 113572,
+      "width": 1532,
+      "height": 740,
+      "source": "e4998a1bf2e69e64bf51be3e3cf2031379e77c6b",
+      "observations": [
+        "[]"
+      ]
+    },
+    {
+      "path": "docs/images/development/glass-tiles/mobile.jpg",
+      "sha256": "71de7b45022cb8b70ee1faa5fd721445e99bfeac5a8b752b2d3a65ea591f01b3",
+      "bytes": 48645,
+      "width": 386,
+      "height": 834,
+      "source": "e4998a1bf2e69e64bf51be3e3cf2031379e77c6b",
+      "observations": [
+        "{\"buffer\":[328,717],\"columns\":4,\"documentWidth\":386,\"heading\":{\"bottom\":820.3500137329102,\"height\":65.2750015258789,\"left\":24,\"right\":320.75,\"top\":755.0750122070312,\"width\":296.75,\"x\":24,\"y\":755.0750122070312},\"host\":{\"height\":844,\"width\":386.3999938964844,\"y\":0.3499999940395355},\"iconRect\":{\"bottom\":40.40000009536743,\"height\":32.8125,\"left\":37.36249923706055,\"right\":59.23749923706055,\"top\":7.587500095367432,\"width\":21.875,\"x\":37.36249923706055,\"y\":7.587500095367432},\"icons\":36,\"maxCenterError\":{\"x\":0.00002288818359375,\"y\":0.1012131775855778},\"overflow\":-4,\"renderer\":\"webgl\",\"rows\":9,\"viewport\":[390,844]}"
+      ]
+    },
+    {
+      "path": "docs/images/development/glass-tiles/landscape.jpg",
+      "sha256": "de0e80db6b7bd63bdd8eb2b6c77e60723422b3ce2689c92effc08754e9c03dbc",
+      "bytes": 51719,
+      "width": 896,
+      "height": 398,
+      "source": "e4998a1bf2e69e64bf51be3e3cf2031379e77c6b",
+      "observations": [
+        "{\"columns\":\"8\",\"glassTop\":18.48750114440918,\"headerPosition\":\"relative\",\"heading\":{\"bottom\":378.4875030517578,\"height\":91.80000305175781,\"left\":40,\"right\":457.3000183105469,\"top\":286.6875,\"width\":417.3000183105469,\"x\":40,\"y\":286.6875},\"overflow\":-4,\"renderer\":\"webgl\",\"rows\":\"4\",\"viewport\":[900,400]}"
+      ]
+    }
+  ],
+  "observedIssue": {
+    "type": "Fragment arrival after preceding review layout calculation",
+    "directDesktopGlassTop": 1546.8250732421875,
+    "mobileLocaleGlassTop": 769.9500122070312,
+    "hashPreserved": true,
+    "status": "Scoped pathname/hash arrival correction implemented; final deployed acceptance pending",
+    "correction": "Observe preceding review height only during requested glass fragment arrival; cancel immediately on native user scrolling intent"
+  },
+  "limits": [
+    "Desktop Chrome with viewport override; no physical mobile/Safari claim",
+    "Reduced-motion and WebGL context recovery reviewed in source, not forced through browser mutation",
+    "No FPS measurement",
+    "Known prior non-browser HTTP403 surface not used as successful verification"
+  ]
+}
