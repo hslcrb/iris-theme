@@ -776,6 +776,7 @@ export function IrisExperience() {
                                 for questions to stay a little longer.
                             </p>
                             <div className="writing-development">
+                                <Link className="text-link development-link" href="/third-portfolio/">Third Portfolio</Link>
                                 <Link className="text-link development-link" href="/development/">
                                     Development journal <ArrowUpRight size={22} aria-hidden="true" />
                                 </Link>

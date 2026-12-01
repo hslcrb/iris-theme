@@ -11,6 +11,7 @@ The original short Portfolio Shows log has been replaced by this continuous acco
 - [Part III — Portfolio Shows, evidence, and deployment](#portfolio-shows)
 - [Part IV — publishing Lemonade and expanding this journal](#lemonade-publication)
 - [Part V — bringing the journal onto the site](#journal-reader)
+- [Part VI — date index and the third portfolio](#date-index-and-third-portfolio)
 - [Recorded commit sequence](#recorded-commit-sequence)
 
 <a id="original-portal"></a>
@@ -440,6 +441,26 @@ The completion sequence now names the existing destinations instead of leaving �
 The rule does not turn an authentication failure into permission to claim completion. If a real blocker occurs, the agent must keep the prepared work, continue independent authorized steps, and distinguish the local, pushed and live states. It must identify the specific action needed from the owner only when that action is necessary. Conversely, the already granted authorization to deploy and push should not trigger another routine permission question. Unrelated work, credentials and private raw research remain outside the published changes.
 
 This instruction update follows its own delivery rule. The existing Next.js block is preserved, and this entry records why the new section exists and how its wording addresses the publication problem. Before the export, all three journal parser tests passed. The documentation checker resolved 56 local references, verified 48 recorded commit references, and confirmed that both evidence images were byte-identical to their retained originals. The whitespace check passed as well. The production build and direct comparison of the updated reader provide the remaining release checks; their observed results and the subsequent production receipt are recorded in the linked verification and deployment documents. The previously verified theme and gesture results remain historical evidence unless a new run is explicitly recorded; no new theme implementation is part of this task.
+
+<a id="date-index-and-third-portfolio"></a>
+
+## Part VI — date index and the third portfolio
+
+### 1 December 2026 — Indexing the complete journal by date and task
+
+The original reader exposed part titles in its sidebar. This was enough to reach one of the large parts, but it still left the reader to scroll through several related tasks to find a specific gesture, bug, or release. Showing every heading by default would exchange that problem for a long block of navigation before the article on narrow screens. The reader now offers one native disclosure per date, followed by a direct link to the recorded commit sequence. Each disclosure has a task count and contains its titles in reading order. Where a heading includes a time or range, that time appears above its task title without changing the fragment address.
+
+The Markdown renderer remains the authority for heading identifiers and body HTML. The index derives its entries from the same heading list; it neither slices nor rewrites the rendered article. Undated follow-on tasks inherit the last explicit date, as in the Portfolio Shows account. The existing part anchors, text, tables, and evidence images remain. The header now offers a Contents link, and each task uses ordinary fragment navigation to its focusable heading. The 44-pixel minimum targets and single-column date list stay usable without a new script or motion.
+
+The two grouping tests first failed because the old renderer returned no task index. The implementation then passed them alongside the source fidelity, image, and fragment checks. An initial dependency install failed because the default npm cache was not writable; using a writable cache allowed the locked dependencies to install. The release evidence and limitations are recorded separately in [Verification](verification.md) and [Deployment](deployment.md).
+
+### 1 December 2026 — Moving the interactive portfolio work into IRIS
+
+The interactive work belongs in the public IRIS repository rather than the separate portfolio site. The IRIS home, presentation, and journal remain intact. The new Third Portfolio reader brings the ASCII timeline, two language editions, and the artwork viewer into a separate static route referenced from the existing portal. The artwork uses only files already published by IRIS: the opening composition, the scent guide, and the usage reference. No portrait, private coursework, credentials, or landing assets from the other site were transferred. The illustrations keep their color against monochrome controls.
+
+The ASCII panel generates printable characters, not a video. Its last frame exists before hydration; the controls then offer start, stop, replay, and three fixed scenes. Reduced-motion visitors can move between stills, while visibility and tab storage prevent automatic playback from repeatedly taking control. The native image dialog supports arrows, zoom, a direct-image fallback, and return of focus on close. English and Korean paths are generated at build time. The Korean edition uses the renamed, locally hosted Pretendard subset with its SIL OFL notice, so there is no cross-origin font request on that route. Explicit language paths win; only the neutral entrance consults the previously selected language and supported browser preferences. Without scripting, both language links, direct image links, and the ASCII fallback remain available.
+
+The first lint pass flagged raw links to Next.js pages. Those links now use the IRIS router; local article fragments and the external artwork reference remain ordinary anchors. Production verification is separate from the verified local build.
 
 ## Recorded commit sequence
 

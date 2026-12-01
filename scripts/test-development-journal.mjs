@@ -40,3 +40,32 @@ test("heading fragments remain unique beside published anchors and unsupported r
     assert.throws(() => renderDevelopmentJournal('<script>alert("test")</script>'));
     assert.throws(() => renderDevelopmentJournal('<a onclick="alert(1)">unsafe</a>'));
 });
+
+test("the task index groups dated and continuing headings without altering article fragments", () => {
+    const markdown = [
+        "## Part I", "### 29 November 2026 — First task", "### Additional work",
+        "## Part II", "### 30 November 2026, 00:13–00:15 — Theme & motion",
+        "### Verification", "## Part III", "### 29 November 2026 — Follow-up",
+    ].join("\n\n");
+    const { headings, taskGroups, html } = renderDevelopmentJournal(markdown);
+    assert.deepEqual(taskGroups.map(({ date, tasks }) => [date, tasks.map(({ title, time }) => [title, time])]), [
+        ["29 November 2026", [["First task", null], ["Additional work", null], ["Follow-up", null]]],
+        ["30 November 2026", [["Theme & motion", "00:13–00:15"], ["Verification", null]]],
+    ]);
+    assert.deepEqual(taskGroups.flatMap(({ tasks }) => tasks.map(({ id }) => id)).sort(),
+        headings.filter(({ depth }) => depth === 3).map(({ id }) => id).sort());
+    for (const { tasks } of taskGroups) {
+        for (const { id } of tasks) assert.ok(html.includes(`id="${id}"`));
+    }
+});
+
+test("the canonical index reaches every task once and leaves the long-form source in the article", () => {
+    const source = readFileSync(new URL("../docs/portfolio-development-log.md", import.meta.url), "utf8");
+    const { headings, taskGroups, html } = renderDevelopmentJournal(source);
+    const allIds = taskGroups.flatMap(({ tasks }) => tasks.map(({ id }) => id));
+    assert.equal(allIds.length, new Set(allIds).size);
+    assert.equal(allIds.length, headings.filter(({ depth }) => depth === 3).length);
+    assert.ok(taskGroups.some(({ date }) => date === "29 November 2026"));
+    assert.ok(taskGroups.some(({ date }) => date === "30 November 2026"));
+    assert.ok(html.includes('id="recorded-commit-sequence"'));
+});

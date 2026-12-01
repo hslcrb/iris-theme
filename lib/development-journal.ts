@@ -30,6 +30,27 @@ export function journalDestination(href: string, image = false) {
     return `${repositoryBase}${resolved.pathname}${resolved.search}${resolved.hash}`;
 }
 
+type JournalTask = { id: string; title: string; time: string | null };
+type JournalTaskGroup = { date: string | null; tasks: JournalTask[] };
+
+const taskDatePattern = /^(\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4})(?:, ([^—]+?))? — (.+)$/;
+
+function groupJournalTasks(headings: JournalHeading[]) {
+    const groups = new Map<string | null, JournalTaskGroup>();
+    let currentDate: string | null = null;
+
+    for (const heading of headings) {
+        if (heading.depth !== 3) continue;
+        const dated = taskDatePattern.exec(heading.text);
+        if (dated) currentDate = dated[1];
+        const group = groups.get(currentDate) ?? { date: currentDate, tasks: [] };
+        group.tasks.push({ id: heading.id, title: dated?.[3] ?? heading.text, time: dated?.[2]?.trim() ?? null });
+        groups.set(currentDate, group);
+    }
+
+    return [...groups.values()];
+}
+
 export function renderDevelopmentJournal(markdown: string) {
     const headings: JournalHeading[] = [];
     const ids = new Set([...markdown.matchAll(/<a id="([a-z0-9-]+)"><\/a>/g)].map((match) => match[1]));
@@ -72,7 +93,7 @@ export function renderDevelopmentJournal(markdown: string) {
     });
 
     const html = marked.parse(markdown, { async: false });
-    return { html, headings };
+    return { html, headings, taskGroups: groupJournalTasks(headings) };
 }
 
 export function getDevelopmentJournal() {
