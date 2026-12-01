@@ -1,0 +1,346 @@
+{
+  "record_kind": "retrospective evidence inventory for the completed hero release",
+  "prepared_date_kst": "2026-12-01",
+  "application_commit": "0c40a472a7bfb303fddf92dca9b4a526cc47b234",
+  "application_tree": "6363f02108fb708db83673d6fd351f93326c0e25",
+  "receipt_commit": "1bcd078ff3ab00130904b1bbb6c5342c2e2e3ca2",
+  "release": {
+    "version": "66ebd166-5bd7-4edd-b679-d8bcd11886ae",
+    "deployment": "ef7daf0a-d466-4300-933c-d88c69ef62c5",
+    "created_on": "2026-12-01T02:58:15.866571Z",
+    "traffic_percentage": 100,
+    "export_files": 122,
+    "export_bytes": 8504041
+  },
+  "historical_automated_checks": {
+    "hero_tests": 4,
+    "journal_tests": 5,
+    "presentation_and_static_tests": 6,
+    "lint": "passed",
+    "typecheck": "passed",
+    "build": "passed"
+  },
+  "failed_http_refetch": {
+    "attempted_export_paths": 122,
+    "status_counts": {
+      "403": 121,
+      "200": 1
+    },
+    "byte_matches": 0,
+    "403_body_observed": "error code: 1010\n",
+    "403_body_sha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+    "robots_txt": {
+      "path": "/robots.txt",
+      "url": "https://iristheme.rhee.life/robots.txt",
+      "status": 200,
+      "bytes": 2676,
+      "match": false,
+      "type": "text/plain; charset=utf-8",
+      "expected": "de355d922618a9f93049f9328d69ecbd9206d3bda846ac45c2bb3c2fce5d5178",
+      "actual": "3073d1e371afb3271c7666148766fedc5145f7d8440f7114062db79b7bd58add"
+    },
+    "negative_routes": [
+      {
+        "path": "/__hero-responsive-qa.html",
+        "status": 403
+      },
+      {
+        "path": "/__iris-release-missing-20261201/",
+        "status": 403
+      }
+    ],
+    "browser_helper_404_is_separate_evidence": true
+  },
+  "figures": [
+    {
+      "path": "docs/images/development/ai-native-hero-city.jpg",
+      "pixels": [
+        1916,
+        917
+      ],
+      "bytes": 260015,
+      "sha256": "0a02ed4e2e2daaa68c8e13e089e2b72829345de4291d49aa14053b4c20d116e8",
+      "format": "JPEG",
+      "kind": "browser-screenshot"
+    },
+    {
+      "path": "docs/images/development/ai-native-hero-comparison.jpg",
+      "pixels": [
+        2048,
+        703
+      ],
+      "bytes": 797658,
+      "sha256": "fe2b6c88c33709c120fb390cd19d9dcb2df07cee3e330da39a0c76af75abe8cc",
+      "format": "JPEG",
+      "kind": "paired-design-comparison"
+    },
+    {
+      "path": "docs/images/development/ai-native-hero-desktop.jpg",
+      "pixels": [
+        1916,
+        917
+      ],
+      "bytes": 503184,
+      "sha256": "eed36a80fda60878eac361f8ca72dc3e924d73aa21afad43691cb03427706358",
+      "format": "JPEG",
+      "kind": "browser-screenshot"
+    },
+    {
+      "path": "docs/images/development/ai-native-hero-mobile.jpg",
+      "pixels": [
+        390,
+        844
+      ],
+      "bytes": 110034,
+      "sha256": "9fd79ad5f02a5d3c3bbda6a88d3ab74364d69b1b77b3c8322300a788652d36d7",
+      "format": "JPEG",
+      "kind": "browser-screenshot"
+    },
+    {
+      "path": "docs/images/development/ai-native-hero-narrow.jpg",
+      "pixels": [
+        320,
+        740
+      ],
+      "bytes": 79398,
+      "sha256": "c4fb80bbf1d27334f12e49c67dfa0754be23c8b34236aa9d6a389816afaaf3b9",
+      "format": "JPEG",
+      "kind": "browser-screenshot"
+    },
+    {
+      "path": "docs/images/development/ai-native-hero-partner.jpg",
+      "pixels": [
+        1916,
+        917
+      ],
+      "bytes": 505661,
+      "sha256": "4246f7a425c1dc722a04f50f0ba8e891a3419eab6108ee84a3148e9603a6c7ce",
+      "format": "JPEG",
+      "kind": "browser-screenshot"
+    },
+    {
+      "path": "docs/images/development/ai-native-hero-reference-size.jpg",
+      "pixels": [
+        1024,
+        663
+      ],
+      "bytes": 200502,
+      "sha256": "69f5056018e1f2714a5d7393061d4ef76596f3ee9ec6b0840856426904a47bf4",
+      "format": "JPEG",
+      "kind": "browser-screenshot"
+    },
+    {
+      "path": "docs/images/development/ai-native-hero-tablet.jpg",
+      "pixels": [
+        768,
+        1024
+      ],
+      "bytes": 266071,
+      "sha256": "13828339044ea0e6fad313207267acc63638ed641afe017d0026131d798746b4",
+      "format": "JPEG",
+      "kind": "browser-screenshot"
+    },
+    {
+      "path": "docs/images/development/ai-native-hero-talent.jpg",
+      "pixels": [
+        1916,
+        917
+      ],
+      "bytes": 506344,
+      "sha256": "01c40df7d4bef0034e33419cbaccf978ec1110ec4c7582dc0ed3adfe3a7a952f",
+      "format": "JPEG",
+      "kind": "browser-screenshot"
+    },
+    {
+      "path": "docs/images/development/ai-native-renderer-studies.jpg",
+      "pixels": [
+        1440,
+        1446
+      ],
+      "bytes": 909002,
+      "sha256": "ffeb15050b0b5801391640dcd23603cd60b48ae0445c844ad79d600466bcdc93",
+      "format": "JPEG",
+      "kind": "offline-renderer-montage"
+    }
+  ],
+  "role_assets": [
+    {
+      "path": "public/images/third-portfolio/developer.webp",
+      "pixels": [
+        274,
+        160
+      ],
+      "bytes": 13030,
+      "sha256": "3c75e9c36d8e2a2d5341b2ccd2054be758f8a2503c8c9964421216144b462158",
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "public/images/third-portfolio/partner.webp",
+      "pixels": [
+        262,
+        160
+      ],
+      "bytes": 10684,
+      "sha256": "5930cc7ff2919d121c0c0bcf3f5982c6ab4eb9e695408e11abe9d78cb48ea1ab",
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "public/images/third-portfolio/publisher.webp",
+      "pixels": [
+        130,
+        160
+      ],
+      "bytes": 6448,
+      "sha256": "e4dcca721fb5061293145804057c4b52aabfaac72fd28740ff931fb8f18e125d",
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "public/images/third-portfolio/talent.webp",
+      "pixels": [
+        165,
+        160
+      ],
+      "bytes": 7698,
+      "sha256": "cce30b0cdaa58caa98d9b9f024c1fc790ff0666fcd2e62055b445733de9453ae",
+      "alpha_range": [
+        0,
+        255
+      ]
+    }
+  ],
+  "offline_renderer_sources": [
+    {
+      "retained_working_filename": "scene-1700.png",
+      "time_ms": 1700,
+      "pixels": [
+        1440,
+        850
+      ],
+      "sha256": "69662b4502192a07daaab517c5debc79832752ecc0044abbe06231a0adc98a1e",
+      "pointer_active": false,
+      "reduced_motion": false,
+      "state": "after final brightness and texture correction",
+      "browser_capture": false
+    },
+    {
+      "retained_working_filename": "scene-3500.png",
+      "time_ms": 3500,
+      "pixels": [
+        1440,
+        850
+      ],
+      "sha256": "6cc506a005dfa8c588f4fc082d3a25bbf0b2aecd94016813c05f99678b76e8b7",
+      "pointer_active": false,
+      "reduced_motion": false,
+      "state": "after final brightness and texture correction",
+      "browser_capture": false
+    },
+    {
+      "retained_working_filename": "scene-4450.png",
+      "time_ms": 4450,
+      "pixels": [
+        1440,
+        850
+      ],
+      "sha256": "1c88ff92183156021826a4cabbd51a67a1c96e0fa0e08bcdd3198142635d3937",
+      "pointer_active": false,
+      "reduced_motion": false,
+      "state": "after final brightness and texture correction",
+      "browser_capture": false
+    },
+    {
+      "retained_working_filename": "scene-5600.png",
+      "time_ms": 5600,
+      "pixels": [
+        1440,
+        850
+      ],
+      "sha256": "0de17240ba7d6eb389626738f06b4bdb468f5b449b397681c9a73d9d0eea0804",
+      "pointer_active": false,
+      "reduced_motion": false,
+      "state": "after final brightness and texture correction",
+      "browser_capture": false
+    },
+    {
+      "retained_working_filename": "scene-7500.png",
+      "time_ms": 7500,
+      "pixels": [
+        1440,
+        850
+      ],
+      "sha256": "e8b948c6e9d3b27677686e3ad135e6c0f774158fa65383ec71bdebd7429ad8f0",
+      "pointer_active": false,
+      "reduced_motion": false,
+      "state": "after final brightness and texture correction",
+      "browser_capture": false
+    },
+    {
+      "retained_working_filename": "scene-mobile.png",
+      "time_ms": 7500,
+      "pixels": [
+        390,
+        800
+      ],
+      "sha256": "efbc691f6e0445e3642ecd22c20adc170838f956fb29bfde57be7e954cf4a264",
+      "pointer_active": false,
+      "reduced_motion": false,
+      "state": "after final brightness and texture correction",
+      "browser_capture": false
+    }
+  ],
+  "normalization": {
+    "reference_pixels": [
+      1024,
+      663
+    ],
+    "comparison_pixels": [
+      2048,
+      703
+    ],
+    "comparison_caption_band_pixels": 40,
+    "desktop_css_viewport": [
+      1920,
+      919
+    ],
+    "desktop_capture_pixels": [
+      1916,
+      917
+    ],
+    "responsive_method": "Unscaled same-origin iframe containing the real production route; screenshots clipped to its measured rectangle",
+    "responsive_css_viewports": [
+      [
+        320,
+        740
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1024,
+        663
+      ]
+    ],
+    "independent_hardware_dpr": "not retained"
+  },
+  "limits": [
+    "Offline studies are not browser evidence.",
+    "Earlier dim scene files were overwritten; no preserved before/after pair is claimed.",
+    "A screenshot and its later DOM query may show different stages of the running role cycle.",
+    "No passing bulk HTTP byte-match result is claimed.",
+    "No measured FPS, physical-device Safari, screen-reader, browser text-zoom, browser reduced-motion, or no-JavaScript session is claimed."
+  ]
+}
