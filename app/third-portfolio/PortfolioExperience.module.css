@@ -173,6 +173,15 @@
     color: #fff;
 }
 
+.program-demos {
+    display: grid;
+    width: min(1184px, calc(100% - clamp(40px, 8vw, 144px)));
+    min-width: 0;
+    gap: clamp(28px, 4.5vw, 56px);
+    margin-inline: auto;
+    padding-block: clamp(28px, 4.5vw, 56px) clamp(36px, 5.5vw, 72px);
+}
+
 .work-section {
     padding-top: 140px;
 }
@@ -1500,8 +1509,8 @@
     }
 
     .site-header {
-        grid-template-columns: auto 1fr auto;
-        gap: 20px;
+        grid-template-columns: 1fr auto;
+        gap: 4px 20px;
         min-height: 66px;
         padding: 12px 20px;
     }
@@ -1511,9 +1520,11 @@
     }
 
     .site-header nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
         min-width: 0;
-        flex-wrap: wrap;
-        justify-content: center;
+        flex-wrap: nowrap;
+        justify-content: space-between;
         gap: 0 14px;
         font-size: 12px;
     }
@@ -1523,6 +1534,8 @@
     }
 
     .language-switch {
+        grid-column: 2;
+        grid-row: 1;
         gap: 0;
         padding: 2px;
         font-size: 12px;

@@ -160,6 +160,17 @@
     outline-offset: 5px;
 }
 
+.componentSlot {
+    display: grid;
+    min-width: 0;
+    gap: clamp(24px, 4vw, 48px);
+    margin-top: clamp(28px, 4.5vw, 56px);
+}
+
+.componentSlot > * {
+    min-width: 0;
+}
+
 @media (max-width: 640px) {
     .facts,
     .projectGroups {
