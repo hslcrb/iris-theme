@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { useInView } from "framer-motion";
+import { animate, useInView, useReducedMotion } from "framer-motion";
 import type { PortfolioLocale } from "./locale";
 import { CONTRIBUTION_API, CONTRIBUTION_PROFILE, contributionCells, readContributions, type Contribution } from "./github-activity-data";
 import snapshot from "./github-activity-snapshot.json";
@@ -23,6 +23,44 @@ function dateLabel(date: string, locale: PortfolioLocale, full = false) {
         day: "numeric",
         timeZone: "UTC",
     }).format(new Date(`${date}T00:00:00Z`));
+}
+
+function ContributionTotal({ total, locale }: { total: number; locale: PortfolioLocale }) {
+    const count = useRef<HTMLElement>(null);
+    const value = useRef(0);
+    const entered = useInView(count, { amount: 0.5 });
+    const reducedMotion = useReducedMotion();
+    const isKorean = locale === "ko";
+
+    useEffect(() => {
+        const element = count.current;
+        if (!element) return;
+        const format = (next: number) => {
+            value.current = next;
+            element.textContent = Math.round(next).toLocaleString(locale === "ko" ? "ko-KR" : "en-GB");
+        };
+        if (!entered) {
+            format(reducedMotion ? total : 0);
+            return;
+        }
+        const animation = animate(value.current, total, {
+            duration: reducedMotion ? 0 : value.current === 0 ? 1.8 : 0.7,
+            ease: [0.16, 1, 0.3, 1],
+            onUpdate: format,
+            onComplete: () => format(total),
+        });
+        return () => animation.stop();
+    }, [entered, total, locale, reducedMotion]);
+
+    return (
+        <p>
+            <span className={styles["screen-reader-total"]}>
+                {`${total.toLocaleString(isKorean ? "ko-KR" : "en-GB")}${isKorean ? "회 기여" : " contributions"}`}
+            </span>
+            <strong ref={count} data-contribution-total={total} aria-hidden="true">0</strong>
+            <span aria-hidden="true"> {isKorean ? "회" : "contributions"}</span>
+        </p>
+    );
 }
 
 export default function GitHubActivity({ locale = "ko" }: { locale?: PortfolioLocale }) {
@@ -105,9 +143,8 @@ export default function GitHubActivity({ locale = "ko" }: { locale?: PortfolioLo
             <div className={styles["activity-heading"]}>
                 <a href={CONTRIBUTION_PROFILE} target="_blank" rel="noreferrer" className={styles["profile-link"]}>
                     {isKorean ? "깃허브 기여 기록" : "GitHub contributions"}
-                    <span aria-hidden="true">↗</span>
                 </a>
-                <p><strong>{total.toLocaleString(isKorean ? "ko-KR" : "en-GB")}</strong> {isKorean ? "회" : "contributions"}</p>
+                <ContributionTotal total={total} locale={locale} />
             </div>
 
             <div className={styles["calendar-scroll"]} ref={calendar}>
@@ -162,14 +199,11 @@ export default function GitHubActivity({ locale = "ko" }: { locale?: PortfolioLo
                     <span>{isKorean ? "많음" : "More"}</span>
                 </div>
             </div>
-            <div className={styles["activity-source"]}>
-                <span aria-live="polite">
+            <p className={styles["activity-status"]} aria-live="polite">
                     {resource.status === "loading" ? (isKorean ? "최근 기록 확인 중" : "Checking latest activity")
                         : resource.status === "current" ? (isKorean ? "최신 기록 연결됨" : "Latest activity connected")
                             : `${refreshedDate} ${isKorean ? "저장 기록" : "saved activity"}${resource.status === "unavailable" ? (isKorean ? " · 연결 안 됨" : " · connection unavailable") : ""}`}
-                </span>
-                <a href={CONTRIBUTION_API} target="_blank" rel="noreferrer">{isKorean ? "기록 출처" : "Data source"} <span aria-hidden="true">↗</span></a>
-            </div>
+            </p>
         </div>
     );
 }

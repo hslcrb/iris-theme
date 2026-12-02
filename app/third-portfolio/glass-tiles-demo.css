@@ -1,13 +1,11 @@
 .glass-tiles-demo {
+    --glass-tile-size: 12.5vw;
     min-width: 0;
-    height: 100svh;
-    min-height: 520px;
-    background: #050608;
+    background: #000;
     color: #fff;
     color-scheme: dark;
-    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-family: inherit;
     font-size: 16px;
-    font-weight: 400;
     line-height: 1.5;
     letter-spacing: normal;
     text-align: start;
@@ -20,14 +18,58 @@
     box-sizing: border-box;
 }
 
-.glass-tiles-demo :is(p, h2) {
-    margin: 0;
-    padding: 0;
+.glass-tools-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .glass-tools-wall {
+    height: calc(var(--glass-tile-size) * 4);
+    background: #000;
+}
+
+.glass-rows {
+    display: grid;
+    grid-template-rows: repeat(4, var(--glass-tile-size));
+    width: 100%;
+}
+
+.glass-row {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+}
+
+.glass-row[data-dragging="true"] {
+    cursor: grabbing;
+}
+
+.glass-row:focus-visible {
+    z-index: 3;
+    outline: 2px solid #ddd;
+    outline-offset: -4px;
+}
+
+.glass-row-track {
+    display: flex;
+    width: max-content;
     height: 100%;
-    min-height: 100%;
+    will-change: transform;
+}
+
+.glass-tool-tile {
+    position: relative;
+    flex: 0 0 var(--glass-tile-size);
+    width: var(--glass-tile-size);
+    height: var(--glass-tile-size);
+    pointer-events: none;
 }
 
 .glass-tool {
@@ -37,7 +79,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: clamp(4px, 0.8vw, 12px);
+    gap: clamp(5px, 0.8vw, 12px);
 }
 
 .glass-tool-mark {
@@ -54,121 +96,74 @@
 
 .glass-tool-name {
     max-width: 88%;
-    color: #f5f6f8;
-    font-size: clamp(9px, 0.8vw, 12px);
+    color: #f5f5f5;
+    font-size: clamp(10px, 0.85vw, 14px);
     font-weight: 500;
     line-height: 1.2;
     text-align: center;
     text-shadow: 0 1px 8px #000;
 }
 
-.glass-tools-caption {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 32px;
-    height: 100%;
-    padding: clamp(24px, 4vw, 56px);
-    background: linear-gradient(to top, rgb(0 0 0 / 96%), rgb(0 0 0 / 74%) 16%, transparent 44%);
-    pointer-events: none;
-}
-
-.glass-tools-heading {
-    max-width: 540px;
-}
-
-.glass-tiles-demo .glass-tools-eyebrow {
-    margin-bottom: 10px;
-    color: #bec4cd;
-    font-size: 14px;
-}
-
-.glass-tiles-demo.glass-tiles-demo h2 {
-    max-width: 16ch;
-    color: #fff;
-    font-size: clamp(2rem, 4.5vw, 4.4rem);
-    font-weight: 600;
-    line-height: 1.04;
-    letter-spacing: -0.045em;
-}
-
-.glass-tool-picker {
-    flex: 0 1 290px;
-    width: 100%;
-    pointer-events: auto;
-}
-
-.glass-tool-picker label {
-    display: block;
-    margin-bottom: 8px;
-    color: #cbd0d8;
-    font-size: 13px;
-}
-
-.glass-tool-picker select {
-    width: 100%;
-    min-height: 46px;
-    padding: 10px 36px 10px 14px;
-    border: 1px solid #697381;
-    border-radius: 14px;
-    background: #111720;
-    color: #fff;
-    font: inherit;
-    cursor: pointer;
-}
-
-.glass-tool-picker select:focus-visible {
-    outline: 2px solid #d1ddff;
-    outline-offset: 4px;
-}
-
-.glass-tiles-demo .glass-tool-detail {
-    min-height: 3.3em;
-    margin-top: 10px;
-    color: #cbd0d8;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-.glass-tool-detail span {
-    display: block;
-    color: #fff;
+.glass-tool[data-tool-id="hancom"] .glass-tool-mark {
+    width: 72%;
 }
 
 @media (max-width: 639px) {
-    .glass-tools-caption {
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-end;
-        gap: 20px;
-        padding: 24px;
-        background: linear-gradient(to top, #050608, rgb(0 0 0 / 86%) 25%, transparent 57%);
-    }
-
-    .glass-tool-picker {
-        flex: none;
-    }
-
-    .glass-tiles-demo.glass-tiles-demo h2 {
-        max-width: 14ch;
-        font-size: clamp(1.8rem, 8vw, 2.6rem);
-    }
-}
-
-@media (max-height: 500px) and (min-width: 640px) {
     .glass-tiles-demo {
-        min-height: 400px;
-    }
-
-    .glass-tools-caption {
-        padding: 20px 32px;
-    }
-
-    .glass-tiles-demo.glass-tiles-demo h2 {
-        font-size: 2rem;
+        --glass-tile-size: 25vw;
     }
 }
 
-.glass-tool[data-tool-id="hancom"] .glass-tool-mark {
-    width: 72%;
+@media (prefers-reduced-motion: reduce) {
+    .glass-tools-wall {
+        height: auto;
+    }
+
+    .glass-tools-wall .gt__canvas {
+        display: none;
+    }
+
+    .glass-rows {
+        display: block;
+    }
+
+    .glass-row {
+        overflow: visible;
+        cursor: auto;
+        touch-action: auto;
+    }
+
+    .glass-row-track {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        width: 100%;
+        height: auto;
+        transform: none !important;
+        will-change: auto;
+    }
+
+    .glass-tool-tile {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .glass-tool-tile:not([data-copy="0"]) {
+        display: none;
+    }
+
+    .glass-tool-tile::before {
+        content: "";
+        position: absolute;
+        inset: 2.25%;
+        border-radius: 12%;
+        background: linear-gradient(155deg, color-mix(in srgb, var(--gt-tile-glow) 16%, transparent), rgb(0 0 0 / 12%) 52%, rgb(255 255 255 / 3%));
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gt-tile-glow) 42%, transparent), inset 0 1px 7px rgb(255 255 255 / 7%);
+    }
+}
+
+@media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+    .glass-row-track {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }

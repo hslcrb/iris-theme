@@ -1,12 +1,10 @@
 "use client";
 
-import Image from "next/image";
-import { ArrowDown, Pause, Play } from "lucide-react";
 import { motion, useMotionValue, type MotionValue } from "framer-motion";
 import { memo, useEffect, useRef, useState } from "react";
 import { drawHeroScene, type HeroPointer } from "./hero-scene";
 import {
-    advanceHeroTime, chooseHeroCanvasPaint, finishHeroCanvasPaint, heroFrame, HERO_ROLES, INTRO_DURATION, ROLE_START,
+    advanceHeroTime, chooseHeroCanvasPaint, finishHeroCanvasPaint, heroFrame, INTRO_DURATION, ROLE_START,
     type HeroCanvasSchedule, type HeroFrame,
 } from "./hero-timeline";
 import type { PortfolioLocale } from "./locale";
@@ -20,36 +18,12 @@ const heroCopy = {
         title: "AI native",
         identity: "Hose Rhee — a new-generation AI native",
         skipLink: "Skip to introduction",
-        pause: "Pause",
-        resume: "Resume",
-        pauseLabel: "Pause role animation",
-        resumeLabel: "Resume role animation",
-        controls: "Role animation",
-        work: "Scroll to explore",
-        roles: {
-            publisher: { text: "Publisher", description: "Ideas, made visible" },
-            developer: { text: "Developer", description: "Systems, built with intention" },
-            partner: { text: "(your) Partner", description: "Better things, made together" },
-            talent: { text: "A-HumanResource", description: "Human at heart. AI at hand" },
-        },
     },
     ko: {
         pretitle: "새로운 세대의",
         title: "AI 네이티브",
         identity: "호세 — 새로운 세대의 AI 네이티브",
         skipLink: "소개로 건너뛰기",
-        pause: "일시정지",
-        resume: "계속 재생",
-        pauseLabel: "애니메이션 일시정지",
-        resumeLabel: "애니메이션 계속 재생",
-        controls: "역할 애니메이션",
-        work: "스크롤로 둘러보기",
-        roles: {
-            publisher: { text: "퍼블리셔", description: "반응형 웹 화면 구현" },
-            developer: { text: "개발자", description: "웹 애플리케이션과 개발 도구 제작" },
-            partner: { text: "함께하는 파트너", description: "기획부터 구현과 검증까지 협업" },
-            talent: { text: "AI와 일하는 인재", description: "초안 작성과 코드 검토에 인공지능 활용" },
-        },
     },
 } as const;
 
@@ -60,18 +34,11 @@ function typedTranslation(source: string, fullSource: string, translated: string
 }
 
 function sameUiFrame(previous: HeroFrame, next: HeroFrame) {
-    return previous.phase === next.phase && previous.progress === next.progress
-        && previous.headline === next.headline && previous.pretitle === next.pretitle
-        && previous.title === next.title && previous.roleIndex === next.roleIndex
-        && previous.roleLayers.every((layer, index) => {
-            const other = next.roleLayers[index];
-            return layer.text === other.text && layer.opacity === other.opacity
-                && layer.y === other.y && layer.captionOpacity === other.captionOpacity
-                && layer.caretVisible === other.caretVisible;
-        });
+    return previous.phase === next.phase && previous.headline === next.headline
+        && previous.pretitle === next.pretitle && previous.title === next.title;
 }
 
-// Identity motion follows the same paused, offscreen-aware clock as the surrounding field.
+// Identity motion stops with reduced motion or when the hero is offscreen.
 const HeroHeadline = memo(function HeroHeadline({ locale, pretitle, title, opacity, y }: {
     locale: PortfolioLocale;
     pretitle: string;
@@ -108,8 +75,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
     const playback = useRef({ elapsed: LIVE_START, paused: false, reduced: false, refresh: () => {} });
     const pointer = useRef<HeroPointer>({ x: 0, y: 0, active: false });
     const [frame, setFrame] = useState(() => heroFrame(LIVE_START));
-    const [initialized, setInitialized] = useState(false);
-    const [paused, setPaused] = useState(false);
     const [reduced, setReduced] = useState(false);
     const [inView, setInView] = useState(true);
 
@@ -255,7 +220,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
         stage.addEventListener("pointerleave", pointerLeft);
         stage.addEventListener("pointercancel", pointerLeft);
         const initialFrame = requestAnimationFrame(() => {
-            setInitialized(true);
             setReduced(state.reduced);
             setInView(stageVisible);
             resize();
@@ -278,13 +242,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
         };
     }, [identityY]);
 
-    function togglePlayback() {
-        const next = !playback.current.paused;
-        playback.current.paused = next;
-        setPaused(next);
-        playback.current.refresh();
-    }
-
     return (
         <section
             id="introduction"
@@ -292,7 +249,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
             lang={locale}
             aria-labelledby="hero-introduction"
             data-phase={frame.phase}
-            data-paused={paused}
             data-reduced={reduced}
             data-in-view={inView}
         >
@@ -303,62 +259,6 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
                 <div className={styles.center}>
                     <HeroHeadline locale={locale} pretitle={frame.pretitle} title={frame.title} opacity={frame.headline} y={identityY} />
 
-                    <div className={styles["role-sequence"]}>
-                        <div className={styles["role-window"]} aria-hidden="true">
-                            {frame.roleLayers.map(layer => (
-                                <div
-                                    key={layer.role.image}
-                                    className={styles["role-line"]}
-                                    data-role={layer.role.image}
-                                    style={{ opacity: layer.opacity, transform: `translateY(${layer.y}%)` }}
-                                >
-                                    <span className={styles["role-word"]}>
-                                        <span className={styles["text-reserve"]}>{copy.roles[layer.role.image].text}</span>
-                                        <span className={styles["typed-role"]}>
-                                            {typedTranslation(layer.text, layer.role.text, copy.roles[layer.role.image].text)}
-                                            <span className={styles.caret} style={{ opacity: layer.caretVisible ? 1 : 0 }} />
-                                        </span>
-                                    </span>
-                                    <Image
-                                        className={styles["role-icon"]}
-                                        src={`/images/third-portfolio/${layer.role.image}.webp`}
-                                        alt=""
-                                        width={layer.role.width}
-                                        height={160}
-                                        loading="eager"
-                                        unoptimized
-                                    />
-                                </div>
-                            ))}
-                        </div>
-
-                        <div className={styles["caption-window"]} aria-hidden="true">
-                            {frame.roleLayers.map(layer => (
-                                <p
-                                    key={layer.role.image}
-                                    className={styles.description}
-                                    style={{ opacity: layer.captionOpacity, transform: `translateY(${layer.y}%)` }}
-                                >
-                                    {copy.roles[layer.role.image].description}
-                                </p>
-                            ))}
-                        </div>
-                        <p className={styles["sr-only"]}>{HERO_ROLES.map(role => `${copy.roles[role.image].text}. ${copy.roles[role.image].description}.`).join(" ")}</p>
-                    </div>
-                </div>
-
-                <div className={styles["stage-footer"]}>
-                    <a className={styles["work-link"]} href="#about">
-                        {copy.work}<ArrowDown size={17} aria-hidden="true" />
-                    </a>
-                    {initialized && !reduced && (
-                        <div className={styles.controls} role="group" aria-label={copy.controls}>
-                            <button type="button" onClick={togglePlayback} aria-label={paused ? copy.resumeLabel : copy.pauseLabel} aria-pressed={paused}>
-                                {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
-                                {paused ? copy.resume : copy.pause}
-                            </button>
-                        </div>
-                    )}
                 </div>
             </div>
         </section>

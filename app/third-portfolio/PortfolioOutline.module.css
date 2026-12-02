@@ -2,7 +2,6 @@
     width: min(1200px, calc(100% - 96px));
     margin-inline: auto;
     padding-block: clamp(56px, 8vw, 112px);
-    border-top: 1px solid #2a2a2a;
     display: grid;
     grid-template-columns: minmax(160px, .72fr) minmax(0, 2.28fr);
     gap: clamp(24px, 5vw, 78px);
@@ -12,18 +11,41 @@
 .kicker { display: block; color: #a2a2a2; font-size: 12px; font-weight: 550; letter-spacing: .055em; line-height: 1.5; }
 .section .heading { margin: 0; font-size: clamp(25px, 3.2vw, 42px); font-weight: 550; letter-spacing: -.045em; line-height: 1.12; }
 .section .subheading { margin: 38px 0 12px; font-size: 17px; color: #dedede; font-weight: 500; }
+.introGrid {
+    --intro-text-size: clamp(19px, 2.5vw, 29px);
+}
 .introGrid, .skillsGrid, .portraitGrid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; align-items: start; }
 .section .name { margin: 16px 0 12px; font-size: clamp(34px, 5vw, 64px); letter-spacing: -.065em; line-height: 1.08; }
-.lead { margin: 18px 0 12px !important; font-size: clamp(19px, 2.5vw, 29px); line-height: 1.45; letter-spacing: -.035em; }
-.description { color: #b6b6b6; font-size: 15px; line-height: 1.8; }
+.lead {
+    margin: 18px 0 12px !important;
+    font-size: var(--intro-text-size);
+    line-height: 1.45;
+    letter-spacing: -.035em;
+}
+.description, .intro-label {
+    color: #b6b6b6;
+    font-size: 15px;
+    line-height: 1.8;
+}
 .facts { margin: 0; }
-.facts > div { padding-block: 14px; border-bottom: 1px solid #303030; }
-.facts dt { color: #a2a2a2; font-size: 12px; margin-bottom: 4px; }
-.facts dd { margin: 0; font-size: 16px; line-height: 1.5; }
+.facts > div {
+    padding-block: 14px;
+}
+.facts dt {
+    color: #a2a2a2;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+.facts dd {
+    margin: 0;
+    font-size: var(--intro-text-size);
+    line-height: 1.45;
+    letter-spacing: -.035em;
+}
 .identity-fact {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 8px;
     min-height: 52px;
 }
 .school-crest,
@@ -82,7 +104,10 @@
 }
 .featuredGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 22px; }
 .project { min-width: 0; display: flex; flex-direction: column; }
-.originalSurface { min-width: 0; background: #050505 !important; }
+.originalSurface {
+    min-width: 0;
+    background: #000 !important;
+}
 .projectActions { display: flex; flex-wrap: wrap; gap: 12px 20px; padding-top: 20px; margin-top: auto; font-size: 13px; color: #b8b8b8; }
 .projectActions a, .textLink, .sourceLink { text-underline-offset: 4px; }
 .projectActions a:hover, .textLink:hover, .sourceLink:hover { text-decoration: underline; color: #fff; }
@@ -100,9 +125,22 @@
 .credentialList h3 { font-size: 17px; line-height: 1.4; }
 .credentialList p { color: #a5a5a5; font-size: 13px; margin-top: 6px; }
 .textLink { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin: 14px 22px 0 0; color: #d5d5d5; font-size: 14px; }
-.aiPractice { padding-left: 24px; border-left: 1px solid #303030; }
-.aiPractice h3 { margin: 12px 0 !important; font-size: 21px; letter-spacing: -.03em; line-height: 1.3; }
-.aiPractice > p:not(.kicker) { color: #b6b6b6; margin-top: 14px; font-size: 15px; line-height: 1.75; }
+.aiPractice {
+    padding-left: 24px;
+}
+.aiPractice .practice-label {
+    margin: 0;
+    color: #f4f4f4;
+    font-size: 15px;
+    font-weight: 550;
+    line-height: 1.75;
+}
+.aiPractice > p {
+    color: #b6b6b6;
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.75;
+}
 .portraitGrid { grid-template-columns: minmax(0, 210px) minmax(0, 1fr); align-items: center; }
 .portrait { margin: 0; width: 100%; }
 .portraitImage { display: block; width: 100%; height: auto; border-radius: 14px; filter: grayscale(1); }
@@ -116,7 +154,7 @@
 @media (max-width: 620px) {
     .section { width: calc(100% - 40px); padding-block: 52px; }
     .introGrid, .skillsGrid, .featuredGrid { grid-template-columns: minmax(0,1fr); gap: 28px; }
-    .aiPractice { padding-left: 0; padding-top: 22px; border-left: 0; border-top: 1px solid #303030; }
+    .aiPractice { padding-left: 0; padding-top: 22px; border-left: 0; }
     .linkRow { grid-template-columns: minmax(0,1fr) auto; gap: 12px; }
     .linkType { display: none; }
     .credentialList > li { grid-template-columns: 56px minmax(0,1fr) auto; gap: 12px; }

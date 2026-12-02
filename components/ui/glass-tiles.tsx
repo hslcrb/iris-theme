@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import "./glass-tiles-utils/glass-tiles.css";
 
 /**
@@ -15,6 +15,7 @@ const FRAG = `precision highp float;
 uniform vec2 uRes; uniform float uTime; uniform float uCols; uniform vec2 uMouse; uniform float uLamp;
 uniform vec3 uGlow; uniform vec3 uDeep; uniform vec3 uGround;
 uniform sampler2D uTilePalette; uniform float uTileCount; uniform float uTileOffset;
+uniform float uSlidingRows; uniform float uRowLength; uniform vec4 uRowOffsets;
 
 // The light behind the glass: a few slow beams and soft pools, in screen units (y 0..1).
 float light(vec2 p){
@@ -39,12 +40,20 @@ void main(){
   vec2 p = gl_FragCoord.xy / uRes.y;
   float aspect = uRes.x / uRes.y;
   float size = aspect / uCols;
+  float rowOffset = 0.0;
+  if (uSlidingRows > 0.0) {
+    p.y = gl_FragCoord.y / uRes.y * 4.0 * size;
+    float row = floor(p.y / size);
+    rowOffset = row < 1.0 ? uRowOffsets.w : row < 2.0 ? uRowOffsets.z : row < 3.0 ? uRowOffsets.y : uRowOffsets.x;
+    p.x += rowOffset * size;
+  }
   vec2 id = floor(p / size);
   vec3 glow = uGlow;
   vec3 deep = uDeep;
   vec3 ground = uGround;
   if (uTileCount > 0.0) {
     float index = mod(id.y * uCols + id.x + uTileOffset, uTileCount);
+    if (uSlidingRows > 0.0) index = mod((3.0 - id.y) * uRowLength + mod(id.x, uRowLength), uTileCount);
     glow = texture2D(uTilePalette, vec2((index + 0.5) / uTileCount, 0.5)).rgb;
     deep = glow * 0.24;
     ground = glow * 0.022;
@@ -60,6 +69,7 @@ void main(){
   vec2 g = normalize(sign(q) * pow(aq + 1e-4, vec2(8.0)));
   float bend = pow(edge, 2.2);
   vec2 centre = (id + 0.5) * size;
+  centre.x -= rowOffset * size;
   // Through the face the light is sampled almost straight; through the bevel it is pulled from across the tile.
   vec2 look = centre + q * size * 0.5 * (1.0 - 0.55 * bend) - g * bend * size * 0.9;
   float L = light(look);
@@ -84,6 +94,13 @@ const rgb = (hex: string) => {
 
 export type GlassTilesPalette = { glow: string; deep: string; ground: string };
 export type GlassTile = { index: number; column: number; row: number };
+export type GlassSlidingRows = {
+    /** Four top-to-bottom offsets, expressed in tile widths. */
+    offsets: RefObject<number[]>;
+    itemsPerRow: number;
+    advance: (seconds: number) => void;
+    connect: (redraw: (() => void) | null) => void;
+};
 
 const DEFAULT: GlassTilesPalette = {
     glow: "#c25cff",
@@ -104,9 +121,11 @@ type Props = {
     /** Dominant SVG colors, repeated in the same bottom-origin order as renderTile. */
     tileColors?: readonly string[];
     tileOffset?: number;
+    /** One renderer shared by four independently moving rows supplied in children. */
+    slidingRows?: GlassSlidingRows;
 };
 
-type Uniforms = Record<"res" | "time" | "cols" | "mouse" | "lamp", WebGLUniformLocation | null>;
+type Uniforms = Record<"res" | "time" | "cols" | "mouse" | "lamp" | "rowOffsets", WebGLUniformLocation | null>;
 
 function FigmaIcon() {
     return (
@@ -127,6 +146,7 @@ export function GlassTiles({
     renderTile,
     tileColors,
     tileOffset = 0,
+    slidingRows,
 }: Props) {
     const host = useRef<HTMLDivElement>(null);
     const canvas = useRef<HTMLCanvasElement>(null);
@@ -202,7 +222,7 @@ export function GlassTiles({
             gl.enableVertexAttribArray(0);
             gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
             const U = (name: string) => gl.getUniformLocation(program!, name);
-            uniforms = { res: U("uRes"), time: U("uTime"), cols: U("uCols"), mouse: U("uMouse"), lamp: U("uLamp") };
+            uniforms = { res: U("uRes"), time: U("uTime"), cols: U("uCols"), mouse: U("uMouse"), lamp: U("uLamp"), rowOffsets: U("uRowOffsets") };
             gl.uniform3f(U("uGlow"), ...rgb(palette.glow));
             gl.uniform3f(U("uDeep"), ...rgb(palette.deep));
             gl.uniform3f(U("uGround"), ...rgb(palette.ground));
@@ -221,6 +241,8 @@ export function GlassTiles({
             gl.uniform1i(U("uTilePalette"), 0);
             gl.uniform1f(U("uTileCount"), tileColors?.length ?? 0);
             gl.uniform1f(U("uTileOffset"), tileOffset);
+            gl.uniform1f(U("uSlidingRows"), slidingRows ? 1 : 0);
+            gl.uniform1f(U("uRowLength"), slidingRows?.itemsPerRow ?? 0);
             delete el.dataset.fallback;
             el.dataset.renderer = "webgl";
         };
@@ -252,15 +274,18 @@ export function GlassTiles({
             gl.uniform1f(uniforms.time, t);
             gl.uniform2f(uniforms.mouse, m.x, m.y);
             gl.uniform1f(uniforms.lamp, m.l);
+            const offsets = slidingRows?.offsets.current ?? [0, 0, 0, 0];
+            gl.uniform4f(uniforms.rowOffsets, offsets[0], offsets[1], offsets[2], offsets[3]);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         };
         const tick = (now: number) => {
             raf = 0;
-            if (!alive || !visible || document.hidden || reduced || !uniforms) return;
+            if (!alive || !visible || document.hidden || reduced || (!uniforms && !slidingRows)) return;
             const dt = last ? Math.min(0.1, (now - last) / 1000) : 0.016;
             if (coarse && now - last < 33) return void (raf = requestAnimationFrame(tick));
             last = now;
             t += dt * speed;
+            slidingRows?.advance(dt);
             m.x += (m.tx - m.x) * 0.12;
             m.y += (m.ty - m.y) * 0.12;
             m.l += (m.tl - m.l) * 0.06;
@@ -268,7 +293,7 @@ export function GlassTiles({
             raf = requestAnimationFrame(tick);
         };
         const start = () => {
-            if (!alive || !visible || document.hidden || !uniforms) return;
+            if (!alive || !visible || document.hidden || (!uniforms && !slidingRows)) return;
             if (reduced) return frame();
             if (!raf) {
                 last = 0;
@@ -287,6 +312,7 @@ export function GlassTiles({
         const resize = () => {
             const next = size();
             setGrid(previous => previous.columns === next.columns && previous.rows === next.rows ? previous : next);
+            slidingRows?.advance(0);
             frame();
         };
         const ro = new ResizeObserver(resize);
@@ -309,11 +335,13 @@ export function GlassTiles({
             uniforms = null;
             el.dataset.fallback = "";
             el.dataset.renderer = "lost";
+            if (slidingRows) start();
         };
         const onRestored = () => { initialize(); size(); frame(); start(); };
 
         initialize();
         size();
+        slidingRows?.connect(frame);
         frame();
         ro.observe(el);
         io.observe(el);
@@ -326,6 +354,7 @@ export function GlassTiles({
         cv.addEventListener("webglcontextrestored", onRestored);
         return () => {
             alive = false;
+            slidingRows?.connect(null);
             stop();
             ro.disconnect();
             io.disconnect();
@@ -338,7 +367,7 @@ export function GlassTiles({
             cv.removeEventListener("webglcontextrestored", onRestored);
             dispose();
         };
-    }, [palette.glow, palette.deep, palette.ground, columnCount, speed, motion, tileColors, tileOffset]);
+    }, [palette.glow, palette.deep, palette.ground, columnCount, speed, motion, tileColors, tileOffset, slidingRows]);
 
     return (
         <div
@@ -352,7 +381,7 @@ export function GlassTiles({
             }}
         >
             <canvas ref={canvas} className="gt__canvas" aria-hidden="true" />
-            <div className="gt__tiles" aria-hidden="true">
+            {!slidingRows && <div className="gt__tiles" aria-hidden="true">
                 {Array.from({ length: grid.columns * grid.rows }, (_, position) => {
                     const column = position % grid.columns;
                     const row = grid.rows - 1 - Math.floor(position / grid.columns);
@@ -369,7 +398,7 @@ export function GlassTiles({
                         </div>
                     );
                 })}
-            </div>
+            </div>}
             {children && <div className="gt__content">{children}</div>}
         </div>
     );

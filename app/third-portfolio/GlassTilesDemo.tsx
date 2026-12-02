@@ -2,32 +2,142 @@
 
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent } from "react";
 import { portfolioTools, portfolioToolColors } from "./tool-catalog";
-import { localizeToolDetails } from "./tool-localization";
 import type { PortfolioLocale } from "./locale";
-import {
-    GlassTiles,
-    type GlassTilesPalette,
-} from "@/components/ui/glass-tiles";
+import { GlassTiles, type GlassSlidingRows, type GlassTilesPalette } from "@/components/ui/glass-tiles";
 import "./glass-tiles-demo.css";
 
-const P: Record<string, GlassTilesPalette> = {
-    violet: { glow: "#c25cff", deep: "#3a1a8a", ground: "#07040e" },
-    ice: { glow: "#7fd8ff", deep: "#12406b", ground: "#03070d" },
-    ember: { glow: "#ff8a3d", deep: "#6b2410", ground: "#0c0503" },
+const palettes: Record<string, GlassTilesPalette> = {
+    violet: { glow: "#c25cff", deep: "#3a1a8a", ground: "#000000" },
+    ice: { glow: "#7fd8ff", deep: "#12406b", ground: "#000000" },
+    ember: { glow: "#ff8a3d", deep: "#6b2410", ground: "#000000" },
+};
+
+const rowLength = portfolioTools.length / 4;
+const toolRows = Array.from({ length: 4 }, (_, row) => portfolioTools.slice(row * rowLength, (row + 1) * rowLength));
+const rowSpeeds = [22, -26, 20, -24];
+const initialOffsets = [0, 1.25, 3.5, 4.75];
+const wrap = (value: number) => ((value % rowLength) + rowLength) % rowLength;
+
+type RowGesture = {
+    pointer: number;
+    x: number;
+    y: number;
+    offset: number;
+    dragging: boolean;
 };
 
 export default function Demo({ variant = "violet", locale = "en" }: { variant?: string; locale?: PortfolioLocale }) {
     const section = useRef<HTMLElement>(null);
+    const tracks = useRef<(HTMLDivElement | null)[]>([]);
+    const offsets = useRef([...initialOffsets]);
+    const pitch = useRef(0);
+    const focused = useRef([false, false, false, false]);
+    const gestures = useRef<(RowGesture | null)[]>([null, null, null, null]);
+    const reduced = useRef(false);
+    const redraw = useRef<(() => void) | null>(null);
     const pathname = usePathname();
-    const [toolOffset, setToolOffset] = useState(0);
-    const selectedTool = portfolioTools[toolOffset];
-    const selectedDetails = localizeToolDetails(selectedTool, locale);
-    const t = (en: string, ko: string) => locale === "en" ? en : ko;
-    // Keep the first selected marks above the caption on desktop and mobile.
-    const paletteOffset = (toolOffset + portfolioTools.length - 16) % portfolioTools.length;
 
+    const paint = useCallback(() => {
+        tracks.current.forEach((track, row) => {
+            if (!track) return;
+            track.style.transform = `translate3d(${-pitch.current * (rowLength + offsets.current[row])}px, 0, 0)`;
+        });
+    }, []);
+
+    const advance = useCallback((seconds: number) => {
+        if (pitch.current === 0) return;
+        for (let row = 0; row < 4; row += 1) {
+            if (focused.current[row] || gestures.current[row] || reduced.current) continue;
+            offsets.current[row] = wrap(offsets.current[row] + rowSpeeds[row] * seconds / pitch.current);
+        }
+        paint();
+    }, [paint]);
+
+    const slidingRows = useMemo<GlassSlidingRows>(() => ({
+        offsets,
+        itemsPerRow: rowLength,
+        advance,
+        connect: frame => { redraw.current = frame; },
+    }), [advance]);
+
+    useEffect(() => {
+        const element = section.current;
+        if (!element) return;
+        const preference = matchMedia("(prefers-reduced-motion: reduce)");
+        const resize = () => {
+            const width = element.clientWidth;
+            pitch.current = width / (width < 640 ? 4 : 8);
+            element.style.setProperty("--glass-tile-size", `${pitch.current}px`);
+            paint();
+            redraw.current?.();
+        };
+        const changePreference = () => {
+            reduced.current = preference.matches;
+            resize();
+        };
+        const observer = new ResizeObserver(resize);
+        observer.observe(element);
+        preference.addEventListener("change", changePreference);
+        changePreference();
+        return () => {
+            observer.disconnect();
+            preference.removeEventListener("change", changePreference);
+        };
+    }, [paint]);
+
+    function startDrag(event: PointerEvent<HTMLDivElement>, row: number) {
+        if (reduced.current || !event.isPrimary || event.button !== 0) return;
+        if (event.pointerType === "mouse") event.preventDefault();
+        gestures.current[row] = {
+            pointer: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            offset: offsets.current[row],
+            dragging: false,
+        };
+    }
+
+    function drag(event: PointerEvent<HTMLDivElement>, row: number) {
+        const gesture = gestures.current[row];
+        if (!gesture || gesture.pointer !== event.pointerId || pitch.current === 0) return;
+        const dx = event.clientX - gesture.x;
+        const dy = event.clientY - gesture.y;
+        if (!gesture.dragging) {
+            if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+            if (Math.abs(dy) > Math.abs(dx)) {
+                gestures.current[row] = null;
+                return;
+            }
+            gesture.dragging = true;
+            event.currentTarget.setPointerCapture(event.pointerId);
+            event.currentTarget.dataset.dragging = "true";
+        }
+        event.preventDefault();
+        offsets.current[row] = wrap(gesture.offset - dx / pitch.current);
+        paint();
+        redraw.current?.();
+    }
+
+    function stopDrag(event: PointerEvent<HTMLDivElement>, row: number) {
+        const gesture = gestures.current[row];
+        if (!gesture || gesture.pointer !== event.pointerId) return;
+        gestures.current[row] = null;
+        delete event.currentTarget.dataset.dragging;
+        if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+
+    function navigateRow(event: ReactKeyboardEvent<HTMLDivElement>, row: number) {
+        if (reduced.current) return;
+        const key = event.key;
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
+        event.preventDefault();
+        offsets.current[row] = key === "Home" ? 0 : key === "End" ? rowLength - 1
+            : wrap(offsets.current[row] + (key === "ArrowRight" ? 1 : -1));
+        paint();
+        redraw.current?.();
+    }
     useEffect(() => {
         let endArrival: (() => void) | undefined;
         const arrive = () => {
@@ -54,7 +164,7 @@ export default function Demo({ variant = "violet", locale = "en" }: { variant?: 
                 raf = 0;
                 if (!active) return;
                 if (window.location.hash !== "#glass-tiles") return stop();
-                // The wall fills one viewport; end alignment avoids the shell's top scroll margin.
+                // Preserve direct fragment arrival after preceding content settles.
                 target.scrollIntoView({ block: "end", behavior: "instant" });
             };
             const schedule = () => {
@@ -82,56 +192,54 @@ export default function Demo({ variant = "violet", locale = "en" }: { variant?: 
     }, [pathname]);
 
     return (
-        <section
-            ref={section}
-            id="glass-tiles"
-            lang={locale}
-            aria-labelledby="glass-tiles-title"
-            className="glass-tiles-demo"
-        >
-            <GlassTiles
-                palette={P[variant] ?? P.violet}
-                className="glass-tools-wall"
-                tileColors={portfolioToolColors}
-                tileOffset={paletteOffset}
-                renderTile={tile => {
-                    const tool = portfolioTools[(tile.index + paletteOffset) % portfolioTools.length];
-                    return (
-                        <span className="glass-tool" data-tool-id={tool.id}>
-                            <Image
-                                className={`glass-tool-mark${tool.monochrome ? " glass-tool-monochrome" : ""}`}
-                                src={tool.logo}
-                                alt=""
-                                width={96}
-                                height={96}
-                                unoptimized
-                            />
-                            <span className="glass-tool-name">{tool.id === "hancom" ? "Hancom Office" : tool.name}</span>
-                        </span>
-                    );
-                }}
-            >
-                <div className="glass-tools-caption">
-                    <div className="glass-tools-heading">
-                        <p className="glass-tools-eyebrow">{t("My toolkit", "사용하는 도구")}</p>
-                        <h2 id="glass-tiles-title">{t("Tools I use", "작업에 사용하는 도구")}</h2>
-                    </div>
-                    <div className="glass-tool-picker">
-                        <label htmlFor="glass-tool-select">{t(`Explore all ${portfolioTools.length} tools`, `${portfolioTools.length}가지 도구 둘러보기`)}</label>
-                        <select
-                            id="glass-tool-select"
-                            value={toolOffset}
-                            onChange={event => setToolOffset(Number(event.target.value))}
+        <section ref={section} id="glass-tiles" lang={locale} aria-labelledby="glass-tiles-title" className="glass-tiles-demo">
+            <h2 id="glass-tiles-title" className="glass-tools-hidden">{locale === "ko" ? "도구" : "Tools"}</h2>
+            <GlassTiles palette={palettes[variant] ?? palettes.violet} className="glass-tools-wall" tileColors={portfolioToolColors} slidingRows={slidingRows}>
+                <div className="glass-rows">
+                    {toolRows.map((tools, row) => (
+                        <div
+                            key={tools[0].id}
+                            className="glass-row"
+                            tabIndex={0}
+                            role="group"
+                            aria-label={tools.map(tool => tool.id === "hancom" && locale === "ko" ? "한컴오피스" : tool.name).join(", ")}
+                            aria-keyshortcuts="ArrowLeft ArrowRight Home End"
+                            data-direction={rowSpeeds[row] > 0 ? "left" : "right"}
+                            onFocus={event => { focused.current[row] = event.currentTarget.matches(":focus-visible"); }}
+                            onBlur={() => { focused.current[row] = false; }}
+                            onPointerDown={event => startDrag(event, row)}
+                            onPointerMove={event => drag(event, row)}
+                            onPointerLeave={event => { if (!gestures.current[row]?.dragging) stopDrag(event, row); }}
+                            onPointerUp={event => stopDrag(event, row)}
+                            onPointerCancel={event => stopDrag(event, row)}
+                            onLostPointerCapture={event => stopDrag(event, row)}
+                            onKeyDown={event => navigateRow(event, row)}
                         >
-                            {portfolioTools.map((tool, index) => (
-                                <option key={tool.id} value={index}>{tool.name}</option>
-                            ))}
-                        </select>
-                        <p className="glass-tool-detail" role="status">
-                            <span>{selectedDetails.category}</span>
-                            {selectedDetails.detail}
-                        </p>
-                    </div>
+                            <div
+                                className="glass-row-track"
+                                ref={element => { tracks.current[row] = element; }}
+                                style={{ transform: `translate3d(calc(var(--glass-tile-size) * ${-rowLength - initialOffsets[row]}), 0, 0)` }}
+                                aria-hidden="true"
+                            >
+                                {Array.from({ length: 4 }, (_, copy) => tools.map(tool => (
+                                    <div key={`${copy}-${tool.id}`} className="glass-tool-tile gt__tile" data-copy={copy} style={{ "--gt-tile-glow": tool.color } as CSSProperties}>
+                                        <span className="glass-tool" data-tool-id={tool.id}>
+                                            <Image
+                                                className={`glass-tool-mark${tool.monochrome ? " glass-tool-monochrome" : ""}`}
+                                                src={tool.logo}
+                                                alt=""
+                                                width={96}
+                                                height={96}
+                                                unoptimized
+                                                draggable={false}
+                                            />
+                                            <span className="glass-tool-name">{tool.id === "hancom" ? (locale === "ko" ? "한컴오피스" : "Hancom Office") : tool.name}</span>
+                                        </span>
+                                    </div>
+                                )))}
+                            </div>
+                        </div>
+                    ))}
                 </div>
             </GlassTiles>
         </section>

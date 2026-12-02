@@ -14,7 +14,7 @@
     --surface: #121214;
     --focus-background: #242424;
     --focus-foreground: #fff;
-    background: #050505;
+    background: #000;
     color: #f4f4f6;
     color-scheme: dark;
     font-family: "IRIS Wanted Hangul", var(--font-sans), sans-serif;
@@ -24,13 +24,13 @@
 }
 
 :global(html):has(.portfolio) {
-    background: #050505;
+    background: #000;
     color-scheme: dark;
     scrollbar-gutter: stable;
 }
 
 :global(body):has(.portfolio) {
-    background: #050505;
+    background: #000;
 }
 
 :global(html):has(.project-dialog[open]) {
@@ -111,22 +111,13 @@
     z-index: 50;
     top: 0;
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
+    gap: 24px;
     min-height: 74px;
     padding: 12px 48px;
     border-bottom: 1px solid #1b1b1f;
-    background: #050505;
-}
-
-.wordmark {
-    display: inline-flex;
-    align-items: center;
-    justify-self: start;
-    font-size: 32px;
-    font-weight: 750;
-    letter-spacing: -2px;
-    line-height: 1;
+    background: #000;
 }
 
 /* Keep the supplied full-height card stage unobscured on short landscape screens. */
@@ -143,6 +134,11 @@
     gap: 28px;
     font-size: 14px;
     font-weight: 550;
+}
+
+.site-header nav {
+    min-width: 0;
+    justify-self: center;
 }
 
 .site-header nav a {
@@ -1100,19 +1096,6 @@
     margin-bottom: 38px;
 }
 
-.credential-symbol {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border: 1px solid #5a5a6f;
-    border-radius: 12px;
-    background: #333340;
-    color: #c9ceee;
-    font-size: 25px;
-    font-weight: 550;
-}
-
 .credential-top time {
     color: #bbbBc7;
     font-size: 14px;
@@ -1158,7 +1141,7 @@
 
 .more-section {
     padding-block: 150px;
-    background: #050505;
+    background: #000;
 }
 
 .more-heading {
@@ -1513,13 +1496,10 @@
         padding: 12px 20px;
     }
 
-    .wordmark {
-        font-size: 28px;
-    }
-
     .site-header nav {
-        grid-column: 1 / -1;
-        grid-row: 2;
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: stretch;
         min-width: 0;
         flex-wrap: nowrap;
         justify-content: flex-start;
@@ -1531,10 +1511,6 @@
     }
 
     .site-header nav::-webkit-scrollbar {
-        display: none;
-    }
-
-    .site-header nav a:last-child {
         display: none;
     }
 

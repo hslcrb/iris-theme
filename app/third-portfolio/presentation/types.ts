@@ -19,13 +19,24 @@ export type PresentationChoice = {
     href?: string;
 };
 
+export type PresentationBeat = {
+    title?: string;
+    body?: string;
+    highlight?: string;
+    choice?: number;
+    flipped?: boolean;
+    fact?: number;
+    comparison?: number;
+};
+
 export type PresentationSlide = {
     id: string;
     label: string;
     title: string;
     body: string;
     notes: string;
-    kind: "cover" | "focus" | "compare" | "explore" | "sequence" | "map" | "gift" | "booking" | "outro";
+    kind: "cover" | "focus" | "compare" | "explore" | "sequence" | "map" | "gift" | "booking" | "question" | "outro";
+    beats?: PresentationBeat[];
     images?: PresentationImage[];
     choices?: PresentationChoice[];
     facts?: { label: string; value: string }[];

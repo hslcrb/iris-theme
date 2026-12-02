@@ -18,7 +18,7 @@
     place-items: center;
     isolation: isolate;
     min-height: 90svh;
-    padding: 100px clamp(18px, 4vw, 64px) 126px;
+    padding: 96px clamp(18px, 4vw, 64px);
     overflow: clip;
     background: #000;
 }
@@ -74,193 +74,10 @@
     letter-spacing: -0.045em;
 }
 
-.role-sequence {
-    position: relative;
-}
-
-.role-window {
-    display: grid;
-    align-items: center;
-    justify-items: center;
-    min-height: 112px;
-    margin-top: 3px;
-    overflow: clip;
-}
-
-.role-line {
-    grid-area: 1 / 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.22em;
-    font-size: clamp(35px, 5.1vw, 74px);
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.05em;
-    will-change: transform, opacity;
-    pointer-events: none;
-}
-
-.role-line[data-role="talent"] {
-    font-size: clamp(30px, 4.6vw, 66px);
-    letter-spacing: -0.045em;
-}
-
-.hero:lang(ko) .role-line {
-    font-size: clamp(30px, 4.3vw, 64px);
-    letter-spacing: -0.04em;
-}
-
-.hero:lang(ko) .role-line[data-role="talent"] {
-    font-size: clamp(28px, 4.1vw, 60px);
-}
-
-.role-word {
-    position: relative;
-    display: inline-grid;
-}
-
-.text-reserve {
-    grid-area: 1 / 1;
-    visibility: hidden;
-    white-space: nowrap;
-}
-
-.typed-role {
-    position: absolute;
-    inset: 0 auto auto 0;
-    white-space: nowrap;
-}
-
-.caret {
-    position: absolute;
-    top: 15%;
-    width: 2px;
-    height: 72%;
-    margin-left: 5px;
-    background: #b7fb63;
-}
-
-.role-icon {
-    flex: 0 0 auto;
-    width: auto;
-    height: 0.7em;
-    object-fit: contain;
-    margin-top: 0.045em;
-}
-
-.caption-window {
-    display: grid;
-    align-items: stretch;
-    width: min(100%, 420px);
-    min-height: 3.2em;
-    margin: 8px auto 0;
-    overflow: clip;
-    font-size: 16px;
-}
-
-.description {
-    grid-area: 1 / 1;
-    display: grid;
-    place-items: center;
-    min-height: 3.2em;
-    margin: 0;
-    color: #b9b9c1;
-    font-size: inherit;
-    font-weight: 400;
-    line-height: 1.6;
-    letter-spacing: -0.01em;
-    word-break: keep-all;
-    will-change: transform, opacity;
-}
-
-.intro-caption {
-    position: absolute;
-    z-index: 1;
-    top: clamp(34px, 8svh, 84px);
-    left: 24px;
-    right: 24px;
-    margin: 0;
-    color: #dbedff;
-    font-size: clamp(18px, 2vw, 26px);
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: -0.025em;
-    text-align: center;
-    text-wrap: balance;
-    word-break: keep-all;
-}
-
-.stage-footer {
-    position: absolute;
-    z-index: 2;
-    inset: auto clamp(20px, 4vw, 64px) 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.work-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    min-height: 44px;
-    padding: 10px 15px;
-    border-radius: 24px;
-    color: #f8f8f5;
-    background: rgb(0 0 0 / 88%);
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.4;
-    text-decoration: underline;
-    text-underline-offset: 0.24em;
-    text-decoration-thickness: 1px;
-}
-
-.controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px;
-    padding: 3px;
-    border: 1px solid rgb(255 255 255 / 18%);
-    border-radius: 28px;
-    background: #000;
-}
-
-.controls button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 44px;
-    padding: 10px 13px;
-    border-radius: 24px;
-    color: #f8f8f5;
-    font-size: 14px;
-    line-height: 1.4;
-    white-space: nowrap;
-    transition: background-color 160ms;
-}
-
-.controls button svg,
-.work-link svg {
-    flex-shrink: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .controls button:hover,
-    .work-link:hover {
-        background: #252525;
-    }
-}
-
 .hero a:focus-visible,
 .hero button:focus-visible,
 .headline:focus-visible {
-    outline: 2px solid #b7fb63;
+    outline: 2px solid #ddd;
     outline-offset: 5px;
 }
 
@@ -268,16 +85,6 @@
 .hero button:focus-visible {
     color: #fff;
     background: #000;
-}
-
-.intro-progress {
-    position: absolute;
-    z-index: 1;
-    inset: auto 0 0;
-    height: 2px;
-    background: #426aff;
-    transform-origin: left;
-    transition: opacity 600ms;
 }
 
 .skip-link {
@@ -306,19 +113,9 @@
     border: 0;
 }
 
-@media (max-width: 900px) {
-    .stage {
-        padding-block: 90px 126px;
-    }
-
-    .role-window {
-        min-height: 85px;
-    }
-}
-
 @media (max-width: 540px) {
     .stage {
-        padding: 90px 18px 158px;
+        padding: 80px 18px;
     }
 
     .pretitle-line {
@@ -332,44 +129,6 @@
 
     .hero:lang(ko) .title-line {
         font-size: clamp(40px, 11vw, 58px);
-    }
-
-    .role-line {
-        font-size: clamp(29px, 8.6vw, 46px);
-    }
-
-    .role-line[data-role="talent"] {
-        font-size: clamp(24px, 7.1vw, 38px);
-    }
-
-    .hero:lang(ko) .role-line,
-    .hero:lang(ko) .role-line[data-role="talent"] {
-        font-size: clamp(26px, 6.6vw, 35px);
-    }
-
-    .role-window {
-        min-height: 68px;
-    }
-
-    .caption-window {
-        max-width: 300px;
-        font-size: 15px;
-    }
-
-    .stage-footer {
-        inset: auto 18px 18px;
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .work-link {
-        padding-inline: 11px;
-        font-size: 14px;
-    }
-
-    .controls button {
-        padding-inline: 11px;
     }
 }
 

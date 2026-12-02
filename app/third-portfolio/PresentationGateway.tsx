@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useId, useState, type PointerEvent } from "react";
 import type { PortfolioLocale } from "./locale";
 import styles from "./PresentationGateway.module.css";
@@ -91,11 +91,6 @@ export default function PresentationGateway({ locale }: { locale: PortfolioLocal
 
     return (
         <div className={styles.gateway} data-presentation-gateway="true">
-            <div className={styles["gateway-intro"]}>
-                <h3>{t("Design process\nand implementation", "기획부터\n디자인과 구현까지")}</h3>
-                <p>{t("Explore the actual designs, diagrams and decisions from each project", "실제 디자인과 도식으로 살펴보는 두 프로젝트의 제작 과정")}</p>
-            </div>
-
             <div className={styles["project-choices"]} role="group" aria-label={t("Choose a presentation", "발표 프로젝트 선택")}>
                 {presentations.map((item, index) => (
                     <button
@@ -119,7 +114,6 @@ export default function PresentationGateway({ locale }: { locale: PortfolioLocal
                             />
                         )}
                         <span className={styles["choice-name"]}>{item.name[locale]}</span>
-                        <ArrowUpRight size={17} aria-hidden="true" />
                     </button>
                 ))}
             </div>
@@ -142,7 +136,6 @@ export default function PresentationGateway({ locale }: { locale: PortfolioLocal
                             onPointerLeave={resetPreview}
                             onPointerCancel={resetPreview}
                         >
-                            <span className={styles["artwork-label"]}>{t("Project design", "프로젝트 디자인")}</span>
                             <motion.div
                                 className={styles["artwork-surface"]}
                                 style={{ rotateX: reduceMotion ? 0 : rotateX, rotateY: reduceMotion ? 0 : rotateY }}
@@ -160,7 +153,7 @@ export default function PresentationGateway({ locale }: { locale: PortfolioLocal
 
                         <div className={styles["preview-copy"]}>
                             <p className={styles["project-type"]}>{project.name[locale]} · {project.type[locale]}</p>
-                            <h4>{project.title[locale]}</h4>
+                            <h3>{project.title[locale]}</h3>
                             <p className={styles["project-description"]}>{project.description[locale]}</p>
                             <ul className={styles["project-topics"]} aria-label={t("Presentation topics", "발표 주제")}>
                                 {project.topics.map((topic) => <li key={topic.en}>{topic[locale]}</li>)}
@@ -174,10 +167,6 @@ export default function PresentationGateway({ locale }: { locale: PortfolioLocal
                 </AnimatePresence>
             </div>
 
-            <p className={styles["sequence-note"]}>
-                <span className={styles["sequence-line"]} aria-hidden="true" />
-                {t("Continue from Hetras to Sejong Center in this tab", "헤트라스 마지막 장에서 세종문화회관 발표로 이동")}
-            </p>
             <p className={styles["screen-reader-status"]} role="status" aria-live="polite">
                 {t(`${project.name.en} presentation selected`, `${project.name.ko} 발표 선택됨`)}
             </p>
