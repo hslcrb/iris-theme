@@ -11,6 +11,7 @@ import type { PortfolioLocale } from "./locale";
 import styles from "./AiNativeHero.module.css";
 
 const LIVE_START = Math.max(INTRO_DURATION, ROLE_START + 1000);
+const HEADLINE_START = 11000;
 
 const heroCopy = {
     en: {
@@ -72,7 +73,7 @@ export default function AiNativeHero({ locale = "en" }: { locale?: PortfolioLoca
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const stageRef = useRef<HTMLDivElement>(null);
     const identityY = useMotionValue(0);
-    const playback = useRef({ elapsed: LIVE_START, paused: false, reduced: false, refresh: () => {} });
+    const playback = useRef({ elapsed: HEADLINE_START, paused: false, reduced: false, refresh: () => {} });
     const pointer = useRef<HeroPointer>({ x: 0, y: 0, active: false });
     const [frame, setFrame] = useState(() => heroFrame(LIVE_START));
     const [reduced, setReduced] = useState(false);

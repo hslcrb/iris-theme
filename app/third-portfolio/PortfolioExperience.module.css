@@ -1439,7 +1439,18 @@
     }
 
     .site-header nav {
+        justify-self: stretch;
+        min-width: 0;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
         gap: 14px;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: none;
+    }
+
+    .site-header nav::-webkit-scrollbar {
+        display: none;
     }
 
     .section-heading,

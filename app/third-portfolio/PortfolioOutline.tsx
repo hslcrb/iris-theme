@@ -51,7 +51,19 @@ export function IntroductionOutline({ locale, children }: Props) {
                             <span>{localize(profile.school, locale)}</span>
                         </dd>
                     </div>
-                    <div><dt>{t("Department", "학과")}</dt><dd>{localize(profile.department, locale)}</dd></div>
+                    <div>
+                        <dt>{t("Department", "학과")}</dt>
+                        <dd className={styles["identity-fact"]}>
+                            <Image
+                                className={styles["department-emblem"]}
+                                src="/third-portfolio/profile/cyberguardians-white.png"
+                                width={512}
+                                height={512}
+                                alt={t("CyberGuardians", "사이버가디언즈")}
+                            />
+                            <span>{localize(profile.department, locale)}</span>
+                        </dd>
+                    </div>
                     <div>
                         <dt>{t("Location", "지역")}</dt>
                         <dd className={styles["identity-fact"]}>
@@ -79,7 +91,7 @@ export function ProjectsOutline({ locale, children }: Props) {
 export function PresentationOutline({ locale }: Props) {
     const t = (en: string, ko: string) => choose(locale, en, ko);
     return (
-        <Section id="presentation" title={t("Presentation", "발표")}>
+        <Section id="presentation" title={t("Employment-linked projects", "채용연계 프로젝트")}>
             <PresentationGateway locale={locale} />
         </Section>
     );
