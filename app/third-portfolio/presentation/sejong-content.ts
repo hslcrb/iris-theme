@@ -2,6 +2,7 @@ import type { PresentationData, PresentationImage } from "./types";
 
 const site = "https://renewsejongpac.rhee.life";
 const board = "https://www.figma.com/board/zfSYLSrl68L2yzff3rveZG/";
+const design = "https://www.figma.com/design/iCWttXYRyKdNfveOn1iuNw/";
 const projectAssets = "/third-portfolio/projects/sejong";
 const presentationAssets = `${projectAssets}/presentation`;
 
@@ -69,6 +70,24 @@ const wireHover: PresentationImage = {
     alt: "피그잼 와이어프레임 원본. 세로로 쌓인 카드에 호버 동작을 메모한 설계안",
     label: "피그잼 와이어프레임 원본 · 호버 카드 설계",
     source: `${board}?node-id=280-1690`,
+};
+
+const bookingInitial: PresentationImage = {
+    src: `${presentationAssets}/05-figma-booking-initial.png`,
+    width: 1321,
+    height: 1124,
+    alt: "피그마 예약 화면 원본. 날짜에 맞는 프로그램을 보여주고, 프로그램을 선택하기 전에는 회차와 인원 선택 및 예매 버튼을 비활성화한 상태",
+    label: "피그마 원본 · 예약 화면의 선택 전 상태",
+    source: `${design}?node-id=81-91748`,
+};
+
+const bookingSelected: PresentationImage = {
+    src: `${presentationAssets}/06-figma-booking-selected.png`,
+    width: 1321,
+    height: 1124,
+    alt: "피그마 예약 화면 원본. 일무 프로그램이 선택되고 회차와 인원, 공연 예매 버튼이 활성화된 상태",
+    label: "피그마 원본 · 예약 화면의 선택 후 상태",
+    source: `${design}?node-id=81-97126`,
 };
 
 export const sejongPresentation: PresentationData = {
@@ -231,16 +250,25 @@ export const sejongPresentation: PresentationData = {
             label: "예약과 탐색",
             title: "날짜로 찾거나,\n종류로 고르거나.",
             body: "날짜를 누르면 그날의 프로그램을 확인하고 회차와 인원을 고릅니다. 아직 일정을 정하지 않은 사람은 공연·전시·교육 탭에서 먼저 살펴볼 수 있습니다.",
-            notes: "기존 캘린더는 보기만 하는 달력이었는데, 날짜를 누르면 그날 프로그램이 나오고 회차랑 인원까지 고를 수 있게 했습니다. 프로그램은 공연, 전시, 교육 탭으로 나눴습니다. 날짜별 프로그램 선택과 프로그램 유형별 탐색의 역할을 나누어 설명합니다. 실제 동작은 연결된 리뉴얼 사이트와 관람예약 체험 페이지에서 보여줍니다. 이 발표에 임의의 공연 날짜나 회차를 추가하지 않습니다.",
+            notes: "기존 캘린더는 보기만 하는 달력이었는데, 날짜를 누르면 그날 프로그램이 나오고 회차랑 인원까지 고를 수 있게 했습니다. 프로그램은 공연, 전시, 교육 탭으로 나눴습니다. 실제 세종문화회관 디자인 파일의 예약 상태 두 장을 전환해, 프로그램을 선택하기 전과 선택한 뒤에 회차·인원·예매 버튼이 달라지는 것을 보여줍니다. 화면에 보이는 날짜와 공연명은 원본 설계 당시의 상태이며 현재 예매 가능 정보를 뜻하지 않습니다. 실제 동작은 연결된 리뉴얼 사이트와 관람예약 체험 페이지에서 보여줍니다. 이 발표에 임의의 공연 날짜나 회차를 추가하지 않습니다.",
             kind: "explore",
             choices: [
                 {
                     id: "date-first",
-                    label: "날짜부터",
+                    label: "날짜 선택",
                     title: "관람할 날이 정해진 사람",
                     body: "날짜를 선택한 뒤 해당 프로그램을 확인하고, 회차와 인원을 고르는 흐름으로 이어집니다.",
-                    image: home,
+                    image: bookingInitial,
                     facts: ["날짜 선택", "프로그램 확인", "회차·인원 선택"],
+                    href: `${site}/booking/experience/`,
+                },
+                {
+                    id: "program-selected",
+                    label: "회차·인원 선택",
+                    title: "선택한 프로그램에서 예매로",
+                    body: "실제 피그마의 선택 후 상태입니다. 선택한 프로그램을 표시하고, 회차와 인원 선택에서 예매 버튼까지 다음 행동을 이어 줍니다.",
+                    image: bookingSelected,
+                    facts: ["프로그램 선택 표시", "회차·인원 선택 활성화", "예매 버튼 활성화"],
                     href: `${site}/booking/experience/`,
                 },
                 {

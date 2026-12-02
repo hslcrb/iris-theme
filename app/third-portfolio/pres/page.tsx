@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { PortfolioDocumentLanguage } from "../locale-links";
 import "../portfolio-font.css";
-import { PresentationDeck } from "./PresentationDeck";
+import { CasePresentation } from "../presentation/CasePresentation";
+import { hetrasPresentation } from "../presentation/hetras-content";
 
 const title = "헤트라스 상세페이지 리디자인 발표 | 이호세";
-const description = "헤트라스 망고씨드버터 퍼퓸 핸드크림 상세페이지의 기획부터 향 선택, 사용법, 실제 수정 전후와 최종 디자인까지 소개합니다.";
+const description = "향과 사용감, 선물로 받게 될 구성을 직접 살펴보는 헤트라스 상세페이지 리디자인 발표. 실제 원고와 디자인 자료를 따라 세종문화회관 발표까지 이어집니다.";
 
 export const metadata: Metadata = {
     title: { absolute: title },
@@ -37,7 +38,7 @@ export default function PresentationPage() {
     return (
         <div className="portfolio-language" lang="ko">
             <PortfolioDocumentLanguage locale="ko" />
-            <PresentationDeck />
+            <CasePresentation key="hetras" data={hetrasPresentation} />
         </div>
     );
 }

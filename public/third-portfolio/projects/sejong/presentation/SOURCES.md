@@ -1,6 +1,6 @@
 # Sejong presentation source record
 
-Recorded on 2 December 2026 (Korea Standard Time). This directory contains authentic FigJam exports used by the Sejong presentation. The authored presentation text is Korean. This provenance record is English for maintainers.
+Recorded on 2 December 2026 (Korea Standard Time). This directory contains authentic Figma and FigJam exports used by the Sejong presentation. The authored presentation text is Korean. This provenance record is English for maintainers.
 
 ## Narrative authority
 
@@ -64,4 +64,26 @@ No synthetic performance dates, session times, audience counts, seat availabilit
 
 ## Account coverage and access
 
-The connected Figma tool inventory does not expose a general account-wide Design/FigJam file search. The known authentic board above was fully inventoried at its root and its relevant nodes were then inspected. A current read of Design file [`i1fKtaHkoXQwtaNsCxhgBm`, node `2697:724`](https://www.figma.com/design/i1fKtaHkoXQwtaNsCxhgBm/?node-id=2697-724) returned an editor-access denial; the identity check confirmed the active connection, but no permissions were changed. Existing research records an earlier authorized browser reading of that frame. A browser fallback attempt in this child agent could not acquire the originating browser context. This record therefore does not claim that every file in the user's account was searched or opened.
+The connected Figma tool inventory does not expose a general account-wide Design/FigJam file search. The known authentic board above was fully inventoried at its root and its relevant nodes were then inspected. A current read of Design file [`i1fKtaHkoXQwtaNsCxhgBm`, node `2697:724`](https://www.figma.com/design/i1fKtaHkoXQwtaNsCxhgBm/?node-id=2697-724) returned an editor-access denial; the identity check confirmed the active connection, but no permissions were changed. Existing research records an earlier authorized browser reading of that frame. A browser fallback attempt in this child agent initially could not acquire the originating browser context.
+
+The main agent subsequently completed the permitted browser fallback in the originating signed-in account. Figma Recents exposed the real file **세종문화회관 본격 사이트 디자인**, [`iCWttXYRyKdNfveOn1iuNw`](https://www.figma.com/design/iCWttXYRyKdNfveOn1iuNw/?node-id=0-1). This is a different file from the denied older file above. The official connector successfully read the newly discovered file's page list, `Page 1`, the actual wireframe group, and the relevant interaction-state page. The browser discovery therefore resolved the missing actual design-file location without modifying account permissions. This record still does not claim that every file in the user's account was searched or opened.
+
+## Newly discovered real design file and interaction states
+
+The new file's `Page 1` contains a color-system frame, complete site captures, a 와이어프레임 section (`130:9`), UI디자인 (`131:1627`), and UI결과물 (`131:2837`). The wireframe is another copy of the same historical draft and retains the provisional content described above; it was not substituted for the clean FigJam source fragments. The UI디자인 section contains an uploaded full-page image (`131:1623`). The final-page booking section (`97:232`) was rendered and inspected as corroborating evidence, but was not saved as an additional redundant asset.
+
+The `04 · 모션 & 흐름` page (`53:5`) was empty when inspected. The `13 · V5 — 인터랙션 상태` page (`75:3`) contains actual authored component-state groups, including HomeHero, Booking, QuickBooking, HomeDiscovery, ProgramCatalog, VisitPreview, and individual control feedback states. These names establish the contents of the design file, not that an animation was executed or that the historical `/v5/` application remains the live route. The presentation continues to link to the current root application.
+
+The QuickBooking group [`88:45734`](https://www.figma.com/design/iCWttXYRyKdNfveOn1iuNw/?node-id=88-45734) has native states named `quick-booking-initial`, `quick-booking-empty`, `quick-booking-next-month`, `quick-booking-past`, `quick-booking-ready`, `quick-booking-selected`, and `quick-booking-time`. The following two genuine component-state exports were visually inspected and added without modification:
+
+| Local asset | Exact Figma source | Rendered dimensions | What it proves |
+| --- | --- | --- | --- |
+| `05-figma-booking-initial.png` | [Node `81:91748`](https://www.figma.com/design/iCWttXYRyKdNfveOn1iuNw/?node-id=81-91748) | 1321 × 1124 | Date-led program discovery before program selection; session, attendee and booking controls are disabled. |
+| `06-figma-booking-selected.png` | [Node `81:97126`](https://www.figma.com/design/iCWttXYRyKdNfveOn1iuNw/?node-id=81-97126) | 1321 × 1124 | The author's selected-program state; the selected program receives a checkmark, with session and attendee values and an enabled booking action. |
+
+```text
+3c655ec0e58bd81b481ce2c33009e847baa414840e40a7d6859db668494b3c04  05-figma-booking-initial.png
+dab89e9cf3e2542f099ac214908ed0b5d5b7cb0ab1835e6c8305b6f41f9bf688  06-figma-booking-selected.png
+```
+
+Their combined size is 157,181 bytes. Figma reports a natural width of 1320 pixels and returns a 1321-pixel PNG because of its rendered bounds; the presentation uses the actual PNG dimensions. The source's October 2026 date, program names, selected session, and attendee value are preserved as historical design-state evidence. They are not current availability claims and were not created for this presentation. The booking chapter now switches between these two originals and the existing program-catalog capture while preserving the nine-chapter narrative based on the current root script.
