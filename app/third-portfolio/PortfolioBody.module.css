@@ -29,7 +29,7 @@
     outline-offset: 6px;
 }
 .body ::selection {
-    color: inherit;
+    color: currentColor;
     background: rgb(211 211 211 / 30%);
 }
 .section {

@@ -74,7 +74,7 @@
 .portfolio::selection,
 .portfolio *::selection {
     background: rgb(211 211 211 / 30%);
-    color: inherit;
+    color: currentColor;
 }
 
 .portfolio :is(section, [id]) {

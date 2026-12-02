@@ -25,7 +25,7 @@
 .presentation::selection,
 .presentation ::selection {
     background: rgb(211 211 211 / 30%);
-    color: inherit;
+    color: currentColor;
 }
 
 .presentation :where(h1, h2, h3, p, figure, dl) {
