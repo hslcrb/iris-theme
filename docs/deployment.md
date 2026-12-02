@@ -1,5 +1,50 @@
 # Deployment
 
+## Completed journal handoff and stable image layout - 2 December 2026
+
+**Status: PR 23 is merged to main, its automatic Cloudflare build succeeded, and the exact logged Worker version was independently observed at 100% traffic. Fresh production checks found intrinsic dimensions on all 89 journal images and stable settled fragment positions in the tested English and Korean desktop and mobile layouts.** The full implementation and continuation remain in [Part XXV](portfolio-development-log.md#semantic-references-and-localized-journal). [Verification](verification.md) gives the measured results and their limits; the [structured image-layout record](references/journal-image-layout-verification.json) preserves the release and browser observations.
+
+### Published source and native activation
+
+| Release identity | Observed value |
+| --- | --- |
+| Repository and branch | `hslcrb/iris-theme` / `main` |
+| Source pull request | [PR 23](https://github.com/hslcrb/iris-theme/pull/23) |
+| Source review | [COMMENT review 6146126148](https://github.com/hslcrb/iris-theme/pull/23#pullrequestreview-6146126148) |
+| Reviewed head | `49bc9bb2d1173cfeb4356b3abd644b20402ad10c` |
+| Source merge | `5724bf2b7dc507aa65cda8ad438762d6b72adb99` |
+| Exact source tree | `906dbfd0526a5c7bf340521ff5719e57f7291af5` |
+| Automatic native build | `d7c460e2-6087-4ea4-ae63-e07d10a11521` |
+| Build event | `push_event`, branch `main`, exact source merge above |
+| Build created | `2026-12-02T07:02:47.903Z` |
+| Build completed | `2026-12-02T07:04:09.157Z`, stopped with outcome `success` (16:04:09 Asia/Seoul) |
+| Logged and independently active Worker version | `54fac85d-51f7-44a6-80f3-fb2a7c92faa3` |
+| Active deployment | `96de0481-4678-42eb-9a94-51c27e69e30a` |
+| Deployment created | `2026-12-02T07:04:05.029512Z` |
+| Observed traffic | 100% on the exact logged version |
+
+The source is divided into code commit [`5b8bcdd046a47f1a58e81209cd3c8b43eb3a43ef`](https://github.com/hslcrb/iris-theme/commit/5b8bcdd046a47f1a58e81209cd3c8b43eb3a43ef) and journal/head commit [`49bc9bb2d1173cfeb4356b3abd644b20402ad10c`](https://github.com/hslcrb/iris-theme/commit/49bc9bb2d1173cfeb4356b3abd644b20402ad10c). The source review is a comment published through the connected account, not approval attributed to a different GitHub identity. The final merge tree matches the verified local source.
+
+The configured HTTPS Git remote could be read, but its push failed because the environment supplied no username. Publication used the already authorized GitHub connector and Git data API. Every uploaded blob and the resulting complete tree were compared with the local bytes before publication. This changed the source transport without replacing the repository, native deployment path or reviewed content.
+
+An earlier open [PR 22](https://github.com/hslcrb/iris-theme/pull/22) was also recovered at head `4b5c5ab106ca249f587653eb00a01bb005d7a044`. Comparing the remote PR 22 and PR 23 trees showed identical image-layout implementation and the same two original localized-reader captures; only five continuation, evidence and receipt files differed. After PR 23 merged, PR 22 was closed as superseded. Its branch was retained, preserving the earlier prepared work and review history.
+
+### Unchanged deployment pipeline and frozen export
+
+A fresh configuration read confirmed automatic builds enabled, previews disabled, branch `main`, path inclusion `*` and no pipeline substitution. The existing Worker remains `iris-theme`, script tag `fa8d1689bac441618d0d62c2b52b0f1f`, with trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc`. Build and deploy commands remain `npm ci && npm run build` and `npx --yes cf@1.0.0-rc.6 deploy ./out`. The release used the native push trigger; no GitHub Actions workflow, manual asset upload or replacement deployment project was introduced.
+
+The native build prepared dimensions for 92 local image assets, compiled in 6.3 seconds, completed TypeScript in 5.9 seconds and generated 23 routes. Deployment uploaded 85 files and reused 335. The verified local export contains 420 files totaling 43,487,388 bytes. The image manifest covers the asset directory; its 92 assets are not the number of distinct images referenced by the journal.
+
+The frozen canonical Markdown is 734,449 UTF-8 bytes with SHA-256 `c9ba2ee9a74e26fd34e606e01e068a2bcaf8aef158fe28b595fe23baddf04658`. The full rendered articles contain 800,883 English characters and 488,943 Korean characters, and both occur intact in their static exports. Current-source Korean coverage is 1,714 of 1,714 fragments with none missing; the 1,697 earlier accepted entries remain unchanged. Both languages retain 305 headings, four date groups containing 278 tasks, and 89 image occurrences representing 86 unique files. The checked catalog is 1,530,370 bytes with SHA-256 `5c6d0521ac5de368e0f1509c40bfb41501b9d33f66253541e53109588e2907a4`.
+
+### Production result and receipt boundary
+
+Before this release, the PR 21 reader exposed 86 image elements with no width or height attributes, and the inspected late fragment target was 11,182.21875 pixels below the viewport. After PR 23 activated, all 89 image elements had intrinsic width and height. The tested Korean desktop task destination settled at 126.34375 pixels in two observations, the same English destination at 125.703125 pixels, and the Korean mobile continuation destination at 126 pixels in two observations. A final desktop continuation check settled at 126.15625 pixels. No horizontal overflow was observed in those tested layouts. Intermediate readings during the page's existing smooth scroll are not treated as its final position.
+
+The actual [desktop](images/development/semantic-motion/journal-anchor-after-desktop.jpg) and [mobile](images/development/semantic-motion/journal-anchor-after-mobile.jpg) captures record the corrected live page. The desktop JPEG is 1916 by 917 pixels from a 1920-by-919 viewport; the mobile JPEG is 386 by 835 pixels from the requested 390-by-844 viewport. The viewport override was reset and the live journal was marked for review after inspection.
+
+This receipt, its structured evidence and the two post-release captures complete the frozen narrative's verification record. Preparing those two additional capture assets produces a 94-entry image inventory, while the rendered journal retains its 89 occurrences and 86 unique referenced files. They do not change the application code, canonical journal or translation catalog. The identifiers above describe the verified PR 23 content release. A later ordinary main push for these receipt assets still follows the existing all-path native trigger and can receive different release identifiers; it is not evidence that the tested source or original observations changed. Physical wheel behavior, the Alt-key Deep-mode gesture and a new full-site visual review are outside this focused production check.
+
 ## Semantic interface and complete bilingual journal - 2 December 2026
 
 **Historical release status: PR 17 through PR 21 completed the existing native main-push pipeline. Each logged Worker version matched the active deployment at its recorded checkpoint. PR 21 was reconfirmed at 100% traffic during the continuation audit on 2 December 2026.** The detailed implementation, source comparisons, failed approaches and corrected interpretation remain in [Part XXV](portfolio-development-log.md#semantic-references-and-localized-journal). [Verification](verification.md) separates local source and export checks from measured production-browser results.

@@ -1,0 +1,174 @@
+{
+    "schemaVersion": 1,
+    "date": "2026-12-02",
+    "timezone": "Asia/Seoul",
+    "repository": "hslcrb/iris-theme",
+    "baselineSource": "5ae86723352141c290742acc2b14c0aac2c35032",
+    "verifiedSource": "5724bf2b7dc507aa65cda8ad438762d6b72adb99",
+    "verifiedTree": "906dbfd0526a5c7bf340521ff5719e57f7291af5",
+    "pullRequest": 23,
+    "reviewId": 6146126148,
+    "sourcePublication": {
+        "method": "Authorized GitHub connector Git data API",
+        "blobAndTreeMatch": true,
+        "httpsPushFailure": "No username available",
+        "supersededPullRequest": 22,
+        "priorBranchRetained": true,
+        "implementationMatchesPriorPR": true
+    },
+    "release": {
+        "buildId": "d7c460e2-6087-4ea4-ae63-e07d10a11521",
+        "event": "push_event",
+        "branch": "main",
+        "outcome": "success",
+        "created": "2026-12-02T07:02:47.903Z",
+        "completed": "2026-12-02T07:04:09.157Z",
+        "workerVersion": "54fac85d-51f7-44a6-80f3-fb2a7c92faa3",
+        "deployment": "96de0481-4678-42eb-9a94-51c27e69e30a",
+        "deploymentCreated": "2026-12-02T07:04:05.029512Z",
+        "percentage": 100,
+        "logAndActiveVersionMatch": true
+    },
+    "sourceChecks": {
+        "regressionsPassed": 49,
+        "finalJournalRerunPassed": 11,
+        "lintErrors": 0,
+        "preexistingLintWarnings": 2,
+        "productionRoutes": 23,
+        "markupPages": 7,
+        "markupErrors": 0,
+        "koreanFragments": {
+            "current": 1714,
+            "translated": 1714,
+            "missing": 0
+        },
+        "unchangedPreviouslyPublishedKoreanEntries": 1697,
+        "headingCountPerLocale": 305,
+        "imageOccurrencesPerLocale": 89,
+        "uniqueArticleImages": 86,
+        "canonicalMarkdownSha256": "c9ba2ee9a74e26fd34e606e01e068a2bcaf8aef158fe28b595fe23baddf04658"
+    },
+    "browserMethod": "Native navigation links through the authorized Browser extension; read-only DOM geometry checks after the existing smooth scrolling settled.",
+    "observations": [
+        {
+            "phase": "before",
+            "locale": "ko",
+            "viewport": {
+                "width": 1920,
+                "height": 919
+            },
+            "imageOccurrences": 86,
+            "missingIntrinsicDimensions": 86,
+            "targetTop": 11182.21875,
+            "loadedImages": 12,
+            "fragment": "2-december-2026-completing-source-comparisons-within-the-existing-translation-allowance",
+            "result": "Requested target below viewport"
+        },
+        {
+            "phase": "after",
+            "locale": "ko",
+            "viewport": {
+                "width": 1920,
+                "height": 919
+            },
+            "imageOccurrences": 89,
+            "missingIntrinsicDimensions": 0,
+            "targetTopSamples": [
+                126.34375,
+                126.34375
+            ],
+            "headerBottom": 90,
+            "loadedImages": 10,
+            "horizontalOverflow": false,
+            "fragment": "2-december-2026-completing-source-comparisons-within-the-existing-translation-allowance",
+            "result": "Correct target stable below header"
+        },
+        {
+            "phase": "language-switch",
+            "locale": "en",
+            "viewport": {
+                "width": 1920,
+                "height": 919
+            },
+            "imageOccurrences": 89,
+            "missingIntrinsicDimensions": 0,
+            "targetTop": 125.703125,
+            "headerBottom": 90,
+            "loadedImages": 26,
+            "horizontalOverflow": false,
+            "documentLanguage": "en",
+            "fragmentPreserved": true,
+            "fragment": "2-december-2026-completing-source-comparisons-within-the-existing-translation-allowance",
+            "result": "Same target reached after language navigation"
+        },
+        {
+            "phase": "mobile",
+            "locale": "ko",
+            "viewport": {
+                "width": 390,
+                "height": 844
+            },
+            "documentWidth": 386,
+            "imageOccurrences": 89,
+            "missingIntrinsicDimensions": 0,
+            "targetTopSamples": [
+                126,
+                126
+            ],
+            "headerBottom": 108,
+            "loadedImages": 25,
+            "horizontalOverflow": false,
+            "fragment": "2-december-2026-completing-the-interrupted-journal-release",
+            "result": "Latest target stable below header"
+        },
+        {
+            "phase": "restored-desktop",
+            "locale": "ko",
+            "viewport": {
+                "width": 1920,
+                "height": 919
+            },
+            "imageOccurrences": 89,
+            "missingIntrinsicDimensions": 0,
+            "targetTop": 126.15625,
+            "headerBottom": 90,
+            "horizontalOverflow": false,
+            "fragment": "2-december-2026-completing-the-interrupted-journal-release",
+            "result": "Current continuation visible"
+        }
+    ],
+    "screenshots": [
+        {
+            "path": "../images/development/semantic-motion/journal-anchor-before.jpg",
+            "width": 1916,
+            "height": 917,
+            "format": "JPEG",
+            "phase": "before"
+        },
+        {
+            "path": "../images/development/semantic-motion/journal-anchor-after-desktop.jpg",
+            "width": 1916,
+            "height": 917,
+            "format": "JPEG",
+            "phase": "restored-desktop"
+        },
+        {
+            "path": "../images/development/semantic-motion/journal-anchor-after-mobile.jpg",
+            "width": 386,
+            "height": 835,
+            "format": "JPEG",
+            "phase": "mobile"
+        }
+    ],
+    "console": {
+        "observedApplicationErrors": 0,
+        "extensionErrors": 4,
+        "extensionErrorDescription": "Duplicate pickerOverlay declaration in an extension content script"
+    },
+    "limitations": [
+        "Immediate readings during smooth scrolling are not final target positions.",
+        "No new physical mouse/trackpad, Alt-key Deep gesture, browser-engine or full application visual audit is claimed.",
+        "Complete-article equality is a local export check; remote activation is established through the native build and active Worker version."
+    ],
+    "viewportReset": true
+}

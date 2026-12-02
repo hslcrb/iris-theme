@@ -1,5 +1,63 @@
 # Verification
 
+## Verified journal handoff and fragment positioning - 2 December 2026
+
+**Status: the recovered image-layout correction passed source, export and native deployment checks, and fresh production observations confirmed stable settled fragment positions in the tested Korean and English layouts.** The verified source is [PR 23](https://github.com/hslcrb/iris-theme/pull/23), merged as [`5724bf2b7dc507aa65cda8ad438762d6b72adb99`](https://github.com/hslcrb/iris-theme/commit/5724bf2b7dc507aa65cda8ad438762d6b72adb99), tree `906dbfd0526a5c7bf340521ff5719e57f7291af5`. [Deployment](deployment.md) records its source publication and exact build-to-version correlation. The [structured image-layout record](references/journal-image-layout-verification.json) accompanies the measurements below.
+
+### Fresh local checks and complete export
+
+| Check | Observed result |
+| --- | --- |
+| Source review | COMMENT review [6146126148](https://github.com/hslcrb/iris-theme/pull/23#pullrequestreview-6146126148) on head `49bc9bb2d1173cfeb4356b3abd644b20402ad10c` |
+| Integrated regression suites | 49 passed: 11 journal, 17 presentation, 17 hero and 4 locale checks |
+| Final journal repeat | All 11 checks passed after the continuation narrative and Korean translation were complete |
+| Lint | 0 errors; the same 2 existing warnings in the untouched diagonal-review component |
+| TypeScript and production build | Passed; 23 generated routes |
+| Frozen local output | 420 files; 43,487,388 bytes |
+| Canonical source | 734,449 UTF-8 bytes; SHA-256 `c9ba2ee9a74e26fd34e606e01e068a2bcaf8aef158fe28b595fe23baddf04658` |
+| Complete English article | All 800,883 characters present in the automatic entry and explicit English export |
+| Complete Korean article | All 488,943 characters present in the explicit Korean export |
+| Current-source translation coverage | 1,714 of 1,714 fragments; zero missing; 1,697 earlier accepted entries unchanged |
+| Canonical structure in both languages | 305 headings; 4 date groups with 278 tasks; matching image sequence and destinations |
+| Journal image references | 89 occurrences and 86 unique files; local references resolved |
+| Image dimension preparation | 92 local assets have generated metadata; emitted images reserve their actual local aspect ratios |
+| Native markup audit | Seven exported pages checked without contract errors: both portfolio locales, both nested presentations and all three journal routes |
+| Journal export identifiers | 339 unique IDs in each automatic, English and Korean journal page |
+| Authored whitespace | Passed |
+
+The local complete-content comparison checked the current source against its actual exported articles, rather than relying on old pass counts. The journal tests compare emitted image dimensions with the real local assets in both languages, reject missing dimensions and retain full translation, heading, table, destination and date contracts. The generated manifest includes assets not currently referenced by the article, so its 92 records are not described as 92 visible journal images. All native-markup audit error arrays were empty for the seven inspected pages.
+
+Source publication used the authorized GitHub connector after HTTPS Git push failed for lack of a username. Every uploaded blob and the final tree matched the verified local bytes. The recovered PR 22 implementation and its two original screenshots matched PR 23; its remaining five-file difference concerned continuation, evidence and receipts. PR 22 was closed only after PR 23 merged, with its branch retained. That comparison protects the interrupted work without counting the older PR as a second newly deployed implementation.
+
+### Fresh production-browser observations
+
+The browser review first reproduced the previous layout limitation. On the PR 21 page, all 86 inspected image elements lacked width and height attributes, and the selected late task target was 11,182.21875 pixels below the viewport. That is the observed pre-release position, not a calculated image-shift total or a measurement of a single image's effect.
+
+After the exact PR 23 version activated, every one of the 89 journal image elements had intrinsic width and height. Fragment navigation was then checked in the following actual layouts. Positions are the target element's settled top relative to the viewport, in CSS pixels.
+
+| Tested page and destination | Measured viewport | Settled target top | Header bottom | Loaded images at the recorded sample |
+| --- | --- | ---: | ---: | ---: |
+| Korean journal, earlier task fragment | 1920 by 919 | 126.34375, unchanged in two observations | 90 | 10 |
+| English journal, the same fragment | 1920 by 919 | 125.703125 | 90 | 26 |
+| Korean journal, latest continuation fragment | 390 by 844 requested | 126, unchanged in two observations | 108 | 25 |
+| Korean journal, continuation after restoring desktop | 1920 by 919 | 126.15625 | 90 | Not recorded for this final sample |
+
+The English check also observed document language `en`. The Korean mobile document measured 386 pixels wide and showed no horizontal overflow. The desktop observations likewise showed no horizontal overflow. The targets remained below their respective fixed headers. Immediate intermediate samples taken while the existing smooth scroll was still moving are not used as final destination positions; the repeated settled observations support the reported result.
+
+The saved [desktop image](images/development/semantic-motion/journal-anchor-after-desktop.jpg) is a 1916-by-917 JPEG, and the [mobile image](images/development/semantic-motion/journal-anchor-after-mobile.jpg) is a 386-by-835 JPEG. These are dimensions read from the actual saved files, separately from the browser viewport measurements. They depict the live corrected reader after PR 23, while the earlier `journal-korean-desktop.jpg` and `journal-korean-mobile.jpg` remain evidence of the PR 21 layout before image geometry was reserved.
+
+Four observed `pickerOverlay` SyntaxErrors originated in extension `content.js`; no application error was observed in this focused review. This identifies the inspected error source and does not claim a clean console across every session. The viewport override was reset after inspection and the relevant live journal tab was retained as the review deliverable.
+
+### Exact source activation and coverage limits
+
+Native build `d7c460e2-6087-4ea4-ae63-e07d10a11521` was created by a `main / push_event` for exact merge `5724bf2b7dc507aa65cda8ad438762d6b72adb99` at `2026-12-02T07:02:47.903Z` and stopped successfully at `2026-12-02T07:04:09.157Z` (16:04:09 Asia/Seoul). Its log reports Worker version `54fac85d-51f7-44a6-80f3-fb2a7c92faa3`. An independent deployment read identified `96de0481-4678-42eb-9a94-51c27e69e30a`, created at `2026-12-02T07:04:05.029512Z`, with 100% traffic on that same version. The native build generated 23 routes, compiled in 6.3 seconds, completed TypeScript in 5.9 seconds and uploaded 85 files while reusing 335. Automatic builds, disabled previews, `main` and all-path inclusion were re-read without changing the pipeline.
+
+The source, export, API and browser checks establish the behavior and release identities actually observed. They do not establish remote byte-for-byte identity of every asset, all browser engines or every possible fragment. Physical mouse and trackpad gestures, the Alt-key Deep-mode gesture, operating-system reduced motion and a fresh full-application visual pass were not part of this focused reader review. Previously recorded React colors, CyberGuardians identity, shared markers and presentation interactions remain historical evidence for their corresponding releases.
+
+Adding the two post-release captures raises the prepared asset inventory from 92 to 94; the canonical article still references 89 image occurrences and 86 unique files. The later inventory is receipt evidence, not a revision of the frozen PR 23 export metrics.
+
+The application, complete English narrative and Korean catalog are frozen at the PR 23 source identified above. These non-rendered receipts, structured observations and post-release screenshots add the verification evidence without changing that narrative to embed its own future release identifier. Their subsequent publication remains subject to the existing all-path build trigger; the metrics and browser observations in this section continue to identify the tested PR 23 content checkpoint.
+
 ## Semantic interface and complete bilingual journal - 2 December 2026
 
 **Historical release status: PR 21 passed the complete bilingual source, export and native-markup checks and reached its verified automatic deployment. Its later browser review confirmed language navigation and responsive layouts, then exposed an image-loading defect at fragment destinations. The image-geometry correction was prepared locally at the handoff; its deployment and fresh live result are recorded separately when performed.** [Deployment](deployment.md) records the exact source-to-build-to-Worker correlation. [Part XXV](portfolio-development-log.md#semantic-references-and-localized-journal) retains the complete development account, the unsuccessful initial explanations and their later corrections.
