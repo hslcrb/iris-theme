@@ -124,6 +124,22 @@
     line-height: 1.8;
 }
 
+.text-crossfade {
+    display: grid;
+    min-width: 0;
+}
+
+.text-crossfade > * {
+    grid-area: 1 / 1;
+    align-self: start;
+    min-width: 0;
+}
+
+.text-crossfade > [aria-hidden="true"] {
+    pointer-events: none;
+    user-select: none;
+}
+
 .cover-slide .slide-heading h2 {
     font-size: clamp(40px, 4.4vw, 78px);
 }
@@ -282,6 +298,10 @@
     flex: 0 0 auto;
     min-width: 0;
     padding: 3px 5px 4px 3px;
+}
+
+.flip-button[aria-hidden="true"] {
+    visibility: hidden;
 }
 
 .choice-description h3 {
@@ -657,27 +677,33 @@
 }
 
 
+.steady-heading {
+    display: grid;
+    min-width: 0;
+}
+
+.heading-content,
+.heading-measure {
+    grid-area: 1 / 1;
+    align-self: start;
+    min-width: 0;
+}
+
+.heading-measure {
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+.heading-highlight-space {
+    display: inline-block;
+    max-width: 100%;
+    padding-inline: 0.08em;
+    overflow-wrap: anywhere;
+}
+
 .heading-line {
     display: block;
-}
-
-.highlight-word {
-    position: relative;
-    isolation: isolate;
-    display: inline-block;
-    padding-inline: 0.08em;
-    background: transparent;
-    color: #111111;
-    white-space: nowrap;
-}
-
-.highlight-word > span {
-    position: absolute;
-    z-index: -1;
-    inset: 0.07em 0 0.02em;
-    border-radius: 0.05em;
-    background: #ece954;
-    transform-origin: left center;
 }
 
 .question-slide {
@@ -718,8 +744,12 @@
     text-wrap: balance;
 }
 
-.question-slide > p {
+.question-slide > .text-crossfade {
+    width: 100%;
     max-width: 860px;
+}
+
+.question-slide > .text-crossfade > p {
     color: #bcbcbc;
     font-size: clamp(20px, 1.65vw, 30px);
     line-height: 1.7;
@@ -834,7 +864,7 @@
         font-size: clamp(36px, 9.5vw, 60px);
     }
 
-    .question-slide > p {
+    .question-slide > .text-crossfade > p {
         font-size: 18px;
     }
 
@@ -1053,7 +1083,7 @@
         font-size: clamp(28px, min(6.2vw, 16dvh), 112px);
     }
 
-    .question-slide > p {
+    .question-slide > .text-crossfade > p {
         font-size: clamp(16px, min(1.65vw, 5dvh), 28px);
     }
 }

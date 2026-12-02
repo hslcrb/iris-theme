@@ -38,3 +38,11 @@ GitHub uses the existing Octocat vector at `public/images/third-portfolio/tools/
 | `linkedin-white.svg` | `ac8c9e0426de08e1f0ae7ca0d4f7551c89a011071c6dfe2ff926fa6b7dfd0942` | `cb05bc61655811d7764070a224f5f190f5ae627b791a750799af5831d64ac305` |
 
 The portrait uses the already verified original photograph with a CSS grayscale presentation. Its stored pixels and original background are unchanged.
+
+## CyberGuardians department emblem: 2 December 2026
+
+The owner supplied `image(20261202-041246).webp`, identified it as the CyberGuardians emblem and requested a white foreground on transparency beside the department. The source is retained as `cyberguardians-source.webp`, a 182 by 182 RGBA image with SHA-256 `0180c28d8ad09e60067495ee8bf4c2dc140f69b9a4d565b2bfbf815b79a8417d`. Its corners were already transparent; the pale disk behind the four marks was opaque.
+
+The first built-in image-edit attempt produced stray pixels around the marks and was rejected for use on the site. The owner's requested SVG form was then built from the source's four connected foreground silhouettes. The source analysis excluded transparent pixels and the pale background, retained the observed outline and negative-space boundaries, and assigned white fill to the resulting native vector paths. This traced SVG is `cyberguardians-white.svg`; it is not claimed to be an official vector master.
+
+The PNG used by the page is `cyberguardians-white.png`, rendered at 512 by 512 from that SVG using the project's installed Sharp renderer. The system SVG conversion command could not run its missing delegate; no security setting was changed. The successful PNG inspection found a transparent background and pure `#ffffff` RGB on every pixel with nonzero alpha. It contains the original four marks without the pale disk, generated speckles, new text or an added backing. The page displays it at 36 by 36 next to the department, with the CyberGuardians name as alternative text.

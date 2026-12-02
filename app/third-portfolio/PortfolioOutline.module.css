@@ -49,7 +49,8 @@
     min-height: 52px;
 }
 .school-crest,
-.city-emblem {
+.city-emblem,
+.department-emblem {
     display: block;
     flex-shrink: 0;
     width: 36px;
@@ -59,6 +60,11 @@
 .city-emblem {
     width: 32px;
     margin-inline: 2px;
+}
+
+.department-emblem {
+    width: 36px;
+    height: 36px;
 }
 .wide-section {
     width: min(1480px, calc(100% - 48px));

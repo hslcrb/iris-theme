@@ -8,37 +8,38 @@ The original short Portfolio Shows log has been replaced by this continuous acco
 
 The 1 December additions continue the record through the Third Portfolio replacement and its full implementation, visual evidence, testing, publication, and release history. Part VIII expands that work into a detailed account while preserving the preceding dated chapters.
 
-- [Part I — the original portal](#original-portal)
-- [Part II — automatic appearance, Deep mode, and mobile gestures](#themes-and-gestures)
-- [Part III — Portfolio Shows, evidence, and deployment](#portfolio-shows)
-- [Part IV — publishing Lemonade and expanding this journal](#lemonade-publication)
-- [Part V — bringing the journal onto the site](#journal-reader)
-- [Part VI — date index and the third portfolio](#date-index-and-third-portfolio)
-- [Part VII — rebuilding the Third Portfolio as an AI-native hero](#ai-native-third-portfolio)
-- [Part VIII — the complete AI-native hero implementation and release account](#ai-native-hero-complete-account)
-- [Part IX — Suwon, from restoration to a living field](#suwon-narrative-hero)
-- [Part X — a complete, bilingual portfolio around the work](#complete-bilingual-portfolio)
-- [Part XI — completing the employment portfolio in two languages](#employment-portfolio-completion)
-- [Part XII — integrating the merged portfolio and the accepted headline](#merged-portfolio-and-headline-integration)
-- [Part XIII — immediate dots and the supplied diagonal review](#stationary-dots-and-supplied-review-drift)
-- [Part XIV — glass tiles carrying Figma icons](#glass-tiles-and-figma-icons)
-- [Part XV — arranging the portfolio from the supplied page outline](#portfolio-page-outline-composition)
-- [Part XVI — removing the specified outline sections](#remove-outline-sections)
-- [Part XVII — making main the automatic production source](#main-automatic-deployment)
-- [Part XVIII — composing the portfolio with complete original component bundles](#complete-community-component-imports)
-- [Part XIX — turning the component collection into a focused employment portfolio](#focused-portfolio-composition)
-- [Part XX — giving the glass wall a real toolkit and building the presentation wireframe](#tool-glass-and-presentation-wireframe)
-- [Part XXI — making the presentation a Korean Hetras case study](#korean-hetras-presentation)
-- [Part XXII — rebuilding the two presentations from the current script](#current-script-and-connected-presentations)
-- [Part XXIII — monochrome identity, real GitHub activity and a contained presentation](#monochrome-github-and-contained-presentations)
-- [Part XXIV — removing interface clutter and advancing presentations by meaningful steps](#focused-content-and-stepped-presentations)
+- [Part I - the original portal](#original-portal)
+- [Part II - automatic appearance, Deep mode, and mobile gestures](#themes-and-gestures)
+- [Part III - Portfolio Shows, evidence, and deployment](#portfolio-shows)
+- [Part IV - publishing Lemonade and expanding this journal](#lemonade-publication)
+- [Part V - bringing the journal onto the site](#journal-reader)
+- [Part VI - date index and the third portfolio](#date-index-and-third-portfolio)
+- [Part VII - rebuilding the Third Portfolio as an AI-native hero](#ai-native-third-portfolio)
+- [Part VIII - the complete AI-native hero implementation and release account](#ai-native-hero-complete-account)
+- [Part IX - Suwon, from restoration to a living field](#suwon-narrative-hero)
+- [Part X - a complete, bilingual portfolio around the work](#complete-bilingual-portfolio)
+- [Part XI - completing the employment portfolio in two languages](#employment-portfolio-completion)
+- [Part XII - integrating the merged portfolio and the accepted headline](#merged-portfolio-and-headline-integration)
+- [Part XIII - immediate dots and the supplied diagonal review](#stationary-dots-and-supplied-review-drift)
+- [Part XIV - glass tiles carrying Figma icons](#glass-tiles-and-figma-icons)
+- [Part XV - arranging the portfolio from the supplied page outline](#portfolio-page-outline-composition)
+- [Part XVI - removing the specified outline sections](#remove-outline-sections)
+- [Part XVII - making main the automatic production source](#main-automatic-deployment)
+- [Part XVIII - composing the portfolio with complete original component bundles](#complete-community-component-imports)
+- [Part XIX - turning the component collection into a focused employment portfolio](#focused-portfolio-composition)
+- [Part XX - giving the glass wall a real toolkit and building the presentation wireframe](#tool-glass-and-presentation-wireframe)
+- [Part XXI - making the presentation a Korean Hetras case study](#korean-hetras-presentation)
+- [Part XXII - rebuilding the two presentations from the current script](#current-script-and-connected-presentations)
+- [Part XXIII - monochrome identity, real GitHub activity and a contained presentation](#monochrome-github-and-contained-presentations)
+- [Part XXIV - removing interface clutter and advancing presentations by meaningful steps](#focused-content-and-stepped-presentations)
+- [Part XXV: semantic reference analysis, shared emphasis and the localized journal](#semantic-references-and-localized-journal)
 - [Recorded commit sequence](#recorded-commit-sequence)
 
 <a id="original-portal"></a>
 
-## Part I — the original portal
+## Part I - the original portal
 
-### 29 November 2026 — defining the portal before drawing the page
+### 29 November 2026 - defining the portal before drawing the page
 
 IRIS began with a specific request: make a long, expressive entrance to Rhee's work, using Next.js, English copy, a black-and-white interface, strong scroll transitions, occasional color photography, and an iris as the central image. The owner described a practice that includes thought, art, philosophy, and making. The page had to introduce that connection and lead to existing projects and writing. It was one entrance into an existing personal web presence, rather than a replacement for every project site.
 
@@ -50,19 +51,19 @@ The first implementation used a long document with GSAP ScrollTrigger. A later r
 
 The original title, “The world of Rhee,” and the short role line, “Thinker. Artist. Maker.” came from the owner's stated direction. They were editorial positioning. They were not presented as an academic appointment, an award, a client list, or a quotation from a published essay. This distinction affected the content throughout the build: a personal introduction could be expressive, while descriptions of projects still needed identifiable evidence.
 
-### 29 November 2026 — checking the person, the work, and the destinations
+### 29 November 2026 - checking the person, the work, and the destinations
 
 The first content pass used the public personal website and repository READMEs. The personal site connected the names Rheehose, Rhee Creative, and the owner's Korean name. Its About page described earlier Scratch, line-following RC-car, and 3D-printing experiences, followed by a return to coding and a period of learning and recording projects. IRIS did not copy the site's self-reported project counts or maintainability percentage into a set of promotional metrics. Those numbers were unnecessary to explain the portal and had not been independently audited.
 
 Four projects supplied concrete destinations for the main page. LabelStudio was described as a local creative workspace for design, media, and code, based on its repository. pka2xml was described as a Packet Tracer conversion and inspection toolkit with a shared C++ engine and several interfaces. HANBOM DATA was described as an independent service for school information, with website, API, and MCP access. The Samsung Lions concept was identified as an independent fan project. Calling that last project an official club website would have changed the meaning of the work, so the distinction stayed in the copy.
 
-The project information was placed in [lib/content.ts](../lib/content.ts). The page could therefore give each project its own large word and visual rhythm while keeping names, descriptions, and destinations in one data source. The four words—MAKE, OPEN, SHARE, and FEEL—were part of the editorial composition. They were not technical categories claimed by the source repositories.
+The project information was placed in [lib/content.ts](../lib/content.ts). The page could therefore give each project its own large word and visual rhythm while keeping names, descriptions, and destinations in one data source. The four words-MAKE, OPEN, SHARE, and FEEL-were part of the editorial composition. They were not technical categories claimed by the source repositories.
 
 The writing section required a different decision. The public journal and reader did not return articles during the review. A separate blog hostname also did not resolve. There was no basis for inventing essay titles, publication dates, excerpts, or a philosophical bibliography. The implemented page linked to the actual journal destination and used original connective copy. [The content-source record](content-sources.md) explains which statements came from public records and which were written for the page.
 
 The result was a portal whose links were real even where the introduction was poetic. About, projects, writing, archive, contact, and GitHub led to existing destinations. The chapter index led to actual page fragments. This mattered because an expressive site can easily accumulate controls that only resemble links. Every outward invitation here needed somewhere to go.
 
-### 29 November 2026 — applying Lemonade to this brief
+### 29 November 2026 - applying Lemonade to this brief
 
 The supplied Lemonade package was already present locally in a nested archive directory. Its active entry point was `lemonade-skills-main/lemonade-skills-main/SKILL.md`. The package combines an active guide, reference material, command-line inspection tools, preserved source bundles, and their notices. Those parts have different purposes. A historical source document inside the archive is not a second instruction to install another skill or reconnect a private repository.
 
@@ -74,7 +75,7 @@ Lemonade's source library contains inherited research and example measurements. 
 
 At this stage, the package was kept out of the public repository. It informed the build but was not part of the website runtime. That was a publication choice, not a technical requirement. The owner later explicitly requested that Lemonade be included in the public source; the final entry in this journal records that change and the checks needed to preserve the supplied files.
 
-### 29 November 2026 — making the iris and the photographic sequence
+### 29 November 2026 - making the iris and the photographic sequence
 
 The main flower was generated through Magnific for this project. The source record identifies the connected Free-plan generation, model selection, creation link, and original size of 864 × 1152. The requested image was a single sculptural white iris, with folding petals and a slender stem, isolated against black. It had no vase, surrounding scenery, lettering, or frame. That composition gave the page a flower that could sit between very large letters without becoming a separate illustration panel.
 
@@ -86,7 +87,7 @@ The purple iris became the color interruption. At the start of its scroll interv
 
 Actual screenshots of HANBOM DATA, the Lions concept, and pka2xml were also investigated. They contained Korean interface text. Under the initial all-English landing-page direction, those captures remained outside the published main-page assets, and the project entries used English typography. This decision later changed for Portfolio Shows, where the owner specifically required genuine screenshots as evidence. Original Korean interface text could then remain visible within the evidence, while newly written captions and narration stayed English. The two decisions belong to different briefs and are recorded separately.
 
-### 29 November 2026 — building the document and the scroll behavior
+### 29 November 2026 - building the document and the scroll behavior
 
 The application was built with the Next.js App Router, React, TypeScript, GSAP, and CSS. It used a static export served by Cloudflare Workers Static Assets. The page's interactions ran in the browser. There was no public editorial requirement for a database, so the initial portal did not add one simply because a database connector was available.
 
@@ -102,7 +103,7 @@ This distinction exposed a navigation detail. A chapter link to the visual essay
 
 The layout review included the fixed navigation and short viewports. A gallery can be horizontally correct while its heading and controls are obscured by a fixed header. The retained verification record reports the correction and checks at 1280 × 600, as well as desktop, tablet, and mobile widths. It does not retain every pre-fix screenshot, so this journal does not invent a more precise visual failure history than the record supports.
 
-### 29 November 2026 — verification and the first publication
+### 29 November 2026 - verification and the first publication
 
 The first production verification ran the build, TypeScript, and ESLint checks. TypeScript 6 was used because the installed ESLint integration did not support the attempted TypeScript 7 setup. That compatibility decision was recorded with the build rather than hidden behind a generic statement that dependencies were current.
 
@@ -122,9 +123,9 @@ The retained opening capture shows the original white edition: the oversized nam
 
 <a id="themes-and-gestures"></a>
 
-## Part II — automatic appearance, Deep mode, and mobile gestures
+## Part II - automatic appearance, Deep mode, and mobile gestures
 
-### 30 November 2026, 00:13–00:15 — Giving the original page an automatic inverse edition
+### 30 November 2026, 00:13–00:15 - Giving the original page an automatic inverse edition
 
 The first theme change kept the original white edition as the default and added a black counterpart through CSS. [360c844](https://github.com/hslcrb/iris-theme/commit/360c84433d0812dac209464210ef83461438dd49), committed at 00:13:55 Asia/Seoul, introduced `prefers-color-scheme: dark`; [fd59c7a](https://github.com/hslcrb/iris-theme/commit/fd59c7a73f5c92e7ed3c53d66f16f69159d873e9) recorded its deployment. There was no theme button, saved setting, or JavaScript decision required for the automatic appearance. The implementation responded to the effective preference exposed by the browser. It did not independently inspect the operating system and browser settings as two separate conditions.
 
@@ -136,7 +137,7 @@ The scroll-driven typography also exposed a naming collision. `--ink` already re
 
 The retained `theme-verification.json` records opposite foreground/background pairs, unchanged photo filters, no theme controls, empty browser storage, and no page errors. The accompanying script checked desktop 1440 × 1000 and mobile 390 × 844, wipes at 0%, 50%, and 100%, dialog focus, gallery movement, live preference changes without a scroll jump, and initial dark rendering with JavaScript disabled. These were browser checks against an exported build, not a certification of every operating system's appearance settings.
 
-### 30 November 2026, 00:21–00:22 — A temporary edition with dark backgrounds everywhere
+### 30 November 2026, 00:21–00:22 - A temporary edition with dark backgrounds everywhere
 
 The next request changed what “dark” should mean: all backgrounds should remain black or charcoal. [698100a](https://github.com/hslcrb/iris-theme/commit/698100a1fa396dac1f9c564b45b3ecd10478dc88), at 00:21:00, replaced the inverted white panels with dark ones. [97e3693](https://github.com/hslcrb/iris-theme/commit/97e36934a79ba794291c8c89c76622f0180b195f) recorded the release. This was an intermediate behavior; it is not the final automatic theme.
 
@@ -146,7 +147,7 @@ The wipe treatment changed materially during this interval. A charcoal fill move
 
 The saved surface report enumerates the body, chapter dialog, main sections, four project-art panels, and About image. Every resolved background was black or `rgb(8, 8, 8)`. The verification record also covers dark focus and wipe fills at three progress points, readable light text, mobile gallery movement, no horizontal overflow, live appearance changes without losing position, and CSS-only dark rendering. Build, lint, and type checks passed. The later work retained the useful token separation while revising which appearance should activate automatically.
 
-### 30 November 2026, 00:36–00:39 — Restoring automatic inversion and hiding a second black mode
+### 30 November 2026, 00:36–00:39 - Restoring automatic inversion and hiding a second black mode
 
 [05245e6](https://github.com/hslcrb/iris-theme/commit/05245e6bdda4df924acbb684167b0b31c9a64ed0), at 00:36:29, restored the automatic inverse edition and moved the uniform dark treatment into a separate, hidden Deep mode. [51859ed](https://github.com/hslcrb/iris-theme/commit/51859ed16ef63482a48fa46aa99f13290e194936) recorded deployment. Holding Alt while typing D, E, E, P toggled a root attribute. Repeating the sequence removed that attribute and returned to whichever automatic preference was current. This first release kept the override only in memory; reloading cleared it.
 
@@ -158,7 +159,7 @@ The explicit Deep body selector also ensured the built-in 404 inherited the over
 
 The keyboard suite exercised activation inside the chapter dialog as well as on the page, false activations, focus contrast, wipe progress, mobile overflow, and gallery navigation. Korean-layout characters were tested with synthetic keyboard events carrying the expected physical codes; that is narrower than native IME certification. Blur and visibility guards likewise included dispatched events. The contemporaneous verification describes the nonpersistent release; the retained Deep script was later updated to assert persistence, so its current contents should not be mistaken for an untouched copy of this first test run.
 
-### 30 November 2026, 01:20–01:22 — Remembering Deep mode before the first page paint
+### 30 November 2026, 01:20–01:22 - Remembering Deep mode before the first page paint
 
 [756247d](https://github.com/hslcrb/iris-theme/commit/756247df5a9c11e921b501620a0621c62f7e1091), at 01:20:19, made the override persistent. [e4cc565](https://github.com/hslcrb/iris-theme/commit/e4cc5656cc5af0c78f15fc509ff4cb21981dcd87) recorded deployment. The shared color-mode module defined the `iris-color-mode` storage key, stable automatic metadata colors, and one function for applying or clearing Deep. Enabling stored `deep`; disabling removed the entry instead of saving a forced light preference. Returning to automatic therefore followed subsequent browser preference changes correctly.
 
@@ -170,7 +171,7 @@ Cross-tab behavior used the browser storage event. Changes to the relevant key, 
 
 For the early-paint check, the script blocked every Next.js JavaScript chunk, observed the body as it appeared, and inspected its first animation frame. The stored Deep attribute was already present and the background was black. This is specifically evidence for the inline bootstrap without the application bundles. It is not evidence that a stored override can run when all JavaScript, including that inline script, is disabled. Automatic CSS themes continued to work in the separate JavaScript-disabled test.
 
-### 30 November 2026, 01:20–01:22 — Making native scrollbars part of the monochrome layout
+### 30 November 2026, 01:20–01:22 - Making native scrollbars part of the monochrome layout
 
 The same persistence release restyled the actual scrollbars throughout the page, chapter dialog, and native gallery. The standards fallback requested thin scrollbars with transparent tracks. In engines supporting the WebKit scrollbar selectors, it used a 4px width and height, a 112px minimum vertical thumb, a 64px minimum horizontal thumb, and a foreground tint at 28% opacity. Buttons and corners did not introduce visible blocks. Forced-colors mode substituted a system text color for the translucent thumb.
 
@@ -180,7 +181,7 @@ The root also reserved a stable scrollbar gutter. When the chapter dialog opened
 
 The retained report contains computed styles for the page, dialog, and gallery under light, Deep, and automatic dark palettes. Screenshots were taken with Chromium's default scrollbar-hiding launch flag disabled. The mobile gallery still advanced by one full panel, and the page had no horizontal overflow. These checks support the requested styling in the tested engine. Native overlay visibility and minimum-thumb interpretation remain browser-dependent; the implementation did not replace scrolling with a simulated scrollbar.
 
-### 30 November 2026, 01:39–01:41 — Adding five touch taps to the existing wordmark
+### 30 November 2026, 01:39–01:41 - Adding five touch taps to the existing wordmark
 
 [52808f1](https://github.com/hslcrb/iris-theme/commit/52808f1f18002a8d0ad1cd9042ca71eb5701c353), at 01:39:23, gave mobile visitors a way to reach the same stored mode. [7b636ee](https://github.com/hslcrb/iris-theme/commit/7b636ee366a9f0a38a51cfbdf2fbc8dd9f847a50) recorded the release. The existing iris anchor became the trigger; no new button or explanatory copy appeared. Touch and keyboard inputs called the same toggle function, so either could reverse the other's change.
 
@@ -190,7 +191,7 @@ This implementation deliberately retained the anchor's native back-to-beginning 
 
 Playwright touchscreen input and CDP touch streams checked four versus five taps, reload persistence, the child dot as a valid target, slow gaps, long presses, drag-away-and-back, cancellation, and multitouch. Mouse and keyboard link activation did not count as touch taps. Blocked storage still allowed toggling in the current page. These were emulated mobile tests in headless Edge, not physical-device Safari tests. The next change addressed the navigation behavior explicitly rather than rewriting this release as though it had always stayed in place.
 
-### 30 November 2026, 01:52–01:53 — Separating ordinary navigation from a touch burst
+### 30 November 2026, 01:52–01:53 - Separating ordinary navigation from a touch burst
 
 [e18731b](https://github.com/hslcrb/iris-theme/commit/e18731bbb72083c8a1bd48cfe6333c15a4c67460), at 01:52:28, changed the contract: one isolated touch should navigate, while a rapid five-tap gesture should preserve the current scroll position and URL. [e261fc7](https://github.com/hslcrb/iris-theme/commit/e261fc752ffc3bceb39b2f4aa4170e8bf9dd692b) recorded deployment. Distinguishing those outcomes required waiting briefly before honoring the first touch click.
 
@@ -200,7 +201,7 @@ A capturing click handler suppressed touch-generated anchor clicks. This was sep
 
 The navigation suite placed the page at a scrolled position with an existing fragment, then compared horizontal position, vertical position, and the entire URL after every tap and after a quiet interval longer than the timer. It exercised enable and disable under both automatic palettes, repeated the checks with animations active, and tested incomplete bursts, an extra sixth tap, continuous ten taps, and a held contact crossing the timer boundary. It also verified ordinary mouse and keyboard navigation. That made “in place” a measured invariant throughout the sequence, rather than only a check of the final theme attribute.
 
-### 30 November 2026, 01:56–02:04 — Fixing delayed clicks and reducing the single-tap wait
+### 30 November 2026, 01:56–02:04 - Fixing delayed clicks and reducing the single-tap wait
 
 One navigation path remained after the first correction. A synthetic batch of delayed legacy mouse compatibility clicks reproduced a leak: suppressing the first click cleared the recent-touch marker, allowing a later queued click to navigate. [e6a7be7](https://github.com/hslcrb/iris-theme/commit/e6a7be71189fb25795bcecf47d3c17b1d0c0df10), at 01:56:57, retained that marker until expiry. [952aba1](https://github.com/hslcrb/iris-theme/commit/952aba1b722c8eb7676486e734af53fabbce2ec6) recorded deployment. The reproduction was synthetic; it demonstrated a vulnerable event sequence without claiming every physical browser produced it.
 
@@ -208,7 +209,7 @@ One navigation path remained after the first correction. A synthetic batch of de
 
 Compatibility clicks received their own 1000ms grace period, independent of the new gesture window. The guard began on contact and refreshed on release. It did not add another delay to normal navigation. The legacy regression dispatched two mouse clicks 400ms and 550ms after the touch sequence and verified that both were canceled, the fragment and position stayed unchanged, and a subsequent real mouse click still navigated. The release record measured approximately 301.5ms from touch release to the replayed single-click action. [fb01213](https://github.com/hslcrb/iris-theme/commit/fb012135ffd12ca3659b03187b770f5736d0d305) recorded publication. Later tests overwrite the shared navigation JSON, so that historical measurement belongs to its dated verification entry.
 
-### 30 November 2026, 02:21–02:23 — Allowing a slower continuation after the initial double tap
+### 30 November 2026, 02:21–02:23 - Allowing a slower continuation after the initial double tap
 
 [ca165d9](https://github.com/hslcrb/iris-theme/commit/ca165d9728375a31bfa90164312964522d1026a9), at 02:21:38, made the gesture more forgiving without restoring the slow single-tap response. The first two taps had to begin a quick burst within the initial 300ms window. Once the second completed, subsequent contacts could continue within 700ms. [a3f41df](https://github.com/hslcrb/iris-theme/commit/a3f41df5381b450a070d1ecd3fed4bf22d117cf1) recorded deployment.
 
@@ -216,7 +217,7 @@ The state already tracked whether single-tap navigation remained eligible. That 
 
 The expanded run recorded later gaps around 632–650ms while enabling and disabling Deep in place under light and dark preferences. An 850ms interruption expired an incomplete burst; later contacts did not inherit stale counts. Tests also held a new finger contact across the initial and continuation deadlines. The latest retained navigation report records a 301.9ms isolated-tap delay and no page errors. Its script was subsequently adjusted to request a shorter artificial wait while still asserting measured continuation gaps above 300ms and below 700ms. The recorded samples and the current script are related evidence, not interchangeable snapshots of one run.
 
-### 30 November 2026, 02:33–02:34 — Acknowledging the second tap without moving the target
+### 30 November 2026, 02:33–02:34 - Acknowledging the second tap without moving the target
 
 [4551946](https://github.com/hslcrb/iris-theme/commit/455194619add70dbdf8c15749708f633f63ca1c2), at 02:33:10, added a small acknowledgment when the initial double tap armed the longer sequence. The iris lettering scaled from 1 to 0.9 and back over 240ms. A new inner glyph wrapper carried the animation; the anchor itself retained its size and position. There was no hover effect, outline, shadow, new button, or added instruction. The fifth tap still controlled the theme change.
 
@@ -228,9 +229,9 @@ The feedback script captured state inside pointerup rather than relying on a lat
 
 <a id="portfolio-shows"></a>
 
-## Part III — Portfolio Shows, evidence, and deployment
+## Part III - Portfolio Shows, evidence, and deployment
 
-### 30 November 2026 — Turning the portal into a presentation
+### 30 November 2026 - Turning the portal into a presentation
 
 The next substantial extension of IRIS was `/portfolio-shows/`: a presentation inside the existing Next.js site, with a three-minute core and a detailed reading edition. The brief required the current Sejong Center renovation, three WHY arguments, three HOW arguments and three WHAT arguments for every selected project, and an English script. IRIS was also introduced as Rhee's additional stage name. The task was therefore both editorial and technical. A striking screen alone would not establish what the projects actually solved, and a collection of repository descriptions would not produce a usable presentation.
 
@@ -350,9 +351,9 @@ History also resolved misleading intermediate states. `firstclass` had attempted
 
 <a id="lemonade-publication"></a>
 
-## Part IV — publishing Lemonade and expanding this journal
+## Part IV - publishing Lemonade and expanding this journal
 
-### 30 November 2026 — replacing the short development record
+### 30 November 2026 - replacing the short development record
 
 After the show had been published and its research closed, the owner made two further requirements explicit: include Lemonade in the public repository, and write the development record at full length from the beginning. The previous Portfolio Shows file was a short account of the brief, structure, verification, and publication. It did not explain the earlier portal or the succession of theme and touch changes in enough detail to serve as the requested development journal.
 
@@ -362,7 +363,7 @@ That method kept the temporary behavior visible. The automatic theme really did 
 
 The rewrite also preserves the differences between source review and execution. Reading a project's test file explains its expected contract. A recorded passing test explains what ran at that time. A fresh deployment comparison identifies the files served by a particular release. Those are useful but different kinds of evidence. The journal uses each for the question it can answer, rather than turning every source comment or historical commit message into a newly verified result.
 
-### 30 November 2026 — including the supplied Lemonade package intact
+### 30 November 2026 - including the supplied Lemonade package intact
 
 The owner’s instruction superseded the earlier decision to keep Lemonade local. The publication target was the supplied `lemonade-skills-main/` package. The similarly named `.lemonade/` working directory contains browser evidence, temporary drafts, raw repository extracts, and other research. It is a separate directory with a separate role. Publishing the skill did not require publishing that raw research area.
 
@@ -374,7 +375,7 @@ The source tree was checked before it entered Git. No symbolic links or nested G
 
 License records stayed with their sources. The core retains the Leonxlnx MIT notice. The imported bundles retain their own MIT notices, nested UI styling material retains Apache 2.0, and the wordmark font retains its OFL notice. The supplied limsflex material has no separate license file; the package's existing notice states that limitation. The application's GPL declaration was not applied over the archive as if all of these materials had one author and one license. [The provenance record](lemonade-provenance.md) links the individual notices and records the exact inventories.
 
-### 30 November 2026 — checking the actual Git contents
+### 30 November 2026 - checking the actual Git contents
 
 Removing the directory from `.gitignore` was only the first publication step. The archive includes byte-level manifests, so automatic line-ending conversion would have changed preserved files even if their rendered text looked the same. A root `.gitattributes` rule, `lemonade-skills-main/** -text`, now preserves original line endings and bytes. The package's existing `sources/.gitattributes` and `imports/.gitattributes` use the same policy.
 
@@ -390,9 +391,9 @@ The final publication change consists of documentation, its two evidence images,
 
 <a id="journal-reader"></a>
 
-## Part V — bringing the journal onto the site
+## Part V - bringing the journal onto the site
 
-### 30 November 2026 — keeping the entire record within reach
+### 30 November 2026 - keeping the entire record within reach
 
 After the long journal and supplied Lemonade archive had been pushed, the owner asked for the journal to be readable directly on the IRIS website. The request was specific: put the full text on a page, connect it from the main portal, carry over automatic appearance and the second black mode, and deploy it. A short release announcement or a set of excerpts would not meet that request. The repository document already held the account; the new work was to give that account a place in the website.
 
@@ -400,7 +401,7 @@ The route became `/development/`. It has its own metadata and canonical URL and 
 
 There was no reason to force the long account into the presentation's slide system. The earlier fullPage requirement applies to Portfolio Shows, where each arrow advances an argument and eventually a scene. A reader needs to follow paragraphs, select text, use browser search, and return to a source. The journal therefore uses ordinary document scrolling. The original landing page retains its GSAP composition, the presentation retains fullPage.js, and the journal has a continuous reading column.
 
-### 30 November 2026 — one source for the repository and the reader
+### 30 November 2026 - one source for the repository and the reader
 
 The page reads [this Markdown file](portfolio-development-log.md) during the Next.js build. It does not hold a second edited version in a React string or a separately maintained content array. A future paragraph added to the source therefore becomes part of the next exported reader. The server component emits the complete article in HTML, which also makes it available when JavaScript is disabled. The browser receives the document and the shared site behavior; it does not receive a Markdown parser to reconstruct the article after loading.
 
@@ -412,7 +413,7 @@ Repository-relative links required their own treatment. Inside a Markdown file u
 
 The two screenshots also needed published asset URLs. Their canonical files remain in `docs/images/development/`. Preparation before development and production builds copies those files into a generated public image directory, which is ignored by Git because it can be reproduced from the tracked sources. The exported article points to `/images/development/initial-portal.png` and `/images/development/portfolio-introduction.png`. The images keep their original alternative text and aspect ratios. They are the same evidence images already included in the journal, not new illustrations of past results.
 
-### 30 November 2026 — arranging a long document for reading
+### 30 November 2026 - arranging a long document for reading
 
 The desktop layout gives the text a bounded column and puts the contents beside it. The serif title and part headings keep a connection to the main portal's typography, while the body uses the existing sans-serif face. Paragraph spacing and line height carry the reading rhythm. The design does not add card borders, decorative shadows, or text-hover movement. Source links have persistent underlines so their purpose remains visible without a hover effect.
 
@@ -422,7 +423,7 @@ The commit sequence remains a table. On a small screen it may be wider than the 
 
 The same Lemonade code and markup contract used elsewhere informed this implementation: scoped styles within the existing foundation, native controls, stable fragments, meaningful headings, visible keyboard focus, and checks against actual rendered content. The supplied package remains in the repository as a reference archive. None of its archived installer instructions or agent configurations became part of the deployed reader.
 
-### 30 November 2026 — sharing appearance and the hidden gesture
+### 30 November 2026 - sharing appearance and the hidden gesture
 
 The reader uses the root layout's existing color-mode bootstrap and `DeepModeEasterEgg` component. No second storage key, page-specific preference, or visible theme switch was introduced. In automatic light appearance the reading surface is white with black text. In automatic dark appearance it is black with white text, while the footer follows the existing opposite-surface treatment. In Deep mode the reading surface stays black and the footer uses the shared near-black panel color. The source screenshots retain their own captured content in every mode.
 
@@ -430,7 +431,7 @@ The wordmark is connected to the same delegated logo gesture as the main page. A
 
 Text selection also comes from the existing tokens. Ordinary article text uses the global selection pair, while the footer uses the panel selection pair. The shared thin scrollbar rules apply to the document, the contents area when it needs to scroll, and the table wrapper. These choices keep the new page attached to the behavior already developed and corrected in Part II, rather than creating another mode with a similar name and different rules.
 
-### 30 November 2026 — checking the source before release
+### 30 November 2026 - checking the source before release
 
 The first complete reader build passed linting and TypeScript checks and exported the new route with the existing portal, presentation and transcript. The postbuild step normalized four Windows static-segment filenames, including the new route's payload. The three new journal tests checked the actual canonical file's headings, anchors, image references and table rows; checked source-relative URL resolution and rejected unsupported URL schemes; and exercised duplicate headings beside an existing fragment and rejection of unsupported raw HTML. The six existing presentation and static-segment tests also passed.
 
@@ -442,7 +443,7 @@ The same run checked automatic light and dark appearance, stored Deep mode, cont
 
 The browser verification and release evidence for this page are recorded in [the verification notes](verification.md) and [the deployment record](deployment.md). Those records distinguish local interaction checks from the subsequent production upload and HTTP checks. The repository document and the live reader continue to share this source; recording a new implementation should extend the account rather than replace the preceding decisions with a shorter retrospective.
 
-### 30 November 2026 — making the journal and publication part of every task
+### 30 November 2026 - making the journal and publication part of every task
 
 After the reading edition was live, the owner asked for the working agreement to be written into `AGENTS.md`: every future change must receive a detailed development account, and that work must finish with a site deployment and GitHub push. The four required subjects were the reason for the change, the implementation process, problems and their solutions, and verification results. The owner also explicitly rejected summaries. A short final chat reply can report completion, but it cannot substitute for the development account that remains available on the site.
 
@@ -464,9 +465,9 @@ This instruction update follows its own delivery rule. The existing Next.js bloc
 
 <a id="date-index-and-third-portfolio"></a>
 
-## Part VI — date index and the third portfolio
+## Part VI - date index and the third portfolio
 
-### 1 December 2026 — Indexing the complete journal by date and task
+### 1 December 2026 - Indexing the complete journal by date and task
 
 The original reader exposed part titles in its sidebar. This was enough to reach one of the large parts, but it still left the reader to scroll through several related tasks to find a specific gesture, bug, or release. Showing every heading by default would exchange that problem for a long block of navigation before the article on narrow screens. The reader now offers one native disclosure per date, followed by a direct link to the recorded commit sequence. Each disclosure has a task count and contains its titles in reading order. Where a heading includes a time or range, that time appears above its task title without changing the fragment address.
 
@@ -474,7 +475,7 @@ The Markdown renderer remains the authority for heading identifiers and body HTM
 
 The two grouping tests first failed because the old renderer returned no task index. The implementation then passed them alongside the source fidelity, image, and fragment checks. An initial dependency install failed because the default npm cache was not writable; using a writable cache allowed the locked dependencies to install. The release evidence and limitations are recorded separately in [Verification](verification.md) and [Deployment](deployment.md).
 
-### 1 December 2026 — Moving the interactive portfolio work into IRIS
+### 1 December 2026 - Moving the interactive portfolio work into IRIS
 
 The interactive work belongs in the public IRIS repository rather than the separate portfolio site. The IRIS home, presentation, and journal remain intact. The new Third Portfolio reader brings the ASCII timeline, two language editions, and the artwork viewer into a separate static route referenced from the existing portal. The artwork uses only files already published by IRIS: the opening composition, the scent guide, and the usage reference. No portrait, private coursework, credentials, or landing assets from the other site were transferred. The illustrations keep their color against monochrome controls.
 
@@ -484,9 +485,9 @@ The first lint pass flagged raw links to Next.js pages. Those links now use the 
 
 <a id="ai-native-third-portfolio"></a>
 
-## Part VII — rebuilding the Third Portfolio as an AI-native hero
+## Part VII - rebuilding the Third Portfolio as an AI-native hero
 
-### 1 December 2026 — replacing the previous portfolio composition
+### 1 December 2026 - replacing the previous portfolio composition
 
 The next request changed the Third Portfolio's direction substantially. At the starting revision, [0bedb777](https://github.com/hslcrb/iris-theme/commit/0bedb777), its separate route contained an inset Big Bang ASCII player, artwork gallery, image inspector, and localized editions. The owner now wanted an English-only entrance at `/third-portfolio/en/`, with the hero occupying the experience. The brief described a city being built in ASCII, blue AI infrastructure coming alive, a collapse, and an interactive colored-dot composition surrounding continuously changing introductory text. The earlier gallery and language controls therefore left the rendered Third Portfolio. The previous account remains above because it describes a real, earlier implementation.
 
@@ -538,9 +539,9 @@ The final verification run also passed the six existing presentation and static-
 
 <a id="ai-native-hero-complete-account"></a>
 
-## Part VIII — the complete AI-native hero implementation and release account
+## Part VIII - the complete AI-native hero implementation and release account
 
-### 1 December 2026 — expanding the account into a record another contributor can follow
+### 1 December 2026 - expanding the account into a record another contributor can follow
 
 After the hero was published, the owner explicitly asked for the common repository journal and the on-site Development Journal to explain the work in much greater detail. The request covered the procedure, intermediate implementation, corrections, screenshots, publication, and commits, so another agent could understand how the result had been reached. Part VII had recorded 1,365 words and three inline screenshots. It established the direction and principal outcomes, but omitted several integration steps, the renderer's own inspection failures, the exact asset preparation, and much of the browser and publication sequence. This part supplies that missing account while preserving Part VII and the older parts as dated history.
 
@@ -881,9 +882,9 @@ For a documentation change, edit this canonical journal and keep older accounts 
 
 <a id="suwon-narrative-hero"></a>
 
-## Part IX — Suwon, from restoration to a living field
+## Part IX - Suwon, from restoration to a living field
 
-### 1 December 2026 — continuing the existing hero with a local narrative
+### 1 December 2026 - continuing the existing hero with a local narrative
 
 This task began at `99aa1670b614722d2617df6442df5e73b87a713f`, after the previous hero and its expanded implementation account had been published. The owner asked to strengthen the existing interactions: the dense dots should breathe in luminance, come into and out of focus, carry a more visible color flow, and respond more richly to the pointer. The four roles should transition smoothly at approximately one and a half times their original speed. The opening should gain a specific sequence: an existing small town, cranes restoring Hwaseong, new buildings and Suwon Station, Flying Suwon rising with a following camera, and celebratory sparks becoming the final dots. The personal significance was part of the artistic brief; no claim about local pride was added to the interface.
 
@@ -1299,7 +1300,7 @@ The [structured evidence record](https://github.com/hslcrb/iris-theme/blob/feat/
 
 The canonical narrative is frozen at this point for the final source checks, export and detailed pull request. The exact source commit, Worker version, active traffic deployment and post-release reader checks belong in [Deployment](deployment.md) and [Verification](verification.md). The final candidate behavior above has been observed; those subsequent publication results remain separate receipts rather than promises embedded in the history.
 
-### 1 December 2026, after 14:40 Asia/Seoul — revoking acceptance after the published-page reproduction
+### 1 December 2026, after 14:40 Asia/Seoul - revoking acceptance after the published-page reproduction
 
 The previous freeze and visual acceptance were reopened after a concrete reproduction on the published page. The source was [0e37a735](https://github.com/hslcrb/iris-theme/commit/0e37a735), associated with Worker version prefix `19909fd3` and deployment prefix `f6c8ff8e`, published at 14:40:14 Asia/Seoul on 1 December 2026. These identifiers distinguish this observation from the earlier candidate checks; the complete publication identifiers belong in the release receipts. The newly observed failure occurred after publication, rather than being inferred from the retained intermediate screenshots.
 
@@ -1423,7 +1424,7 @@ The next trial changes how a finished artwork frame reaches the visible canvas. 
 
 The decision addresses rendering ownership and presentation order. It does not establish that a partially presented frame caused the preceding screenshot, nor does it identify a browser-engine mechanism. The new backing surface, resize handling, complete-frame draw and final copy still require source review and actual native-input inspection. At this checkpoint they were the next implementation trial, with no corrected browser outcome claimed. The initial good canvas-ink frames and the later failed Developer frame remain part of the same observed candidate history.
 
-### 1 December 2026 — Stopping at the owner's request and preserving an honest review boundary
+### 1 December 2026 - Stopping at the owner's request and preserving an honest review boundary
 
 The owner explicitly asked to stop and finish the session. Further development, browser experiments and production deployments were therefore stopped. The work is being preserved as a draft pull request rather than described as a fully accepted release. The implemented Suwon narrative, living-dot interactions, faster role cadence, measured drawing schedule and semantic/canvas headline architecture remain available for review; the intermittent missing-headline capture is still unresolved.
 
@@ -1435,9 +1436,9 @@ The feature branch remains separate from `main`. The final checkpoint includes t
 
 <a id="complete-bilingual-portfolio"></a>
 
-## Part X — a complete, bilingual portfolio around the work
+## Part X - a complete, bilingual portfolio around the work
 
-### 1 December 2026 — resuming with a new brief below the landing
+### 1 December 2026 - resuming with a new brief below the landing
 
 The owner reopened the work after the explicit stop recorded in Part IX. The new request was larger than another adjustment to the Suwon sequence: complete the Third Portfolio below it, make the 2026 employment-linked work the first substantive content, and provide enough evidence to understand both the result and the decisions that produced it. The requested page needed school and department, the author's own portrait, qualifications, tools and AI practice, project detail pages, original presentations and Figma destinations. It also needed English as the default and a usable Korean edition. The owner rejected a light overall design, unnecessary small labels and mechanically punctuated headings, and asked for active use of Framer Motion and continued improvements to Lemonade.
 
@@ -1576,7 +1577,7 @@ The unsuccessful cutout and vector path are now withdrawn from the active implem
 
 This is a rendering workaround under inspection, not a claim that motion is inherently required for visible text or that the source review has proved a browser bug. The actual headline must survive the same later native-input captures before the implementation is accepted. The broader portfolio, its two live previews and the bilingual case studies retain their separately recorded passing results.
 
-### 1 December 2026 — accepting the shared-clock identity and freezing the complete portfolio
+### 1 December 2026 - accepting the shared-clock identity and freezing the complete portfolio
 
 The simplified application was published as `8bcc6a2` and deployed as Worker version `f3cba4e1-53ba-415b-bf60-409e9781dfb0` at 17:39:46 Asia/Seoul. This is the first candidate in this follow-up to pass the repeated native-input sequence that rejected the completed-frame, outlined-heading and clipped-canvas alternatives. The observation is bounded to the conditions actually exercised. It accepts the current behavior without assigning an unproved cause to the earlier disappearance.
 
@@ -1606,9 +1607,9 @@ This entry and the two passing captures form the final rendered-journal checkpoi
 
 <a id="employment-portfolio-completion"></a>
 
-## Part XI — completing the employment portfolio in two languages
+## Part XI - completing the employment portfolio in two languages
 
-### 1 December 2026 — resuming from the actual source and the revoked acceptance
+### 1 December 2026 - resuming from the actual source and the revoked acceptance
 
 The owner returned with a comprehensive brief to finish the Third Portfolio. The requirement was specific: the 2026 employment-linked projects must lead, the page must remain dark, and real work should be inspectable through moving project cards, purposeful hover interactions, live previews or adapted UI. The owner supplied Framer captures and live tabs, the Sejong analysis deck and wireframe board, a profile photograph, four credential records and two Figma nodes carrying teacher guidance. English remained the default, while this request explicitly added a Korean edition. It also asked for a Hangul-only font choice, clear design reasoning, continual Lemonade improvements and frequent source commits with a PR.
 
@@ -1628,7 +1629,7 @@ The new design combines locally hosted evidence with deliberately activated live
 
 This is the first writing checkpoint of the completion task. The source investigation, implementation, checks and release observations continue below as they occur. No completed interface, fixed headline or new deployment is claimed at this checkpoint.
 
-### 1 December 2026 — reading the two Figma references without editing them
+### 1 December 2026 - reading the two Figma references without editing them
 
 The edit-access error from the Figma connector was not the end of the research. The connected browser could open the supplied design file as a viewer. The first requested node selected the frame named for Hose and Sejong Center. At a readable zoom, the teacher's text explained the existing site's four equally prominent performances, the competing needs of audiences and venue-hire users, and the distinction between excessive content and a missing order. It described the reference studies by purpose: one for grouping information by intention, one for giving a single subject the first screen, and one for making each section's next action explicit. That is more useful evidence than treating a reference as a collection of colors to copy.
 
@@ -1638,7 +1639,7 @@ The second requested node was a presentation template rather than another finish
 
 Two same-named Figma copies made the source boundary important. The teacher nodes are in `i1fKtaHkoXQwtaNsCxhgBm`; the previously exported Hetras artwork is in `01BomXur70DtiulVWCT0mE`. An initial source-document draft accidentally used the artwork file key for the teacher links. A targeted review found and corrected both links, then checked for remaining occurrences. The [source account](third-portfolio-sources.md) now records file keys together with node IDs, so a reader can distinguish an actual export from a teaching example.
 
-### 1 December 2026 — selecting original evidence and preserving its meaning
+### 1 December 2026 - selecting original evidence and preserving its meaning
 
 The source researcher read the native text and visually inspected every one of the Sejong analysis deck's 62 slides. The PPTX, its companion PDF, two original diagrams and the portrait were retrieved read-only, and their bytes were compared with the original Git blob hashes. Speaker-note bodies contained no substantive extra account. The selected website evidence is deliberately smaller than that research set. The portfolio includes the two user journeys and the five-group information architecture, together with links to the original presentation and the already public presentation route. The complete private source deck and PDF are not copied into the public application.
 
@@ -1652,7 +1653,7 @@ The requested portrait was already present in the preserved project and was veri
 
 The four credential records were transcribed from the owner's supplied image, preserving July 2026, the two August 2024 entries, June 2024, the issuing organizations, and the separate B, C and A grades. Their English names are explanatory translations of the Korean records, not invented official English certification titles. The profile's school was substantiated by the source materials. A proposed department label appeared only in an agent-authored specification and could not be independently substantiated. An attempt to inspect the linked resume origin was rejected by automatic browser approval review because it could expose private resume data. That rejection was respected. The unsupported department label was removed and replaced with the verified 2026 Web Content Production program; confirmation of the school department remains a content question, not a reason to fabricate it or bypass the restriction.
 
-### 1 December 2026 — choosing a Korean typeface and improving Lemonade
+### 1 December 2026 - choosing a Korean typeface and improving Lemonade
 
 The owner explicitly wanted English as the default and Korean as a real second edition. The former Korean route still rendered the English-only hero, while an older unused helper could redirect visitors based on their browser language. The new route composition passes a validated locale into the complete portfolio and uses a deliberate language switch. Each language has its own canonical URL and description, with language alternatives in the metadata. The neutral route remains English. Navigation between editions retains the current fragment, so choosing Korean while reading a case study keeps the visitor at the same subject.
 
@@ -1664,7 +1665,7 @@ Lemonade was improved in the repository at the same time. Its short router now p
 
 Six new evaluation scenarios describe these portfolio contracts. They are specifications for future evaluation, not six executed browser tests. The skill validator passed, the original archive verifier found 2,078 preserved files and all 54 original guides byte-identical, the changed Markdown's 50 local links and three evaluation references resolved, and the JSON parsed with six unique scenarios. The untouched original sources and imports remain distinguishable from the maintained guidance. The dated addition to [Lemonade provenance](lemonade-provenance.md) preserves the earlier snapshot counts instead of rewriting history to fit the new files.
 
-### 1 December 2026 — building the first complete portfolio candidate
+### 1 December 2026 - building the first complete portfolio candidate
 
 The first implementation adds a complete `PortfolioExperience` around the retained hero. Its composition follows the owner's priority: introduction, selected 2026 coursework, Sejong's reasoning and working result, Hetras's ordered design, profile and capabilities, four qualifications, then additional projects. The root portal and the existing full presentation and development reader stay in place. The portfolio owns one `main`, while the hero becomes a section inside it. A compact sticky header gives direct Work and About links, the journal, and an explicit language choice. The shared logo gesture remains attached, while the portfolio's own surfaces stay dark regardless of automatic appearance.
 
@@ -1682,7 +1683,7 @@ The first integrated lint pass found an internal root link implemented with an o
 
 Reference inspection continued after implementation began. A fresh Toss tab made its section navigation, oversized visual panels and asset-section controls accessible despite the originally claimed tab's ownership conflict. The requested `www.iris.rhee.life` address failed DNS resolution in the browser; the portfolio's route back to the existing IRIS portal uses the working local root instead of sending visitors to that unresolved host. The source push through local Git failed because this environment had no GitHub credentials. A subsequent read through the authenticated GitHub connector succeeded for the authorized repository, so source publication can use that existing connection without asking for or exposing a token. At this writing checkpoint, the complete candidate builds locally; production visual acceptance and the new release are still pending.
 
-### 1 December 2026 — preserving the parallel case-study work
+### 1 December 2026 - preserving the parallel case-study work
 
 Before publishing this candidate, a fresh repository and deployment read revealed that another session had continued the earlier Suwon branch. That branch now contained `fc68280`, four localized project-detail routes and an independently published Cloudflare candidate. These were concurrent changes, not edits made by this session. The active production version was `ab37ed25-7593-4451-825e-6e55f99042d6`, created from the other branch. The current session had not deployed its new landing. Recording that distinction avoids attributing a different screen or its verification to the work described here.
 
@@ -1696,7 +1697,7 @@ Both complete development accounts were preserved. The concurrent account remain
 
 Focused language tests were added because integrating deep case routes creates a real regression boundary: a language change must not unexpectedly discard the project or fragment. The merged candidate still needs a fresh lint, type check, complete static build, journal validation and actual browser inspection. The next release should be based on this integrated source and its own evidence, not whichever concurrent deployment happened to be live during the source merge.
 
-### 1 December 2026 — the integrated build and first production interaction checks
+### 1 December 2026 - the integrated build and first production interaction checks
 
 The merged source passed lint and TypeScript, four focused language-navigation tests, five journal tests, twelve hero timeline tests and six presentation/static-segment tests. The production build generated fifteen routes, including the four full English/Korean case studies. A separate export check found the entire rendered canonical journal HTML inside `out/development/index.html`: 362,912 JavaScript string characters and 161 headings at this checkpoint. That figure describes the rendered HTML, not the Markdown file's byte count. Each case export had its intended canonical URL and referenced existing local images. No check result from either parent branch was substituted for these new runs.
 
@@ -1722,7 +1723,7 @@ The local journey explorer changed from the three-stage visitor route to the fiv
 
 Responsive inspection used the browser's documented viewport override and then read the real dimensions back from the page. The observed mobile viewport was 390 by 844, with a 386-pixel document width after the reserved scrollbar. The profile reflowed into a compact portrait-and-identity row followed by readable text; its screenshot is retained with the evidence receipts. The override was reset after the inspection. A scroll command reported a browser-command timeout during this pass, but the following screenshot showed that the scroll had taken effect. This is recorded as a control-tool interruption, not an invented layout failure.
 
-### 1 December 2026 — separating a concurrent release from a language defect
+### 1 December 2026 - separating a concurrent release from a language defect
 
 The first attempt to continue the mobile pass into Korean exposed a different problem. The English tab had the integrated landing, but the Korean destination showed the alternative `PortfolioBody` composition and the older dotted logo. Reloading that page still showed the other implementation. The source export on disk contained the integrated Korean copy, so the observation could not be accepted as successful verification of this build. The changed UI was captured before investigating its cause.
 
@@ -1730,13 +1731,13 @@ A new Cloudflare read established that another session had deployed version `b42
 
 During the source review, the preserved contributor's education ledger was checked more closely. Unlike the earlier unsupported specification, it explicitly transcribes the school and Big Data Information department, names the original record and supplies its Git blob, while excluding graduation or enrollment assumptions. The integrated profile now uses that documented department as an inherited research finding. This does not claim a new private-source read by the integrating session; the earlier rejected resume-origin action remains rejected and was not retried. The source ledger records this distinction and the English label's status as a translation.
 
-### 1 December 2026 — retaining the follow-up dialog corrections
+### 1 December 2026 - retaining the follow-up dialog corrections
 
 The second concurrent source checkpoint was reviewed independently before integration. Most of its large line-count change came from formatting the alternative landing and preview components. Two small visible corrections were relevant to the integrated case pages: a more specific preview-title rule prevents large section-heading styling from leaking into the dialog, and an inset image-control outline remains visible inside the clipped image stage. Both were retained, together with the complete new journal passages and original captures.
 
 Its hero experiment remained a separate implementation. That branch still routes the decorative title through a detached canvas and a canvas-owned headline flag. Importing that file would undo the visible HTML-heading path already exercised in this session. The merge therefore preserves the current hero file while retaining the other branch in Git history and its full account in Part X. No historical verification is rewritten to imply that both renderers were active at once.
 
-### 1 December 2026 — completing the bilingual review on one fixed candidate
+### 1 December 2026 - completing the bilingual review on one fixed candidate
 
 The next browser pass needed a surface whose source would stay constant while the reviewer moved between languages and projects. The existing Worker's version-preview setting was disabled. Although individual version metadata reported preview capability, the attempted version address returned Cloudflare's unavailable-preview response. Enabling previews globally would also have made earlier versions addressable, including historical diagnostic material that had already been removed. That setting was left unchanged. Instead, an assets-only temporary review Worker was created for this task after checking that its name did not already exist. It had no application bindings or custom domains and contained the same static export as the integrated source. Its purpose was a stable review boundary; it is scheduled for removal after the final release is verified on the existing production Worker.
 
@@ -1756,7 +1757,7 @@ Returning to the Korean landing confirmed the supplied portrait and the attribut
 
 The Korean hero's pause button changed to its resume state, and resuming returned it to the running state. Replay intentionally returned to the earlier Suwon sequence, where the final identity heading is not yet visible. The stage was scrolled out of view and then revisited; its introduction continued rather than being treated as a failed final frame. Activating the visible intro-skip button reached the completed identity state, with the HTML heading's computed opacity at one and the replay control available again. The existing English repeated-pointer observations remain the evidence for that earlier input sequence. This mobile pass does not pretend to measure frame rate, physical touch hardware, Safari or every reduced-motion preference. The final production receipt will distinguish source/model checks from the specific rendered interactions observed here.
 
-### 1 December 2026 — making the preview controls easier to use
+### 1 December 2026 - making the preview controls easier to use
 
 The short mobile capture showed room for one final correction to the preview's hierarchy. The case header repeated a small “Live project · original interface” subtitle even though its title, open-site action and actual application already established the context. That subtitle and its unused styling were removed. The case's close and width controls now occupy 44-pixel squares, and the original-site link and fallback instruction use 14-pixel text on narrow screens. The case title keeps the more specific rule imported from the concurrent review, so the page's large heading styles cannot enlarge it inside the dialog.
 
@@ -1766,14 +1767,14 @@ The Lemonade follow-up was updated with the lessons actually encountered: associ
 
 The fixed candidate had already passed lint, TypeScript, the five journal tests and a production export. The toolbar refinement changes deployed source, so those checks and the relevant final browser inspection are repeated for the frozen release rather than borrowing the old candidate's result. The release-specific results, publication tree, Worker version and temporary-review cleanup are recorded in [Verification](verification.md) and [Deployment](deployment.md). Keeping those receipts outside the rendered journal allows the final identifiers to be published without rewriting the built article after its export has been verified.
 
-### 1 December 2026 — preserving the last parallel experiment at the release boundary
+### 1 December 2026 - preserving the last parallel experiment at the release boundary
 
 A fresh publication check found one more concurrent checkpoint, `2ae7c761a6e45c25f8e3fc5e4048fb23b2ff1985`, and production version `2174cbe3-eba2-42e8-94cf-804cdbed2445`, deployed at 17:19:09 Asia/Seoul. The new account explicitly rejected the earlier complete-frame candidate after later pointer input and introduced another identity representation using outlined SVGs. It did not include a fresh acceptance result for that representation or final release receipts. Its full account, failure capture, reproducible font assets, generator and additional evidence guidance were preserved in the integration. The unused canvas-headline helper was removed with that checkpoint.
 
 The active landing retains the visible HTML identity used during this session's fixed-candidate checks. Importing the other renderer would have replaced that reviewed path with a new path whose acceptance was still pending in the published record. The outlined SVGs remain traceable experimental assets, not the visible heading used by this release. The merged history and Parts X and XI make the two implementations and their observations distinct. No claim is made that a later screenshot from one implementation verifies the other, and the other worktree and pull request were not reset or rewritten.
 
 
-### 1 December 2026 — final integration, release handoff and address correction
+### 1 December 2026 - final integration, release handoff and address correction
 
 The owner clarified that the official IRIS address is https://iristheme.rhee.life/ and that www.iris.rhee.life was supplied by mistake. The earlier DNS failure was an observation of the mistaken address, not a production outage. The existing Worker and correct custom domain remain the release target.
 
@@ -1785,11 +1786,11 @@ At the owner's renewed instruction, this closing entry is inserted before the ex
 
 <a id="merged-portfolio-and-headline-integration"></a>
 
-## Part XII — integrating the merged portfolio and the accepted headline
+## Part XII - integrating the merged portfolio and the accepted headline
 
 *Evidence correction added after the restored-source review: some header-omission descriptions in this chapter were inferred from inconsistent visual interpretations of browser images. The later section, “Auditing the original captures and removing an unnecessary decoration”, records independent decoded-pixel comparisons of the saved JPEG files. Those exact comparisons contradict the alleged post-SVG omissions and supersede both the initial inline interpretations and some later visual reads. The trial chronology is retained; an early interpretation is not a final acceptance result.*
 
-### 1 December 2026 — discovering the newer main release after the Part X candidate
+### 1 December 2026 - discovering the newer main release after the Part X candidate
 
 The final publication check uncovered a source integration boundary that the preceding candidate did not contain. The other completion branch had already been merged through [PR 2](https://github.com/hslcrb/iris-theme/pull/2) at 17:44:31 Asia/Seoul, or 08:44:31 UTC, as merge commit `054e24307864dd23b484d5c06a138fdae6bf5342`. Its reviewed feature source was `d488ee7a7306a04a8a1fddfc8c9b261085207a91`. The later `main` receipt and journal amendment, `8436c48ca7e6ee791a56216cf5fadeef2779d6a0`, was recorded at 17:53:27 Asia/Seoul. This was additional published work, with its own complete implementation account, rather than an uncommitted draft that could be replaced by the current feature branch.
 
@@ -1797,7 +1798,7 @@ The deployment records also showed that production had been switched to Worker v
 
 The source histories make the difference concrete. The branches share the outlined-heading checkpoint `2ae7c761a6e45c25f8e3fc5e4048fb23b2ff1985`. After that point, Part X records the vector and cutout failures, the independent-browser reproduction, the simplified shared-clock HTML identity and its later repeated-input acceptance on `8bcc6a2`. Part XI records the integrated `PortfolioExperience`, full case-route adoption, localized navigation checks, preview refinements, its own version-bound browser review and the PR 2 merge. The two desktop and mobile JPG captures accompanying the shared-clock acceptance belong to the Part X implementation. The other contributor's responsive, case-study and preview captures belong to their recorded candidates. Their separate evidence remains useful without being combined into a claim that either earlier browser pass exercised the new integration.
 
-### 1 December 2026 — preserving both accounts while resolving the application boundary
+### 1 December 2026 - preserving both accounts while resolving the application boundary
 
 A real non-fast-forward merge of `origin/main` at `8436c48` was started from the current feature source, with commit creation deferred until conflict resolution and verification. Git reported three conflicted files: the hero component, its stylesheet and this canonical journal. Journal ownership was separated from the hero resolution so that the long-form record could be preserved independently of the implementation choices. The two index stages were read directly. The journal conflict was at the tail of Part X: our continuation contained the later failure and acceptance account, while the other side introduced the complete Part XI. The resolution retains the entire Part X continuation followed by the entire Part XI, including every original paragraph, caption, link and image reference. It does not replace either account with a summary or rewrite a previously rejected experiment as accepted.
 
@@ -1813,7 +1814,7 @@ The journal resolution was checked against both Git index stages before handoff.
 
 The implementation checks also progressed independently: an offline dependency installation completed with 359 packages, the resolved hero passed scoped lint and full TypeScript, its twelve existing model tests passed, and the four locale-navigation and six presentation/static-segment tests passed. The subsequent full ESLint run also passed. The integrated production build was still pending at this writing checkpoint. No integrated native browser pass, new merged-source Worker activation or PR 1 merge is claimed here. The final source, version and deployment identifiers belong in the release receipts once the corresponding integrated results exist; neither parent branch's earlier browser pass substitutes for that acceptance.
 
-### 1 December 2026 — reviewing the actual integrated page and simplifying its header
+### 1 December 2026 - reviewing the actual integrated page and simplifying its header
 
 The resolved integration was published as the real two-parent commit `6b3e30927be807324cadcd4c45e0aad86d2389ac`, retaining both `3e2354d` and the fetched `8436c48` main history. The created Git tree matched the local staged tree `75728a566d7bbc79cc665882127579d67e93a5be`. A fresh main fetch still returned `8436c48` before publication. The feature ref was advanced with an expected-head lease, and fetching the new commit back confirmed that the current main commit is its ancestor. The merge was completed on the feature branch; PR 1 was not merged into main.
 
@@ -1839,7 +1840,7 @@ The new pass showed a decorative wordmark glyph rendered as a box in an English 
 
 The bounded correction preserves the header's grid, height, navigation destinations, language controls and Deep-mode trigger. Its surface becomes fully opaque `#050505`, and the backdrop filter is removed. The wordmark keeps its decorative wrapper but uses the existing Lucide ArrowUpRight vector instead of depending on the Unicode arrow glyph. Its one-em size retains the established 23-pixel desktop and 19-pixel compact sizing, with inline-flex alignment to avoid an extra text baseline gap. No header motion, second clock or new public control is added. Scoped ESLint and the two-file whitespace check passed. This simplified header still needs its own later native-input capture before it can be recorded as visibly accepted.
 
-### 1 December 2026 — separating header visibility from identity acceptance
+### 1 December 2026 - separating header visibility from identity acceptance
 
 The opaque-header correction was published as `6cd01586729cc9b08d2ededb3fd190373859ad55`, tree `b156ef52fa6e7b2fc6cfcef3deb012efc7108215`. Its build exported fifteen routes and the full 427,114-character rendered journal, with 179 headings and forty image elements. The source article contained 391,454 bytes. The five journal tests and scoped lint passed. Worker version `da5d07f5-9d94-4d0d-b8c9-6318cd6ccb96`, created at 18:30:26.276 Asia/Seoul, was activated through deployment `a10a3df7-b424-4ba3-a072-99ac817ab2f7`. These identities establish the actual header trial; the earlier integrated version is not silently used as its evidence.
 
@@ -1851,7 +1852,7 @@ The native review returned to the top of the English page before repeating the f
 
 The next correction is limited to two CSS declarations on the existing sticky header: `transform: translateZ(0)` and `will-change: transform`. Together they request a persistent transform layer for that small static surface. The header already establishes a stacking context through sticky positioning and its z-index, so another isolation declaration would not describe the intended change. The candidate adds no visible displacement, animation, timer, paint containment or transformed child. Its links remain in the same grid, with the same opaque background, vector, dimensions and focus outlines. There are no fixed-position children whose containing block would move. The scoped whitespace check passed. This is a bounded rendering candidate prompted by the observed omission, not a proven diagnosis of the browser engine. Its later native captures will determine acceptance.
 
-### 1 December 2026 — rejecting the header layer trial and narrowing the paint difference
+### 1 December 2026 - rejecting the header layer trial and narrowing the paint difference
 
 The two-declaration layer trial became source `732f732f237d209a2b9ee9dc4afbca3c0b784f25`, tree `8ce24baf8c79414c6e941cf424c10055da94a7cb`. Its fifteen-route build retained the entire 430,312-character rendered journal and all forty-one referenced images. The 207-file export contained 21,499,828 bytes. Worker version `ae055e4f-5eec-470f-a1b4-73181653b6f3`, created at 18:38:46.971 Asia/Seoul, was activated through deployment `34476d82-67ff-45ac-8a23-2f0fc7b01f9b`, conditional on the previous trial still being active.
 
@@ -1861,7 +1862,7 @@ Reloading the Korean introduction established the actual new CSS: the header had
 
 The source trace found no event handler that hides these links and no hero canvas ancestor around the header. The canvas is confined to the isolated, clipped stage inside the sibling main element. One concrete style difference remained: the active language link has its own opaque background, while the navigation and inactive-language links have transparent backgrounds. Based on the then-current image interpretation, the next small candidate gave those links the same `#050505` background as the header, retaining the selected-language override, and removed the transform-layer hints. No layout, text, destination, clock or motion was added. This records why that experiment was attempted; the later pixel correction means its original visual premise was unsupported.
 
-### 1 December 2026 — retaining the failed box trial and using the existing motion clock
+### 1 December 2026 - retaining the failed box trial and using the existing motion clock
 
 The opaque-link trial was published as `d06fc51204acee3cbb852b655d037eefca5cfdf2`, tree `1b892511cffb72bf20581677722e63621ba7654a`. Its complete article export contained 433,006 rendered characters, 181 headings and forty-two images. The fifteen-route build and five journal tests passed. The 208-file, 21,769,003-byte export became Worker version `8f6e0759-0875-408d-8f4b-a64d11089a18`, created at 18:44:48.000 Asia/Seoul, and deployment `61366dde-863d-4d7f-8fa5-a6a4ee34bcae`. Activation checked the preceding layer-trial deployment before changing traffic.
 
@@ -1873,7 +1874,7 @@ An independent read-only review of the shared theme, global styles, locale helpe
 
 The next implementation uses the same bounded motion mechanism already accepted for the identity instead of retaining the unsuccessful CSS hints. PortfolioExperience owns one Motion value for the header and passes it to the hero. The hero's existing elapsed clock updates it with a six-second movement bounded to half a pixel, including during the introduction. The header remains a semantic header with its existing links and receives that transform through Framer Motion. The initial value is zero; reduced motion uses zero, Pause holds the same elapsed state, and leaving the stage returns the header to zero. There is no independent interval, second requestAnimationFrame loop or React render on every frame. This intentionally small movement must still be checked in real subsequent captures; the prior headline pass is a reason to test it, not proof of the header outcome.
 
-### 1 December 2026 — closing the integration with an explicit remaining visual finding
+### 1 December 2026 - closing the integration with an explicit remaining visual finding
 
 The shared-clock header trial was published as `7285beb2fed64a138b0582d76621861e2aaf90f9`, tree `6e9e455bd37937858b7723d454cfb6d5bb8ae46d`. Scoped ESLint, TypeScript, the twelve hero tests and five journal tests passed, and the production build exported fifteen routes. The complete rendered article contained 436,266 characters, 182 headings and forty-three images. Its 209-file, 22,047,969-byte export was activated as Worker version `e01ca0bd-f287-49a2-be43-fc9dbe77975f`, created at 18:52:23.199 Asia/Seoul, through deployment `0f361bac-fe17-45a9-906a-43cc5f31cf27`. The activation again checked the preceding deployment identity first.
 
@@ -1883,13 +1884,13 @@ The fresh Korean browser view showed the crane and fortress during the Suwon Sta
 
 The renderer review checked for a more concrete source defect before adding further workarounds. `drawHeroScene` calls the Suwon renderer only before the 13,200-millisecond reveal boundary. Live playback releases that scene and draws the dot field; it does not continue invisible ASCII text drawing. The dot field uses two bounded glow surfaces created when the cached context or dimensions change, each limited to 400,000 pixels, rather than allocating new canvases every frame. The visible canvas remains scaled by the existing device-pixel-ratio limit. No readback operation or unbounded live allocation was found. Forcing the canvas's `willReadFrequently` hint would change a write-heavy workload toward software readback optimization without evidence that this is the cause. The [HTML standard's canvas guidance](https://html.spec.whatwg.org/dev/canvas.html) describes that tradeoff; it is not a repair guarantee for this observation. No such flag was added, and no graphics-performance claim is made.
 
-The experimental header Motion value was then removed. The three application files involved in these trials—the hero component, PortfolioExperience and its stylesheet—match `6cd0158` exactly after that removal. This restores the simple static opaque header and vector arrow, keeps the accepted shared-clock identity, and retains every integrated main-body, case-study, locale and preview change. The unsubstantiated layer hints, per-link background experiment and header motion are absent from the restored application source. Their commits and this complete account remain available for review. Fresh scoped ESLint, full TypeScript and all twelve hero tests passed after the restoration; the source comparison and scoped whitespace check were clean.
+The experimental header Motion value was then removed. The three application files involved in these trials-the hero component, PortfolioExperience and its stylesheet-match `6cd0158` exactly after that removal. This restores the simple static opaque header and vector arrow, keeps the accepted shared-clock identity, and retains every integrated main-body, case-study, locale and preview change. The unsubstantiated layer hints, per-link background experiment and header motion are absent from the restored application source. Their commits and this complete account remain available for review. Fresh scoped ESLint, full TypeScript and all twelve hero tests passed after the restoration; the source comparison and scoped whitespace check were clean.
 
 At this checkpoint, the delivery was recorded with an open header-text finding and PR 1 was left in draft. The dark bilingual, project-first portfolio, original case evidence, supplied profile and qualifications, working embedded projects, case controls, locale navigation and Suwon identity interactions already had the version-bound checks recorded above. The later decoded-pixel audit below supersedes the broad current-source header-text finding and retracts the alleged post-SVG omissions in the inspected trial files. The earlier draft decision remains part of the chronology. Neither DOM visibility nor an unexamined image interpretation is sufficient by itself for final visual acceptance, and no browser-engine diagnosis or device-wide certification is claimed.
 
 The final handoff freezes this complete canonical article and exports it to the reader. Source and live export comparisons, final asset totals, Worker and deployment identifiers, verification results and the remaining finding belong in the separate deployment, verification, QA and structured-evidence records. Those receipt-only updates do not change the application or require a recursive rebuild of the journal. The official review destination remains `https://iristheme.rhee.life/third-portfolio/`, with explicit English and Korean routes. No automatic merge or GitHub Actions run is part of this handoff.
 
-### 1 December 2026 — auditing the original captures and removing an unnecessary decoration
+### 1 December 2026 - auditing the original captures and removing an unnecessary decoration
 
 The restored application and the preceding closing account were published as `72b6d0c08de0c1ea0787f55539561cdeca2392aa`, tree `f8cd181bdb2060c8448780142b17b03ff28c6dd5`. The full ESLint run, all 27 tests and the fifteen-route production build passed on that source. Its 210-file export contained 22,319,783 bytes. Worker version `79777288-98bd-46b9-99b9-dc4b50168926` was created at 18:59:54.873 Asia/Seoul and activated through deployment `2bbde50f-a898-4c92-871b-541a58657e06` at 19:00:05.105. At 19:00:06.088, eleven public responses returned HTTP 200 and matched their local export bytes exactly. The live reader contained the complete 441,412-character rendered article, including 183 headings, 169 indexed tasks, thirteen local contents links and all forty-four referenced images. Those checks establish the restored source and its published record, including the record's then-unresolved visual interpretation.
 
@@ -1920,9 +1921,9 @@ The source is now frozen for a final build and release check. The separate verif
 
 <a id="stationary-dots-and-supplied-review-drift"></a>
 
-## Part XIII — immediate dots and the supplied diagonal review
+## Part XIII - immediate dots and the supplied diagonal review
 
-### 1 December 2026 — establishing the current source and the precise replacement boundary
+### 1 December 2026 - establishing the current source and the precise replacement boundary
 
 The owner requested a narrower Third Portfolio: retain the upper landing, remove its existing lower main-page sections, remove the opening ASCII sequence, show the dots immediately, and restore only the older contact-responsive dots from history. The supplied text was to be implemented directly below the retained landing without a design reinterpretation. This task is confined to `hslcrb/iris-theme`; the separate portfolio repositories are not the target.
 
@@ -1932,7 +1933,7 @@ The later commit and its ancestry were inspected before editing the active compo
 
 The repository was installed from its committed dependency lockfile. The installed Next.js guidance on static export and client components was read before implementation. The existing Cloudflare build-trigger query returned an empty list, so publishing a Git commit alone is not proof of a deployed change. The same established assets-only Worker and `https://iristheme.rhee.life/` remain the publication target.
 
-### 1 December 2026 — tracing and extracting the original pointer response
+### 1 December 2026 - tracing and extracting the original pointer response
 
 The dots investigation compared the actual source history. `hero-scene.ts` has an initial implementation at `0c40a472a7bfb303fddf92dca9b4a526cc47b234` and the later living-field revision at `0e37a735a8152d643ea2f61d083ac1192dbc5f1e`. The preceding `AsciiBigBang` implementation was a monochrome ASCII explosion, not the colored contact-responsive field. Part IX's account also distinguishes the original direct response from the later traveling palette, breathing, focus, positional drift, velocity and click-ripple additions. This established a specific source boundary for the requested restoration.
 
@@ -1944,7 +1945,7 @@ The renderer no longer imports the ASCII or Suwon scene. Its public drawing sign
 
 Canvas updates are invalidated by pointer changes and forced lifecycle redraws such as resize, visibility return and context restoration. The role clock can continue without repainting an unchanged dot field. Pointer movement and departure still update the dots while the role animation is paused. Touch movement retains native scrolling and does not introduce a replacement ripple gesture.
 
-### 1 December 2026 — splitting the supplied TSX and replacing the lower composition
+### 1 December 2026 - splitting the supplied TSX and replacing the lower composition
 
 The uploaded text contains two module boundaries: the complete `DiagonalReviewDrift` implementation and a short `Demo` module that imports it. They are not two separate visual sections. The component is copied into `components/ui/diagonal-review-drift.tsx`; the wrapper is copied into `app/third-portfolio/ReviewDriftDemo.tsx` and mounted once immediately after the retained hero. The wrapper keeps its own main landmark, so the former outer main is removed rather than nesting two main elements.
 
@@ -1956,7 +1957,7 @@ The original code uses Tailwind-style utilities, including container-query varia
 
 At this implementation checkpoint, the copied modules and restored renderer are present and the landing has been rewired. Scoped checks and historical command comparisons are being collected; production browser acceptance and the final source/release receipts are separate steps. Historical tests and screenshots in earlier chapters are not claimed as verification of this replacement.
 
-### 1 December 2026 — checking the first complete replacement build
+### 1 December 2026 - checking the first complete replacement build
 
 The first complete source pass finished with no ESLint errors and a successful full TypeScript check. ESLint reported two warnings in the unchanged supplied component: its ordinary image element and its in-component Google Fonts stylesheet. Both correspond to the original implementation and are recorded rather than silently suppressed or described as a warning-free run. The production Next.js build succeeded and exported all fifteen existing routes.
 
@@ -1968,7 +1969,7 @@ The build's existing vendor-copy step changed line endings in the checked-out fu
 
 The connected browser could not reach the container's local preview URL and returned a connection-refused response. Its documented browser controls were used, and the unavailable preview tab was closed. This is a preview-host connectivity limit, not an observed portfolio-rendering defect. The next visual pass will use the existing authorized public Worker with a source-bound candidate. The candidate's browser results and any resulting corrections will be added to this account before the final illustrated journal export; no local screenshot or responsive-browser result is invented here.
 
-### 1 December 2026 — observing the immediate field and the diagonal review in production
+### 1 December 2026 - observing the immediate field and the diagonal review in production
 
 The first complete replacement was published as `d0961d3e60d92eb3abd8e70e84a1265264cf346f`. Its GitHub tree matched the staged local tree exactly. Updating main was a normal forward-only update from the previously observed branch head; the later production ancestry and its complete journal were preserved. The frozen candidate contained 213 asset paths and 22,944,899 bytes. Cloudflare requested 57 missing assets in three groups. The existing helper verified and uploaded those groups before the metadata-only assets version `c00a2085-d75a-4d1f-86a8-aa2ea7004b56` was created. A fresh production read still found the previously observed deployment, so this candidate was activated through `d09603f7-46ab-4fb6-b054-a79799613fa5`. The same Worker, compatibility date, trailing-slash behavior and static 404 handling were retained.
 
@@ -1994,7 +1995,7 @@ The responsive pass used the browser's documented viewport capability and read t
 
 ![The original photo card stacks vertically within the measured mobile viewport.](images/development/stationary-dots/reviews-mobile.jpg)
 
-### 1 December 2026 — correcting the short landscape header overlap and freezing the release
+### 1 December 2026 - correcting the short landscape header overlap and freezing the release
 
 A separate 900-by-400 viewport check confirmed the integration edge case identified in review. With the stage pinned at y0, the first card began at y40 and its quote began at y62, while the existing sticky header ended at y74. The first twelve pixels of that quote therefore sat beneath the header. This was an observed layout defect in the combination of the retained shell and the supplied full-height stage, not a failure of the component's diagonal calculation.
 
@@ -2008,9 +2009,9 @@ This account and the short-screen correction are now frozen for the final produc
 
 <a id="glass-tiles-and-figma-icons"></a>
 
-## Part XIV — glass tiles carrying Figma icons
+## Part XIV - glass tiles carrying Figma icons
 
-### 2 December 2026 — extending the accepted composition with the supplied glass wall
+### 2 December 2026 - extending the accepted composition with the supplied glass wall
 
 The next request supplied another complete component and demonstration module. The owner asked for this Glass Tiles wall directly below the diagonal review already installed, with every tile carrying the Figma icon for now. The mention of other icons describes a later extension; it does not authorize filling the wall with an invented technology collection or replacing the supplied demonstration copy. The immediate task therefore keeps the violet palette and the words “Vitrine · Glassworks” and “Light, caught in the glass.” while repeating the same recognizable five-color mark throughout the tiles.
 
@@ -2020,7 +2021,7 @@ The supplied wall uses WebGL to draw rounded square glass blocks. Its fragment s
 
 The referenced `glass-tiles-utils/glass-tiles.css` was not included in the message, and this repository has no Tailwind pipeline. The integration therefore needs the missing host/canvas/content rules and equivalents of the demo's existing utility classes, confined to this component. That is necessary supporting code for the supplied modules, not a replacement design. The existing Next.js documentation on browser-only client behavior and static exports was read before making changes; the shader remains inside a client effect and the result remains an ordinary static-export route.
 
-### 2 December 2026 — aligning real tile positions and keeping a single content landmark
+### 2 December 2026 - aligning real tile positions and keeping a single content landmark
 
 The Figma marks must follow the cells the shader actually draws. A generic top-aligned background pattern would drift because WebGL's fragment coordinates begin at the bottom, and the viewport usually ends in a partial row. The planned icon layer is therefore anchored to the bottom of the canvas and uses the same effective column count and rounded drawing-buffer dimensions. It contains one decorative mark per actual cell, including the partial row at the top. A per-tile render hook leaves a precise place for later icon choices without adding controls or inventing that future content now. The overlay does not intercept pointer movement, so the original lamp still follows the pointer over an icon.
 
@@ -2028,7 +2029,7 @@ The page now places one main landmark around the retained hero, review and new g
 
 At this checkpoint the integration boundary is recorded while the component and stylesheet are being completed. Shader compilation, real viewport alignment, actual screenshots and production release results remain to be established. The previous task's passing checks are not treated as evidence for this new WebGL scene.
 
-### 2 December 2026 — completing the glass component and obtaining the real Figma mark
+### 2 December 2026 - completing the glass component and obtaining the real Figma mark
 
 The completed `GlassTiles` keeps both shader strings byte for byte. An independent comparison measured the vertex string at 65 bytes, SHA-256 `a0dbb0608a659e05e24f1b2cb823b4ce726e84813e01726710e727d54f103db2`, and the fragment string at 2,408 bytes, SHA-256 `d688033231e6c889d693310d675294747be0d9a8f0de89f1b107793ad05713ed`. The moving beams, soft pools, squircle exponent, bevel refraction, face contribution, initial time of twelve and original pointer interpolation therefore remain the supplied effect. The demo also retains the ice and ember palette options without adding a visible variant selector; the mounted default remains violet.
 
@@ -2040,7 +2041,7 @@ The added lifecycle work is separate from the shader. Compilation and link failu
 
 The first complete check passed TypeScript, all 32 existing journal/hero/locale/presentation checks and the production build. ESLint reported no errors and the same two warnings in the unchanged review component; neither new glass file added a warning. The export contained fifteen routes and 221 asset paths. All three portfolio entrances contained exactly one main, one h1, the original glass heading and sixty-four server-rendered SVG instances before the browser measured its actual row count. The entire then-current journal rendering was present verbatim in the export, with 477,164 JavaScript-string characters and 194 headings. The existing vendor-copy step again produced unrelated line-ending differences, which were restored before publication. These counts describe that candidate checkpoint and precede the additional account below.
 
-### 2 December 2026 — seeing the wall, measuring its cells and finding a navigation defect
+### 2 December 2026 - seeing the wall, measuring its cells and finding a navigation defect
 
 The initial glass implementation was published as `e4998a1bf2e69e64bf51be3e3cf2031379e77c6b`; the created GitHub tree exactly matched the staged tree. Its frozen export contained 24,037,187 bytes. Cloudflare requested 52 missing assets in groups of eighteen, seventeen and seventeen. After those uploads, the established metadata-only Worker version `46eb6c0f-4368-45af-8f09-f3d22cdb70aa` was created and activated by deployment `c98e9e80-73d1-46cd-b6db-a41bb4c2e83f` at 100 percent. The existing deployment was checked immediately before activation. The same domain, assets-only architecture, compatibility date and route handling were retained, and the temporary upload credentials were removed.
 
@@ -2060,7 +2061,7 @@ At the actual 390-by-844 viewport, the wall used four columns and nine rows, wit
 
 The actual navigation pass exposed a separate integration defect. Opening the new `#glass-tiles` URL initially left the section about 1,547 pixels below the viewport. Switching to Korean preserved the correct fragment and English sample language, but the wall still began about 770 pixels below the mobile viewport. The browser had followed the fragment before the preceding review changed from its server-rendered 520svh track height to its measured scroll length. The hash and icon layout were correct; the destination moved after the browser's initial scroll. This required a correction at the new section's navigation boundary, without changing the supplied review component or its scroll geometry.
 
-### 2 December 2026 — correcting fragment arrival and preparing the complete illustrated release
+### 2 December 2026 - correcting fragment arrival and preparing the complete illustrated release
 
 The correction is confined to the Glass Tiles demonstration wrapper. It observes the current pathname and the requested hash. When that destination is exactly `#glass-tiles`, an initial animation-frame callback aligns the section, and a ResizeObserver watching the preceding `#work` container repeats that alignment only when the review's layout changes. The callback uses the native element scroll operation with an instant behavior so it corrects the arrival position without creating a second ornamental scrolling animation. Hash and history navigation can start a new arrival, while a localized pathname change re-arms the same logic for the new route.
 
@@ -2074,9 +2075,9 @@ This illustrated account is now frozen with the corrected application for the fi
 
 <a id="portfolio-page-outline-composition"></a>
 
-## Part XV — arranging the portfolio from the supplied page outline
+## Part XV - arranging the portfolio from the supplied page outline
 
-### 2 December 2026 — reading the new structure against the accepted release
+### 2 December 2026 - reading the new structure against the accepted release
 
 The next request identified `/third-portfolio/` explicitly and supplied a page outline from the owner's public presentation archive. It changed the task from adding one glass demonstration to arranging the whole main page. The owner asked to keep the current content, put the sections in a useful order, inspect the large 21st.dev component catalog, and bring in complete original component files before changing their demonstration content. The current hero, diagonal review and Figma-filled glass wall therefore remained accepted material. Their source was not a license to substitute new copy, restart the hero animation, or bring back all the sections removed in Part XIII.
 
@@ -2086,7 +2087,7 @@ The [supplied outline](https://github.com/hslcrb/himedia_hifive_writes_museum_ar
 
 This order gives the retained demonstrations clear positions. The dots hero stays first. The introduction and project destinations follow it; the presentation link sits before certificates. The supplied review remains the PR demonstration with its original English sample text. The named tools then introduce Glass Tiles with its repeated Figma marks, and the requested portrait follows the tools area. The review's existing `#work` anchor must stay intact because the hero invitation and case-study return links already use it. New projects receive their own `#projects` anchor instead of silently changing what those established links mean.
 
-### 2 December 2026 — reaching an actual source-copy restriction
+### 2 December 2026 - reaching an actual source-copy restriction
 
 The owner explicitly supplied an open 21st.dev browser tab. Before the later instruction to stop browser work, that exact browser instance and tab were matched by the connected browser's current metadata. The community catalog and its Profiles category were inspected. A candidate named Profile-Card by waiz was opened at `https://21st.dev/@waleedkibhen/components/profile-card`. Its visible preview contained the original John Doe profile demonstration, and the page exposed Usage.tsx and Component.tsx tabs. This was a candidate inspection, not an imported or accepted component.
 
@@ -2096,7 +2097,7 @@ The blocked operation was kept separate from the useful work that could continue
 
 The owner then instructed, “브라우저 작업금지.” Browser work stopped. That instruction also applies to deployment acceptance: this task will use repository checks, static-export inspection and supported release APIs, and will not create a new browser session, take a screenshot or request a browser handoff. The earlier copy restriction remains an observed event; the later application changes must not borrow the previous task's browser evidence as if it tested the new layout.
 
-### 2 December 2026 — recovering the supplied portrait and preserving the content boundary
+### 2 December 2026 - recovering the supplied portrait and preserving the content boundary
 
 The outline explicitly requested downloading and mounting the linked public identification portrait. The generic GitHub fetch rejects binary files because it expects UTF-8, so the supported file operation was used with base64 encoding. The resulting PNG was decoded and checked against the repository blob. It is 413 by 531 pixels, 326,016 bytes, with SHA-256 `188cfd301b26452ca178dbc02fdbc992dcfc6722450906b7d23ce2ea0a6ad83d`. Its Git blob is `5e519445b5ed1c0eb6573238b7d3861f2b7a3804`. The new local public asset preserves those bytes, dimensions and colors; it was not cropped, recolored or regenerated.
 
@@ -2104,7 +2105,7 @@ The existing image-source record was extended without rewriting the earlier Figm
 
 The scope of this pass is composition. Owned section labels, the school and department named by the owner, the three original project links, the certificate source link and the stated software names can be placed without writing new promotional claims. The imported review's Northbook copy and the glass wall's “Vitrine · Glassworks” and “Light, caught in the glass.” remain sample content. The exact presentation destination, `https://iristheme.rhee.life/third-portfolio/pres`, is connected by one link as requested. There is no existing route at that address in this export; the outline specifically asks for a link only, so a new presentation, a redirect to the unrelated Portfolio Shows page, or a claim that the presentation is complete would exceed this step.
 
-### 2 December 2026 — inserting the outline without replacing the accepted demonstrations
+### 2 December 2026 - inserting the outline without replacing the accepted demonstrations
 
 The implementation adds `PortfolioOutline.tsx` and a colocated CSS module. Its six small sections represent introduction, project links, the presentation button, the certificate source, named programs and the portrait. These are owned composition scaffolding, not copied 21st components. They use ordinary headings, a definition list for the school facts, lists of genuine project destinations, native links and an image with a descriptive alternative. The Korean project names remain the names supplied in the outline, including in the English shell. Shell labels are available in both existing languages. No new biography, project metrics, testimonial, qualification claim or personalized slogan was written.
 
@@ -2116,7 +2117,7 @@ The navigation gains a project destination while retaining introduction, review 
 
 The glass arrival code needed one composition adjustment. Before this task it watched only the review's `#work` wrapper for a post-hydration height change. New sections now precede that wrapper, so a change in their height could move the wall without changing the review's dimensions. A `#portfolio-before-glass` container now encloses the entire preceding sequence. GlassTilesDemo observes that container, with the old review element retained as a fallback. The initial frame alignment, exact hash condition, end alignment and cancellation on wheel, touch, pointer or scroll keys are unchanged. This expands the measured predecessor; it does not add a continuous scrolling loop. The review's native scroll track and `#work` destination are preserved.
 
-### 2 December 2026 — checking the permitted work and recording what remains open
+### 2 December 2026 - checking the permitted work and recording what remains open
 
 The new outline module passed scoped ESLint and the complete TypeScript check during construction. After integration, the full `npm run lint` command completed with zero errors and the same two warnings in the unchanged review component: its native image and custom font link. `npm run typecheck` passed again. The existing journal, hero, locale and presentation commands passed all 32 checks: five journal checks, seventeen hero checks, four locale checks and six presentation/static-segment checks. The hero suite includes the five stationary-dots checks that exercise immediate geometry, time-independent idle drawing, local pointer response and restoration, reduced motion, resizing and unusable dimensions. The older narrative-timeline tests still run as historical regression checks; passing them does not mean the removed ASCII sequence has returned to this page.
 
@@ -2128,27 +2129,27 @@ The outstanding work is specific: this release cannot include newly selected 21s
 
 <a id="remove-outline-sections"></a>
 
-## Part XVI — removing the specified outline sections
+## Part XVI - removing the specified outline sections
 
-### 2 December 2026 — stopping the redesign and narrowing the work
+### 2 December 2026 - stopping the redesign and narrowing the work
 
 After Part XV, the owner asked for an original interactive composition without reference browsing, then explicitly stopped that redesign and requested its development record instead. The subsequent instruction supersedes the redesign: remove the displayed self-introduction facts, website and detail-page project links, presentation link, qualifications link, and public portrait with its original-image link. The remote main ref was read at the beginning of this removal and still pointed to `ef24a1b9030fedcee969145ee8c02398d00705d5`, the Part XV receipt. No completed redesign commit or release was established by that read. The interrupted redesign is not included in this change; its local experiments and verification status cannot be established from the available repository source.
 
-### 2 December 2026 — removing the actual rendered sections
+### 2 December 2026 - removing the actual rendered sections
 
 The shared PortfolioExperience composition was read at the fixed parent commit. Its five outline components corresponded exactly to the requested removals. The implementation removes their imports and JSX invocations rather than concealing them with CSS. The IntroductionOutline, ProjectsOutline, PresentationOutline, CredentialsOutline and PortraitOutline definitions and their associated local copy and outbound links are removed from PortfolioOutline. SkillsOutline remains as the only exported outline component because the tools and AI section was not included in the removal request. The existing hero, review demonstration, skills list and Glass Tiles remain in their prior order. The hero and review components, underlying glass shader, Figma marks, language switch and historical case-study routes are not changed.
 
 The header project link would have become a dead fragment after removal, so it is removed with its destination. The keyboard skip link now targets the existing introduction hero instead of the removed about section. The existing predecessor container remains in place for the glass arrival observer; only its child composition changes. The removal applies to the common composition used by the neutral, Korean and English entrances. The portrait is no longer rendered and its source-image hyperlink is removed from the active outline. Historical assets and development records are deliberately retained; no source file in a separate repository is deleted. This is a page-content removal, not a request to erase historical Git objects or remove the photograph from every public location.
 
-### 2 December 2026 — verification and publication boundary
+### 2 December 2026 - verification and publication boundary
 
 The implementation was prepared against the exact remote parent using the GitHub connector. A source-level check confirms that the five removed outline component names and the obsolete about and projects navigation fragments are absent from the shared composition, and the retained skills section is present. The previous journal is preserved apart from the new contents entry and this chapter inserted before the recorded commit sequence. The current execution environment has no existing project checkout, and a direct Git remote probe failed to resolve github.com. No fresh build, TypeScript, journal test, browser rendering, screenshot or Cloudflare deployment is established by those source checks. The earlier release's tests are historical and do not certify this removal. Browser work remains prohibited. Any subsequent successful build or deployment must be recorded as an observed result rather than inferred from the source commit.
 
 <a id="main-automatic-deployment"></a>
 
-## Part XVII — making main the automatic production source
+## Part XVII - making main the automatic production source
 
-### 2 December 2026 — replacing the manual release workflow
+### 2 December 2026 - replacing the manual release workflow
 
 The owner reiterated that deployment must happen automatically from the GitHub main branch. Part XVI had removed the requested page sections and advanced main, but its execution environment could not build the export, so the old release remained active. That separation is the reason to remove the recurring dependency on an agent's local checkout and manual asset session. The new standing rule is native Cloudflare Workers Builds on the existing Worker, with main as the production branch, including changes to the canonical journal. GitHub Actions and browser work remain prohibited. No site design change is part of this task.
 
@@ -2160,7 +2161,7 @@ The intended build configuration is repository root, production branch main, all
 
 AGENTS.md and the deployment instructions now make automatic deployment the standing requirement rather than manual asset uploads. The historical release notes remain unchanged. This documentation is committed to main, but its on-site reader cannot be described as updated until a successful build activates the new source. The blocker is a specific authorization issue, not a reason to report an incomplete connection as a working automatic deployment.
 
-### 2 December 2026 — closing the authorization attempts and checking the actual production state
+### 2 December 2026 - closing the authorization attempts and checking the actual production state
 
 After the repository connection and standing main-branch rule were published in [5d8d79f](https://github.com/hslcrb/iris-theme/commit/5d8d79f34628611d0335dc165a96a203fe66a9fb), the owner repeatedly requested that the remaining setup be performed directly. A fresh account-token permission-group request again returned HTTP 403, error 9109, explicitly identifying the unavailable account-api-tokens.write scope. The native build-token list still had no dedicated iris-theme token and the trigger list was still empty. The available plugin discovery did not identify another authorized Cloudflare account-management capability. Repeating the same rejected operation cannot activate a trigger, and no unrelated build token was borrowed.
 
@@ -2170,7 +2171,7 @@ The owner subsequently requested that the development account be completed despi
 
 The current task is a documentation-only closure of the failed activation attempt. No new application change, build, test, browser screenshot, manual asset upload, or production activation was performed. The confirmed state is source publication pending a working native deployment pipeline. The necessary remaining operation is to authorize a dedicated Workers Builds deployment token, attach a main-only production trigger to the already connected repository and existing Worker, and check the first successful build against its actual source commit. The existing requirement to deploy journal changes as well as application changes remains intact. Until that operation succeeds, the journal on GitHub is newer than the public reader, and that difference must be reported explicitly rather than hidden by a successful commit.
 
-### 2 December 2026 — recovering the executor and separating the release from the stopped draft
+### 2 December 2026 - recovering the executor and separating the release from the stopped draft
 
 The owner again instructed that the deployment be performed directly and selected the Cloudflare connection. The available execution capabilities were checked afresh instead of treating the preceding session's read-only limitation as a permanent property of the project. This session provided a working shell, the existing Git checkout, authenticated repository access and a browser control surface. The complete current remote journal and standing repository instructions were read before resuming. The previous failure account remains above because it describes the capabilities and results of that earlier attempt; the restored executor changes what can now be completed, not what happened then.
 
@@ -2178,7 +2179,7 @@ The local checkout still held uncommitted work from the original interactive red
 
 The repository's package and Cloudflare configuration files were compared against the current source. Its architecture remains a Next.js static export, with the existing `cloudflare.config.ts` naming the existing Worker and custom domain. No dependency update, Wrangler migration, GitHub Actions workflow, new project, UI component, or route change was introduced in this recovery. The execution environment runs Node 24.22.3 and npm 11.19.1. A fresh `npm ci --no-audit --no-fund` installed 359 packages from the committed lockfile in the isolated worktree. Its npm configuration warning and existing ESLint package deprecation were retained in the execution log; they did not prevent installation and were not used as a reason to alter the project's dependencies during deployment work.
 
-### 2 December 2026 — replacing source-only confidence with a fresh complete export
+### 2 December 2026 - replacing source-only confidence with a fresh complete export
 
 The earlier removal account expressly lacked a build, so the current main source received its own verification before any production submission. The existing journal suite passed all five tests, the hero suite passed all seventeen, the locale suite passed all four, and the presentation and static-segment suite passed all six. These are thirty-two distinct existing checks. The stationary-dots checks include time-independent idle drawing, local pointer response and restoration, reduced motion and resize behavior. The older story tests remain historical regression coverage; their presence in the command does not reintroduce the removed ASCII opening. No permanent test was added just to repeat the names of the removed sections.
 
@@ -2188,7 +2189,7 @@ The export review used the actual canonical `renderDevelopmentJournal` function.
 
 The neutral, English and Korean portfolio exports were inspected independently. Each had one main landmark, one h1 and unique element IDs. The accepted introduction hero, review, skills and glass destinations remained present. The removed `about`, `projects`, `presentation`, `credentials` and `portrait` sections were absent, as were the obsolete about/projects navigation fragments and the rendered portrait image. This establishes that the removal is present in the actual generated pages, beyond the previous source-only check. It does not certify responsive appearance, animation timing in a real browser, keyboard interaction or a deployed page. The preparation scripts again changed the fullPage license and stylesheet line endings; only those two incidental vendor changes were restored. The release worktree was clean before this new account was added, and the actual command logs and structured export observations were retained separately from the repository.
 
-### 2 December 2026 — checking the deploy command and correcting the token assumption
+### 2 December 2026 - checking the deploy command and correcting the token assumption
 
 The native build's commands were established from the existing configuration and current primary documentation rather than copying the dashboard's default Wrangler command. The npm registry metadata for `cf@1.0.0-rc.6` requires Node `^22.23.0 || ^24.22.0 || ^26.12.0`; the available Node 24.22.3 satisfies it. Cloudflare's [static-directory deployment documentation](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory) confirms that `cf deploy ./out` skips a framework build and uploads those already generated files as an assets-only Worker, using the existing `cloudflare.config.ts`. A directory cannot be combined with `--prebuilt`, so that flag was not added. Running bare `cf deploy` would have selected framework build behavior, which is unnecessary after this project's existing npm prebuild, build and postbuild sequence.
 
@@ -2196,7 +2197,7 @@ The prepared native configuration therefore uses `npm ci && npm run build`, foll
 
 The authorization interpretation also needed an explicit correction. The earlier account-token request did fail with the recorded missing `account-api-tokens.write` permission, but that permission is not by itself the solution for this pipeline. The current [Workers Builds API-token documentation](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token) states that Builds supports user tokens and that account-owned token support is still pending. The recovery consequently uses the supported user-token path. The earlier 403 results remain factual evidence of rejected operations; they should not be read as proof that granting an account-token scope would activate native Builds. No repeated request to the same rejected permission endpoint or reuse of an unrelated project's build token was performed in this recovery.
 
-### 2 December 2026 — preparing the authorized dashboard setup and the narrower credential
+### 2 December 2026 - preparing the authorized dashboard setup and the narrower credential
 
 The owner had specifically supplied the Cloudflare account-dashboard tab to finish deployment after the broader browser prohibition. The matching authorized tab was selected directly for this limited task. The browser session now exposed the required controls, and the expected Cloudflare GitHub sign-in was completed. The existing `iris-theme` Worker's native build form was prepared with `hslcrb/iris-theme`, branch `main`, the root directory, locked build command, pinned static deploy command and environment settings described above. This was deployment configuration work; reference browsing and the stopped portfolio redesign were not resumed. A visible prepared form does not constitute an activated Git trigger, and no build result is inferred from reaching that screen.
 
@@ -2206,7 +2207,7 @@ The custom credential reached its review screen. Creating that credential is a s
 
 The production identity remains the earlier Part XV version `9344d362-316c-422a-8fce-94fe03264406` in deployment `cc19ca6f-1e42-4dff-ae94-ee617b90398b`, carrying the recorded `03c614a92623f265a534fbfc36669e4308899326` source. The fresh local validation establishes that the newer removal and published journal can build; it does not make them live. The remaining sequence is to complete the reviewed user-token authorization, save the main-only native build setup, and verify the actual build source and active version. This account and the [deployment](deployment.md) and [verification](verification.md) receipts preserve the prepared state without a success claim. Because the account itself changes the reader input, its final journal test, production rebuild and complete-render comparison belong to the next verification checkpoint; no screenshot, visual acceptance, Git publication or new production activation is claimed by these paragraphs.
 
-### 2 December 2026 — authorizing the credential and starting the native pipeline
+### 2 December 2026 - authorizing the credential and starting the native pipeline
 
 The owner then approved the concrete token creation and deployment at the action-time confirmation. The reviewed custom user token was created at 04:15:06 Asia/Seoul on 2 December (`2026-12-01T19:15:06Z`). Its four approved permissions remained unchanged. A subsequent verification reported the token active, with expiration `2027-12-02T14:59:59Z`, or 23:59:59 Asia/Seoul on 2 December 2027. The account-level Workers Scripts permission is described at its actual scope. The custom-domain configuration still needs that account-level capability: the [current Workers permission limitations](https://developers.cloudflare.com/workers/authorization/workers/#limitations) say Custom Domains do not yet support per-Worker roles. The unchanged configuration retains that domain. No claim is made that the token can affect only the `iris-theme` script, and no additional permission was added after approval.
 
@@ -2216,7 +2217,7 @@ The supported Builds token-registration endpoint then accepted the dedicated use
 
 An initial native Workers Builds job was started through the trigger API against the current `b3e360b00a0f5bc4d8c4cbc620fc4493f3b0e061` source. Build `43007ccd-4207-4d09-a7bb-c2ec3839d76b` entered the queue at 04:20:04.903 Asia/Seoul (`2026-12-01T19:20:04.903Z`). Its commands run in Cloudflare's native build environment against the connected repository. Starting this first job establishes that the configured trigger can accept a build request, but a queued job is not a successful compilation or deployment. It also does not yet prove push-event automation: that requires observing a subsequent GitHub main update start its own build. The pending recovery-journal commit is intended to exercise that event path once its source is finalized. At this checkpoint no new production version or live-reader equality is claimed; the first build's actual result must be recorded next.
 
-### 2 December 2026 — diagnosing the first native clone failure and repairing the repository entry
+### 2 December 2026 - diagnosing the first native clone failure and repairing the repository entry
 
 The initial native build did not reach dependency installation or Next.js. Its log showed successful environment initialization, followed by repository cloning, then a failure while updating repository submodules at 04:20:15 Asia/Seoul (`2026-12-01T19:20:15Z`). Build `43007ccd-4207-4d09-a7bb-c2ec3839d76b` therefore failed before either configured command ran. This is a different failure from the earlier permission rejection and the clipboard-header mistake: the native job existed and started, but the repository could not pass the platform's recursive submodule checkout. The local production build remains valid for its checked files; it had not exercised that fresh remote clone path.
 
@@ -2228,13 +2229,13 @@ The correction removes only that invalid index entry with `git update-index --fo
 
 The account is frozen at that observed boundary: a supported dedicated user token and main-only native trigger are saved, the first native run failed during cloning, and the dangling-submodule repair passes the local recursive-submodule commands. The updated journal is tested and exported again before source publication. The planned main update will carry the repair together with the complete recovery narrative and is the next opportunity to observe automatic push-triggered execution. A subsequent native build must establish successful checkout, locked installation, static build and activation of its actual source. The [deployment receipt](deployment.md) and [verification receipt](verification.md) will record those measured results without changing this frozen narrative or implying that the failed first build deployed anything. No successful native release is claimed at this checkpoint.
 
-### 2 December 2026 — publishing the repaired tree through the authenticated repository connection
+### 2 December 2026 - publishing the repaired tree through the authenticated repository connection
 
 The frozen repair and complete recovery account were prepared as four files: the three documentation records and the single dangling-gitlink deletion. Their reviewed Git tree is `5b2aea389862964b77151f6fed9cc31c228556c4`. A local commit, `1a7e09b6fd32f9c670c56b472103aaac046d74d9`, contained that exact tree, but the ordinary shell push could not obtain the required GitHub username credentials. That transport failure did not alter the prepared source or justify a force push. The authenticated repository connector was available for the already authorized publication, so it was used to create the same tree and advance main with the observed `b3e360b` parent as the expected ref.
 
 The published commit is [5aec6b7ba6ee7963e3d1afbd900fcd83c5384154](https://github.com/hslcrb/iris-theme/commit/5aec6b7ba6ee7963e3d1afbd900fcd83c5384154). Its tree exactly matches the locally built candidate. The local and remote commit IDs differ because they are separately created commit objects; the application, journal and metadata repair are the same reviewed bytes. After publication, the isolated release worktree fetched main and switched its detached HEAD to the actual remote commit. Its tree was checked again, and the worktree was clean. The original stopped-design checkout remained untouched. No unrelated source, generated export, installed dependencies or credential was included in the four-file publication.
 
-### 2 December 2026 — observing the real push event and the repaired native checkout
+### 2 December 2026 - observing the real push event and the repaired native checkout
 
 The new main commit produced native build `4b0c6fdc-3e0a-49d8-8ba0-540cc763f279`, created at 04:26:54.562 Asia/Seoul on 2 December (`2026-12-01T19:26:54.562Z`). Its source is `5aec6b7ba6ee7963e3d1afbd900fcd83c5384154`, and its recorded trigger source is `push_event`. This is the first observed Git-event execution in the recovery, distinct from the manually seeded initial native job. It establishes that publishing the connected main branch automatically starts the configured Workers Builds pipeline, including a commit whose substantive content is the journal and the checkout repair.
 
@@ -2242,7 +2243,7 @@ The native clone stage completed at `2026-12-01T19:27:20.493Z`, and tool/depende
 
 The native job completed the existing Next.js 16.4.6 production build. Its log records compilation in 7.7 seconds, TypeScript in 7.1 seconds and all fifteen static routes generated. The project's existing prebuild and postbuild commands ran, including canonical journal preparation and static-segment normalization. The pinned `cf@1.0.0-rc.6` deploy command then read 265 files from its staging asset directory, uploaded 201 new or modified assets and reported twenty-five already uploaded. These are the remote CLI's recorded scan and upload counters. The earlier 226-file local export measurement remains attached to that local export; the remote counters alone do not establish a byte-for-byte comparison between the two build environments.
 
-### 2 December 2026 — confirming the active native release and its exact evidence boundary
+### 2 December 2026 - confirming the active native release and its exact evidence boundary
 
 The deploy log identified `iristheme.rhee.life` as the Worker's custom domain and reported version `59dd0fb7-79eb-4729-9f23-742bdb1cb4ca`. The independent deployment read established deployment `50f17a81-2ce3-4e8f-854e-5d2e76ee551e`, created at 04:28:20.669467 Asia/Seoul (`2026-12-01T19:28:20.669467Z`), with that version carrying 100 percent of traffic. The native build finished with outcome `success` at 04:28:27.485 Asia/Seoul. This is the first successful native main-branch release established in this recovery, replacing the old Part XV production version with the published removal and complete account through the clone repair.
 
@@ -2256,9 +2257,9 @@ The successful activation now resolves the earlier separation between a publishe
 
 <a id="complete-community-component-imports"></a>
 
-## Part XVIII — composing the portfolio with complete original component bundles
+## Part XVIII - composing the portfolio with complete original component bundles
 
-### 2 December 2026 — reopening the supplied composition with an explicit original-source requirement
+### 2 December 2026 - reopening the supplied composition with an explicit original-source requirement
 
 The owner returned to the [supplied page outline](https://github.com/hslcrb/himedia_hifive_writes_museum_archives/blob/main/26.12.02.%EB%B0%9C%ED%91%9C/%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B5%AC%EC%84%B1/page.md) and again identified `/third-portfolio/` as the target. This request explicitly authorizes inspecting many components in the connected 21st.dev catalog, using its complete-source copy operation, and saving every component actually used through the site's own collection control. The supplied demonstrations are to arrive with their content unchanged. The existing portfolio should remain while its sequence is arranged around the document. This is a new implementation instruction following the stopped redesign and the completed deployment recovery, not a retrospective claim that either earlier attempt had imported the requested bundles.
 
@@ -2266,7 +2267,7 @@ The repository instructions and the complete relevant journal chapters were read
 
 The new GitHub read returned the same outline blob, `1d3652101dbfb186f551dd0532323234b107dea5`, preserved in the existing [reference record](reference/third-portfolio-page-2026-12-02.md). Its order is self-introduction, school and personal projects, one presentation link, certificates and brief PR, software and AI skills, then the public portrait. The linked project destinations and personal-source documents give that structure a concrete meaning, while the author's demonstration copy remains a separate source. In particular, using a profile or project component does not authorize changing its sample person, metrics, photographs or labels into unsupported claims about the owner. Reading the linked materials and choosing complete original components are distinct operations in this pass.
 
-### 2 December 2026 — defining what constitutes a complete import before counting it
+### 2 December 2026 - defining what constitutes a complete import before counting it
 
 Part XV records an actual earlier copy attempt that opened a paid-plan dialog and left the clipboard empty. It also records why a visible preview or partial usage snippet could not substitute for a complete bundle. The current request supplies the connected catalog again and explicitly permits the relevant browser actions. Present access and results must therefore be observed afresh. A candidate merely seen in search will be recorded as reviewed; a component becomes an import only after its full copied payload and every included file have been retained. A saved state will be recorded only when the site's control visibly confirms it. These separate states prevent a large browsing count from being presented as a large completed implementation.
 
@@ -2274,7 +2275,7 @@ The [component import record](third-portfolio-component-imports.md) will connect
 
 The owner also requested frequent small commits and pull requests, with a detailed account written throughout the work. The intended checkpoints separate source acquisition, dependency support, ordered integration and observed verification so each change remains reviewable. At this opening checkpoint, the source and history review is complete, but no new component-copy count, saved-component count, runtime result, screenshot, test or deployment is claimed. Later dated entries will record those concrete outcomes, including failed attempts and their resolution, before the complete journal and application pass through the established native production pipeline.
 
-### 2 December 2026 — obtaining and saving the first complete catalog payload
+### 2 December 2026 - obtaining and saving the first complete catalog payload
 
 The connected Chrome instance and the exact catalog tab supplied by the owner were matched before inspection. Its profile category displayed a count of 270 and rendered many candidate links. That number describes the catalog label, not the number of components inspected or copied in this task. The first selected candidate was [GitHub Graph by unlumen](https://21st.dev/@unlumen/components/github-graph). Its preview exposed the requested Copy all files control. The control was clicked once. An immediate clipboard read returned an empty string, but the next read returned the complete 24,601-character payload with Component and Demo boundaries. There was no repeated copy click or alternate extraction path. This observed timing difference is recorded instead of misclassifying the first empty read as another paid-copy failure.
 
@@ -2284,7 +2285,7 @@ The raw payload and observed metadata were preserved in [`capture-batch-01.json`
 
 The explicitly linked registry returned HTTP 200 and was retained separately. It contains one component TSX file and declares `motion`; it does not provide a demo, stylesheet or `cn` utility file. Comparison found that the successful clipboard Component adds `export default GithubGraph;` after the registry component. The intended executable source therefore follows the requested clipboard version, with that export preserved, rather than silently replacing it with a slightly different registry file. The registry remains useful corroborating source evidence and a dependency declaration. The full file inventory, exact extraction hashes and host support will be recorded as those steps complete. At this checkpoint, acquisition and the on-site save are established; integration, browser rendering and a new release are not yet claimed.
 
-### 2 December 2026 — expanding the saved set and separating a copy payload from its dependency closure
+### 2 December 2026 - expanding the saved set and separating a copy payload from its dependency closure
 
 The first intake checkpoint was published in [c6b55bf3cac11210421765f59a36be060fc4137d](https://github.com/hslcrb/iris-theme/commit/c6b55bf3cac11210421765f59a36be060fc4137d), with reviewed tree `4df241b52c57df0696ad6ff9bd67fe6da6a821dc`, and opened as [pull request #3](https://github.com/hslcrb/iris-theme/pull/3) on the `third-portfolio-original-source-intake` branch. This is a small source-acquisition and documentation checkpoint. Opening the pull request does not establish that the new composition is merged, executable or deployed. It preserves the first real copied source and the reason for keeping the original payload distinct from later host support.
 
@@ -2296,7 +2297,7 @@ Reading the copied imports revealed a necessary qualification to the site's Copy
 
 The copied demonstrations retain Henrie Ekemezie and Sophie Bennett respectively. Their biographies, imagery, metrics and interaction props remain sample material rather than personalized portfolio claims. The original payloads stay intact while supporting-file discovery proceeds, and the import ledger records that unresolved boundary explicitly. At this checkpoint the source-intake pull request exists and three catalog items are saved, but no new profile-card runtime, typecheck, production build or browser acceptance is asserted. Those results belong to the later integration checkpoint after all required files have been reconciled.
 
-### 2 December 2026 — extracting the original modules and finding their real compiler boundary
+### 2 December 2026 - extracting the original modules and finding their real compiler boundary
 
 The first three copied payloads were split at their explicit Component and Demo markers, producing six preserved modules under `reference/21st/packages/`. The packaging markers and their separator newlines are distinguished from the module text; the full unsplit captures remain beside the extraction. The [file manifest](../reference/21st/manifest.json) records every original target, retained path, UTF-8 size and SHA-256. Independent reads confirmed all six files against those recorded hashes and found each module as an exact substring of its original payload. This establishes the extraction boundary without claiming that the generated application already renders those files.
 
@@ -2306,7 +2307,7 @@ The selected integration direction keeps the original TSX as immutable evidence 
 
 The hover card's actual supporting source was also obtained from its author-linked [registry](https://ui.isaiahbjork.com/profile-hover-card.json), which returned HTTP 200. The retained registry contains the author's component, a `cn` utility and the real button module, plus CSS rules, light and dark token definitions and its declared package dependencies. These include `web-haptics` as well as the animation, icon and class-composition packages. The registry's helper and style definitions provide concrete source material beyond the two clipboard modules; no guessed button is needed to fill that gap. The copied main component remains the authoritative version for this import, and the registry's original helper files will be mapped to its existing import paths outside that source. Supporting-file extraction, the Freelancer dependency acquisition and executable verification remain open at this checkpoint.
 
-### 2 December 2026 — copying both project-card tabs and checking the acquisition tool's actual result
+### 2 December 2026 - copying both project-card tabs and checking the acquisition tool's actual result
 
 The next acquired source was [Notched Project Card by maudbenaddi](https://21st.dev/@maudbenaddi/components/notched-project-card). This page exposed a different copy workflow. Its Change copy action menu was used to select Copy code, which copied the Component tab only. The Usage.tsx tab was then selected and copied separately. Those two clipboard values were retained individually in [`capture-batch-03.json`](../reference/21st/originals/capture-batch-03.json), alongside a combined marker-delimited representation for the common extraction process. This was not a Copy all files operation, and the combined representation is not misidentified as one indivisible clipboard capture.
 
@@ -2316,13 +2317,13 @@ The project-card catalog pass visually reviewed eight thumbnails, including the 
 
 A separate attempt to obtain Freelancer's missing source used the official `@21st-dev/cli` package, resolved to version 1.18.1 and downloaded into a scratch directory without installation scripts. Both its print mode and actual add invocation produced a shadcn command targeting the site's registry with an `API_KEY_21ST` placeholder. The actual add invocation then requested a token and exited zero without making the registry request or retrieving any supporting file. Inspection of the CLI's token check explained that result. The successful process exit is therefore not reported as successful source acquisition, and the missing local credential is not called a server denial. Freelancer's Avatar and Button closure remains unresolved at this checkpoint.
 
-### 2 December 2026 — validating the first generated foundation without rewriting the originals
+### 2 December 2026 - validating the first generated foundation without rewriting the originals
 
 The first foundation pass retained four acquired payloads and ten exact source files: eight copied Component/Demo files plus the hover card's actual registry button and utility. The generated entry points for GitHub Graph, Profile Hover Card and Notched Project Card became available; Freelancer remained explicitly blocked by its absent supporting modules. `npm run verify:21st` passed for eleven generated files and 362 scoped selectors, and the application's strict `npm run typecheck` passed without changing its TypeScript configuration. These results belong to that four-package checkpoint, not to later captures that had not yet passed through the generator. A full production build and actual browser rendering were still outstanding.
 
 The compiler removes TypeScript syntax and binds package-local imports in generated output while the archived originals remain unchanged. The hover card's real button and utility are retained byte for byte, and its registry CSS and tokens are generated inside its component-specific data attribute scope. The registry's main card is not interchangeable with the copied main card: they differ in corner radius, border and shadow treatment, the mirrored image URL, import paths and export details. Only the required supporting source and styles are taken from that registry. A subsequent full lint pass exposed diagnostics in copied Graph code and the lowered JavaScript; the generated-output path was excluded specifically, while maintained host rules remained intact. No blanket rule disable or passing seven-package lint result is claimed by that adjustment.
 
-### 2 December 2026 — acquiring the original button and state-icon demonstrations
+### 2 December 2026 - acquiring the original button and state-icon demonstrations
 
 The next saved batch contains [FlowButton](https://21st.dev/@xubohuah/components/flow-button), [Interactive Hover Button](https://21st.dev/@dillionverma/components/interactive-hover-button), and [Animated State Icons](https://21st.dev/@dev.yadhakim/components/animated-state-icons). Each was obtained through Copy all files and each reached the observed saved state with its bookmark notification. Their complete raw payloads are preserved in [`capture-batch-04.json`](../reference/21st/originals/capture-batch-04.json). The running total is seven acquired packages and seven observed saves. The state-icon preview contains twelve named states within one package; those examples are not inflated into twelve separate source acquisitions.
 
@@ -2330,13 +2331,13 @@ The first button-catalog viewport and first icon-catalog viewport each supplied 
 
 The FlowButton payload contains 2,042 characters, Interactive Hover Button 1,750, and Animated State Icons 15,785. The icon source occupies 15,967 UTF-8 bytes because its text includes non-ASCII characters; the byte count is recorded independently from the character count. Reading the demos also established two export conventions that the host must respect: FlowButton's default export is an object containing `FlowButtonDemo`, while Interactive Hover Button exposes a named demo export. The intended adapter selects those existing functions outside the copied files rather than rewriting their exports. At this checkpoint the seven saved sources are retained, but the new three-package generation pass, full application build and visual acceptance remain pending. The earlier successful foundation check is not reused as proof of those later steps.
 
-### 2 December 2026 — completing the seven-package generation checkpoint
+### 2 December 2026 - completing the seven-package generation checkpoint
 
 The next generation pass incorporated the button and icon captures while preserving their original export forms. The source inventory now contains seven acquired packages and sixteen exact source files, including the two independently obtained hover-card helpers. Six demo entry points are generated successfully. The FlowButton adapter selects the existing function from its default-exported object, and the Interactive Hover Button adapter selects its named export; those decisions live in generated loaders, with no change to either copied demo. Freelancer remains the one package blocked by its still-missing Avatar and Button sources.
 
 `npm run verify:21st` passed for seventeen generated files and 431 scoped selectors. The generated stylesheet measured 76,777 bytes. The strict host TypeScript check passed, and the complete configured lint command passed with only the two pre-existing warnings in the retained review demo. The generated-output exclusion described above remains explicit; these results are not presented as a fresh lint certification of every unchanged third-party source. The authored diff also passed its whitespace check. This establishes the expanded source-extraction and host-compilation foundation, but does not yet establish a production export, rendered portfolio sequence, actual browser interaction or deployment. Those checks remain attached to the subsequent integrated candidate.
 
-### 2 December 2026 — publishing the expanded source intake and preserving the skill demonstrations
+### 2 December 2026 - publishing the expanded source intake and preserving the skill demonstrations
 
 The second source-intake checkpoint was published as [765eb304e11c2a2f8da439e8bbb297c2dc3cabb9](https://github.com/hslcrb/iris-theme/commit/765eb304e11c2a2f8da439e8bbb297c2dc3cabb9) on the existing [PR #3](https://github.com/hslcrb/iris-theme/pull/3). Its tree, `9262cfedcd658a0e487e6a7e99f76d3d3e047c7e`, matches local commit `56b7dd4cbe5d8718124e6cfc0ca360cc8ce9189a`. That checkpoint includes the raw captures through batch 04, sixteen original source files, manifests and the detailed documentation. The five existing journal tests passed before publication. It is still a source-intake branch result: the local runtime foundation and the future integrated page are not represented as an already merged or deployed portfolio.
 
@@ -2346,7 +2347,7 @@ Expandable Skill Tags retains the original larger skills array and the separate 
 
 The copied skill sources also exposed a host-integration constraint before rendering. Skills Showcase's Usage module contains its own main landmark, and Orbiting Skills contains one inside its component. Direct placement beneath the existing portfolio main would introduce nested or repeated main semantics. That is a concrete source-inspection finding, not a browser defect claimed from an unrun preview. The original modules remain intact while document isolation or another explicit external hosting decision is considered. Ordinary wrapper styling cannot be described as removing those landmarks, and no silent source rewrite is used to make the constraint disappear.
 
-### 2 December 2026 — acquiring public official support independently of the unavailable site token
+### 2 December 2026 - acquiring public official support independently of the unavailable site token
 
 The missing Freelancer support was investigated separately from the token-dependent 21st registry path. The official shadcn CLI package, version 4.23.1, and its `@shadcn/registry` 0.2.2 resolver identify the public registry template and the `new-york-v4` fallback style. Actual requests to that official source returned HTTP 200 for Avatar, Button, Badge, Utils and Index. Their JSON responses and extracted TSX or TypeScript files were retained with exact byte counts, hashes and import inventories. This obtains real published library support without making an authenticated 21st registry request. It does not establish which unpublished helper revision the original 21st author used.
 
@@ -2354,7 +2355,7 @@ The distinction matters to the unchanged-source requirement. The copied demonstr
 
 The official neutral theme definition and the shadcn package's actual Tailwind stylesheet were also acquired. Their token values and base-style definitions provide source-backed material for scoped host support. Applying a scoped subset of that base styling is an integration adaptation, not a claim that a full global stylesheet has been imported unchanged. At this checkpoint, the source acquisition is established; package installation, generated integration, the main-landmark decision and the complete production build still require their own observed results. The earlier missing-token attempt remains in the record with its actual zero-file outcome rather than being rewritten as though this independent public source had completed it.
 
-### 2 December 2026 — closing the generated dependency graph for the ten acquired packages
+### 2 December 2026 - closing the generated dependency graph for the ten acquired packages
 
 The next runtime pass incorporated the three skills packages and the independently obtained official library support. All ten captured packages now have generated entry points, with no unresolved package left in the generator's blocked list. The source manifest contains twenty-eight exact files, including the attributed support copies under the affected package directories. The official registry JSON responses and neutral-theme evidence remain alongside those files, so the resolved helper imports can be traced to their actual source instead of being credited to an unobserved 21st author revision. The installed lockfile records `cn` 0.5.2 and `radix-ui` 1.8.1; the existing `class-variance-authority` support remains at 0.7.1.
 
@@ -2362,15 +2363,15 @@ The next runtime pass incorporated the three skills packages and the independent
 
 This checkpoint establishes dependency resolution and generated compilation for all ten then-acquired packages. It does not resolve the skill demos' main-landmark placement by itself, and it does not replace a full production build or browser pass. The last recorded lint result still belongs to its preceding seven-package checkpoint until a fresh full check is run. The remaining composition and document-boundary decisions stay explicit while additional requested candidates are being acquired.
 
-### 2 December 2026 — completing thirteen saved sources with projects, testimonials and a flip card
+### 2 December 2026 - completing thirteen saved sources with projects, testimonials and a flip card
 
 The final acquisition batch adds [Project Showcase](https://21st.dev/@jatin-yadav05/components/project-showcase), [Profile Card Testimonial Carousel](https://21st.dev/@arunachalam/components/profile-card-testimonial-carousel), and [Flip Card](https://21st.dev/@skyleen77/components/flip-card). Each was copied from its separate Component and Usage tabs and saved through the site's bookmark control, with the resulting notification observed. Their individual source strings and combined extraction representations are retained in [`capture-batch-06.json`](../reference/21st/originals/capture-batch-06.json). An independent inventory across all six capture batches found thirteen unique package IDs and thirteen confirmed saved states: six Copy all files acquisitions and seven separate-tab acquisitions. The acquisition phase now stops at that concrete set so integration and verification can finish.
 
-Project Showcase retains Lumina, Flux, Prism and Vertex and its original pointer-following project imagery. The testimonial source contains exactly three sample people—Michael Chen, Jessica Roberts and William Carter—with their original descriptions, images, social links and carousel controls. These sample statements remain separate from evidence about the portfolio owner. Flip Card retains the Animate UI profile, its 200 following, 2,900 followers and 120 posts, and the original social destinations. Its page visibly identified MIT License, `motion` and `lucide-react`, and exposed the [Animate UI registry source](https://animate-ui.com/r/components-community-flip-card.json). A visible registry link is source evidence; it is not itself a claim that another network retrieval has already succeeded.
+Project Showcase retains Lumina, Flux, Prism and Vertex and its original pointer-following project imagery. The testimonial source contains exactly three sample people-Michael Chen, Jessica Roberts and William Carter-with their original descriptions, images, social links and carousel controls. These sample statements remain separate from evidence about the portfolio owner. Flip Card retains the Animate UI profile, its 200 following, 2,900 followers and 120 posts, and the original social destinations. Its page visibly identified MIT License, `motion` and `lucide-react`, and exposed the [Animate UI registry source](https://animate-ui.com/r/components-community-flip-card.json). A visible registry link is source evidence; it is not itself a claim that another network retrieval has already succeeded.
 
 The first examined profile, project-card, button, icon and tag catalog viewports each contained eight thumbnails. Those observations describe actual visual review coverage, but possible overlap has not been audited into a unique-candidate total. The journal therefore does not promote forty viewport observations into forty distinct component imports. The thirteen copied packages, their individual copy methods and their observed saves are the verified acquisition count. The mountain-routes scroll-stacking preview remains a reviewed-only candidate outside that count.
 
-### 2 December 2026 — choosing separate documents for original main landmarks and preparing fragment arrival
+### 2 December 2026 - choosing separate documents for original main landmarks and preparing fragment arrival
 
 The final project demo adds a third original main landmark alongside Skills Showcase and Orbiting Skills. The selected hosting arrangement puts those three full-document demonstrations in same-origin iframe routes under `/third-portfolio/originals/[id]/`. Each can retain its own original main element and full-stage behavior inside its own document, while the parent portfolio keeps its single main landmark. This is an explicit host architecture decision, not a transformation of the copied TSX. The other original demonstrations use the ordinary scoped host. At this checkpoint the isolated routes are being implemented; successful static export, document semantics and actual iframe rendering still need verification.
 
@@ -2378,7 +2379,7 @@ The longer composition also needs fragment arrival to remain stable while preced
 
 Wheel, touch-start, pointer-down and navigation-key input cancel the pending arrival immediately, disconnecting the observer and load listener. That cancellation prevents a delayed component load from pulling the reader back after they start navigating away. The helper passed scoped ESLint. Its real direct-link and language-navigation behavior remains a browser check for the integrated release. The existing `GlassTilesDemo` file stays unchanged and keeps its separate `#glass-tiles` end-alignment observer; the new helper does not compete for that destination. No successful browser arrival is inferred merely from the prepared source.
 
-### 2 December 2026 — mounting the thirteen original demonstrations in the supplied sequence
+### 2 December 2026 - mounting the thirteen original demonstrations in the supplied sequence
 
 The integrated composition now follows the supplied document while retaining the accepted opening and interactive sections. The dots hero comes first, followed by the introduction with the Freelancer and Hover profile demonstrations. The projects section contains Notched Project Card, GitHub Graph and Project Showcase. A single presentation-link section follows, then the credentials section with the original testimonial carousel and the existing full-width review section at `#work`. The unchanged skills outline precedes the skill-tag and Skills Showcase pair, the full-width Orbiting Skills demonstration, the two button demonstrations and Animated State Icons. The existing Glass Tiles section follows those skills-related demonstrations. The public portrait section closes the composition with the verified original portrait and Flip Card.
 
@@ -2388,7 +2389,7 @@ The facts and destinations are grounded in the supplied outline and its linked s
 
 The header now provides five navigation links with the journal last. At widths at or below 740 pixels, the brand and languages occupy the first row and the four visible navigation links the second; the journal follows the existing mobile-hidden rule. A one-off TypeScript syntax-tree and PostCSS inspection found thirteen mounted IDs, thirteen unique IDs, a matching retained capture for every ID, thirteen source captions, one parent main and one mounted outline-arrival helper. Fresh scoped lint passed for the composition and gallery. These are source and structural checks; viewport appearance, direct fragment arrival and the imported interactions still require the integrated browser pass.
 
-### 2 December 2026 — freezing the complete generated runtime for production verification
+### 2 December 2026 - freezing the complete generated runtime for production verification
 
 The final runtime preparation now resolves all thirteen captured demonstrations with no blocked entries. Its immutable source inventory contains thirty-five exact files, including separately attributed helper modules, while its generated runtime contains thirty-eight files. The scoped stylesheet contains 664 selectors and measures 119,059 bytes. Source and generated integrity checks, strict TypeScript, scoped lint and whitespace checks passed. The composition's fresh `npm run typecheck -- --incremental false` also passed after its pretypecheck step reverified all thirteen copied payloads and thirty-five source files. These results replace the earlier ten-package compilation checkpoint for this candidate; they do not imply a production build has already run.
 
@@ -2400,7 +2401,7 @@ The fresh complete lint command then passed with zero errors and the same two pr
 
 The documentation and runtime are now frozen for the full production checks. At this boundary, deployed main remains `b456ccc43d093bcae5f23363ec1e2ca7b546eff5`, and the published source PR remains at `765eb304e11c2a2f8da439e8bbb297c2dc3cabb9`. A fresh Cloudflare configuration read still identifies native Git-based builds from main, `npm ci` followed by the project build, static deployment, automatic triggering and no preview build. That configuration is a delivery prerequisite, not a new release result. Full build, full journal rendering, publication and actual public browser evidence will be recorded only after those operations produce their own results.
 
-### 2 December 2026 — finding incompatible icon exports in the first full production build
+### 2 December 2026 - finding incompatible icon exports in the first full production build
 
 The first complete production build reached the source-preparation step successfully: all thirteen copied payloads and thirty-five exact source files passed before bundling began. Turbopack then failed with fourteen errors. The original testimonial and flip-card sources import the named brand icons `Github`, `Linkedin`, `Twitter` and `Youtube` from `lucide-react`, but the application's installed `lucide-react` 1.83 does not export those names. The failure is recorded in the actual component build log. No current production export was accepted and no application change was published; main remains at the earlier deployed baseline.
 
@@ -2408,7 +2409,7 @@ This result exposes a boundary that the preceding strict TypeScript pass did not
 
 The correction being prepared is a compatible published legacy Lucide dependency behind an explicit package alias limited to the two affected demonstrations. This keeps the captured imports and component files unchanged and avoids changing the icon dependency used throughout the rest of the application. The installed compatible version, alias resolution and successful compilation still require their own evidence; the intended approach is not recorded as a completed fix. The attempted export verifier also could not obtain a current successful build output. That is a consequence of this failed build, not a second independently established application defect. Documentation is frozen again before the next build attempt so that its results can be attached to an identifiable source checkpoint.
 
-### 2 December 2026 — completing the original-component release and simplifying visible captions
+### 2 December 2026 - completing the original-component release and simplifying visible captions
 
 The preceding account stopped at the first unsuccessful production build. The correction was completed with the official Lucide 0.468.0 npm alias, bound only to the two imported demos that need the removed brand exports. The installed module was inspected for the actual named exports rather than assuming that successful TypeScript checking implied bundler compatibility. The application-wide icon dependency was not downgraded, and none of the archived component or usage source files was edited. The final generator verified thirteen copied packages, thirty-five exact source files, thirty-eight generated files, 664 scoped CSS selectors, and fifteen named icon exports. The generated scoped stylesheet measured 119,059 bytes. The original compilation failure was resolved and the integrated production build passed. Local export checks recorded eighteen routes, 268 files and 26,000,960 bytes, with thirteen unique demo hosts in each of the three portfolio entrances. The rendered journal at that build checkpoint was 594,187 bytes with 55 existing images and no unresolved article fragments. The journal, hero, locale and presentation test suites passed at that checkpoint; these are historical results for that integrated candidate, not tests of the subsequent caption change.
 
@@ -2425,9 +2426,9 @@ This final change is confined to the gallery wrapper, its stylesheet and the det
 
 <a id="focused-portfolio-composition"></a>
 
-## Part XIX — turning the component collection into a focused employment portfolio
+## Part XIX - turning the component collection into a focused employment portfolio
 
-### 2 December 2026 — establishing hierarchy before adding more motion
+### 2 December 2026 - establishing hierarchy before adding more motion
 
 At 08:24 KST the owner rejected the visual arrangement of the preceding composition and asked for a genuinely portfolio-like page with the 21st.dev components placed appropriately. The previous release had fulfilled the mechanical requirement to bring in thirteen complete original demos, but giving each demo a permanently visible stage meant that the owner's actual projects, qualifications and tools competed with example profiles, sample work and unrelated demonstration data. The source review showed that several demo hosts reserve an entire viewport and that some preserve a minimum height of 480 pixels even when the original component is small. This is an explanation grounded in the existing composition and runtime, not a claimed new screenshot or measured browser defect.
 
@@ -2452,9 +2453,9 @@ The application change was published on the focused-composition branch as [71204
 
 <a id="tool-glass-and-presentation-wireframe"></a>
 
-## Part XX — giving the glass wall a real toolkit and building the presentation wireframe
+## Part XX - giving the glass wall a real toolkit and building the presentation wireframe
 
-### 2 December 2026 — recovering the current composition and applying Lemonade
+### 2 December 2026 - recovering the current composition and applying Lemonade
 
 The owner asked for two concrete additions to the Third Portfolio. Each glass tile should carry one of the tools actually used in the owner's work, including Claude, Codex and Blender, with the glass responding to that mark's colors. The existing presentation destination, `/third-portfolio/pres`, should become a working page. Its structure should follow the supplied Figma wireframe, but its visual design should be reworked with 21st.dev references, rounded surfaces and slide interactions. Every visible piece of example copy on that wireframe must begin with `Ex:`. The repository boundary remains `hslcrb/iris-theme`; none of the other linked projects is part of this task.
 
@@ -2464,7 +2465,7 @@ The initial preparation announced the general frontend, Figma, browser and Cloud
 
 The checkout and locked installation succeeded in this environment. This differs from the unavailable local execution described in Part XIX and is not retroactive evidence for that earlier task. The installed Next.js routing and static-export documentation was read before creating the new route. The native Cloudflare configuration was independently checked: the existing `iris-theme` Worker tracks `hslcrb/iris-theme` main, all paths including Markdown are watched, automatic builds are enabled, and the production command still exports the locked Next.js application to `out/`. The previous main source had a successful native push build and an independently matching active Worker version. The new work must obtain its own build and release receipts.
 
-### 2 December 2026 — reading the seven-slide source and the live interface references
+### 2 December 2026 - reading the seven-slide source and the live interface references
 
 The supplied [Figma section](https://www.figma.com/design/90QrsoSCW2J9PLhK66lyQy/?node-id=2328-57) was read through the connected Figma service. Its section screenshot and high fidelity design contexts establish seven 1920-by-1080 frames: cover, project overview, research and planning, reference analysis, section plan and wireframe, before and after, and final design. The example subject is a Godiva holiday chocolate roll cake detail-page redesign. It is an example presentation, not a new client claim or an assertion about the owner's completed work.
 
@@ -2475,7 +2476,7 @@ The owner's explicitly selected Chrome tab was matched by browser instance, tab 
 The wireframe translates those relationships into the existing dark portfolio. Its chosen foundations are graphite surfaces, warm-white text, a muted blue interaction accent, the existing sans-serif family and distinct corner radii for the main stage, supporting panels and controls. The Figma sequence remains the presentation's content architecture, while the pale source palette, fictional identity and product photography are not carried into the new page. A single selected chapter owns the slide transition; navigation remains explicit, with no automatic advance. Detailed implementation and verification continue below as the work is completed.
 
 
-### 2 December 2026 — mapping real tool marks into the glass renderer
+### 2 December 2026 - mapping real tool marks into the glass renderer
 
 The shared `tool-catalog.ts` contains twenty-eight named entries. Claude, Codex and Blender lead the catalogue, followed by the existing design, web, native-code, AI, delivery and document tools. The declared capabilities supply Figma, FigJam, Illustrator, VS Code, Cursor, ChatGPT, Magnific, HTML, CSS, JavaScript, TypeScript, React, Next.js, Framer Motion, Python, C++, WebAssembly, MCP, Git, GitHub, Cloudflare, PowerPoint, Excel, the Hancom Office family and Markdown. The Hancom mark represents the explicitly named Hangul, HanShow and HanCell suite; a generic REST API capability is not assigned an invented proprietary logo. The Programs list now reads the same catalogue, avoiding a second manually maintained list with different spellings or missing tools.
 
@@ -2489,7 +2490,7 @@ Before replacement, connected Chrome showed the existing glass wall at a measure
 
 ![Previous glass wall with a repeated Figma mark before the toolkit replacement](images/development/tool-glass-presentation/before-glass-desktop.jpg)
 
-### 2 December 2026 — building a working seven-chapter presentation
+### 2 December 2026 - building a working seven-chapter presentation
 
 The new static route lives in `app/third-portfolio/pres/`. Its server page declares a canonical presentation URL and example-prefixed metadata, while the client deck owns the selected chapter and interactions. The page is marked `noindex` because the owner requested a working wireframe, not a completed published case study. The existing portfolio presentation button now points to the actual local route in the same tab. The neutral and localized portfolio descriptions no longer claim that the closing wall contains only Figma icons.
 
@@ -2504,7 +2505,7 @@ The first complete production build passed compilation, TypeScript and nineteen 
 The preview server started successfully in the execution workspace, but the connected browser could not reach that workspace's localhost address. The cloud-browser preview attempt likewise could not connect. No local browser screenshot is claimed from those attempts, and no network or browser-policy workaround was used. Rendered interaction and responsive verification is therefore performed against the source-bound native deployment; local checks establish compilation and export contents only. The existing journal, hero, locale and older-presentation suites had already passed thirty-two tests in this checkout. The completed journal and final application receive fresh checks and an independent native build receipt before delivery.
 
 
-### 2 December 2026 — freezing the local source and checking the complete export
+### 2 December 2026 - freezing the local source and checking the complete export
 
 The final local application checks passed `npm run lint` and `npm run typecheck`. Lint reported no errors; its two warnings belong to the unchanged review component's image and font handling. The fresh journal suite passed all five tests, and the production build exported nineteen routes with the new presentation present. The separate export audit examined the actual generated HTML: all forty-four initial text nodes inside the presentation's main content begin with `Ex:`, and all fifteen HTML asset references plus their CSS dependencies resolve locally. Those numbers describe the initial exported chapter; subsequent interactive chapters still require browser inspection.
 
@@ -2512,7 +2513,7 @@ The canonical journal was checked as a whole. Removing only this task's new Part
 
 The build's existing vendor preparation rewrote two unchanged fullPage files with CRLF endings. They were restored from the original checkout so the task would not publish unrelated whitespace churn. A normal Git push dry run then failed because the shell had no GitHub username credential. This does not invalidate the working checkout or the connected GitHub authorization. Source publication therefore uses the connected GitHub Git-object APIs, with the freshly observed main commit as the parent and an expected-head lease when updating the ref. The native Cloudflare main integration remains the only production deployment path. No release is inferred from preparing those objects; the following browser and release record must refer to the successful native build.
 
-### 2 December 2026 — checking the native release in the connected browser
+### 2 December 2026 - checking the native release in the connected browser
 
 The first coherent application and journal checkpoint was published as [1f21d392cc5610d6e6d08266a0a33d8166d0ad79](https://github.com/hslcrb/iris-theme/commit/1f21d392cc5610d6e6d08266a0a33d8166d0ad79). Its GitHub tree matched the locally staged tree exactly. Main advanced through an expected-head update, and the local checkout was fetched and aligned without a force push. Native Workers Builds received a real `push_event` for this exact source. Build `63bab079-ee11-49d2-8a84-afb457c2d358` finished successfully at 09:03:38 Asia/Seoul. The logged Worker version, `91cd1959-b929-417e-a666-08c6eb6886da`, independently matched deployment `96532e4e-cbf7-42d4-a112-3c4b89240a49` at one hundred percent traffic. The native log explicitly includes the new presentation route and its uploaded index. This establishes the source-bound first release, before the Illustrator correction described below.
 
@@ -2530,7 +2531,7 @@ The first combined responsive-viewport and capture request did not finish and wa
 
 The real Open presentation link was also exercised from the portfolio. It reached the exact `/third-portfolio/pres/` route and rendered its cover. One browser-extension-origin `pickerOverlay` redeclaration error appeared in the captured console, separate from application code; no application-origin error appeared in those samples. The preview connection interruption, the pre-activation 404 and that extension error are not described as application defects. Physical touchscreen swipes, an operating-system reduced-motion toggle and a forced WebGL-loss cycle were not exercised in this browser pass; their code paths remain source-reviewed behavior rather than measured device claims.
 
-### 2 December 2026 — finding and correcting a real logo contrast problem
+### 2 December 2026 - finding and correcting a real logo contrast problem
 
 The first published glass wall ran its WebGL renderer at the ordinary desktop viewport and retained the fragment alignment, with the section's top within a fraction of a pixel of the viewport origin. The catalogue selector contained all twenty-eight options. Every inspected image had loaded with a nonzero natural size. The screenshot showed the intended separate tool silhouettes and brand-colored glass, but the Illustrator tile was effectively blank against its dark face. Claude was also absent in the first immediate capture; a later desktop capture and the mobile view showed its orange asterisk without any source change. That observation did not justify altering an already valid Claude SVG, and no persistent Claude asset defect was established.
 
@@ -2546,9 +2547,9 @@ The existing hero, locale and presentation suites were rerun after application p
 
 <a id="korean-hetras-presentation"></a>
 
-## Part XXI — making the presentation a Korean Hetras case study
+## Part XXI - making the presentation a Korean Hetras case study
 
-### 2 December 2026 — correcting the scope before replacing the example
+### 2 December 2026 - correcting the scope before replacing the example
 
 The owner rejected the example content and the presentation's colored dark treatment. The next version of `/third-portfolio/pres/` needed to show the actual work, use Korean throughout the authored interface, and sit on a genuinely black and neutral-charcoal presentation surface. The initial task had explicitly required example prefixes while the wireframe was being assembled. That requirement was now superseded: retaining the cake project, the `Ex:` prefixes or the instructional placeholder copy would no longer meet the brief. The previously published wireframe and its browser evidence remain documented in Part XX as historical work, rather than being rewritten to imply that it had always been a Hetras presentation.
 
@@ -2556,7 +2557,7 @@ One scope mistake occurred before the new content was finalized. The first inter
 
 The repository agreement, the latest chronological account, the previous release receipt and the supplied Lemonade skill were read before the replacement was implemented. Lemonade's code-and-markup, project-evidence and implementation-review guidance was applied to the separation between actual source material, historical planning and current claims. The installed Next.js route documentation was also checked. The checkout and the freshly fetched GitHub main ref matched `cc3c99b7dc74763e1571173d8d005b29e154baa2`. A preceding interrupted exchange had reported an unavailable connection, but the fresh GitHub connector read succeeded. That earlier interruption was not treated as evidence that the current connector was unusable. A separate Cloudflare API read established that the preceding source was live through the existing native main build, with its logged Worker version matching the active one at one hundred percent traffic. No new deployment configuration or authentication mechanism was introduced.
 
-### 2 December 2026 — recovering the owner's actual argument and design evidence
+### 2 December 2026 - recovering the owner's actual argument and design evidence
 
 The content was grounded in the owner's [Hetras presentation script](https://github.com/hslcrb/hifive-himedia-sangse/blob/main/docs/presentation-script.md), read from the source repository, together with its original Figma references. The script identifies the project as the Mango Seed Butter Perfume Hand Cream redesign, selects No. 17 Fig for the opening, and describes the fifty-millilitre tube. The product name does not mean that the chosen fragrance is mango. This distinction was preserved in Korean instead of introducing a generic product story. The related presentation-flow document was also read, but its Sejong material did not enter the new deck. The related repository was used as read-only evidence; all changes remained in `hslcrb/iris-theme`.
 
@@ -2570,7 +2571,7 @@ The original application wireframe at node `2464:388` was also retrieved as an u
 
 The source repository's current README supplied a separate navigation correction. The final Hetras detail page had been promoted to [the root address](https://first.sangse.rhee.life/) on 1 December. Older `/detail` addresses permanently redirect there, and the previous public project-book and archive entrances also lead to the root. New presentation links therefore use the current root and appropriate section fragments. The earlier provenance text was retained as an account of the previously reviewed structure, with an explicit dated update explaining the current destination.
 
-### 2 December 2026 — implementing Korean reading on a neutral black stage
+### 2 December 2026 - implementing Korean reading on a neutral black stage
 
 The presentation remains a dedicated route rather than a replacement for the portfolio home. Its chapter data now holds the Hetras-specific headings, supporting copy, presenter notes and source destinations. The component keeps direct chapter selection, previous and next controls, keyboard navigation, a native comparison range and a notes disclosure. The reference and planning interactions reveal the corresponding actual design reasoning. The exact eleven-row plan is available in a native disclosure so that its detail can be reviewed without forcing a dense planning table into the main visual composition. The application chapter can switch between the real historical wireframe and final artwork.
 
@@ -2580,7 +2581,7 @@ The existing Wanted Hangul font resource is reused through `portfolio-font.css` 
 
 The page metadata now identifies the Hetras redesign and its author in Korean. The example title and description have been removed, the canonical address is preserved, and the real case-study page is indexable. Its Open Graph locale is Korean and its route-specific viewport declares a black browser theme and dark color scheme. This avoids inheriting the portfolio's slightly colored theme token at this route. The implementation is still the existing Next.js static export; no new server, remote image dependency, tracking service or deployment path is introduced.
 
-### 2 December 2026 — checking the integrated replacement
+### 2 December 2026 - checking the integrated replacement
 
 The completed content audit found seven chapters, seven real artwork paths and seventy-five component-to-CSS references, all resolving to existing assets or selectors. No example prefix, cake-project name or Sejong content remained in the authored deck and content module. One actual disclosure issue was corrected during this review: the tall scent catalogue is displayed as a cropped preview, so its caption now explicitly says that it shows the beginning and that selecting the image opens the complete original. The older image's crop in the comparison is likewise stated, with a link to its full source. These descriptions make the limits of the visible evidence clear without replacing the original artwork.
 
@@ -2590,7 +2591,7 @@ The canonical record was also compared with its starting version. Removing only 
 
 The integrated production build passed and exported nineteen routes, including `/third-portfolio/pres/`. Its generated page contained the Korean absolute title, a Korean language context and the black theme-color metadata. A parser inspected sixty-seven initial text nodes and nine accessible names inside the presentation and found no Latin-letter strings in those authored values. This check does not translate letters already embedded in the original product artwork. All twenty-one initial local asset references resolved in the export. The complete canonical journal render, then 647,590 characters from a 594,774-byte source, appeared intact inside `/development/`; its sixty-four image occurrences resolved to sixty-one existing image files. The build preparation also rewrote the two pre-existing fullPage distribution files with different line endings. Those generated changes were restored before publication because they were unrelated to the presentation.
 
-### 2 December 2026 — publishing the real case study and inspecting its behavior
+### 2 December 2026 - publishing the real case study and inspecting its behavior
 
 The first complete replacement was published as [15b0f003413faaee9619bac51cfea06936568716](https://github.com/hslcrb/iris-theme/commit/15b0f003413faaee9619bac51cfea06936568716), with the plain English message “Build the Korean Hetras presentation on a neutral black stage.” The remotely created tree exactly matched the locally staged tree `3cad5696deb39201bf1d1ef01a21861b31c2ef69`. Main advanced through an expected-parent, non-force update, and the local checkout was fetched and aligned to that same source. This publication includes the code, content, original wireframe export, provenance update and the detailed journal checkpoint. No other repository was modified.
 
@@ -2622,9 +2623,9 @@ This illustrated account adds the actual build, publication, transient stale-pag
 
 <a id="current-script-and-connected-presentations"></a>
 
-## Part XXII — rebuilding the two presentations from the current script
+## Part XXII - rebuilding the two presentations from the current script
 
-### 2 December 2026 — correcting the source and extending the presentation sequence
+### 2 December 2026 - correcting the source and extending the presentation sequence
 
 The next instruction corrected a consequential mistake in Part XXI. The owner had supplied the current presentation manuscript at the root of the Hetras repository, [hslcrb/hifive-himedia-sangse/script.md](https://github.com/hslcrb/hifive-himedia-sangse/blob/main/script.md). The preceding replacement had instead been organized around the older document under `docs/presentation-script.md`. Its Korean interface and actual artwork did not cure that source mismatch. This task therefore rebuilt the narrative from the explicitly identified root file. The earlier account remains intact as a record of what was implemented and checked at that time; it is not rewritten to imply that the correct manuscript had already been used.
 
@@ -2634,7 +2635,7 @@ The owner also explicitly expanded the previously Hetras-only presentation scope
 
 Before editing, the current repository guidance and complete latest journal chapter were read. The supplied Lemonade package was applied again, including its motion, interaction and review guidance. The task was split into source investigation and content, real Sejong design evidence, main landing composition, and a shared presentation engine. The division kept the source checks independent from the engine implementation. The main checkout began at `797dea80af0b2c4e7cd3fb97279b38c9114f156e`, with a clean tree and the preceding 603,241-byte journal. Publication for this task follows the owner's new instruction to use focused commits and reviewed pull requests before merging to main.
 
-### 2 December 2026 — preserving the actual Hetras argument and its evidence
+### 2 December 2026 - preserving the actual Hetras argument and its evidence
 
 The manuscript starts from three questions an online hand-cream buyer cannot answer by handling the product: what it smells like, how it applies, and what arrives in the package. The new cover states those questions in Korean. Its notes preserve the comparison between the official shop and marketplace information, and the distinction between confirmed product facts and the designer's proposals. The manuscript's judgment about brand familiarity is not converted into an invented awareness percentage or conversion statistic.
 
@@ -2646,7 +2647,7 @@ The receiving-and-gifting argument uses the actual size diagram and all four ver
 
 The imported originals and fresh Figma captures retain their source dimensions and bytes. Their URLs, node identifiers and hashes are recorded in [the Hetras presentation source record](../public/third-portfolio/projects/hetras/presentation/SOURCES.md). An independent review compared the completed data against the full current manuscript and the current project HTML. It found all nine linked live-section fragments in that HTML and corroborated the fragrance grouping, use sequence, dimensions and gift-card labels. The authored interface remains Korean; original words already embedded in authentic product artwork remain part of that evidence.
 
-### 2 December 2026 — bringing real Sejong planning material into the second deck
+### 2 December 2026 - bringing real Sejong planning material into the second deck
 
 The Sejong manuscript diagnoses an information-order problem: four equally weighted opening images do not identify a primary performance, and audiences and rental users do not immediately see their different paths. The new sequence starts there, then describes the separate criteria drawn from Modu Art Theater, Seoul Performing Arts Market and Gangjin's cultural foundation. It preserves the five global-navigation groups and the three purpose-based entrances from the actual script. The manuscript calls the navigation GNB. No `.glb` three-dimensional model was established by the inspected evidence, so the presentation uses the verified information-architecture diagrams without relabelling them as a 3D asset.
 
@@ -2658,7 +2659,7 @@ The live Sejong project's code was checked for the relationship between the diag
 
 The available Figma tools did not provide a general account-wide file listing or search. A separate known Design file, `i1fKtaHkoXQwtaNsCxhgBm`, could not be read at node `2697:724` because the connection reported insufficient editing access. A delegated attempt to use the connected browser also lacked the originating browser context. These limits mean the research covers the identified real project boards and source repositories, not every file in the owner's account. This boundary is recorded in [the Sejong source record](../public/third-portfolio/projects/sejong/presentation/SOURCES.md), alongside the exact exports. The task continues with the verified material instead of claiming unseen account coverage.
 
-### 2 December 2026 — one black stage with interactions that explain the work
+### 2 December 2026 - one black stage with interactions that explain the work
 
 Both decks now use one shared presentation engine and stylesheet. The primary surface is pure black, with neutral charcoal controls, thin gray boundaries, generous rounded artwork frames and the existing Korean portfolio typeface. The real images provide their own original colors. A project switch, chapter rail, chapter counter, previous/next controls and optional speaker notes stay consistent between the two narratives. Changing the project remounts its deck so Hetras's final chapter index cannot carry into the shorter Sejong sequence.
 
@@ -2668,7 +2669,7 @@ Image inspection uses a native modal dialog, with the browser's Escape handling 
 
 Independent source review found two interaction defects before publication. Global dark-mode focus variables would have made focused dark controls render black text and made the next-project action nearly white on white. Local focus tokens now keep white foregrounds on charcoal across the presentation and main gateway. Review also identified that the 1012-by-46 menu artifact would shrink to an unusably thin image button. Very wide originals now receive a padded frame with a 164-pixel minimum height, retaining the original image while separating it from the enlargement badge. A further keyboard review found that fresh page loads left focus on the document body, outside the advertised shortcut handler. The deck now focuses its main region after mounting only when focus is still on the body, without scrolling or taking focus from a control the visitor has already used. These were source-review findings; rendered verification is recorded separately when performed.
 
-### 2 December 2026 — using the new component references and supplied school identity
+### 2 December 2026 - using the new component references and supplied school identity
 
 The connected 21st.dev service returned eighteen candidates across the main-landing searches. Three actual component-and-demo bundles were inspected in detail: [Portfolio Projects Showcase](https://21st.dev/@wrapcoders/components/portfolio-projects-showcase), [Shared layout animation](https://21st.dev/@motiondotdev/components/motion-shared-layout-animation), and [Scroll Stacking Cards](https://21st.dev/@aakashmehra/components/scroll-stacking-cards). They informed the relationship between a selected project and its preview, continuous selection movement, restrained visual depth and reduced-motion alternatives. Their demo branding, images and source code were not copied into this new composition. The registry responses did not establish an explicit license field for these three bundles, and the implementation records the reference URLs rather than claiming a new licensed source import. The preceding thirteen archived component bundles remain unchanged.
 
@@ -2678,7 +2679,7 @@ The supplied `hb.svg` replaces the school identity in the main introduction. Its
 
 The first integrated checkpoint includes the corrected two-part content, shared interactions, supplied logo and main gateway. Publication, exact-source build checks and the subsequent browser observations will be added below as they occur. The task's final deployment and verification identifiers belong in the linked release receipts, while this journal retains the implementation reasoning and chronology.
 
-### 2 December 2026 — finding the current Design file through the account browser
+### 2 December 2026 - finding the current Design file through the account browser
 
 The main agent's originating browser connection was available even though the delegated browser attempt had failed. The permitted fallback opened the signed-in Figma Recents view and located the actual file named “세종문화회관 본격 사이트 디자인.” Its key is `iCWttXYRyKdNfveOn1iuNw`, a different file from the earlier inaccessible Design key. The visible page list included the full desktop and mobile layouts, components and states, historical versions, source imagery and prototype pages. Page 1 visibly contained the wireframe, UI design and UI-result groups. This resolved the missing current Design-file location without changing any account permission.
 
@@ -2686,7 +2687,7 @@ The newly identified file was then read through the official Figma connector. It
 
 Two actual booking-state exports were added to the calendar-and-programs chapter: `81:91748` before program selection and `81:97126` after selection. Both returned 1321-by-1124 PNGs, totalling 157,181 bytes. They show the disabled session, attendee and booking controls becoming available after a program is selected. The chapter now switches between these two originals and the real program-catalog screen. The dates, performance names and session values belong to the historical source artwork; they are not newly invented current availability. Their hashes and exact source URLs are recorded with the Sejong assets. This additional discovery still does not establish that every account file was opened.
 
-### 2 December 2026 — reviewing and publishing the source foundation
+### 2 December 2026 - reviewing and publishing the source foundation
 
 The first focused publication is [pull request 7](https://github.com/hslcrb/iris-theme/pull/7), based on commit `946154bd39048d624a6929565088f4afc87dcacb`. It contains the current-script narratives, schema, initial real artwork, provenance, supplied school SVG and this task's first journal checkpoint. It deliberately leaves activation of the shared renderer to the next pull request. An assisted review was posted against that exact head after independent content and asset checks; it is a review comment, not an approval impersonating a separate GitHub account. The remote tree exactly matched the staged tree `a8675409aacdb5cf1db46d8641e5384d872d9425`, and GitHub reported the request cleanly mergeable. It was merged as `3641a468a3206e19dd0574942e4f06e3304e9564`. The local checkout was fetched and aligned without discarding the remaining UI changes.
 
@@ -2694,7 +2695,7 @@ The integrated application passed the first production build, generating twenty-
 
 A separate selector audit found one unused `finish` class reference in the new engine; it was removed instead of introducing a redundant style. The same check then verifies the two new interactive modules against their CSS modules. The generated fullPage license and stylesheet line-ending rewrites are excluded from publication. Subsequent export checks and production interactions below identify the exact candidate they exercise, rather than treating this first integration build as the final release.
 
-### 2 December 2026 — activating the shared engine through a reviewed pull request
+### 2 December 2026 - activating the shared engine through a reviewed pull request
 
 The UI integration was published in two focused commits. `d86c0ea02c496922e72c10067922c66f3cfaace0` replaces the old renderer with the shared evidence-driven presentation engine and connects the routes. `aa82a5b8f1b13fd4311f29288405fbb7b45b87ef` adds the main gateway and supplied school identity. [Pull request 8](https://github.com/hslcrb/iris-theme/pull/8) presents those scopes together because the gateway must launch real, already-defined destinations. Its remote tree matched the staged local tree `5e0a5f3137c84fd3a34f8aebca4a0ceb3088094d`. The independent reviews and the three corrected interaction findings were recorded against the exact head before GitHub reported the request cleanly mergeable. The merge produced `be61a98888cd9a91654caf2ec7560cd6377e46db`.
 
@@ -2702,7 +2703,7 @@ The native main-branch build for that exact merge was `362ca2f8-41a2-4d8c-a3a6-a
 
 The application candidate's complete canonical journal had grown to 622,498 UTF-8 bytes, with SHA-256 `df166c2d7424350be931b82be07e6ff218cd5ca08a971685beec0e530272ee35`. Its exact 677,539-character rendered article appeared inside the exported development page. All sixty-eight image occurrences resolved to sixty-five unique files. The full export contained 353 files totalling 30,268,417 bytes. Removing only Part XXII and its contents row again reproduced the preceding 603,241 bytes exactly, including every previous public fragment and release account.
 
-### 2 December 2026 — exercising the real Hetras interactions in production
+### 2 December 2026 - exercising the real Hetras interactions in production
 
 The first connected-browser navigation occurred during the release boundary and still displayed the older seven-chapter deck. Reloading it then exposed a `ChunkLoadError` for an earlier generated JavaScript URL. A navigation with a temporary source-version query loaded the new ten-chapter page. Later in the same session, the ordinary canonical URL was opened without that query and loaded the correct new deck. This is recorded as the observed transition between releases, not as proof of a particular cache configuration defect. The successful canonical navigation did not require a cache-rule change or a different production address.
 
@@ -2714,7 +2715,7 @@ The ingredient table was also opened and enlarged. Its scroll region measured 11
 
 Speaker notes opened with the expanded state correctly exposed. End on the presentation moved to chapter ten and disabled Next. The optional embedded live view loaded the actual Hetras site: its accessible headings included the product, fig notes, three application steps, fragrance families, size, gift cards and product information. The final continuation link was then clicked. The same browser tab, `1950269639`, reached the literal canonical `/pres-2/` address and started Sejong at chapter one of nine, with Previous disabled and the Hetras notes state reset.
 
-### 2 December 2026 — checking Sejong's real diagrams and responsive presentation
+### 2 December 2026 - checking Sejong's real diagrams and responsive presentation
 
 The Sejong cover uses the same black stage, heading scale, navigation, artwork frame and footer controls. Its actual homepage capture introduces the single-performance hierarchy described by the current manuscript. The following screenshot was taken after navigating through the Hetras continuation, rather than opening a disconnected mock-up.
 
@@ -2728,7 +2729,7 @@ At 768 by 1024, the document width was 764 pixels. The unusually wide five-menu 
 
 The Hetras presentation was also inspected at 390 pixels through its ordinary canonical address. Its title, three buyer questions and actual artwork stacked within the narrow layout. End and Home on the native comparison range reached one hundred and zero respectively while the active chapter remained two. A keyboard-activated fragrance button retained white text and a visible white focus outline against its dark selection surface. These checks confirm the earlier focus-color correction in a rendered state. Physical touch swipes and an operating-system reduced-motion change were not exercised; their branches remain source-reviewed behavior, not claimed device observations.
 
-### 2 December 2026 — verifying the main gateway and removing the remaining live examples
+### 2 December 2026 - verifying the main gateway and removing the remaining live examples
 
 The production main page displayed the supplied complete school wordmark at a measured 200-by-54.47-pixel image size in the 390-pixel viewport. Its SVG loaded successfully and retained the original magenta lettering. The compact light backing makes the supplied identity readable while the surrounding introduction remains black.
 
@@ -2752,9 +2753,9 @@ The final cleanup is kept in a separate reviewed publication together with this 
 
 <a id="monochrome-github-and-contained-presentations"></a>
 
-## Part XXIII — monochrome identity, real GitHub activity and a contained presentation
+## Part XXIII - monochrome identity, real GitHub activity and a contained presentation
 
-### 2 December 2026 — applying the new identity and presentation requirements
+### 2 December 2026 - applying the new identity and presentation requirements
 
 The next instruction changed several visible decisions from Part XXII. The owner rejected the light plate behind the full school wordmark and supplied a crest-only Hanbom SVG, a Suwon emblem, a different Codex mark and the Rhee signature. The new identity treatment uses white vector marks directly on the dark page, beside the existing school and city names and the actual profile photograph. GitHub, Codex, LinkedIn and Rhee also receive recognizable monochrome marks in the profile. The repository remained `hslcrb/iris-theme`; the clean main branch and its remote reference both identified `8c5e71ec05d7abab4983261616cec8e9b78a3759` at the start of this task.
 
@@ -2764,7 +2765,7 @@ The latest presentation address requirement supersedes the root-route requiremen
 
 The current repository guidance, the complete preceding chapter and the Lemonade entrypoint were read before implementation. The required code and implementation-review contracts informed the division into disjoint work on the repository ring, the real activity graph, the presentation engine and the profile integration. The first 21st logo-search calls returned a temporary service error for both GitHub and LinkedIn; this was not treated as evidence that either logo was unavailable. The existing GitHub vector was available locally, and the LinkedIn SVG was obtained from the same public SVG library's source repository. The owner's published contact page identified `https://linkedin.com/in/rheehose`, avoiding a guessed profile link.
 
-### 2 December 2026 — preserving the supplied shapes while removing their colored backing
+### 2 December 2026 - preserving the supplied shapes while removing their colored backing
 
 The four new attachments were parsed as SVG before use. They contain no script, foreign object or embedded raster-image element. The Hanbom crest retains its original 442.64-by-539.14 view box and path geometry; only the magenta fill becomes white. The Suwon emblem contains a white rectangle behind two blue shape groups. Removing that backing and changing both shape groups to white keeps the tower and water-shaped negative spaces visible on black. The Rhee asset similarly contains a blue rounded rectangle behind two white signature paths. The rectangle is removed, leaving the actual signature rather than flattening the entire square into a white tile. The supplied Codex outline replaces the earlier gradient-backed Codex image in the tool catalog as well as appearing in the profile.
 
@@ -2772,7 +2773,7 @@ All six final vectors were rendered together on black and visually inspected. Th
 
 The common section wrapper no longer accepts or renders an ordinal index. Its project section now spans the available content width instead of placing a two-card grid beside a numbered label. The gateway also loses its selected-project ordinal and artwork counter. Its headings name the actual hand-cream detail redesign and Sejong website renewal, and its description identifies the work shown. The hero's secondary role captions now describe responsive implementation, application and tool development, collaboration, and AI-assisted drafting and review. The accepted headline animation and stationary dotted scene are otherwise preserved. Metadata no longer describes the completed presentations as a wireframe. The skill-tag collection shows all actual tools, avoiding the original demonstration's unlocalized expansion button while leaving its archived source intact.
 
-### 2 December 2026 — replacing a hidden example with verified contribution data
+### 2 December 2026 - replacing a hidden example with verified contribution data
 
 The original archived `unlumen-github-graph` component uses the public `github-contributions-api.jogruber.de` service. The connected GitHub tools do not expose a contribution GraphQL operation, and the repository's static export cannot safely ship a private authentication token to the browser. An unauthenticated official REST activity endpoint was also checked, but its finite recent-event window cannot stand in for a complete contribution year. The implemented calendar therefore uses the original component's public contribution-data service, with an explicit source link, and does not describe that proxy as an official GitHub GraphQL endpoint.
 
@@ -2780,7 +2781,7 @@ The response was independently compared with the official public page at `github
 
 The visible calendar refreshes when the profile enters the viewport. A short green filling sequence reveals the real cells, while reduced motion displays the completed calendar directly. If the public service is unavailable, the verified saved record remains visible with its acquisition date and an explicit connection state. Padding cells before or after the actual data are blank rather than fabricated zero-contribution days. A single keyboard tab stop enters the calendar; arrows, Home and End move to meaningful dates, and the selected date and count remain readable below the grid. Narrow screens scroll this calendar within its own boundary. Its animated fill and real-data loading states still require integrated browser observation, recorded later rather than inferred from the source review.
 
-### 2 December 2026 — adapting the exact twenty-four-card reference to the owner's repositories
+### 2 December 2026 - adapting the exact twenty-four-card reference to the owner's repositories
 
 The requested 21st.dev component was retrieved through its connected service: kedhareswer's `halo-ring-hero`, demo 47133. Both the complete component and its actual usage example were inspected. The default source creates twenty-four cards with portrait proportions in a continuously moving ring. The portfolio keeps that count and visual relationship in an independently authored DOM implementation. It does not import the source's introductory camera animation, demo copy, stock artwork or a new Three.js dependency. [The gallery source record](../public/third-portfolio/projects/github/SOURCES.md) distinguishes the inspected reference from the code implemented here.
 
@@ -2788,7 +2789,7 @@ The authorized GitHub repository listing and the owner's public profile README i
 
 One animation clock moves the complete ring. Hovering or focusing a card changes the shared target velocity to zero, so the entire collection decelerates together instead of freezing one card while its neighbors continue. Only the inspected image loses its blur; the repository name remains a separate readable layer. Native card buttons and a project selector provide equivalent selection on touch and keyboard. A pinned selection is brought to the center, and an explicit motion action resumes the collection. The clock stops while offscreen or while the document is hidden. Reduced motion changes the collection to a stationary grid with clear images rather than keeping inaccessible rotating cards. All twenty-four cards remain reachable through the selector and keyboard.
 
-### 2 December 2026 — containing both presentations and assigning each input its own job
+### 2 December 2026 - containing both presentations and assigning each input its own job
 
 The shared engine now places the slide inside six-percent viewport padding on every side, with an additional 1680-by-940-pixel maximum. A 1920-by-1080 display therefore does not receive a slide that fills or exceeds the whole screen. The former project header, chapter rail, speaker-note disclosure, decorative counts and footer have been removed. Desktop uses a text-and-evidence composition; narrow screens stack those two roles within the same bounded stage. Text keeps its readable font size rather than scaling an entire desktop slide into illegibility. Exceptionally short or enlarged-text conditions allow local explanation scrolling while preserving the slide's outer boundary.
 
@@ -2798,13 +2799,13 @@ All four direction keys can move between slides. Wheel input requires a vertical
 
 Independent review found two concrete boundary issues. The profile logo's hover selector was more specific than its reduced-motion reset, so the reset was extended to the hovered state. The presentation's original focus-return condition covered the slide but not its assistive navigation; moving to the last or first slide could disable the focused control and leave subsequent arrows on the document body. The navigation group is now included in that condition, returning focus to the main stage before the state change. An unused comparison CSS reference was removed as cleanup. These findings and corrections are source-review evidence; the subsequent browser checks separately exercise the real rendered interactions.
 
-### 2 December 2026 — publishing the reviewed foundation and checking the integrated source
+### 2 December 2026 - publishing the reviewed foundation and checking the integrated source
 
 [Pull request 11](https://github.com/hslcrb/iris-theme/pull/11) contains the isolated identity assets, actual activity-calendar implementation, source records and first journal checkpoint. Its commit `37ea2097d3a7f6f26cb1c500ea91931cedb947e4` reproduced the staged tree `6afded2d8ead8d57350ca38c2e7446cabe4dc498` exactly. The review was posted as a comment against that head from the connected owner account; it is not described as approval from another person. GitHub reported the request cleanly mergeable, and the merge produced `88c7dd3532322d8586b840a9e6bb856f840aed18`. The working checkout was aligned with that merge without discarding the pending main and presentation changes.
 
 The integrated lint run completed with zero errors and the same two warnings in the untouched archived review component. TypeScript completed successfully. The existing journal, hero, localization, and older presentation/export suites passed all thirty-two tests. These suites cover their existing contracts and are not claimed as automated coverage of the new wheel gesture or halo interaction. The gallery's separate data checks verified twenty-four unique card identities and existing local SVG assets, twenty-two public destinations, two private entries without destinations, valid SVG structure and no external image or script references. The original thirteen packages and thirty-five exact source files remain unchanged. The complete export and production checks follow after the current source is frozen.
 
-### 2 December 2026 — freezing the complete export and merging the application
+### 2 December 2026 - freezing the complete export and merging the application
 
 The complete local production build succeeded with twenty-one exported routes. The frozen output contained 376 files totalling 30,922,216 bytes. Direct HTML inspection checked the Korean and English main pages, both nested presentation pages and the older root Sejong alias. Every referenced local image existed, the main page had no decorative zero-padded ordinal labels, and the presentation documents had no header or footer elements. Both Sejong documents declared the exact nested canonical `https://iristheme.rhee.life/third-portfolio/pres-2/`. The checks did not mistake the historical source archives or the journal's quoted old requirements for current visible interface text.
 
@@ -2812,19 +2813,19 @@ At this checkpoint the canonical journal contained 649,438 UTF-8 bytes with SHA-
 
 [Pull request 12](https://github.com/hslcrb/iris-theme/pull/12) groups three focused commits: the main-page composition and gallery, the contained presentation engine and route correction, and the full implementation narrative. They are `df998f617ce12bffad4517c0ec229c8a7f5548ca`, `f4faf58ff2e2590802a525fa6c1b6de9f3cfd339` and `b2081f90d712192699969a29203d5c5cdb6e14d2`. Their exact final tree, `4dd36fab44d0c7d97e5cae419b20962f87c5d539`, matched the frozen staged source. The independent findings, fixes and actual validation limits were recorded in a review comment on that head. GitHub reported the request cleanly mergeable; merging produced `8e4a2f8e2b6937b8a6ed0b25abcb8b5a4bef6716`. The local main branch was aligned without a force push or discarded changes.
 
-### 2 December 2026 — diagnosing a missing native build without replacing the pipeline
+### 2 December 2026 - diagnosing a missing native build without replacing the pipeline
 
 Source publication did not immediately produce a new production version. Cloudflare's build-list request returned HTTP 500 with internal error code 12001. A bounded retry, a one-item page, the latest-build lookup, the build-availability endpoint and even a direct lookup of a previously successful build returned the same error. Worker deployment and trigger reads continued to work. Their active version still mapped to the earlier `8c5e71ec05d7abab4983261616cec8e9b78a3759` source. A canonical browser visit independently showed the old two-card section and numbered headings, confirming that this was not a completed visual release. Empty GitHub check records were not treated as success.
 
 The existing native trigger still referenced the original repository, main branch, all paths, `npm ci && npm run build` and the configured static-output deployment command. One bounded recovery request started that existing native pipeline at the exact merged application commit. It did not upload local assets, add GitHub Actions, change Worker configuration or create another deployment project. The returned job explicitly identified its source as a manual API trigger; it is not described as evidence that the push-event integration had recovered. Build reads subsequently became available, and the configuration again confirmed `auto_build_enabled: true` and `previews_enabled: false`. The next ordinary main-branch publication is reserved as a separate check of automatic delivery. Actual job completion, active-version correlation and browser results are recorded after observation rather than inferred from the successful recovery request.
 
-### 2 December 2026 — recovering the existing build and proving the active version
+### 2 December 2026 - recovering the existing build and proving the active version
 
 The first recovery job, `c877a5f3-dcdb-4dd4-a4bf-8d8708c0acd7`, entered initialization but never entered the build-running phase. It terminated at 02:32:40 UTC with Cloudflare's internal-error message asking for a retry. The account had not reached its build-minute limit, and this failure produced no compilation or application-test evidence. A single bounded retry used that known job's retry operation. The replacement job, `583cf367-86bb-48b1-ad8c-0643fb5b8802`, entered the build at 02:34:28 UTC and succeeded at 02:35:26 UTC, or 11:35:26 in Korea. It compiled the application, checked types and generated all twenty-one routes through the existing native commands.
 
 The successful job still identified `8e4a2f8e2b6937b8a6ed0b25abcb8b5a4bef6716` as its source. Its deployment log recorded Worker version `f38e74af-a985-4b72-bc27-fa52a43f9d9d`; the independent deployment read showed exactly that version at one hundred percent in deployment `f69cea08-4b24-440a-9abe-4fc07ee954d4`, activated at 02:35:19 UTC. It uploaded 114 files and reused 262 existing files. This correlation established that the reviewed application was serving production. The event was `retry`, not `push_event`, so automatic webhook recovery remained an open delivery check. The evidence concerns these particular account requests and initialization failure; it does not establish a Cloudflare-wide outage.
 
-### 2 December 2026 — observing the real repository ring, profile and contribution calendar
+### 2 December 2026 - observing the real repository ring, profile and contribution calendar
 
 The canonical Korean portfolio was reloaded after the active version changed. It contained twenty-four real repository cards and the unnumbered section headings, with no old interaction-study section. At a 1920-pixel desktop width, hovering the front card first reduced the complete ring's movement and then stopped it. Three separate card transforms were sampled after the deceleration; all three remained unchanged on the later observation. The inspected image reached `blur(0px)` and full brightness while the neighboring temporary artwork remained blurred. The selected repository's readable name and description changed with the inspected card. This was a live browser observation, separate from the single-clock implementation review.
 
@@ -2838,7 +2839,7 @@ The profile displayed the actual photograph in grayscale with the four supplied 
 
 ![The same profile and contribution calendar at a 390-by-844 viewport](images/development/monochrome-github-and-contained-presentations/profile-contributions-mobile.jpg)
 
-### 2 December 2026 — measuring both presentations and following the actual continuation
+### 2 December 2026 - measuring both presentations and following the actual continuation
 
 The Hetras route opened with focus on the main presentation, so the first right-arrow input changed the announced state from the first to the second slide without an initial mouse click. At a verified 1920-by-1080 viewport, the slide rectangle measured 1680 by 940 pixels, positioned 118 pixels from the left document edge and 70 pixels from the top. No header or footer element existed. The surrounding black margin and unnumbered presentation were visible in the captured screen. The first measurement immediately after creating a new browser tab had a different viewport height; the explicit size was reapplied before recording this 1920-by-1080 result.
 
@@ -2854,7 +2855,7 @@ At 390 by 844, the Sejong cover occupied a 339.22-by-742.75-pixel stage with app
 
 The final color inspection found one concrete discrepancy: although the selected background was the requested translucent light gray, `color: inherit` on the highlight pseudo-element resolved to black in the tested browser instead of the originating paragraph's gray or heading's white. That result did not meet the owner's foreground-preservation requirement. It was isolated for correction alongside the project selector's accessible name; the successful gallery, API and presentation checks above remain tied to the pre-correction application source.
 
-### 2 December 2026 — correcting the two findings without changing the reviewed interactions
+### 2 December 2026 - correcting the two findings without changing the reviewed interactions
 
 The color correction changes the five scoped selection declarations from `inherit` to `currentColor` while retaining the gray background. The distinction is deliberate: the [CSS highlight specification](https://drafts.csswg.org/css-pseudo/#highlight-text) defines the foreground use of `currentColor` in relation to the underlying highlight or original text, whereas ordinary inheritance can receive a parent highlight's black foreground. [Chrome's selection-inheritance explanation](https://developer.chrome.com/blog/selection-styling) confirms the behavior relevant to the observed browser. The main page, hero, case-study surfaces and shared presentation stylesheet all receive the same correction. A localized explicit `aria-label` gives the native project selector the short accessible name “프로젝트 선택” or “Select project,” without changing its options, selection state or ring animation.
 
@@ -2862,9 +2863,9 @@ These six application-file changes are each one line. A separate source review c
 
 <a id="focused-content-and-stepped-presentations"></a>
 
-## Part XXIV — removing interface clutter and advancing presentations by meaningful steps
+## Part XXIV - removing interface clutter and advancing presentations by meaningful steps
 
-### 2 December 2026 — reading the previous delivery against the new corrections
+### 2 December 2026 - reading the previous delivery against the new corrections
 
 The next instruction explicitly rejected the remaining ornamental copy and interface chrome. The owner named the tool-wall slogan, tool-selection toolbar, source-image and certificate links, presentation sequence explanations, role descriptions, scroll prompt, pause control and header wordmark. These were not requests for another set of promotional phrases. The intended change was to remove those elements and give the actual content more visual weight. The marked reference image identified the school, department and city values as too small, and placed their desired size on the same level as the existing introductory statement. The year-and-portfolio label should instead match the smaller supporting paragraph and type into view.
 
@@ -2872,7 +2873,7 @@ The task started from a clean checkout of `353c3167130922b843d1febe476e048a7ebb5
 
 The supplied text contains an entire GSAP Arc Card Carousel component and its embedded-image demonstration. Its visual model differs from the previous halo: the wheel's center sits outside the left edge, landscape cards follow its visible rim, and a caption sits next to the card that has reached the equator. The owner accepted the existing project candidates but rejected the previous ring's arrangement. Consequently the attachment is the implementation reference, rather than another loosely related carousel. The 21st.dev connector searches returned related fan-card components but did not establish an exact catalog match for this attachment; no unrelated result is attributed as its original source. The long portfolio also needs to remain escapable, so the supplied component's existing loop option can be disabled instead of trapping the document indefinitely at the end of the project section.
 
-### 2 December 2026 — removing copy at its source and resizing the actual identity
+### 2 December 2026 - removing copy at its source and resizing the actual identity
 
 The main navigation now omits the `iris` wordmark, and its grid was adjusted for the remaining navigation and language controls. The sticky header, main page and document backing share the same black rather than leaving a near-black patch behind the new carousel. The requested removal of the wordmark also removes that particular logo trigger on this page; an invisible replacement logo or another unsolicited control was not inserted. Stable section fragments and the ordinary navigation destinations remain available.
 
@@ -2882,13 +2883,13 @@ The introduction's values share the same responsive size variable as the main in
 
 The certificate source link, portrait source caption and extra profile journal shortcut were removed from the visible composition; their provenance still exists in the repository records. The certificate cards also omit their ornamental arrow and letter badges, retaining the actual date, credential, issuer and grade. The AI-workflow label now uses the same fifteen-pixel size and line height as its explanatory paragraphs, and the redundant large intermediate headline is gone. The presentation gateway opens directly with the two genuine project choices. Its promotional introduction, artwork micro-label, upward arrow ornaments, horizontal sequence marker and explanation of current-tab navigation are removed. The actual launch link and the same-tab connection between the two decks remain real behaviors rather than text describing those behaviors.
 
-### 2 December 2026 — distinguishing the retrieved manuscript from an unobserved revision
+### 2 December 2026 - distinguishing the retrieved manuscript from an unobserved revision
 
 The current manuscript was fetched again through the connected GitHub service from `hslcrb/hifive-himedia-sangse/script.md`. The returned main commit was `4b328abd728b908f929ac222d278a63036595beb`, file blob `29749fad1f37d8e7096c01cdfa11115c200cbe6e`, and the retrieved text's SHA-256 was `18a23f2fa2f1b8ca24e44cdbca547ad17e01466366717b0e5930ee2ce25f3488`. This is the same manuscript blob already identified in Part XXII. The user's statement that the text changed is therefore not presented as proof that a new body was retrieved. A non-blocking clarification requested a separate updated file or address if one exists, while the useful implementation proceeded against the verifiable current manuscript.
 
 The current text still supports a more faithful on-screen sequence. The earlier Hetras deck introduced the fig-hooking decision before completing the reference analysis, and the Sejong deck compressed the audience-versus-rental problem into the cover. The revision follows the manuscript's argument through explicit stages and lets those stages own the presenter input. A direction key should reveal the next emphasis or select the next actual option before advancing to another page; backward navigation should reverse that same sequence. Option clicks must update the same state as keyboard and wheel input, preventing a later keypress from jumping to an unrelated option. The actual implementation, independent review findings and observed verification are recorded below as the work proceeds.
 
-### 2 December 2026 — receiving the replacement manuscript and matching both presentations
+### 2 December 2026 - receiving the replacement manuscript and matching both presentations
 
 The owner answered the clarification with [26.12.02.발표/Note.md](https://github.com/hslcrb/himedia_hifive_writes_museum_archives/blob/main/26.12.02.%EB%B0%9C%ED%91%9C/Note.md). This is the authoritative replacement for the previously checked root script, not a second interpretation of the old text. The connected GitHub read identified main commit `cc8ea67501f989be60f1d6a5d31945de938fac61` and file blob `3f1699c21c1fe996a0f4248bdd77f6e9e4d90f16`. The retrieved UTF-8 body contains 4,989 bytes and 2,117 characters, with SHA-256 `de13fa6c6495124d4a8f29c8eeda12c5a291c4fb220a3d889240d0c75c2b5ee2`. Recomputing the Git blob from those bytes produced the same identifier. The source repository was read only; all implementation and documentation edits remained in iris-theme.
 
@@ -2896,7 +2897,7 @@ Both deck objects now point to this file. Hetras follows purchase context, the o
 
 Each deck has eleven slides and thirty-two meaningful steps. A separate comparison joined each deck's speaking notes and compared them with the entire corresponding spoken block in the new source. After normalizing formatting whitespace and excluding parenthesized stage directions and the Hetras wrapper quotes, both strings matched exactly. [The manuscript record](presentation-manuscript.md) contains the source identifiers, passage-to-slide map, state contract and verification limits. This check establishes synchronization with this exact file version; it does not imply that future edits to the external manuscript will appear automatically.
 
-### 2 December 2026 — preserving the supplied Arc composition with the actual repository candidates
+### 2 December 2026 - preserving the supplied Arc composition with the actual repository candidates
 
 The old halo renderer was replaced with `ArcCardCarousel.tsx`, a small pure geometry module and its scoped styles. The attachment's original component is preserved in `docs/references/arc-card-carousel.component.txt`; its SHA-256 is `a8ca02b0fbffcf8eed0e784fc9b86c0b019b810e86107aa8f4cba4f069fbcdae`, while the complete supplied attachment hashes to `86420600ef210fc1bb0ccffb1f9ed8e43fa5e769f652dbd13de72a7cd274ff83`. Ten embedded demonstration images were extracted without re-encoding into local 560-by-340 WebP files. They are the provided demonstration photographs, not claimed screenshots of the repositories. Their provenance is documented in the asset source record, without restoring the rejected visible placeholder label.
 
@@ -2904,7 +2905,7 @@ The original component's card proportions, off-screen wheel center, fourteen-deg
 
 ScrollTrigger maps the finite section to all twenty-four cards, while the GSAP ticker eases the displayed angle toward the requested position. Snapping uses the attachment's existing duration range and curve. The original loop option is disabled so the visitor can leave this long section and continue through the portfolio. Native card buttons retain keyboard focus and directional selection, and reduced motion exposes a static list of all candidates and their available links. The animation removes its ticker and trigger when unmounted. The independent review identified that the inherited caption pointer rule would also prevent ordinary selection of the title and description; those text children now explicitly accept pointer events. This keeps the owner's text-selection requirement compatible with the supplied composition.
 
-### 2 December 2026 — moving the glass rows and animating the genuine contribution total
+### 2 December 2026 - moving the glass rows and animating the genuine contribution total
 
 The tool section no longer renders a visible slogan, tool count, selected-tool label, category, description or playback toolbar. The twenty-eight existing SVG logos are divided into four rows. Each row has its own wrapped offset and a signed speed of 22, -26, 20 or -24 pixels per second, producing alternating travel directions. Four copies of each seven-logo sequence provide continuous coverage. The existing glass shader remains one canvas: four row-offset uniforms move the glass positions in the same frame as the DOM logo tracks, avoiding four separate WebGL contexts or independently drifting overlays.
 
@@ -2912,7 +2913,7 @@ A horizontal pointer gesture captures its own row only after direction is establ
 
 The contribution total is now a small separate animated component. It counts from zero to the sum of the actual displayed contribution records when it enters view, restarts on a later entry, and interpolates to a new value when a successful API response changes the total. Updating text through its own ref avoids re-rendering the entire calendar on every animation frame. Reduced motion displays the value directly. The existing validated API response, stored fallback, cancellation, actual per-day cells, date navigation and green intensity scale remain intact. The visible connection-status and source footer are removed; an accurately updated screen-reader status remains. The counter does not manufacture extra contributions or replace the API data with a decorative target.
 
-### 2 December 2026 — making each presentation input advance a meaningful state
+### 2 December 2026 - making each presentation input advance a meaningful state
 
 `steps.ts` defines one `{ slide, beat }` position for both presentations. The renderer, wheel accumulator, direction keys, touch gestures and focus-only navigation controls all request transitions through that position. Explicit explanatory beats take priority; otherwise the actual choices, verified gift-card reverse, comparison positions or factual groups define the next unit. A backward step reverses the same sequence and enters the preceding slide at its final beat. Home and End select the endpoints, and attempts to move beyond either endpoint remain bounded. Clicking an option selects its corresponding beat rather than maintaining a separate selection that the next keypress could overwrite.
 
@@ -2924,7 +2925,7 @@ The contained stage is capped at 1760 by 980 pixels and retains approximately fi
 
 Source review found a focus boundary beyond the earlier slide-only correction: a transition within one slide can also disable the next control, make the front of a gift card inert or remove a focused choice's content. The transition now restores focus before those changes. A same-slide option selection keeps focus on the corresponding option, while other departing presentation controls return focus to the main stage. An exiting slide's stale option click cannot update the new slide. These are reviewed implementation decisions, not claims of fresh browser interaction testing.
 
-### 2 December 2026 — checking the integrated revision before publication
+### 2 December 2026 - checking the integrated revision before publication
 
 The integrated ESLint command completed with no errors and the same two warnings in the untouched archived review component. The journal, hero, stationary-dot, locale, older presentation/export and new step-contract suites passed all thirty-seven tests. The five new tests exercise introduction-before-comparison, the verified gift reverse before the next card, direct option synchronization, manuscript order, complete forward/backward traversal and bounded endpoints. The older hero timeline tests still describe the retained timeline module; they are not evidence that its now-removed role captions remain on screen. Scoped Arc geometry, source-image, CSS and whitespace checks also passed.
 
@@ -2935,6 +2936,58 @@ That review found two concrete boundary problems and both were corrected. A poin
 The presentation review found a separate short-landscape overflow risk. The original large question treatment could require more vertical space than the contained stage at 1920 by 400 because percentage padding followed the width. The question container now uses automatic block margins to stay centered when it fits and start at the top when its internally scrollable content does not fit. In landscape viewports up to 720 pixels high, dynamic-viewport height bounds its title, body, gap and vertical padding. At 1920 by 400, the formulas produce a 64-pixel title, 20-pixel body, 12-pixel gap and eight-pixel vertical padding; the outer five-percent margin remains. The focusable question region uses the existing scroll-preservation guards. These are calculated layout values, not measured browser rectangles.
 
 The repository's current instructions explicitly prohibit browser operation unless the owner changes that instruction. No browser was operated during this revision up to this checkpoint, and the screenshots in the preceding chapter remain evidence of the previous release. The final export checks and native deployment correlation are recorded after observation in [deployment](deployment.md) and [verification](verification.md), rather than embedding a release's own identifiers into its build input. Unobserved drag, wheel and visual outcomes are not inferred from a successful unit test.
+
+<a id="semantic-references-and-localized-journal"></a>
+
+## Part XXV: semantic reference analysis, shared emphasis and the localized journal
+
+### 2 December 2026: checking the next corrections against the published source
+
+The next task began from the clean published main commit `e12d0c0eebcc686ff9d9dd975240b0bc7f726059`. The complete preceding development chapter and current repository instructions were read again before editing, and a fresh remote fetch confirmed the baseline. The owner asked to rename the main presentation section to the Korean label for employment-linked projects, make presentation text transitions fade without vertical movement, reconstruct the supplied Deeperence analysis as real HTML, follow the teacher's documented instructions, and apply Limsflex to the markup that reaches the client. The journal itself should remove em dashes and support Korean with automatic browser-language selection. Source review, small commits, PR review, merging and the existing native deployment remain part of the delivery.
+
+The screenshot is a direct content and visual reference. It shows the final rows of a numbered analysis table, cream and white alternating rows, three successful decisions, two limitations and their proposed application to Hetras. The existing complete Deeperence reference image supplies the earlier rows and surrounding explanation. The reconstruction therefore preserves a genuine analysis as selectable table cells and paragraphs instead of introducing guessed content or keeping the entire analysis inside an image. The cream reference surface is a specific exception requested by the owner within the otherwise dark presentation.
+
+The relevant teacher guidance was reviewed in the retained source-reading record. The Sejong guidance separates general audiences from venue organizers and orders content by intent; the magnesium example contributes an explanatory sequence, not the owner's product or imagery. The latest December Note.md remains the speaking manuscript. These sources have different roles, so improving a reference panel does not silently replace the manuscript order or turn a teacher's example into authored Hetras work.
+
+The named Limsflex entrypoint, full code contract and applicable acceptance scenarios are present in the supplied Lemonade archive. They were read from the local source paths, alongside the integrated markup contract and existing global foundation. The rules require native semantics, valid nesting, stable group IDs, working labels, keyboard access, restrained selector scope and readable four-space authored code. They distinguish these conventions from framework-generated class names and production minification. The existing app foundation is reused; a new global reset is not introduced as a side effect. Validation must inspect exported markup as well as TypeScript source because a successful build alone does not establish correct HTML content models.
+
+### 2 December 2026: incorporating the hero, identity and shared-marker follow-ups
+
+During implementation the owner reported that the hero headline had become static. Inspection found that `AiNativeHero` initialized its playback at `LIVE_START`, after the existing headline's typing and opacity interval had already finished. The stationary dot renderer itself is independent of elapsed time and remains the requested pointer-responsive background. The correction is scoped to the title's entrance; it does not bring back the removed role captions, playback controls or city-building introduction.
+
+The owner also supplied the CyberGuardians emblem and asked for its white background to be removed, the remaining marks to be white and the resulting PNG to appear beside the department. This is a supplied identity asset, not a newly invented school logo. Its preparation and actual asset verification are recorded when complete. A further instruction requests the same marker effect for whichever repository the Arc wheel selects. The marker is therefore being extracted into a reusable UI component shared by the deck and the project caption, with one contrast and reduced-motion contract.
+
+The journal localization requires the whole record, rather than a Korean heading above an English article or a shortened translation. The implementation plan keeps the English Markdown as the canonical narrative and derives a complete Korean translation with source-block correspondence. Links, images, code, identifiers, chronology and public fragments must survive localization. Language selection should respect an explicit saved choice and otherwise follow the browser's supported-language preference while retaining the current fragment. Changes to the punctuation must not invalidate previously published heading destinations.
+
+### 2 December 2026: preserving fragments and testing the complete translation path
+
+The new journal architecture retains `/development/` as the automatic-language entry point and adds complete static English and Korean routes. English Markdown remains the canonical narrative. The derived Korean catalog associates each translated text fragment with a SHA-256 of its source and structural role, while the original parsed document owns ordering, headings, explicit anchors, tables, images, literal code and destinations. A missing or changed source fragment must fail the Korean build instead of silently displaying an English paragraph beneath a Korean language label. An explicit saved language choice takes precedence over supported browser-language preferences; switching languages preserves the current fragment.
+
+The punctuation normalization replaced each em dash with a normal hyphen. The complete generated heading-ID sequence was compared before and after that operation and remained identical, as did the explicitly authored anchors. This is an intentional punctuation-only change to the historical source requested by the owner, not a shortening or replacement of earlier accounts. The task-date parser is being updated to recognize the normal-hyphen and colon forms as well as historical em-dash input. Dates and task grouping continue to come from the canonical sequence, even when their visible wording is Korean.
+
+The connected Cloudflare account exposed Workers AI model discovery and input/output schemas without a new resource or credential. A bounded inference trial used `@cf/google/gemma-4-26b-a4b-it`; the discovered catalog priced input at USD 0.10 and output at USD 0.30 per million tokens. The initial trial consumed 218 input and 140 output tokens and returned valid JSON with intact IDs and placeholders. However, masking the day and year without their meanings caused the model to put the day in the year position. That observed failure prevents treating mere placeholder preservation as factual accuracy. Complete dates are now formatted deterministically, and protected values are supplied as context while their literal replacements remain controlled locally. The prompt explicitly requires full translation, every qualification and negation, preserved technical evidence and no instructions from quoted source material. The authorized generation budget is capped at an estimated USD 1; no plan, paid resource, configuration or token change is part of this work.
+
+The resulting catalog is a derived machine translation with recorded model, prompt and source hashes. It is not represented as a manually authored second narrative or as an independently verified translation of every sentence. Structural coverage, protected evidence, actual sampled Korean output and remaining linguistic limits are checked and recorded separately. Production rendering will use the checked-in catalog and makes no inference request when a reader opens the page.
+
+The main presentation heading and navigation entry now say “채용연계 프로젝트,” with “Employment-linked projects” in English and the existing `#presentation` fragment unchanged. The hero correction starts active playback at the headline's existing 11000-millisecond boundary instead of 13200 milliseconds, which was after its 11000-12050 typing interval. Its server-rendered frame still supplies complete text for disabled JavaScript and canvas fallback, and reduced motion retains the completed frame. The pointer-responsive stationary-dot renderer remains unchanged. The shared marker component is also used by the Arc caption, keyed by the selected repository identity so the same emphasis responds to scroll, card and keyboard selection.
+
+### 2 December 2026: rejecting malformed translation batches and retaining real browser evidence
+
+The larger translation trial exposed a different failure from the earlier date problem. One response returned forty-seven items for thirty requested fragments, repeating several source IDs and omitting another. Another appended objects without an ID. These responses were not accepted as a complete translation merely because their JSON parsed. The source correspondence check rejected those batches. Explicit journal anchors were also identified as structural input and removed from the translation queue, so a model never needs to rewrite their HTML. The language catalog cannot substitute a partial English fallback for a missing Korean fragment.
+
+The next request format assigns short local keys to the current batch and supplies a strict JSON schema requiring exactly those keys and no additional properties. The long source hashes remain local and are attached to the returned values only after the exact key set is checked. The existing account's `@cf/zai-org/glm-4.7-flash` model was tested with that format; the discovery response priced input at USD 0.0605 and output at USD 0.40 per million tokens. It returned the requested structure. Responses retain their actual model, prompt, input/output usage and validation result. Maximum possible completion tokens are reserved against the bounded budget before each request, and the reservation is reconciled with reported usage afterward. Failed or malformed work remains available for diagnosis and does not count as accepted coverage.
+
+The owner subsequently granted an explicit exception allowing browser validation for this task. This supersedes the initial no-browser restriction for the agreed review; it does not retroactively turn the earlier numerical checks into browser observations. The live canonical tool wall reproduced the reported React mismatch: its React mark was cyan while the surrounding glass appeared orange. The DOM exposed React's `#61DAFB` glow value, and the canvas had no CSS filter and a normal blend mode. The observed canvas CSS size was 1916 by 958 pixels, its drawing buffer was 1629 by 814, and the device-pixel ratio was one. Four rows each occupied 239.5 CSS pixels. No application error was observed in that sample. These facts establish the visible mismatch and the inspected state, but do not yet identify its cause. The local two-dimensional palette hardening had not been deployed at that observation. Source calculations alone therefore cannot establish that the browser's glass color is correct.
+
+The supplied CyberGuardians emblem was prepared as a transparent, entirely white foreground PNG for the department identity. An image-generation attempt introduced unwanted speckles and was not used. An ImageMagick conversion also failed because its required delegate was unavailable; no system delegate configuration was changed. The final asset follows the supplied silhouette through four SVG paths and is rasterized by Sharp to a 512-pixel PNG. Its provenance and concrete image checks are retained in the profile source record. The actual displayed result is verified separately from the file's preparation.
+
+### 2 December 2026: preparing the interface release while complete localization continues
+
+The presentation revision now fades its text instead of moving it vertically. Actual heading alternatives occupy the same grid area; invisible, non-interactive measuring text reserves the tallest required heading space. The explanatory paragraphs and choice descriptions use the same shared-grid principle, with inactive alternatives made inert and hidden from accessibility APIs. Their opacity changes without a vertical translation or a new center position being calculated from the shorter active sentence. This avoids mistaking a centered block's height change for an intended text entrance. Reduced motion selects the current content without decorative fading. The yellow emphasis is shared through `MarkerHighlight`, using `#ece954` and dark marked text in both the presentation and the selected Arc repository caption.
+
+The Deeperence analysis is now native content: eighteen numbered table rows, three strengths, two limitations and the corresponding Hetras application. The cream and white reference styling is scoped to that authentic analysis panel. Its text remains selectable, the table retains meaningful column headers, and its content can be inspected independently of the original raster reference. The supplied screenshot and the earlier complete source informed that reconstruction; the speaking order still comes from the current December Note.md. The school department's transparent white CyberGuardians PNG is placed beside the department value. The longer English employment-project label also receives an intermediate-width navigation treatment with an 1100-pixel breakpoint and native horizontal access, preserving the existing destinations.
+
+Delivery is being separated into two reviewable source groups. The completed interface changes and the current English journal snapshot are prepared for the first PR and native build so that their live behavior can be checked while the large translation job continues. The complete Korean catalog and locale interface remain work in progress at this checkpoint and are reserved for a subsequent PR. No current Korean route, full-coverage assertion or fresh localized browser result is implied by the first source group. The second group must pass complete source correspondence, static export and actual release verification before localization is reported as delivered. New evidence is added chronologically, while existing accepted translation fragments are reused by source hash rather than regenerating the whole record after each added paragraph.
 
 ## Recorded commit sequence
 
