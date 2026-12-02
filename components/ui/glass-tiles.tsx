@@ -57,7 +57,8 @@ void main(){
     if (uSlidingRows > 0.0) {
       // The texture uses the same top-to-bottom rows as the visible SVG tracks.
       float paletteRow = uPaletteSize.y - 1.0 - id.y;
-      float paletteColumn = mod(id.x, uRowLength);
+      // Keep exact tile boundaries away from reciprocal-rounding errors in mod.
+      float paletteColumn = id.x - floor((id.x + 0.5) / uRowLength) * uRowLength;
       palettePosition = (vec2(paletteColumn, paletteRow) + 0.5) / uPaletteSize;
     } else {
       float index = mod(id.y * uCols + id.x + uTileOffset, uTileCount);
