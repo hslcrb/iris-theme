@@ -1,5 +1,31 @@
 # Deployment
 
+## Tool logos and presentation wireframe — 2 December 2026
+
+**Status: the final application and complete illustrated journal are deployed from main and independently verified active at 100%.** This release gives the glass wall twenty-eight tool identities, publishes the seven-chapter presentation wireframe at `/third-portfolio/pres/`, and includes the full-color Illustrator asset correction observed during the first production review. The complete narrative is [Part XX of the canonical journal](portfolio-development-log.md#tool-glass-and-presentation-wireframe).
+
+| Release identity | Observed value |
+| --- | --- |
+| Production toolkit | https://iristheme.rhee.life/third-portfolio/#glass-tiles |
+| Presentation wireframe | https://iristheme.rhee.life/third-portfolio/pres/ |
+| Complete reader | https://iristheme.rhee.life/development/#tool-glass-and-presentation-wireframe |
+| Frozen application and journal source | [feb95e7c2e5a9b0c9d96a102a6d6fa1cd751c7be](https://github.com/hslcrb/iris-theme/commit/feb95e7c2e5a9b0c9d96a102a6d6fa1cd751c7be) |
+| Source tree | `8c6caf89b418932c67746ac904664b19c3deadb6` |
+| Native build | `a52fbb27-46e8-413f-b03b-74ed1ebb4f84` |
+| Build event | `push_event`, branch `main` |
+| Build created | `2026-12-02T00:17:31.107Z` / 2 December 2026, 09:17:31 Asia/Seoul |
+| Build completed | `success`, `2026-12-02T00:18:55.979Z` / 09:18:55 Asia/Seoul |
+| Logged and independently active Worker version | `0e6bd63b-47e3-42ac-9112-73214578b68b` |
+| Deployment | `4a4bf0f6-2df4-4d99-8623-2c0ea693a88f` |
+| Activated | `2026-12-02T00:18:49.863834Z` / 2 December 2026, 09:18:49 Asia/Seoul |
+| Traffic | 100% on the stated version |
+
+The native log records successful Next.js compilation in 6.4 seconds, TypeScript completion in 6.3 seconds and nineteen generated routes. The upload explicitly includes `/images/third-portfolio/tools/illustrator.svg`, `/third-portfolio/pres/index.html` and `/development/index.html`. The CLI reports seventy-one uploaded files and 245 already uploaded. Its reported version matches the independently retrieved active deployment. These API and build observations establish source publication and activation; browser findings are recorded separately in [Verification](verification.md) and the [structured evidence record](evidence/tool-glass-presentation-2026-12-02.json).
+
+The existing `iris-theme` Worker retains its native Git integration with `hslcrb/iris-theme` on `main`. Trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc` watches every path, with no exclusions, and therefore includes the canonical Markdown journal. Its commands remain `npm ci && npm run build` and `npx --yes cf@1.0.0-rc.6 deploy ./out`; automatic builds are enabled and branch preview builds are disabled. No GitHub Actions, manual asset deployment or infrastructure change was used for this task.
+
+The first application candidate, [1f21d392cc5610d6e6d08266a0a33d8166d0ad79](https://github.com/hslcrb/iris-theme/commit/1f21d392cc5610d6e6d08266a0a33d8166d0ad79), had separately passed native build `63bab079-ee11-49d2-8a84-afb457c2d358` and activated version `91cd1959-b929-417e-a666-08c6eb6886da` through deployment `96532e4e-cbf7-42d4-a112-3c4b89240a49`. The initial production interaction review belongs to that candidate; it led to the Illustrator correction and the final illustrated journal now deployed above. The final local source tree matches the published tree. The canonical journal is frozen at SHA-256 `48a65fe4a782e30704369971267ffa4293755339612a9aa46326fef1b6e28613`. Subsequent receipt-only publication does not change the accepted application or journal; because all paths are watched, it can create a further native build without invalidating this fixed release checkpoint.
+
 ## Final journal release receipt — verified automatic deployment
 
 **Status: the completed recovery and success account is deployed from main.** This release changed only three Markdown files, so its observed `push_event` verifies that journal-only changes trigger the native production pipeline.

@@ -1,0 +1,217 @@
+{
+    "task": "Third Portfolio tool-colored glass and presentation wireframe",
+    "date": "2026-12-02",
+    "timezone": "Asia/Seoul",
+    "repository": "hslcrb/iris-theme",
+    "baselineSource": "29e2c901304a0e67b3219441e39235bc73bd1ac6",
+    "firstApplicationSource": "1f21d392cc5610d6e6d08266a0a33d8166d0ad79",
+    "finalApplicationAndJournalSource": "feb95e7c2e5a9b0c9d96a102a6d6fa1cd751c7be",
+    "finalTree": "8c6caf89b418932c67746ac904664b19c3deadb6",
+    "local": {
+        "passed": true,
+        "previousJournalBytes": 558830,
+        "journalBytes": 582467,
+        "journalHtmlCharacters": 634480,
+        "journalImageOccurrences": 64,
+        "journalUniqueImages": 61,
+        "journalSha256": "48a65fe4a782e30704369971267ffa4293755339612a9aa46326fef1b6e28613",
+        "exportFiles": 316,
+        "exportBytes": 27045022,
+        "presentationRoute": true
+    },
+    "checks": {
+        "journal": 5,
+        "hero": 17,
+        "locale": 4,
+        "olderPresentation": 6,
+        "total": 32,
+        "lintErrors": 0,
+        "lintWarnings": 2,
+        "lintWarningsScope": "Unchanged diagonal-review-drift component",
+        "typecheck": "passed",
+        "buildRoutes": 19
+    },
+    "browser": {
+        "surface": "User-authorized connected Chrome",
+        "source": "1f21d392cc5610d6e6d08266a0a33d8166d0ad79",
+        "desktop": {
+            "chapters": [
+                {
+                    "chapter": "Ex: 02 / The question",
+                    "documentWidth": 1916,
+                    "heading": "Ex: Information is not a reason.",
+                    "textViolations": [],
+                    "width": 1920
+                },
+                {
+                    "chapter": "Ex: 03 / The insight",
+                    "documentWidth": 1916,
+                    "heading": "Ex: Keep the brand. Find the feeling.",
+                    "textViolations": [],
+                    "width": 1920
+                },
+                {
+                    "chapter": "Ex: 04 / The reference",
+                    "documentWidth": 1916,
+                    "heading": "Ex: Borrow the logic. Make it yours.",
+                    "textViolations": [],
+                    "width": 1920
+                },
+                {
+                    "chapter": "Ex: 05 / The structure",
+                    "documentWidth": 1916,
+                    "heading": "Ex: A story, before a screen.",
+                    "textViolations": [],
+                    "width": 1920
+                },
+                {
+                    "chapter": "Ex: 06 / The change",
+                    "documentWidth": 1916,
+                    "heading": "Ex: Make the first screen matter.",
+                    "textViolations": [],
+                    "width": 1920
+                },
+                {
+                    "chapter": "Ex: 07 / The result",
+                    "documentWidth": 1916,
+                    "heading": "Ex: One considered experience.",
+                    "textViolations": [],
+                    "width": 1920
+                }
+            ],
+            "referenceCheck": {
+                "heading": "Ex: Make the next decision feel specific and simple.",
+                "pressed": [
+                    "Ex: 05 / Conversion"
+                ]
+            },
+            "structureCheck": {
+                "heading": "Ex: The next step",
+                "selected": [
+                    "Ex: 11 / The next stepEx: Choose a gift, or a moment for yourself."
+                ]
+            },
+            "rangeCheck": {
+                "chapter": "Ex: 06 / The change",
+                "value": "59",
+                "valueText": "Ex: 59 percent redesigned view"
+            },
+            "notesExpanded": "true",
+            "keyboardChecks": [
+                {
+                    "chapter": "Ex: 01 / The opening",
+                    "documentWidth": 1916,
+                    "heading": "Ex: Made for the moment.",
+                    "textViolations": [],
+                    "width": 1920
+                },
+                {
+                    "chapter": "Ex: 07 / The result",
+                    "documentWidth": 1916,
+                    "heading": "Ex: One considered experience.",
+                    "textViolations": [],
+                    "width": 1920,
+                    "nextDisabled": true
+                }
+            ]
+        },
+        "mobile": {
+            "viewport": {
+                "width": 390,
+                "height": 844
+            },
+            "presentationDocumentWidth": 386,
+            "comparisonEnd": {
+                "chapter": 6,
+                "value": 100
+            },
+            "comparisonHome": {
+                "chapter": 6,
+                "value": 0
+            },
+            "toolkit": {
+                "brokenImages": [],
+                "documentWidth": 386,
+                "height": 844,
+                "optionCount": 28,
+                "renderer": "webgl",
+                "selected": "Blender",
+                "status": "3D3D scenes and visual production",
+                "width": 390
+            }
+        },
+        "presentationLink": "https://iristheme.rhee.life/third-portfolio/pres/",
+        "console": {
+            "applicationErrorsObserved": 0,
+            "extensionError": "pickerOverlay redeclaration from chrome-extension content script"
+        },
+        "boundaries": [
+            "Physical touchscreen swipes not exercised",
+            "OS reduced-motion toggle not exercised",
+            "Forced WebGL context loss not exercised",
+            "Localhost unavailable to the connected browser; interaction checks used native production deployment"
+        ],
+        "discoveredIssue": {
+            "asset": "Illustrator",
+            "cause": "Devicon plain mark used dark #330000 silhouette with transparent letters",
+            "correction": "Replaced with unmodified Devicon original mark with orange #ff9a00 foreground",
+            "claude": "No source change; subsequent desktop and mobile captures show the existing orange asterisk"
+        }
+    },
+    "initialRelease": {
+        "build": "63bab079-ee11-49d2-8a84-afb457c2d358",
+        "event": "push_event",
+        "completed": "2026-12-02T00:03:38.294Z",
+        "version": "91cd1959-b929-417e-a666-08c6eb6886da",
+        "deployment": "96532e4e-cbf7-42d4-a112-3c4b89240a49",
+        "activated": "2026-12-02T00:03:34.480515Z",
+        "trafficPercent": 100
+    },
+    "finalRelease": {
+        "source": "feb95e7c2e5a9b0c9d96a102a6d6fa1cd751c7be",
+        "tree": "8c6caf89b418932c67746ac904664b19c3deadb6",
+        "build": "a52fbb27-46e8-413f-b03b-74ed1ebb4f84",
+        "event": "push_event",
+        "branch": "main",
+        "created": "2026-12-02T00:17:31.107Z",
+        "completed": "2026-12-02T00:18:55.979Z",
+        "status": "success",
+        "version": "0e6bd63b-47e3-42ac-9112-73214578b68b",
+        "deployment": "4a4bf0f6-2df4-4d99-8623-2c0ea693a88f",
+        "activated": "2026-12-02T00:18:49.863834Z",
+        "trafficPercent": 100
+    },
+    "finalBrowser": {
+        "source": "feb95e7c2e5a9b0c9d96a102a6d6fa1cd751c7be",
+        "documentWidth": 1916,
+        "height": 863,
+        "images": [
+            {
+                "complete": true,
+                "naturalWidth": 16,
+                "src": "/images/third-portfolio/tools/claude.svg"
+            },
+            {
+                "complete": true,
+                "naturalWidth": 150,
+                "src": "/images/third-portfolio/tools/illustrator.svg"
+            }
+        ],
+        "optionCount": 28,
+        "renderer": "webgl",
+        "selected": "Claude",
+        "unloadedImages": [],
+        "width": 1920,
+        "visualFinding": "Corrected orange Illustrator Ai is visible on its dark background; Claude orange asterisk, Codex mark and Blender mark are visible.",
+        "screenshot": "tool-glass-presentation-final-desktop.jpg"
+    },
+    "screenshots": {
+        "desktopCover": "../images/development/tool-glass-presentation/pres-desktop.jpg",
+        "desktopStructure": "../images/development/tool-glass-presentation/pres-structure-desktop.jpg",
+        "mobileCover": "../images/development/tool-glass-presentation/pres-mobile.jpg",
+        "firstReleaseGlass": "../images/development/tool-glass-presentation/glass-first-release-desktop.jpg",
+        "firstReleaseMobileGlass": "../images/development/tool-glass-presentation/glass-first-release-mobile.jpg",
+        "finalGlass": "tool-glass-presentation-final-desktop.jpg"
+    },
+    "publicationNote": "This receipt and the final glass screenshot are outside the rendered journal and its copied image directory. Their publication preserves the frozen application and canonical journal content at the verified source."
+}

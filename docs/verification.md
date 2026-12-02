@@ -1,5 +1,46 @@
 # Verification
 
+## Tool logos and presentation wireframe — 2 December 2026
+
+**Status: final application and complete illustrated journal passed the local production gate and the native main-branch build; their Worker version was independently observed at 100% traffic.** The frozen source is [feb95e7c2e5a9b0c9d96a102a6d6fa1cd751c7be](https://github.com/hslcrb/iris-theme/commit/feb95e7c2e5a9b0c9d96a102a6d6fa1cd751c7be), tree `8c6caf89b418932c67746ac904664b19c3deadb6`. The release identities are recorded in [Deployment](deployment.md); the detailed implementation, reference choices and observed correction remain in [Part XX](portfolio-development-log.md#tool-glass-and-presentation-wireframe).
+
+### Final local checks and complete-reader audit
+
+| Check | Observed result |
+| --- | --- |
+| Journal tests | 5 passed |
+| Hero and stationary-dot tests | 17 passed |
+| Portfolio locale tests | 4 passed |
+| Existing presentation timeline and static-segment tests | 6 passed |
+| Total existing automated tests | 32 passed |
+| ESLint | 0 errors; 2 unchanged warnings in the existing review component |
+| TypeScript | Passed |
+| Production build | Passed; nineteen generated routes, including `/third-portfolio/pres/` |
+| Frozen export | 316 files, 27,045,022 bytes |
+| Complete canonical journal rendering | All 634,480 characters present in the exported reader |
+| Canonical Markdown | 582,467 UTF-8 bytes |
+| Journal image coverage | 64 occurrences, 61 unique images; all resolved in the export |
+| Earlier journal preservation | Previous 558,830-byte document restored exactly when only the new part and its contents entry were removed |
+| Canonical Markdown SHA-256 | `48a65fe4a782e30704369971267ffa4293755339612a9aa46326fef1b6e28613` |
+
+The six existing presentation/static-segment tests are regression coverage for the established presentation implementation. They are not described as automated tests of every new wireframe interaction. The production browser checks below supply the new deck's direct interaction evidence.
+
+### Initial production interaction review and the resulting correction
+
+The first application source `1f21d392cc5610d6e6d08266a0a33d8166d0ad79` was inspected after its own successful native build and active-version verification. At 1920 by 863 and 390 by 844, the inspected presentation had no horizontal overflow. All seven chapter destinations were opened, and their visible example text retained the `Ex:` prefix. Previous and next navigation were disabled at their respective ends. The reference control selected the Conversion state; the section-plan control selected the eleventh structural step and updated its linked preview. Presenter notes opened. Home and End navigation reached the expected chapters. While the comparison range held focus, ArrowRight changed its value from 58 to 59 without advancing the chapter; the endpoints 0 and 100 were reachable while remaining on chapter six. The mobile tool selector exposed twenty-eight options and selecting Blender updated the toolkit state.
+
+The first glass-wall review found that the original Illustrator mark was too dark against the glass. The final application replaces that asset with its full-color SVG. Claude required no asset change after a subsequent rendered inspection. The initial desktop and mobile captures and the detailed sequence are retained in the canonical journal. The initial results are not relabeled as new browser tests of the final asset correction.
+
+### Final native release and final browser evidence boundary
+
+Native `push_event` build `a52fbb27-46e8-413f-b03b-74ed1ebb4f84` identifies exact main source `feb95e7c2e5a9b0c9d96a102a6d6fa1cd751c7be`. It completed successfully at `2026-12-02T00:18:55.979Z` (09:18:55 Asia/Seoul). Next.js compiled in 6.4 seconds, TypeScript completed in 6.3 seconds, and nineteen routes were exported. The deploy output explicitly lists the corrected Illustrator SVG, the presentation route and the complete development reader. Seventy-one files were uploaded and 245 were already present. The log's version `0e6bd63b-47e3-42ac-9112-73214578b68b` matches the independently active deployment `4a4bf0f6-2df4-4d99-8623-2c0ea693a88f`, created at `2026-12-02T00:18:49.863834Z`, with 100% traffic.
+
+After that exact source was active, the portfolio was reloaded in connected Chrome. The final capture visibly shows the corrected orange Illustrator Ai on its dark background, together with the orange Claude asterisk and the distinct Codex and Blender marks. The measured viewport was 1920 by 863 with a 1916-pixel document, WebGL was active, all twenty-eight selector options were present, and every glass image had loaded with a nonzero natural size. The first post-reload inspection still showed the new Illustrator image loading; the subsequent inspection and capture confirmed it complete and visible. This is fresh evidence of the corrected asset on the final release, separate from the first candidate's interaction review. The [desktop capture](evidence/tool-glass-presentation-final-desktop.jpg) and [structured observation record](evidence/tool-glass-presentation-2026-12-02.json) retain those results. No physical-device, assistive-technology or exhaustive standards-conformance claim is made.
+
+![Final production toolkit with the corrected full-color Illustrator mark](evidence/tool-glass-presentation-final-desktop.jpg)
+
+These release receipts are outside the rendered canonical narrative. Their publication preserves the frozen application and illustrated journal and does not require another local content build. The existing all-path native trigger may still build their publication; the fixed source-to-build-to-version association above remains the verified application release.
+
 ## Final journal deployment — 2 December 2026
 
 **Status: the complete final account was verified active at 100% through a documentation-only main push.** Source `0ef47f87c11d21cee15f5ffb6e6afed3195dceb8` changed only the canonical journal and its two release receipts. Native build `a422c535-e132-41aa-b82a-7829e1a35945` records `push_event` and completed successfully at `2026-12-01T19:35:14.111Z`. Its exact logged version matches the version and deployment observed at the checkpoint in the [final journal release table](deployment.md).
