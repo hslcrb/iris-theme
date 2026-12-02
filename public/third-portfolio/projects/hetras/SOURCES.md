@@ -14,3 +14,11 @@ The nodes belong to the previously reviewed Figma file `01BomXur70DtiulVWCT0mE`.
 This selected four-image sequence illustrates specific decisions. It is not a claim that the live product page has only four sections. The already reviewed live final page has seven main sections and is available at [first.sangse.rhee.life/detail](https://first.sangse.rhee.life/detail). The [project book](https://first.sangse.rhee.life/project) retains the wider research and process.
 
 See [the original Figma and screen evidence](../../../../docs/portfolio-figma-research.md) for export method and provenance. Hetras branding and product images retain their original rights. The project is a redesign study and does not establish employment by, or a commission from, the brand.
+
+## 2 December 2026 — original usage wireframe and current destination
+
+`05-usage-wireframe.png` is an unmodified, 740 × 364 PNG returned by the official Figma screenshot tool for node `2464:388` in the same original file `01BomXur70DtiulVWCT0mE`. It was retrieved on 2 December 2026, Asia/Seoul, for the Hetras-only Korean presentation. Its three gray image cells and labels are the actual historical wireframe: dispense, spread and gently massage. They are shown as the planning stage and are not presented as finished product artwork. The corresponding final application image remains `03-application.webp`, node `3203:668`.
+
+The original eleven-row section plan was separately checked through the official Figma design context and screenshot for node `2445:2`. Its labels describe the historical plan, including evidence and purchasing questions; their appearance in the presentation does not verify current stock, reviews, shipping conditions or clinical efficacy.
+
+The current public Hetras destination is [first.sangse.rhee.life](https://first.sangse.rhee.life/). The source repository's current README records the 1 December promotion of the final detail page to the root, with `/detail` and `/detail.html` permanently redirected there. The old project-book and archive entrances also redirect to the root. The paragraph above records the earlier reviewed structure; new presentation links use the current root and its actual section fragments. Only this portfolio repository was modified.
