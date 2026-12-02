@@ -4,7 +4,6 @@
     min-width: 0;
     width: 100%;
     color: #f5f5f5;
-    border-top: 1px solid rgb(255 255 255 / 12%);
     padding-top: 28px;
 }
 
@@ -99,8 +98,7 @@
     transform: scale(1.16);
 }
 
-.activity-detail,
-.activity-source {
+.activity-detail {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -137,19 +135,17 @@
     border-radius: 2px;
 }
 
-.activity-source {
-    margin-top: 6px;
-    color: #8b8b8b;
-    font-size: 10px;
+.activity-status,
+.screen-reader-total {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
-.activity-source a {
-    flex-shrink: 0;
-    text-decoration: none;
-}
-
-.profile-link:hover,
-.activity-source a:hover {
+.profile-link:hover {
     color: #fff;
     text-decoration: underline;
     text-underline-offset: 4px;
