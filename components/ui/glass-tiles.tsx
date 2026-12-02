@@ -16,6 +16,7 @@ uniform vec2 uRes; uniform float uTime; uniform float uCols; uniform vec2 uMouse
 uniform vec3 uGlow; uniform vec3 uDeep; uniform vec3 uGround;
 uniform sampler2D uTilePalette; uniform float uTileCount; uniform float uTileOffset;
 uniform float uSlidingRows; uniform float uRowLength; uniform vec4 uRowOffsets;
+uniform vec2 uPaletteSize;
 
 // The light behind the glass: a few slow beams and soft pools, in screen units (y 0..1).
 float light(vec2 p){
@@ -52,9 +53,17 @@ void main(){
   vec3 deep = uDeep;
   vec3 ground = uGround;
   if (uTileCount > 0.0) {
-    float index = mod(id.y * uCols + id.x + uTileOffset, uTileCount);
-    if (uSlidingRows > 0.0) index = mod((3.0 - id.y) * uRowLength + mod(id.x, uRowLength), uTileCount);
-    glow = texture2D(uTilePalette, vec2((index + 0.5) / uTileCount, 0.5)).rgb;
+    vec2 palettePosition;
+    if (uSlidingRows > 0.0) {
+      // The texture uses the same top-to-bottom rows as the visible SVG tracks.
+      float paletteRow = uPaletteSize.y - 1.0 - id.y;
+      float paletteColumn = mod(id.x, uRowLength);
+      palettePosition = (vec2(paletteColumn, paletteRow) + 0.5) / uPaletteSize;
+    } else {
+      float index = mod(id.y * uCols + id.x + uTileOffset, uTileCount);
+      palettePosition = vec2((index + 0.5) / uTileCount, 0.5);
+    }
+    glow = texture2D(uTilePalette, palettePosition).rgb;
     deep = glow * 0.24;
     ground = glow * 0.022;
   }
@@ -97,7 +106,8 @@ export type GlassTile = { index: number; column: number; row: number };
 export type GlassSlidingRows = {
     /** Four top-to-bottom offsets, expressed in tile widths. */
     offsets: RefObject<number[]>;
-    itemsPerRow: number;
+    /** The same four, equally sized color rows used by the DOM tool tracks. */
+    paletteRows: readonly (readonly string[])[];
     advance: (seconds: number) => void;
     connect: (redraw: (() => void) | null) => void;
 };
@@ -226,7 +236,10 @@ export function GlassTiles({
             gl.uniform3f(U("uGlow"), ...rgb(palette.glow));
             gl.uniform3f(U("uDeep"), ...rgb(palette.deep));
             gl.uniform3f(U("uGround"), ...rgb(palette.ground));
-            const colors = tileColors?.length ? tileColors : [palette.glow];
+            const paletteRows = slidingRows?.paletteRows;
+            const colors = paletteRows ? paletteRows.flat() : tileColors?.length ? tileColors : [palette.glow];
+            const paletteWidth = paletteRows ? paletteRows[0].length : colors.length;
+            const paletteHeight = paletteRows ? paletteRows.length : 1;
             const pixels = new Uint8Array(colors.flatMap(color => rgb(color).map(channel => Math.round(channel * 255))));
             paletteTexture = gl.createTexture();
             if (!paletteTexture) return dispose();
@@ -237,12 +250,13 @@ export function GlassTiles({
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, colors.length, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, pixels);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, paletteWidth, paletteHeight, 0, gl.RGB, gl.UNSIGNED_BYTE, pixels);
             gl.uniform1i(U("uTilePalette"), 0);
-            gl.uniform1f(U("uTileCount"), tileColors?.length ?? 0);
+            gl.uniform2f(U("uPaletteSize"), paletteWidth, paletteHeight);
+            gl.uniform1f(U("uTileCount"), paletteRows ? colors.length : tileColors?.length ?? 0);
             gl.uniform1f(U("uTileOffset"), tileOffset);
             gl.uniform1f(U("uSlidingRows"), slidingRows ? 1 : 0);
-            gl.uniform1f(U("uRowLength"), slidingRows?.itemsPerRow ?? 0);
+            gl.uniform1f(U("uRowLength"), paletteRows ? paletteWidth : 0);
             delete el.dataset.fallback;
             el.dataset.renderer = "webgl";
         };

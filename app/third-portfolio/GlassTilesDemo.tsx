@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent } from "react";
-import { portfolioTools, portfolioToolColors } from "./tool-catalog";
+import { portfolioTools } from "./tool-catalog";
 import type { PortfolioLocale } from "./locale";
 import { GlassTiles, type GlassSlidingRows, type GlassTilesPalette } from "@/components/ui/glass-tiles";
 import "./glass-tiles-demo.css";
@@ -16,6 +16,7 @@ const palettes: Record<string, GlassTilesPalette> = {
 
 const rowLength = portfolioTools.length / 4;
 const toolRows = Array.from({ length: 4 }, (_, row) => portfolioTools.slice(row * rowLength, (row + 1) * rowLength));
+const toolRowColors = toolRows.map(tools => tools.map(tool => tool.color));
 const rowSpeeds = [22, -26, 20, -24];
 const initialOffsets = [0, 1.25, 3.5, 4.75];
 const wrap = (value: number) => ((value % rowLength) + rowLength) % rowLength;
@@ -57,7 +58,7 @@ export default function Demo({ variant = "violet", locale = "en" }: { variant?: 
 
     const slidingRows = useMemo<GlassSlidingRows>(() => ({
         offsets,
-        itemsPerRow: rowLength,
+        paletteRows: toolRowColors,
         advance,
         connect: frame => { redraw.current = frame; },
     }), [advance]);
@@ -194,7 +195,7 @@ export default function Demo({ variant = "violet", locale = "en" }: { variant?: 
     return (
         <section ref={section} id="glass-tiles" lang={locale} aria-labelledby="glass-tiles-title" className="glass-tiles-demo">
             <h2 id="glass-tiles-title" className="glass-tools-hidden">{locale === "ko" ? "도구" : "Tools"}</h2>
-            <GlassTiles palette={palettes[variant] ?? palettes.violet} className="glass-tools-wall" tileColors={portfolioToolColors} slidingRows={slidingRows}>
+            <GlassTiles palette={palettes[variant] ?? palettes.violet} className="glass-tools-wall" slidingRows={slidingRows}>
                 <div className="glass-rows">
                     {toolRows.map((tools, row) => (
                         <div
@@ -221,8 +222,8 @@ export default function Demo({ variant = "violet", locale = "en" }: { variant?: 
                                 style={{ transform: `translate3d(calc(var(--glass-tile-size) * ${-rowLength - initialOffsets[row]}), 0, 0)` }}
                                 aria-hidden="true"
                             >
-                                {Array.from({ length: 4 }, (_, copy) => tools.map(tool => (
-                                    <div key={`${copy}-${tool.id}`} className="glass-tool-tile gt__tile" data-copy={copy} style={{ "--gt-tile-glow": tool.color } as CSSProperties}>
+                                {Array.from({ length: 4 }, (_, copy) => tools.map((tool, column) => (
+                                    <div key={`${copy}-${tool.id}`} className="glass-tool-tile gt__tile" data-copy={copy} style={{ "--gt-tile-glow": toolRowColors[row][column] } as CSSProperties}>
                                         <span className="glass-tool" data-tool-id={tool.id}>
                                             <Image
                                                 className={`glass-tool-mark${tool.monochrome ? " glass-tool-monochrome" : ""}`}
