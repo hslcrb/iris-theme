@@ -254,7 +254,7 @@ export function CredentialCards({ locale }: { locale: PortfolioLocale }) {
                 whileHover={reduced ? {} : { y: -8, rotate: index % 2 ? 1 : -1 }}
                 transition={{ type: "spring", stiffness: 130, damping: 20 }}
             >
-                <div className={styles["credential-top"]}><span className={styles["credential-symbol"]} aria-hidden="true">{index === 0 ? "↗" : ["", "P", "X", "H"][index]}</span><time dateTime={item.date.replace(".", "-")}>{item.date}</time></div>
+                <div className={styles["credential-top"]}><time dateTime={item.date.replace(".", "-")}>{item.date}</time></div>
                 <h3>{textFor(item.name, locale)}</h3>
                 <p>{textFor(item.detail, locale)}</p>
                 <div className={styles["credential-bottom"]}>

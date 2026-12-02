@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
 import AiNativeHero from "./AiNativeHero";
@@ -33,7 +32,6 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
             <div className={styles.portfolio} lang={locale}>
                 <a href="#about" className={styles["skip-link"]}>{l("Skip to introduction", "자기소개로 바로 가기")}</a>
                 <header className={styles["site-header"]}>
-                    <Link href="/" className={styles.wordmark} data-deep-mode-trigger="logo" aria-label={l("IRIS home", "IRIS 홈")}>iris</Link>
                     <nav aria-label={l("Portfolio navigation", "포트폴리오 메뉴")}>
                         <a href="#about">{l("Introduction", "소개")}</a>
                         <a href="#projects">{l("Projects", "프로젝트")}</a>

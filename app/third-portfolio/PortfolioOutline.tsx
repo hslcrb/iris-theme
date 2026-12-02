@@ -7,6 +7,7 @@ import { portfolioTools } from "./tool-catalog";
 import PresentationGateway from "./PresentationGateway";
 import GitHubProjects from "./GitHubProjects";
 import GitHubActivity from "./GitHubActivity";
+import TypedLabel from "./TypedLabel";
 import type { PortfolioLocale } from "./locale";
 import styles from "./PortfolioOutline.module.css";
 
@@ -37,7 +38,7 @@ export function IntroductionOutline({ locale, children }: Props) {
         <Section id="about" title={t("Introduction", "자기소개")}>
             <div className={styles.introGrid}>
                 <div>
-                    <p className={styles.kicker}>2026 {t("Recruitment portfolio", "채용연계 포트폴리오")}</p>
+                    <p className={styles["intro-label"]}><TypedLabel text={`2026 ${t("Recruitment portfolio", "채용연계 포트폴리오")}`} /></p>
                     <h3 className={styles.name}>{localize(profile.name, locale)}</h3>
                     <p className={styles.lead}>{localize(profile.intro, locale)}</p>
                     <p className={styles.description}>{localize(profile.statement, locale)}</p>
@@ -97,7 +98,6 @@ export function CredentialsOutline({ locale, children }: Props) {
                     </li>
                 ))}
             </ul>
-            <a href="https://github.com/hslcrb/my_FormsandResumes/blob/main/Certificating/cert.md" className={styles.textLink}>{t("View certificate record", "자격증 원문 보기")} <span aria-hidden="true">↗</span></a>
             {children && <OutlineSlot>{children}</OutlineSlot>}
         </Section>
     );
@@ -113,8 +113,7 @@ export function SkillsOutline({ locale, children }: Props) {
                     <ExpandableSkillTags title={t("My toolkit", "사용하는 도구")} skills={tools} initialCount={tools.length} />
                 </div>
                 <div className={styles.aiPractice}>
-                    <p className={styles.kicker}>{t("AI workflow", "인공지능 활용 방식")}</p>
-                    <h3>{t("From brief to working product", "요구사항에서 작동하는 결과물까지")}</h3>
+                    <h3 className={styles["practice-label"]}>{t("AI workflow", "인공지능 활용 방식")}</h3>
                     <p>{localize(capabilityGroups.find((group) => group.id === "ai-and-review")!.description, locale)}</p>
                     <p>{localize(capabilityGroups.find((group) => group.id === "documentation")!.description, locale)}</p>
                 </div>
@@ -131,7 +130,6 @@ export function PortraitOutline({ locale, children }: Props) {
             <div className={styles.portraitGrid}>
                 <figure className={styles.portrait}>
                     <Image src="/images/third-portfolio/hose-rhee-portrait.png" alt={t("Portrait of Hose Rhee", "이호세의 프로필 사진")} width={413} height={531} unoptimized className={styles.portraitImage} />
-                    <figcaption><a href="https://github.com/hslcrb/my_FormsandResumes/blob/main/2026-1_KakaoTalk_20260522_171942204%20(1).png" className={styles.sourceLink}>{t("Original image", "원본 이미지")} ↗</a></figcaption>
                 </figure>
                 <div>
                     <h3 className={styles.name}>{localize(profile.name, locale)}</h3>
@@ -151,7 +149,6 @@ export function PortraitOutline({ locale, children }: Props) {
                             </li>
                         ))}
                     </ul>
-                    <a className={styles.textLink} href="/development/">{t("Development journal", "개발기")} ↗</a>
                 </div>
             </div>
             <GitHubActivity locale={locale} />
