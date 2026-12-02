@@ -1,5 +1,49 @@
 # Deployment
 
+## Monochrome identity, GitHub projects and contained presentations — 2 December 2026
+
+**Status: the final reviewed application and complete illustrated journal are deployed from an observed automatic main push. The native build's exact Worker version is independently active at 100% traffic.** This release adds the supplied monochrome identity marks, a collection of twenty-four actual repositories, the real contribution calendar and contained Hetras/Sejong slides. Sejong's canonical address is now nested under the Third Portfolio. [Part XXIII](portfolio-development-log.md#monochrome-github-and-contained-presentations) preserves the implementation, failed native initialization, successful recovery and browser observations.
+
+| Release identity | Observed value |
+| --- | --- |
+| Korean portfolio | https://iristheme.rhee.life/third-portfolio/ko/ |
+| Repository collection | https://iristheme.rhee.life/third-portfolio/ko/#projects |
+| Hetras presentation | https://iristheme.rhee.life/third-portfolio/pres/ |
+| Canonical Sejong presentation | https://iristheme.rhee.life/third-portfolio/pres-2/ |
+| Complete reader | https://iristheme.rhee.life/development/#monochrome-github-and-contained-presentations |
+| Frozen application and journal source | [58bc419fa2bb5cc712bafcfdb3b4b2bb4bae26da](https://github.com/hslcrb/iris-theme/commit/58bc419fa2bb5cc712bafcfdb3b4b2bb4bae26da) |
+| Source tree | `2fc2c8981455bcea1bc945f4ff6f5214df57f18d` |
+| Automatic native build | `fe1d0497-c25b-4121-b9a2-535d58f94ca2` |
+| Build event | `push_event`, branch `main` |
+| Build created | `2026-12-02T02:50:26.783Z` / 2 December 2026, 11:50:26 Asia/Seoul |
+| Build completed | `success`, `2026-12-02T02:52:27.923Z` / 11:52:27 Asia/Seoul |
+| Logged and independently active Worker version | `aea22960-2e06-498e-8f96-fa2e32391e2f` |
+| Deployment | `cabf7d00-5c9e-4821-936d-95f6a0f2c0e5` |
+| Activated | `2026-12-02T02:52:21.656882Z` / 2 December 2026, 11:52:21 Asia/Seoul |
+| Traffic | 100% on the stated version |
+
+The final native log records successful compilation in 9.9 seconds, TypeScript completion in 8.5 seconds and all twenty-one generated routes. Its upload list explicitly includes the complete development reader and five new browser captures. Eighty-one files were uploaded and 300 were already present. This build appeared automatically after the PR 13 merge without an API start or retry, establishing automatic delivery separately from the earlier recovery below.
+
+### Reviewed, focused source publication
+
+| Pull request and scope | Reviewed head | Recorded review | Merge to main |
+| --- | --- | --- | --- |
+| [11 — identity and real activity foundation](https://github.com/hslcrb/iris-theme/pull/11) | `37ea2097d3a7f6f26cb1c500ea91931cedb947e4` | [6143712637](https://github.com/hslcrb/iris-theme/pull/11#pullrequestreview-6143712637), [6143726598](https://github.com/hslcrb/iris-theme/pull/11#pullrequestreview-6143726598) | `88c7dd3532322d8586b840a9e6bb856f840aed18` |
+| [12 — integrated main and contained decks](https://github.com/hslcrb/iris-theme/pull/12) | `b2081f90d712192699969a29203d5c5cdb6e14d2` | [6143796977](https://github.com/hslcrb/iris-theme/pull/12#pullrequestreview-6143796977) | `8e4a2f8e2b6937b8a6ed0b25abcb8b5a4bef6716` |
+| [13 — focused corrections and illustrated account](https://github.com/hslcrb/iris-theme/pull/13) | `0b85773c9d76d9fbea7d760c578ad26a67748307` | [6143960187](https://github.com/hslcrb/iris-theme/pull/13#pullrequestreview-6143960187) | `58bc419fa2bb5cc712bafcfdb3b4b2bb4bae26da` |
+
+These are assisted `COMMENTED` reviews on the exact heads shown, not approvals attributed to another GitHub identity. PR 12 preserves separate main integration, presentation and journal commits `df998f617ce12bffad4517c0ec229c8a7f5548ca`, `f4faf58ff2e2590802a525fa6c1b6de9f3cfd339` and `b2081f90d712192699969a29203d5c5cdb6e14d2`. PR 13 separates the six one-line application corrections in `e6b89e006405350b022ce8619b6c1ac70d8b881a` from the complete illustrated journal in `0b85773c9d76d9fbea7d760c578ad26a67748307`.
+
+### Native recovery before the automatic final release
+
+The PR 12 merge initially had no observable automatic build, while several Builds API reads returned HTTP 500/code `12001`. The active version still belonged to the preceding `8c5e71ec05d7abab4983261616cec8e9b78a3759` source. The original trigger remained present. One authorized request started that same configured native pipeline at exact source `8e4a2f8e2b6937b8a6ed0b25abcb8b5a4bef6716`; it did not upload local assets or change configuration.
+
+That first job, `c877a5f3-dcdb-4dd4-a4bf-8d8708c0acd7`, recorded event `manual`. It entered initialization at `2026-12-02T02:31:42.126Z` and terminated with an internal error at `2026-12-02T02:32:40.566Z`, with `running_on: null`. The account had not reached its build-minute limit. A single bounded native retry, `583cf367-86bb-48b1-ad8c-0643fb5b8802`, succeeded at `2026-12-02T02:35:26.077Z`. Its log's version `f38e74af-a985-4b72-bc27-fa52a43f9d9d` matched active deployment `f69cea08-4b24-440a-9abe-4fc07ee954d4` at 100%. This earlier application activation used event `retry`; it is not relabelled as a successful webhook event. The later final-source `push_event` above independently establishes automatic delivery.
+
+The existing `iris-theme` Worker still uses trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc`, repository `hslcrb/iris-theme`, branch `main`, all paths `*` and no exclusions. A recovered configuration read confirmed `auto_build_enabled: true` and `previews_enabled: false`. Commands remain `npm ci && npm run build` and `npx --yes cf@1.0.0-rc.6 deploy ./out`. No GitHub Actions, manual asset upload, token replacement or Worker/domain configuration change was used.
+
+The final canonical journal is 662,601 UTF-8 bytes, SHA-256 `aedba3eb085d24f3185f2d633982f13b45f8e8096550433282397a0d2f72320e`. Its complete 721,321-character rendering and all seventy-eight image occurrences, representing seventy-five unique files, are present in the local export. The frozen output contains 381 files totalling 31,368,439 bytes. [Verification](verification.md) distinguishes the main PR 12 interaction review from the focused final-source checks. These non-rendered receipts preserve the fixed source checkpoint and do not require another local content build; their own merge still passes through the all-path native trigger.
+
 ## Paired presentations from the current manuscript — 2 December 2026
 
 **Status: both Korean presentations, the real-content main page and the complete illustrated journal are deployed from reviewed pull-request merges to main. The final native build's exact Worker version was independently verified at 100% traffic.** The presentation content now follows the current root [`script.md`](https://github.com/hslcrb/hifive-himedia-sangse/blob/main/script.md), with ten Hetras chapters followed by nine Sejong chapters. The Hetras ending opens the complete Sejong deck at the literal `/pres-2/` address in the same tab. [Part XXII](portfolio-development-log.md#current-script-and-connected-presentations) records the source correction, original design evidence, implementation, review findings and production observations.
