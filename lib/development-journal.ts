@@ -33,7 +33,7 @@ export function journalDestination(href: string, image = false) {
 type JournalTask = { id: string; title: string; time: string | null };
 type JournalTaskGroup = { date: string | null; tasks: JournalTask[] };
 
-const taskDatePattern = /^(\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4})(?:, ([^—]+?))? — (.+)$/;
+const taskDatePattern = /^(\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4})(?:, (.+?))?(?: [-—] |: )(.+)$/;
 
 function groupJournalTasks(headings: JournalHeading[]) {
     const groups = new Map<string | null, JournalTaskGroup>();
