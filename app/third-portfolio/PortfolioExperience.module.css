@@ -145,9 +145,11 @@
 }
 
 .site-header nav a {
+    flex-shrink: 0;
     padding-block: 8px;
     color: #c7c7cd;
     transition: color 180ms;
+    white-space: nowrap;
 }
 
 .site-header nav a:hover {
@@ -1452,6 +1454,10 @@
         padding-inline: 32px;
     }
 
+    .site-header nav {
+        gap: 14px;
+    }
+
     .section-heading,
     .case-heading {
         gap: 40px;
@@ -1515,9 +1521,16 @@
         grid-row: 2;
         min-width: 0;
         flex-wrap: nowrap;
-        justify-content: space-between;
+        justify-content: flex-start;
         gap: 0 14px;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: none;
         font-size: 12px;
+    }
+
+    .site-header nav::-webkit-scrollbar {
+        display: none;
     }
 
     .site-header nav a:last-child {

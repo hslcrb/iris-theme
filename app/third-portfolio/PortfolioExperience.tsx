@@ -38,6 +38,7 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
                     <nav aria-label={l("Portfolio navigation", "포트폴리오 메뉴")}>
                         <a href="#about">{l("Introduction", "소개")}</a>
                         <a href="#projects">{l("Projects", "프로젝트")}</a>
+                        <a href="#presentation">{l("Presentation", "발표")}</a>
                         <a href="#credentials">{l("Qualifications", "자격증")}</a>
                         <a href="#skills">{l("Programs", "프로그램")}</a>
                         <a href="/development/">{l("Journal", "개발기")}</a>
