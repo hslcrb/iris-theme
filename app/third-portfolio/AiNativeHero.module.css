@@ -9,7 +9,7 @@
 
 .hero ::selection {
     background: rgb(211 211 211 / 30%);
-    color: inherit;
+    color: currentColor;
 }
 
 .stage {

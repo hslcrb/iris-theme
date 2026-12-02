@@ -166,7 +166,7 @@ export default function GitHubProjects({ locale = "ko" }: { locale?: PortfolioLo
             <div className={styles["gallery-toolbar"]}>
                 <label className={styles["project-picker"]} htmlFor={pickerId}>
                     <span>{t("Choose a project", "프로젝트 선택")}</span>
-                    <select id={pickerId} value={selected} onChange={event => choose(Number(event.target.value))}>
+                    <select id={pickerId} aria-label={t("Select project", "프로젝트 선택")} value={selected} onChange={event => choose(Number(event.target.value))}>
                         {githubProjects.map((project, index) => <option key={project.id} value={index}>{project.name}</option>)}
                     </select>
                 </label>
