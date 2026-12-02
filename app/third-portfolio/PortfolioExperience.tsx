@@ -1,6 +1,7 @@
 "use client";
 
 import { MotionConfig } from "framer-motion";
+import Link from "next/link";
 import { useEffect } from "react";
 import AiNativeHero from "./AiNativeHero";
 import GlassTilesDemo from "./GlassTilesDemo";
@@ -39,7 +40,7 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
                         <a href="#credentials">{l("Qualifications", "자격증")}</a>
                         <a href="#skills">{l("Programs", "프로그램")}</a>
                         <a href="#portrait">{l("Profile", "프로필")}</a>
-                        <a href="/development/">{l("Journal", "개발기")}</a>
+                        <Link href="/development/" prefetch={false}>{l("Journal", "개발기")}</Link>
                     </nav>
                     <div className={styles["language-switch"]} role="group" aria-label={l("Language", "언어")}><LanguageLinks locale={locale} /></div>
                 </header>
