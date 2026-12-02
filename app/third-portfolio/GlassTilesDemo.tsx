@@ -4,6 +4,8 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { portfolioTools, portfolioToolColors } from "./tool-catalog";
+import { localizeToolDetails } from "./tool-localization";
+import type { PortfolioLocale } from "./locale";
 import {
     GlassTiles,
     type GlassTilesPalette,
@@ -16,11 +18,13 @@ const P: Record<string, GlassTilesPalette> = {
     ember: { glow: "#ff8a3d", deep: "#6b2410", ground: "#0c0503" },
 };
 
-export default function Demo({ variant = "violet" }: { variant?: string }) {
+export default function Demo({ variant = "violet", locale = "en" }: { variant?: string; locale?: PortfolioLocale }) {
     const section = useRef<HTMLElement>(null);
     const pathname = usePathname();
     const [toolOffset, setToolOffset] = useState(0);
     const selectedTool = portfolioTools[toolOffset];
+    const selectedDetails = localizeToolDetails(selectedTool, locale);
+    const t = (en: string, ko: string) => locale === "en" ? en : ko;
     // Keep the first selected marks above the caption on desktop and mobile.
     const paletteOffset = (toolOffset + portfolioTools.length - 16) % portfolioTools.length;
 
@@ -56,8 +60,7 @@ export default function Demo({ variant = "violet" }: { variant?: string }) {
             const schedule = () => {
                 if (active && !raf) raf = requestAnimationFrame(align);
             };
-            // The review measures its scroll track after hydration; observe the whole
-            // preceding composition so every earlier section's height is accounted for.
+            // Observe the complete preceding portfolio so layout changes are accounted for.
             const observer = new ResizeObserver(schedule);
             observer.observe(preceding);
             window.addEventListener("wheel", stop, { passive: true, capture: true });
@@ -82,7 +85,7 @@ export default function Demo({ variant = "violet" }: { variant?: string }) {
         <section
             ref={section}
             id="glass-tiles"
-            lang="en"
+            lang={locale}
             aria-labelledby="glass-tiles-title"
             className="glass-tiles-demo"
         >
@@ -110,11 +113,11 @@ export default function Demo({ variant = "violet" }: { variant?: string }) {
             >
                 <div className="glass-tools-caption">
                     <div className="glass-tools-heading">
-                        <p className="glass-tools-eyebrow">My toolkit</p>
-                        <h2 id="glass-tiles-title">The tools behind the work.</h2>
+                        <p className="glass-tools-eyebrow">{t("My toolkit", "사용하는 도구")}</p>
+                        <h2 id="glass-tiles-title">{t("The tools behind the work.", "작업을 만드는 도구들.")}</h2>
                     </div>
                     <div className="glass-tool-picker">
-                        <label htmlFor="glass-tool-select">Explore all {portfolioTools.length} tools</label>
+                        <label htmlFor="glass-tool-select">{t(`Explore all ${portfolioTools.length} tools`, `${portfolioTools.length}가지 도구 둘러보기`)}</label>
                         <select
                             id="glass-tool-select"
                             value={toolOffset}
@@ -125,8 +128,8 @@ export default function Demo({ variant = "violet" }: { variant?: string }) {
                             ))}
                         </select>
                         <p className="glass-tool-detail" role="status">
-                            <span>{selectedTool.category}</span>
-                            {selectedTool.detail}
+                            <span>{selectedDetails.category}</span>
+                            {selectedDetails.detail}
                         </p>
                     </div>
                 </div>

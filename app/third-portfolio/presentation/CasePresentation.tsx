@@ -244,7 +244,7 @@ export function CasePresentation({ data }: { data: PresentationData }) {
     }
     return (
         <MotionConfig reducedMotion="user"><LayoutGroup id={`case-${data.id}`}>
-            <main ref={main} className={styles.presentation} lang="ko" tabIndex={0} onKeyDown={keys} aria-label={`${data.name} 프로젝트 발표`}>
+            <main ref={main} className={styles.presentation} lang="ko" tabIndex={-1} onKeyDown={keys} aria-label={`${data.name} 프로젝트 발표`}>
                 <h1 className={styles["sr-only"]}>{data.name} 리디자인 발표</h1>
                 <header className={styles.header}>
                     <Link href="/third-portfolio/ko/" className={styles["back-link"]}><ArrowLeft size={16} aria-hidden="true" />포트폴리오</Link>

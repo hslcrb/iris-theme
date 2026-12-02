@@ -212,7 +212,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
             live: "https://renewsejongpac.rhee.life/",
             source: "https://github.com/hslcrb/resejongnewpac-himedia",
             figma: "https://www.figma.com/board/zfSYLSrl68L2yzff3rveZG/?node-id=0-1",
-            presentation: "/portfolio-shows/transcript/#sejong-why",
+            presentation: "/pres-2/",
         },
     },
     {
@@ -262,10 +262,10 @@ export const featuredProjects: readonly FeaturedProject[] = [
             },
         ],
         links: {
-            live: "https://first.sangse.rhee.life/detail",
+            live: "https://first.sangse.rhee.life/",
             source: "https://github.com/hslcrb/hifive-himedia-sangse",
             figma: "https://www.figma.com/design/01BomXur70DtiulVWCT0mE/?node-id=3203-594",
-            presentation: "https://first.sangse.rhee.life/presentation",
+            presentation: "/third-portfolio/pres/",
             projectBook: "https://first.sangse.rhee.life/project",
         },
     },

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
 import AiNativeHero from "./AiNativeHero";
-import ReviewDriftDemo from "./ReviewDriftDemo";
 import GlassTilesDemo from "./GlassTilesDemo";
 import {
     CredentialsOutline,
@@ -14,10 +13,10 @@ import {
     ProjectsOutline,
     SkillsOutline,
 } from "./PortfolioOutline";
-import { OriginalDemoShelf } from "./OriginalDemoGallery";
 import PortfolioOutlineArrival from "./PortfolioOutlineArrival";
 import { LanguageLinks } from "./locale-links";
 import type { PortfolioLocale } from "./locale";
+import "@/components/twentyfirst/generated/styles.css";
 import styles from "./PortfolioExperience.module.css";
 
 export default function PortfolioExperience({ locale }: { locale: PortfolioLocale }) {
@@ -50,27 +49,16 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
                 <main>
                     <div id="portfolio-before-glass">
                         <AiNativeHero locale={locale} />
-                        <IntroductionOutline locale={locale}>
-                            <OriginalDemoShelf locale={locale} ids={["lavikatiyar-freelancer-profile-card", "isaiahbjork-profile-hover-card"]} />
-                        </IntroductionOutline>
-                        <ProjectsOutline locale={locale}>
-                            <OriginalDemoShelf locale={locale} ids={["maudbenaddi-notched-project-card", "unlumen-github-graph", "jatin-yadav05-project-showcase"]} />
-                        </ProjectsOutline>
-                        <PresentationOutline locale={locale} />
-                        <CredentialsOutline locale={locale}>
-                            <OriginalDemoShelf locale={locale} ids={["arunachalam-profile-card-testimonial-carousel"]} />
-                        </CredentialsOutline>
-                        <SkillsOutline locale={locale}>
-                            <OriginalDemoShelf locale={locale} ids={["ravikatiyar162-expandable-skill-tags", "jatin-yadav05-skills-showcase", "olovajs-orbiting-skills", "xubohuah-flow-button", "dillionverma-interactive-hover-button", "dev-yadhakim-animated-state-icons"]} />
-                        </SkillsOutline>
-                        <PortraitOutline locale={locale}>
-                            <OriginalDemoShelf locale={locale} ids={["skyleen77-flip-card"]} />
-                        </PortraitOutline>
-                        <div id="work" lang="en">
-                            <ReviewDriftDemo />
+                        <IntroductionOutline locale={locale} />
+                        <div id="work">
+                            <ProjectsOutline locale={locale} />
                         </div>
+                        <PresentationOutline locale={locale} />
+                        <CredentialsOutline locale={locale} />
+                        <SkillsOutline locale={locale} />
+                        <PortraitOutline locale={locale} />
                     </div>
-                    <GlassTilesDemo />
+                    <GlassTilesDemo locale={locale} />
                 </main>
             </div>
         </MotionConfig>
