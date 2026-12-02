@@ -21,14 +21,13 @@ import styles from "./PresentationGateway.module.css";
 const presentations = [
     {
         id: "hetras",
-        number: "01",
         href: "/third-portfolio/pres/",
         name: { en: "Hetras", ko: "헤트라스" },
         type: { en: "Product detail design", ko: "제품 상세페이지 디자인" },
-        title: { en: "Give a scent\na reading order.", ko: "향을 고르는\n순서를 설계하다." },
+        title: { en: "Hand cream\ndetail page", ko: "핸드크림\n상세페이지 리디자인" },
         description: {
             en: "Product, fragrance and use. Follow the decisions that connect a hand cream to the person choosing it.",
-            ko: "제품에서 향으로, 향에서 사용으로. 핸드크림을 고르는 사람의 질문을 따라 상세페이지를 풀어갑니다.",
+            ko: "제품·향·사용법·구성을 어떤 순서로 보여줄지 정하고 상세페이지로 구현한 과정",
         },
         topics: [
             { en: "Product analysis", ko: "제품 분석" },
@@ -44,14 +43,13 @@ const presentations = [
     },
     {
         id: "sejong",
-        number: "02",
-        href: "/pres-2/",
+        href: "/third-portfolio/pres-2/",
         name: { en: "Sejong Center", ko: "세종문화회관" },
         type: { en: "Website renewal", ko: "웹사이트 리뉴얼" },
-        title: { en: "From discovery\nto the visit.", ko: "공연을 찾는\n순간부터 방문까지." },
+        title: { en: "Sejong Center\nwebsite renewal", ko: "세종문화회관\n웹사이트 리뉴얼" },
         description: {
             en: "Follow the visitor’s journey through information architecture, wireframes and the renewed website.",
-            ko: "관람객의 여정을 정보구조와 와이어프레임, 실제 웹사이트로 이어갑니다. 화면을 만든 이유를 함께 살펴봅니다.",
+            ko: "관람·예매·대관의 이용 흐름을 나누고 정보구조와 와이어프레임을 웹사이트로 구현한 과정",
         },
         topics: [
             { en: "Visitor journeys", ko: "관람 동선" },
@@ -94,8 +92,8 @@ export default function PresentationGateway({ locale }: { locale: PortfolioLocal
     return (
         <div className={styles.gateway} data-presentation-gateway="true">
             <div className={styles["gateway-intro"]}>
-                <h3>{t("From a product\nto a cultural space.", "제품에서,\n문화공간으로.")}</h3>
-                <p>{t("Two projects, told through the decisions behind the screens. Choose where to begin.", "두 프로젝트의 화면 뒤에 있는 선택을 이야기합니다. 시작할 발표를 골라보세요.")}</p>
+                <h3>{t("Design process\nand implementation", "기획부터\n디자인과 구현까지")}</h3>
+                <p>{t("Explore the actual designs, diagrams and decisions from each project", "실제 디자인과 도식으로 살펴보는 두 프로젝트의 제작 과정")}</p>
             </div>
 
             <div className={styles["project-choices"]} role="group" aria-label={t("Choose a presentation", "발표 프로젝트 선택")}>
@@ -120,7 +118,6 @@ export default function PresentationGateway({ locale }: { locale: PortfolioLocal
                                 aria-hidden="true"
                             />
                         )}
-                        <span className={styles["choice-number"]} aria-hidden="true">{item.number}</span>
                         <span className={styles["choice-name"]}>{item.name[locale]}</span>
                         <ArrowUpRight size={17} aria-hidden="true" />
                     </button>
@@ -159,7 +156,6 @@ export default function PresentationGateway({ locale }: { locale: PortfolioLocal
                                     className={styles["preview-image"]}
                                 />
                             </motion.div>
-                            <span className={styles["artwork-index"]} aria-hidden="true">{project.number} / 02</span>
                         </div>
 
                         <div className={styles["preview-copy"]}>
@@ -180,7 +176,7 @@ export default function PresentationGateway({ locale }: { locale: PortfolioLocal
 
             <p className={styles["sequence-note"]}>
                 <span className={styles["sequence-line"]} aria-hidden="true" />
-                {t("Hetras continues into Sejong Center. Both presentations open in this tab.", "헤트라스 발표 끝에서 세종문화회관으로 이어집니다. 발표는 현재 탭에서 열립니다.")}
+                {t("Continue from Hetras to Sejong Center in this tab", "헤트라스 마지막 장에서 세종문화회관 발표로 이동")}
             </p>
             <p className={styles["screen-reader-status"]} role="status" aria-live="polite">
                 {t(`${project.name.en} presentation selected`, `${project.name.ko} 발표 선택됨`)}

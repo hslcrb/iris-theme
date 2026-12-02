@@ -13,7 +13,7 @@ const asset = (name: string) => `/images/third-portfolio/tools/${name}.svg`;
 
 export const portfolioTools: readonly PortfolioTool[] = [
     { id: "claude", name: "Claude", category: "AI", detail: "Reasoning and creative collaboration", logo: asset("claude"), color: "#D97757" },
-    { id: "codex", name: "Codex", category: "AI", detail: "Agentic coding and implementation", logo: asset("codex"), color: "#7A9DFF" },
+    { id: "codex", name: "Codex", category: "AI", detail: "Agentic coding and implementation", logo: "/third-portfolio/profile/codex-white.svg", color: "#E8ECEF", monochrome: true },
     { id: "blender", name: "Blender", category: "3D", detail: "3D scenes and visual production", logo: asset("blender"), color: "#EA7600" },
     { id: "figma", name: "Figma", category: "Design", detail: "Interface design and prototypes", logo: "/images/third-portfolio/figma.svg", color: "#A259FF" },
     { id: "figjam", name: "FigJam", category: "Design", detail: "Journeys, planning and wireframes", logo: asset("figjam"), color: "#9747FF" },

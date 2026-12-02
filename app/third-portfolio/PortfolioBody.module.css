@@ -29,8 +29,8 @@
     outline-offset: 6px;
 }
 .body ::selection {
-    color: #090a0c;
-    background: var(--accent);
+    color: inherit;
+    background: rgb(211 211 211 / 30%);
 }
 .section {
     max-width: 1660px;

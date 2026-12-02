@@ -63,22 +63,22 @@ export const hetrasPresentation: PresentationData = {
         {
             id: "purchase-questions",
             label: "구매자의 질문",
-            title: "향을 맡을 수 없어도,\n고를 수 있도록.",
-            body: "어떤 향일까. 어떻게 발릴까. 무엇을 받게 될까. 온라인 구매자가 마주하는 세 가지 질문에서 시작했습니다.",
+            title: "헤트라스\n퍼퓸 핸드크림",
+            body: "온라인에서 확인하기 어려운 향, 사용감, 선물 구성을 중심으로 상세페이지를 재구성했습니다.",
             notes: "저는 헤트라스 퍼퓸 핸드크림 상세페이지를 리디자인하였습니다. 먼저 이 제품을 누가, 어떠한 상황에서 구매하는지 이해하는 데서 시작했습니다. 퍼퓸 핸드크림의 핵심은 촉감과 향이지만, 온라인에서는 직접 경험할 수 없습니다. 작고 간단하게 건넬 수 있는 선물로도 구매됩니다. 브랜드 이름만으로 구매를 이끌기 어렵다고 판단해, 자사 온라인 쇼핑몰과 플랫폼 판매처를 비교했습니다. 확인한 사실을 근거로 쓰고 제가 제안한 디자인은 구분했습니다.",
             kind: "cover",
             images: [product],
             facts: [
-                { label: "첫 번째 고민", value: "어떤 향일까" },
-                { label: "두 번째 고민", value: "어떻게 발릴까" },
-                { label: "마지막 고민", value: "무엇을 받게 될까" },
+                { label: "향", value: "어떤 향일까" },
+                { label: "사용감", value: "어떻게 발릴까" },
+                { label: "구성", value: "무엇을 받게 될까" },
             ],
         },
         {
             id: "information-order",
             label: "정보의 순서",
-            title: "보기 좋은 순서에서,\n고르기 좋은 순서로.",
-            body: "기존 상세는 제품보다 매장, 순위, 포장 공지가 먼저 나왔습니다. 새 첫 화면에는 무화과 향 하나와 제품을 크게 배치했습니다.",
+            title: "제품과 대표 향을\n첫 화면으로",
+            body: "매장·순위·포장 공지보다 제품을 먼저 배치하고, 무화과 향 하나를 대표로 보여줬습니다.",
             notes: "원래 상세페이지는 제품보다 매장, 순위, 포장 공지가 먼저 나왔습니다. 저는 보기 좋은 순서보다 고르기 좋은 순서로 바꿨습니다. 이 첫 화면은 후킹입니다. 향 열두 개를 다 나열하지 않고, 무화과 향 하나를 대표로 크게 보여줬습니다. 비교선을 움직이며 기존 도입부와 새 첫 화면에서 무엇을 먼저 만나게 되는지 보여드립니다.",
             kind: "compare",
             images: [
@@ -101,10 +101,10 @@ export const hetrasPresentation: PresentationData = {
         {
             id: "reference-criteria",
             label: "레퍼런스의 기준",
-            title: "브랜드마다,\n가져올 기준 하나씩.",
-            body: "탬버린즈·록시땅·딥퍼랑스 등 다섯 브랜드를 비교했습니다. 향마다 같은 형식으로 보여 주는 방식을 향 도감에 적용했습니다.",
+            title: "다섯 브랜드의\n상세페이지 분석",
+            body: "탬버린즈·록시땅·딥퍼랑스 등 다섯 브랜드를 비교해 향마다 같은 형식으로 읽는 방식을 적용했습니다.",
             notes: "레퍼런스는 탬버린즈, 록시땅, 딥퍼랑스 같은 다섯 브랜드를 보고 브랜드마다 가져올 기준을 하나씩 정했습니다. 화면은 실제 딥퍼랑스 해부표입니다. 향 목록에서 개별 향 설명으로 이어지는 순서와, 향마다 같은 형식으로 읽게 하는 방식을 살폈습니다. 헤트라스에서는 향 계열을 먼저 나누고 첫 향, 중간 향, 잔향이라는 같은 순서로 비교하게 했습니다.",
-            kind: "focus",
+            kind: "map",
             images: [
                 {
                     src: `${collected}/reference-deeperence.png`,
@@ -124,8 +124,8 @@ export const hetrasPresentation: PresentationData = {
         {
             id: "fig-notes",
             label: "첫 번째 고민 · 향",
-            title: "첫 향에서 잔향까지,\n시간의 순서로 읽다.",
-            body: "무화과 향 하나에 집중했습니다. 직접 맡을 수 없는 향을 첫 향, 중간 향, 잔향의 흐름으로 풀었습니다.",
+            title: "무화과 향의\n세 단계",
+            body: "직접 맡을 수 없는 무화과 향을 첫 향, 중간 향, 잔향으로 나눠 설명했습니다.",
             notes: "여기는 첫 번째 고민인 어떤 향일까에 대한 답입니다. 향을 맡을 수 없으니까, 첫 향부터 잔향까지 순서대로 글로 풀었습니다. 첫 향은 코코넛, 그린 노트, 레몬입니다. 중간 향은 은방울꽃, 시클라멘, 허브로 이어지고, 잔향은 우드와 통카로 정리됩니다. 세 단계를 차례로 선택하며 같은 향이 어떻게 설명되는지 보여드립니다.",
             kind: "sequence",
             images: [notes],
@@ -139,7 +139,7 @@ export const hetrasPresentation: PresentationData = {
         {
             id: "application-steps",
             label: "두 번째 고민 · 사용감",
-            title: "설명 문장에서,\n손에 바르는 장면으로.",
+            title: "손등 사진과\n세 단계 사용법",
             body: "보습 설명에 머물렀던 사용감을 손등 사진과 세 단계 사용법으로 보여줬습니다.",
             notes: "두 번째 고민은 사용감입니다. 원래는 보습 설명 문장만 있어서, 손에 바르는 사진과 세 단계 사용법으로 보여줬습니다. 첫째, 손등에 콩알만큼 덜기. 둘째, 손등을 맞대고 넓게 펴 바르기. 셋째, 손가락 사이와 손톱 주변까지 마사지하기입니다.",
             kind: "sequence",
@@ -154,8 +154,8 @@ export const hetrasPresentation: PresentationData = {
         {
             id: "scent-families",
             label: "향 도감",
-            title: "길게 나열된 향을,\n취향의 갈래로.",
-            body: "열두 가지 향과 무향을 네 갈래로 나눴습니다. 계열을 먼저 고른 뒤, 같은 순서로 향을 비교합니다.",
+            title: "취향별로 찾는\n향 도감",
+            body: "열두 가지 향과 무향을 네 갈래로 나눠, 계열을 고른 뒤 같은 순서로 비교하게 했습니다.",
             notes: "이 부분이 제일 많이 바뀐 정보 섹션입니다. 원래는 서로 다른 향이 같은 크기로 길게 이어져서 내 취향을 찾기 어려웠습니다. 그래서 우디, 플로럴, 프레시·소프트, 무향으로 나누고 모든 향을 첫 향, 중간 향, 잔향이라는 같은 순서로 비교할 수 있게 했습니다. 이건 향마다 같은 형식으로 보여 주는 레퍼런스에서 가져왔습니다. 계열을 바꾸면 실제 향 이미지와 포함된 제품, 대표 향의 노트가 함께 바뀝니다.",
             kind: "explore",
             images: [catalogue],
@@ -190,7 +190,7 @@ export const hetrasPresentation: PresentationData = {
                 {
                     id: "unscented",
                     label: "무향",
-                    title: "무향도 하나의 선택지로",
+                    title: "무향 핸드크림",
                     body: "무향 제품은 다른 향과 구분해 따로 보여줍니다.",
                     image: { src: `${collected}/scent-unscented.jpg`, width: 134, height: 372, alt: "실제 무향 헤트라스 핸드크림 튜브", label: "무향 핸드크림", source: figma("3203:1057") },
                     facts: ["무향 핸드크림 · 50밀리리터"],
@@ -202,7 +202,7 @@ export const hetrasPresentation: PresentationData = {
         {
             id: "product-size",
             label: "마지막 고민 · 받을 구성",
-            title: "한 손에 쥐어지는 크기,\n숫자로 확인하다.",
+            title: "용량과\n제품 치수",
             body: "무엇을 받게 될지 알 수 있도록, 내용량과 실제 튜브의 길이·너비를 함께 보여줬습니다.",
             notes: "마지막 고민은 뭘 받게 될까입니다. 50밀리리터의 실제 크기를 숫자로 보여줬습니다. 화면의 제품 도판에서 길이 15센티미터, 너비 4.7센티미터를 함께 확인할 수 있습니다. 크기를 짐작하는 데서 멈추지 않도록 선물 구성 앞에 두었습니다.",
             kind: "focus",
@@ -218,7 +218,7 @@ export const hetrasPresentation: PresentationData = {
         {
             id: "gift-cards",
             label: "선물 포토카드",
-            title: "마음을 고르는,\n네 장의 포토카드.",
+            title: "선물 포토카드\n네 가지",
             body: "구매 직전에 선물 구성을 확인하도록, 네 가지 앞면과 카드 뒷면 예시를 한곳에 모았습니다.",
             notes: "선물로 보낼 때 고를 수 있는 포토카드 네 종류를 앞면과 뒷면으로 정리했습니다. 선물로 사는 사람이 많아서 구매 직전에 두는 섹션으로 잡았습니다. 축하해요, 고마워요, 잘하고 있어, 나는 부럽지가 않아, 네 장의 앞면을 선택해 볼 수 있습니다. 원본에 있는 축하해요 카드의 뒷면 예시는 뒤집어서 확인할 수 있습니다.",
             kind: "gift",
@@ -227,7 +227,7 @@ export const hetrasPresentation: PresentationData = {
                     id: "congratulations",
                     label: "축하해요",
                     title: "축하해요",
-                    body: "정원의 풍경을 담은 카드. 뒤집으면 실제 뒷면 예시를 볼 수 있습니다.",
+                    body: "정원 사진과 실제 뒷면 예시를 확인할 수 있습니다.",
                     image: card("card-congratulations.jpg", 321, 250, "잔디와 노란 꽃이 펼쳐진 정원을 담은 축하해요 포토카드 앞면", "축하해요 · 앞면"),
                     backImage: card("card-congratulations-back.png", 391, 278, "축하 문구와 헤트라스 로고가 인쇄된 실제 포토카드 뒷면", "축하해요 · 뒷면 예시"),
                 },
@@ -258,10 +258,10 @@ export const hetrasPresentation: PresentationData = {
         {
             id: "product-information",
             label: "구매 전 확인",
-            title: "상품정보도,\n선택한 향에 맞춰.",
+            title: "향별 전성분과\n상품정보",
             body: "향마다 전성분을 따로 볼 수 있게 나누고, 구매 전 확인할 상품정보를 마지막에 모았습니다.",
             notes: "상품정보는 향마다 전성분을 따로 볼 수 있게 나눴습니다. 화면은 실제 디자인의 상품정보 표입니다. 향별 성분을 하나의 문장에 섞지 않고 각 향의 이름 아래 별도로 배치했습니다. 표를 확대해 원본을 살펴보거나 실제 페이지의 향별 전성분으로 이어서 확인할 수 있습니다.",
-            kind: "focus",
+            kind: "map",
             images: [
                 { src: `${collected}/product-information.png`, width: 813, height: 3143, alt: "플라워파크, 허그솝, 호텔우드, 편백, 무화과 등 각 향의 전성분을 개별 문단으로 나눈 실제 상품정보 표", label: "향별 전성분을 구분한 원본 상품정보", source: figma("3203:1140"), position: "center top" },
             ],
@@ -274,8 +274,8 @@ export const hetrasPresentation: PresentationData = {
         {
             id: "hetras-complete",
             label: "헤트라스 · 마무리",
-            title: "고르기 좋은 순서로,\n상세페이지를 다시.",
-            body: "무화과 한 향에서 사용법, 향 도감, 크기와 선물, 상품정보까지. 구매자의 질문에 답하는 순서로 연결했습니다.",
+            title: "향에서 선물 구성까지",
+            body: "대표 향, 사용법, 향 도감, 크기와 선물, 상품정보를 구매자가 확인하는 순서로 배치했습니다.",
             notes: "향을 보여 주고, 사용감을 설명하고, 취향을 비교하고, 받을 구성을 확인하는 흐름으로 상세페이지를 다시 구성했습니다. 감사합니다. 이어서 세종문화회관 홈페이지 리디자인을 소개하겠습니다.",
             kind: "outro",
             images: [product],
@@ -285,6 +285,6 @@ export const hetrasPresentation: PresentationData = {
     next: {
         label: "다음 발표",
         title: "세종문화회관",
-        href: "/pres-2/",
+        href: "/third-portfolio/pres-2/",
     },
 };

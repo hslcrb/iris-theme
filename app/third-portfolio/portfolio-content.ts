@@ -212,7 +212,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
             live: "https://renewsejongpac.rhee.life/",
             source: "https://github.com/hslcrb/resejongnewpac-himedia",
             figma: "https://www.figma.com/board/zfSYLSrl68L2yzff3rveZG/?node-id=0-1",
-            presentation: "/pres-2/",
+            presentation: "/third-portfolio/pres-2/",
         },
     },
     {

@@ -10,11 +10,11 @@ const description = "관객과 대관 담당자가 각자의 길을 찾도록. �
 export const metadata: Metadata = {
     title: { absolute: title },
     description,
-    alternates: { canonical: "/pres-2/" },
+    alternates: { canonical: "/third-portfolio/pres-2/" },
     openGraph: {
         title,
         description,
-        url: "/pres-2/",
+        url: "/third-portfolio/pres-2/",
         locale: "ko_KR",
         siteName: "이호세 포트폴리오",
         type: "website",
