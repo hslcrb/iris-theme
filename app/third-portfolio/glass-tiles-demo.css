@@ -1,58 +1,174 @@
-/* Local equivalents of the supplied demo's Tailwind utilities. */
 .glass-tiles-demo {
-  min-width: 0;
-  background: #07040e;
-  color: #fff;
-  color-scheme: dark;
-  font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: normal;
-  text-align: start;
+    min-width: 0;
+    height: 100svh;
+    min-height: 520px;
+    background: #050608;
+    color: #fff;
+    color-scheme: dark;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-align: start;
 }
 
 .glass-tiles-demo,
 .glass-tiles-demo *,
 .glass-tiles-demo *::before,
 .glass-tiles-demo *::after {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 .glass-tiles-demo :is(p, h2) {
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
 }
 
-:is(.glass-tiles-demo, .glass-tiles-demo *)[class~="h-screen"] { height: 100vh; }
-:is(.glass-tiles-demo, .glass-tiles-demo *)[class~="h-full"] { height: 100%; }
-:is(.glass-tiles-demo, .glass-tiles-demo *)[class~="min-h-full"] { min-height: 100%; }
-:is(.glass-tiles-demo, .glass-tiles-demo *)[class~="w-full"] { width: 100%; }
-.glass-tiles-demo [class~="pointer-events-none"] { pointer-events: none; }
-.glass-tiles-demo [class~="flex"] { display: flex; }
-.glass-tiles-demo [class~="flex-col"] { flex-direction: column; }
-.glass-tiles-demo [class~="items-start"] { align-items: flex-start; }
-.glass-tiles-demo [class~="justify-end"] { justify-content: flex-end; }
-.glass-tiles-demo [class~="bg-[linear-gradient(to_top,rgb(0_0_0/0.7),transparent_50%)]"] {
-  background-image: linear-gradient(to top, rgb(0 0 0 / 70%), transparent 50%);
+.glass-tools-wall {
+    height: 100%;
+    min-height: 100%;
 }
-.glass-tiles-demo [class~="p-6"] { padding: 1.5rem; }
-.glass-tiles-demo [class~="font-mono"] {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-}
-.glass-tiles-demo [class~="text-[11px]"] { font-size: 11px; }
-.glass-tiles-demo [class~="uppercase"] { text-transform: uppercase; }
-.glass-tiles-demo [class~="tracking-[0.18em]"] { letter-spacing: 0.18em; }
-.glass-tiles-demo [class~="text-white/55"] { color: rgb(255 255 255 / 55%); }
-.glass-tiles-demo [class~="mt-2"] { margin-top: 0.5rem; }
-.glass-tiles-demo [class~="max-w-[16ch]"] { max-width: 16ch; }
-.glass-tiles-demo [class~="text-[clamp(2rem,5vw,3.4rem)]"] { font-size: clamp(2rem, 5vw, 3.4rem); }
-/* Match the supplied weight despite the retained shell's heading selector. */
-.glass-tiles-demo.glass-tiles-demo [class~="font-semibold"] { font-weight: 600; }
-.glass-tiles-demo [class~="leading-[1.02]"] { line-height: 1.02; }
-.glass-tiles-demo [class~="tracking-[-0.035em]"] { letter-spacing: -0.035em; }
-.glass-tiles-demo [class~="text-white"] { color: #fff; }
 
-@media (min-width: 640px) {
-  .glass-tiles-demo [class~="sm:p-10"] { padding: 2.5rem; }
+.glass-tool {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(4px, 0.8vw, 12px);
+}
+
+.glass-tool-mark {
+    display: block;
+    width: 34%;
+    height: 34%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgb(0 0 0 / 40%));
+}
+
+.glass-tool-monochrome {
+    filter: brightness(0) invert(1) drop-shadow(0 4px 8px rgb(0 0 0 / 40%));
+}
+
+.glass-tool-name {
+    max-width: 88%;
+    color: #f5f6f8;
+    font-size: clamp(9px, 0.8vw, 12px);
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: 0 1px 8px #000;
+}
+
+.glass-tools-caption {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    height: 100%;
+    padding: clamp(24px, 4vw, 56px);
+    background: linear-gradient(to top, rgb(0 0 0 / 96%), rgb(0 0 0 / 74%) 16%, transparent 44%);
+    pointer-events: none;
+}
+
+.glass-tools-heading {
+    max-width: 540px;
+}
+
+.glass-tiles-demo .glass-tools-eyebrow {
+    margin-bottom: 10px;
+    color: #bec4cd;
+    font-size: 14px;
+}
+
+.glass-tiles-demo.glass-tiles-demo h2 {
+    max-width: 16ch;
+    color: #fff;
+    font-size: clamp(2rem, 4.5vw, 4.4rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+}
+
+.glass-tool-picker {
+    flex: 0 1 290px;
+    width: 100%;
+    pointer-events: auto;
+}
+
+.glass-tool-picker label {
+    display: block;
+    margin-bottom: 8px;
+    color: #cbd0d8;
+    font-size: 13px;
+}
+
+.glass-tool-picker select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 36px 10px 14px;
+    border: 1px solid #697381;
+    border-radius: 14px;
+    background: #111720;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.glass-tool-picker select:focus-visible {
+    outline: 2px solid #d1ddff;
+    outline-offset: 4px;
+}
+
+.glass-tiles-demo .glass-tool-detail {
+    min-height: 3.3em;
+    margin-top: 10px;
+    color: #cbd0d8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.glass-tool-detail span {
+    display: block;
+    color: #fff;
+}
+
+@media (max-width: 639px) {
+    .glass-tools-caption {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-end;
+        gap: 20px;
+        padding: 24px;
+        background: linear-gradient(to top, #050608, rgb(0 0 0 / 86%) 25%, transparent 57%);
+    }
+
+    .glass-tool-picker {
+        flex: none;
+    }
+
+    .glass-tiles-demo.glass-tiles-demo h2 {
+        max-width: 14ch;
+        font-size: clamp(1.8rem, 8vw, 2.6rem);
+    }
+}
+
+@media (max-height: 500px) and (min-width: 640px) {
+    .glass-tiles-demo {
+        min-height: 400px;
+    }
+
+    .glass-tools-caption {
+        padding: 20px 32px;
+    }
+
+    .glass-tiles-demo.glass-tiles-demo h2 {
+        font-size: 2rem;
+    }
+}
+
+.glass-tool[data-tool-id="hancom"] .glass-tool-mark {
+    width: 72%;
 }

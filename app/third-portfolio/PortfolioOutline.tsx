@@ -1,9 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ComponentType, ReactNode } from "react";
 import { NotchedProjectCard as OriginalProjectCard } from "@/components/twentyfirst/generated/packages/maudbenaddi-notched-project-card/components/ui/notched-project-card.js";
 import { ExpandableSkillTags as OriginalSkillTags } from "@/components/twentyfirst/generated/packages/ravikatiyar162-expandable-skill-tags/components/ui/expandable-skill-tags.js";
 import { featuredProjects, localize } from "./portfolio-content";
 import { profile, credentials, capabilityGroups } from "./portfolio-data";
+import { portfolioTools } from "./tool-catalog";
 import type { PortfolioLocale } from "./locale";
 import styles from "./PortfolioOutline.module.css";
 
@@ -109,9 +111,9 @@ export function PresentationOutline({ locale }: Props) {
     const t = (en: string, ko: string) => choose(locale, en, ko);
     return (
         <Section id="presentation" index="03" title={t("Presentation", "발표")}>
-            <a href="https://iristheme.rhee.life/third-portfolio/pres" className={styles.presentationLink}>
+            <Link href="/third-portfolio/pres/" className={styles.presentationLink}>
                 <span>{t("Open presentation", "발표 페이지 열기")}</span><span aria-hidden="true">↗</span>
-            </a>
+            </Link>
         </Section>
     );
 }
@@ -137,7 +139,7 @@ export function CredentialsOutline({ locale, children }: Props) {
 
 export function SkillsOutline({ locale, children }: Props) {
     const t = (en: string, ko: string) => choose(locale, en, ko);
-    const tools = Array.from(new Set(["Illustrator", "Figma", "VSCode", "Codex", ...capabilityGroups.flatMap((group) => group.tools)]));
+    const tools = Array.from(new Set(portfolioTools.map((tool) => tool.name)));
     return (
         <Section id="skills" index="05" title={t("Programs and AI", "프로그램과 AI 활용")}>
             <div className={styles.skillsGrid}>

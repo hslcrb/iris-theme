@@ -3,7 +3,7 @@ import { PortfolioEdition } from "./edition";
 
 export const metadata: Metadata = {
     title: "Hose Rhee — 2026 Portfolio / IRIS",
-    description: "Hose Rhee's 2026 portfolio. Pointer-responsive dots, diagonal review cards, and a luminous glass tile wall filled with Figma icons.",
+    description: "Hose Rhee's 2026 portfolio. Explore selected projects, a presentation wireframe, and the design, development and AI tools behind the work.",
     alternates: { canonical: "/third-portfolio/en/", languages: { en: "/third-portfolio/en/", ko: "/third-portfolio/ko/", "x-default": "/third-portfolio/en/" } },
 };
 
