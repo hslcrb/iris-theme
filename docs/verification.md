@@ -1,5 +1,62 @@
 # Verification
 
+## Korean Hetras presentation — 2 December 2026
+
+**Status: the Hetras-only Korean presentation passed its application checks and production browser review; the final illustrated journal passed a fresh export gate and its exact main source was independently verified active at 100% traffic.** The frozen source is [1c2f823a08417e47dbe1e1e3cf6b1db5bd9030b0](https://github.com/hslcrb/iris-theme/commit/1c2f823a08417e47dbe1e1e3cf6b1db5bd9030b0), tree `ac4dcaf01e2e7934ff4d8c76a381d5aedf3269fa`. [Deployment](deployment.md) records the final release identities, and [Part XXI](portfolio-development-log.md#korean-hetras-presentation) preserves the detailed source research, implementation and observed browser sequence.
+
+### Application checks and final illustrated-journal gate
+
+| Check | Observed result |
+| --- | --- |
+| Application automated tests | 32 passed: 5 journal, 17 hero, 4 locale and 6 existing presentation/static-segment tests |
+| Application lint | 0 errors; 2 unchanged warnings in the existing review component |
+| Application TypeScript | Passed |
+| Application production build | Passed; nineteen generated routes, including `/third-portfolio/pres/` |
+| Initial presentation language audit | 67 authored text nodes and 9 accessible names contained no Latin-letter strings |
+| Initial presentation assets | All 21 initial local asset references resolved |
+| Final illustrated-journal tests | 5 passed after the production account and screenshots were added |
+| Final production build | Passed; nineteen generated routes |
+| Final frozen export | 322 files, 27,579,983 bytes |
+| Complete canonical journal rendering | All 656,719 characters present intact in the exported reader |
+| Canonical Markdown | 603,241 UTF-8 bytes |
+| Journal image coverage | 68 occurrences, 65 unique images; all resolved in the export |
+| Article fragment links | All referenced fragment IDs resolved |
+| New browser evidence | Four canonical screenshot copies were byte-identical to their captured sources |
+| Earlier journal preservation | All 582,467 bytes of Parts I–XX remained exact when only the new part and its contents row were removed |
+| Canonical Markdown SHA-256 | `8ddab42e9e297cd08145362a8257c1286a71a97610141ebfde1e4fdfef6889de` |
+
+The full application gate belongs to source `15b0f003413faaee9619bac51cfea06936568716`. The final source changes only the illustrated journal and its four captures, and received a fresh journal test and full production build. The six established presentation/static-segment tests cover the older timeline and export contracts; they are not presented as automated tests of every new Hetras interaction.
+
+The content audit resolved seven chapters, seven actual artwork paths and seventy-five component-to-CSS references. No example prefix, cake-project name or Sejong case content remained in the authored deck. All thirty-five hexadecimal colors in the 216-rule stylesheet were neutral, with equal red, green and blue channels. The original product artwork was preserved. The text audit concerns authored HTML and accessible names, not lettering already embedded in those historical images.
+
+### Production browser review of the unchanged application
+
+The connected Chrome review followed successful native activation of application source `15b0f003413faaee9619bac51cfea06936568716`. At the ordinary canonical presentation URL, the final inspected page had the Korean title, `document.documentElement.lang === "ko"`, the existing Wanted Hangul font, a computed main background of exactly `rgb(0, 0, 0)`, and loaded cover images with nonzero natural sizes.
+
+| Measured viewport | Document width | Observed behavior |
+| --- | --- | --- |
+| 1920 × 919 | 1916 pixels | Readable desktop composition; no horizontal document overflow |
+| 768 × 1024 | 764 pixels | Two-column cover and horizontal chapter strip; no horizontal document overflow |
+| 390 × 844 | 386 pixels | Stacked cover and comparison content; chapter strip scrolls inside its boundary; no horizontal document overflow |
+
+All seven chapter buttons were exercised. The overview and research chapters showed the actual earlier design and project reasoning. Selecting the Hotel Wood reference updated its native pressed state and corresponding detail. In the structure chapter, switching from the genuine application wireframe to the finished stage displayed the correct final artwork. The native planning disclosure opened all eleven original rows. Korean presenter notes opened and updated their expanded state.
+
+On chapter six, ArrowRight moved the native comparison range from 58 to 59 and updated its Korean value description without changing the chapter. Mobile endpoint checks reached 100 with End and 0 with Home while remaining on chapter six. Separately, Home and End on the focused deck reached the first and final chapters, with Previous and Next disabled at the relevant ends. The final chapter's links pointed to the live Hetras root and source records; the live-section fragments `how-to`, `fragrances` and `unscented` were checked against the current source page.
+
+The browser captures are [desktop cover](images/development/korean-hetras-presentation/pres-cover-desktop.jpg), [expanded usage and planning chapter](images/development/korean-hetras-presentation/pres-structure-desktop.jpg), [mobile cover](images/development/korean-hetras-presentation/pres-cover-mobile.jpg) and [mobile comparison](images/development/korean-hetras-presentation/pres-comparison-mobile.jpg). The mobile cover's white outline records the keyboard focus state left by the Home-key check, not a light-theme background. The comparison capture records its 58-percent split before the endpoint checks.
+
+### Transient observation and evidence boundary
+
+The first canonical navigation during release completion still exposed the superseded English example. Reloading and a hard refresh also exposed that older markup, while a temporary source-version query loaded the new Korean presentation. The exact caching layer responsible was not established. After the interaction review, the canonical address was revisited without that query and showed the correct Korean deck, black background and loaded images. No cache rule, domain mapping or deployment configuration was changed to obtain that final result.
+
+The inspected console sample contained the previously observed extension-origin `pickerOverlay` redeclaration and no application-origin error. This is a scoped observation, not an exhaustive console or accessibility audit. Physical touch swipes and an operating-system reduced-motion change were not performed; those remain code-reviewed paths. The temporary viewport was reset, and the canonical live tab was retained for review.
+
+### Final native release
+
+Native `push_event` build `5bc1edeb-c9df-4d89-ad0c-4ec5f188cac8` identifies exact main source `1c2f823a08417e47dbe1e1e3cf6b1db5bd9030b0`. It was created at `2026-12-02T01:01:52.581Z` and completed successfully at `2026-12-02T01:03:05.098Z` (10:03:05 Asia/Seoul). Compilation took 6.6 seconds, TypeScript finished in 5.7 seconds and all nineteen routes were generated. The upload list includes the complete development reader, presentation route and all four new journal JPEGs. Sixty-eight files were uploaded and 254 were already present. The build log's exact version `a6ad3267-16b1-4067-8564-a4f43d424ab3` matches the independently active deployment `72956bb9-d10f-4dda-b441-5cdf39efc8ef`, created at `2026-12-02T01:02:58.388951Z`, with 100% traffic.
+
+The final source adds the detailed production account and four captures without changing the browser-reviewed application. Its verified activation establishes publication of the full account; no new browser interaction run or remote byte-for-byte reader comparison is inferred from the deployment API. These two receipt files are outside the rendered canonical journal. Their publication preserves the frozen journal and does not require another local content build, while the native all-path trigger still applies to their main push.
+
 ## Tool logos and presentation wireframe — 2 December 2026
 
 **Status: final application and complete illustrated journal passed the local production gate and the native main-branch build; their Worker version was independently observed at 100% traffic.** The frozen source is [feb95e7c2e5a9b0c9d96a102a6d6fa1cd751c7be](https://github.com/hslcrb/iris-theme/commit/feb95e7c2e5a9b0c9d96a102a6d6fa1cd751c7be), tree `8c6caf89b418932c67746ac904664b19c3deadb6`. The release identities are recorded in [Deployment](deployment.md); the detailed implementation, reference choices and observed correction remain in [Part XX](portfolio-development-log.md#tool-glass-and-presentation-wireframe).

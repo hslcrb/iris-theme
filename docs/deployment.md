@@ -1,5 +1,32 @@
 # Deployment
 
+## Korean Hetras presentation — 2 December 2026
+
+**Status: the Korean Hetras presentation and its complete illustrated journal are deployed from main, with the native build's Worker version independently verified at 100% traffic.** This release replaces the earlier example deck with the owner's Hetras product-detail case study at `/third-portfolio/pres/`. Its authored copy, controls, notes and metadata are Korean; its presentation frame uses black and neutral charcoal. The authentic product artwork retains its original colors. The complete implementation and production-review account is [Part XXI of the canonical journal](portfolio-development-log.md#korean-hetras-presentation).
+
+| Release identity | Observed value |
+| --- | --- |
+| Production presentation | https://iristheme.rhee.life/third-portfolio/pres/ |
+| Complete reader | https://iristheme.rhee.life/development/#korean-hetras-presentation |
+| Frozen application and illustrated journal source | [1c2f823a08417e47dbe1e1e3cf6b1db5bd9030b0](https://github.com/hslcrb/iris-theme/commit/1c2f823a08417e47dbe1e1e3cf6b1db5bd9030b0) |
+| Source tree | `ac4dcaf01e2e7934ff4d8c76a381d5aedf3269fa` |
+| Native build | `5bc1edeb-c9df-4d89-ad0c-4ec5f188cac8` |
+| Build event | `push_event`, branch `main` |
+| Build created | `2026-12-02T01:01:52.581Z` / 2 December 2026, 10:01:52 Asia/Seoul |
+| Build completed | `success`, `2026-12-02T01:03:05.098Z` / 10:03:05 Asia/Seoul |
+| Logged and independently active Worker version | `a6ad3267-16b1-4067-8564-a4f43d424ab3` |
+| Deployment | `72956bb9-d10f-4dda-b441-5cdf39efc8ef` |
+| Activated | `2026-12-02T01:02:58.388951Z` / 2 December 2026, 10:02:58 Asia/Seoul |
+| Traffic | 100% on the stated version |
+
+The final native log records successful Next.js compilation in 6.6 seconds, TypeScript completion in 5.7 seconds and nineteen generated routes. Its upload list explicitly includes `/development/index.html`, `/third-portfolio/pres/index.html` and all four new Korean Hetras presentation captures. The CLI reports sixty-eight uploaded files and 254 already present. The exact version reported by that successful build matches the independently retrieved active deployment.
+
+The browser-reviewed application was first published as [15b0f003413faaee9619bac51cfea06936568716](https://github.com/hslcrb/iris-theme/commit/15b0f003413faaee9619bac51cfea06936568716), tree `3cad5696deb39201bf1d1ef01a21861b31c2ef69`. Its native main `push_event` build `9d36d3c7-d840-4d46-9152-b984e0fe76de` succeeded at `2026-12-02T00:52:03.073Z`. The log's version `f6dd0d63-b6a1-46be-a2dd-6ba89db9b0fb` matched active deployment `69f05e01-ee85-44e2-9ed7-295dbc61578e` at 100% traffic. The final source above adds the illustrated journal and four captured JPEGs to that unchanged application. The desktop, tablet and mobile browser findings therefore retain their actual first-source identity rather than being reported as a second interaction run after the journal publication.
+
+The existing `iris-theme` Worker retains its native Git integration with `hslcrb/iris-theme` on `main`. Trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc` watches every path with no exclusions. Its commands remain `npm ci && npm run build` and `npx --yes cf@1.0.0-rc.6 deploy ./out`; automatic builds are enabled and branch preview builds are disabled. No GitHub Actions, manual asset upload or deployment configuration change was used.
+
+The journal is frozen at 603,241 UTF-8 bytes, SHA-256 `8ddab42e9e297cd08145362a8257c1286a71a97610141ebfde1e4fdfef6889de`. Its full 656,719-character canonical rendering occurs intact in the local exported reader, with sixty-eight image occurrences and sixty-five unique image files resolved. [Verification](verification.md) records the final local gate, browser behavior, temporary stale-page observation and evidence limits. Subsequent receipt-only publication leaves this fixed application-and-journal checkpoint unchanged; the all-path native trigger can create another build for those receipts.
+
 ## Tool logos and presentation wireframe — 2 December 2026
 
 **Status: the final application and complete illustrated journal are deployed from main and independently verified active at 100%.** This release gives the glass wall twenty-eight tool identities, publishes the seven-chapter presentation wireframe at `/third-portfolio/pres/`, and includes the full-color Illustrator asset correction observed during the first production review. The complete narrative is [Part XX of the canonical journal](portfolio-development-log.md#tool-glass-and-presentation-wireframe).
