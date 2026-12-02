@@ -4,6 +4,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "framer-motion";
+import { MarkerHighlight } from "@/components/ui/marker-highlight";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { geometry, offsetOf, place, ringSize, scrollFor, wrapIndex } from "./arc-card-geometry";
 import type { PortfolioLocale } from "./locale";
@@ -189,7 +190,9 @@ export default function ArcCardCarousel({ items, locale }: { items: ArcCardItem[
                     ))}
                 </div>
                 <div ref={captionRef} className={styles["arc-caption"]}>
-                    <h3 data-caption-part>{current.title}</h3>
+                    <h3 data-caption-part>
+                        <MarkerHighlight key={current.id}>{current.title}</MarkerHighlight>
+                    </h3>
                     <p data-caption-part>{current.meta}</p>
                     {current.href ? (
                         <a data-caption-part href={current.href}>{t("Open repository", "저장소 열기")}</a>

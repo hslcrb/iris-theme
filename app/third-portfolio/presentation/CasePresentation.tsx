@@ -1,16 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type TouchEvent } from "react";
-import { AnimatePresence, LayoutGroup, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Expand, Minus, Plus, RotateCcw, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
+import { MarkerHighlight } from "@/components/ui/marker-highlight";
+import DeeperenceAnalysis from "./DeeperenceAnalysis";
 import type { PresentationBeat, PresentationData, PresentationImage, PresentationSlide } from "./types";
 import { beatForChoice, movePresentation, slideBeats, type PresentationPosition } from "./steps";
 import styles from "./CasePresentation.module.css";
 
-const selectionSpring = { type: "spring" as const, stiffness: 360, damping: 36 };
 const nativeInteraction = "input, textarea, select, dialog, iframe, [contenteditable]:not([contenteditable='false']), [data-native-deck]";
 
 function hasScrollableParent(target: Element, boundary: HTMLElement, axis: "x" | "y") {
@@ -131,7 +132,14 @@ function Artwork({ image, eager = false }: { image: PresentationImage; eager?: b
     );
 }
 
-function EmphasizedTitle({ text, highlight, id, large = false, level = 2 }: { text: string; highlight?: string; id?: string; large?: boolean; level?: 2 | 3 }) {
+function EmphasizedTitle({ text, highlight, id, large = false, level = 2, alternatives = [] }: {
+    text: string;
+    highlight?: string;
+    id?: string;
+    large?: boolean;
+    level?: 2 | 3;
+    alternatives?: { text: string; highlight?: string }[];
+}) {
     const heading = useRef<HTMLHeadingElement>(null);
     const reduced = useReducedMotion();
     const split = highlight ? text.indexOf(highlight) : -1;
@@ -141,19 +149,70 @@ function EmphasizedTitle({ text, highlight, id, large = false, level = 2 }: { te
         if (!heading.current) return;
         const context = gsap.context(() => {
             if (!reduced) {
-                gsap.fromTo("[data-heading-line]", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.065, ease: "power3.out" });
-                gsap.fromTo("[data-marker]", { scaleX: 0 }, { scaleX: 1, duration: 0.7, delay: 0.1, ease: "power2.inOut" });
-                gsap.fromTo("mark", { color: "#f5f5f5" }, { color: "#111111", duration: 0.35, delay: 0.2 });
+                gsap.fromTo("[data-heading-line]", { opacity: 0 }, {
+                    opacity: 1,
+                    duration: 0.35,
+                    stagger: 0.04,
+                    ease: "power2.out",
+                });
             }
         }, heading);
         return () => context.revert();
     }, [text, highlight, reduced]);
 
     return (
-        <Heading ref={heading} id={id} className={large ? styles["question-title"] : undefined}>
-            {split >= 0 && highlight ? <span data-heading-line>{text.slice(0, split)}<mark className={styles["highlight-word"]}><span data-marker aria-hidden="true" />{highlight}</mark>{text.slice(split + highlight.length)}</span>
-                : text.split("\n").map((line, index) => <span className={styles["heading-line"]} data-heading-line key={`${line}-${index}`}>{line}</span>)}
+        <Heading
+            ref={heading}
+            id={id}
+            className={`${styles["steady-heading"]}${large ? ` ${styles["question-title"]}` : ""}`}
+        >
+            <span className={styles["heading-content"]}>
+                {split >= 0 && highlight ? (
+                    <span data-heading-line>
+                        {text.slice(0, split)}
+                        <MarkerHighlight key={`${text}-${highlight}`}>{highlight}</MarkerHighlight>
+                        {text.slice(split + highlight.length)}
+                    </span>
+                ) : text.split("\n").map((line, index) => (
+                    <span className={styles["heading-line"]} data-heading-line key={`${line}-${index}`}>{line}</span>
+                ))}
+            </span>
+            {alternatives.map((alternative, index) => {
+                const start = alternative.highlight ? alternative.text.indexOf(alternative.highlight) : -1;
+                return (
+                    <span className={styles["heading-measure"]} aria-hidden="true" key={`${alternative.text}-${index}`}>
+                        {start >= 0 && alternative.highlight ? (
+                            <>
+                                {alternative.text.slice(0, start)}
+                                <span className={styles["heading-highlight-space"]}>{alternative.highlight}</span>
+                                {alternative.text.slice(start + alternative.highlight.length)}
+                            </>
+                        ) : alternative.text}
+                    </span>
+                );
+            })}
         </Heading>
+    );
+}
+
+function FadingParagraphs({ texts, activeText, className }: { texts: string[]; activeText: string; className?: string }) {
+    const reduced = useReducedMotion();
+    return (
+        <div className={styles["text-crossfade"]} aria-live="polite" aria-atomic="true">
+            {[...new Set([...texts, activeText])].map(text => (
+                <motion.p
+                    key={text}
+                    className={className}
+                    aria-hidden={text !== activeText}
+                    inert={text !== activeText}
+                    initial={false}
+                    animate={{ opacity: text === activeText ? 1 : 0 }}
+                    transition={{ duration: reduced ? 0 : 0.25 }}
+                >
+                    {text}
+                </motion.p>
+            ))}
+        </div>
     );
 }
 
@@ -161,8 +220,17 @@ function SlideHeading({ slide, beat, projectName }: { slide: PresentationSlide; 
     return (
         <div className={styles["slide-heading"]}>
             {projectName && <p className={styles["project-name"]}>{projectName}</p>}
-            <EmphasizedTitle id={`heading-${slide.id}`} text={beat.title ?? slide.title} highlight={beat.highlight} />
-            <p className={styles.lede}>{beat.body ?? slide.body}</p>
+            <EmphasizedTitle
+                id={`heading-${slide.id}`}
+                text={beat.title ?? slide.title}
+                highlight={beat.highlight}
+                alternatives={slideBeats(slide).map(item => ({ text: item.title ?? slide.title, highlight: item.highlight }))}
+            />
+            <FadingParagraphs
+                texts={slideBeats(slide).map(item => item.body ?? slide.body)}
+                activeText={beat.body ?? slide.body}
+                className={styles.lede}
+            />
         </div>
     );
 }
@@ -173,7 +241,12 @@ function SlideFacts({ slide, beat }: { slide: PresentationSlide; beat: Presentat
     return (
         <dl className={styles["facts-row"]}>
             {slide.facts.map((fact, index) => (
-                <motion.div key={`${fact.label}-${fact.value}`} data-active={beat.fact === index} animate={{ opacity: beat.fact === undefined || index <= beat.fact ? 1 : 0.2, y: beat.fact === index && !reduced ? -4 : 0 }} transition={{ duration: reduced ? 0 : 0.3 }}>
+                <motion.div
+                    key={`${fact.label}-${fact.value}`}
+                    data-active={beat.fact === index}
+                    animate={{ opacity: beat.fact === undefined || index <= beat.fact ? 1 : 0.7 }}
+                    transition={{ duration: reduced ? 0 : 0.3 }}
+                >
                     <dt>{fact.label}</dt><dd>{fact.value}</dd>
                 </motion.div>
             ))}
@@ -235,7 +308,7 @@ function Comparison({ slide, initialReveal }: { slide: PresentationSlide; initia
     );
 }
 
-function Explorer({ slide, deckId, beat, chooseBeat }: { slide: PresentationSlide; deckId: string; beat: PresentationBeat; chooseBeat: (beat: number) => void }) {
+function Explorer({ slide, beat, chooseBeat }: { slide: PresentationSlide; beat: PresentationBeat; chooseBeat: (beat: number) => void }) {
     const selected = beat.choice ?? 0;
     const flipped = Boolean(beat.flipped);
     const reduced = useReducedMotion();
@@ -247,7 +320,13 @@ function Explorer({ slide, deckId, beat, chooseBeat }: { slide: PresentationSlid
         <div className={styles["slide-grid"]} data-kind={slide.kind}>
             <div className={styles["slide-copy"]} tabIndex={0} aria-label={`${slide.label} 설명`}>
                 <SlideHeading slide={slide} beat={beat} />
-                <div className={styles["choice-list"]} data-choice-group role="group" aria-label={`${slide.label} 선택`}>
+                <div
+                    id={`${slide.id}-choices`}
+                    className={styles["choice-list"]}
+                    data-choice-group
+                    role="group"
+                    aria-label={`${slide.label} 선택`}
+                >
                     {items.map((choice, index) => (
                         <button
                             type="button"
@@ -256,20 +335,49 @@ function Explorer({ slide, deckId, beat, chooseBeat }: { slide: PresentationSlid
                             aria-controls={`choice-panel-${slide.id}`}
                             onClick={() => chooseBeat(beatForChoice(slide, index))}
                         >
-                            {selected === index && <motion.span className={styles["choice-active"]} layoutId={`${deckId}-${slide.id}-choice`} transition={reduced ? { duration: 0 } : selectionSpring} />}
+                            <motion.span
+                                className={styles["choice-active"]}
+                                aria-hidden="true"
+                                initial={false}
+                                animate={{ opacity: selected === index ? 1 : 0 }}
+                                transition={{ duration: reduced ? 0 : 0.2 }}
+                            />
                             <span>{choice.label}</span>
                         </button>
                     ))}
                 </div>
-                <AnimatePresence initial={false} mode="wait">
-                    <motion.div key={item.id} className={styles["choice-description"]} initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.18 }} aria-live="polite" aria-atomic="true">
-                        {slide.id === "review-process" ? <EmphasizedTitle level={3} text={item.title} highlight={selected === 0 ? "관람과 대관" : selected === 1 ? "무엇을 먼저" : "갈 곳"} /> : <h3>{item.title}</h3>}
-                        <p>{item.body}</p>
-                        {item.facts?.length ? <ul className={styles["fact-list"]}>{item.facts.map(fact => <li key={fact}>{fact}</li>)}</ul> : null}
-                    </motion.div>
-                </AnimatePresence>
-                {item.backImage && (
-                    <button className={styles["flip-button"]} type="button" aria-pressed={flipped} onClick={() => chooseBeat(beatForChoice(slide, selected, !flipped))}>
+                <div className={styles["text-crossfade"]} aria-live="polite" aria-atomic="true">
+                    {items.map((choice, index) => (
+                        <motion.div
+                            key={choice.id}
+                            className={styles["choice-description"]}
+                            aria-hidden={selected !== index}
+                            inert={selected !== index}
+                            initial={false}
+                            animate={{ opacity: selected === index ? 1 : 0 }}
+                            transition={{ duration: reduced ? 0 : 0.2 }}
+                        >
+                            {slide.id === "review-process" && selected === index ? (
+                                <EmphasizedTitle
+                                    level={3}
+                                    text={choice.title}
+                                    highlight={index === 0 ? "관람과 대관" : index === 1 ? "무엇을 먼저" : "갈 곳"}
+                                />
+                            ) : <h3>{choice.title}</h3>}
+                            <p>{choice.body}</p>
+                            {choice.facts?.length ? <ul className={styles["fact-list"]}>{choice.facts.map(fact => <li key={fact}>{fact}</li>)}</ul> : null}
+                        </motion.div>
+                    ))}
+                </div>
+                {items.some(choice => choice.backImage) && (
+                    <button
+                        className={styles["flip-button"]}
+                        type="button"
+                        disabled={!item.backImage}
+                        aria-hidden={!item.backImage}
+                        aria-pressed={flipped}
+                        onClick={() => chooseBeat(beatForChoice(slide, selected, !flipped))}
+                    >
                         <RotateCcw size={18} aria-hidden="true" />{flipped ? "앞면 보기" : "뒷면 보기"}
                     </button>
                 )}
@@ -280,9 +388,9 @@ function Explorer({ slide, deckId, beat, chooseBeat }: { slide: PresentationSlid
                     <motion.div
                         className={styles["choice-panel"]}
                         key={item.id}
-                        initial={{ opacity: 0, scale: reduced ? 1 : 0.97 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: reduced ? 1 : 1.015 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
                         transition={{ duration: reduced ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
                     >
                         {item.image && (
@@ -329,9 +437,24 @@ function LiveDemo({ data }: { data: PresentationData }) {
 function StandardSlide({ slide, data, beat, beatIndex }: { slide: PresentationSlide; data: PresentationData; beat: PresentationBeat; beatIndex: number }) {
     if (slide.kind === "question") {
         return (
-            <div className={styles["question-slide"]} tabIndex={0} role="region" aria-label={`${slide.label} 설명`}>
-                <EmphasizedTitle id={`heading-${slide.id}`} text={beat.title ?? slide.title} highlight={beat.highlight} large />
-                <motion.p key={beatIndex} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>{beat.body ?? slide.body}</motion.p>
+            <div
+                id={`${slide.id}-question`}
+                className={styles["question-slide"]}
+                tabIndex={0}
+                role="region"
+                aria-label={`${slide.label} 설명`}
+            >
+                <EmphasizedTitle
+                    id={`heading-${slide.id}`}
+                    text={beat.title ?? slide.title}
+                    highlight={beat.highlight}
+                    alternatives={slideBeats(slide).map(item => ({ text: item.title ?? slide.title, highlight: item.highlight }))}
+                    large
+                />
+                <FadingParagraphs
+                    texts={slideBeats(slide).map(item => item.body ?? slide.body)}
+                    activeText={beat.body ?? slide.body}
+                />
             </div>
         );
     }
@@ -353,7 +476,11 @@ function StandardSlide({ slide, data, beat, beatIndex }: { slide: PresentationSl
                 )}
             </div>
             <div className={styles["slide-visual"]}>
-                {slide.kind === "compare" ? <Comparison key={beatIndex} slide={slide} initialReveal={beat.comparison ?? 50} /> : slide.kind === "map" && slide.images?.[0] ? (
+                {data.id === "hetras" && slide.id === "reference-criteria" ? (
+                    <DeeperenceAnalysis />
+                ) : slide.kind === "compare" ? (
+                    <Comparison key={beatIndex} slide={slide} initialReveal={beat.comparison ?? 50} />
+                ) : slide.kind === "map" && slide.images?.[0] ? (
                     <EvidenceCanvas image={slide.images[0]} />
                 ) : (
                     <div className={styles["image-grid"]}>
@@ -366,11 +493,11 @@ function StandardSlide({ slide, data, beat, beatIndex }: { slide: PresentationSl
 }
 
 export function CasePresentation({ data }: { data: PresentationData }) {
-    const [position, setPosition] = useState<PresentationPosition & { direction: number }>({ slide: 0, beat: 0, direction: 1 });
+    const [position, setPosition] = useState<PresentationPosition>({ slide: 0, beat: 0 });
     const main = useRef<HTMLElement>(null);
     const current = useRef<PresentationPosition>({ slide: 0, beat: 0 });
     const transitionUntil = useRef(0);
-    const touch = useRef<{ x: number; y: number; scrolls: boolean } | null>(null);
+    const touch = useRef<{ x: number; y: number; scrolls: boolean; scrollsHorizontally: boolean } | null>(null);
     const reduced = useReducedMotion();
     const slide = data.slides[position.slide];
     const beats = slideBeats(slide);
@@ -391,7 +518,7 @@ export function CasePresentation({ data }: { data: PresentationData }) {
         else if (active?.closest("[data-slide], [data-deck-navigation]")) main.current?.focus({ preventScroll: true });
         current.current = next;
         transitionUntil.current = now + (reduced ? 120 : changedSlide ? 450 : data.slides[next.slide].kind === "gift" ? 560 : 320);
-        setPosition({ ...next, direction: next.slide > previous.slide || (next.slide === previous.slide && next.beat > previous.beat) ? 1 : -1 });
+        setPosition(next);
         return true;
     }, [data.slides, reduced]);
 
@@ -450,6 +577,8 @@ export function CasePresentation({ data }: { data: PresentationData }) {
         if (!target || event.defaultPrevented || event.repeat || event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || target.closest(nativeInteraction) || main.current?.querySelector("dialog[open]")) return;
         const vertical = event.key === "ArrowUp" || event.key === "ArrowDown";
         if (vertical && main.current && hasScrollableParent(target, main.current, "y")) return;
+        const horizontal = event.key === "ArrowLeft" || event.key === "ArrowRight";
+        if (horizontal && main.current && hasScrollableParent(target, main.current, "x")) return;
         const direction = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : null;
         if (direction !== null) {
             event.preventDefault();
@@ -469,6 +598,7 @@ export function CasePresentation({ data }: { data: PresentationData }) {
             x: event.touches[0].clientX,
             y: event.touches[0].clientY,
             scrolls: main.current ? hasScrollableParent(target, main.current, "y") : false,
+            scrollsHorizontally: main.current ? hasScrollableParent(target, main.current, "x") : false,
         };
     }
 
@@ -478,7 +608,7 @@ export function CasePresentation({ data }: { data: PresentationData }) {
         if (!start || !event.changedTouches[0]) return;
         const dx = event.changedTouches[0].clientX - start.x;
         const dy = event.changedTouches[0].clientY - start.y;
-        if (Math.abs(dx) >= 64 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
+        if (!start.scrollsHorizontally && Math.abs(dx) >= 64 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
         else if (!start.scrolls && Math.abs(dy) >= 72 && Math.abs(dy) > Math.abs(dx) * 1.4) move(dy < 0 ? 1 : -1);
     }
 
@@ -487,56 +617,54 @@ export function CasePresentation({ data }: { data: PresentationData }) {
 
     return (
         <MotionConfig reducedMotion="user">
-            <LayoutGroup id={`case-${data.id}`}>
-                <main
-                    ref={main}
-                    className={styles.presentation}
-                    lang="ko"
-                    tabIndex={-1}
-                    onKeyDown={keys}
-                    onTouchStart={touchStart}
-                    onTouchEnd={touchEnd}
-                    onTouchCancel={() => { touch.current = null; }}
-                    aria-label={`${data.name} 프로젝트 발표`}
-                    aria-describedby="presentation-instructions"
-                    aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"
-                    data-current-slide={slide.id}
-                    data-beat-index={position.beat}
-                    data-beat-count={beats.length}
+            <main
+                id={`${data.id}-presentation`}
+                ref={main}
+                className={styles.presentation}
+                lang="ko"
+                tabIndex={-1}
+                onKeyDown={keys}
+                onTouchStart={touchStart}
+                onTouchEnd={touchEnd}
+                onTouchCancel={() => { touch.current = null; }}
+                aria-label={`${data.name} 프로젝트 발표`}
+                aria-describedby="presentation-instructions"
+                aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"
+                data-current-slide={slide.id}
+                data-beat-index={position.beat}
+                data-beat-count={beats.length}
+            >
+                <h1 className={styles["sr-only"]}>{data.name} 리디자인 발표</h1>
+                <p id="presentation-instructions" className={styles["sr-only"]}>방향키와 세로 스크롤은 현재 장의 설명과 선택 항목을 차례로 진행한 뒤 다음 장으로 이동합니다. 반대 방향은 이전 단계로 돌아갑니다. 확대 자료와 입력 도구에서는 원래 조작이 유지됩니다.</p>
+                <div className={styles.stage}>
+                    <AnimatePresence initial={false} mode="wait">
+                        <motion.section
+                            key={slide.id}
+                            data-slide
+                            id={`chapter-${slide.id}`}
+                            aria-labelledby={`heading-${slide.id}`}
+                            aria-roledescription="슬라이드"
+                            className={styles.slide}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: reduced ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                            {slide.choices?.length ? <Explorer slide={slide} beat={beat} chooseBeat={next => chooseBeat(slide.id, next)} /> : <StandardSlide slide={slide} data={data} beat={beat} beatIndex={position.beat} />}
+                        </motion.section>
+                    </AnimatePresence>
+                </div>
+                <nav
+                    id={`${data.id}-presentation-navigation`}
+                    className={styles["assistive-navigation"]}
+                    data-deck-navigation
+                    aria-label="발표 단계 이동"
                 >
-                    <h1 className={styles["sr-only"]}>{data.name} 리디자인 발표</h1>
-                    <p id="presentation-instructions" className={styles["sr-only"]}>방향키와 세로 스크롤은 현재 장의 설명과 선택 항목을 차례로 진행한 뒤 다음 장으로 이동합니다. 반대 방향은 이전 단계로 돌아갑니다. 확대 자료와 입력 도구에서는 원래 조작이 유지됩니다.</p>
-                    <div className={styles.stage}>
-                        <AnimatePresence initial={false} mode="wait" custom={position.direction}>
-                            <motion.section
-                                key={slide.id}
-                                data-slide
-                                id={`chapter-${slide.id}`}
-                                aria-labelledby={`heading-${slide.id}`}
-                                aria-roledescription="슬라이드"
-                                className={styles.slide}
-                                custom={position.direction}
-                                variants={{
-                                    enter: (value: number) => ({ opacity: 0, y: reduced ? 0 : value * 24 }),
-                                    visible: { opacity: 1, y: 0 },
-                                    exit: (value: number) => ({ opacity: 0, y: reduced ? 0 : value * -14 }),
-                                }}
-                                initial="enter"
-                                animate="visible"
-                                exit="exit"
-                                transition={{ duration: reduced ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-                            >
-                                {slide.choices?.length ? <Explorer slide={slide} deckId={data.id} beat={beat} chooseBeat={next => chooseBeat(slide.id, next)} /> : <StandardSlide slide={slide} data={data} beat={beat} beatIndex={position.beat} />}
-                            </motion.section>
-                        </AnimatePresence>
-                    </div>
-                    <nav className={styles["assistive-navigation"]} data-deck-navigation aria-label="발표 단계 이동">
-                        <button type="button" disabled={first} onClick={() => move(-1)}>이전 단계</button>
-                        <button type="button" disabled={last} onClick={() => move(1)}>다음 단계</button>
-                    </nav>
-                    <p className={styles["sr-only"]} aria-live="polite" aria-atomic="true">{data.slides.length}장 중 {position.slide + 1}장. {slide.label}. {beats.length}단계 중 {position.beat + 1}단계.</p>
-                </main>
-            </LayoutGroup>
+                    <button type="button" disabled={first} onClick={() => move(-1)}>이전 단계</button>
+                    <button type="button" disabled={last} onClick={() => move(1)}>다음 단계</button>
+                </nav>
+                <p className={styles["sr-only"]} aria-live="polite" aria-atomic="true">{data.slides.length}장 중 {position.slide + 1}장. {slide.label}. {beats.length}단계 중 {position.beat + 1}단계.</p>
+            </main>
         </MotionConfig>
     );
 }
