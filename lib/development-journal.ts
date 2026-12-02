@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Marked, Renderer, TextRenderer } from "marked";
+import { journalSourceHash, translateJournalTokens } from "./development-journal-translations.mjs";
+
+type JournalLocale = "en" | "ko";
+type JournalCatalog = { schemaVersion: number; locale: string; sourceSha256: string; entries: Record<string, string> };
 
 export type JournalHeading = { id: string; text: string; depth: number };
 
@@ -32,44 +36,43 @@ export function journalDestination(href: string, image = false) {
 
 type JournalTask = { id: string; title: string; time: string | null };
 type JournalTaskGroup = { date: string | null; tasks: JournalTask[] };
+export type DevelopmentJournal = { html: string; headings: JournalHeading[]; taskGroups: JournalTaskGroup[] };
 
 const taskDatePattern = /^(\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4})(?:, (.+?))?(?: [-—] |: )(.+)$/;
 
-function groupJournalTasks(headings: JournalHeading[]) {
+function groupJournalTasks(headings: JournalHeading[], sourceHeadings = headings, locale: JournalLocale = "en") {
     const groups = new Map<string | null, JournalTaskGroup>();
     let currentDate: string | null = null;
 
-    for (const heading of headings) {
+    for (const [index, heading] of headings.entries()) {
         if (heading.depth !== 3) continue;
-        const dated = taskDatePattern.exec(heading.text);
+        const dated = taskDatePattern.exec(sourceHeadings[index].text);
         if (dated) currentDate = dated[1];
         const group = groups.get(currentDate) ?? { date: currentDate, tasks: [] };
-        group.tasks.push({ id: heading.id, title: dated?.[3] ?? heading.text, time: dated?.[2]?.trim() ?? null });
+        const title = locale === "ko" ? heading.text.replace(/^\d{4}년 \d{1,2}월 \d{1,2}일(?:, .+?)?(?: [-] |: )/, "") : dated?.[3] ?? heading.text;
+        group.tasks.push({ id: heading.id, title, time: dated?.[2]?.trim() ?? null });
         groups.set(currentDate, group);
     }
 
     return [...groups.values()];
 }
 
-export function renderDevelopmentJournal(markdown: string) {
+export function renderDevelopmentJournal(markdown: string, locale: JournalLocale = "en", catalog?: JournalCatalog): DevelopmentJournal {
+    const sourceHeadings: JournalHeading[] | null = locale === "ko" ? renderDevelopmentJournal(markdown).headings : null;
+    if (locale === "ko" && !catalog) throw new Error("The Korean journal requires its complete translation catalog");
     const headings: JournalHeading[] = [];
     const ids = new Set([...markdown.matchAll(/<a id="([a-z0-9-]+)"><\/a>/g)].map((match) => match[1]));
     const fallbackRenderer = new Renderer();
     const marked = new Marked({ gfm: true });
 
     marked.use({
-        walkTokens(token) {
-            if (token.type === "link" || token.type === "image") {
-                token.href = journalDestination(token.href, token.type === "image");
-            }
-        },
         renderer: {
             heading({ tokens, depth }) {
                 const text = this.parser.parseInline(tokens, new TextRenderer());
                 const base = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "section";
-                let id = base;
+                let id = sourceHeadings?.[headings.length]?.id ?? base;
                 let suffix = 2;
-                while (ids.has(id)) id = `${base}-${suffix++}`;
+                if (!sourceHeadings) while (ids.has(id)) id = `${base}-${suffix++}`;
                 ids.add(id);
                 headings.push({ id, text, depth });
                 return `<h${depth} id="${id}" tabindex="-1">${this.parser.parseInline(tokens)}</h${depth}>\n`;
@@ -87,16 +90,27 @@ export function renderDevelopmentJournal(markdown: string) {
             },
             table(token) {
                 fallbackRenderer.parser = this.parser;
-                return `<div class="journal-table-scroll" role="region" aria-label="Development record table" tabindex="0">${fallbackRenderer.table(token)}</div>\n`;
+                const label = locale === "ko" ? "개발 기록 표" : "Development record table";
+                return `<div class="journal-table-scroll" role="region" aria-label="${label}" tabindex="0">${fallbackRenderer.table(token)}</div>\n`;
             },
         },
     });
 
-    const html = marked.parse(markdown, { async: false });
-    return { html, headings, taskGroups: groupJournalTasks(headings) };
+    const tokens = marked.lexer(markdown);
+    if (catalog && locale === "ko") translateJournalTokens(tokens, catalog);
+    marked.walkTokens(tokens, (token) => {
+        if (token.type === "link" || token.type === "image") token.href = journalDestination(token.href, token.type === "image");
+    });
+    const html = marked.parser(tokens);
+    return { html, headings, taskGroups: groupJournalTasks(headings, sourceHeadings ?? headings, locale) };
 }
 
-export function getDevelopmentJournal() {
+export function getDevelopmentJournal(locale: JournalLocale = "en") {
     const markdown = readFileSync(join(process.cwd(), "docs", "portfolio-development-log.md"), "utf8");
-    return renderDevelopmentJournal(markdown);
+    if (locale === "en") return renderDevelopmentJournal(markdown);
+    const catalog: JournalCatalog = JSON.parse(readFileSync(join(process.cwd(), "docs", "translations", "development-journal.ko.json"), "utf8"));
+    if (catalog.schemaVersion !== 1 || catalog.locale !== "ko" || catalog.sourceSha256 !== journalSourceHash(markdown)) {
+        throw new Error("The Korean journal catalog does not match the complete current source");
+    }
+    return renderDevelopmentJournal(markdown, locale, catalog);
 }
