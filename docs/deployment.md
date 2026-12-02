@@ -1,5 +1,34 @@
 # Deployment
 
+## Focused interface and stepped presentations — 2 December 2026
+
+**Status: the reviewed application and complete journal were deployed by the existing native main push trigger; the exact logged Worker version was independently observed at 100% traffic.** This release removes the requested interface chrome, uses the supplied Arc carousel composition, moves the existing tools in four draggable glass rows, and synchronizes both stepped presentations with the replacement manuscript. The complete account remains in [Part XXIV](portfolio-development-log.md#focused-content-and-stepped-presentations); [verification](verification.md) distinguishes local and source checks from browser observations.
+
+| Release identity | Observed value |
+| --- | --- |
+| Repository and branch | `hslcrb/iris-theme` / `main` |
+| Source PR | [15](https://github.com/hslcrb/iris-theme/pull/15) |
+| Source merge | `3c855e783e4b1f449a77db494fb4f5d0903e17c0` |
+| Reviewed PR head | `39f4986ff348b38a2ff1035e0076284cdb180b98` |
+| Exact source tree | `c6f3a5c4c79d32a376d5ee9fa98c7c0469803476` |
+| Anchored COMMENT review | [6144352217](https://github.com/hslcrb/iris-theme/pull/15#pullrequestreview-6144352217) |
+| Native source build | `375d2f22-e676-4a21-92c3-c73fed5c431c` |
+| Build event and source | `push_event`, `main`, exact source merge above |
+| Build created | `2026-12-02T03:37:11.252Z` |
+| Build completed | `2026-12-02T03:39:00.074Z` (12:39:00 Asia/Seoul) |
+| Logged and active Worker version | `e663f9ae-1208-40a1-84d5-8d09324100b3` |
+| Active deployment | `180b1c99-bd6a-4dac-b03c-fdf6353d93ab` |
+| Deployment created | `2026-12-02T03:38:56.602254Z` |
+| Traffic | 100% on the logged version |
+
+The four focused source commits are `8f457a616a75042247d1ecf78130f3f436cfa7ca` (main-page cleanup and typography), `cf95ad47f5eca951b2c693fa54eb4cb15a56c309` (Arc carousel and moving tools), `32f387986164beaa80898037828edd72fe866f8b` (manuscript and stepped decks), and `39f4986ff348b38a2ff1035e0076284cdb180b98` (the full journal). The review is an exact-head comment from the connected owner account, not approval by a separate GitHub identity.
+
+The unchanged native configuration targets Worker `iris-theme`, script tag `fa8d1689bac441618d0d62c2b52b0f1f`, and trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc`. Automatic builds remain enabled, previews remain disabled, root is `/`, branch includes `main`, path includes `*`, and both exclusion lists are empty. It runs `npm ci && npm run build`, followed by `npx --yes cf@1.0.0-rc.6 deploy ./out`. The all-path setting includes the rendered journal. This release required no configuration mutation, manual retry, asset upload or GitHub Actions workflow.
+
+The frozen local export contains 391 files and 31,625,348 bytes. Its 21 routes include the Korean and English portfolio, Hetras at `/third-portfolio/pres/`, canonical Sejong at `/third-portfolio/pres-2/`, the retained root Sejong alias, and the complete development reader. The source journal is 683,560 bytes with SHA-256 `ea3673096388d9c874e447cd2f28479ba7d53147ff0a18465cd1bf545e508d52`; all 743,925 characters of its canonical rendered article occur intact in the export.
+
+No browser was operated for this revision under the current `AGENTS.md` restriction. The source, local-export and native release checks do not establish fresh visual or gesture results; prior captures remain historical evidence. These two receipt files are outside the rendered journal. Their publication requires no additional local content build, while the unchanged all-path trigger still builds their ordinary main merge.
+
 ## Monochrome identity, GitHub projects and contained presentations — 2 December 2026
 
 **Status: the final reviewed application and complete illustrated journal are deployed from an observed automatic main push. The native build's exact Worker version is independently active at 100% traffic.** This release adds the supplied monochrome identity marks, a collection of twenty-four actual repositories, the real contribution calendar and contained Hetras/Sejong slides. Sejong's canonical address is now nested under the Third Portfolio. [Part XXIII](portfolio-development-log.md#monochrome-github-and-contained-presentations) preserves the implementation, failed native initialization, successful recovery and browser observations.
