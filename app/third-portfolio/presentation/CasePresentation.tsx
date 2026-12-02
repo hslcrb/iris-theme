@@ -500,73 +500,10 @@ export function CasePresentation({ data }: { data: PresentationData }) {
     const transitionUntil = useRef(0);
     const wheel = useRef(createPresentationWheelGesture());
     const touch = useRef<{ x: number; y: number; scrolls: boolean; scrollsHorizontally: boolean } | null>(null);
-    // Temporary, opt-in input observation; removed after the production check.
-    const inputTrace = useRef<{ enabled: boolean; lastAt: number | null; entries: unknown[] }>({ enabled: false, lastAt: null, entries: [] });
     const reduced = useReducedMotion();
     const slide = data.slides[position.slide];
     const beats = slideBeats(slide);
     const beat = beats[position.beat];
-
-    const beginInputTrace = useCallback((event: WheelEvent | KeyboardEvent<HTMLElement> | TouchEvent<HTMLElement>) => {
-        if (!inputTrace.current.enabled) return null;
-        const raw = "nativeEvent" in event ? event.nativeEvent : event;
-        const target = raw.target instanceof Element ? raw.target : null;
-        const wheelEvent = raw.type === "wheel" ? raw as WheelEvent : null;
-        const keyEvent = raw.type === "keydown" ? raw as KeyboardEvent<HTMLElement>["nativeEvent"] : null;
-        const touchEvent = raw.type.startsWith("touch") ? raw as TouchEvent<HTMLElement>["nativeEvent"] : null;
-        const point = touchEvent?.changedTouches[0];
-        const at = performance.now();
-        const horizontal = wheelEvent ? Math.abs(wheelEvent.deltaX) > Math.abs(wheelEvent.deltaY) : keyEvent ? /Arrow(Left|Right)/.test(keyEvent.key) : false;
-        const native = Boolean(target && (target.closest(touchEvent ? `${nativeInteraction}, button, a, [data-no-swipe]` : nativeInteraction) || main.current?.querySelector("dialog[open]") || (main.current && hasScrollableParent(target, main.current, horizontal ? "x" : "y")))) || Boolean(wheelEvent && horizontal) || Boolean(raw.ctrlKey || raw.metaKey || raw.altKey || raw.shiftKey);
-        return {
-            type: raw.type,
-            at,
-            before: { ...current.current },
-            target: target?.tagName.toLowerCase() ?? null,
-            native,
-            trusted: raw.isTrusted,
-            key: keyEvent ? (/^(Arrow(Up|Down|Left|Right)|Home|End|PageUp|PageDown| )$/.test(keyEvent.key) ? keyEvent.key === " " ? "Space" : keyEvent.key : "other") : undefined,
-            repeat: keyEvent?.repeat,
-            composing: keyEvent?.isComposing,
-            deltaMode: wheelEvent?.deltaMode,
-            deltaX: wheelEvent?.deltaX ?? (point && touch.current ? point.clientX - touch.current.x : undefined),
-            deltaY: wheelEvent?.deltaY ?? (point && touch.current ? point.clientY - touch.current.y : undefined),
-            touches: touchEvent?.touches.length,
-            transitionRemaining: Math.max(0, transitionUntil.current - at),
-            wheelGap: wheelEvent && Number.isFinite(wheel.current.lastAt) ? at - wheel.current.lastAt : null,
-            wheelBefore: wheelEvent ? { ...wheel.current } : undefined,
-        };
-    }, []);
-
-    const finishInputTrace = useCallback((event: WheelEvent | KeyboardEvent<HTMLElement> | TouchEvent<HTMLElement>, entry: NonNullable<ReturnType<typeof beginInputTrace>>) => {
-        const after = { ...current.current };
-        const direction = Math.sign(after.slide !== entry.before.slide ? after.slide - entry.before.slide : after.beat - entry.before.beat);
-        const native = entry.native || (entry.type === "wheel" && wheel.current.native);
-        inputTrace.current.entries.push({
-            ...entry,
-            gap: inputTrace.current.lastAt === null ? null : entry.at - inputTrace.current.lastAt,
-            native,
-            classification: native ? "native" : direction ? "deck" : "held",
-            direction,
-            after,
-            defaultPrevented: event.defaultPrevented,
-            wheelAfter: entry.type === "wheel" ? { ...wheel.current } : undefined,
-        });
-        inputTrace.current.lastAt = entry.at;
-        inputTrace.current.entries = inputTrace.current.entries.slice(-32);
-        main.current?.setAttribute("data-input-trace", JSON.stringify(inputTrace.current.entries));
-    }, []);
-
-    useEffect(() => {
-        const element = main.current;
-        const trace = inputTrace.current;
-        trace.enabled = new URLSearchParams(window.location.search).get("inspect-input") === "1";
-        if (trace.enabled) element?.setAttribute("data-input-trace", "[]");
-        return () => {
-            trace.enabled = false;
-            element?.removeAttribute("data-input-trace");
-        };
-    }, []);
 
     const commit = useCallback((next: PresentationPosition, direct = false) => {
         const now = performance.now();
@@ -602,91 +539,65 @@ export function CasePresentation({ data }: { data: PresentationData }) {
         const element = main.current;
         if (!element) return;
         function onWheel(event: WheelEvent) {
-            const inspection = beginInputTrace(event);
-            try {
-                const target = event.target instanceof Element ? event.target : null;
-                if (!target || !element) return;
-                const now = performance.now();
-                const native = Boolean(event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || target.closest(nativeInteraction) || element.querySelector("dialog[open]") || hasScrollableParent(target, element, "y") || Math.abs(event.deltaX) > Math.abs(event.deltaY));
-                const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element.clientHeight : 1;
-                const delta = event.deltaY * unit;
-                const direction = readPresentationWheelGesture(wheel.current, {
-                    time: now,
-                    delta,
-                    native,
-                    ready: now >= transitionUntil.current,
-                });
-                if (wheel.current.native || Math.abs(delta) < 0.5) return;
-                if (event.cancelable) event.preventDefault();
-                if (direction) move(direction);
-            } finally {
-                if (inspection) finishInputTrace(event, inspection);
-            }
+            const target = event.target instanceof Element ? event.target : null;
+            if (!target || !element) return;
+            const now = performance.now();
+            const native = Boolean(event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || target.closest(nativeInteraction) || element.querySelector("dialog[open]") || hasScrollableParent(target, element, "y") || Math.abs(event.deltaX) > Math.abs(event.deltaY));
+            const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element.clientHeight : 1;
+            const delta = event.deltaY * unit;
+            const direction = readPresentationWheelGesture(wheel.current, {
+                time: now,
+                delta,
+                native,
+                ready: now >= transitionUntil.current,
+            });
+            if (wheel.current.native || Math.abs(delta) < 0.5) return;
+            if (event.cancelable) event.preventDefault();
+            if (direction) move(direction);
         }
 
         element.addEventListener("wheel", onWheel, { passive: false });
         return () => element.removeEventListener("wheel", onWheel);
-    }, [move, beginInputTrace, finishInputTrace]);
+    }, [move]);
 
     function keys(event: KeyboardEvent<HTMLElement>) {
-        const inspection = beginInputTrace(event);
-        try {
-            const target = event.target instanceof Element ? event.target : null;
-            if (!target || event.defaultPrevented || event.repeat || event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || target.closest(nativeInteraction) || main.current?.querySelector("dialog[open]")) return;
-            const vertical = event.key === "ArrowUp" || event.key === "ArrowDown";
-            if (vertical && main.current && hasScrollableParent(target, main.current, "y")) return;
-            const horizontal = event.key === "ArrowLeft" || event.key === "ArrowRight";
-            if (horizontal && main.current && hasScrollableParent(target, main.current, "x")) return;
-            const direction = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : null;
-            if (direction !== null) {
-                event.preventDefault();
-                move(direction);
-            } else if (event.key === "Home" || event.key === "End") {
-                event.preventDefault();
-                const slideIndex = event.key === "Home" ? 0 : data.slides.length - 1;
-                commit({ slide: slideIndex, beat: event.key === "Home" ? 0 : slideBeats(data.slides[slideIndex]).length - 1 }, true);
-            }
-        } finally {
-            if (inspection) finishInputTrace(event, inspection);
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target || event.defaultPrevented || event.repeat || event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || target.closest(nativeInteraction) || main.current?.querySelector("dialog[open]")) return;
+        const vertical = event.key === "ArrowUp" || event.key === "ArrowDown";
+        if (vertical && main.current && hasScrollableParent(target, main.current, "y")) return;
+        const horizontal = event.key === "ArrowLeft" || event.key === "ArrowRight";
+        if (horizontal && main.current && hasScrollableParent(target, main.current, "x")) return;
+        const direction = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : null;
+        if (direction !== null) {
+            event.preventDefault();
+            move(direction);
+        } else if (event.key === "Home" || event.key === "End") {
+            event.preventDefault();
+            const slideIndex = event.key === "Home" ? 0 : data.slides.length - 1;
+            commit({ slide: slideIndex, beat: event.key === "Home" ? 0 : slideBeats(data.slides[slideIndex]).length - 1 }, true);
         }
     }
 
     function touchStart(event: TouchEvent<HTMLElement>) {
-        const inspection = beginInputTrace(event);
-        try {
-            touch.current = null;
-            const target = event.target instanceof Element ? event.target : null;
-            if (!target || event.touches.length !== 1 || target.closest(`${nativeInteraction}, button, a, [data-no-swipe]`) || main.current?.querySelector("dialog[open]")) return;
-            touch.current = {
-                x: event.touches[0].clientX,
-                y: event.touches[0].clientY,
-                scrolls: main.current ? hasScrollableParent(target, main.current, "y") : false,
-                scrollsHorizontally: main.current ? hasScrollableParent(target, main.current, "x") : false,
-            };
-        } finally {
-            if (inspection) finishInputTrace(event, inspection);
-        }
+        touch.current = null;
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target || event.touches.length !== 1 || target.closest(`${nativeInteraction}, button, a, [data-no-swipe]`) || main.current?.querySelector("dialog[open]")) return;
+        touch.current = {
+            x: event.touches[0].clientX,
+            y: event.touches[0].clientY,
+            scrolls: main.current ? hasScrollableParent(target, main.current, "y") : false,
+            scrollsHorizontally: main.current ? hasScrollableParent(target, main.current, "x") : false,
+        };
     }
 
     function touchEnd(event: TouchEvent<HTMLElement>) {
-        const inspection = beginInputTrace(event);
-        try {
-            const start = touch.current;
-            touch.current = null;
-            if (!start || !event.changedTouches[0]) return;
-            const dx = event.changedTouches[0].clientX - start.x;
-            const dy = event.changedTouches[0].clientY - start.y;
-            if (!start.scrollsHorizontally && Math.abs(dx) >= 64 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
-            else if (!start.scrolls && Math.abs(dy) >= 72 && Math.abs(dy) > Math.abs(dx) * 1.4) move(dy < 0 ? 1 : -1);
-        } finally {
-            if (inspection) finishInputTrace(event, inspection);
-        }
-    }
-
-    function touchCancel(event: TouchEvent<HTMLElement>) {
-        const inspection = beginInputTrace(event);
+        const start = touch.current;
         touch.current = null;
-        if (inspection) finishInputTrace(event, inspection);
+        if (!start || !event.changedTouches[0]) return;
+        const dx = event.changedTouches[0].clientX - start.x;
+        const dy = event.changedTouches[0].clientY - start.y;
+        if (!start.scrollsHorizontally && Math.abs(dx) >= 64 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
+        else if (!start.scrolls && Math.abs(dy) >= 72 && Math.abs(dy) > Math.abs(dx) * 1.4) move(dy < 0 ? 1 : -1);
     }
 
     const first = position.slide === 0 && position.beat === 0;
@@ -703,7 +614,7 @@ export function CasePresentation({ data }: { data: PresentationData }) {
                 onKeyDown={keys}
                 onTouchStart={touchStart}
                 onTouchEnd={touchEnd}
-                onTouchCancel={touchCancel}
+                onTouchCancel={() => { touch.current = null; }}
                 aria-label={`${data.name} 프로젝트 발표`}
                 aria-describedby="presentation-instructions"
                 aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"

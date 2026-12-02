@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { Marked } from "marked";
-import { journalDestination, renderDevelopmentJournal } from "../lib/development-journal.ts";
+import { getDevelopmentJournal, journalDestination, renderDevelopmentJournal } from "../lib/development-journal.ts";
+import { chooseJournalLocale, journalDateLabel, journalLocaleHref } from "../lib/development-journal-locale.ts";
+import { journalSourceHash, journalTranslationSegments, normalizeJournalPunctuation, restoreJournalSegment } from "../lib/development-journal-translations.mjs";
 
 test("the complete canonical journal renders all headings, anchors, images and table rows", () => {
     const source = readFileSync(new URL("../docs/portfolio-development-log.md", import.meta.url), "utf8");
@@ -68,4 +70,87 @@ test("the canonical index reaches every task once and leaves the long-form sourc
     assert.ok(taskGroups.some(({ date }) => date === "29 November 2026"));
     assert.ok(taskGroups.some(({ date }) => date === "30 November 2026"));
     assert.ok(html.includes('id="recorded-commit-sequence"'));
+});
+
+test("journal locale selection respects manual choice, browser order and native fragments", () => {
+    assert.equal(chooseJournalLocale("en", ["ko-KR"]), "en");
+    assert.equal(chooseJournalLocale("ko", ["en-AU"]), "ko");
+    assert.equal(chooseJournalLocale(null, ["fr-FR", "ko-KR", "en"]), "ko");
+    assert.equal(chooseJournalLocale(null, ["en-AU", "ko-KR"]), "en");
+    assert.equal(chooseJournalLocale("invalid", ["ja-JP"]), "en");
+    assert.equal(journalLocaleHref("ko", "#original-portal"), "/development/ko/#original-portal");
+    assert.equal(journalLocaleHref("en", "javascript:alert(1)"), "/development/en/");
+    assert.equal(journalDateLabel("2 December 2026", "ko"), "2026년 12월 2일");
+});
+
+test("journal punctuation preserves generated destinations and accepts colon dates", () => {
+    const original = "## Part I — Original\n\n### 29 November 2026 — First task\n\n### 2 December 2026: New task\n";
+    const before = renderDevelopmentJournal(original);
+    const after = renderDevelopmentJournal(normalizeJournalPunctuation(original));
+    assert.deepEqual(after.headings.map(({ id }) => id), before.headings.map(({ id }) => id));
+    assert.deepEqual(after.taskGroups.map(({ date }) => date), ["29 November 2026", "2 December 2026"]);
+    assert.ok(!normalizeJournalPunctuation(original).includes("\u2014"));
+});
+
+test("the translation contract preserves complete dates, links and literal code", () => {
+    const [segment] = journalTranslationSegments("2 December 2026: Built `npm run build` with [source](content-sources.md) and 37 checks.");
+    const translated = segment.text.replace("Built", "실행").replace("with", "사용").replace("source", "원문").replace("and", "및").replace("checks", "개 검증");
+    const restored = restoreJournalSegment(segment, translated);
+    assert.ok(restored.includes("2026년 12월 2일"));
+    assert.ok(restored.includes("`npm run build`"));
+    assert.ok(restored.includes("[원문](content-sources.md)"));
+    assert.ok(restored.includes("37"));
+    assert.throws(() => restoreJournalSegment(segment, translated.replace("__J0000__", "")), /placeholders differ/);
+    assert.throws(() => restoreJournalSegment(segment, `${translated} <script>bad</script>`), /raw HTML/);
+    const [prose] = journalTranslationSegments("This complete paragraph must remain fully translated and preserve every qualification.");
+    assert.throws(() => restoreJournalSegment(prose, prose.text), /Untranslated prose/);
+    const [partialDate] = journalTranslationSegments("Expanded on 30 November with Hetras, No.17 Fig and lily of the valley.");
+    const localizedDate = restoreJournalSegment(partialDate, partialDate.text.replace("Expanded on", "확장한 날짜:").replace("with", "사용:").replace("and", "및"));
+    assert.ok(localizedDate.includes("11월 30일"));
+    assert.ok(!localizedDate.includes("30년"));
+    assert.ok(localizedDate.includes("헤트라스"));
+    assert.ok(localizedDate.includes("No.17 Fig"));
+    assert.ok(localizedDate.includes("은방울꽃"));
+});
+
+test("the localized fixture keeps every canonical heading, image, table and task target", () => {
+    const source = "# Journal\n\n<a id=\"stable-anchor\"></a>\n\n### 2 December 2026: Complete task\n\nA [source](content-sources.md) with `literal`.\n\n![Actual image](images/development/initial-portal.png)\n\n| Evidence | Result |\n| --- | --- |\n| Build | Passed |\n";
+    const dictionary = {
+        Journal: "개발기",
+        "2 December 2026: Complete task": "2026년 12월 2일: 전체 작업",
+        "A [source](content-sources.md) with `literal`.": "`literal`과 [원문](content-sources.md).",
+        "![Actual image](images/development/initial-portal.png)": "![실제 이미지](images/development/initial-portal.png)",
+        Evidence: "근거", Result: "결과", Build: "빌드", Passed: "통과",
+    };
+    const entries = Object.fromEntries(journalTranslationSegments(source).map(({ id, source: text }) => [id, dictionary[text]]));
+    const catalog = { schemaVersion: 1, locale: "ko", sourceSha256: journalSourceHash(source), entries };
+    const english = renderDevelopmentJournal(source);
+    const korean = renderDevelopmentJournal(source, "ko", catalog);
+    assert.deepEqual(korean.headings.map(({ id }) => id), english.headings.map(({ id }) => id));
+    assert.deepEqual(korean.taskGroups.map(({ date, tasks }) => [date, tasks.map(({ id }) => id)]), english.taskGroups.map(({ date, tasks }) => [date, tasks.map(({ id }) => id)]));
+    assert.ok(korean.html.includes('id="stable-anchor"'));
+    assert.ok(korean.html.includes('alt="실제 이미지"'));
+    assert.ok(korean.html.includes('aria-label="개발 기록 표"'));
+    assert.equal((korean.html.match(/<tr>/g) || []).length, (english.html.match(/<tr>/g) || []).length);
+    assert.throws(() => renderDevelopmentJournal(source, "ko", { ...catalog, entries: {} }), /Missing Korean/);
+    const altered = { ...entries };
+    const linked = journalTranslationSegments(source).find(({ source: text }) => text.startsWith("A [source]"));
+    altered[linked.id] = "`literal`과 [원문](different.md).";
+    assert.throws(() => renderDevelopmentJournal(source, "ko", { ...catalog, entries: altered }), /evidence differs/);
+});
+
+test("the checked-in Korean catalog covers the complete current source without fallback", () => {
+    const english = getDevelopmentJournal();
+    const korean = getDevelopmentJournal("ko");
+    assert.deepEqual(korean.headings.map(({ id }) => id), english.headings.map(({ id }) => id));
+    assert.deepEqual(korean.taskGroups.map(({ date, tasks }) => [date, tasks.map(({ id }) => id)]), english.taskGroups.map(({ date, tasks }) => [date, tasks.map(({ id }) => id)]));
+    for (const tag of ["img", "table", "tr", "li", "p"]) {
+        assert.equal((korean.html.match(new RegExp(`<${tag}(?: |>)`, "g")) || []).length, (english.html.match(new RegExp(`<${tag}(?: |>)`, "g")) || []).length);
+    }
+    const destinations = (html) => [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((match) => match[1]).sort();
+    assert.deepEqual(destinations(korean.html), destinations(english.html));
+    const images = (html) => [...html.matchAll(/<img src="([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(images(korean.html), images(english.html));
+    assert.ok(/[가-힣]/.test(korean.html));
+    assert.ok(!korean.html.includes("\u2014"));
 });
