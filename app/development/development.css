@@ -262,6 +262,7 @@
 
 .journal-prose img {
     width: 100%;
+    height: auto;
     margin-block: 40px;
 }
 

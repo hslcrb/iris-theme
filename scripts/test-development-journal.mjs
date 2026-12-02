@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { Marked } from "marked";
+import sharp from "sharp";
 import { getDevelopmentJournal, journalDestination, renderDevelopmentJournal } from "../lib/development-journal.ts";
 import { chooseJournalLocale, journalDateLabel, journalLocaleHref } from "../lib/development-journal-locale.ts";
 import { journalSourceHash, journalTranslationSegments, normalizeJournalPunctuation, restoreJournalSegment } from "../lib/development-journal-translations.mjs";
@@ -33,6 +35,27 @@ test("source-relative links resolve against docs, while images use published pat
     assert.equal(journalDestination("https://rhee.life/"), "https://rhee.life/");
     assert.throws(() => journalDestination("javascript:alert(1)"));
     assert.throws(() => journalDestination("../private/image.png", true));
+});
+
+test("every lazy journal image reserves its real local aspect ratio in both languages", async () => {
+    const checked = new Map();
+    for (const locale of ["en", "ko"]) {
+        const { html } = getDevelopmentJournal(locale);
+        for (const [element] of html.matchAll(/<img\b[^>]*>/g)) {
+            const attributes = Object.fromEntries([...element.matchAll(/([a-z]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]));
+            assert.ok(attributes.src.startsWith("/images/development/"));
+            if (!checked.has(attributes.src)) {
+                const source = new URL(`../docs${attributes.src}`, import.meta.url);
+                checked.set(attributes.src, (await sharp(fileURLToPath(source)).metadata()).autoOrient);
+            }
+            const { width, height } = checked.get(attributes.src);
+            assert.equal(Number(attributes.width), width, attributes.src);
+            assert.equal(Number(attributes.height), height, attributes.src);
+            assert.equal(attributes.loading, "lazy");
+        }
+    }
+    assert.ok(checked.size > 0);
+    assert.throws(() => renderDevelopmentJournal("![Missing image](images/development/not-listed.png)"), /Missing or invalid journal image dimensions/);
 });
 
 test("heading fragments remain unique beside published anchors and unsupported raw HTML fails closed", () => {
