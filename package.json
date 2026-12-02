@@ -12,7 +12,7 @@
         "start": "node scripts/preview.mjs",
         "typecheck": "tsc --noEmit",
         "lint": "eslint app components lib",
-        "test:presentation": "node --test scripts/test-presentation-timeline.mjs scripts/test-static-segments.mjs",
+        "test:presentation": "node --test scripts/test-presentation-timeline.mjs scripts/test-static-segments.mjs app/third-portfolio/presentation/steps.test.mjs app/third-portfolio/presentation/wheel-gesture.test.mjs",
         "test:journal": "node --test scripts/test-development-journal.mjs",
         "test:hero": "node --test scripts/test-ai-native-hero.mjs scripts/test-stationary-dots.mjs",
         "test:portfolio": "node --test scripts/test-portfolio-locale.mjs",
