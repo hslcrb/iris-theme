@@ -1,11 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ComponentType, ReactNode } from "react";
 import { NotchedProjectCard as OriginalProjectCard } from "@/components/twentyfirst/generated/packages/maudbenaddi-notched-project-card/components/ui/notched-project-card.js";
 import { ExpandableSkillTags as OriginalSkillTags } from "@/components/twentyfirst/generated/packages/ravikatiyar162-expandable-skill-tags/components/ui/expandable-skill-tags.js";
 import { featuredProjects, localize } from "./portfolio-content";
 import { profile, credentials, capabilityGroups } from "./portfolio-data";
 import { portfolioTools } from "./tool-catalog";
+import PresentationGateway from "./PresentationGateway";
 import type { PortfolioLocale } from "./locale";
 import styles from "./PortfolioOutline.module.css";
 
@@ -47,7 +47,15 @@ export function IntroductionOutline({ locale, children }: Props) {
                     <p className={styles.description}>{localize(profile.statement, locale)}</p>
                 </div>
                 <dl className={styles.facts}>
-                    <div><dt>{t("School", "학교")}</dt><dd>{localize(profile.school, locale)}</dd></div>
+                    <div>
+                        <dt>{t("School", "학교")}</dt>
+                        <dd>
+                            {localize(profile.school, locale)}
+                            <span className={styles["school-lockup"]}>
+                                <Image src="/third-portfolio/profile/hanbom.svg" width={1979} height={539} alt="" aria-hidden="true" />
+                            </span>
+                        </dd>
+                    </div>
                     <div><dt>{t("Department", "학과")}</dt><dd>{localize(profile.department, locale)}</dd></div>
                     <div><dt>{t("Location", "지역")}</dt><dd>{t("Suwon, Gyeonggi-do", "경기도 수원시")}</dd></div>
                 </dl>
@@ -111,9 +119,7 @@ export function PresentationOutline({ locale }: Props) {
     const t = (en: string, ko: string) => choose(locale, en, ko);
     return (
         <Section id="presentation" index="03" title={t("Presentation", "발표")}>
-            <Link href="/third-portfolio/pres/" className={styles.presentationLink}>
-                <span>{t("Open presentation", "발표 페이지 열기")}</span><span aria-hidden="true">↗</span>
-            </Link>
+            <PresentationGateway locale={locale} />
         </Section>
     );
 }
