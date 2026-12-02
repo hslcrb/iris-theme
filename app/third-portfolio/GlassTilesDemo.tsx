@@ -114,7 +114,7 @@ export default function Demo({ variant = "violet", locale = "en" }: { variant?: 
                 <div className="glass-tools-caption">
                     <div className="glass-tools-heading">
                         <p className="glass-tools-eyebrow">{t("My toolkit", "사용하는 도구")}</p>
-                        <h2 id="glass-tiles-title">{t("The tools behind the work.", "작업을 만드는 도구들.")}</h2>
+                        <h2 id="glass-tiles-title">{t("Tools I use", "작업에 사용하는 도구")}</h2>
                     </div>
                     <div className="glass-tool-picker">
                         <label htmlFor="glass-tool-select">{t(`Explore all ${portfolioTools.length} tools`, `${portfolioTools.length}가지 도구 둘러보기`)}</label>

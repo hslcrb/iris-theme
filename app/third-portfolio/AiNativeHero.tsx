@@ -45,10 +45,10 @@ const heroCopy = {
         controls: "역할 애니메이션",
         work: "스크롤로 둘러보기",
         roles: {
-            publisher: { text: "퍼블리셔", description: "아이디어를 읽히는 화면으로" },
-            developer: { text: "개발자", description: "의도를 담아 작동하는 시스템으로" },
-            partner: { text: "함께하는 파트너", description: "함께 생각하고 더 나은 결과로" },
-            talent: { text: "AI와 일하는 인재", description: "중심에는 사람, 손에는 AI" },
+            publisher: { text: "퍼블리셔", description: "반응형 웹 화면 구현" },
+            developer: { text: "개발자", description: "웹 애플리케이션과 개발 도구 제작" },
+            partner: { text: "함께하는 파트너", description: "기획부터 구현과 검증까지 협업" },
+            talent: { text: "AI와 일하는 인재", description: "초안 작성과 코드 검토에 인공지능 활용" },
         },
     },
 } as const;

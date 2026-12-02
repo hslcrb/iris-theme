@@ -40,11 +40,11 @@ export const profile = {
     department: { en: "Big Data Information Department", ko: "빅데이터정보과" },
     intro: {
         en: "I organize information, design the interface, and build it into a working page.",
-        ko: "정보를 정리하고 화면을 설계해 직접 구현합니다.",
+        ko: "정보를 정리하고 화면을 설계해 직접 구현합니다",
     },
     statement: {
         en: "I start with what someone needs to do. Then I build the route, check it in the browser, and record what changed and why.",
-        ko: "사용자가 하려는 일에서 시작합니다. 그에 맞는 흐름을 만들고, 브라우저에서 확인하고, 무엇을 왜 바꿨는지 기록합니다.",
+        ko: "기획·디자인·개발을 직접 맡고, 구현 과정과 검증 결과를 개발기에 기록합니다",
     },
 } satisfies Record<"name" | "school" | "department" | "intro" | "statement", Bilingual>;
 
@@ -118,7 +118,7 @@ export const capabilityGroups: readonly CapabilityGroup[] = [
         title: { en: "Use AI with a review process", ko: "검증을 포함한 AI 활용" },
         description: {
             en: "I define the brief, use AI to draft and compare approaches, review the changes, and verify the result. I own the decisions and the final work.",
-            ko: "요구사항을 정하고 AI로 초안과 대안을 만듭니다. 변경 내용을 검토하고 결과를 검증하며, 최종 판단과 결과물은 제가 책임집니다.",
+            ko: "인공지능으로 초안과 대안을 만든 뒤, 변경 내용을 직접 검토하고 브라우저에서 확인합니다",
         },
         tools: ["ChatGPT", "Codex", "Git", "GitHub"],
     },
@@ -127,7 +127,7 @@ export const capabilityGroups: readonly CapabilityGroup[] = [
         title: { en: "Explain the decisions", ko: "판단의 근거 전달" },
         description: {
             en: "I keep the source, design reasoning, and implementation connected in presentation materials and a detailed development record.",
-            ko: "원본 자료와 디자인 판단, 구현 결과를 연결해 발표 자료와 개발기에 남깁니다. 결과를 보여주고 그 이유까지 설명합니다.",
+            ko: "원본 자료와 디자인 판단, 구현 결과를 발표 자료와 개발기에 남겨 제작 과정을 설명합니다",
         },
         tools: ["PowerPoint / HanShow", "Excel / HanCell", "Hangul", "Markdown"],
     },

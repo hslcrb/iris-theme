@@ -10,9 +10,9 @@
 .portfolio {
     --muted: #a4a4ad;
     --line: #28282c;
-    --accent: #a5b2ff;
+    --accent: #dedede;
     --surface: #121214;
-    --focus-background: #263047;
+    --focus-background: #242424;
     --focus-foreground: #fff;
     background: #050505;
     color: #f4f4f6;
@@ -67,13 +67,14 @@
 }
 
 .portfolio :is(a, button):focus-visible {
-    outline: 2px solid #bdc7ff;
+    outline: 2px solid #dedede;
     outline-offset: 5px;
 }
 
-.portfolio ::selection {
-    background: #a5b2ff;
-    color: #070712;
+.portfolio::selection,
+.portfolio *::selection {
+    background: rgb(211 211 211 / 30%);
+    color: inherit;
 }
 
 .portfolio :is(section, [id]) {
@@ -97,7 +98,7 @@
     left: 20px;
     padding: 12px 20px;
     border-radius: 9px;
-    background: #253262;
+    background: #242424;
     transform: translateY(-180%);
 }
 

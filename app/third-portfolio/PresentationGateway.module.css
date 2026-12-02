@@ -86,12 +86,6 @@
     background: #252525;
 }
 
-.choice-number {
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-    opacity: 0.65;
-}
-
 .choice-name {
     flex: 1;
     font-size: 16px;
@@ -128,8 +122,7 @@
     perspective: 1100px;
 }
 
-.artwork-label,
-.artwork-index {
+.artwork-label {
     position: absolute;
     left: 22px;
     color: #a0a0a0;
@@ -140,11 +133,6 @@
 
 .artwork-label {
     top: 19px;
-}
-
-.artwork-index {
-    bottom: 18px;
-    font-variant-numeric: tabular-nums;
 }
 
 .artwork-surface {
@@ -349,10 +337,6 @@
 
     .choice-name {
         font-size: 14px;
-    }
-
-    .choice-number {
-        font-size: 10px;
     }
 
     .project-choice svg {

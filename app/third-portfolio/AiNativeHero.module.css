@@ -8,8 +8,8 @@
 }
 
 .hero ::selection {
-    background: #b7fb63;
-    color: #000;
+    background: rgb(211 211 211 / 30%);
+    color: inherit;
 }
 
 .stage {

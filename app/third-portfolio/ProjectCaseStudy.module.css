@@ -47,8 +47,8 @@
 }
 
 .case-shell ::selection {
-    background: #beb5ff;
-    color: #000;
+    background: rgb(211 211 211 / 30%);
+    color: inherit;
 }
 
 .case-shell .evidence-open:focus-visible {
