@@ -1,5 +1,69 @@
 # Verification
 
+## Monochrome identity, GitHub projects and contained presentations — 2 December 2026
+
+**Status: final source [58bc419fa2bb5cc712bafcfdb3b4b2bb4bae26da](https://github.com/hslcrb/iris-theme/commit/58bc419fa2bb5cc712bafcfdb3b4b2bb4bae26da) passed its export gate and automatic native main build, and its exact logged version was independently observed at 100% traffic.** The source tree is `2fc2c8981455bcea1bc945f4ff6f5214df57f18d`. [Deployment](deployment.md) records the reviewed commits and release identities. [Part XXIII](portfolio-development-log.md#monochrome-github-and-contained-presentations) remains the complete narrative.
+
+### Local checks and complete-reader fidelity
+
+| Check | Observed result |
+| --- | --- |
+| Integrated PR 12 regression suites | 32 passed: 5 journal, 17 hero, 4 locale and 6 established presentation/static-export tests |
+| Integrated lint and types | 0 lint errors, 2 unchanged warnings in the archived review component; TypeScript passed |
+| Final six-line application correction | Scoped ESLint, PostCSS parsing and whitespace checks passed |
+| Final illustrated-journal tests | All 5 passed after the complete account and captures were added |
+| Final production export | 21 routes, including both nested presentations and the root Sejong compatibility alias |
+| Frozen export | 381 files, 31,368,439 bytes |
+| Canonical Markdown | 662,601 UTF-8 bytes |
+| Complete canonical rendering | All 721,321 characters present intact in the exported reader |
+| Journal image coverage | 78 occurrences, 75 unique image files; all present |
+| Previous journal preservation | Removing only Part XXIII and its contents entry restores the preceding 634,728 bytes exactly |
+| Canonical Markdown SHA-256 | `aedba3eb085d24f3185f2d633982f13b45f8e8096550433282397a0d2f72320e` |
+| Repository collection | 24 unique identities and valid local temporary SVGs; 22 public destinations and 2 private entries without destinations |
+| Archived originals | 13 original component packages and 35 exact source files preserved |
+
+The existing test suites retain their original scope; they are not described as automated coverage of the new halo movement or wheel gesture. Export inspection resolved local image paths, found no decorative section ordinals in the current main interface, and found no presentation header/footer elements. The Sejong nested route and root compatibility alias both declare `https://iristheme.rhee.life/third-portfolio/pres-2/` as canonical. Historical addresses and earlier examples remain in the journal as evidence of prior work, not current interface instructions.
+
+The contribution fallback contains only daily dates, counts and levels. At acquisition, all 368 records matched the official public GitHub contribution page. Runtime refresh uses the original component's public contribution-data service, with the source distinction and update procedure recorded in [the activity source note](github-activity-source.md). It is not presented as an authenticated official GitHub GraphQL connection or as disclosure of private repository activity.
+
+### PR 12 production review before the two focused corrections
+
+These browser observations belong to source `8e4a2f8e2b6937b8a6ed0b25abcb8b5a4bef6716`, after successful native retry `583cf367-86bb-48b1-ad8c-0643fb5b8802` and independent 100% activation of version `f38e74af-a985-4b72-bc27-fa52a43f9d9d`. The final source changes five selection-color declarations and the selector's accessible name; the earlier screenshots are not relabelled as a second full test of that patch.
+
+The canonical main page displayed twenty-four real repository cards. Hovering the front card slowed and then stopped the shared ring. Three separately sampled card transforms remained unchanged at the later observation. The inspected image reached `blur(0px)` and full brightness while neighboring artwork remained blurred. The project selector selected the private `rhwp-Rheehose-app` and `everland-resort-digital-twin` entries without showing a repository destination; the mobile choice centered the chosen card. At 390 pixels, the document measured 386 pixels wide.
+
+The grayscale photograph and four profile marks loaded, as did the school crest and city emblem. The identity image elements had transparent backgrounds. The actual contribution refresh moved from `loading` to `current` and displayed 25,455 contributions at observation. Its final-day accessible label identified 2 December 2026 and 143 contributions. A left-arrow input moved one calendar column to 25 November and the actual count 247 without leaving the profile. On mobile, the calendar scrolled within its own boundary.
+
+| Measured viewport | Contained slide size | Document result |
+| --- | --- | --- |
+| 1920 × 1080 | 1680 × 940 pixels | Black surrounding margin; no presentation header or footer |
+| 390 × 844 | 339.22 × 742.75 pixels | Width 386 and height 844; no page overflow |
+| 320 × 568 | 277.63 × 499.84 pixels | Width 316 and height 568; no page overflow |
+
+The desktop stage was positioned 118 pixels from the document's left edge and 70 pixels from the top after the viewport was explicitly verified. Initial main focus made the first right-arrow input advance to slide two. An arrow on the native comparison range changed the split from 50 to 51 percent without changing slides. One downward wheel gesture advanced to slide three and did not cascade on the later observation; a separate upward gesture returned to slide two. Home and End reached the corresponding endpoints after the transition lock.
+
+The final Hetras link opened `/third-portfolio/pres-2/` in the same controlled tab, with Sejong at its first of nine slides. Down and right arrows reached the real FigJam architecture material. Its natural-size and fit controls were available, and an arrow within the diagram region retained the current chapter. This establishes input isolation, not an exhaustive test of every pan extent or every slide.
+
+The actual captures are [hovered repository ring](images/development/monochrome-github-and-contained-presentations/project-ring-hover-desktop.jpg), [desktop profile/calendar](images/development/monochrome-github-and-contained-presentations/profile-contributions-desktop.jpg), [mobile profile/calendar](images/development/monochrome-github-and-contained-presentations/profile-contributions-mobile.jpg), [contained Hetras desktop](images/development/monochrome-github-and-contained-presentations/hetras-contained-desktop.jpg) and [contained Sejong mobile](images/development/monochrome-github-and-contained-presentations/sejong-contained-mobile.jpg).
+
+Two specific findings remained after that review. The selector's implicit accessible name included its option text, and the scoped `::selection` foreground using `inherit` resolved to black in the inspected browser. PR 13 gives the selector an explicit localized name and changes the five foreground declarations to `currentColor` while retaining the translucent gray background. Their focused final review is recorded below.
+
+### Focused final-source browser review
+
+These checks followed independent activation of final source `58bc419fa2bb5cc712bafcfdb3b4b2bb4bae26da`. Reloading the canonical Korean main page confirmed that a paragraph in the introduction retained the same `rgb(162, 162, 162)` foreground during selection as its normal text, with the requested `rgba(211, 211, 211, 0.3)` background. The exact localized accessible name “프로젝트 선택” resolved to the native selector, and selecting option 22 showed the private-project state without destination links.
+
+Reloading the canonical nested Sejong page confirmed that its heading retained `rgb(245, 245, 245)` in both normal and selected states, with the same gray selection background. There were still no header or footer elements. A native double-click selected the heading, and the actual captured screen visibly retained the white lettering over the gray highlight. A direct browser-control read of the document-selection API was unsupported, so that operation is not reported as a successful check or as an application failure; the conclusion uses the native selection action, computed styles and inspected capture.
+
+The selection was cleared, temporary viewport overrides were reset and the relevant live tabs were retained for review. These are focused checks of the six-line correction, separate from the earlier full interaction session.
+
+### Automatic final activation and recovery distinction
+
+Final main `push_event` build `fe1d0497-c25b-4121-b9a2-535d58f94ca2` was created at `2026-12-02T02:50:26.783Z` for exact source `58bc419fa2bb5cc712bafcfdb3b4b2bb4bae26da`. It succeeded at `2026-12-02T02:52:27.923Z` (11:52:27 Asia/Seoul), compiling in 9.9 seconds, completing TypeScript in 8.5 seconds and generating twenty-one routes. The upload list includes the full development reader and all five new captures. Eighty-one files were uploaded and 300 were already present.
+
+Its logged version `aea22960-2e06-498e-8f96-fa2e32391e2f` matches deployment `cabf7d00-5c9e-4821-936d-95f6a0f2c0e5`, activated at `2026-12-02T02:52:21.656882Z`, with 100% traffic. This automatic source-to-build-to-version chain is separate from the earlier `manual` job that terminated during initialization and the bounded `retry` that deployed PR 12. The earlier Builds API errors and initialization failure do not establish a Cloudflare-wide outage; no such claim is made.
+
+Physical touch swipes and an operating-system reduced-motion change were not exercised in the reported browser review. Their implementation remains source-reviewed behavior. Native deployment and DOM observations do not establish a remote byte-for-byte comparison of every exported file. These two receipt files are outside the rendered canonical journal, and their publication does not require another local content build. Their own main merge remains subject to the existing all-path automatic trigger.
+
 ## Paired presentations from the current manuscript — 2 December 2026
 
 **Status: the reviewed final source passed the local production gate and its native main build; the exact logged Worker version was independently observed at 100% traffic.** The frozen source is [8a6f08a80c29a54b4b71eb81e1588c62a90a11e9](https://github.com/hslcrb/iris-theme/commit/8a6f08a80c29a54b4b71eb81e1588c62a90a11e9), tree `b1684817caa9a761ae4d781abc7c80a0063902b2`. [Deployment](deployment.md) records the three reviewed pull requests and final release identities. The detailed source correction, design evidence, failures and interactions remain in [Part XXII](portfolio-development-log.md#current-script-and-connected-presentations).
