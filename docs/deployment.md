@@ -1,5 +1,47 @@
 # Deployment
 
+## Paired presentations from the current manuscript — 2 December 2026
+
+**Status: both Korean presentations, the real-content main page and the complete illustrated journal are deployed from reviewed pull-request merges to main. The final native build's exact Worker version was independently verified at 100% traffic.** The presentation content now follows the current root [`script.md`](https://github.com/hslcrb/hifive-himedia-sangse/blob/main/script.md), with ten Hetras chapters followed by nine Sejong chapters. The Hetras ending opens the complete Sejong deck at the literal `/pres-2/` address in the same tab. [Part XXII](portfolio-development-log.md#current-script-and-connected-presentations) records the source correction, original design evidence, implementation, review findings and production observations.
+
+| Release identity | Observed value |
+| --- | --- |
+| Hetras presentation | https://iristheme.rhee.life/third-portfolio/pres/ |
+| Sejong presentation | https://iristheme.rhee.life/pres-2/ |
+| Sejong nested alias | https://iristheme.rhee.life/third-portfolio/pres-2/ |
+| Main presentation gateway | https://iristheme.rhee.life/third-portfolio/ko/#presentation |
+| Complete reader | https://iristheme.rhee.life/development/#current-script-and-connected-presentations |
+| Frozen final source | [8a6f08a80c29a54b4b71eb81e1588c62a90a11e9](https://github.com/hslcrb/iris-theme/commit/8a6f08a80c29a54b4b71eb81e1588c62a90a11e9) |
+| Source tree | `b1684817caa9a761ae4d781abc7c80a0063902b2` |
+| Native build | `ab62405f-78a6-40f0-8b8a-6186a5aa6d50` |
+| Build event | `push_event`, branch `main` |
+| Build created | `2026-12-02T01:52:53.367Z` / 2 December 2026, 10:52:53 Asia/Seoul |
+| Build completed | `success`, `2026-12-02T01:54:08.014Z` / 10:54:08 Asia/Seoul |
+| Logged and independently active Worker version | `cdd0e34f-3222-49e5-80f8-97e56e17a7fc` |
+| Deployment | `8814c033-1965-4cb8-b8d0-68b9a2b28d29` |
+| Activated | `2026-12-02T01:54:00.876087Z` / 2 December 2026, 10:54:00 Asia/Seoul |
+| Traffic | 100% on the stated version |
+
+The final native log records successful compilation in 6.4 seconds, TypeScript completion in 5.8 seconds and all twenty-one generated routes. It explicitly lists the complete development reader and all five new browser captures. The asset stage uploaded ninety files and reused 256. The successful build's reported version matches the independently queried active deployment; a merged pull request alone is not treated as evidence of activation.
+
+### Focused commits and recorded reviews
+
+| Pull request and scope | Exact reviewed head | Recorded review | Merge to main |
+| --- | --- | --- | --- |
+| [7 — source foundation](https://github.com/hslcrb/iris-theme/pull/7) | `946154bd39048d624a6929565088f4afc87dcacb` | [6143258633](https://github.com/hslcrb/iris-theme/pull/7#pullrequestreview-6143258633) | `3641a468a3206e19dd0574942e4f06e3304e9564` |
+| [8 — shared engine and gateway](https://github.com/hslcrb/iris-theme/pull/8) | `aa82a5b8f1b13fd4311f29288405fbb7b45b87ef` | [6143291256](https://github.com/hslcrb/iris-theme/pull/8#pullrequestreview-6143291256) | `be61a98888cd9a91654caf2ec7560cd6377e46db` |
+| [9 — main cleanup and illustrated account](https://github.com/hslcrb/iris-theme/pull/9) | `0ddbd0a8b22de1c020cd06a7644ca944691dffab` | [6143462302](https://github.com/hslcrb/iris-theme/pull/9#pullrequestreview-6143462302) | `8a6f08a80c29a54b4b71eb81e1588c62a90a11e9` |
+
+The GitHub API confirms that all three requests merged to `main` and that each review was submitted against the head stated above. They are assisted `COMMENTED` reviews recorded through the owner's account, not approvals attributed to another GitHub identity. PR 8 retains separate engine commit `d86c0ea02c496922e72c10067922c66f3cfaace0` and gateway commit `aa82a5b8f1b13fd4311f29288405fbb7b45b87ef`. PR 9 retains cleanup commit `15ac4b349368797d0cc10700f59a71fc715fab9b` and illustrated-journal commit `0ddbd0a8b22de1c020cd06a7644ca944691dffab`.
+
+The main interaction review belongs to PR 8 merge `be61a98888cd9a91654caf2ec7560cd6377e46db`, which separately passed native build `362ca2f8-41a2-4d8c-a3a6-a62abadd9d2b` and activated version `63d5fff9-4fc1-4559-ad30-dcca8ad00c8e` through deployment `9bf3c2c2-01e5-4799-8068-6fe5310880cf`. The final source additionally removes the older live sample mounts, localizes the owned tool explanations, corrects the project links, removes the programmatic whole-page focus outline and publishes the full illustrated account. [Verification](verification.md) keeps those earlier interaction results separate from the final-source browser checks.
+
+### Unchanged production path and frozen journal
+
+A fresh configuration read confirms the existing `iris-theme` Worker still tracks `hslcrb/iris-theme` branch `main`. Trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc` includes `*` with no path exclusions. Automatic builds remain enabled, preview builds and build caching remain disabled, and the root is `/`. The commands are unchanged: `npm ci && npm run build`, then `npx --yes cf@1.0.0-rc.6 deploy ./out`. No GitHub Actions, manual asset upload, domain change or infrastructure mutation was used.
+
+The canonical journal is frozen at 634,728 UTF-8 bytes, SHA-256 `50721df094a2338d8b94d597db7e86c2f6a60dda2ecbde1c46328c79c84bdb05`. Its exact 690,789-character rendering occurs in the local exported reader, with seventy-three image occurrences and seventy unique image files. Removing only the new Part XXII and its contents row reproduces the preceding 603,241 bytes exactly. These non-rendered receipts preserve that fixed application-and-journal checkpoint. Their own main publication may enqueue a further native build without requiring another local content build.
+
 ## Korean Hetras presentation — 2 December 2026
 
 **Status: the Korean Hetras presentation and its complete illustrated journal are deployed from main, with the native build's Worker version independently verified at 100% traffic.** This release replaces the earlier example deck with the owner's Hetras product-detail case study at `/third-portfolio/pres/`. Its authored copy, controls, notes and metadata are Korean; its presentation frame uses black and neutral charcoal. The authentic product artwork retains its original colors. The complete implementation and production-review account is [Part XXI of the canonical journal](portfolio-development-log.md#korean-hetras-presentation).

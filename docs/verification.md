@@ -1,5 +1,76 @@
 # Verification
 
+## Paired presentations from the current manuscript — 2 December 2026
+
+**Status: the reviewed final source passed the local production gate and its native main build; the exact logged Worker version was independently observed at 100% traffic.** The frozen source is [8a6f08a80c29a54b4b71eb81e1588c62a90a11e9](https://github.com/hslcrb/iris-theme/commit/8a6f08a80c29a54b4b71eb81e1588c62a90a11e9), tree `b1684817caa9a761ae4d781abc7c80a0063902b2`. [Deployment](deployment.md) records the three reviewed pull requests and final release identities. The detailed source correction, design evidence, failures and interactions remain in [Part XXII](portfolio-development-log.md#current-script-and-connected-presentations).
+
+### Final local checks and source fidelity
+
+| Check | Observed result |
+| --- | --- |
+| Existing regression tests | 32 passed: 5 journal, 17 hero, 4 locale and 6 established presentation/static-export tests |
+| Final illustrated-journal tests | All 5 passed again after the complete account was frozen |
+| Full lint | 0 errors; 2 unchanged warnings in the existing review component |
+| TypeScript | Passed |
+| Final production build | Passed; all 21 routes generated |
+| Final frozen export | 346 files, 30,407,396 bytes |
+| Canonical Markdown | 634,728 UTF-8 bytes |
+| Complete canonical rendering | All 690,789 characters present intact in the exported reader |
+| Journal image coverage | 73 occurrences, 70 unique images; all resolved |
+| Earlier journal preservation | The previous 603,241 bytes restored exactly after removing only Part XXII and its contents entry |
+| Canonical Markdown SHA-256 | `50721df094a2338d8b94d597db7e86c2f6a60dda2ecbde1c46328c79c84bdb05` |
+| Live example removal in exported main pages | No Northbook/sample-shelf strings in either locale |
+| Main structure | One main landmark in each locale; existing work and arrival-observer anchors preserved |
+| Actual toolkit | All 28 tool identities, logo paths and colors retained; Korean mapping covers 28 descriptions and 8 categories |
+
+The thirty-two retained tests protect established contracts; they are not presented as automated coverage of every new explorer, modal, map and card interaction. The final production build includes the direct import of the existing generated stylesheet, which preserves the actual project-card and skill-tag styles after the optional sample-gallery mounts are removed. Original demonstration sources and archived component bundles remain available without being mounted in the real portfolio.
+
+The content is based on the current root manuscript, inspected at blob `29749fad1f37d8e7096c01cdfa11115c200cbe6e`, with ten Hetras chapters and nine Sejong chapters. Hetras links to the literal `/pres-2/` route in the same tab. Both that root route and `/third-portfolio/pres-2/` export the Sejong deck, with the root address canonical. The actual FigJam exports, current Figma booking-state originals, fragrance groups, dimensions and verified card back retain their recorded provenance. The prior use of the older manuscript is preserved and explicitly corrected in the journal.
+
+### PR 8 production interaction review
+
+The following interaction results belong to merge `be61a98888cd9a91654caf2ec7560cd6377e46db`, after native build `362ca2f8-41a2-4d8c-a3a6-a62abadd9d2b` activated the matching logged version `63d5fff9-4fc1-4559-ad30-dcca8ad00c8e` at 100%. They are not relabelled as a complete second interaction run on the final cleanup source.
+
+| Measured viewport | Document width | Direct observation |
+| --- | --- | --- |
+| 1920 × 863 | 1916 pixels | Korean presentation, pure-black main background and decoded original artwork; no horizontal document overflow |
+| 768 × 1024 | 764 pixels | Wide menu original retained its approximately 393 × 164-pixel padded frame |
+| 390 × 844 | 386 pixels | Stacked layout and internally scrolling chapter rail; image dialog measured 348 pixels wide |
+
+A fresh Hetras load focused the main landmark, and ArrowRight immediately advanced to chapter two without a prior click. The comparison's native range changed from 50 to 51 while remaining on chapter two. A pointer click set the split to 71 and a drag moved it to 37. Mobile range End and Home reached 100 and 0 without invoking deck navigation. Keyboard activation of a fragrance choice retained white text and a visible white focus outline on the dark selected surface.
+
+Selecting the floral family displayed its real four-product explanation. The congratulations card flipped to its genuine reverse, which opened in a native dialog and enlarged to 150%. Escape closed the dialog and returned focus to the originating image trigger. Choosing the thank-you card removed the flip control because no verified back exists for that card. The ingredient-table dialog also enlarged to 150%; pointer panning moved its horizontal scroll offset from 0 to 300 pixels and its vertical offset from 0 to 250 pixels. The chapter remained unchanged after closing the dialog.
+
+Speaker notes exposed their expanded state. The final Hetras chapter disabled Next and loaded the optional live view with actual product sections. Clicking its continuation link kept the same browser tab and reached the canonical `/pres-2/` address at Sejong chapter one of nine, with Previous disabled and Hetras's notes state reset.
+
+The real Sejong information-architecture canvas enlarged to 150%. ArrowRight moved its horizontal scroll position to 40 pixels while the deck remained on chapter three. Switching to the visitor journey changed the original image and reset zoom to 100%. The booking chapter displayed the selected-program original; its opened image decoded at 1321 × 1124. An earlier sample taken during its transition showed it still loading, and the later decoded state was verified separately.
+
+The main gateway changed to Sejong through keyboard activation and launched the same-tab root route. The supplied full Hanbom SVG decoded at approximately 200 × 54.47 pixels on the Korean mobile page. The English mobile navigation measured 346 pixels of visible width and 383 pixels of internal scroll width while the document remained 386 pixels wide, so longer labels did not cause document overflow.
+
+The actual captures are [Sejong desktop](images/development/current-script-presentations/sejong-cover-desktop.jpg), [Sejong mobile](images/development/current-script-presentations/sejong-cover-mobile.jpg), [school wordmark](images/development/current-script-presentations/main-school-mobile.jpg), [mobile gateway](images/development/current-script-presentations/main-gateway-mobile.jpg) and [desktop gateway](images/development/current-script-presentations/main-gateway-desktop.jpg). They belong to the observed PR 8 session. The final source adds the cleanup decisions prompted by that session and the complete illustrated account.
+
+### Final-source browser checks
+
+These checks were performed after final source `8a6f08a80c29a54b4b71eb81e1588c62a90a11e9` was independently verified active. A fresh browser tab opened the canonical Hetras address without a version query and loaded all ten chapters. The main landmark had `tabindex="-1"`, received initial focus, had no whole-page outline and retained a computed `rgb(0, 0, 0)` background. ArrowRight immediately advanced chapter one to chapter two. End reached the final chapter, and its continuation opened the nine-chapter Sejong presentation at `/pres-2/` in the same browser tab.
+
+The Korean main page at `#projects` rendered the real Sejong and Hetras project cards with their intended notched styling, confirming the direct generated-stylesheet import after sample removal. The Hetras action used the current project root. The inspected main content contained one main landmark and no Northbook, sample-review or original-example-data copy. At a 1920-pixel viewport, the document measured 1916 pixels wide. At `#glass-tiles`, the native selector contained all twenty-eight tool options. Selecting Codex displayed its Korean artificial-intelligence category and agent-coding explanation.
+
+The live reader at `/development/#current-script-and-connected-presentations` contained the exact Part XXII heading and the final paragraph of the frozen account. All five new screenshot URLs were present in its DOM. This confirms their live references, not that all five lazy images were decoded in the browser. The fresh final console sample contained only the known extension-origin `pickerOverlay` redeclaration and no application-origin error. The original viewport was restored, and the canonical Hetras presentation was retained for review.
+
+### Observed transition and verification limits
+
+The first PR 8 navigation during the release boundary still showed the older seven-chapter deck, and a reload exposed a `ChunkLoadError` for an older generated JavaScript URL. A temporary source-version query loaded the new deck. Later, the ordinary canonical address without the query loaded the correct ten-chapter Hetras presentation. The responsible caching layer was not established, and no cache rule or deployment configuration was changed. This observed failure remains part of the record rather than being omitted from the later successful checks.
+
+Physical touch swipes and an operating-system reduced-motion change were not exercised. Those remain source-reviewed paths. The Figma investigation covers the actual identified project files and nodes; it does not claim every file in the account was inspected. Native deployment evidence establishes the source-to-version association, not a remote byte-for-byte comparison of every exported file.
+
+### Final native activation and receipt boundary
+
+Native `push_event` build `ab62405f-78a6-40f0-8b8a-6186a5aa6d50` identifies exact main source `8a6f08a80c29a54b4b71eb81e1588c62a90a11e9`. It was created at `2026-12-02T01:52:53.367Z` and completed successfully at `2026-12-02T01:54:08.014Z` (10:54:08 Asia/Seoul). Compilation took 6.4 seconds, TypeScript finished in 5.8 seconds and all twenty-one routes were generated. The upload list includes the development reader and all five new journal captures. Ninety files were uploaded and 256 were already present.
+
+The log's exact version `cdd0e34f-3222-49e5-80f8-97e56e17a7fc` matches active deployment `8814c033-1965-4cb8-b8d0-68b9a2b28d29`, created at `2026-12-02T01:54:00.876087Z`, with 100% traffic. A fresh configuration read confirms the same main-only, all-path native trigger and unchanged commands. The review submissions for PRs 7, 8 and 9 were independently read through GitHub and match their published heads; their `COMMENTED` state is accurately described in the deployment receipt.
+
+These receipt-only edits do not alter the rendered journal or deployed application, and no extra local content build is required for them. Their main merge can still enqueue the existing all-path native pipeline. The verified application-and-journal source remains the fixed checkpoint stated above.
+
 ## Korean Hetras presentation — 2 December 2026
 
 **Status: the Hetras-only Korean presentation passed its application checks and production browser review; the final illustrated journal passed a fresh export gate and its exact main source was independently verified active at 100% traffic.** The frozen source is [1c2f823a08417e47dbe1e1e3cf6b1db5bd9030b0](https://github.com/hslcrb/iris-theme/commit/1c2f823a08417e47dbe1e1e3cf6b1db5bd9030b0), tree `ac4dcaf01e2e7934ff4d8c76a381d5aedf3269fa`. [Deployment](deployment.md) records the final release identities, and [Part XXI](portfolio-development-log.md#korean-hetras-presentation) preserves the detailed source research, implementation and observed browser sequence.
