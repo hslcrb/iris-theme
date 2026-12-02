@@ -1,5 +1,69 @@
 # Deployment
 
+## Semantic interface and complete bilingual journal - 2 December 2026
+
+**Historical release status: PR 17 through PR 21 completed the existing native main-push pipeline. Each logged Worker version matched the active deployment at its recorded checkpoint. PR 21 was reconfirmed at 100% traffic during the continuation audit on 2 December 2026.** The detailed implementation, source comparisons, failed approaches and corrected interpretation remain in [Part XXV](portfolio-development-log.md#semantic-references-and-localized-journal). [Verification](verification.md) separates local source and export checks from measured production-browser results.
+
+### PR 21 localized release
+
+| Release identity | Observed value |
+| --- | --- |
+| Repository and branch | `hslcrb/iris-theme` / `main` |
+| Korean portfolio | https://iristheme.rhee.life/third-portfolio/ko/ |
+| Hetras presentation | https://iristheme.rhee.life/third-portfolio/pres/ |
+| Canonical Sejong presentation | https://iristheme.rhee.life/third-portfolio/pres-2/ |
+| Automatic journal entry | https://iristheme.rhee.life/development/ |
+| Complete Korean journal | https://iristheme.rhee.life/development/ko/ |
+| Complete English journal | https://iristheme.rhee.life/development/en/ |
+| Final source PR and review | [PR 21](https://github.com/hslcrb/iris-theme/pull/21), [COMMENT review 6145486630](https://github.com/hslcrb/iris-theme/pull/21#pullrequestreview-6145486630) |
+| Final source merge | `5ae86723352141c290742acc2b14c0aac2c35032` |
+| Reviewed head | `94b8335d4a6d0aa87febbc8991043652e2a3041e` |
+| Exact source tree | `98bedfa652fa064d55b69ec4feae184ffd0f844e` |
+| Automatic native build | `86e9af31-8281-4918-9c2b-b8dbdcccd0e6` |
+| Build event and source | `push_event`, `main`, exact source merge above |
+| Build created and completed | Created `2026-12-02T05:55:09.611Z`; completed `2026-12-02T05:56:50.005Z` (14:56:50 Asia/Seoul) |
+| Logged and active Worker version | `e84aea05-010e-4798-ab86-3c831c7b0f9e` |
+| Active deployment and creation time | `178b815e-b1cd-4366-86d8-4fbd6d34f2e4`, created `2026-12-02T05:56:42.759253Z` |
+| Observed traffic | 100% on the exact logged version |
+
+The final source adds complete static English and Korean journal routes, automatic language selection at the existing entry point, native language links that preserve the fragment, localized metadata and Korean typography. The English Markdown remains the canonical narrative. The Korean catalog is derived from complete source fragments with structural correspondence; missing or changed translations fail the build. Production readers do not call an inference API. The temporary input observer is removed, and the final presentation component is byte-for-byte the reviewed PR 19 implementation. The 400-millisecond quiet interval and 56-pixel movement threshold are retained.
+
+The final four source commits are `f9bfd42d57bec77f69f64c238a26e56a27dc5880` (Remove the temporary presentation input observer), `a4df9a39e8c3b6cf79fbbdaba689dec8a6026f92` (Render journal translations from the complete source), `5a6da919ade6a41c1419ebbada7ab30c49e2b0ba` (Translate the full development record and document input measurements), `94b8335d4a6d0aa87febbc8991043652e2a3041e` (Add localized journal pages and automatic language selection).
+
+### Observed earlier checkpoints in this task
+
+Each source below reached a successful automatic `main / push_event` build. Its log supplied a Worker version that independently matched a deployment at 100% traffic. These are separate checkpoints, not claims that all four versions are simultaneously active. Timestamps in the table are UTC on 2 December; the corresponding local dates are also 2 December in Asia/Seoul.
+
+| Source checkpoint | Exact merged source | Native build | Build completed |
+| --- | --- | --- | --- |
+| [PR 17](https://github.com/hslcrb/iris-theme/pull/17) | `17a4992344d8cd2651e2c2af828e0ba7b776a926` | `db6e4c03-90fa-4769-a1c8-1e35e26bebef` | `2026-12-02T04:44:53.569Z` |
+| [PR 18](https://github.com/hslcrb/iris-theme/pull/18) | `e6e10728460bc370a1490792297d396d0c71e371` | `cf972978-bb42-4849-b704-9d8cb24bb286` | `2026-12-02T04:53:17.618Z` |
+| [PR 19](https://github.com/hslcrb/iris-theme/pull/19) | `2b6c7fca53f1f711b6bf852e86b736377218a133` | `4e75da7e-f41b-4a4a-abe9-ad98fb9126da` | `2026-12-02T05:16:40.501Z` |
+| [PR 20](https://github.com/hslcrb/iris-theme/pull/20) | `5a7b5bf3d7fc51583b89824fd3f77ad1901a121b` | `6aeedb3d-d52d-45ae-b421-268cefe13ffd` | `2026-12-02T05:30:36.879Z` |
+
+| Checkpoint | Logged Worker version | Independently observed deployment | Traffic at observation |
+| --- | --- | --- | --- |
+| PR 17 | `69a3e2ed-dea6-4001-b1c4-0e3678e5341d` | `231fda79-4fd8-4548-8ae3-05647f35109a` | 100% |
+| PR 18 | `6b6b86f6-c7f7-4bcd-a150-3f9780cbbb6f` | `307b8558-1833-4b1b-b10f-3deef74319d2` | 100% |
+| PR 19 | `7aae942c-bef3-4da2-9935-6d53099b285d` | `334fb996-4a2d-4073-8129-2b2ba8d92120` | 100% |
+| PR 20 | `79b998d2-e5cc-4484-9901-015d0018b90d` | `ee51fb78-cb4a-4ee1-bf75-0ae303cb924a` | 100% |
+
+PR 17 contains four small commits covering the headline and identity, row-bound colors, stationary presentation text and native reference HTML, and the detailed journal with requested punctuation normalization. PR 18 contains the one-line repeated-column shader correction and its browser diagnosis. PR 19 contains the continuous-wheel latch and its tests, followed by the full seven-capture browser record. PR 20 adds only the explicitly enabled temporary input observer and the current journal snapshot. The PR 17 and PR 18 reviews are [6144880854](https://github.com/hslcrb/iris-theme/pull/17#pullrequestreview-6144880854) and [6144950597](https://github.com/hslcrb/iris-theme/pull/18#pullrequestreview-6144950597), attached to their exact published branch heads. The PR 19 and PR 20 reviews are [6145142213](https://github.com/hslcrb/iris-theme/pull/19#pullrequestreview-6145142213) and [6145262609](https://github.com/hslcrb/iris-theme/pull/20#pullrequestreview-6145262609). Reviews published from the connected owner's account are comments on the reviewed source, not approvals by a different GitHub identity.
+
+### Native configuration and final export boundary
+
+The unchanged native pipeline targets Worker `iris-theme`, script tag `fa8d1689bac441618d0d62c2b52b0f1f`, and trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc`. Automatic builds are enabled and previews are disabled. The root is `/`, the branch inclusion is `main`, the path inclusion is `*`, and both exclusion lists are empty. Build and deploy commands remain `npm ci && npm run build` and `npx --yes cf@1.0.0-rc.6 deploy ./out`. The journal and catalog therefore remain normal build inputs. These checkpoints required no configuration change, manual trigger, retry, asset upload or GitHub Actions workflow.
+
+The native final build compiled in 7.9 seconds, completed TypeScript in 7.0 seconds and generated twenty-three routes in 1409 milliseconds. Its asset command uploaded 85 files and reused 331. The final local build generated twenty-three routes and 416 files totaling 42,902,261 bytes. The canonical journal is 723,805 UTF-8 bytes with SHA-256 `19e5ed5d537cbba2fc0b96dfb8566b1641ad8f578e3f148d92bef889fd39d757`. The complete exported articles retain 787,163 English characters and 480,175 Korean characters. The Korean catalog covers all 1,697 current source fragments, has no missing entries, and has SHA-256 `e4626058b9405cfd866ed23203cd635816477bc2d4cd9ad47a45f41e36f07cb2`. Both languages retain 303 headings, four task-date groups containing 276 tasks, and 86 image occurrences representing 83 unique files.
+
+The owner explicitly permitted browser validation during this task. The visible glass correction, heading geometry, native reference scrolling and measured layouts belong to the identified interface checkpoints in [verification](verification.md). The PR 21 localized reader was subsequently checked in the actual browser: automatic Korean selection, the saved English choice, fragment-preserving language navigation and responsive layouts were observed. A later fragment jump exposed movement caused by lazy images with no reserved dimensions. Those language results therefore do not establish stable fragment positioning; the image-geometry correction remained unpublished at the handoff. The temporary trace established that the tested automation command emitted two wheel events about one second apart; it did not establish one continuous physical gesture. The archived [input record](references/presentation-input-trace.json) preserves the evidence without retaining runtime collection code.
+
+These receipt files are outside the canonical rendered journal. Their later publication preserves the frozen application, translation catalog and narrative. It requires no additional local content build, while their ordinary main merge still follows the existing all-path automatic trigger.
+
+### Boundary at the resumed work
+
+The continuation recovered the uncommitted image-geometry correction, its complete English and Korean account and two genuine reader captures without changing the earlier checkout. The prepared change generates a manifest from real local image metadata, adds intrinsic width and height to every journal image and retains responsive width, automatic height and lazy loading. The earlier build and source records remain historical evidence. Its new source publication, native build and actual fragment-position result require their own release record; none is inferred from the successful PR 21 deployment above.
+
 ## Focused interface and stepped presentations — 2 December 2026
 
 **Status: the reviewed application and complete journal were deployed by the existing native main push trigger; the exact logged Worker version was independently observed at 100% traffic.** This release removes the requested interface chrome, uses the supplied Arc carousel composition, moves the existing tools in four draggable glass rows, and synchronizes both stepped presentations with the replacement manuscript. The complete account remains in [Part XXIV](portfolio-development-log.md#focused-content-and-stepped-presentations); [verification](verification.md) distinguishes local and source checks from browser observations.

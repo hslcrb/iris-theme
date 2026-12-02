@@ -1,5 +1,80 @@
 # Verification
 
+## Semantic interface and complete bilingual journal - 2 December 2026
+
+**Historical release status: PR 21 passed the complete bilingual source, export and native-markup checks and reached its verified automatic deployment. Its later browser review confirmed language navigation and responsive layouts, then exposed an image-loading defect at fragment destinations. The image-geometry correction was prepared locally at the handoff; its deployment and fresh live result are recorded separately when performed.** [Deployment](deployment.md) records the exact source-to-build-to-Worker correlation. [Part XXV](portfolio-development-log.md#semantic-references-and-localized-journal) retains the complete development account, the unsuccessful initial explanations and their later corrections.
+
+### PR 21 source and complete localized reader
+
+| Check | Observed result |
+| --- | --- |
+| Final source, tree and review | PR 21 merge `5ae86723352141c290742acc2b14c0aac2c35032`, tree `98bedfa652fa064d55b69ec4feae184ffd0f844e`, exact-head COMMENT review `6145486630` |
+| Final integrated suites | 48 passed: 10 journal, 17 hero, 4 locale and 17 presentation checks |
+| Final lint and TypeScript | 0 lint errors, 2 unchanged archived-review warnings; production TypeScript passed |
+| Final production export | 23 routes; 416 files; 42,902,261 bytes |
+| Canonical English Markdown | 723,805 UTF-8 bytes; SHA-256 `19e5ed5d537cbba2fc0b96dfb8566b1641ad8f578e3f148d92bef889fd39d757` |
+| Complete rendered English article | All 787,163 characters preserved in the automatic entry and explicit English export; actual JSX article 787,639 UTF-8 bytes |
+| Complete rendered Korean article | All 480,175 characters preserved in the explicit Korean export; actual JSX article 952,205 UTF-8 bytes |
+| Current-source Korean coverage | 1,697 / 1,697 fragments, zero missing; catalog SHA-256 `e4626058b9405cfd866ed23203cd635816477bc2d4cd9ad47a45f41e36f07cb2` |
+| Heading IDs, task membership and fragments | Actual JSX SSR: 303 matching headings, 335 unique IDs and 306 valid fragment links in each locale; matching canonical task groups and membership |
+| Lists, tables, paragraphs, links and images | Actual JSX SSR: 1,194 paragraphs, 8 tables with 202 cells, 1 source list with 26 items, and 86 image occurrences / 83 unique files in each locale; corresponding-block code and destinations preserved |
+| Actual exported HTML | Seven exported pages checked: both main locales, both nested presentations and all three journal routes; no contract errors. Each exported journal has 337 unique IDs, including the shared layout. |
+| Automatic and explicit language routes | Seven source-effect model scenarios passed; explicit URLs, saved preference, browser preference, blocked storage, native links, fragment and language cleanup checked. This model is separate from the live browser. |
+| PR 21 live localized reader | Automatic Korean entry, saved English preference, fragment-preserving language links and desktop/mobile layouts observed; lazy image loading moved late fragment destinations, requiring the subsequent correction. |
+
+The source review preserves the full English article at `/development/` as a no-JavaScript fallback. The automatic entry then uses a valid saved choice before the browser's supported-language order and retains the current fragment. Explicit `/development/en/` and `/development/ko/` routes remain explicit even when browser or saved preferences differ. The manual controls are ordinary language links; failure to read or write localStorage does not block navigation. The Korean page and article have `lang="ko"` in their server-rendered markup, and the language effect updates the document language after hydration with cleanup. Metadata includes localized canonical addresses and English, Korean and default alternates. These design properties are distinct from final measured browser behavior.
+
+The Korean catalog is a derived translation with source hashes and mixed provenance: bounded Gemma inference plus source-compared corrections and complete agent-translated missing fragments. Structural checks and targeted meaning reviews found and corrected real errors, including date meanings, strict thresholds, code-versus-presentation terminology, omitted sentences and swapped dimension semantics. The record does not claim independent manual review of every translated sentence. The free inference allocation later returned HTTP 429/error 4006; generation stopped without a plan or billing change, and the remaining fragments were completed by direct source comparison. No inference runs in a reader's browser.
+
+### PR 21 localized reader observations and the remaining geometry defect
+
+The automatic `/development/` entry selected Korean in the actual browser. Switching between the explicit English and Korean routes preserved the current fragment in both the links and destination URLs. A later automatic entry respected the saved English preference. The observed automatic dark background remained RGB 0, 0, 0. The wordmark retained its Deep-mode trigger, but a supported physical Alt-key gesture was not exercised; these observations do not freshly verify that separate gesture.
+
+The recorded desktop viewport was 1920 by 863 and the actual saved capture is 1916 by 861 pixels. The mobile request was 390 by 844 and its saved image is 386 by 835 pixels. The inspected layout showed the localized header, language controls, date groups and complete article without horizontal overflow. [Desktop](images/development/semantic-motion/journal-korean-desktop.jpg) and [mobile](images/development/semantic-motion/journal-korean-mobile.jpg) evidence belong to this initial PR 21 layout before image dimensions were reserved.
+
+A subsequent native fragment jump exposed the defect: its target ID was correct and unique, but the target moved thousands of pixels while the observed loaded-image count rose from seventeen to thirty. The earlier images had neither width nor height attributes, so their delayed expansion changed the downstream layout. Preserving a fragment string during language navigation and keeping that target in the intended viewport position are distinct checks. The earlier successful language observations do not prove the latter.
+
+The recovered correction reads orientation-aware local metadata with the already locked Sharp 0.35.6, generates `public/images/development/dimensions.json` during journal preparation and requires positive integer dimensions for every rendered image. The CSS keeps responsive width and automatic height. An independent read-only audit during continuation repeated the eleven journal tests and eleven direct step-state and wheel tests successfully, and the whitespace check passed. Those checks used the recovered source and existing generated manifest; they were not a fresh full production export or a live-browser check. The complete `test:journal` command prepares the manifest before testing, and `prebuild` also generates it. No blocking source finding was identified in this focused audit.
+
+### Intermediate complete-export checkpoints
+
+All four earlier checkpoints generated twenty-one routes and preserved their entire current English source. The image column gives total occurrences followed by unique files; the export column gives file count followed by bytes. These numbers belong to their individual frozen sources, not to the final bilingual build.
+
+| Checkpoint | Canonical bytes | Complete article characters | Headings | Images | Export files / bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PR 17 | 697,616 | 759,325 | 296 | 78 / 75 | 398 / 31,756,649 |
+| PR 18 | 700,726 | 762,670 | 297 | 79 / 76 | 399 / 31,949,967 |
+| PR 19 | 710,034 | 772,665 | 299 | 86 / 83 | 406 / 33,078,499 |
+| PR 20 | 718,006 | 780,933 | 301 | 86 / 83 | 406 / 33,125,381 |
+
+The PR 17 export audit checked actual main, presentation and journal HTML for unique IDs, valid fragments and ARIA targets, named native controls, image alternatives and invalid nested interactive elements. The interface release passed the thirty-seven retained regression and state checks. PR 19 extended the standard presentation command to seventeen checks: six existing presentation/export checks, five step-state checks and six wheel-gesture checks. Its full illustrated English journal passed five tests. Those source checks do not substitute for physical input or measured layout observations.
+
+### Authorized production-browser observations
+
+The owner expressly permitted browser work for this task, superseding the earlier task's no-browser restriction. The following focused observations followed the PR 18 source activation; they are not relabelled as a second full visual pass on the final localized source.
+
+- With the React row reset using native Home, the first tile at x=0 and its repeated tile at x=1676.5 both showed cyan glass. Claude, Cursor and Git also displayed their intended colors. The preceding PR 17 browser result had shown the repeated React tile white, so the two-dimensional palette alone is recorded as insufficient. The integer-cell wrap correction supplied the successful visible result.
+- Successive main-page DOM reads showed the headline's cursor, partial Korean words, emerging AI text and completed title with opacity increasing from 0.0407184 to one. The actual white department PNG loaded at 36 by 36 pixels beside 29-pixel identity text. Project selection through the wheel showed the shared yellow marker on the selected Hetras and Sejong captions.
+- Hetras at 1920 by 1080 occupied a 1724-by-972 stage at x=96 and y=54. Its first-to-second-beat heading rectangle remained x=100, y=357.59375, width=670.59375 and height=190.3125, with computed transform `none`. This directly verifies stationary text for that measured transition.
+- The Deeperence reference contained all eighteen native analysis rows. Its surface was RGB 247, 246, 240, with white and RGB 241, 241, 232 stripes. Scrolling its article by 620 pixels left the deck at beat zero. At 390 by 844, the 880-pixel table sat in a 337-pixel horizontal region; ArrowRight changed scrollLeft to 40 while the deck stayed at beat zero.
+- Hetras at 390 by 844 occupied a 347-by-759.625 stage at x=19.5 and y=42.1875; the document was 386 pixels wide. Its ending link opened the canonical `/third-portfolio/pres-2/` in the same tab.
+- Sejong at 1280 by 720 retained the audience-question heading rectangle at x=399.921875, y=232.0625, width=476.15625 and height=198.375 when the selected audience changed. Its marker was `#ece954`. At 812 by 375, the contained stage measured 726.8125 by 337.5 at x=40.59375 and y=18.75, and the document was 808 pixels wide.
+- The English main page at 760 by 900 retained distinct navigation and language-control regions within its 756-pixel document. Native horizontal navigation scrolling reached scrollLeft 95 and brought the final Journal destination into view. The white department mark remained visible.
+
+The actual captures are [the repeated-color defect](images/development/semantic-motion/react-wrap-before.jpg), [corrected repeated tiles](images/development/semantic-motion/react-wrap-after.jpg), [restored headline](images/development/semantic-motion/hero-restored.jpg), [selected-project marker](images/development/semantic-motion/project-marker.jpg), [desktop native analysis](images/development/semantic-motion/deeperence-desktop.jpg), [mobile analysis](images/development/semantic-motion/deeperence-mobile.jpg), [Sejong emphasis](images/development/semantic-motion/sejong-marker.jpg) and [short-landscape containment](images/development/semantic-motion/sejong-landscape.jpg). An initial viewport override affected a different tab; only explicitly remeasured target viewports support the values above. The sampled console had two duplicate `pickerOverlay` declarations from an extension content script and no observed application error.
+
+### Actual input sequence and bounded gesture result
+
+The initial and PR 19 production checks each showed a single automation scroll command moving from audience-question beat two to beat zero. All twelve JavaScript URLs in the PR 19 page matched its isolated export, including the new wheel helper, so that observation did not result from a stale bundle. A temporary query-only observer was subsequently deployed through PR 20 to measure the events instead of increasing the idle timeout without evidence.
+
+The retained trace has eleven native events at a measured 1280-by-720 viewport: seven right-arrow key events and four wheel events. CUA's requested minus 150 appeared as wheel deltas minus 59 and minus 91, separated by 1002.2 milliseconds; the helper recorded a 1001.8-millisecond gap. DOM_CUA's requested minus 150 appeared as minus 68 and minus 82, separated by 1002.6 milliseconds. Each actual wheel event caused exactly one beat change. No touch or substituted navigation-key event appeared within these scroll observations. The [archived trace](references/presentation-input-trace.json) contains their measured positions and timing.
+
+One automation command was therefore not evidence of one physical continuous gesture. These roughly one-second-separated events correctly re-armed under the retained 400-millisecond quiet rule. The earlier account of a failed application fix is explicitly corrected in the full journal. The application does not increase the threshold or idle time to combine the tool's separate events. The continuous-burst test remains synthetic: the minus-150 stream at 240-millisecond intervals advanced twice under the earlier handler and only once under the new latch. The other gesture tests cover a real quiet interval in modeled time, clear reversal versus jitter, native-region exit, transition readiness and opposite input before reaching the threshold.
+
+After observation, the temporary query, trace buffer, wrappers and data attribute were removed. The final presentation component matches PR 19 byte-for-byte: 33,763 bytes, SHA-256 `9b76a3eef001794f530e6b74acaa2fe81e8163b8ebd2a68a2f4e55d98cb6e297`. All seventeen presentation checks and scoped ESLint passed after this removal. The archived JSON is a verification artifact and adds no runtime collection. Actual physical mouse or trackpad momentum, an operating-system reduced-motion change and untested browser engines remain outside the reported live coverage. Source checks, scoped browser observations and native activation do not establish remote byte-for-byte identity of every exported asset.
+
+The final native `main / push_event` build `86e9af31-8281-4918-9c2b-b8dbdcccd0e6` identifies exact source `5ae86723352141c290742acc2b14c0aac2c35032` and succeeded at `2026-12-02T05:56:50.005Z`. Its logged Worker version `e84aea05-010e-4798-ab86-3c831c7b0f9e` independently matches deployment `178b815e-b1cd-4366-86d8-4fbd6d34f2e4` at 100% traffic. The repository, branch, all-path inclusion and build/deploy commands were re-read without mutation. These two receipt files remain outside the rendered journal; their publication preserves the frozen source narrative and translation catalog.
+
 ## Focused interface and stepped presentations — 2 December 2026
 
 **Status: source and production-export checks passed, and the exact source was automatically deployed at 100% traffic. Fresh browser checks were not performed.** The verified application and journal source is [3c855e783e4b1f449a77db494fb4f5d0903e17c0](https://github.com/hslcrb/iris-theme/commit/3c855e783e4b1f449a77db494fb4f5d0903e17c0), tree `c6f3a5c4c79d32a376d5ee9fa98c7c0469803476`. [Deployment](deployment.md) records PR 15, its exact-head review and the native release identities. [Part XXIV](portfolio-development-log.md#focused-content-and-stepped-presentations) retains the full implementation and corrections.
