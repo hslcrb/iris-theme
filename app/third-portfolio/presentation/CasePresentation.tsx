@@ -10,6 +10,7 @@ import { MarkerHighlight } from "@/components/ui/marker-highlight";
 import DeeperenceAnalysis from "./DeeperenceAnalysis";
 import type { PresentationBeat, PresentationData, PresentationImage, PresentationSlide } from "./types";
 import { beatForChoice, movePresentation, slideBeats, type PresentationPosition } from "./steps";
+import { createPresentationWheelGesture, readPresentationWheelGesture } from "./wheel-gesture";
 import styles from "./CasePresentation.module.css";
 
 const nativeInteraction = "input, textarea, select, dialog, iframe, [contenteditable]:not([contenteditable='false']), [data-native-deck]";
@@ -497,6 +498,7 @@ export function CasePresentation({ data }: { data: PresentationData }) {
     const main = useRef<HTMLElement>(null);
     const current = useRef<PresentationPosition>({ slide: 0, beat: 0 });
     const transitionUntil = useRef(0);
+    const wheel = useRef(createPresentationWheelGesture());
     const touch = useRef<{ x: number; y: number; scrolls: boolean; scrollsHorizontally: boolean } | null>(null);
     const reduced = useReducedMotion();
     const slide = data.slides[position.slide];
@@ -536,36 +538,22 @@ export function CasePresentation({ data }: { data: PresentationData }) {
     useEffect(() => {
         const element = main.current;
         if (!element) return;
-        const wheel = { lastAt: 0, accumulated: 0, sign: 0, used: false, lockedUntil: 0 };
-
         function onWheel(event: WheelEvent) {
             const target = event.target instanceof Element ? event.target : null;
             if (!target || !element) return;
             const now = performance.now();
-            if (now - wheel.lastAt > 180) {
-                wheel.accumulated = 0;
-                wheel.sign = 0;
-                wheel.used = false;
-            }
-            wheel.lastAt = now;
-            if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || target.closest(nativeInteraction) || element.querySelector("dialog[open]") || hasScrollableParent(target, element, "y")) {
-                wheel.used = true;
-                wheel.accumulated = 0;
-                return;
-            }
-            if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || Math.abs(event.deltaY) < 0.5) return;
-            if (event.cancelable) event.preventDefault();
-            if (wheel.used || now < wheel.lockedUntil) return;
+            const native = Boolean(event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || target.closest(nativeInteraction) || element.querySelector("dialog[open]") || hasScrollableParent(target, element, "y") || Math.abs(event.deltaX) > Math.abs(event.deltaY));
             const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element.clientHeight : 1;
             const delta = event.deltaY * unit;
-            const sign = Math.sign(delta);
-            if (wheel.sign && wheel.sign !== sign) wheel.accumulated = 0;
-            wheel.sign = sign;
-            wheel.accumulated += delta;
-            if (Math.abs(wheel.accumulated) < 56) return;
-            wheel.used = true;
-            wheel.lockedUntil = now + 600;
-            move(sign > 0 ? 1 : -1);
+            const direction = readPresentationWheelGesture(wheel.current, {
+                time: now,
+                delta,
+                native,
+                ready: now >= transitionUntil.current,
+            });
+            if (wheel.current.native || Math.abs(delta) < 0.5) return;
+            if (event.cancelable) event.preventDefault();
+            if (direction) move(direction);
         }
 
         element.addEventListener("wheel", onWheel, { passive: false });
