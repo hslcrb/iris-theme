@@ -5,6 +5,7 @@ import { journalSourceHash, translateJournalTokens } from "./development-journal
 
 type JournalLocale = "en" | "ko";
 type JournalCatalog = { schemaVersion: number; locale: string; sourceSha256: string; entries: Record<string, string> };
+type JournalImageMetadata = { schemaVersion: number; images: Record<string, { width: number; height: number }> };
 
 export type JournalHeading = { id: string; text: string; depth: number };
 
@@ -64,6 +65,7 @@ export function renderDevelopmentJournal(markdown: string, locale: JournalLocale
     const ids = new Set([...markdown.matchAll(/<a id="([a-z0-9-]+)"><\/a>/g)].map((match) => match[1]));
     const fallbackRenderer = new Renderer();
     const marked = new Marked({ gfm: true });
+    let imageMetadata: JournalImageMetadata | undefined;
 
     marked.use({
         renderer: {
@@ -86,7 +88,12 @@ export function renderDevelopmentJournal(markdown: string, locale: JournalLocale
                 throw new Error("Unsupported raw HTML in development journal");
             },
             image({ href, text, title }) {
-                return `<img src="${escapeAttribute(href)}" alt="${escapeAttribute(text)}"${title ? ` title="${escapeAttribute(title)}"` : ""} loading="lazy" decoding="async">`;
+                imageMetadata ??= JSON.parse(readFileSync(join(process.cwd(), "public", "images", "development", "dimensions.json"), "utf8"));
+                const dimensions = imageMetadata?.schemaVersion === 1 ? imageMetadata.images[href] : undefined;
+                if (!dimensions || !Number.isInteger(dimensions.width) || dimensions.width <= 0 || !Number.isInteger(dimensions.height) || dimensions.height <= 0) {
+                    throw new Error(`Missing or invalid journal image dimensions: ${href}`);
+                }
+                return `<img src="${escapeAttribute(href)}" alt="${escapeAttribute(text)}"${title ? ` title="${escapeAttribute(title)}"` : ""} width="${dimensions.width}" height="${dimensions.height}" loading="lazy" decoding="async">`;
             },
             table(token) {
                 fallbackRenderer.parser = this.parser;
