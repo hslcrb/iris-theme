@@ -1,5 +1,44 @@
 # Verification
 
+## Focused interface and stepped presentations — 2 December 2026
+
+**Status: source and production-export checks passed, and the exact source was automatically deployed at 100% traffic. Fresh browser checks were not performed.** The verified application and journal source is [3c855e783e4b1f449a77db494fb4f5d0903e17c0](https://github.com/hslcrb/iris-theme/commit/3c855e783e4b1f449a77db494fb4f5d0903e17c0), tree `c6f3a5c4c79d32a376d5ee9fa98c7c0469803476`. [Deployment](deployment.md) records PR 15, its exact-head review and the native release identities. [Part XXIV](portfolio-development-log.md#focused-content-and-stepped-presentations) retains the full implementation and corrections.
+
+### Local checks and complete-reader fidelity
+
+| Check | Observed result |
+| --- | --- |
+| Integrated regression and step suites | 37 tests passed, including the 5 new presentation-state tests |
+| Final journal and step rerun | All 10 tests passed |
+| Integrated lint | 0 errors; 2 unchanged warnings in the archived review component |
+| TypeScript | Passed |
+| Final certificate ornament cleanup | Scoped ESLint passed |
+| Production build | Passed; 21 routes |
+| Frozen export | 391 files, 31,625,348 bytes |
+| Canonical Markdown | 683,560 UTF-8 bytes |
+| Complete canonical rendering | All 743,925 article characters present intact in the exported reader |
+| Journal images | 78 occurrences, 75 unique files; all resolved |
+| Earlier journal preservation | Removing only Part XXIV and its contents entry restores the preceding 662,601 bytes exactly |
+| Canonical Markdown SHA-256 | `ea3673096388d9c874e447cd2f28479ba7d53147ff0a18465cd1bf545e508d52` |
+| Local image references | Resolved in both main locales, both nested presentations and the root Sejong alias |
+| Authored whitespace | Passed; the archived Arc attachment intentionally retains its exact original CRLF bytes |
+
+The supplied Arc geometry matched 239 numerical comparisons across five viewport shapes. The four tool rows matched 8,448 DOM/shader samples across widths, pixel ratios, pointer types and offsets. Those are numerical and source checks, not rendered-frame or physical-drag observations. The existing twenty-four repository identities retain twenty-two public destinations and two private entries without invented links; the ten supplied demonstration photographs are documented as reference artwork, not repository screenshots.
+
+### Manuscript, interaction contracts and corrected findings
+
+Both decks use [the supplied December Note.md](https://github.com/hslcrb/himedia_hifive_writes_museum_archives/blob/main/26.12.02.%EB%B0%9C%ED%91%9C/Note.md), file blob `3f1699c21c1fe996a0f4248bdd77f6e9e4d90f16` and SHA-256 `de13fa6c6495124d4a8f29c8eeda12c5a291c4fb220a3d889240d0c75c2b5ee2`. Each contains eleven slides and thirty-two meaningful steps. Independently joining and comparing each deck's complete speaking notes matched the corresponding source block after documented whitespace and stage-direction normalization. [The manuscript record](presentation-manuscript.md) gives the passage map and precise limits.
+
+The five new state tests cover manuscript order, choices and the verified gift reverse, direct selection synchronization, reversible complete traversal and bounded endpoints. Source review checked same-slide focus restoration, stale exiting-slide option protection, native range and diagram input isolation, scrollable text, and the literal same-tab destination `/third-portfolio/pres-2/`. These tests do not exercise a browser's wheel, pointer capture or visual transitions.
+
+The reviewed corrections clear an uncommitted row drag when the pointer leaves, expose the actual contribution total as readable text, preserve focus when same-slide controls disappear or become inert, permit Arc caption text selection, and contain the large question scene in short landscape viewports. At 1920 × 400, the question CSS calculates a 64-pixel title, 20-pixel body, 12-pixel gap and 8-pixel vertical padding, with an accessible internal scroll fallback. These values are calculated from the stylesheet; they are not measured browser rectangles.
+
+### Native production correlation and remaining limits
+
+The native `main / push_event` build `375d2f22-e676-4a21-92c3-c73fed5c431c` identifies exact source `3c855e783e4b1f449a77db494fb4f5d0903e17c0` and completed successfully at `2026-12-02T03:39:00.074Z`. Its logged Worker version `e663f9ae-1208-40a1-84d5-8d09324100b3` matches the separately queried active deployment `180b1c99-bd6a-4dac-b03c-fdf6353d93ab` at 100% traffic. The existing repository, branch, all-path trigger and build/deploy commands were re-read and remained unchanged. No release recovery mutation was needed.
+
+The current `AGENTS.md` explicitly prohibited browser operation unless the owner changed that instruction. Permission was requested, but no answer was available during this release and no browser was used. Earlier chapter screenshots are not relabelled as current checks. Actual dragging, wheel momentum, focus behavior in a browser, reduced-motion rendering and final visual layout remain unobserved for this revision. Source tests, exported HTML and active deployment correlation do not establish a remote byte-for-byte comparison of every asset. The receipt-only publication leaves the frozen journal and application unchanged.
+
 ## Monochrome identity, GitHub projects and contained presentations — 2 December 2026
 
 **Status: final source [58bc419fa2bb5cc712bafcfdb3b4b2bb4bae26da](https://github.com/hslcrb/iris-theme/commit/58bc419fa2bb5cc712bafcfdb3b4b2bb4bae26da) passed its export gate and automatic native main build, and its exact logged version was independently observed at 100% traffic.** The source tree is `2fc2c8981455bcea1bc945f4ff6f5214df57f18d`. [Deployment](deployment.md) records the reviewed commits and release identities. [Part XXIII](portfolio-development-log.md#monochrome-github-and-contained-presentations) remains the complete narrative.
