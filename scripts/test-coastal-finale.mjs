@@ -57,3 +57,10 @@ test("Blender source, GLB and poster match the authored catalog, none disguises 
     assert.ok(json.meshes[0].primitives[0].attributes.COLOR_0 >= 0);
     assert.ok(json.accessors.some(({ type, count }) => type === "VEC3" && count > 100));
 });
+
+test("fallback and normal teardown share idempotent owned graphics cleanup", () => {
+    const source = readFileSync(new URL("../app/third-portfolio/CoastalFinale.tsx", import.meta.url), "utf8");
+    assert.match(source, /function releaseGraphics\(\) \{[\s\S]+?release\(scene\);\s+scene = undefined;[\s\S]+?renderer\?\.dispose\(\);\s+renderer = undefined;/);
+    assert.match(source, /function fallback\(\) \{\s+if \(failed \|\| disposed\) return;[\s\S]+?releaseGraphics\(\);\s+setStage\("fallback"\);/);
+    assert.match(source, /exposure\.disconnect\(\);\s+releaseGraphics\(\);/);
+});

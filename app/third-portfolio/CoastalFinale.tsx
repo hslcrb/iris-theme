@@ -134,11 +134,26 @@ export default function CoastalFinale({ locale }: { locale: "ko" | "en" }) {
             } else schedule();
         }
 
+        function releaseGraphics() {
+            resizeObserver?.disconnect();
+            resizeObserver = undefined;
+            release(scene);
+            scene = undefined;
+            renderer?.dispose();
+            renderer = undefined;
+            camera = undefined;
+            fireworks = undefined;
+            material = undefined;
+            positions = undefined;
+        }
+
         function fallback() {
+            if (failed || disposed) return;
             failed = true;
             cancelFrame();
             controller.abort();
-            if (!disposed) setStage("fallback");
+            releaseGraphics();
+            setStage("fallback");
         }
 
         async function prepare() {
@@ -270,9 +285,7 @@ export default function CoastalFinale({ locale }: { locale: "ko" | "en" }) {
             surface.removeEventListener("webglcontextlost", fallback);
             approach.disconnect();
             exposure.disconnect();
-            resizeObserver?.disconnect();
-            release(scene);
-            renderer?.dispose();
+            releaseGraphics();
         };
     }, []);
 
