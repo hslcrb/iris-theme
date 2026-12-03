@@ -19,7 +19,7 @@ float noise(vec2 p) {
 }
 float fbm(vec2 p) {
   float n=0., a=.5;
-  for(int i=0;i<4;i++){n+=noise(p)*a;p=mat2(.8,-.6,.6,.8)*p*2.03+14.7;a*=.49;}
+  for(int i=0;i<3;i++){n+=noise(p)*a;p=mat2(.8,-.6,.6,.8)*p*2.03+14.7;a*=.49;}
   return n;
 }
 void main() {

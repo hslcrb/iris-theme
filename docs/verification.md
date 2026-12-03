@@ -1,5 +1,19 @@
 # Verification
 
+## Winter-first seasonal world: native verification checkpoint - 4 December 2026
+
+Source [2a17a09](https://github.com/hslcrb/iris-theme/commit/2a17a09e6587a8e748c6859773be2f305a05e652), tree `108db203f7a4f8144ca9378e925793c8cf8cdd07`, is the current seasonal-world content checkpoint. The [canonical bilingual journal](portfolio-development-log.md#winter-first-seasonal-journey) records the implementation, Blender work, asset provenance, local tests and the decision to retain all work in the existing repository. The [deployment receipt](deployment.md) identifies the native source-to-production correlation. Earlier magic-hour browser checks do not verify this replacement.
+
+Native build `5b9b9939-7bf9-4eb1-898f-e77497638962` was triggered by the exact main source above at `2026-12-03T16:53:43.855Z`, began running at `2026-12-03T16:54:10.976Z`, and completed successfully at `2026-12-03T16:56:18.059Z`. Its log reports 14 journal tests passed and zero failed, optimized compilation in 17.6 seconds, TypeScript in 17.4 seconds, and 35 generated static pages. The automatic-entry, English and Korean journal exports each passed the complete compiled-article, task-link and local-image checks. These native-build durations do not measure runtime rendering or interaction performance.
+
+The journal compiler used exact Markdown SHA-256 `1a0d1ca1578b31c3cea7f5759d7af3a680f60cfc7fc78cb1cc7db97e8e4bdd87`, prepared 106 image assets and produced 355 headings in each locale with zero untranslated source fragments in Korean. The deployment log reports 146 changed assets uploaded and 492 reused. Its logged Worker version `1d9182cd-d50c-4b48-9af4-3929b1a10178` independently matched deployment `7c20600d-e225-4493-b90e-e1a17217bad8` at 100% traffic, created at `2026-12-03T16:56:11.339454Z`.
+
+### Initial production observations and corrective boundary
+
+The first production night/winter scene reached ready state, and the browser font check confirmed Pretendard GOV loaded. Native scroll progress was observed at approximately 0.332 in spring and 0.751 in autumn. A later pause/resume retry worked. These observations do not close visual verification: seasonal ground incorrectly remained white, and seven rural-house foundations appeared to float because their placement used a centre terrain height rather than an appropriate grounded foundation across the footprint. Runtime seasonal material behavior and Blender terrain/foundation placement are being corrected separately.
+
+An initial screenshot or pause-control attempt timed out. The cause of that browser-control timeout was not established, so it is not attributed to GPU overload. A bounded-rendering change addresses the independently identified cost of rendering every tree batch; its effect and the completed scene still require verification against the corrective source. The first candidate's successful build is retained as history rather than relabelled as proof of the correction. No frame-rate result, physical touch-device test or browser asset-failure exercise is claimed. All earlier magic-hour browser results remain attached to that historical release.
+
 ## Into the World: source-build and deployment verification - 4 December 2026
 
 Candidate source [635fa5a](https://github.com/hslcrb/iris-theme/commit/635fa5a11f6e06c70127c6181a6857513c436bc7), tree `08aa5824c2a392ccb320123f873690fd989ef692`, introduces the current Third Portfolio's Blender landscape and interactive introduction. This section reports the independently retrieved native build and activation evidence for that exact source. The [detailed bilingual journal](portfolio-development-log.md#into-the-world-magic-hour) records implementation and local checks; [Deployment](deployment.md) retains the full release correlation. Later captures, documentation changes and source corrections require their own checkpoint rather than inheriting this candidate's identifiers.

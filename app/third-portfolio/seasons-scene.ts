@@ -62,7 +62,7 @@ function disposeResources(roots: THREE.Object3D[]) {
 
 /** A single world; the DOM wrapper owns ordinary scrolling and semantic text. */
 export function createSeasonsScene({ canvas, onReady, onError, reducedMotion, darkMode }: Options): SeasonsScene {
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "low-power" });
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "low-power" });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.10;
@@ -103,11 +103,21 @@ export function createSeasonsScene({ canvas, onReady, onError, reducedMotion, da
     let disposed = false;
     let failed = false;
     let contextIsLost = false;
+    let requestedDpr = 1;
+    let resolutionScale = 1;
+    let pendingResolutionScale: number | null = null;
+    let slowFrames = 0;
+    let delayedFrames = 0;
+    let lastSelectionTime = -Infinity;
+    let lastSelectionProgress = -Infinity;
     const ownedRoots: THREE.Object3D[] = [scene];
     const abort = new AbortController();
     const timeout = window.setTimeout(() => abort.abort(), 30000);
     const materialCache = new Map<THREE.Material, THREE.Material>();
-    const instances: { mesh: THREE.InstancedMesh; desktop: number; compact: number }[] = [];
+    type TreeRecord = { matrix: THREE.Matrix4; sphere: THREE.Sphere };
+    const treeBatches: { records: TreeRecord[]; parts: { mesh: THREE.InstancedMesh; localMatrix: THREE.Matrix4 }[]; isPine: boolean }[] = [];
+    const frustum = new THREE.Frustum();
+    const projectionView = new THREE.Matrix4();
 
     renderer.debug.onShaderError = () => reportError(new Error("The landscape shader could not be rendered on this graphics device."));
 
@@ -136,7 +146,7 @@ export function createSeasonsScene({ canvas, onReady, onError, reducedMotion, da
     const moon = new THREE.Mesh(new THREE.SphereGeometry(46, 48, 28), moonMaterial);
     moon.position.set(-16, 133, -660);
     scene.add(moon);
-    const ocean = new THREE.Mesh(new THREE.PlaneGeometry(3200, 2400, 100, 80), new THREE.ShaderMaterial({
+    const ocean = new THREE.Mesh(new THREE.PlaneGeometry(3200, 2400, 80, 48), new THREE.ShaderMaterial({
         uniforms: { ...uniforms, uFogColor: fogColor }, vertexShader: seasonsOceanVertex,
         fragmentShader: seasonsOceanFragment, side: THREE.DoubleSide, fog: false, toneMapped: false,
     }));
@@ -192,9 +202,14 @@ export function createSeasonsScene({ canvas, onReady, onError, reducedMotion, da
         const name = source.name.toLowerCase();
         const foliage = isTree && /leav|twig|needle|foliage/.test(name);
         const ground = /terrain|mountain|meadow|grass/.test(name);
+        const trail = /trail/.test(name);
+        const snowcap = /snowcap/.test(name);
         const roof = /roof|tile|snowcap/.test(name);
         const snowAmount = isTree ? (foliage ? 1 : .22) : ground ? .96 : roof ? .90 : /road/.test(name) ? .12 : .34;
         material.roughness = Math.max(.72, material.roughness);
+        // The distant scanned surfaces retain their color/alpha maps; normal maps multiply
+        // derivative and texture work without readable detail in this moving wide shot.
+        if (isTree) { material.normalMap = null; material.roughnessMap = null; material.metalnessMap = null; material.aoMap = null; }
         material.onBeforeCompile = shader => {
             Object.assign(shader.uniforms, uniforms);
             shader.vertexShader = `varying float vSeasonFacing;\n${shader.vertexShader}`;
@@ -206,20 +221,25 @@ export function createSeasonsScene({ canvas, onReady, onError, reducedMotion, da
             shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
                 #include <color_fragment>
                 ${foliage ? `
-                    vec3 seasonTint=vec3(.82,.94,.69)*uSpring+vec3(.63,.86,.52)*uSummer+vec3(1.16,.48,.13)*uAutumn+vec3(.83,.91,.92)*uWinter;
-                    diffuseColor.rgb*=seasonTint;
+                    float leafValue=clamp(dot(diffuseColor.rgb,vec3(.2126,.7152,.0722))*1.8+.42,.42,1.);
+                    vec3 seasonTint=${isPine ? "vec3(.18,.34,.15)*uSpring+vec3(.10,.25,.10)*uSummer+vec3(.15,.25,.095)*uAutumn" : "vec3(.30,.52,.13)*uSpring+vec3(.12,.32,.075)*uSummer+vec3(.92,.25,.025)*uAutumn"}+vec3(.83,.91,.92)*uWinter;
+                    diffuseColor.rgb=seasonTint*leafValue;
                     ${!isPine ? "diffuseColor.a*=1.-uWinter*.92;" : ""}
                 ` : ground ? `
-                    vec3 seasonTint=vec3(.84,1.,.78)*uSpring+vec3(.72,.96,.69)*uSummer+vec3(1.02,.77,.50)*uAutumn+vec3(1.)*uWinter;
-                    diffuseColor.rgb*=seasonTint;
+                    // The authoring scene is winter-white; multiplying it cannot reveal grass.
+                    diffuseColor.rgb=vec3(.15,.31,.105)*uSpring+vec3(.075,.21,.08)*uSummer+vec3(.34,.17,.045)*uAutumn+vec3(.88,.93,.95)*uWinter;
+                ` : trail ? `
+                    diffuseColor.rgb=mix(vec3(.25,.16,.075),vec3(.68,.73,.75),uWinter);
                 ` : ""}
+                ${snowcap ? "diffuseColor.a*=uWinter;" : ""}
                 float snowFacing=smoothstep(-.05,.7,vSeasonFacing);
                 float snowCover=uWinter*${snowAmount.toFixed(2)}*${ground ? "(.68+.32*snowFacing)" : foliage ? "(.56+.44*snowFacing)" : "snowFacing"};
                 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.93,.95),snowCover);
             `);
         };
         if (foliage && !isPine) material.alphaTest = Math.max(.3, material.alphaTest);
-        material.customProgramCacheKey = () => `seasons-v1-${ground}-${foliage}-${isPine}-${snowAmount}`;
+        if (snowcap) material.alphaTest = .18;
+        material.customProgramCacheKey = () => `seasons-v2-${ground}-${trail}-${snowcap}-${foliage}-${isPine}-${snowAmount}`;
         material.needsUpdate = true;
         return material;
     }
@@ -234,30 +254,69 @@ export function createSeasonsScene({ canvas, onReady, onError, reducedMotion, da
                 if (box) rootY = box.min.y;
             }
         });
-        // Keep the opening forest first so reduced compact density retains the entrance.
-        const ordered = [...placements].sort((a, b) => b.position[2] - a.position[2]);
-        const compact = ordered.filter((record, index) => record.position[2] > -65 || index % 2 === 0);
-        const compactSet = new Set(compact);
-        const records = [...compact, ...ordered.filter(record => !compactSet.has(record))];
+        const bounds = new THREE.Box3().setFromObject(prototype);
+        const prototypeHeight = bounds.max.y - rootY;
+        const prototypeRadius = bounds.getSize(new THREE.Vector3()).length() / 2;
+        const records = placements.map(record => {
+            dummy.position.set(record.position[0], record.position[1] - rootY * record.scale, record.position[2]);
+            dummy.rotation.set(0, record.rotation, 0);
+            dummy.scale.setScalar(record.scale);
+            dummy.updateMatrix();
+            return {
+                matrix: dummy.matrix.clone(),
+                sphere: new THREE.Sphere(new THREE.Vector3(record.position[0], record.position[1] + prototypeHeight * record.scale / 2, record.position[2]), prototypeRadius * record.scale * 1.2),
+            };
+        });
+        const batch = { records, parts: [] as { mesh: THREE.InstancedMesh; localMatrix: THREE.Matrix4 }[], isPine };
         prototype.traverse(object => {
             if (!(object instanceof THREE.Mesh)) return;
             const sourceMaterials = Array.isArray(object.material) ? object.material : [object.material];
             const materials = sourceMaterials.map(material => seasonalMaterial(material, true, isPine));
             const mesh = new THREE.InstancedMesh(object.geometry, Array.isArray(object.material) ? materials : materials[0], records.length);
             mesh.name = `${isPine ? "Pine" : "Broadleaf"}_${object.name}`;
-            mesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
-            records.forEach((record, index) => {
-                dummy.position.set(record.position[0], record.position[1] - rootY * record.scale, record.position[2]);
-                dummy.rotation.set(0, record.rotation, 0);
-                dummy.scale.setScalar(record.scale);
-                dummy.updateMatrix();
-                mesh.setMatrixAt(index, carMatrix.multiplyMatrices(dummy.matrix, object.matrixWorld));
-            });
-            mesh.computeBoundingSphere();
-            mesh.count = width < 720 ? compact.length : records.length;
-            instances.push({ mesh, desktop: records.length, compact: compact.length });
+            mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+            // Individual authored-tree spheres are culled before submission, rather than
+            // letting a single world-sized batch keep every invisible tree on the GPU.
+            mesh.frustumCulled = false;
+            mesh.count = 0;
+            batch.parts.push({ mesh, localMatrix: object.matrixWorld.clone() });
             scene.add(mesh);
         });
+        treeBatches.push(batch);
+    }
+
+    function selectVisibleTrees() {
+        const now = performance.now();
+        if (now - lastSelectionTime < 180 && Math.abs(easedProgress - lastSelectionProgress) < .012) return;
+        lastSelectionTime = now;
+        lastSelectionProgress = easedProgress;
+        camera.updateMatrixWorld();
+        projectionView.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+        frustum.setFromProjectionMatrix(projectionView);
+        const maxDistance = Math.min(360, 2.5 / fog.density);
+        let visibleTreeCount = 0;
+        for (const batch of treeBatches) {
+            const budget = width < 720 ? (batch.isPine ? 36 : 28) : (batch.isPine ? 60 : 44);
+            const visible = batch.records
+                .map((record, index) => ({ index, distance: camera.position.distanceTo(record.sphere.center) - record.sphere.radius }))
+                .filter(item => item.distance < maxDistance && frustum.intersectsSphere(batch.records[item.index].sphere))
+                .sort((a, b) => a.distance - b.distance)
+                .slice(0, budget);
+            visibleTreeCount += visible.length;
+            for (const part of batch.parts) {
+                visible.forEach((item, index) => part.mesh.setMatrixAt(index, carMatrix.multiplyMatrices(batch.records[item.index].matrix, part.localMatrix)));
+                part.mesh.count = visible.length;
+                part.mesh.instanceMatrix.needsUpdate = true;
+            }
+        }
+        canvas.dataset.visibleTrees = String(visibleTreeCount);
+    }
+
+    function applyPixelBudget() {
+        pixelRatio.value = Math.min(requestedDpr, 1) * resolutionScale;
+        renderer.setPixelRatio(pixelRatio.value);
+        renderer.setSize(width, height, false);
+        canvas.dataset.renderScale = pixelRatio.value.toFixed(2);
     }
 
     function createCars(roadCenter: [number, number, number][]) {
@@ -360,7 +419,14 @@ export function createSeasonsScene({ canvas, onReady, onError, reducedMotion, da
 
     function paint(delta = 0) {
         if (disposed || failed || contextIsLost) return;
+        if (pendingResolutionScale !== null) {
+            resolutionScale = pendingResolutionScale;
+            pendingResolutionScale = null;
+            // Resizing clears the drawing buffer, so do it immediately before its next paint.
+            applyPixelBudget();
+        }
         updateSeason(delta);
+        canvas.dataset.renderProgress = easedProgress.toFixed(4);
         // Begin at the Blender poster's lens, then physically open the field of view.
         const openingFov = THREE.MathUtils.lerp(30, width < 600 ? 59 : 49, smooth(0, .20, easedProgress));
         if (Math.abs(camera.fov - openingFov) > .01) {
@@ -376,20 +442,36 @@ export function createSeasonsScene({ canvas, onReady, onError, reducedMotion, da
         cameraTarget.x += easedPointer.x * .75 * parallax;
         cameraTarget.y -= easedPointer.y * .25 * parallax;
         camera.lookAt(cameraTarget);
+        selectVisibleTrees();
         sky.position.copy(camera.position);
         particles.position.copy(camera.position);
         updateCars();
+        const beforeRender = performance.now();
         try { renderer.render(scene, camera); }
         catch (error) { reportError(error); }
+        if (!reducedMotion && !paused) {
+            slowFrames = performance.now() - beforeRender > 35 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+            if (slowFrames >= 8 && resolutionScale > .65) {
+                pendingResolutionScale = Math.max(.65, resolutionScale - .15);
+                slowFrames = 0;
+            }
+        }
     }
 
     function tick(now: number) {
         frame = 0;
         if (disposed || failed || contextIsLost || paused || reducedMotion) return;
-        const elapsed = lastTick ? Math.min(.1, (now - lastTick) / 1000) : 0;
+        const frameInterval = lastTick ? now - lastTick : 0;
+        // Cheap CPU submission can still leave a saturated GPU delaying animation callbacks.
+        delayedFrames = frameInterval > (width < 720 ? 65 : 50) ? delayedFrames + 1 : Math.max(0, delayedFrames - 1);
+        if (delayedFrames >= 8 && resolutionScale > .65) {
+            pendingResolutionScale = Math.max(.65, resolutionScale - .15);
+            delayedFrames = 0;
+        }
+        const elapsed = lastTick ? Math.min(.1, frameInterval / 1000) : 0;
         lastTick = now;
         uniforms.uTime.value += elapsed;
-        const interval = width < 720 ? 1000 / 30 : 1000 / 60;
+        const interval = width < 720 ? 1000 / 24 : 1000 / 30;
         if (now - lastPaint >= interval - 1) {
             paint(Math.min(.1, Math.max(elapsed, (now - lastPaint) / 1000)));
             lastPaint = now;
@@ -399,7 +481,7 @@ export function createSeasonsScene({ canvas, onReady, onError, reducedMotion, da
 
     function start() {
         cancelAnimationFrame(frame);
-        frame = 0; lastTick = 0; lastPaint = performance.now();
+        frame = 0; lastTick = 0; lastPaint = performance.now(); delayedFrames = 0; slowFrames = 0;
         if (disposed || failed || contextIsLost || paused || !loaded) return;
         paint(reducedMotion ? 1 : 0);
         if (!reducedMotion) frame = requestAnimationFrame(tick);
@@ -496,13 +578,12 @@ export function createSeasonsScene({ canvas, onReady, onError, reducedMotion, da
         resize(nextWidth, nextHeight, dpr) {
             if (disposed) return;
             width = Math.max(1, nextWidth); height = Math.max(1, nextHeight);
-            pixelRatio.value = Math.min(Math.max(1, dpr), width < 720 ? 1.15 : 1.5);
-            renderer.setPixelRatio(pixelRatio.value);
-            renderer.setSize(width, height, false);
+            requestedDpr = Math.max(1, dpr);
+            applyPixelBudget();
             camera.aspect = width / height;
             camera.updateProjectionMatrix();
             particleGeometry.setDrawRange(0, width < 720 ? 360 : particleCount);
-            for (const entry of instances) entry.mesh.count = width < 720 ? entry.compact : entry.desktop;
+            lastSelectionTime = -Infinity;
             if (loaded) paint(reducedMotion ? 1 : 0);
         },
         dispose() {

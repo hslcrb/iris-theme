@@ -9,11 +9,14 @@ The editable Blender file includes the real shared tree geometry for inspection.
 import bpy, math, random, json, hashlib, struct, os, sys, subprocess
 from pathlib import Path
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 from collections import defaultdict
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'public/third-portfolio/seasons'; SRC=ROOT/'docs/artwork/four-seasons'
 OUT.mkdir(parents=True,exist_ok=True); SRC.mkdir(parents=True,exist_ok=True)
 SEED=2026120402; rng=random.Random(SEED)
+old_manifest=json.loads((SRC/'manifest.json').read_text()) if (SRC/'manifest.json').exists() else {}
+old_preview_source=old_manifest.get('previewSourceLandscapeSha256',old_manifest.get('files',{}).get('landscape.glb',{}).get('sha256'))
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
 scene=bpy.context.scene
 scene.render.engine='CYCLES'; scene.cycles.samples=64; scene.cycles.use_denoising=False
@@ -56,6 +59,11 @@ def tube(key,pts,r,sides=6):
   for j in range(sides):fs.append((i*sides+j,i*sides+(j+1)%sides,(i+1)*sides+(j+1)%sides,(i+1)*sides+j))
  fs.extend([tuple(range(sides-1,-1,-1)),tuple((len(pts)-1)*sides+j for j in range(sides))]);geo(key,vs,fs)
 def column(key,x,z,y,h,r=.23):tube(key,[(x,y,z),(x,y+h,z)],r,8)
+# Real rural homes occupy prepared low-valley sites, never a single sampled
+# point on a steep hillside. Pads extend beyond the entire masonry footprint.
+VILLAGE=[(x,-126+13*math.sin((x+25)/56)-18,w,d) for x,w,d in [(-115,9,7),(-90,12,8),(-65,10,7),(-40,13,8),(58,12,8),(85,10,8),(112,12,7)]]
+GREENHOUSES=[(x,-126+13*math.sin((x+25)/56)-35,6.4,16.4) for x in [-110,-84,106]]
+SITES=VILLAGE+GREENHOUSES
 def ground(x,z):
  # Original authored valley, with correlated smaller ridges. Broad envelopes
  # supply terrain scale; the ridges keep silhouettes irregular rather than domes.
@@ -77,6 +85,11 @@ def ground(x,z):
  plateau=(1-smooth(45,65,abs(x)))*(1-smooth(34,53,abs(z+230)))
  h=lerp(h,9,plateau)
  coast=1-smooth(-410,-345,z);h=lerp(h,-4,coast)
+ for sx,sz,sw,sd in SITES:
+  outside=max(abs(x-sx)-(sw/2+5),abs(z-sz)-(sd/2+5),0)
+  weight=(1-smooth(0,12,outside))*smooth(7,9,road_distance)
+  pad_y=2.9+1.2*math.sin(sx*.018)
+  h=lerp(h,pad_y,weight)
  return h
 
 def roadz(x):return -126+13*math.sin((x+25)/56)
@@ -222,12 +235,15 @@ for h,r in profile:
  for i in range(32):vs.append((px+math.cos(i*math.tau/32)*r*.5,fy+4.5-h,pz+math.sin(i*math.tau/32)*r*.5))
 geo('Bell',vs,[(j*32+i,j*32+(i+1)%32,(j+1)*32+(i+1)%32,(j+1)*32+i) for j in range(len(profile)-1) for i in range(32)])
 # Village: low horizontal tiled homes, shed roofs and translucent tunnel houses.
-for i,(x,z,w,d) in enumerate([(-83,-170,12,8),(-62,-178,10,7),(-100,-191,13,8),(78,-163,12,8),(102,-181,10,8),(87,-198,12,7),(-104,-155,9,7)]):
- y=ground(x,z);box('Stone',(x,y+.25,z),(w+1,.5,d+1));box('Wall',(x,y+1.8,z),(w,3.1,d));roof(x,z,y+3.45,w+1.4,d+1.8,1.45)
+for i,(x,z,w,d) in enumerate(VILLAGE):
+ y=ground(x,z);box('Stone',(x,y+.125,z),(w+1,.75,d+1));box('Wall',(x,y+1.8,z),(w,3.1,d));roof(x,z,y+3.45,w+1.4,d+1.8,1.45)
  for dx in [-w*.27,w*.27]:box('Window',(x+dx,y+1.8,z+d/2+.02),(2.1,1.4,.055))
  box('Timber',(x,y+1.4,z+d/2+.04),(1.2,2.4,.1));box('Snowcap',(x,y+.07,z+d/2+3),(w+2,.08,3))
-for x,z in [(-62,-153),(-76,-150),(112,-159)]:
+for x,z,sw,sd in GREENHOUSES:
  y=ground(x,z);vs=[];n=12
+ box('StoneLight',(x,y-.04,z),(6.4,.08,16.4))
+ for zz in [-8,-4,0,4,8]:
+  for xx in [-3,3]:column('Metal',x+xx,z+zz,y,.4,.045)
  for dz in [-8,8]:
   for k in range(n+1):ang=math.pi*k/n;vs.append((x+math.cos(ang)*3,y+.4+math.sin(ang)*2.8,z+dz))
  geo('Glass',vs,[(k,k+1,n+2+k,n+1+k) for k in range(n)])
@@ -252,6 +268,7 @@ def add_tree(x,z,near=False):
  if abs(z-roadz(x))<10:return
  if abs(x)<61 and -285<z<-172:return
  if z<-350:return
+ if any(abs(x-sx)<sw/2+8 and abs(z-sz)<sd/2+8 for sx,sz,sw,sd in SITES):return
  if any((x-a)**2+(z-b)**2<(9 if near else 38) for a,b in accepted):return
  # Limited mature trees and a few small trees avoid a uniform hedge silhouette.
  typ='pine' if rng.random()<(.48 if near else .67) else 'broadleaf'
@@ -275,6 +292,15 @@ for name,(verts,faces) in BUCKET.items():
  mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.materials.append(M[name]);mesh.update();ob=bpy.data.objects.new(name,mesh);scene.collection.objects.link(ob);EXPORT.append(ob)
  if name in ['Terrain','Mountain','RoofTile','RoofRidge','Bell']:
   for p in mesh.polygons:p.use_smooth=True
+# Anchor every tree to the actual triangulated Blender terrain, rather than an
+# analytic sample that may differ between mesh grid vertices on a steep ridge.
+bpy.context.view_layer.update()
+terrain_obj=next(o for o in EXPORT if o.name=='Terrain')
+terrain_bvh=BVHTree.FromObject(terrain_obj,bpy.context.evaluated_depsgraph_get())
+for t in TREES:
+ x,_,z=t['position'];hit=terrain_bvh.ray_cast(Vector((x,-z,200)),Vector((0,0,-1)),500)[0]
+ if hit is None:raise RuntimeError('Tree anchor missed terrain')
+ t['position'][1]=round(hit.z,5)
 # Runtime sign markers.
 for i,sign in enumerate(SIGNS):
  ob=bpy.data.objects.new('RoadSign_%02d'%(i+1),None);scene.collection.objects.link(ob);ob.location=B(sign['position']);EXPORT.append(ob)
@@ -314,7 +340,7 @@ for i,t in enumerate(TREES):
  for p in PROTOS[t['type']]:
   ob=p.copy();ob.data=p.data;preview_collection.objects.link(ob);ob.hide_render=False;ob.hide_viewport=False;ob.name='PreviewTree_%03d_%s'%(i,p.name)
   ob.location=Vector(B(t['position']));ob.rotation_euler=(0,0,-t['rotation']);ob.scale=(t['scale'],)*3
-placement={'seed':SEED,'coordinateSystem':'glTF Y-up, forward -Z','trees':TREES,'prototypeHeights':HEIGHTS,'roadCenter':[[round(v,5) for v in p] for p in ROAD],'roadWidth':9.6,'signs':SIGNS,'palace':{'center':[0,10.3,-230],'bounds':[-54,54,-272,-186]},'cameraStart':{'position':[0,5,40],'target':[0,6,0]}}
+placement={'seed':SEED,'coordinateSystem':'glTF Y-up, forward -Z','trees':TREES,'prototypeHeights':HEIGHTS,'roadCenter':[[round(v,5) for v in p] for p in ROAD],'roadWidth':9.6,'villageSites':[{'position':[x,ground(x,z),z],'footprint':[w+1,d+1]} for x,z,w,d in VILLAGE],'greenhouseSites':[{'position':[x,ground(x,z),z],'footprint':[w,d]} for x,z,w,d in GREENHOUSES],'signs':SIGNS,'palace':{'center':[0,10.3,-230],'bounds':[-54,54,-272,-186]},'cameraStart':{'position':[0,5,40],'target':[0,6,0]}}
 (OUT/'placement.json').write_text(json.dumps(placement,separators=(',',':')))
 # Quiet winter illumination; the web sky and seasonal lights are separate runtime shaders.
 world=bpy.data.worlds.new('Winter silver atmosphere');scene.world=world;world.use_nodes=True
@@ -349,7 +375,7 @@ if '--skip-render' not in sys.argv:
   src.unlink()
  backup=SRC/'world.blend1'
  if backup.exists():backup.unlink()
-manifest={'title':'Lorem ipsum four seasons world','generator':'scripts/create-four-seasons-world.py','seed':SEED,'blender':bpy.app.version_string,'coordinateSystem':'glTF Y-up, forward -Z','cameraStart':placement['cameraStart'],'treeCount':len(TREES),'prototypeHeights':HEIGHTS,'staticMeshCount':len([o for o in EXPORT if o.type=='MESH']),'staticVertices':sum(len(o.data.vertices) for o in EXPORT if o.type=='MESH'),'staticPolygons':sum(len(o.data.polygons) for o in EXPORT if o.type=='MESH'),'sources':{'treeRepository':'hslcrb/reviewthetimes-hanbomhigh','treeCommit':'8751da1282f9c52fc10f45722a91c230dcbd2895','treeLicense':'CC0 Poly Haven, redistributed separately','architectureAndPlacementReference':'hslcrb/gyeongju-digital-twin@23f623558a166033759910ed5c29ef67783d71f0','landscape':'Original authored fantasy composition, not a surveyed reconstruction'},'files':{}}
+manifest={'title':'Lorem ipsum four seasons world','generator':'scripts/create-four-seasons-world.py','seed':SEED,'blender':bpy.app.version_string,'coordinateSystem':'glTF Y-up, forward -Z','cameraStart':placement['cameraStart'],'treeCount':len(TREES),'prototypeHeights':HEIGHTS,'staticMeshCount':len([o for o in EXPORT if o.type=='MESH']),'staticVertices':sum(len(o.data.vertices) for o in EXPORT if o.type=='MESH'),'staticPolygons':sum(len(o.data.polygons) for o in EXPORT if o.type=='MESH'),'sources':{'treeRepository':'hslcrb/reviewthetimes-hanbomhigh','treeCommit':'8751da1282f9c52fc10f45722a91c230dcbd2895','treeLicense':'CC0 Poly Haven, redistributed separately','architectureAndPlacementReference':'hslcrb/gyeongju-digital-twin@23f623558a166033759910ed5c29ef67783d71f0','landscape':'Original authored fantasy composition, not a surveyed reconstruction'},'previewSourceLandscapeSha256':old_preview_source if '--skip-render' in sys.argv else hashlib.sha256((OUT/'landscape.glb').read_bytes()).hexdigest(),'previewRenderStatus':'Retained original winter-opening render; geometry-only village siting correction' if '--skip-render' in sys.argv else 'Rendered from this scene','files':{}}
 for p in [OUT/'landscape.glb',OUT/'placement.json',OUT/'winter-poster.webp',SRC/'world.blend']:
  if p.exists():manifest['files'][p.name]={'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
 (SRC/'manifest.json').write_text(json.dumps(manifest,indent=2))

@@ -3687,6 +3687,72 @@ A separate projection inspection used the parsed final GLB with a 1532-by-700 fr
 
 The final `public/third-portfolio/seasons/placement.json` measures 37,852 bytes with SHA-256 `6486dd2ff48bb81f59537ba4fbe80fab84f238b2232e8c6203cbf0606947df31`, binding the 325 placements and road data to this candidate. Independent review confirmed both lifecycle corrections before the runtime, tree package and Blender files were frozen together. The separate repository form was closed without creating a repository. This candidate account is frozen for publication through the existing main-branch pipeline; actual source publication, the native build and live browser observations will be recorded only after they occur.
 
+### 4 December 2026: observing the published seasonal candidate and its first live winter frame
+
+The frozen seasonal implementation and complete candidate account were published as [commit 2a17a09](https://github.com/hslcrb/iris-theme/commit/2a17a09e6587a8e748c6859773be2f305a05e652). Its native Cloudflare build `5b9b9939-7bf9-4eb1-898f-e77497638962` succeeded at `2026-12-03T16:56:18.059Z`, or 4 December at 01:56:18 in Asia/Seoul. Worker version `1d9182cd-d50c-4b48-9af4-3929b1a10178` became active through deployment `7c20600d-e225-4493-b90e-e1a17217bad8`, receiving one hundred percent of traffic. This is a source-bound production result for the new seasonal candidate, not a reused result from the previous meadow release. Publication remains inside `hslcrb/iris-theme`; the unsubmitted separate-repository form was closed and no new repository was created.
+
+The first actual browser inspection measured a 1532-by-742.4 viewport. The night scene reached `ready` at progress zero, the computed font family began with the exact GOV face, and the inspected console contained no errors or warnings. The running winter forest, large moon and Lorem ipsum heading were visible together. This supplies browser evidence beyond the earlier Blender authoring images. The computed family verifies that the scoped declaration is active; it is recorded separately from any additional font-loading readiness check.
+
+![Live seasonal portfolio at its winter opening with the large moon and Lorem ipsum heading](images/development/2026-12-04-seasons-live-winter.jpg)
+
+This actual production-browser capture is a 1532-by-740 JPEG measuring 191,932 bytes. The saved image dimensions differ slightly from the measured viewport and are reported as captured rather than substituted for it. It shows the night sky and large moon above the winter tree corridor, the path extending into the distance, the thin GOV-first heading and the lower scroll, progress and pause controls. The image was opened and inspected after capture. It is a genuine live frame of this source release; one frame does not establish its sustained frame rate or the success of later interaction attempts.
+
+### 4 December 2026: withholding full interaction acceptance after browser timeouts
+
+Native scrolling subsequently reached the spring checkpoint at observed progress 0.260. However, later screenshot and pause-control operations timed out. The session therefore does not yet establish a successful pause interaction, complete seasonal traversal or responsive review. The absence of console errors in the initial frame does not resolve these later delays, and successful source tests do not replace observing the control work in the running page.
+
+The runtime investigation was reopened to examine rendering cost and responsiveness before claiming the experience passed. At this checkpoint the timeouts are the observed symptom; their cause has not been established as a particular GPU operation or as browser-automation transport alone. The published candidate and its valid first image remain evidence of what did work, while further performance investigation, any corrections and the subsequent live recheck will be added as they occur. No successful pause, measured frame rate or completed mobile pass is inferred from the initial winter capture.
+
+### 4 December 2026: recovering the live controls and confirming the loaded font
+
+A subsequent browser retry captured the scene successfully, and the pause button then responded. Its pressed state became true and its Korean action label changed to the resume action. Native page scrolling could still change the document's position while paused, but the rendered scene progress remained held. Resuming changed the label back and allowed the scene to catch up to the current scroll position. This is the implemented choice to pause the whole visual journey while leaving native document navigation available. The successful retry closes the earlier unverified pause interaction for this candidate; it does not establish the cause of the earlier timeouts or prove a sustained frame rate.
+
+Font readiness was checked separately from the computed CSS declaration. `document.fonts.check('200 126px "Pretendard GOV Variable"')` returned true and `document.fonts.status` was `loaded`. Together with the observed GOV-first family and the verified self-hosted file identity, this establishes the loaded requested face for the tested heading. No substitution of the earlier portfolio subset was used to make that result pass.
+
+### 4 December 2026: finding a real seasonal ground-material defect in production
+
+Further native scrolling exposed a visual failure that the model and geometry tests had not checked: the ground remained white in the spring and autumn views. The observed spring capture was at progress 0.332 and the autumn capture at 0.751. Camera travel, the later copy and the surrounding scene were present, but the landscape did not communicate the intended seasonal change. The candidate was therefore reopened for material investigation instead of treating a valid WebGL frame as sufficient artistic acceptance.
+
+![Live spring checkpoint before the material correction, showing pale ground beside the road and palace](images/development/2026-12-04-seasons-live-spring-before-material-fix.jpg)
+
+This 1527-by-743 JPEG measures 156,830 bytes and records the actual spring checkpoint before correction. The road, cars, palace, trees and large moon are visible, while the terrain remains pale. The partially faded second copy reflects its observed position within the scroll transition. The capture is retained as failure evidence, not presented as the corrected spring result.
+
+![Live autumn checkpoint before the material correction, showing pale slopes and the sea beyond the palace](images/development/2026-12-04-seasons-live-autumn-before-material-fix.jpg)
+
+This 1276-by-798 JPEG measures 80,288 bytes and records the autumn checkpoint before correction. The camera has continued above the palace toward the sea, with the later Lorem ipsum copy and moon in view, but the surrounding slopes still look wintry. Both saved images were opened for inspection. They provide the visual reason for the next material change without asserting an underlying cause before the runtime investigation establishes one.
+
+The runtime specialist is also examining a bounded set of visible trees to reduce rendering work. That performance work remains separate from the observed incorrect ground appearance, and neither is described as completed at this writing. The later successful screenshot and button retry also mean that the earlier timeouts cannot be conclusively assigned to GPU cost from the available evidence alone. Corrected source and fresh live captures must be checked before claiming the seasonal presentation and responsiveness are complete.
+
+### 4 December 2026: tracing the pale terrain and unsupported rural houses to their causes
+
+Runtime inspection established why the terrain remained pale: its exported base color was already winter white, approximately RGB 0.807, 0.847 and 0.871, while the seasonal shader only multiplied that surface by weak tints. Changing a seasonal weight therefore did not produce a convincing spring-green or autumn-earth base. The correction replaces that inherited ground color with explicit seasonal albedo, gives the trail an earth color, fades the winter snow cap and uses a luminance-based orange treatment for broadleaf autumn foliage. These are targeted changes to the material contract, rather than a claim that changing the season labels alone fixes the scene. The corrected live appearance remains to be checked after publication.
+
+The spring capture also showed a rural house apparently floating on the left slope. A separate terrain-ray investigation confirmed a real placement defect: the seven houses had been positioned by their center heights without grading the full footprints. On the steepest placement, a footprint corner could be approximately twenty metres above the ground. The earlier camera-clearance and palace-visibility checks did not test house foundations. The landscape author is moving the houses to gentler road-valley positions and grading complete pads with footings, then regenerating the landscape, placement data, Blender source and manifest. The previously frozen asset hashes remain the identities of the first live candidate and must not be reused for the replacement geometry.
+
+The renderer's cost investigation additionally identified that drawing all 325 tree instances submits approximately 2.5 million tree triangles, even though only part of that forest is useful to the current frame. A frustum- and distance-based selection is being introduced with limits of 104 visible trees on desktop and 64 on compact screens. An initial calculation at progress 0.26 counted 778,244 tree triangles for the selected set. These are geometry budgets, not a measured speedup or proof that they caused the earlier browser timeouts. The original placement collection remains available as the camera moves; the correction controls which instances are drawn rather than replacing the preserved source tree with an unrelated shape.
+
+### 4 December 2026: bounding visible-tree work and changing the material response
+
+The runtime now selects nearby trees intersecting the expanded viewing volume and the fog-distance limit, instead of submitting all authored placements through one world-sized batch. Desktop permits sixty pines and forty-four broadleaf trees; compact screens permit thirty-six pines and twenty-eight broadleaf trees. Selection is refreshed as the camera travels, and all 325 authored records remain available. The change preserves the documented tree geometry, color textures and alpha masks, while omitting the normal, roughness, metalness and ambient-occlusion maps from runtime tree materials to reduce shading work. Those source maps remain in the retained original assets. The sky noise uses three layers rather than four, and multisample antialiasing is disabled. These are explicit visual and rendering-budget tradeoffs, not a claim of unchanged pixel output.
+
+The revised paint ceilings are thirty frames per second on desktop and twenty-four on compact widths, superseding the earlier sixty/thirty settings. Device-pixel ratio starts no higher than one. Eight accumulated slow render submissions or delayed animation callbacks can reduce the scale in 0.15 steps to a floor of 0.65. Pause and resume reset the delay streaks. Independent review found that resizing immediately after drawing could clear the frame just produced, so a pending resolution change is now applied immediately before the next draw. These are configured response rules and reviewed source behavior; no measured frame rate or completed browser performance improvement is asserted here.
+
+The material correction is now implemented as explicit linear spring and summer greens, autumn ochre for the ground, a nonwinter earth trail and a fading snow cap. Broadleaf foliage changes to orange through its luminance rather than multiplying green by orange; pine foliage remains evergreen. The sign-text path waits for the GOV face, draws the requested Lorem ipsum wording into a local texture and places it on the authored address plates. This completes their earlier blank-geometry stage without inserting real source road names. Fresh integrated checks, replacement landscape verification and corrected live screenshots remain the next evidence boundary.
+
+### 4 December 2026: correcting the village foundations and freezing the second candidate
+
+The house-placement investigation measured a maximum gap of approximately 20.00176 metres beneath a west-side house at world coordinates minus 100, minus 191, with east-side gaps of roughly ten to twelve metres. The replacement generator relocates all seven homes to the lower road valley, levels terrain under their full footprints and the three greenhouse footprints, and embeds masonry footings by 0.25 metres. Greenhouse supports now meet their slabs, and canopy placement excludes the building areas. Twenty-eight house-corner ray checks against the actual exported GLB found no remaining air gap. The minimum measured footing penetration was approximately 0.20059 metres, while the ground did not bury the wall bases. These checks directly address the foundation defect observed in the live spring frame.
+
+Tree planting now obtains its height from the actual Blender terrain triangles through a BVH query rather than from a separate analytic surface. The regenerated placement set contains 312 trees, replacing the first candidate's 325 after the village and exclusion changes. Independent Three.js checks found a maximum tree-ground mismatch of approximately 0.00005836 metres. The graded road retains its earlier Y range of approximately 1.26058 to 3.65999. The visible-tree caps still select from the full available authored set, now these 312 records; the earlier 325-tree and 778,244-triangle figures remain measurements of the preceding checkpoint rather than silently becoming new measurements of this geometry.
+
+The corrected `landscape.glb` measures 6,991,556 bytes with SHA-256 `e0a1be0909ae6899ac189bb3e145fd0e2ac1becd8731ac723f256c8e8e697967`. The regenerated `world.blend` measures 5,947,634 bytes with SHA-256 `4c553bedcc06e8b005ac9f4f0f4cc8f2a479286ffb449b18784623350d4be067`. The replacement `placement.json` measures 37,581 bytes with SHA-256 `797dbcb3e7d11e71e3abbc57bc60227997ca8e8cc702d80a393aff3380d05aae`. The manifest now records 122,556 static Blender vertices and 109,536 polygons. These are the new source identities for the corrective candidate; the preceding hashes remain attached to the first production candidate and its screenshots.
+
+This regeneration used `--skip-render`. The existing 444,602-byte winter poster and the two earlier Blender evidence images were not freshly rendered for the corrected village positions. The manifest explicitly identifies their original landscape hash in `previewSourceLandscapeSha256` and records the retained-image status in `previewRenderStatus`. The poster remains SHA-256 `cc3c1094b1692da9e1b1dd5d25ef09aa1a69ca2400d365c965cb3646ef186f4c`. Keeping this provenance visible avoids presenting an unchanged image as visual proof of the repaired foundations. The actual GLB ray checks provide that checkpoint's geometry evidence; corrected browser captures still require the next release.
+
+Independent review accepted the runtime corrections, and fresh scoped ESLint, TypeScript and whitespace checks passed. The twenty-six hero tests also passed again after the runtime changes. The corrected geometry, runtime and this bilingual continuation are now frozen for the next source-bound native publication. The first candidate's successful font and pause observations remain historical evidence, while the changed seasonal colors, foundation siting, adaptive resolution and visible-tree selection still require a fresh live recheck. No production improvement or measured frame rate is inferred merely from the smaller rendering budget.
+
+The final read-only audit expanded foundation coverage to 250 samples: a five-by-five grid for each of the seven houses and three greenhouses. All samples were supported; the maximum signed air gaps were approximately minus 0.2005946 metres for houses and minus 0.07999994 metres for greenhouses, indicating penetration rather than floating. The road-center coordinate data remained exactly unchanged from the published candidate. The corrected actual Three.js parse contains twenty-one meshes, 235,060 vertices and 221,944 triangles, superseding the earlier export counts. This closes the geometry verification for the corrective source without converting the retained old render into new visual evidence.
+
 <!-- journal:ko -->
 ## Part XXXI: 겨울에서 시작하는 사계절의 시네마틱 여정
 
@@ -3811,6 +3877,72 @@ Python fontTools로 글꼴 내부 메타데이터를 읽는 선택적 검사는 
 별도의 투영 검사는 파싱한 최종 GLB에 1532×700 프레임과 데스크톱 시야각 49도를 적용했다. 진행률 0.4, 0.5, 0.6 및 0.65에서 궁궐 지붕 정점은 계산한 프레임 안에 남았고 0.7에서도 중앙 전각이 프레임 안에 있었다. 달의 중심은 그 위쪽에 유지됐다. 이 다섯 위치마다 중앙 지붕 대상 9개에 보낸 레이는 지형 장애물을 만나지 않았다. 0.75 이후에는 카메라가 바다 쪽으로 계속 이동하면서 궁궐이 프레임 아래로 벗어난다. 이는 수학적인 구도 및 지형 가시성 증거이며 나무의 가림, 실제 브라우저 외관이나 성능을 입증하지 않는다. 제작 파일은 이제 통합용으로 고정했으며 실행 중인 장면과 기본 프로덕션 빌드는 별도로 검토해야 한다.
 
 최종 `public/third-portfolio/seasons/placement.json`은 37,852바이트이며 SHA-256은 `6486dd2ff48bb81f59537ba4fbe80fab84f238b2232e8c6203cbf0606947df31`로, 배치 325개 및 도로 데이터를 이 후보에 연결한다. 독립 리뷰에서 두 생명주기 수정을 확인한 뒤 런타임, 나무 패키지 및 Blender 파일을 함께 고정했다. 별도 저장소 폼은 저장소를 만들지 않고 닫았다. 이번 후보 기록은 기존 main 브랜치 파이프라인을 통한 공개용으로 고정하며, 실제 소스 공개·기본 빌드·실행 중인 브라우저 관찰은 해당 일이 이루어진 뒤에만 기록한다.
+
+### 2026년 12월 4일: 공개된 계절 후보와 첫 실제 겨울 화면 확인
+
+고정한 계절 구현과 완전한 후보 기록은 [커밋 2a17a09](https://github.com/hslcrb/iris-theme/commit/2a17a09e6587a8e748c6859773be2f305a05e652)로 공개했다. 해당 Cloudflare 기본 빌드 `5b9b9939-7bf9-4eb1-898f-e77497638962`는 `2026-12-03T16:56:18.059Z`, 한국 시간으로 12월 4일 01시 56분 18초에 성공했다. Worker 버전 `1d9182cd-d50c-4b48-9af4-3929b1a10178`은 배포 `7c20600d-e225-4493-b90e-e1a17217bad8`를 통해 활성화되어 트래픽 100%를 받았다. 이는 새 계절 후보의 소스와 연결된 프로덕션 결과이며 이전 초원 배포의 결과를 재사용한 것이 아니다. 공개는 계속 `hslcrb/iris-theme` 안에서 이루어졌고 별도 저장소 폼은 제출하지 않고 닫았으며 새 저장소를 만들지 않았다.
+
+첫 실제 브라우저 검사에서 뷰포트는 1532×742.4로 측정됐다. 밤 장면은 진행률 0에서 `ready`에 도달했고 계산된 글꼴 패밀리는 정확한 GOV 글꼴로 시작했으며 확인한 콘솔에는 오류나 경고가 없었다. 실행 중인 겨울 숲, 커다란 달 및 Lorem ipsum 제목이 함께 보였다. 이는 앞선 Blender 제작 이미지와 별개의 브라우저 증거다. 계산된 패밀리는 범위를 한정한 선언이 적용됐음을 확인하며, 추가적인 글꼴 로드 준비 상태 검사와는 구분하여 기록한다.
+
+![커다란 달과 Lorem ipsum 제목이 함께 보이는 실제 계절 포트폴리오의 겨울 시작 화면](images/development/2026-12-04-seasons-live-winter.jpg)
+
+이 실제 프로덕션 브라우저 캡처는 1532×740 JPEG이며 크기는 191,932바이트다. 저장된 이미지 크기는 측정한 뷰포트와 조금 다르므로 뷰포트로 대체하지 않고 캡처된 값 그대로 기록한다. 겨울 나무 사이로 이어지는 길 위에 밤하늘과 커다란 달이 있고, 가는 GOV 우선 제목과 아래쪽 스크롤·진행률·일시정지 컨트롤이 보인다. 캡처 뒤 실제로 이미지를 열어 확인했다. 이는 해당 소스 배포의 진짜 실행 화면이지만 한 프레임만으로 지속적인 프레임률이나 이후 인터랙션 시도의 성공을 입증하지는 않는다.
+
+### 2026년 12월 4일: 브라우저 시간 초과 뒤 전체 인터랙션 승인 보류
+
+이후 기본 스크롤은 관찰한 진행률 0.260의 봄 체크포인트에 도달했다. 그러나 뒤이은 스크린샷과 일시정지 컨트롤 작업은 시간 초과로 끝났다. 따라서 이 세션은 아직 일시정지 동작의 성공, 전체 계절 순회 또는 반응형 검토를 입증하지 않는다. 첫 프레임의 콘솔에 오류가 없었다는 사실이 이후의 지연을 해결하지 않으며, 소스 테스트 통과도 실행 중인 페이지에서 컨트롤이 작동하는 관찰을 대체하지 않는다.
+
+경험이 통과했다고 주장하기 전에 렌더링 비용과 응답성을 살펴보기 위해 런타임 조사를 다시 열었다. 이 체크포인트에서 관찰한 증상은 시간 초과이며 원인을 특정 GPU 작업 또는 브라우저 자동화 전송만의 문제로 확정하지 않았다. 공개한 후보와 유효한 첫 이미지는 실제로 작동한 부분의 증거로 남기고, 추가 성능 조사와 수정 및 후속 실제 화면 재검사는 이루어지는 대로 기록한다. 최초 겨울 캡처만으로 성공한 일시정지, 측정한 프레임률 또는 완료한 모바일 검사를 추론하지 않는다.
+
+### 2026년 12월 4일: 실제 컨트롤을 다시 확인하고 로드된 글꼴 검증
+
+후속 브라우저 재시도에서는 장면을 정상적으로 캡처했고 일시정지 버튼도 응답했다. 눌림 상태는 true가 되었으며 한국어 동작 이름은 재생 동작으로 바뀌었다. 정지한 동안 기본 페이지 스크롤은 문서 위치를 바꿀 수 있었지만 렌더링되는 장면의 진행률은 유지됐다. 다시 재생하면 이름이 돌아오고 장면이 현재 스크롤 위치를 따라잡았다. 이는 기본 문서 탐색을 열어 둔 채 시각적 여정 전체를 멈추는 구현상의 선택이다. 성공한 재시도로 이 후보의 앞서 확인하지 못한 일시정지 동작은 검증했지만, 이전 시간 초과의 원인이나 지속적인 프레임률을 입증하지는 않는다.
+
+계산된 CSS 선언과 별도로 글꼴 준비 상태를 검사했다. `document.fonts.check('200 126px "Pretendard GOV Variable"')`는 true를 반환했고 `document.fonts.status`는 `loaded`였다. 관찰한 GOV 우선 패밀리 및 확인한 자체 제공 파일의 동일성과 함께, 시험한 제목에서 요청한 글꼴이 로드됐음을 확인한다. 이 결과를 통과시키려고 이전 포트폴리오 서브셋으로 대체하지 않았다.
+
+### 2026년 12월 4일: 프로덕션에서 실제 계절 지면 재질 결함 발견
+
+기본 스크롤을 더 진행하자 모델과 지오메트리 테스트에서 확인하지 않은 시각적 실패가 드러났다. 봄과 가을 화면에서도 지면이 흰색으로 남았다. 관찰한 봄 캡처의 진행률은 0.332였고 가을은 0.751이었다. 카메라 이동, 뒤쪽 문구 및 주변 장면은 존재했지만 풍경이 의도한 계절 변화를 전달하지 못했다. 따라서 유효한 WebGL 프레임만으로 충분한 예술적 승인이라고 여기지 않고 후보를 다시 열어 재질을 조사했다.
+
+![재질 수정 전 실제 봄 체크포인트에서 도로와 궁궐 주변의 밝은 지면이 남은 모습](images/development/2026-12-04-seasons-live-spring-before-material-fix.jpg)
+
+이 1527×743 JPEG는 156,830바이트이며 수정 전 실제 봄 체크포인트를 기록한다. 도로, 차량, 궁궐, 나무 및 커다란 달이 보이지만 지형은 밝은색으로 남아 있다. 일부 투명해진 두 번째 문구는 스크롤 전환 안에서 관찰한 위치를 반영한다. 이 캡처는 실패의 증거로 보존하며 수정한 봄 결과로 제시하지 않는다.
+
+![재질 수정 전 실제 가을 체크포인트에서 밝은 비탈과 궁궐 너머 바다가 보이는 모습](images/development/2026-12-04-seasons-live-autumn-before-material-fix.jpg)
+
+이 1276×798 JPEG는 80,288바이트이며 수정 전 가을 체크포인트를 기록한다. 카메라는 궁궐 위에서 바다 쪽으로 이어지고 뒤쪽 Lorem ipsum 문구와 달이 보이지만 주변 비탈은 여전히 겨울처럼 보인다. 저장한 두 이미지를 모두 열어 확인했다. 이들은 다음 재질 변경의 시각적 이유를 제공하며, 런타임 조사로 확인하기 전에 근본 원인을 단정하지 않는다.
+
+런타임 담당자는 렌더링 작업을 줄이기 위해 화면에 보이는 나무 집합을 제한하는 방식도 검토하고 있다. 이 성능 작업은 관찰한 지면 표현의 오류와 별개이며 이 작성 시점에서 어느 쪽도 완료됐다고 설명하지 않는다. 이후 스크린샷과 버튼 재시도가 성공했다는 점도 있으므로 현재 증거만으로 앞선 시간 초과를 GPU 비용 탓으로 확정할 수 없다. 계절 표현과 응답성이 완성됐다고 주장하기 전에 수정한 소스와 새로운 실제 화면 캡처를 확인해야 한다.
+
+### 2026년 12월 4일: 밝게 남는 지형과 지지되지 않은 시골집의 원인 추적
+
+런타임 검사에서 지형이 밝게 남은 이유를 확인했다. 내보낸 기본 색상은 이미 약 RGB 0.807, 0.847, 0.871의 겨울 흰색이었고, 계절 셰이더는 이 표면에 약한 색조를 곱하기만 했다. 따라서 계절 가중치가 바뀌어도 설득력 있는 봄의 초록색이나 가을의 흙색 바탕을 만들지 못했다. 수정은 그 지면 색상을 명시적인 계절별 알베도로 대체하고 길에 흙색을 주며 겨울 눈 덮임을 줄이고 활엽수의 가을 잎에는 명도 기반 주황색 처리를 적용한다. 이는 재질 규칙을 겨냥한 변경이며 계절 이름만 바꾸면 장면이 고쳐진다는 주장이 아니다. 수정한 실제 외관은 공개 뒤 확인해야 한다.
+
+봄 캡처의 왼쪽 비탈에는 시골집이 떠 있는 듯한 모습도 보였다. 별도의 지형 레이 검사에서 실제 배치 결함을 확인했다. 집 7채는 전체 바닥 영역의 지형을 다듬지 않고 중심 높이만으로 배치돼 있었다. 가장 가파른 배치에서는 바닥 모서리가 지면보다 약 20미터 위에 있을 수 있었다. 앞선 카메라 여유 및 궁궐 가시성 검사는 집의 기초를 시험한 것이 아니었다. 풍경 제작자는 집을 더 완만한 도로 계곡 위치로 옮기고 기초를 포함한 전체 대지를 평탄화한 뒤 풍경, 배치 데이터, Blender 원본 및 매니페스트를 다시 생성하고 있다. 이전에 고정한 자산 해시는 첫 실제 후보의 식별값으로 남으며 교체 지오메트리에 재사용해서는 안 된다.
+
+렌더러 비용 조사에서는 나무 인스턴스 325개를 모두 그리면 현재 화면에서 필요한 숲이 일부뿐이어도 약 250만 개의 나무 삼각형을 제출한다는 점을 확인했다. 절두체와 거리 기반 선택을 도입하여 보이는 나무를 데스크톱 104개, 작은 화면 64개로 제한하고 있다. 진행률 0.26의 최초 계산에서는 선택된 집합의 나무 삼각형이 778,244개였다. 이는 지오메트리 예산이며 측정한 속도 향상이나 앞선 브라우저 시간 초과의 원인 증명이 아니다. 카메라가 이동할 때 원래 배치 집합은 계속 사용할 수 있다. 수정은 보존한 원본 나무를 관계없는 형태로 바꾸는 대신 어떤 인스턴스를 그릴지를 제어한다.
+
+### 2026년 12월 4일: 보이는 나무의 작업량을 제한하고 재질 반응 변경
+
+런타임은 이제 세계 전체 크기의 배치로 제작한 모든 배치를 제출하는 대신 확장된 시야 영역과 안개 거리 제한에 걸리는 가까운 나무를 선택한다. 데스크톱은 소나무 60개와 활엽수 44개, 작은 화면은 소나무 36개와 활엽수 28개를 허용한다. 카메라 이동에 따라 선택을 갱신하며 제작한 기록 325개는 모두 계속 사용할 수 있다. 변경은 기록한 나무 지오메트리, 색상 텍스처 및 알파 마스크를 보존하면서 셰이딩 작업을 줄이기 위해 런타임 나무 재질에서 노멀·거칠기·금속성·환경광 차폐 맵을 제외한다. 해당 원본 맵은 보존한 원래 자산에 남아 있다. 하늘 노이즈는 네 층 대신 세 층을 사용하고 멀티샘플 안티앨리어싱을 끈다. 이는 명시적인 시각 및 렌더링 예산의 절충이며 픽셀 출력이 달라지지 않았다는 주장이 아니다.
+
+수정한 그리기 상한은 데스크톱 초당 30프레임, 작은 화면 24프레임으로 이전의 60/30 설정을 대체한다. 기기 픽셀 비율은 최대 1에서 시작한다. 느린 렌더 제출이나 지연된 애니메이션 콜백이 8회 누적되면 배율을 0.15씩 줄여 최저 0.65까지 내릴 수 있다. 일시정지와 재생은 지연 누적을 초기화한다. 독립 리뷰에서는 그린 직후 크기를 바꾸면 방금 생성한 프레임을 지울 수 있음을 발견했으므로, 대기 중인 해상도 변경은 이제 다음 그리기 직전에 적용한다. 이는 설정한 대응 규칙과 검토한 소스 동작이며 여기에서 측정한 프레임률이나 완료한 브라우저 성능 개선을 주장하지 않는다.
+
+재질 수정은 이제 명시적인 선형 봄·여름 초록색과 가을 황토색 지면, 겨울 밖의 흙길 및 사라지는 눈 덮임으로 구현됐다. 활엽수 잎은 초록색에 주황색을 곱하는 대신 명도를 통해 주황색으로 바뀌고 소나무는 상록을 유지한다. 표지판 문구 경로는 GOV 글꼴을 기다린 뒤 로컬 텍스처에 요청한 Lorem ipsum 문구를 그려 제작한 주소 표지판 위에 배치한다. 이로써 실제 원본 도로명을 넣지 않고 이전의 빈 지오메트리 단계를 완성한다. 새로운 통합 검사, 교체 풍경 검증 및 수정한 실제 화면 스크린샷은 다음 증거 단계로 남는다.
+
+### 2026년 12월 4일: 마을 기초를 수정하고 두 번째 후보 고정
+
+집 배치 조사에서는 세계 좌표 마이너스 100, 마이너스 191의 서쪽 집 아래에서 약 20.00176미터의 최대 간격을 측정했으며 동쪽 간격도 약 10~12미터였다. 교체한 생성기는 집 7채를 모두 낮은 도로 계곡으로 옮기고 전체 바닥 영역과 비닐하우스 3개의 바닥 영역을 평탄화하며 석조 기초를 0.25미터 묻는다. 비닐하우스 지지대는 이제 바닥판에 닿고 나무 수관 배치는 건축 영역을 피한다. 실제 내보낸 GLB에 대한 집 모서리 레이 검사 28개에서는 남아 있는 공중 간격을 발견하지 않았다. 측정한 최소 기초 관입은 약 0.20059미터였으며 지면이 벽 밑부분을 묻지는 않았다. 이 검사는 실제 봄 화면에서 관찰한 기초 결함을 직접 다룬다.
+
+나무 식재 높이는 이제 별도의 해석적 표면 대신 BVH 질의를 통해 실제 Blender 지형 삼각형에서 얻는다. 마을과 제외 영역 변경 후 다시 생성한 배치 집합은 나무 312개를 포함하여 첫 후보의 325개를 대체한다. 독립 Three.js 검사에서 나무와 지면의 최대 불일치는 약 0.00005836미터였다. 경사를 조정한 도로는 앞선 약 1.26058~3.65999의 Y 범위를 유지한다. 보이는 나무 상한은 계속 사용할 수 있는 전체 제작 집합, 이제 기록 312개에서 선택한다. 앞선 나무 325개 및 삼각형 778,244개 수치는 이전 체크포인트의 측정값으로 남으며 이번 지오메트리의 새 측정값으로 조용히 바꾸지 않는다.
+
+수정한 `landscape.glb`는 6,991,556바이트이며 SHA-256은 `e0a1be0909ae6899ac189bb3e145fd0e2ac1becd8731ac723f256c8e8e697967`다. 다시 생성한 `world.blend`는 5,947,634바이트이며 SHA-256은 `4c553bedcc06e8b005ac9f4f0f4cc8f2a479286ffb449b18784623350d4be067`이다. 교체한 `placement.json`은 37,581바이트이며 SHA-256은 `797dbcb3e7d11e71e3abbc57bc60227997ca8e8cc702d80a393aff3380d05aae`다. 매니페스트는 이제 정적인 Blender 정점 122,556개와 폴리곤 109,536개를 기록한다. 이는 수정 후보의 새 소스 식별값이며 앞선 해시는 첫 프로덕션 후보 및 해당 스크린샷에 계속 연결한다.
+
+이번 재생성은 `--skip-render`를 사용했다. 기존 444,602바이트 겨울 포스터와 앞선 Blender 증거 이미지 두 장은 수정한 마을 위치를 대상으로 새로 렌더링하지 않았다. 매니페스트는 원래 풍경 해시를 `previewSourceLandscapeSha256`으로 명시하고 보존한 이미지 상태를 `previewRenderStatus`에 기록한다. 포스터의 SHA-256은 계속 `cc3c1094b1692da9e1b1dd5d25ef09aa1a69ca2400d365c965cb3646ef186f4c`다. 이 출처를 드러내어 변경하지 않은 이미지를 수정한 기초의 시각적 증거로 제시하지 않는다. 실제 GLB 레이 검사가 이 체크포인트의 지오메트리 증거를 제공하며, 수정한 브라우저 캡처에는 다음 배포가 필요하다.
+
+독립 리뷰는 런타임 수정을 받아들였으며 새로 실행한 범위 한정 ESLint, TypeScript 및 공백 검사는 통과했다. 런타임 변경 뒤 히어로 테스트 26개도 다시 통과했다. 수정한 지오메트리, 런타임 및 이 한·영 후속 기록은 이제 다음 소스 연계 기본 공개용으로 고정한다. 첫 후보의 성공적인 글꼴 및 일시정지 관찰은 역사적 증거로 남으며, 변경한 계절 색상·기초 배치·적응형 해상도·보이는 나무 선택은 새로운 실제 화면 재검사가 필요하다. 렌더링 예산이 줄었다는 사실만으로 프로덕션 개선이나 측정한 프레임률을 추론하지 않는다.
+
+마지막 읽기 전용 검사는 기초 확인을 집 7채와 비닐하우스 3개 각각의 5×5 격자, 총 표본 250개로 확대했다. 모든 표본은 지지됐으며 최대 부호 있는 공중 간격은 집에서 약 마이너스 0.2005946미터, 비닐하우스에서 약 마이너스 0.07999994미터로 떠 있는 대신 지면 안에 들어가 있음을 나타냈다. 도로 중심 좌표 데이터는 공개된 후보와 정확히 같았다. 수정한 실제 Three.js 파싱 결과는 메시 21개, 정점 235,060개 및 삼각형 221,944개로 앞선 내보내기 수치를 대체한다. 보존한 이전 렌더를 새 시각 증거로 바꾸지 않으면서 수정 소스의 지오메트리 검증을 마무리한다.
 
 <!-- journal:end -->
 

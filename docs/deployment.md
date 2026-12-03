@@ -1,5 +1,27 @@
 # Deployment
 
+## Winter-first seasonal world: native content release - 4 December 2026
+
+**Content checkpoint: the winter-first seasonal hero source is published on main, and its exact native Cloudflare build is active at 100% traffic.** This receipt covers [2a17a09](https://github.com/hslcrb/iris-theme/commit/2a17a09e6587a8e748c6859773be2f305a05e652), tree `108db203f7a4f8144ca9378e925793c8cf8cdd07`. It supersedes the previous hero at the current portfolio entry while preserving that release's historical evidence below. The detailed bilingual account is [Part XXXI](portfolio-development-log.md#winter-first-seasonal-journey). All implementation and asset publication remain in `hslcrb/iris-theme`; no companion asset repository was created.
+
+| Release identity | Observed value |
+| --- | --- |
+| Repository and branch | `hslcrb/iris-theme` / `main` |
+| Source commit | `2a17a09e6587a8e748c6859773be2f305a05e652` |
+| Source tree | `108db203f7a4f8144ca9378e925793c8cf8cdd07` |
+| Native build | `5b9b9939-7bf9-4eb1-898f-e77497638962` |
+| Trigger event | `push_event`, branch `main`, exact source above |
+| Build created | `2026-12-03T16:53:43.855Z` |
+| Build completed | `2026-12-03T16:56:18.059Z`, outcome `success` (4 December 01:56:18 KST) |
+| Logged and independently active Worker version | `1d9182cd-d50c-4b48-9af4-3929b1a10178` |
+| Active deployment | `7c20600d-e225-4493-b90e-e1a17217bad8` |
+| Deployment created | `2026-12-03T16:56:11.339454Z` |
+| Observed traffic | 100% on the exact logged version |
+
+Fresh preflight reads confirmed the existing native `iris-theme` Worker integration still follows `hslcrb/iris-theme` main, with automatic builds enabled, previews disabled and all paths included. Trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc` retains `npm ci && npm run build`, `npx --yes cf@1.0.0-rc.6 deploy ./out`, and its named dedicated `iris-theme main deployment` token. No configuration change, GitHub Actions invocation or manual deployment was used.
+
+The native build compiled journal SHA-256 `1a0d1ca1578b31c3cea7f5759d7af3a680f60cfc7fc78cb1cc7db97e8e4bdd87`, prepared 106 journal image assets and emitted 355 headings per locale with zero untranslated source fragments in Korean. All 14 journal tests, optimized compilation, TypeScript, 35 static pages and all three complete-article export checks passed. Deployment uploaded 146 changed assets and reused 492. This establishes exact-source build and activation for the first seasonal candidate. Subsequent production inspection observed two application defects: ground remaining white during later seasons and rural-house foundations floating over sloping terrain. Corrections are in preparation, so this candidate is not a claim of the completed visual result. [Verification](verification.md) records the initial browser evidence and limits. The corrective source must receive its own native build and active-version correlation.
+
 ## Into the World: native deployment of the Blender landscape - 4 December 2026
 
 **Content checkpoint: the interactive hero source is published on main and its exact native Cloudflare build is active at 100% traffic.** This receipt records candidate source [635fa5a](https://github.com/hslcrb/iris-theme/commit/635fa5a11f6e06c70127c6181a6857513c436bc7), tree `08aa5824c2a392ccb320123f873690fd989ef692`. It does not assume later visual-evidence or receipt commits have the same release identity. The full bilingual implementation account is [Part XXX](portfolio-development-log.md#into-the-world-magic-hour).
