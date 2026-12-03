@@ -1,5 +1,26 @@
 # Deployment
 
+## Illustrated seasonal journal: final content release - 4 December 2026
+
+**Final content checkpoint: the complete illustrated English and Korean seasonal journal is deployed, and its exact logged Worker version is independently active at 100% traffic.** Source [f5660af](https://github.com/hslcrb/iris-theme/commit/f5660afbe252785c7aa5ae72ebed7a43a26633a9), tree `da1f97a33822d408fe5723d3493782db9b37346e`, publishes the completed narrative and seven actual production captures. The application and scene assets remain the corrected `dc3eac6` implementation inspected in the browser; the observations below retain that application checkpoint rather than claiming a second complete browser run for this narrative publication.
+
+| Release identity | Observed value |
+| --- | --- |
+| Repository and branch | `hslcrb/iris-theme` / `main` |
+| Final content source | `f5660afbe252785c7aa5ae72ebed7a43a26633a9` |
+| Final content tree | `da1f97a33822d408fe5723d3493782db9b37346e` |
+| Native build | `1ca80e86-2809-4016-8705-431ae599888f` |
+| Build created | `2026-12-03T17:18:20.343Z` |
+| Build completed | `2026-12-03T17:20:20.760Z`, outcome `success` (4 December 02:20:20 KST) |
+| Logged and independently active Worker version | `cc66e510-b607-4f19-b849-ad383579ba39` |
+| Active deployment | `e4f1561f-529f-4c54-9fb1-425fc6dbeee7` |
+| Deployment created | `2026-12-03T17:20:12.940755Z` |
+| Observed traffic | 100% on the exact logged version |
+
+The native compiler verified journal SHA-256 `039197dd90fec7d9e25bfcb75a50a82016cee2ca767fef74e8184cec40fc8881`, prepared 116 image assets and produced 366 headings in each locale with zero source-language fragments in Korean. All 14 journal tests, optimized compilation, TypeScript, 35 static pages and the three complete-article export checks passed. Deployment uploaded 136 assets and reused 512. The existing main trigger deployed the content; no configuration, GitHub Actions or manual deployment change was introduced.
+
+This final receipt addition changes only non-rendered release records. Its later source-publication commit must not be confused with the final content identity above, and no new journal or scene change is implied. [Verification](verification.md) separates exact final-content build proof from the retained corrected-application browser evidence and its limits.
+
 ## Seasonal world corrections: native content release - 4 December 2026
 
 **Corrective checkpoint: source [dc3eac6](https://github.com/hslcrb/iris-theme/commit/dc3eac6ca354a637fc533e2c214494a0c9da3122) has passed its exact native build and is active at 100% traffic.** Its tree is `082da88d9245962743f696d94fc9ffcfe2715cd1`. The previous candidate and its observed seasonal-ground and floating-foundation defects remain documented below. This checkpoint publishes the corrections and bounded rendering work recorded in [Part XXXI](portfolio-development-log.md#winter-first-seasonal-journey). Subsequent production browser inspection verified the corrected seasonal ground and grounded buildings across the observed night-mode journey, with separate responsive and pause/resume checks.

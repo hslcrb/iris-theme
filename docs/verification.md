@@ -1,5 +1,15 @@
 # Verification
 
+## Illustrated seasonal journal: final content verification - 4 December 2026
+
+Final content source [f5660af](https://github.com/hslcrb/iris-theme/commit/f5660afbe252785c7aa5ae72ebed7a43a26633a9), tree `da1f97a33822d408fe5723d3493782db9b37346e`, publishes the complete bilingual account and seven actual final production screenshots while retaining the corrected application and scene assets inspected at `dc3eac6`. Native build `1ca80e86-2809-4016-8705-431ae599888f` was created at `2026-12-03T17:18:20.343Z`, began running at `2026-12-03T17:18:54.877Z`, and succeeded at `2026-12-03T17:20:20.760Z`.
+
+The build independently confirmed canonical Markdown SHA-256 `039197dd90fec7d9e25bfcb75a50a82016cee2ca767fef74e8184cec40fc8881`, 116 prepared image assets, 366 headings in each locale, zero untranslated Korean fragments and all 14 journal tests passed. Optimized compilation, TypeScript, all 35 static pages, and exact compiled-article, task-link and local-image checks for all three development pages passed. The upload reported 136 changed assets and 512 reused assets.
+
+The logged Worker version `cc66e510-b607-4f19-b849-ad383579ba39` was independently found at 100% traffic in deployment `e4f1561f-529f-4c54-9fb1-425fc6dbeee7`, created at `2026-12-03T17:20:12.940755Z`. [Deployment](deployment.md) records the full release mapping. The night-mode scene, seasonal scrolling, grounded buildings, font, compact layouts and pause/resume observations below remain valid evidence for the unchanged corrective application. No additional full browser run, day-mode preference change, physical touch test or FPS measurement is claimed for this narrative-only publication. The subsequent two-file receipt commit changes no rendered content and does not replace these exact final-content identifiers.
+
+A focused live reader check then opened `/development/ko/#winter-first-seasonal-journey`. Its chapter anchor occurred once, the corrected-source and final-verification prose were present, and the page explicitly recorded that no separate repository was created. All seven final capture image elements appeared with the expected paths, localized alternative text and intrinsic dimensions, alongside the three earlier candidate captures. This confirms the new article and image markup reached the live reader; it is not an additional complete landscape or lazy-image-loading audit.
+
 ## Seasonal world corrections: native verification checkpoint - 4 December 2026
 
 Corrective source [dc3eac6](https://github.com/hslcrb/iris-theme/commit/dc3eac6ca354a637fc533e2c214494a0c9da3122), tree `082da88d9245962743f696d94fc9ffcfe2715cd1`, received native build `dc26ec7d-51db-4c06-934f-e1b1f93abc91`. It was created at `2026-12-03T17:09:13.872Z`, began running at `2026-12-03T17:09:34.668Z`, and completed successfully at `2026-12-03T17:10:38.309Z`. The source addresses the defects observed in the first seasonal candidate; [Part XXXI](portfolio-development-log.md#winter-first-seasonal-journey) retains the implementation and correction chronology, while the earlier receipt below retains the initial defects.
