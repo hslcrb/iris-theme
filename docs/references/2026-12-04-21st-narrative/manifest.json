@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-04",
+  "baseline": "10667d8aabfa0a229272efa493f8324cdede4b36",
+  "method": "These public 21st.dev demos were inspected as interaction references. The shipped React/CSS is original. No third-party source, install preset, screenshot, or demo asset is redistributed. Redistribution licenses for the retrieved UI bundles were not independently established.",
+  "components": [
+    {"id":28258,"name":"Hover Image List","author":"educalvolpz","registry":"https://21st.dev/r/educalvolpz/hover-image-list","adaptation":"Optional still thumbnail on fine-pointer hover. It never changes the selected project or its evidence."},
+    {"id":26725,"name":"Magnetic Button","author":"mohammadshehadeh","registry":"https://21st.dev/r/mohammadshehadeh/magnetic-button","adaptation":"Move only the decorative outbound mark. The link text and hit target stay put."},
+    {"id":19257,"name":"Text Reveal (Mask)","author":"soralabs","registry":"https://21st.dev/r/soralabs/text-reveal-mask","adaptation":"A small optional arrival offset on editorial headings; do not mask or make the text transparent."},
+    {"id":19086,"name":"Framer Moveable Thumbnails","author":"uilayout.contact","registry":"https://21st.dev/r/uilayout.contact/framer-moveable-thumbnails","adaptation":"Separate a memorable index from the selected still. Keyboard selection and mobile wrapping take precedence over drag."},
+    {"id":1448,"name":"Tilt","author":"ibelick","registry":"https://21st.dev/r/ibelick/tilt","adaptation":"A capped scroll-independent image movement on precise pointers; nothing moves under the label or controls."},
+    {"id":24623,"name":"Scroll Horizontal Gallery","author":"motiondotdev","registry":"https://21st.dev/r/motiondotdev/motion-scroll-horizontal","adaptation":"Sequence three adjacent making steps with native view progress. Stack without motion on compact screens; no horizontal wheel capture."}
+  ],
+  "portfolioEvidence": [
+    {"id":"sejong","source":"https://github.com/hslcrb/resejongnewpac-himedia/tree/0b5827ecbd4b39159f75b8fee7012c9d4b984174","art":"Existing authored program list capture"},
+    {"id":"hetras","source":"https://github.com/hslcrb/hifive-himedia-sangse/tree/4b328abd728b908f929ac222d278a63036595beb","art":"Existing authored static product-page image"},
+    {"id":"gyeongju","source":"https://github.com/hslcrb/gyeongju-digital-twin/tree/23f623558a166033759910ed5c29ef67783d71f0","art":"Illustrative terrain diagram"},
+    {"id":"hanbom","source":"Private stage; no source or source link copied","art":"Illustrative diagram, not a campus capture"},
+    {"id":"school-data","source":"https://github.com/hslcrb/mcp-for-hanbom/tree/fead1fea9e327b9ec29fc2944fe2bcebbd06d9b5","art":"Illustrative data-routing diagram"},
+    {"id":"document","source":"Private workspace; no source or source link copied","art":"Illustrative document diagram"},
+    {"id":"file-tools","source":"https://github.com/hslcrb/theswitcher/tree/29170bc1d20758a2b047c3e02deab05dbff3e673","art":"Illustrative conversion diagram"},
+    {"id":"ascii","source":"https://github.com/hslcrb/must-have-love-ascii/tree/6ee2326dced8f3c920d65edd45dd4cfc483d9d9c","art":"Illustration, not an excerpt from the underlying film"}
+  ]
+}
