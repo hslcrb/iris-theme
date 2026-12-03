@@ -1,5 +1,13 @@
 # Verification
 
+## Verified illustrated skyline journal publication - 3 December 2026
+
+The final illustrated account was published by [PR 26](https://github.com/hslcrb/iris-theme/pull/26), merge `f4c3480260aaeccdeb5876240dbd3dc29086dc7e`, tree `8cefab6ba883cd4d28b955781299dfbdff83c277`. Its exact-head assisted review is [COMMENT 6162144441](https://github.com/hslcrb/iris-theme/pull/26#pullrequestreview-6162144441). Native build `1477e874-36dc-4605-8b31-1184f83430e6` completed successfully at `2026-12-03T01:33:01.558Z`. The logged Worker version `bc2842b0-0248-4294-a8ed-1ec1314f839e` independently matched deployment `39e8840d-7e02-4ccc-b5fb-849db2487ad3` at 100% traffic. [Deployment](deployment.md) records the full release correlation.
+
+Fresh production-reader inspection found the complete Korean production-observation section and 93 article image elements. The newly published fragment settled at y=125.84375 beneath the 90-pixel fixed header in the 1920-by-855 viewport. All four new journal captures loaded through native scrolling and had natural sizes matching their declared intrinsic sizes: two 1916-by-853 desktop JPEGs and two 386-by-835 compact JPEGs. Document client and scroll widths both measured 1916 pixels. The large initial position during the existing smooth navigation is retained as an intermediate observation, not misreported as the settled destination. These focused live observations supplement the complete English, Korean and automatic-entry export comparisons already recorded below.
+
+The [structured illustrated-journal record](references/contribution-skyline-journal-verification.json) retains both the frozen-source audit and this publication result. The final receipt-only update changes no application implementation, canonical prose, translation or capture bytes. No repeat of the 67 application tests or unperformed physical-device checks is claimed for these non-rendered receipts.
+
 ## Verified contribution skyline source, export and production interaction - 3 December 2026
 
 **Status at the PR 25 checkpoint: the source passed the integrated tests, production export and exact native build-to-Worker verification; fresh production observations exercised preview, selection, navigation, emphasis and responsive layout.** The source is [PR 25](https://github.com/hslcrb/iris-theme/pull/25), merged as [`5a441ad82855a600613069923d51c49569571c41`](https://github.com/hslcrb/iris-theme/commit/5a441ad82855a600613069923d51c49569571c41), tree `56e68d727a45e91ea36e4411fba1aa86f19544a3`. [Deployment](deployment.md) records the release identities, and [Part XXVI](portfolio-development-log.md#contribution-skyline) retains the detailed decisions, observed source defects and corrections.
