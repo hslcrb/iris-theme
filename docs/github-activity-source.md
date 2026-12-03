@@ -10,7 +10,7 @@ The public calendar can include aggregated private contributions when the owner'
 
 The raw public GitHub HTML used for the independent comparison had SHA-256 `e959e73ce48abbb683446bc58f6cb2fe46087a5d9aadeba14c98f58ee56f153a`. Raw HTML and event payloads are not shipped. The source snapshot is `app/third-portfolio/github-activity-snapshot.json`.
 
-## Runtime behavior
+## Original flat-calendar behavior, recorded 2 December 2026
 
 `GitHubActivity` displays the saved real calendar immediately and refreshes it once when its profile section enters the viewport. It retains the saved data during the request and if the request fails or times out after fifteen seconds. The compact status identifies saved, connecting, current and unavailable states. It does not convert a network failure into a graph of invented zeroes. Counts and dates are validated before use: dates must be valid and consecutive, counts must be nonnegative safe integers, intensity must be between zero and four, and zero counts must have zero intensity. A partial or malformed calendar is rejected.
 
@@ -18,7 +18,19 @@ The graph preserves GitHub's Sunday-first, seven-row calendar. Leading and trail
 
 To intentionally refresh the checked-in offline fallback, run `node scripts/update-github-activity.mjs` with Node 24 and network access. It validates a successful response before replacing the JSON. It is not attached to the production build, so a third-party data outage cannot block a source deployment. The deployed browser request supplies fresh data independently of build timing. No API token or new server infrastructure is required.
 
-## Reference and limits
+## Skyline adaptation, 3 December 2026
+
+The owner selected [GitHub Contribution Graph 3D Heatmap by kedhareswer](https://21st.dev/@kedhareswer/components/contribution-skyline). The 21st connector retrieved demo 33926, component 19180. Its component and demo match the owner's supplied code after normalizing line endings and boundary whitespace. The retained [source record](references/contribution-skyline-source.json) distinguishes this exact selection from an earlier same-name result by another author. The original source and demo are kept as text references and do not run as a generated-data demonstration on the profile.
+
+`GitHubActivity` continues to own the validated real records, once-visible refresh, fifteen-second abort and saved fallback. It retains the requested count entrance/reentry and refresh animation. `ContributionSkyline` receives those records as a required prop. `contribution-skyline-model.ts` preserves every official count and intensity level, places only returned dates into their actual Sunday-first UTC coordinates, and derives the displayed range and total from the same records. It does not copy the reference's generated year or percentile-based intensity reassignment. The checked-in snapshot is unchanged by this design task.
+
+The initial view is flat. Hover or keyboard focus on a view button previews that mode; activation commits it. The canvas reserves a stable stage for the morph, so the view controls and adjacent content do not move when the year rises. Day hover shows the actual date/count, pointer exit restores a deliberately pinned date, and click/tap or Enter/Space pins or unpins. Arrows move a day or week, Home/End reach the actual endpoints before any prior selection, and Escape clears inspection and temporary emphasis. Horizontal dragging orbits the skyline, and the reset control or double-click restores its angle. Native vertical touch scrolling and pinch zoom remain available.
+
+Legend hover/focus and clicked level selection are separate states. The colors are charcoal `#171c1a`, then `#193d30`, `#2c6d50`, `#58aa7b` and pale mint `#a6e3bd`. They change the visual palette while preserving GitHub's levels. The same palette drives the canvas, static SVG fallback and legend. Controls and descriptions are fully Korean/English. A native expandable table retains every actual daily value, including without JavaScript, and the server-rendered total is genuine. The resource status remains available to assistive technology without reintroducing the previously removed visible technical footer.
+
+The original one-scene projection, rising wave, height curve and reverse drawing-order hit test inform the adapted renderer. It caps drawing density at two, pauses outside the viewport/hidden document, stops idle animation frames, observes resizing and snaps meaningful state changes under reduced motion. Geometry tests compare with the original supplied math; data tests independently compare the full snapshot and official levels. Simulated engine tests and actual browser evidence are identified separately in the development journal and release verification.
+
+## Earlier reference and continuing data-source limits
 
 The original 21st source is retained unchanged at `reference/21st/packages/unlumen-github-graph/components/ui/github-graph.tsx`, with its source registry at `reference/21st/registries/unlumen-github-graph.json`. The new owned component adapts its seven-day calendar, green contribution levels and wave concept to the portfolio's Korean interface, actual account, real fallback and keyboard interaction. It does not modify the archived source or generated original demonstration.
 

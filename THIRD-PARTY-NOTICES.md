@@ -14,6 +14,10 @@ The code license does not grant rights to third-party photography, product artwo
 
 The complete supplied package is preserved under `lemonade-skills-main/lemonade-skills-main/`. Its core retains the MIT license and Leonxlnx copyright notice, and its collected sources retain their individual notices, including MIT, Apache 2.0, and font licenses. The supplied limsflex import has no separate license file; its historical provenance is preserved without assigning it MIT or GPL terms. See the package's [LICENSE](lemonade-skills-main/lemonade-skills-main/LICENSE), [NOTICE](lemonade-skills-main/lemonade-skills-main/NOTICE.md), and [the preservation record](docs/lemonade-provenance.md). Inclusion in this repository does not relicense the collected material. The package is not part of the deployed website runtime.
 
+## Supplied Contribution Skyline
+
+The third portfolio adapts the owner's supplied Contribution Skyline by `kedhareswer`, published on 21st.dev as [GitHub Contribution Graph 3D Heatmap](https://21st.dev/@kedhareswer/components/contribution-skyline). The full component and demonstration are retained in `docs/references/contribution-skyline.component.txt` and `docs/references/contribution-skyline.demo.txt`. A direct connector retrieval of demo 33926 matches the supplied source after line-ending and boundary-whitespace normalization. The [provenance record](docs/references/contribution-skyline-source.json) identifies the retrieved source, separate earlier same-name lookup, file hashes and adapted palette. The owner's actual GitHub data, localized controls, interaction fixes and portfolio styling are integration changes; generated sample activity is not presented as the owner's record. No separate license declaration appeared in the supplied code or retrieved bundle, so this note does not assign new licensing terms to that source.
+
 ## Other dependencies
 
 The development journal is rendered at build time with Marked 18.3.0, under the MIT license. Marked's copyright and license remain in its installed `LICENSE` file. Source: https://github.com/markedjs/marked. Its parser is not included in browser JavaScript.
