@@ -1,5 +1,17 @@
 # Deployment
 
+## Markdown-only development journal pipeline - 4 December 2026
+
+**Status: the corrected source is deployed, with the complete automatic-entry, English and Korean static articles verified by the production build.** The initial implementation was committed as [1f4055b](https://github.com/hslcrb/iris-theme/commit/1f4055b775a59868ccc317210a5a2d68339b685b). Native build `38778f2a-83db-4fc1-beb0-8b2891568a6d` passed all thirteen journal tests but failed TypeScript validation with TS2322 on the fallback callback signature. It did not replace the active deployment.
+
+The correction [542ad08](https://github.com/hslcrb/iris-theme/commit/542ad0840e92cf72327f89665a58bce9956a8f93), tree `8dad283bf044b2f515ae741c92d7bd3f96e32893`, triggered native main build `19839432-50ae-4a59-8098-43860e2a5e5d`, completed successfully at `2026-12-03T15:16:17.605Z` (4 December 00:16:17 KST). Its logged Worker version `1aefeb66-8a77-4cbd-a95f-2b7ff6619b54` matches the independently observed deployment `258664b4-7ebf-4c19-9ac8-05de99e3b9da` at 100% traffic. The upload recorded 131 changed files and 496 already-uploaded files. The canonical Markdown hash is `91943f64b5a76c6a03916bdbe91cbf04813f07124bfae24608fee046654ca781`. The build prepared 100 journal images and compiled 322 headings per locale; sixteen source-language fragments in the Korean edition are deliberately disclosed and retained without requiring a new translation catalog. All three exported journal pages passed the new complete-article, task-link and local-image verification.
+
+[The detailed architecture and correction account](portfolio-development-log.md#markdown-journal-pipeline) and [verification record](verification.md) identify the source workflow. The native main-branch integration remains the deployment mechanism; no GitHub Actions workflow or manual deployment was introduced. These receipt-only changes do not modify the published Markdown, reader, image or translation inputs.
+
+## Third Portfolio edition separation - 4 December 2026
+
+The previous content release [9d6c66e](https://github.com/hslcrb/iris-theme/commit/9d6c66e0832cef80b654c2b75944686740c4f71e), tree `21f44cb353044aaf136ecd750c8f1e9084519288`, was deployed by native build `c88db4df-125a-4d5f-be38-53ed8501c0c4` at `2026-12-03T15:06:53.607Z`. Worker version `171b2651-b386-4d3c-b686-91b6f6c3a7a3` matched deployment `96ebd1ea-6ec2-4dbf-aad0-5491e6fe1bc0` at 100% traffic. The build generated the archived and current portfolio routes with the existing presentation destinations preserved. The full source account is in [Part XXVII](portfolio-development-log.md#third-portfolio-edition-split). This historical receipt records build and deployment evidence, not a browser interaction audit.
+
 ## Illustrated skyline journal publication - 3 December 2026
 
 **Status: the complete illustrated English and Korean account from PR 26 is live.** [PR 26](https://github.com/hslcrb/iris-theme/pull/26) merged as `f4c3480260aaeccdeb5876240dbd3dc29086dc7e`, with exact tree `8cefab6ba883cd4d28b955781299dfbdff83c277`. Assisted COMMENT review [6162144441](https://github.com/hslcrb/iris-theme/pull/26#pullrequestreview-6162144441) records the checked head `f704367bb36b76f5e45723fd636ff468c988a13d`; it is not human approval. The journal, its complete Korean catalog, actual captures and verification artifacts matched the reviewed local Git blobs and complete tree.
