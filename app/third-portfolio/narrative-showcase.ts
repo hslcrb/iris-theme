@@ -21,11 +21,11 @@ const diagram = (id: string) => still(`github/placeholders/${id}.svg`);
 
 export const chapters: readonly Chapter[] = [
     {
-        id: "sejong", image: still("sejong/04-programs.webp"), art: "capture", visibility: "public",
-        destination: "https://renewsejongpac.rhee.life/programs/",
+        id: "sejong", image: still("sejong/03-home.webp"), art: "capture", visibility: "public",
+        destination: "https://renewsejongpac.rhee.life/",
         copy: {
-            ko: { title: "세종문화회관", purpose: "공연을 찾는 사람과 처음 방문하는 사람은 같은 메뉴가 필요하지 않다.", decision: "관람과 대관을 다른 경로로 두고, 공연 목록에서 일정과 상세 안내로 이어지는 순서를 다시 짰다.", stage: "교육 과정에서 만든 비공식 리뉴얼", evidence: "리뉴얼 공연 목록 캡처" },
-            en: { title: "Sejong Center", purpose: "A first-time visitor and someone looking for a performance need different routes.", decision: "I separated visits from venue hire and reordered the path from the program list to dates and details.", stage: "Independent redesign for coursework", evidence: "Capture of the redesigned program listing" },
+            ko: { title: "세종문화회관", purpose: "공연을 찾는 사람과 처음 방문하는 사람은 같은 메뉴가 필요하지 않다.", decision: "관람과 대관을 다른 경로로 두고, 공연 목록에서 일정과 상세 안내로 이어지는 순서를 다시 짰다.", stage: "교육 과정에서 만든 비공식 리뉴얼", evidence: "리뉴얼 기획 당시 홈 화면" },
+            en: { title: "Sejong Center", purpose: "A first-time visitor and someone looking for a performance need different routes.", decision: "I separated visits from venue hire and reordered the path from the program list to dates and details.", stage: "Independent redesign for coursework", evidence: "Capture of the redesign’s home page" },
         },
     },
     {

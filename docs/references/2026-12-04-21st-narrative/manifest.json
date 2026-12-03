@@ -11,7 +11,7 @@
     {"id":24623,"name":"Scroll Horizontal Gallery","author":"motiondotdev","registry":"https://21st.dev/r/motiondotdev/motion-scroll-horizontal","adaptation":"Sequence three adjacent making steps with native view progress. Stack without motion on compact screens; no horizontal wheel capture."}
   ],
   "portfolioEvidence": [
-    {"id":"sejong","source":"https://github.com/hslcrb/resejongnewpac-himedia/tree/0b5827ecbd4b39159f75b8fee7012c9d4b984174","art":"Existing authored program list capture"},
+    {"id":"sejong","source":"https://github.com/hslcrb/resejongnewpac-himedia/tree/0b5827ecbd4b39159f75b8fee7012c9d4b984174","art":"Existing authored home-page capture from the redesign"},
     {"id":"hetras","source":"https://github.com/hslcrb/hifive-himedia-sangse/tree/4b328abd728b908f929ac222d278a63036595beb","art":"Existing authored static product-page image"},
     {"id":"gyeongju","source":"https://github.com/hslcrb/gyeongju-digital-twin/tree/23f623558a166033759910ed5c29ef67783d71f0","art":"Illustrative terrain diagram"},
     {"id":"hanbom","source":"Private stage; no source or source link copied","art":"Illustrative diagram, not a campus capture"},
