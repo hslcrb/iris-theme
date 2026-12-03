@@ -1,5 +1,53 @@
 # Deployment
 
+## Contribution skyline from the selected reference - 3 December 2026
+
+**Status at the PR 25 content checkpoint: the source is merged to main, its automatic Cloudflare build succeeded, and the exact logged Worker version was independently observed at 100% traffic. Fresh production checks also exercised the selected skyline interaction on desktop and a narrow viewport.** The complete implementation account is [Part XXVI](portfolio-development-log.md#contribution-skyline). The [verification record](verification.md) separates source tests, the complete static export and subsequent production observations. The [source record](references/contribution-skyline-source.json) identifies the selected `kedhareswer/contribution-skyline` component and distinguishes the earlier unrelated same-name catalog result.
+
+### Published source and automatic activation
+
+| Release identity | Observed value |
+| --- | --- |
+| Repository and branch | `hslcrb/iris-theme` / `main` |
+| Source pull request | [PR 25](https://github.com/hslcrb/iris-theme/pull/25) |
+| Assisted source review | [COMMENT review 6161948359](https://github.com/hslcrb/iris-theme/pull/25#pullrequestreview-6161948359) |
+| Reviewed head | `f0408c5ffc7194bb341ab4baca63a7ac5f54b1b1` |
+| Source merge | `5a441ad82855a600613069923d51c49569571c41` |
+| Exact source tree | `56e68d727a45e91ea36e4411fba1aa86f19544a3` |
+| Automatic native build | `7dd27bc0-fd52-4793-a305-16a928c96c42` |
+| Build created | `2026-12-03T01:09:51.168Z` |
+| Build completed | `2026-12-03T01:11:09.322Z`, outcome `success` (10:11:09 Asia/Seoul) |
+| Logged and independently active Worker version | `9a380071-1a68-40cb-bc77-5f1864fcf83a` |
+| Active deployment | `a54cdd07-c63c-4941-91ec-513b340697cb` |
+| Deployment created | `2026-12-03T01:11:02.960239Z` |
+| Observed traffic | 100% on the exact logged version |
+
+The review was an assisted comment attached to the exact source head, not an approval attributed to a separate human reviewer. The merged source tree matches the checked implementation, reference provenance, tests and complete bilingual journal. The existing native main-branch pipeline performed the build and deployment. No manual asset deployment, GitHub Actions workflow or replacement Worker was used.
+
+The affected live pages are the [Korean portfolio](https://iristheme.rhee.life/third-portfolio/ko/#portrait) and [English portfolio](https://iristheme.rhee.life/third-portfolio/en/#portrait). The renderer preserves actual daily dates, counts and GitHub intensity levels while changing the colors to charcoal, muted green and pale mint. The flat/skyline view controls, day inspection, pinned selection, legend emphasis and orbit operate on one scene. The existing data refresh and genuine saved fallback remain outside that scene; the supplied demonstration's generated year never becomes the owner's public activity.
+
+### PR 25 source and frozen export
+
+The fresh local gate passed 67 tests: 22 portfolio checks, 17 hero checks, 17 presentation checks and 11 journal checks. Lint returned zero errors and the same two existing warnings in the unchanged diagonal-review component. TypeScript and the production build passed, generating 23 routes. The frozen local export contains 422 files totaling 43,968,478 bytes; these metrics precede the subsequent illustrated journal update. Preparation retained all 13 original component payloads and generated intrinsic metadata for 94 journal assets.
+
+The canonical journal is 746,341 UTF-8 bytes, SHA-256 `8d00c924a1fc46a89c1f4dbf40a28ce94ddaf966e6e0adc47c2f5590db30f88b`. Its complete rendered English and Korean articles contain 813,698 and 496,567 characters respectively. Both exports retain 310 headings, five date groups with 282 tasks, and 89 image occurrences representing 86 unique files. Current-source Korean coverage is 1,734 of 1,734 fragments, with none missing. The [independent export record](references/contribution-skyline-export-verification.json) preserves the exact file hashes, source-data comparison, native markup checks and image verification.
+
+### Production observations and the illustrated journal boundary
+
+The Korean production page refreshed the genuine saved total of 25,455 to 25,675 across 369 actual dates ending on 3 December. At a measured 1920-by-855 viewport, hovering the Skyline control reached the complete 3D scene while the committed view remained flat; leaving returned it to the completed flat view, and clicking retained 3D. Inspecting the tallest bar displayed 26 October 2026 and 1,900 contributions, matching the native table. Pointer exit preserved an explicitly clicked date. Keyboard navigation, Escape, legend emphasis and an actual horizontal orbit drag were exercised separately. The [live verification record](references/contribution-skyline-live-verification.json) and [verification narrative](verification.md) retain the individual values and limits.
+
+At a 390-by-844 viewport, the document's client and scroll widths were both 386 pixels, and the chart fit a 346-by-220 canvas. The inspected final-day tooltip remained inside the viewport, and the native daily table contained all 369 returned records. A later independent request on the English page returned 25,685 contributions; its native-table sum exactly matched that heading. These are two actual responses at different observations, not a requirement that a changing account always display one fixed total. Sampled error logs were empty in the desktop and English checks. Physical touch gestures were not tested.
+
+The actual [final desktop capture](images/development/contribution-skyline/desktop-final.jpg) is a 1916-by-853 JPEG, while the [mobile skyline](images/development/contribution-skyline/mobile-skyline.jpg) and [mobile tooltip](images/development/contribution-skyline/mobile-tooltip.jpg) captures are 386 by 835 pixels. File dimensions are distinct from the measured browser viewports. The browser was returned to the 1920-by-855 desktop viewport with the Korean skyline committed and complete, and that live page was retained for review.
+
+The identifiers and frozen-export metrics above continue to describe PR 25. The subsequent illustrated journal update adds the measured production account and four actual captures to the canonical English narrative and corresponding Korean catalog; it receives its own production build and publication. The fifth capture, `desktop-final.jpg`, is receipt evidence rather than an additional image occurrence in that article. These receipts and their structured observations retain the source-checkpoint distinction as the normal all-path native pipeline publishes the illustrated account.
+
+### Illustrated journal export
+
+After the production review, the complete English continuation and its seventeen new source-compared Korean fragments were rebuilt together with the actual captures. The fresh journal suite passed all eleven checks, and the production build passed TypeScript and generated twenty-three routes. The new export contains 427 files totaling 44,363,061 bytes. Preparation measured 99 image assets. No application implementation or package version changed after the PR 25 browser review.
+
+The illustrated canonical source is 755,935 bytes with SHA-256 `9431a40c9844767e49a350c9d3e27be9734725d4e378629572d8105feee9faec`. Korean coverage is 1,751 of 1,751 current fragments, with zero missing and all 1,735 prior catalog entries preserved. The exact English and Korean articles contain 824,100 and 502,976 characters; both have 312 headings, 284 tasks across five date groups, and 93 image occurrences representing 90 unique files. All 310 PR 25 heading IDs and 336 prior article IDs remain present. The [illustrated export record](references/contribution-skyline-journal-verification.json) preserves the complete-content, image, local-link and native-markup checks separately from the earlier PR 25 export record.
+
 ## Completed journal handoff and stable image layout - 2 December 2026
 
 **Status: PR 23 is merged to main, its automatic Cloudflare build succeeded, and the exact logged Worker version was independently observed at 100% traffic. Fresh production checks found intrinsic dimensions on all 89 journal images and stable settled fragment positions in the tested English and Korean desktop and mobile layouts.** The full implementation and continuation remain in [Part XXV](portfolio-development-log.md#semantic-references-and-localized-journal). [Verification](verification.md) gives the measured results and their limits; the [structured image-layout record](references/journal-image-layout-verification.json) preserves the release and browser observations.

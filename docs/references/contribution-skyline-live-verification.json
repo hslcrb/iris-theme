@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-12-03",
+  "timeZone": "Asia/Seoul",
+  "source": {
+    "repository": "hslcrb/iris-theme",
+    "pullRequest": 25,
+    "mergeCommit": "5a441ad82855a600613069923d51c49569571c41",
+    "tree": "56e68d727a45e91ea36e4411fba1aa86f19544a3",
+    "build": "7dd27bc0-fd52-4793-a305-16a928c96c42",
+    "buildOutcome": "success",
+    "buildCompleted": "2026-12-03T01:11:09.322Z",
+    "loggedWorkerVersion": "9a380071-1a68-40cb-bc77-5f1864fcf83a",
+    "activeDeployment": "a54cdd07-c63c-4941-91ec-513b340697cb",
+    "observedTrafficPercentage": 100
+  },
+  "method": {
+    "browser": "Chrome through the connected Browser extension",
+    "routes": [
+      "https://iristheme.rhee.life/third-portfolio/ko/#portrait",
+      "https://iristheme.rhee.life/third-portfolio/en/#portrait"
+    ],
+    "inputs": "Native browser pointer, clicks, drag, scrolling and keyboard input; DOM-backed reads and actual screenshots.",
+    "defaultViewport": {
+      "width": 1920,
+      "height": 855,
+      "documentWidth": 1916
+    },
+    "temporaryViewport": {
+      "width": 390,
+      "height": 844,
+      "clientWidth": 386,
+      "documentWidth": 386
+    },
+    "viewportRestored": true,
+    "livePortfolioMarkedForReview": true
+  },
+  "observations": [
+    {
+      "label": "initial live flat calendar",
+      "readouts": [
+        {
+          "canvas": {
+            "height": 406.0625,
+            "width": 852.734375,
+            "x": 705.265625,
+            "y": 235.21875
+          },
+          "controls": [
+            {
+              "bounds": {
+                "height": 36,
+                "width": 66.75,
+                "x": 1385.390625,
+                "y": 189.21875
+              },
+              "view": "2d"
+            },
+            {
+              "bounds": {
+                "height": 36,
+                "width": 98.859375,
+                "x": 1455.140625,
+                "y": 189.21875
+              },
+              "view": "3d"
+            }
+          ],
+          "phase": "0.000",
+          "pinnedView": "2d",
+          "range": [
+            {
+              "text": "2025년 11월 30일"
+            },
+            {
+              "text": "2025년 12월 1일"
+            }
+          ],
+          "ready": "true",
+          "status": "current",
+          "total": "25,675",
+          "view": "2d"
+        }
+      ]
+    },
+    {
+      "label": "hover preview reaches skyline",
+      "readouts": [
+        {
+          "activeDate": "",
+          "phase": "1.000",
+          "pinnedView": "2d",
+          "view": "3d"
+        }
+      ]
+    },
+    {
+      "label": "hover exit returns to committed flat",
+      "readouts": [
+        {
+          "afterHoverExit": {
+            "phase": "0.555",
+            "pinnedView": "2d",
+            "view": "2d"
+          }
+        }
+      ]
+    },
+    {
+      "label": "settled flat after preview",
+      "readouts": [
+        {
+          "settledAfterExit": {
+            "phase": "0.000",
+            "pinnedView": "2d",
+            "view": "2d"
+          }
+        },
+        {
+          "activeCount": "",
+          "activeDate": "",
+          "phase": "1.000",
+          "pinnedView": "3d",
+          "tooltip": {
+            "bounds": {
+              "height": 0,
+              "width": 0,
+              "x": 0,
+              "y": 0
+            },
+            "hidden": true,
+            "text": ""
+          },
+          "view": "3d"
+        }
+      ]
+    },
+    {
+      "label": "real bar and table agree",
+      "readouts": [
+        {
+          "activeCount": "1900",
+          "activeDate": "2026-10-26",
+          "canvas": {
+            "height": 406.0625,
+            "width": 852.734375,
+            "x": 705.265625,
+            "y": 455.21875
+          },
+          "matchingTableRow": "2026년 10월 26일1,900",
+          "pinnedView": "3d",
+          "tooltip": {
+            "hidden": false,
+            "text": "2026년 10월 26일1,900회 기여"
+          },
+          "view": "3d"
+        }
+      ]
+    },
+    {
+      "label": "day pin survives pointer exit",
+      "readouts": [
+        {
+          "afterClickAndPointerExit": {
+            "activeCount": "1900",
+            "activeDate": "2026-10-26",
+            "pinnedView": "3d",
+            "tooltipHidden": false,
+            "tooltipText": "2026년 10월 26일1,900회 기여",
+            "view": "3d"
+          },
+          "focus": "CANVAS"
+        }
+      ]
+    },
+    {
+      "label": "keyboard dates and clear",
+      "readouts": [
+        {
+          "keys": [
+            "Escape",
+            "Home",
+            "End",
+            "ArrowLeft",
+            "ArrowUp",
+            "Enter"
+          ],
+          "results": [
+            {
+              "count": "",
+              "date": "",
+              "hidden": true,
+              "text": ""
+            },
+            {
+              "count": "0",
+              "date": "2025-11-30",
+              "hidden": false,
+              "text": "2025년 11월 30일0회 기여"
+            },
+            {
+              "count": "50",
+              "date": "2026-12-03",
+              "hidden": false,
+              "text": "2026년 12월 3일50회 기여"
+            },
+            {
+              "count": "206",
+              "date": "2026-11-26",
+              "hidden": false,
+              "text": "2026년 11월 26일206회 기여"
+            },
+            {
+              "count": "247",
+              "date": "2026-11-25",
+              "hidden": false,
+              "text": "2026년 11월 25일247회 기여"
+            },
+            {
+              "count": "247",
+              "date": "2026-11-25",
+              "hidden": false,
+              "text": "2026년 11월 25일247회 기여"
+            }
+          ],
+          "pinAfterPointerExit": {
+            "count": "247",
+            "date": "2026-11-25"
+          },
+          "afterEscape": {
+            "date": "",
+            "hidden": true
+          }
+        }
+      ]
+    },
+    {
+      "label": "legend hover and pin",
+      "readouts": [
+        {
+          "hover": {
+            "highlight": "4",
+            "pressed": "false"
+          },
+          "pinAfterExit": {
+            "highlight": "4",
+            "pressed": "true"
+          },
+          "clearAfterExit": {
+            "highlight": "",
+            "pressed": "false"
+          }
+        }
+      ]
+    },
+    {
+      "label": "compact viewport and skyline",
+      "readouts": [
+        {
+          "canvas": {
+            "height": 220,
+            "width": 346,
+            "x": 20,
+            "y": 412.78125
+          },
+          "graph": {
+            "height": 366.734375,
+            "width": 346,
+            "x": 20,
+            "y": 337.1875
+          },
+          "phase": "1.000",
+          "pinnedView": "3d",
+          "status": "current",
+          "tableRows": 369,
+          "total": "25,675",
+          "touchAction": "pan-y pinch-zoom",
+          "view": "3d",
+          "viewport": {
+            "documentWidth": 386,
+            "height": 844,
+            "width": 390
+          }
+        }
+      ]
+    },
+    {
+      "label": "compact tooltip and native table",
+      "readouts": [
+        {
+          "count": "50",
+          "date": "2026-12-03",
+          "pinnedView": "3d",
+          "tooltipBounds": {
+            "height": 59.390625,
+            "width": 101.64064025878906,
+            "x": 255.6999969482422,
+            "y": 408.6812438964844
+          },
+          "tooltipText": "2026년 12월 3일50회 기여",
+          "view": "3d",
+          "withinViewport": true
+        },
+        {
+          "clientWidth": 386,
+          "detailsOpen": true,
+          "documentWidth": 386,
+          "firstRow": "2025년 11월 30일0",
+          "lastRow": "2026년 12월 3일50",
+          "tableRows": 369
+        }
+      ]
+    },
+    {
+      "label": "English focus and later current response",
+      "readouts": [
+        {
+          "focusPreview": {
+            "focused": "Skyline",
+            "pinnedView": "2d",
+            "view": "3d"
+          },
+          "afterCommit": {
+            "count": "61",
+            "date": "2026-12-03",
+            "pinnedView": "3d",
+            "status": "current",
+            "tooltip": "3 Dec 202661 contributions",
+            "total": "25,685",
+            "view": "3d"
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "label": "table sum and viewport restoration",
+      "readouts": [
+        {
+          "busiest": {
+            "count": 1900,
+            "date": "2026-10-26"
+          },
+          "first": {
+            "count": 0,
+            "date": "2025-11-30"
+          },
+          "last": {
+            "count": 61,
+            "date": "2026-12-03"
+          },
+          "route": "/third-portfolio/en/",
+          "rows": 369,
+          "tableSum": 25685,
+          "totalText": "25,685",
+          "viewportRestored": {
+            "height": 855,
+            "width": 1920
+          }
+        },
+        {
+          "hasSkyline": true,
+          "url": "https://iristheme.rhee.life/third-portfolio/ko/#portrait"
+        }
+      ]
+    }
+  ],
+  "outcomes": {
+    "previewAndCommittedViewSeparate": true,
+    "previewExitSettledPhase": 0,
+    "skylineSettledPhase": 1,
+    "hoveredDay": {
+      "date": "2026-10-26",
+      "count": 1900,
+      "matchesNativeTable": true
+    },
+    "pinSurvivedPointerExit": true,
+    "keyboardClearObserved": true,
+    "legendPreviewPinAndUnpinObserved": true,
+    "horizontalPointerOrbitVisiblyChanged": true,
+    "resetControlActivated": true,
+    "compactHorizontalPageOverflow": false,
+    "compactTooltipInsideViewport": true,
+    "nativeDisclosureOpenedAndClosed": true,
+    "physicalTouchTested": false,
+    "englishKeyboardPreviewAndCommitObserved": true,
+    "consoleErrorReadoutsEmpty": 2
+  },
+  "liveResponses": [
+    {
+      "context": "Initial Korean desktop and compact-layout requests",
+      "total": 25675,
+      "records": 369,
+      "firstDate": "2025-11-30",
+      "lastDate": "2026-12-03",
+      "lastCount": 50
+    },
+    {
+      "context": "Later separate English route request and restored Korean route",
+      "total": 25685,
+      "records": 369,
+      "firstDate": "2025-11-30",
+      "lastDate": "2026-12-03",
+      "lastCount": 61,
+      "independentlySummedVisibleTable": 25685
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "docs/images/development/contribution-skyline/desktop-flat.jpg",
+      "format": "JPEG",
+      "width": 1916,
+      "height": 853,
+      "bytes": 53310,
+      "sha256": "c9b3ee86a513642b355080cd48f2a614ca2c07333e134deefda07606c77bb9f9"
+    },
+    {
+      "file": "docs/images/development/contribution-skyline/desktop-tooltip.jpg",
+      "format": "JPEG",
+      "width": 1916,
+      "height": 853,
+      "bytes": 44863,
+      "sha256": "4f3c8eee556bbaabe42749534f515517506f61b603c7afea2495d1361fc0c4b1"
+    },
+    {
+      "file": "docs/images/development/contribution-skyline/mobile-skyline.jpg",
+      "format": "JPEG",
+      "width": 386,
+      "height": 835,
+      "bytes": 30916,
+      "sha256": "28be08cc0c2cce514cfece4e5b5ea6dcbc266a8cf976ae63e0d3f47a1f50912c"
+    },
+    {
+      "file": "docs/images/development/contribution-skyline/mobile-tooltip.jpg",
+      "format": "JPEG",
+      "width": 386,
+      "height": 835,
+      "bytes": 39074,
+      "sha256": "36df6baebbdb6456780bd1ec9c35fccf004316d50896424623c2c17ba53fbf4b"
+    },
+    {
+      "file": "docs/images/development/contribution-skyline/desktop-final.jpg",
+      "format": "JPEG",
+      "width": 1916,
+      "height": 853,
+      "bytes": 45577,
+      "sha256": "21083365bb0c9f64eeeb93eb47444578474dfb3feb56911b403e132ea22effdd"
+    }
+  ],
+  "limits": [
+    "These observations describe the exact PR 25 production source and the listed viewports, not every browser or device.",
+    "The desktop and compact screenshots are JPEG files; intrinsic pixel sizes were read from the saved bytes.",
+    "Different totals belong to separate validated runtime requests, not a hard-coded value or an observed background polling loop.",
+    "The compact layout was tested through a browser viewport override; no physical touch device or OS pinch gesture was operated.",
+    "Reduced motion, canvas absence, observer cleanup and frame idling were exercised in the extracted-engine suite, not claimed as fresh physical-device or assistive-technology sessions.",
+    "No measured frame rate or exhaustive screen-reader certification is claimed."
+  ]
+}

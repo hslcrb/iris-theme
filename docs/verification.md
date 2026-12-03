@@ -1,5 +1,79 @@
 # Verification
 
+## Verified contribution skyline source, export and production interaction - 3 December 2026
+
+**Status at the PR 25 checkpoint: the source passed the integrated tests, production export and exact native build-to-Worker verification; fresh production observations exercised preview, selection, navigation, emphasis and responsive layout.** The source is [PR 25](https://github.com/hslcrb/iris-theme/pull/25), merged as [`5a441ad82855a600613069923d51c49569571c41`](https://github.com/hslcrb/iris-theme/commit/5a441ad82855a600613069923d51c49569571c41), tree `56e68d727a45e91ea36e4411fba1aa86f19544a3`. [Deployment](deployment.md) records the release identities, and [Part XXVI](portfolio-development-log.md#contribution-skyline) retains the detailed decisions, observed source defects and corrections.
+
+### PR 25 tests and independent frozen-export inspection
+
+| Check | Observed result |
+| --- | --- |
+| Assisted source review | COMMENT [6161948359](https://github.com/hslcrb/iris-theme/pull/25#pullrequestreview-6161948359) on exact head `f0408c5ffc7194bb341ab4baca63a7ac5f54b1b1`; not human approval |
+| Integrated suites | 67 passed: 22 portfolio, 17 hero, 17 presentation and 11 journal checks |
+| Portfolio coverage | 4 retained locale tests, 10 contribution model/data/geometry tests and 8 extracted-scene behavior tests |
+| Lint and TypeScript | Zero lint errors, two unchanged diagonal-review warnings; typecheck passed |
+| Production build | Passed; 23 routes; 422 files totaling 43,968,478 bytes before the illustrated journal update |
+| Retained original demonstrations | 13 complete payloads and 35 exact source files verified during preparation |
+| Genuine static contribution data | Both locales contain exactly 368 dates and counts from 30 November 2025 through 2 December 2026 |
+| Intensity colors | Every cell retains its official GitHub level, mapped to `#171c1a`, `#193d30`, `#2c6d50`, `#58aa7b` and `#a6e3bd` |
+| Accessible static alternatives | 368 matching native table rows and 368 fallback SVG cells in each locale; no fabricated dates |
+| Server-rendered total | `25,455` in both locales, equal to the sum of the saved records; profile link stays in the same tab |
+| Complete journal articles | Exact inclusion of all 813,698 English and 496,567 Korean rendered characters |
+| Canonical journal structure | 310 headings; five date groups and 282 tasks; Part XXVI present in both languages |
+| Earlier journal destinations | All 305 previous heading IDs and all 330 previous article IDs preserved |
+| Korean source coverage | 1,734 of 1,734 current fragments translated; none missing |
+| Journal images | 89 occurrences / 86 unique files in each locale; intrinsic dimensions and exported bytes match the canonical assets |
+| Native markup and destinations | Both portfolio locales and both explicit journal locales inspected; no duplicate IDs, unresolved ARIA or local fragment targets, nested interactive controls, invalid direct list children or unnamed buttons; local links and images resolve |
+
+The [structured export record](references/contribution-skyline-export-verification.json) was produced from the finished `out/` files with a DOM parser, exact complete-article comparisons and independent image metadata reads. Each portfolio page has one main landmark, one h1, 24 unique IDs, 12 valid ARIA targets and 170 resolved local image elements. Each explicit journal page has one main landmark, one h1, 345 unique IDs, 313 checked local fragments and 89 resolved image elements. This is a focused native markup inspection, not a complete HTML conformance certification.
+
+The contribution tests compare every stored record and official intensity with the adapted model. They cover partial weeks, UTC leap dates, genuine gaps, rejected malformed responses, totals and streaks, first-use Home/End, bounded navigation and polygon hit testing. Camera projection, bar heights and the weekly wave are compared with the archived supplied source. The eight scene tests execute the actual extracted drawing engine against simulated canvas, pointer, keyboard, observer and frame surfaces. They check hover exit, persistent pinning, fresh-data reconnection, legend emphasis, reversible morphs, idle stopping, reduced motion, horizontal orbit, native vertical intent, missing-canvas fallback and teardown. These simulations do not constitute physical touch-device or live-browser observations.
+
+The saved total and 368-day range describe the committed fallback at export time. A successful runtime refresh may legitimately return different dates and a different total. The static audit did not request the public contribution service or inspect external destination availability. It does not replace verification of the live interaction.
+
+### Fresh production interaction observations
+
+The production page was reloaded before inspection so the new canvas initialized. Desktop observations used a measured viewport of 1920 by 855 pixels and a document width of 1916 pixels. The Korean page initially exposed the saved 25,455 total, then changed to the successfully refreshed 25,675 total with 369 records ending on 3 December 2026. The runtime values below belong to that observed response unless another response is explicitly identified.
+
+| Interaction | Observed production result |
+| --- | --- |
+| Hover the Skyline control | Effective view became `3d`, completed phase `1`; committed view stayed `2d` |
+| Leave the preview control | Effective view settled back to `2d`, phase `0` |
+| Click the Skyline control | The selected `3d` view remained committed |
+| Hover the tallest bar | Tooltip showed 26 October 2026 and 1,900 contributions, matching the native daily table |
+| Click that day, then move away | The same date and tooltip remained pinned |
+| Escape | The inspected date cleared |
+| Home | Selected the first actual date, 30 November 2025, with zero contributions |
+| End | Selected 3 December 2026 with 50 contributions in the Korean response |
+| ArrowLeft from the final date | Selected 26 November 2026 with 206 contributions |
+| ArrowUp from that date | Selected 25 November 2026 with 247 contributions |
+| Enter, then pointer exit | The 247-contribution day remained pinned; Escape cleared it afterward |
+| Hover intensity level four | Highlight level became `4` while the control's pressed state remained false |
+| Click that level, then move away | Highlight level remained `4`, with pressed state true |
+| Click the same level again and leave | The retained highlight cleared |
+| Native horizontal 110-pixel drag | The skyline visibly rotated; the reset-angle control was exercised afterward |
+| English keyboard view selection | Tab from the focused Flat control previewed Skyline while the committed state stayed flat; Enter committed Skyline |
+
+The English page made a separate later request and displayed 25,685 contributions across 369 dates, with 61 on 3 December and the same 1,900-contribution busiest date. Summing that actual native table produced exactly 25,685. The two requests are recorded independently; the difference is not described as an animation error or assumed to affect only the final day's count. The sampled desktop and English error logs were empty. That observation does not establish all browser engines or every session as error-free.
+
+The narrow check used a measured 390-by-844 viewport. Both document client width and scroll width were 386 pixels, so no horizontal document overflow was observed. The chart's width was 346 pixels and its canvas was 346 by 220 pixels, with the 3D view committed. The final-day tooltip showed 3 December and 50 contributions. Its measured rectangle was x=255.70, y=408.68, width=101.64 and height=59.39 pixels, entirely within that viewport. Opening the native Daily records disclosure exposed 369 rows, beginning with zero contributions and ending with 50; it was then closed. The computed canvas `touch-action` was `pan-y pinch-zoom`. A narrow viewport and a computed touch policy are not a physical touch-device test.
+
+The [flat desktop](images/development/contribution-skyline/desktop-flat.jpg), [desktop tooltip](images/development/contribution-skyline/desktop-tooltip.jpg) and [final desktop](images/development/contribution-skyline/desktop-final.jpg) files are actual 1916-by-853 JPEG captures. The [mobile skyline](images/development/contribution-skyline/mobile-skyline.jpg) and [mobile tooltip](images/development/contribution-skyline/mobile-tooltip.jpg) files are 386-by-835 JPEGs. The canonical illustrated account uses the flat desktop, desktop tooltip, mobile skyline and mobile tooltip; the final desktop remains separate receipt evidence. The [structured live record](references/contribution-skyline-live-verification.json) preserves the observations independently of these still images, which alone cannot prove animation or pointer behavior.
+
+The viewport was reset to 1920 by 855. The final retained page was the Korean portfolio with committed `3d` and completed phase `1`, marked for review. Physical touch input, operating-system reduced-motion switching, assistive-technology announcements and a new complete browser pass over unrelated portfolio sections were outside this production review. Reduced-motion, touch intent and teardown are covered by the explicitly identified scene simulations above, not represented as those unperformed browser checks.
+
+### Exact source activation and receipt boundary
+
+Native build `7dd27bc0-fd52-4793-a305-16a928c96c42` built the merged source through the existing main-branch integration. It was created at `2026-12-03T01:09:51.168Z` and stopped successfully at `2026-12-03T01:11:09.322Z` (10:11:09 Asia/Seoul). Its logged Worker version, `9a380071-1a68-40cb-bc77-5f1864fcf83a`, matched the independently observed deployment `a54cdd07-c63c-4941-91ec-513b340697cb`, created at `2026-12-03T01:11:02.960239Z`, at 100% traffic. No manual deployment was used.
+
+The tests, complete-export metrics and live observations in this section identify the PR 25 content checkpoint. A subsequent illustrated journal publication adds this measured account and four production screenshots to the canonical narrative and its corresponding Korean translation, requiring a fresh complete export and native build. These non-rendered receipts and the structured records retain the PR 25 evidence as that later publication proceeds. The separate journal release has its own source and deployment identities; it does not retroactively change the dates, totals or viewports observed here.
+
+### Fresh illustrated-journal export checks
+
+The complete production-observation continuation and four article captures were added after the PR 25 source review. All eleven journal checks passed again on that final source and its complete Korean catalog. The production build passed with twenty-three routes, 427 files and 44,363,061 bytes. The [separate illustrated export record](references/contribution-skyline-journal-verification.json) confirms exact inclusion of the complete 824,100-character English and 502,976-character Korean articles, every one of their 312 headings and 284 tasks, and all 93 image occurrences with correct canonical bytes and actual dimensions. All 310 PR 25 headings and 336 prior article IDs remain available. The current translation contract covers 1,751 of 1,751 fragments; all 1,735 previously accepted catalog entries remain unchanged.
+
+Both journal exports have 347 unique IDs, 315 valid local fragment targets and 93 resolved image elements. The native-markup inspection again found no duplicate IDs, unresolved ARIA references, nested interactive controls, invalid direct list children or unnamed buttons. Both portfolio exports still contain the same 368 genuine saved days and true 25,455 server-rendered total. The source hash is `9431a40c9844767e49a350c9d3e27be9734725d4e378629572d8105feee9faec`. No application code changed after the measured production interaction, so these fresh content gates supplement the recorded sixty-seven source-release tests rather than claiming a repeated full application run.
+
 ## Verified journal handoff and fragment positioning - 2 December 2026
 
 **Status: the recovered image-layout correction passed source, export and native deployment checks, and fresh production observations confirmed stable settled fragment positions in the tested Korean and English layouts.** The verified source is [PR 23](https://github.com/hslcrb/iris-theme/pull/23), merged as [`5724bf2b7dc507aa65cda8ad438762d6b72adb99`](https://github.com/hslcrb/iris-theme/commit/5724bf2b7dc507aa65cda8ad438762d6b72adb99), tree `906dbfd0526a5c7bf340521ff5719e57f7291af5`. [Deployment](deployment.md) records its source publication and exact build-to-version correlation. The [structured image-layout record](references/journal-image-layout-verification.json) accompanies the measurements below.
