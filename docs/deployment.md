@@ -1,5 +1,11 @@
 # Deployment
 
+## Complete bilingual journal publication - 4 December 2026
+
+**Status: successfully deployed with zero untranslated source fragments in the Korean edition.** Source [1a04e73](https://github.com/hslcrb/iris-theme/commit/1a04e73afd404bf078deaf7af6d19e5aa2490e9e), tree `23de29fdc5e6d738ea0df4e2a02ed912bb92ca45`, triggered native build `b6b37e37-5147-4cd6-af9d-934db82c0405`. The build completed successfully at `2026-12-03T15:24:53.412Z` (4 December 00:24:53 KST). Its logged Worker version `864f8142-cec5-4a08-93e1-c2b9bee0cc16` matches the separately retrieved deployment `cd50e68b-52a0-46dc-81e4-987355be8f11` at 100% traffic. The CLI reported 139 changed assets uploaded and 488 already present, with both the custom domain and workers.dev trigger deployed.
+
+The build prepared 100 journal images and compiled Markdown SHA-256 `6b774cc01b7c32baf5c5f4396e598b6a7d27dc6ced61286937bf2514b627b840`, producing 327 headings in each language and no untranslated source-language fragments in Korean. All 14 journal tests, production TypeScript and static generation, and the three full-article export checks passed before deployment. The native build remains the release mechanism; no GitHub Actions or manual asset replacement was used. [Part XXIX](portfolio-development-log.md#bilingual-journal-source) explains the implementation and governance. This receipt does not claim an additional independent browser or HTTP smoke test.
+
 ## Markdown-only development journal pipeline - 4 December 2026
 
 **Status: the corrected source is deployed, with the complete automatic-entry, English and Korean static articles verified by the production build.** The initial implementation was committed as [1f4055b](https://github.com/hslcrb/iris-theme/commit/1f4055b775a59868ccc317210a5a2d68339b685b). Native build `38778f2a-83db-4fc1-beb0-8b2891568a6d` passed all thirteen journal tests but failed TypeScript validation with TS2322 on the fallback callback signature. It did not replace the active deployment.
