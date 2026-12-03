@@ -1,0 +1,25 @@
+{
+    "blender": "4.3.2",
+    "generator": "scripts/create-coastal-finale.py",
+    "origin": "Original fictional headland; no external visual assets",
+    "meshes": 26,
+    "camera": {
+        "position": [
+            0,
+            7.5,
+            25
+        ],
+        "target": [
+            0,
+            7.2,
+            -38
+        ],
+        "fov": 41.112090439166934
+    },
+    "runtimeFireworks": "browser-only, not baked into poster",
+    "sha256": {
+        "public/third-portfolio/coastal-finale/coastal-finale.glb": "934a63f55e851e823e96177d05d4d33e09ab2434a2014de32b9c46d148089a6b",
+        "public/third-portfolio/coastal-finale/poster.jpg": "4e284da9a3439c4c8807a12018c71adaf8517ace3e425ee67cf4343366392f99",
+        "docs/artwork/coastal-finale.blend": "b928fa0de252084e02994887738224eea8fe36d86c93a8b83f199dfe0fa5c753"
+    }
+}

@@ -5,6 +5,9 @@
 .canvas { z-index: -2; display: block; opacity: 0; transition: opacity 1.2s ease; }
 .frame[data-scene="ready"] .canvas { opacity: 1; }
 .shade { z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(246 248 249 / 9%), transparent 32%, transparent 72%, rgb(239 244 247 / 18%)); }
+.skipWork { position: absolute; inset-block-start: clamp(.85rem, 3vw, 2rem); inset-inline-end: clamp(.85rem, 3vw, 2rem); display: grid; min-height: 44px; align-items: center; padding-inline: .85rem; border: 1px solid rgb(255 255 255 / 32%); border-radius: 999px; background: rgb(17 27 34 / 82%); color: #f5f8f6; text-decoration: none; font-size: .86rem; font-weight: 620; }
+.skipWork:hover { background: #1b2b33; }
+.skipWork:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 .copyLayer { position: absolute; inset: 0; pointer-events: none; }
 .copy { position: absolute; width: min(78vw, 900px); will-change: transform, opacity; }
 .copy h1, .copy h2 { font-size: clamp(54px, 7.9vw, 126px); font-weight: 200; line-height: 1.06; letter-spacing: -.065em; margin: 0; text-wrap: balance; }
