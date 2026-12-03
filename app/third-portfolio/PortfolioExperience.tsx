@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import Link from "next/link";
 import { useEffect } from "react";
 import AiNativeHero from "./AiNativeHero";
+import PortfolioEntry from "./PortfolioEntry";
 import GlassTilesDemo from "./GlassTilesDemo";
 import {
     CredentialsOutline,
@@ -49,6 +50,7 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
                 <main>
                     <div id="portfolio-before-glass">
                         <AiNativeHero locale={locale} />
+                        <PortfolioEntry locale={locale} />
                         <IntroductionOutline locale={locale} />
                         <div id="work">
                             <ProjectsOutline locale={locale} />

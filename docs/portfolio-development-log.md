@@ -34,6 +34,7 @@ The 1 December additions continue the record through the Third Portfolio replace
 - [Part XXIV - removing interface clutter and advancing presentations by meaningful steps](#focused-content-and-stepped-presentations)
 - [Part XXV: semantic reference analysis, shared emphasis and the localized journal](#semantic-references-and-localized-journal)
 - [Part XXVI: turning real contribution records into an interactive skyline](#contribution-skyline)
+- [Part XXVII: preserving the original edition and opening the enhanced Third Portfolio](#third-portfolio-edition-split)
 - [Recorded commit sequence](#recorded-commit-sequence)
 
 <a id="original-portal"></a>
@@ -3183,6 +3184,32 @@ At the compact width, End and Enter selected and pinned the latest date. Its loc
 The English route received a separate current-data request. Tab from Flat focused Skyline and previewed the depth view while the committed view remained flat; Enter committed it. End then showed the fully English date and contribution wording. By that later request the real total was 25,685 and the latest date contained sixty-one contributions. Summing all 369 visible table records produced exactly 25,685, and the busiest record remained 26 October with 1,900. Those two production responses are recorded separately: the earlier 25,675 and fifty-count last day are not silently rewritten, and the later total is not treated as a constant or as evidence of background polling. Both inspected error-log reads were empty. The viewport override was reset, the Korean page was restored with its committed skyline settled at phase one, and that live page was retained for review.
 
 No application correction was required by this focused production pass. The remaining limits are explicit: reduced-motion and missing-canvas behavior were exercised through the actual engine's simulated browser surfaces; physical touch, real device pinch gestures and a complete assistive-technology review were not performed. The [structured live record](references/contribution-skyline-live-verification.json) and [verification receipt](verification.md) preserve the measured states and captures. This illustrated continuation and its complete Korean translation are rebuilt and published as a separate content release. Its eventual source and deployment identities belong in the non-rendered receipts, keeping the full narrative synchronized without repeatedly inserting a release's own future identifier into its build input.
+
+<a id="third-portfolio-edition-split"></a>
+
+## Part XXVII: preserving the original edition and opening the enhanced Third Portfolio
+
+### 3 December 2026: separating the editions without breaking the presentation addresses
+
+The owner requested that the existing Third Portfolio be preserved as the old Third Portfolio, that the portfolio be duplicated and enhanced as the current edition, and that the main IRIS navigation receive a direct text link to it. The work was confined to this repository. The baseline is main at `f1e29e3cccdbe333ff935cd0ddab3b1a52d8e2e7`, after the illustrated contribution skyline publication. The established hero, dark visual language, real GitHub data, case studies and connected presentations were treated as existing work to preserve rather than discard.
+
+The first preservation step created [archive/third-portfolio-2026-12-03](https://github.com/hslcrb/iris-theme/tree/archive/third-portfolio-2026-12-03) at the exact baseline commit. This is a complete repository checkpoint. In the application, `app/third-portfolio` remains the working edition so its established public addresses do not change. The new `app/old-third-portfolio` tree contains the baseline files, including localized homepages, case studies, both presentations and original component demonstrations. The public directories `public/old-third-portfolio` and `public/images/old-third-portfolio` reuse the original Git asset blobs at separate paths so future replacement of a current portfolio image does not change its archived counterpart.
+
+The archived copy adjusts localized URL construction and the associated regular expression, the browser language storage key, metadata, case-study return links, presentation navigation and asset paths. A dated archive identification line and a same-language link back to the current edition were added to its landing page. These are intentional navigation changes to the copy; the branch checkpoint preserves the unmodified baseline. The archive is not a claim that dynamic external data is permanently frozen. GitHub activity retains its existing refresh behavior, and repository-wide shared infrastructure remains shared.
+
+### 3 December 2026: making the current edition easier to explore
+
+The current edition adds `PortfolioEntry.tsx` and `PortfolioEntry.module.css` immediately after the AI-native hero and before the existing introduction. It provides an editorial entry to the two employment-linked projects, Hetras and Sejong Center, with separate direct links to each localized case study and the corresponding established presentation. The earlier presentation gateway remains in its original position. A reviewer can therefore choose between the detailed work and the presentation before scrolling through the longer portfolio. The new labels do not assert unverified performance, employment or commercial outcomes.
+
+The entry also points to other projects, the profile and GitHub activity, the development journal and the archived edition. Its visual design uses the existing black background, restrained gray typography, subtle borders and a two-column grid that changes to one column on narrow screens. Visible focus outlines, generous link target heights and a reduced-motion rule support keyboard and compact navigation. No additional dependency, animation library or data fetch was introduced. The wording and location are implementation decisions made in response to the broad enhancement request, not separately approved copy or wireframes.
+
+The main IRIS desktop header and compact chapter index now expose a Third Portfolio text link. The selected-work introduction and existing later portfolio destination also link directly to `/third-portfolio/ko/`. Portfolio Shows remains available. The sitemap gives the current language variants higher priority than the separately listed archive variants. The existing current presentation addresses remain intact, and the archive receives its own presentation addresses. A source-level regression script, `scripts/test-portfolio-editions.mjs`, is registered in `test:portfolio` so future changes can check the edition boundary.
+
+### 3 December 2026: source verification and release boundary
+
+The staged Git tree was read back recursively. It contained 74 archived source files and 76 current source files, including the two new entry files. No baseline source path was missing from the archive. The inspected archived crest and portrait asset hashes matched their original counterparts. Direct source assertions passed for the desktop and compact navigation links, current entry insertion and destinations, archive language route and independent storage key, connected presentation links and archive identification. These were checks of actual staged Git objects, not assumptions about a local checkout.
+
+The work used GitHub REST operations because the available execution environment lacks a usable checked-out project with its dependencies and network access for a complete Next.js build. The registered Node regression command, TypeScript check, production export, responsive rendering and live Cloudflare publication are not established by the source assertions. The existing canonical English journal and Korean catalog are preserved, with the new bilingual fragments and updated source hash added together. The automatic publication mechanism remains unchanged; source publication and a successful deployment are separate observations.
 
 ## Recorded commit sequence
 

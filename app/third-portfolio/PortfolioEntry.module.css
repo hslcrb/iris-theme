@@ -1,0 +1,37 @@
+.entry {
+    width: min(1320px, calc(100% - 96px));
+    margin: 0 auto;
+    padding: clamp(64px, 9vw, 128px) 0;
+    border-bottom: 1px solid #252528;
+    scroll-margin-top: 90px;
+}
+.head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr);
+    align-items: end;
+    gap: 32px;
+    margin-bottom: 40px;
+}
+.kicker, .number { font-size: 12px; font-weight: 600; letter-spacing: 0.09em; color: #aaaab2; }
+.entry h2 { margin-top: 12px; font-size: clamp(32px, 4.5vw, 62px); line-height: 1.15; letter-spacing: -0.055em; text-wrap: balance; }
+.intro { color: #b8b8c0; max-width: 38ch; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.project { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 210px; padding: clamp(22px, 3vw, 36px); background: #101012; border: 1px solid #29292d; border-radius: 14px; transition: border-color 180ms, background-color 180ms; }
+.project:focus-within, .project:hover { border-color: #66666c; background: #171719; }
+.project h3 { margin-top: 22px; font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.045em; }
+.project p { margin-top: 6px; margin-bottom: 24px; color: #b8b8c0; }
+.links, .onward { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+.links { margin-top: auto; }
+.entry :is(.links, .onward) a { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; color: #e6e6ea; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #727278; }
+.entry :is(.links, .onward) a:hover { color: #fff; text-decoration-color: #fff; }
+.entry a:focus-visible { outline: 2px solid #e6e6ea; outline-offset: 4px; border-radius: 2px; }
+.onward { margin-top: 26px; }
+.entry .archive { margin-inline-start: auto; color: #b8b8c0; }
+@media (max-width: 760px) {
+    .entry { width: calc(100% - 40px); padding-block: 56px; }
+    .head, .grid { grid-template-columns: 1fr; gap: 18px; }
+    .head { margin-bottom: 26px; }
+    .project { min-height: 0; }
+    .entry .archive { margin-inline-start: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .project { transition: none; } }

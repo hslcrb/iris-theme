@@ -289,6 +289,7 @@ export function IrisExperience() {
                 </a>
                 <span className="header-caption">THE WORLD OF RHEE</span>
                 <nav className="desktop-nav" aria-label="Main navigation">
+                    <a href="/third-portfolio/ko/">Third Portfolio</a>
                     <a href="/portfolio-shows/">Portfolio shows</a>
                     <a href="#selected-work">Selected work</a>
                     <a href="#about">About</a>
@@ -330,6 +331,9 @@ export function IrisExperience() {
                                 <ArrowUpRight />
                             </a>
                         ))}
+                        <Link className="index-journal" href="/third-portfolio/ko/" onNavigate={closeMenu}>
+                            Third Portfolio <ArrowUpRight aria-hidden="true" />
+                        </Link>
                         <Link className="index-journal" href="/development/" onNavigate={closeMenu}>
                             Development journal <ArrowUpRight aria-hidden="true" />
                         </Link>
@@ -609,6 +613,10 @@ export function IrisExperience() {
                             <br />
                             Making is how I follow it through.
                             <br />
+                            <a href="/third-portfolio/ko/">
+                                THIRD PORTFOLIO / 2026 <ArrowUpRight size={17} />
+                            </a>
+                            <br />
                             <a href="/portfolio-shows/">
                                 WATCH THE PORTFOLIO / 3:00 <ArrowUpRight size={17} />
                             </a>
@@ -776,7 +784,7 @@ export function IrisExperience() {
                                 for questions to stay a little longer.
                             </p>
                             <div className="writing-development">
-                                <Link className="text-link development-link" href="/third-portfolio/">Third Portfolio</Link>
+                                <Link className="text-link development-link" href="/third-portfolio/ko/">Third Portfolio</Link>
                                 <Link className="text-link development-link" href="/development/">
                                     Development journal <ArrowUpRight size={22} aria-hidden="true" />
                                 </Link>
