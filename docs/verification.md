@@ -1,5 +1,13 @@
 # Verification
 
+## After the winter forest: narrative and coast - 4 December 2026
+
+The release candidate's reviewed tree `6b3b5d5a8369c9ba17ec609d98979cd76eec3dad` equals the published merge tree. Scoped lint and typecheck passed. The 75 source tests comprise 26 hero, 24 portfolio, 17 presentation and 8 showcase/finale cases. Final `npm run build` passed 14 journal checks, compiled 35 pages, and verified the three static journal exports with 372 headings per language and zero English source fragments in the Korean section. The final canonical Markdown digest was `847ba6c95b0478d590af54c8352589b2620518e142cf3412366cfa1fccc5ab59`.
+
+Local static export in Chromium: Korean 1360×900 and 320×720, English 390×844; keyboard wrap and hover selection independence, notes, no positive horizontal overflow, exact GOV face, light/dark and scoped Deep appearance. With JavaScript disabled, the localized skip link, eight HTML notes and six public destinations remained available and the coast retained its still. With WebGL available it fetched the GLB only near the scene; pause, reverse scrolling, resize, replay, reduced motion, forced GLB abort and a separately forced active WebGL context loss were exercised. The last case at 1280×820 retained the poster and both links without page errors. [Review](https://github.com/hslcrb/iris-theme/pull/31#pullrequestreview-6176791287) is an assisted COMMENT, not a human approval. No physical-device FPS measurement is claimed.
+
+The [deployment record](deployment.md) ties the 100% active Worker version to the exact main build. HTTPS verified delivery of the GLB (`934a63f55e851e823e96177d05d4d33e09ab2434a2014de32b9c46d148089a6b`) and the browser evidence screenshot (`d3ae45e982227efbcdbce18e0d6c7f5218c88da6dd148a535e385c85c847b916`). The screenshots in the journal come from the local production export, not from the hosting account's browser.
+
 ## Illustrated seasonal journal: final content verification - 4 December 2026
 
 Final content source [f5660af](https://github.com/hslcrb/iris-theme/commit/f5660afbe252785c7aa5ae72ebed7a43a26633a9), tree `da1f97a33822d408fe5723d3493782db9b37346e`, publishes the complete bilingual account and seven actual final production screenshots while retaining the corrected application and scene assets inspected at `dc3eac6`. Native build `1ca80e86-2809-4016-8705-431ae599888f` was created at `2026-12-03T17:18:20.343Z`, began running at `2026-12-03T17:18:54.877Z`, and succeeded at `2026-12-03T17:20:20.760Z`.

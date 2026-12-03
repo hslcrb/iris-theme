@@ -1,5 +1,19 @@
 # Deployment
 
+## After the winter forest: narrative and coast - 4 December 2026
+
+[PR #31](https://github.com/hslcrb/iris-theme/pull/31) merged the verified showcase, Blender coast and canonical bilingual journal into the existing production path. The native build is tied to [content commit `4102f09`](https://github.com/hslcrb/iris-theme/commit/4102f0966633ba9381d3e6cbfdc864570cd93ea3) at tree `6b3b5d5a8369c9ba17ec609d98979cd76eec3dad`. No GitHub Actions, manual deployment or trigger changes were performed.
+
+| Release signal | Verified value |
+| --- | --- |
+| Git input | `hslcrb/iris-theme` / `main` / native `push_event` |
+| Native build | `b218dcb0-0764-4161-9ac8-eabe4a8b7cde`, success |
+| Build created / stopped (UTC) | `2026-12-03T19:19:56.774Z` / `2026-12-03T19:24:39.838Z` |
+| Active deployment and Worker version | `31e25c23-f2f5-48eb-87ad-db1cbb638213` / `f547d3c2-6c59-4bdd-a85d-6248da2128f7` |
+| Traffic and build mapping | 100%; version lookup maps to that exact build and source |
+
+An HTTP read verified that the new 245,908-byte GLB and the new journal evidence JPG returned 200 with exact candidate SHA-256 values. See [verification](verification.md#after-the-winter-forest-narrative-and-coast---4-december-2026) for local export and runtime boundaries. This receipt is not part of the deployed application source; its own documentation commit does not identify a different application change.
+
 ## Illustrated seasonal journal: final content release - 4 December 2026
 
 **Final content checkpoint: the complete illustrated English and Korean seasonal journal is deployed, and its exact logged Worker version is independently active at 100% traffic.** Source [f5660af](https://github.com/hslcrb/iris-theme/commit/f5660afbe252785c7aa5ae72ebed7a43a26633a9), tree `da1f97a33822d408fe5723d3493782db9b37346e`, publishes the completed narrative and seven actual production captures. The application and scene assets remain the corrected `dc3eac6` implementation inspected in the browser; the observations below retain that application checkpoint rather than claiming a second complete browser run for this narrative publication.
