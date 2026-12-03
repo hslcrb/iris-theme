@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { Marked } from "marked";
 import sharp from "sharp";
-import { getDevelopmentJournal, journalDestination, renderDevelopmentJournal } from "../lib/development-journal.ts";
+import { compileDevelopmentJournal, getDevelopmentJournal, journalDestination, renderDevelopmentJournal } from "../lib/development-journal.ts";
 import { chooseJournalLocale, journalDateLabel, journalLocaleHref } from "../lib/development-journal-locale.ts";
 import { journalSourceHash, journalTranslationSegments, normalizeJournalPunctuation, restoreJournalSegment } from "../lib/development-journal-translations.mjs";
 
@@ -162,7 +162,7 @@ test("the localized fixture keeps every canonical heading, image, table and task
     assert.throws(() => renderDevelopmentJournal(source, "ko", { ...catalog, entries: altered }), /evidence differs/);
 });
 
-test("the checked-in Korean catalog covers the complete current source without fallback", () => {
+test("the historical Korean catalog and new source fragments preserve the complete current journal", () => {
     const english = getDevelopmentJournal();
     const korean = getDevelopmentJournal("ko");
     assert.deepEqual(korean.headings.map(({ id }) => id), english.headings.map(({ id }) => id));
@@ -176,4 +176,37 @@ test("the checked-in Korean catalog covers the complete current source without f
     assert.deepEqual(images(korean.html), images(english.html));
     assert.ok(/[가-힣]/.test(korean.html));
     assert.ok(!korean.html.includes("\u2014"));
+});
+
+
+test("new Markdown publishes in both languages without changing the historical catalog", () => {
+    const initial = "# Journal\n\n### 3 December 2026: Earlier task\n\nAn original paragraph.";
+    const dictionary = { Journal: "개발기", "3 December 2026: Earlier task": "2026년 12월 3일: 이전 작업", "An original paragraph.": "원래 문단입니다." };
+    const entries = Object.fromEntries(journalTranslationSegments(initial).map(({ id, source }) => [id, dictionary[source]]));
+    const catalog = { schemaVersion: 1, locale: "ko", sourceSha256: journalSourceHash(initial), entries };
+    const addition = "\n\n### 4 December 2026: New task\n\nNew [evidence](content-sources.md) and `literal`.\n\n![New diagram](images/development/initial-portal.png)";
+    const source = initial + addition;
+    const en = renderDevelopmentJournal(source);
+    const ko = renderDevelopmentJournal(source, "ko", catalog, { allowSourceFallback: true });
+    assert.ok(ko.html.includes("원래 문단입니다."));
+    assert.ok(ko.html.includes("New <a href="));
+    assert.ok(ko.html.includes("alt=\"New diagram\""));
+    assert.ok(ko.html.includes("<code>literal</code>"));
+    assert.equal(ko.sourceLanguageFragments, 3);
+    assert.deepEqual(ko.headings.map(h => h.id), en.headings.map(h => h.id));
+    assert.deepEqual(ko.taskGroups.at(-1).tasks.map(t => t.title), ["New task"]);
+    assert.notEqual(journalSourceHash(source), catalog.sourceSha256);
+    assert.throws(() => renderDevelopmentJournal(source, "ko", catalog), /Missing Korean/);
+    const changed = initial.replace("An original paragraph.", "A revised paragraph.");
+    const revised = renderDevelopmentJournal(changed, "ko", catalog, { allowSourceFallback: true });
+    assert.ok(revised.html.includes("A revised paragraph."));
+    assert.ok(!revised.html.includes("원래 문단입니다."));
+});
+
+test("the generated journal artifact is an exact current-source compilation for both locales", () => {
+    const artifact = JSON.parse(readFileSync(new URL("../artifacts/development-journal.json", import.meta.url), "utf8"));
+    assert.deepEqual(artifact, compileDevelopmentJournal());
+    assert.deepEqual(artifact.editions.en, getDevelopmentJournal("en"));
+    assert.deepEqual(artifact.editions.ko, getDevelopmentJournal("ko"));
+    assert.equal(artifact.editions.en.sourceLanguageFragments, 0);
 });

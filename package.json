@@ -6,20 +6,21 @@
     "scripts": {
         "predev": "node scripts/prepare-development-journal.mjs && npm run prepare:21st",
         "dev": "next dev --hostname 0.0.0.0",
-        "prebuild": "node scripts/vendor-fullpage.mjs && node scripts/prepare-development-journal.mjs && npm run prepare:21st",
+        "prebuild": "node scripts/vendor-fullpage.mjs && npm run test:journal && npm run prepare:21st",
         "build": "next build",
-        "postbuild": "node scripts/normalize-static-segments.mjs",
+        "postbuild": "node scripts/normalize-static-segments.mjs && node scripts/verify-development-journal-export.mjs",
         "start": "node scripts/preview.mjs",
         "typecheck": "tsc --noEmit",
         "lint": "eslint app components lib",
         "test:presentation": "node --test scripts/test-presentation-timeline.mjs scripts/test-static-segments.mjs app/third-portfolio/presentation/steps.test.mjs app/third-portfolio/presentation/wheel-gesture.test.mjs",
-        "test:journal": "node scripts/prepare-development-journal.mjs && node --test scripts/test-development-journal.mjs",
+        "test:journal": "npm run prepare:journal && node --test scripts/test-development-journal.mjs",
         "test:hero": "node --test scripts/test-ai-native-hero.mjs scripts/test-stationary-dots.mjs",
         "test:portfolio": "node --test scripts/test-portfolio-editions.mjs scripts/test-portfolio-locale.mjs app/third-portfolio/contribution-skyline-model.test.mjs scripts/test-contribution-skyline-scene.mjs",
         "notes:presentation": "node scripts/export-presentation-notes.mjs",
         "prepare:21st": "node scripts/build-21st-runtime.mjs",
         "verify:21st": "npm run prepare:21st && node scripts/check-21st-runtime.mjs",
-        "pretypecheck": "npm run prepare:21st"
+        "pretypecheck": "npm run prepare:21st",
+        "prepare:journal": "node scripts/prepare-development-journal.mjs && node scripts/compile-development-journal.mjs"
     },
     "dependencies": {
         "class-variance-authority": "0.7.1",

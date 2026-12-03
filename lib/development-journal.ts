@@ -37,7 +37,8 @@ export function journalDestination(href: string, image = false) {
 
 type JournalTask = { id: string; title: string; time: string | null };
 type JournalTaskGroup = { date: string | null; tasks: JournalTask[] };
-export type DevelopmentJournal = { html: string; headings: JournalHeading[]; taskGroups: JournalTaskGroup[] };
+export type DevelopmentJournal = { html: string; headings: JournalHeading[]; taskGroups: JournalTaskGroup[]; sourceLanguageFragments: number };
+export type CompiledDevelopmentJournal = { schemaVersion: 1; sourceSha256: string; catalogSha256: string; editions: Record<JournalLocale, DevelopmentJournal> };
 
 const taskDatePattern = /^(\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4})(?:, (.+?))?(?: [-—] |: )(.+)$/;
 
@@ -50,7 +51,9 @@ function groupJournalTasks(headings: JournalHeading[], sourceHeadings = headings
         const dated = taskDatePattern.exec(sourceHeadings[index].text);
         if (dated) currentDate = dated[1];
         const group = groups.get(currentDate) ?? { date: currentDate, tasks: [] };
-        const title = locale === "ko" ? heading.text.replace(/^\d{4}년 \d{1,2}월 \d{1,2}일(?:, .+?)?(?: [-] |: )/, "") : dated?.[3] ?? heading.text;
+        const title = locale === "ko" && heading.text !== sourceHeadings[index].text
+            ? heading.text.replace(/^\d{4}년 \d{1,2}월 \d{1,2}일(?:, .+?)?(?: [-] |: )/, "")
+            : dated?.[3] ?? heading.text;
         group.tasks.push({ id: heading.id, title, time: dated?.[2]?.trim() ?? null });
         groups.set(currentDate, group);
     }
@@ -58,10 +61,11 @@ function groupJournalTasks(headings: JournalHeading[], sourceHeadings = headings
     return [...groups.values()];
 }
 
-export function renderDevelopmentJournal(markdown: string, locale: JournalLocale = "en", catalog?: JournalCatalog): DevelopmentJournal {
+export function renderDevelopmentJournal(markdown: string, locale: JournalLocale = "en", catalog?: JournalCatalog, options: { allowSourceFallback?: boolean } = {}): DevelopmentJournal {
     const sourceHeadings: JournalHeading[] | null = locale === "ko" ? renderDevelopmentJournal(markdown).headings : null;
     if (locale === "ko" && !catalog) throw new Error("The Korean journal requires its complete translation catalog");
     const headings: JournalHeading[] = [];
+    const sourceLanguageFragments = new Set<string>();
     const ids = new Set([...markdown.matchAll(/<a id="([a-z0-9-]+)"><\/a>/g)].map((match) => match[1]));
     const fallbackRenderer = new Renderer();
     const marked = new Marked({ gfm: true });
@@ -104,20 +108,57 @@ export function renderDevelopmentJournal(markdown: string, locale: JournalLocale
     });
 
     const tokens = marked.lexer(markdown);
-    if (catalog && locale === "ko") translateJournalTokens(tokens, catalog);
+    if (catalog && locale === "ko") translateJournalTokens(tokens, catalog, {
+        allowSourceFallback: options.allowSourceFallback === true,
+        onSourceFallback: (id: string) => { sourceLanguageFragments.add(id); },
+    });
     marked.walkTokens(tokens, (token) => {
         if (token.type === "link" || token.type === "image") token.href = journalDestination(token.href, token.type === "image");
     });
     const html = marked.parser(tokens);
-    return { html, headings, taskGroups: groupJournalTasks(headings, sourceHeadings ?? headings, locale) };
+    return { html, headings, taskGroups: groupJournalTasks(headings, sourceHeadings ?? headings, locale), sourceLanguageFragments: sourceLanguageFragments.size };
 }
 
-export function getDevelopmentJournal(locale: JournalLocale = "en") {
+function readJournalInputs() {
     const markdown = readFileSync(join(process.cwd(), "docs", "portfolio-development-log.md"), "utf8");
-    if (locale === "en") return renderDevelopmentJournal(markdown);
-    const catalog: JournalCatalog = JSON.parse(readFileSync(join(process.cwd(), "docs", "translations", "development-journal.ko.json"), "utf8"));
-    if (catalog.schemaVersion !== 1 || catalog.locale !== "ko" || catalog.sourceSha256 !== journalSourceHash(markdown)) {
-        throw new Error("The Korean journal catalog does not match the complete current source");
+    const catalogSource = readFileSync(join(process.cwd(), "docs", "translations", "development-journal.ko.json"), "utf8");
+    const catalog: JournalCatalog = JSON.parse(catalogSource);
+    if (catalog.schemaVersion !== 1 || catalog.locale !== "ko" || typeof catalog.entries !== "object" || catalog.entries === null) {
+        throw new Error("Invalid historical Korean journal translation catalog");
     }
-    return renderDevelopmentJournal(markdown, locale, catalog);
+    return { markdown, catalog, catalogSource };
+}
+
+// The catalog is a historical translation cache, keyed by the exact source fragment.
+// It does not own the current journal or need to be edited for Markdown-only updates.
+export function getDevelopmentJournal(locale: JournalLocale = "en") {
+    const { markdown, catalog } = readJournalInputs();
+    return locale === "en"
+        ? renderDevelopmentJournal(markdown)
+        : renderDevelopmentJournal(markdown, "ko", catalog, { allowSourceFallback: true });
+}
+
+export function compileDevelopmentJournal(): CompiledDevelopmentJournal {
+    const { markdown, catalog, catalogSource } = readJournalInputs();
+    return {
+        schemaVersion: 1,
+        sourceSha256: journalSourceHash(markdown),
+        catalogSha256: journalSourceHash(catalogSource),
+        editions: {
+            en: renderDevelopmentJournal(markdown),
+            ko: renderDevelopmentJournal(markdown, "ko", catalog, { allowSourceFallback: true }),
+        },
+    };
+}
+
+export function getCompiledDevelopmentJournal(locale: JournalLocale): DevelopmentJournal {
+    // During development the Markdown is read directly, so a restart of the build
+    // compiler is not required to edit text. Images are prepared by the predev hook.
+    if (process.env.NODE_ENV !== "production") return getDevelopmentJournal(locale);
+    const artifact: CompiledDevelopmentJournal = JSON.parse(readFileSync(join(process.cwd(), "artifacts", "development-journal.json"), "utf8"));
+    const { markdown, catalogSource } = readJournalInputs();
+    if (artifact.schemaVersion !== 1 || artifact.sourceSha256 !== journalSourceHash(markdown) || artifact.catalogSha256 !== journalSourceHash(catalogSource)) {
+        throw new Error("Development journal build artifact is stale. Run npm run prepare:journal before next build.");
+    }
+    return artifact.editions[locale];
 }

@@ -35,6 +35,7 @@ The 1 December additions continue the record through the Third Portfolio replace
 - [Part XXV: semantic reference analysis, shared emphasis and the localized journal](#semantic-references-and-localized-journal)
 - [Part XXVI: turning real contribution records into an interactive skyline](#contribution-skyline)
 - [Part XXVII: preserving the original edition and opening the enhanced Third Portfolio](#third-portfolio-edition-split)
+- [Part XXVIII: one Markdown source, automatic journal compilation and publication](#markdown-journal-pipeline)
 - [Recorded commit sequence](#recorded-commit-sequence)
 
 <a id="original-portal"></a>
@@ -3210,6 +3211,34 @@ The main IRIS desktop header and compact chapter index now expose a Third Portfo
 The staged Git tree was read back recursively. It contained 74 archived source files and 76 current source files, including the two new entry files. No baseline source path was missing from the archive. The inspected archived crest and portrait asset hashes matched their original counterparts. Direct source assertions passed for the desktop and compact navigation links, current entry insertion and destinations, archive language route and independent storage key, connected presentation links and archive identification. These were checks of actual staged Git objects, not assumptions about a local checkout.
 
 The work used GitHub REST operations because the available execution environment lacks a usable checked-out project with its dependencies and network access for a complete Next.js build. The registered Node regression command, TypeScript check, production export, responsive rendering and live Cloudflare publication are not established by the source assertions. The existing canonical English journal and Korean catalog are preserved, with the new bilingual fragments and updated source hash added together. The automatic publication mechanism remains unchanged; source publication and a successful deployment are separate observations.
+
+<a id="markdown-journal-pipeline"></a>
+
+## Part XXVIII: one Markdown source, automatic journal compilation and publication
+
+### 4 December 2026: removing the separate publication obligation from writing
+
+The owner asked for the development journal to be driven by a single Markdown file, with the site generated during the build rather than requiring a separately edited TSX page. Screenshots, diagrams and other supporting evidence should remain natural parts of the journal. The immediately preceding source checkpoint is [the edition separation commit](https://github.com/hslcrb/iris-theme/commit/9d6c66e0832cef80b654c2b75944686740c4f71e). The prior journal records how that release needed both the canonical English Markdown and a separately maintained Korean JSON catalog. The reader already parsed Markdown in a server component at static generation, so rewriting it as a second hand-maintained TSX document would not solve the real problem. The operational bottleneck was the translation catalog's requirement for the entire source hash to match, even if the owner had added only a new paragraph. That coupling is removed; the historical translation work is retained rather than discarded.
+
+### 4 December 2026: compiling the complete source before Next.js renders the pages
+
+The single authored narrative remains `docs/portfolio-development-log.md`. The image preparation script already copies the evidence directory into the public tree and measures image dimensions. The new `scripts/compile-development-journal.mjs` runs after image preparation and reads the canonical source once for the compilation. It uses the existing controlled Markdown renderer to produce the full article, the generated headings and the dated task groups for both editions. It writes `artifacts/development-journal.json`, which is an ignored build product, not a document that an agent or the owner should edit or commit. Both source and historical-catalog hashes identify its exact inputs.
+
+The existing `JournalDocument.tsx` remains the reusable editorial reader. In the production build it consumes the compiled artifact, checking its schema and input hashes; in development it reads the Markdown directly. No new runtime content service or dependency is needed. The static routes remain the existing automatic entry and the English and Korean pages. The sidebar is generated from the actual heading structure, not a separately maintained data list. The retained historical in-article contents links remain ordinary Markdown, and new dated headings appear in the generated sidebar even without adding such a link. The page keeps native browser scrolling and the prior shared appearance controls.
+
+![Architecture diagram of the Markdown-only publishing pipeline, showing the optional evidence directory, historical translation cache, compiler, TSX reader and export checks](images/development/markdown-journal-pipeline.svg)
+
+This is an explanatory architecture diagram of the implemented source flow, not a screenshot of a running browser. The diagram itself exercises the ordinary Markdown image workflow. Additional screenshots should be captured from actual observed screens where permitted, stored in the evidence directory and linked by Markdown, rather than painted or described as real captures without observation.
+
+### 4 December 2026: keeping previous translations without blocking publication
+
+The Korean catalog remains a historical translation cache. Its entries already have identifiers derived from the exact normalized source fragment and its token kind. A fragment can therefore safely reuse its existing translation independently of whether the entire journal has changed. The previous whole-document hash gate is replaced with exact-fragment matching. When a paragraph, heading, table cell or image caption has no corresponding cached translation, the reader preserves the current source rather than inserting an old translation, dropping the text, or calling an unconfigured external AI service. Existing translations still undergo the literal-evidence comparison, which rejects a translation that changes links, image destinations or code. The low-level strict renderer is retained for dedicated localization work and tests. The normal publication path explicitly permits source-language fragments, and the Korean reader discloses this in a visible note. Translation coverage of future English prose is therefore not promised, but publishing complete new records no longer depends on translation availability. No credentials, metered translation service or network dependency are introduced by this change.
+
+### 4 December 2026: treating verification as part of the build rather than an optional afterthought
+
+The package scripts connect image preparation, compilation and the journal test suite to the production prebuild. The existing tests remain responsible for the full source structure, native fragments, image dimensions, localization evidence and raw HTML restrictions. Additional tests exercise a newly appended heading, linked paragraph and image against an unchanged historical catalog, check that modified prose does not reuse a stale translation, and compare the compiled artifact with the current-source renderer. A new postbuild verifier reads the three exported HTML documents and checks that each contains the complete compiled article, that each generated task link and target is present, and that every referenced local evidence image exists in the export. An incomplete artifact or export stops the build rather than silently publishing a shortened journal.
+
+The automatic Cloudflare main-branch pipeline is not replaced. Its normal build invokes the new prebuild and postbuild steps before the native deployment command runs. The owner therefore edits the one Markdown file, adds evidence files only when needed, and commits the source to main. The source-level implementation and source assertions are not themselves proof of a successful build or deployment. The independently observed release identities and actual test results are recorded in [deployment receipts](deployment.md) and [verification records](verification.md). Browser screenshots of this new reader have not been captured in this task; the explanatory diagram above is the supplementary visual record.
 
 ## Recorded commit sequence
 

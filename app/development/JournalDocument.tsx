@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getDevelopmentJournal } from "@/lib/development-journal";
+import { getCompiledDevelopmentJournal } from "@/lib/development-journal";
 import { journalDateLabel, journalLocaleHref, type JournalLocale } from "@/lib/development-journal-locale";
 import JournalLanguage from "./JournalLanguage";
 import "./development.css";
@@ -66,7 +66,7 @@ export function journalPageMetadata(locale: JournalLocale, canonical = journalLo
 }
 
 export default function JournalDocument({ locale, automatic = false }: { locale: JournalLocale; automatic?: boolean }) {
-    const journal = getDevelopmentJournal(locale);
+    const journal = getCompiledDevelopmentJournal(locale);
     const text = copy[locale];
 
     return (
@@ -116,6 +116,10 @@ export default function JournalDocument({ locale, automatic = false }: { locale:
                     </nav>
                     <a className="journal-source" href="https://github.com/hslcrb/iris-theme/blob/main/docs/portfolio-development-log.md">{text.source}</a>
                 </aside>
+                <div className="journal-article-column">
+                    {locale === "ko" && journal.sourceLanguageFragments > 0 && (
+                        <p className="journal-source-language-note" role="note">기존 한국어 번역은 유지되며, 새로 작성하거나 수정한 일부 내용은 번역이 준비되기 전까지 작성 언어 그대로 표시됩니다. 기록은 생략하지 않습니다.</p>
+                    )}
                 <article
                     className="journal-prose"
                     id="journal-text"
@@ -124,6 +128,7 @@ export default function JournalDocument({ locale, automatic = false }: { locale:
                     tabIndex={-1}
                     dangerouslySetInnerHTML={{ __html: journal.html }}
                 />
+                </div>
             </main>
             <footer className="journal-footer" id="journal-onward">
                 <p>{text.onward}</p>

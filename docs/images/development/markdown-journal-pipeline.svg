@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790" role="img" aria-labelledby="title desc">
+<title id="title">IRIS Markdown-only journal publishing architecture</title>
+<desc id="desc">One Markdown source and optional local evidence enter the build compiler. Existing exact-fragment translations are reused; new content stays in its original language. The generated artifact feeds a reusable TSX reader, and static HTML verification gates automatic deployment.</desc>
+<rect width="1200" height="790" rx="20" fill="#0e1115"/>
+<g font-family="Arial, sans-serif" fill="#f4f6f8">
+<text x="52" y="58" fill="#9ba7b7" font-size="18" letter-spacing="3">IRIS / DEVELOPMENT SYSTEM</text>
+<text x="52" y="103" font-size="34" font-weight="700">Write once. Publish the complete record.</text>
+<g fill="#171e27" stroke="#45576b" stroke-width="2">
+<rect x="52" y="146" width="355" height="115" rx="12"/><rect x="423" y="146" width="350" height="115" rx="12"/><rect x="789" y="146" width="359" height="115" rx="12"/>
+<rect x="292" y="319" width="616" height="112" rx="12" fill="#16312e" stroke="#79c7b4"/>
+<rect x="52" y="497" width="355" height="112" rx="12"/><rect x="423" y="497" width="350" height="112" rx="12"/><rect x="789" y="497" width="359" height="112" rx="12"/>
+</g>
+<g font-size="21" font-weight="700"><text x="72" y="181">01  Markdown source</text><text x="443" y="181">Optional visual evidence</text><text x="809" y="181">Historical translations</text>
+<text x="315" y="354">02  Build-time journal compiler</text><text x="72" y="534">03  Generated artifact</text><text x="443" y="534">04  Reusable TSX reader</text><text x="809" y="534">05  Verified static export</text></g>
+<g font-size="17" fill="#b4c0ce"><text x="72" y="212">portfolio-development-log.md</text><text x="72" y="239">Only authored narrative</text><text x="443" y="212">Screenshots, SVG diagrams</text><text x="443" y="239">Image dimensions prepared</text><text x="809" y="212">Reuse exact fragment hashes</text><text x="809" y="239">New text remains complete</text>
+<text x="315" y="385">Full article + headings + dated task index</text><text x="315" y="410">EN / KO views; original-language notice when needed</text>
+<text x="72" y="564">artifacts/development-journal.json</text><text x="72" y="589">Ignored, regenerated on build</text><text x="443" y="564">JournalDocument.tsx</text><text x="443" y="589">No per-entry TSX changes</text><text x="809" y="564">HTML, task targets, images</text><text x="809" y="589">All three routes checked</text></g>
+<g stroke="#79c7b4" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M229 261v29h371v29 M598 261v58 M968 261v29H600"/><path d="M600 431v32H229v34 M407 553h16 M773 553h16 M968 609v44H600v12"/>
+<path d="M592 309l8 10 8-10 M221 487l8 10 8-10 M413 545l10 8-10 8 M779 545l10 8-10 8 M592 655l8 10 8-10"/>
+</g>
+<rect x="324" y="665" width="552" height="75" rx="12" fill="#1b3833" stroke="#79c7b4" stroke-width="2"/>
+<text x="600" y="696" text-anchor="middle" font-size="22" font-weight="700">06  Cloudflare native main deployment</text><text x="600" y="722" text-anchor="middle" font-size="16" fill="#b4c0ce">Publish only after the export gate succeeds</text>
+<text x="52" y="770" fill="#9ba7b7" font-size="14">ARCHITECTURE DIAGRAM  /  NOT A BROWSER SCREENSHOT</text>
+</g></svg>

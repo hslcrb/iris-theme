@@ -86,3 +86,9 @@ Page, dialog, and native gallery scrollbars use transparent tracks and subtle mo
 
 Production target: `https://iristheme.rhee.life`.
 Public source: [hslcrb/iris-theme](https://github.com/hslcrb/iris-theme). No secrets are included in source or assets.
+
+## Updating the development journal
+
+Edit only [the canonical Markdown](docs/portfolio-development-log.md) for new narrative. Place actual screenshots and diagrams in `docs/images/development/` and link them with standard Markdown syntax. Dated level-three headings (for example, `### 4 December 2026: Implementation and verification`) automatically appear in the reader's task index. The historical Korean translation catalog is reused by exact source-fragment identity; new untranslated text is shown in the authored language with a notice, so publication never requires a synchronized translation edit.
+
+`npm run prepare:journal` prepares images and compiles both reader editions to an ignored artifact. `npm run build` automatically runs the journal test suite, renders the existing TSX reader into three static pages, verifies the complete export and prepares it for the existing Cloudflare native main-branch deployment. Do not commit the generated artifact or edit TSX for individual journal entries. See [the architecture account](docs/portfolio-development-log.md#markdown-journal-pipeline).
