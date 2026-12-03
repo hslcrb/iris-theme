@@ -40,11 +40,13 @@ The 1 December additions continue the record through the Third Portfolio replace
 - [Part XXIX: complete bilingual journal authoring in one source](#bilingual-journal-source)
 - [Part XXX: Into the World, a living magic-hour landscape](#into-the-world-magic-hour)
 - [Part XXXI: a winter-first cinematic journey through four seasons](#winter-first-seasonal-journey)
+- [Part XXXII: after the winter forest, eight projects and the coast](#after-the-winter-projects-and-coast)
 <!-- journal:ko -->
 - [Part XXVIII: 단일 Markdown 원본과 개발기 자동 컴파일·공개](#markdown-journal-pipeline)
 - [Part XXIX: 하나의 원본에서 완전한 한·영 개발기 작성](#bilingual-journal-source)
 - [Part XXX: Into the World, 살아 있는 매직아워 풍경](#into-the-world-magic-hour)
 - [Part XXXI: 겨울에서 시작하는 사계절의 시네마틱 여정](#winter-first-seasonal-journey)
+- [Part XXXII: 겨울 숲 너머, 여덟 가지 작업과 해안](#after-the-winter-projects-and-coast)
 <!-- journal:end -->
 - [Recorded commit sequence](#recorded-commit-sequence)
 
@@ -4057,6 +4059,75 @@ Python fontTools로 글꼴 내부 메타데이터를 읽는 선택적 검사는 
 이번 최종 그림 포함 후속 기록은 실제 수정 배포와 실행 화면 캡처 일곱 개를 남기며 첫 후보, 실패, 소스 수정 및 보존한 포스터의 출처를 유지한다. 공개에는 기존 `hslcrb/iris-theme` 저장소만 사용했고 별도 저장소는 만들지 않았다. 현재 서술은 같은 기본 파이프라인을 통한 자체 공개용으로 고정한다. 이후의 소스 식별값과 활성 배포는 독립된 [배포 기록](deployment.md) 및 [검증 기록](verification.md)에 남기므로, 방금 추가한 이 증거를 이미 끝난 수정 빌드에 잘못 귀속하지 않는다.
 
 <!-- journal:end -->
+
+<a id="after-the-winter-projects-and-coast"></a>
+
+<!-- journal:en -->
+## Part XXXII: after the winter forest, eight projects and the coast
+
+### 4 December 2026: resume at the point where Work stopped
+
+The seasonal world was already published before this pass. Its current source baseline was [10667d8](https://github.com/hslcrb/iris-theme/commit/10667d8aabfa0a229272efa493f8324cdede4b36), and the Korean public HTML still served the winter poster without a selected-work section. The preceding Work run was paused at its usage limit. Its visible activity included reference browsing, a shortlist and an account of a locally authored coastal scene. There was no matching narrative commit in the repository. This pass reused the published seasonal world and its evidence, not the paused run's uncommitted files, which were not available in this workspace. It proceeded against [reference evidence #28](https://github.com/hslcrb/iris-theme/issues/28), [the showcase #29](https://github.com/hslcrb/iris-theme/issues/29) and [the coastal finale #30](https://github.com/hslcrb/iris-theme/issues/30). The earlier Lorem ipsum direction remains inside the seasonal scene; the later request for narrative writing applies after it. No second repository was created.
+
+### 4 December 2026: what the reference pages actually did
+
+[Soijeong AI Tech Lab](https://aitech.soijeong.com/) places the buyer's problem before process, screens and cases. The [Soijeong portfolio](https://www.soijeong.com/project/portfolio) changes selection when the 3D filter is pressed, and ends the result set without an active More action. At [SOI.LAB 3D](https://3d.soijeong.com/), the interactive JAKOMO example comes before the capabilities and FAQ. Its product page displayed material swatches and a dimensions button; the earlier Work run recorded rotate and material changes, but the follow-up could not independently reproduce those changes. Those observations suggested a shortlist to scan and a separate place to inspect the evidence.
+
+[POSCO FLOW](https://www.poscoflow.com/kr/) moves from its opening into operating areas, a global section and news; the research did not establish that its language control switched the page. The earlier Work run observed images converging; this pass borrows pacing and uses none of the brand colors. The [CSS Design Awards Snowflake entry](https://www.cssdesignawards.com/sites/snowflake/50211/) was reached through its awards index; the site's separation of UI, UX and innovation is more useful here than copying an awarded layout. On [Framer's designer templates](https://www.framer.com/marketplace/templates/categories/designers/), Recent opened a distinct, reordered catalog. A guessed singular category URL was a 404; the official category link resolved it. [Toss](https://toss.im/en-us) responded with short benefit headlines and demonstrations; a secondary Business control was focused but no navigation was confirmed. [Toss Impact](https://toss.im/impact) changed the selected milestone with its next control without leaving the page. No reference page's copy or styling was imported.
+
+### 4 December 2026: give the film an index without taking over the scroll
+
+The first scene is still the winter world. A native skip link makes the work visible without requiring someone to scroll through the whole opening. Below it, an eight-project contact sheet separates a stable selected chapter from an optional pointer preview. Arrow keys, Home and End move through the tabs; Enter, Space, touch and ordinary links do not require a mouse. Both languages keep the case notes in native expandable content that remains readable without JavaScript. Public links match the case; private work receives a deliberately limited description and no private or broken public-action link. Captures and illustrations are labeled differently. In the public cases, a program listing, terrain correction, recorded work on a type-based film and client-side font conversion supply specific claims, not project counts, client endorsements or invented retention metrics.
+
+The [component and project evidence manifest](references/2026-12-04-21st-narrative/manifest.json) maps the six retrieved 21st.dev demos to original implementations: hover still, restrained outbound-mark motion, heading arrival, a selectable thumbnail index, tiny image tilt, and timed adjacent making steps. Source redistribution terms for the retrieved UI bundles were not independently established: none of their source code, demo images or installation presets ships. The thumbnail never commits a different project. The link target does not chase the pointer. Text is not masked behind a loading or animation state. The making sequence stacks on compact screens and never captures horizontal wheel events. Above it, the seasonal engine remains separate, with the existing self-hosted Pretendard GOV scope and the day/night and Deep controls intact.
+
+### 4 December 2026: author the sunset, then keep its motion bounded
+
+The replacement coast is modeled in Blender, with nearer rock, headlands, water, a lighthouse, the sun and clouds. The editable scene, reproducible generator, 245,908-byte exported GLB and 59,361-byte rendered poster have recorded identities. The GLB contains 26 meshes and 3,082 triangles. Its visible color is authored in the scene; particle playback happens in the web runtime and does not appear in the Blender poster. The first CPU render requested a denoiser unavailable on this Blender build, so it was rerun without it. The runtime export initially risked a washed-out sky; using an explicit unlit material path with vertex color and rechecking the GLB corrected it before browser review. Near the section, WebGL opens the model; a still remains available with reduced motion or a failed GLB. The 144-particle, 4.2-second effect runs once unless replayed and stops for paused, offscreen or hidden states. This is a finite budget, not a measured frame rate.
+
+### 4 December 2026: compare source, playback and exported page separately
+
+The first data check overconstrained project names by length and rejected a valid three-character Korean brand name. The corrected test checks meaningful presence, uniqueness and whether every media path exists. The responsive harness initially mistook the four-pixel stable scrollbar gutter for overflow; it now checks whether the page extends past the available viewport. The 1360×900 Korean and 390×844 English Chromium runs exercised keyboard wrapping, hover without changing selection, native notes, and the private case without a source action. A 320×720 Korean run also retained the font and no horizontal overflow. The light, dark and Deep palettes were checked on the layout. The coast was inspected separately on desktop and touch-sized English: no initial GLB request, one request at entry, natural end and replay, pause, reverse scrolling, resize, live motion preference changes, and a forced request failure that preserved the poster and links. No physical-phone test or GPU speed is claimed. [Deployment](deployment.md) and [verification](verification.md) record release identity separately from this narrative.
+
+![Korean desktop project index in Chromium](images/development/2026-12-04-narrative-1360.jpg)
+
+![English project index in Chromium at a compact width](images/development/2026-12-04-narrative-390.jpg)
+
+![Korean coastal finale rendered by Chromium WebGL](images/development/2026-12-04-narrative-coast.jpg)
+<!-- journal:ko -->
+## Part XXXII: 겨울 숲 너머, 여덟 가지 작업과 해안
+
+### 2026년 12월 4일: Work가 멈춘 곳에서 이어가기
+
+사계절 월드는 앞선 작업에서 이미 배포됐다. 당시 기준은 [10667d8](https://github.com/hslcrb/iris-theme/commit/10667d8aabfa0a229272efa493f8324cdede4b36)이고, 공개 한국어 HTML에는 겨울 포스터가 있었지만 작업 목록은 없었다. 이어진 Work는 사용 한도에서 중단됐다. 화면에 남은 활동에는 참고 사이트 조사, 후보 선정, 해안 장면을 로컬에서 만들었다는 보고가 있었지만, 같은 내용의 커밋은 저장소에서 찾지 못했다. 이번 작업은 이미 게시된 사계절 월드와 근거를 보존하고, 이 작업 환경에서 열 수 없던 미커밋 파일은 가져왔다고 하지 않는다. [참고 근거 #28](https://github.com/hslcrb/iris-theme/issues/28), [작업 목록 #29](https://github.com/hslcrb/iris-theme/issues/29), [해안 피날레 #30](https://github.com/hslcrb/iris-theme/issues/30)의 범위를 이어받았다. 사계절 안에는 앞서 요청한 Lorem ipsum을 남기고, 뒤에 붙는 장에는 후속 요청대로 실제 작업 이야기를 적었다. 새 저장소는 만들지 않았다.
+
+### 2026년 12월 4일: 참고 사이트에서 실제로 본 것
+
+[소이정 AI테크랩](https://aitech.soijeong.com/)은 고객이 겪는 문제를 먼저 두고 연구·검증·적용 과정과 실제 화면, 사례를 이어 붙인다. [소이정 포트폴리오](https://www.soijeong.com/project/portfolio)에서는 3D 필터를 누르면 선택 상태가 바뀌고, 결과가 끝나면 더 보기 동작도 비활성화된다. [SOI.LAB 3D](https://3d.soijeong.com/)는 JAKOMO 예시를 기능 설명과 FAQ보다 먼저 놓는다. 제품 화면에서 재질 선택과 치수 버튼은 보였다. 회전과 재질 변경은 앞선 Work 기록에 있지만 이번 재확인에서는 재현하지 못했다. 그 구조를 빠르게 고르는 곳과 근거를 자세히 읽는 곳으로 나눠 적용했다.
+
+[포스코플로우](https://www.poscoflow.com/kr/)는 첫 장면 뒤에 사업 영역, 글로벌, 뉴스 순으로 움직였다. 언어 버튼이 실제로 전환한 것은 확인하지 못했다. 여러 이미지가 모이는 장면은 앞선 Work의 관찰이고, 여기서는 장면 사이의 간격만 참고했다. 브랜드 색은 쓰지 않았다. [CSS Design Awards의 Snowflake](https://www.cssdesignawards.com/sites/snowflake/50211/)는 시상작 목록에서 상세로 들어가 확인했다. 작품을 재현하는 대신 UI·UX·실험성을 따로 살피는 방식을 참고했다. [Framer 디자이너 템플릿](https://www.framer.com/marketplace/templates/categories/designers/)의 Recent를 누르자 다른 목록으로 이동했다. 처음 짐작한 주소는 404였고 공식 분류 링크에서 해결했다. [토스](https://toss.im/en-us)는 짧은 제목 뒤에 제품 동작을 보여준다. Business에 초점은 갔지만 이동 여부는 확인하지 못했다. [토스임팩트](https://toss.im/impact)는 다음 버튼을 누르면 같은 페이지에서 연혁 항목을 바꿨다. 참고 사이트의 문구나 스타일은 복제하지 않았다.
+
+### 2026년 12월 4일: 영화를 이어가되 스크롤은 그대로 두기
+
+첫 장면은 겨울 숲으로 유지했다. 작품을 먼저 보려는 사람은 사계절 전체를 통과하지 않아도 기본 링크로 넘어갈 수 있다. 여덟 가지 작업의 목록에 마우스를 올리면 작은 이미지가 보이지만, 실제 선택한 작업과 설명은 따로 두었다. 화살표와 Home·End로 이동할 수 있고 Enter·Space·터치와 기존 링크는 마우스 없이 작동한다. 모든 제작 노트는 자바스크립트 없이도 여는 기본 HTML 요소에 담았다. 공개 사례는 해당 작업으로 연결하고, 비공개 작업은 소개만 제공한다. 그림과 실제 화면에 다른 이름표를 붙였다. 공연 목록, 도로를 지형에 맞춘 판단, 문자 영상, 브라우저 글꼴 변환처럼 소스에서 설명할 수 있는 내용을 담고 고객 관계나 효과 수치를 지어내지 않았다.
+
+[컴포넌트·프로젝트 근거 목록](references/2026-12-04-21st-narrative/manifest.json)은 조회한 21st.dev 6종을 마우스 미리보기, 링크 끝 아이콘 움직임, 제목 등장 간격, 선택형 목록, 이미지 기울기, 제작 과정의 순차 등장에 연결한다. 조회된 UI 번들의 재배포 라이선스는 따로 확인되지 않아 원본 코드·예제 이미지·설치 프리셋을 배포하지 않고 새로 작성했다. 미리보기는 작업 선택을 바꾸지 않고 링크 영역은 마우스를 따라다니지 않는다. 글자를 애니메이션 뒤에 숨기지도 않았다. 제작 과정은 좁은 화면에서 한 줄로 쌓이고 휠을 가로로 가로채지 않는다. 사계절 렌더러와 기존 Pretendard GOV 적용 범위, 낮·밤과 Deep 모드는 분리해 유지했다.
+
+### 2026년 12월 4일: Blender로 해안을 만들고 움직임의 끝을 정하기
+
+이번 해안에는 바위, 곶, 물, 등대, 해와 구름을 Blender로 만들었다. 편집 가능한 원본과 재생성 스크립트, 245,908바이트 GLB, 59,361바이트 렌더 포스터의 식별값을 남겼다. GLB에는 메시 26개와 삼각형 3,082개가 있다. 화면의 지형과 색은 모델에서 오고, 불꽃은 별도 웹 실행 코드가 그리므로 Blender 포스터에는 없다. 첫 CPU 렌더는 설치된 Blender가 노이즈 제거기를 지원하지 않아 실패했다. 노이즈 제거 없이 다시 렌더했다. 웹 내보내기에서는 하늘색이 날아갈 수 있어 버텍스 색이 유지되는 비조명 재질을 명시하고 GLB에서 다시 검사했다. 화면 가까이에서만 모델을 불러오며, 모션 감소나 로드 실패 때는 포스터를 유지한다. 입자 144개로 4.2초 재생하고, 재시작하지 않으면 한 번만 작동한다. 정지, 화면 이탈, 탭 비활성 조건을 반영한다. 이 값은 작업량 제한이지 측정 FPS가 아니다.
+
+### 2026년 12월 4일: 소스 검사, 브라우저 동작, 내보내기는 따로 보기
+
+첫 데이터 검사는 이름 길이를 과도하게 제한해 정상적인 세 글자 브랜드명을 거부했다. 이름이 실제로 있는지, 항목이 중복되지 않는지, 미디어가 존재하는지 확인하도록 고쳤다. 화면 폭 검사는 고정 세로 스크롤바의 4px을 가로 넘침으로 오인해, 실제 문서가 쓸 수 있는 폭을 기준으로 바꿨다. Chromium의 1360×900 한국어와 390×844 영어에서 키보드 순환, 선택이 바뀌지 않는 미리보기, 제작 노트, 비공개 사례에 공개 링크가 없는 것을 검증했다. 320×720 한국어에서도 글꼴이 로드됐고 가로 넘침이 없었다. 밝은 화면, 어두운 화면과 Deep 모드에서 레이아웃을 확인했다. 해안은 데스크톱과 터치 크기 영어 화면에서 별도로 열었다. 첫 화면 GLB 요청 0건, 진입 때 1건, 정지·끝·다시 보기, 역스크롤, 크기 변경, 모션 설정 변경, 강제 요청 실패 때 포스터와 링크 유지까지 확인했다. 실물 휴대폰이나 GPU 속도를 측정한 것은 아니다. [배포 기록](deployment.md)과 [검증 기록](verification.md)은 이 서술과 별도로 릴리스 식별값을 남긴다.
+
+![Chromium 한국어 데스크톱 작업 목록](images/development/2026-12-04-narrative-1360.jpg)
+
+![좁은 Chromium 화면의 영어 작업 목록](images/development/2026-12-04-narrative-390.jpg)
+
+![Chromium WebGL에서 실제로 그린 한국어 해안 피날레](images/development/2026-12-04-narrative-coast.jpg)
+<!-- journal:end -->
+
 
 ## Recorded commit sequence
 
