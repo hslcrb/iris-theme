@@ -1,0 +1,62 @@
+{
+    "recordedDate": "2026-12-03",
+    "timezone": "Asia/Seoul",
+    "primarySource": "User-supplied Contribution Skyline component and demo",
+    "uploadedBytes": 55277,
+    "uploadedSha256": "abaab482055e5440de4118d7cd048de0a459a8c3861539d2dcd2434a90d87f93",
+    "normalization": "Original component and demo split at supplied delimiters; CRLF normalized to LF and one final newline retained. No internal code edits.",
+    "files": {
+        "docs/references/contribution-skyline.catalog-2026-12-03.component.txt": {
+            "bytes": 40424,
+            "sha256": "159dde71dc09647219d724958caf7777c8e6406c5adcb6c796651ee3bdec0139"
+        },
+        "docs/references/contribution-skyline.catalog-2026-12-03.demo.txt": {
+            "bytes": 272,
+            "sha256": "fd5a186ae394ca34825b6e0690c84e300fe4999b3b47184399de7af12a1c083b"
+        },
+        "docs/references/contribution-skyline.component.txt": {
+            "bytes": 53362,
+            "sha256": "a6c1e67d4b6582f0fc74289216bd6415f49e4d6677e444e4b9c4b88faa994e01"
+        },
+        "docs/references/contribution-skyline.demo.txt": {
+            "bytes": 465,
+            "sha256": "ba42fc335d67b9cad882b90b7b9d30b9762cc3012dd183d3027cc4e288098378"
+        }
+    },
+    "adaptation": "app/third-portfolio/ContributionSkyline.tsx",
+    "preservedExistingDemoCount": 13,
+    "earlierSameNameResult": {
+        "url": "https://21st.dev/@support_596fe4b8/components/contribution-skyline",
+        "author": "support_596fe4b8",
+        "demoId": 46503,
+        "componentId": 26767,
+        "retrieved": true,
+        "matchesAttachment": false,
+        "difference": "Catalog uses Framer Motion, synthesized audio and number[] data. Supplied source uses React-only canvas projection and date/count objects. The supplied source governs this implementation."
+    },
+    "catalog": {
+        "url": "https://21st.dev/@kedhareswer/components/contribution-skyline",
+        "author": "kedhareswer",
+        "name": "GitHub Contribution Graph 3D Heatmap",
+        "demoId": 33926,
+        "componentId": 19180,
+        "retrieved": true,
+        "matchesAttachment": true,
+        "comparison": "Component and demo equal the user attachment after normalizing CRLF and trimming boundary whitespace.",
+        "browserReference": "User-mentioned 21st preview opened on 3 December 2026; dark skyline and 2D/3D controls observed. Clipboard action yielded no text; connector retrieval supplied verified source.",
+        "equivalentRetainedFiles": [
+            "docs/references/contribution-skyline.component.txt",
+            "docs/references/contribution-skyline.demo.txt"
+        ]
+    },
+    "palette": {
+        "empty": "#171c1a",
+        "levels": [
+            "#193d30",
+            "#2c6d50",
+            "#58aa7b",
+            "#a6e3bd"
+        ],
+        "meaning": "Official GitHub intensity levels remain unchanged; only the rendered colors are adapted to charcoal, muted green and pale mint."
+    }
+}
