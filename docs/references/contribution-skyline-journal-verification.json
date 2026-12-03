@@ -135,5 +135,47 @@
         "fullEnglishArticleIncluded": true,
         "articleCharacters": 824100,
         "exportSha256": "a29f691d04b2bbdb2cbe2319840bf62e6195c3214125ed9d0f75b9ce27231f55"
+    },
+    "publication": {
+        "pullRequest": 26,
+        "reviewedHead": "f704367bb36b76f5e45723fd636ff468c988a13d",
+        "assistedCommentReview": 6162144441,
+        "mergeCommit": "f4c3480260aaeccdeb5876240dbd3dc29086dc7e",
+        "tree": "8cefab6ba883cd4d28b955781299dfbdff83c277",
+        "nativeBuild": "1477e874-36dc-4605-8b31-1184f83430e6",
+        "outcome": "success",
+        "created": "2026-12-03T01:30:42.795Z",
+        "completed": "2026-12-03T01:33:01.558Z",
+        "loggedWorkerVersion": "bc2842b0-0248-4294-a8ed-1ec1314f839e",
+        "activeDeployment": "39e8840d-7e02-4ccc-b5fb-849db2487ad3",
+        "deploymentCreated": "2026-12-03T01:32:55.27823Z",
+        "observedTrafficPercentage": 100
+    },
+    "liveReader": {
+        "locale": "ko",
+        "viewport": {
+            "width": 1920,
+            "height": 855
+        },
+        "clientWidth": 1916,
+        "documentWidth": 1916,
+        "fragment": "3-december-2026-observing-hover-selection-and-responsive-behavior-in-production",
+        "headingText": "2026년 12월 3일: 실제 서비스에서 호버·선택·반응형 동작 관찰하기",
+        "intermediateTargetTop": 73205.84375,
+        "settledTargetTop": 125.84375,
+        "headerBottom": 90,
+        "articleImages": 93,
+        "newImagesSuccessfullyLoaded": 4,
+        "newImagesNaturalSizesMatchDeclaredSizes": true,
+        "desktopImageSize": [
+            1916,
+            853
+        ],
+        "compactImageSize": [
+            386,
+            835
+        ],
+        "markedForReview": true,
+        "method": "Actual connected Chrome navigation, DOM-backed inspection and native scrolling; no injected events or forced image loads."
     }
 }
