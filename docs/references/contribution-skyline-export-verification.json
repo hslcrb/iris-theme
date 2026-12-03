@@ -1,0 +1,134 @@
+{
+    "baseline": "b8696b7d86db8e26c4496c1957ae85490a65f4b6",
+    "sourceBytes": 746341,
+    "sourceSha256": "8d00c924a1fc46a89c1f4dbf40a28ce94ddaf966e6e0adc47c2f5590db30f88b",
+    "previousHeadingCount": 305,
+    "journals": {
+        "en": {
+            "fullRenderedArticleIncluded": true,
+            "articleCharacters": 813698,
+            "headingCount": 310,
+            "allPreviousHeadingIdsPreserved": true,
+            "partXXVIIncluded": true,
+            "exportSha256": "7f71e7787f69ba97ce9e2fe75a888ae347198b7c3f7fa9900e3a66b4acd8489f",
+            "taskGroups": 5,
+            "taskCount": 282,
+            "allPreviousArticleIdsPreserved": true,
+            "previousArticleIdCount": 330,
+            "articleImageOccurrences": 89,
+            "uniqueArticleImages": 86,
+            "allImageDimensionsAndSourceBytesMatch": true
+        },
+        "ko": {
+            "fullRenderedArticleIncluded": true,
+            "articleCharacters": 496567,
+            "headingCount": 310,
+            "allPreviousHeadingIdsPreserved": true,
+            "partXXVIIncluded": true,
+            "exportSha256": "fc1d9ea8fe1bd1aa34df8f001cc09428053b1012691c028c0f0f0db3c7575fed",
+            "taskGroups": 5,
+            "taskCount": 282,
+            "allPreviousArticleIdsPreserved": true,
+            "previousArticleIdCount": 330,
+            "articleImageOccurrences": 89,
+            "uniqueArticleImages": 86,
+            "allImageDimensionsAndSourceBytesMatch": true
+        }
+    },
+    "verifiedAt": "2026-12-03T01:07:53.230600+00:00",
+    "method": "Independent lxml DOM inspection of frozen production exports, exact full-article comparison with getDevelopmentJournal, and Pillow image metadata comparison.",
+    "pages": {
+        "/third-portfolio/en/": {
+            "sha256": "1037cc63b75d58bd75098047a6b79ecbe80c979086f977a1c3e75e93adac0974",
+            "mainLandmarks": 1,
+            "h1Count": 1,
+            "uniqueIds": 24,
+            "duplicateIds": [],
+            "ariaTargetsChecked": 12,
+            "localLinksChecked": 13,
+            "localFragmentsChecked": 9,
+            "localImagesChecked": 170,
+            "unnamedButtons": []
+        },
+        "/third-portfolio/ko/": {
+            "sha256": "212aba533d331c60321348a80abd2ba651e7d5dd9b1a776ad0e2027fe6767b65",
+            "mainLandmarks": 1,
+            "h1Count": 1,
+            "uniqueIds": 24,
+            "duplicateIds": [],
+            "ariaTargetsChecked": 12,
+            "localLinksChecked": 13,
+            "localFragmentsChecked": 9,
+            "localImagesChecked": 170,
+            "unnamedButtons": []
+        },
+        "/development/en/": {
+            "sha256": "7f71e7787f69ba97ce9e2fe75a888ae347198b7c3f7fa9900e3a66b4acd8489f",
+            "mainLandmarks": 1,
+            "h1Count": 1,
+            "uniqueIds": 345,
+            "duplicateIds": [],
+            "ariaTargetsChecked": 2,
+            "localLinksChecked": 320,
+            "localFragmentsChecked": 313,
+            "localImagesChecked": 89,
+            "unnamedButtons": []
+        },
+        "/development/ko/": {
+            "sha256": "fc1d9ea8fe1bd1aa34df8f001cc09428053b1012691c028c0f0f0db3c7575fed",
+            "mainLandmarks": 1,
+            "h1Count": 1,
+            "uniqueIds": 345,
+            "duplicateIds": [],
+            "ariaTargetsChecked": 2,
+            "localLinksChecked": 320,
+            "localFragmentsChecked": 313,
+            "localImagesChecked": 89,
+            "unnamedButtons": []
+        }
+    },
+    "contributions": {
+        "en": {
+            "actualCells": 368,
+            "nativeTableRows": 368,
+            "sourceTotal": 25455,
+            "serverRenderedTotal": "25,455",
+            "first": "2025-11-30",
+            "last": "2026-12-02",
+            "allDatesCountsAndOfficialLevelsMatch": true,
+            "noUnknownOrFutureCells": true,
+            "palette": [
+                "#171c1a",
+                "#193d30",
+                "#2c6d50",
+                "#58aa7b",
+                "#a6e3bd"
+            ],
+            "sameTabProfileLink": true
+        },
+        "ko": {
+            "actualCells": 368,
+            "nativeTableRows": 368,
+            "sourceTotal": 25455,
+            "serverRenderedTotal": "25,455",
+            "first": "2025-11-30",
+            "last": "2026-12-02",
+            "allDatesCountsAndOfficialLevelsMatch": true,
+            "noUnknownOrFutureCells": true,
+            "palette": [
+                "#171c1a",
+                "#193d30",
+                "#2c6d50",
+                "#58aa7b",
+                "#a6e3bd"
+            ],
+            "sameTabProfileLink": true
+        }
+    },
+    "limitations": [
+        "Static exported HTML inspection is not a browser interaction test or a complete HTML conformance validator.",
+        "External destinations and the runtime contribution service were not requested by this static audit."
+    ],
+    "failures": [],
+    "passed": true
+}
