@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "built_with": "Blender 4.3.2",
+  "built_on": "2026-12-04",
+  "license_url": "https://polyhaven.com/license",
+  "coordinate_contract": "Original GLBs use glTF Y-up metres; the Blender library uses Blender Z-up metres. No original geometry or texture file is overwritten. Root-contact offsets are provided separately.",
+  "blender_file": {
+    "file": "hanbom-trees.blend",
+    "bytes": 3640302,
+    "sha256": "252affa8dbd8211e833bf44b794c0e877271ecf051e25fcde8f158289facd7ad"
+  },
+  "assets": [
+    {
+      "id": "broadleaf",
+      "name": "Tree Small 02",
+      "author": "Rico Cilliers",
+      "source_url": "https://polyhaven.com/a/tree_small_02",
+      "license": "CC0-1.0",
+      "source_project": "https://github.com/hslcrb/reviewthetimes-hanbomhigh",
+      "source_commit": "8751da1282f9c52fc10f45722a91c230dcbd2895",
+      "source_path": "public/assets/trees/polyhaven-tree-small-02.glb",
+      "original": {
+        "file": "assets/trees/polyhaven-tree-small-02.glb",
+        "bytes": 1777220,
+        "sha256": "cd32def2bcf45d10052a1ab02c4e55fefe48ca5a04fd89d0506ae40965994d57",
+        "triangles": 22606
+      },
+      "web": {
+        "file": "../../../public/third-portfolio/seasons/hanbom-tree.glb",
+        "bytes": 968352,
+        "sha256": "38c336c7ed9c050132ec438f40ec1cc4379d46a016315415fef98b24030b959b",
+        "triangles": 5536,
+        "reduction_ratio": 0.245,
+        "method": "mesh collapse preserving UVs/materials"
+      },
+      "bounds_blender_z_up": {
+        "min": [
+          -1.3158938884735107,
+          -2.879406690597534,
+          -0.024063272401690483
+        ],
+        "max": [
+          1.5677214860916138,
+          1.4016733169555664,
+          4.545619487762451
+        ]
+      },
+      "root_contact_blender_z_up": [
+        0.001847144216299057,
+        -0.0004275962710380554,
+        -0.024063272401690483
+      ],
+      "root_contact_gltf_y_up": [
+        0.001847144216299057,
+        -0.024063272401690483,
+        0.0004275962710380554
+      ],
+      "primitive_count": 3,
+      "materials": [
+        "tree_small_02_trunk.001",
+        "tree_small_02_branches.001",
+        "tree_small_02_leaves.001"
+      ],
+      "collections": {
+        "original": "Hanbom Tree Small 02 Original",
+        "web": "Hanbom Tree Small 02 Web LOD"
+      }
+    },
+    {
+      "id": "pine",
+      "name": "Pine Sapling Medium",
+      "author": "Rico Cilliers / Rob Tuytel",
+      "source_url": "https://polyhaven.com/a/pine_sapling_medium",
+      "license": "CC0-1.0",
+      "source_project": "https://github.com/hslcrb/reviewthetimes-hanbomhigh",
+      "source_commit": "8751da1282f9c52fc10f45722a91c230dcbd2895",
+      "source_path": "public/assets/trees/polyhaven-pine-sapling.glb",
+      "original": {
+        "file": "assets/trees/polyhaven-pine-sapling.glb",
+        "bytes": 1388172,
+        "sha256": "2f6f03c727bebf9709ffbc0f930bc9f0deeaedce3eb956e07f78a5f6ba216208",
+        "triangles": 23960
+      },
+      "web": {
+        "file": "../../../public/third-portfolio/seasons/hanbom-pine.glb",
+        "bytes": 682064,
+        "sha256": "b995fa19bf1787900f8dbf728819a34f83ce4818df4040f85e3f60270c7d0273",
+        "triangles": 8911,
+        "reduction_ratio": null,
+        "method": "deterministic complete-needle-card island thinning; bark and dead branch geometry preserved"
+      },
+      "bounds_blender_z_up": {
+        "min": [
+          -1.9085054397583008,
+          -1.9076805114746094,
+          -0.2082332968711853
+        ],
+        "max": [
+          1.9404720067977905,
+          1.6205840110778809,
+          6.817627906799316
+        ]
+      },
+      "root_contact_blender_z_up": [
+        -0.0013006702065467834,
+        0.0007951259613037109,
+        -0.0007166352006606758
+      ],
+      "root_contact_gltf_y_up": [
+        -0.0013006702065467834,
+        -0.0007166352006606758,
+        -0.0007951259613037109
+      ],
+      "primitive_count": 3,
+      "materials": [
+        "pine_sapling_medium_dead_branches",
+        "pine_sapling_medium_bark",
+        "pine_sapling_medium_twig"
+      ],
+      "collections": {
+        "original": "Hanbom Pine Sapling Medium Original",
+        "web": "Hanbom Pine Sapling Medium Web LOD"
+      }
+    }
+  ],
+  "location": "docs/artwork/hanbom-trees in hslcrb/iris-theme"
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Lorem ipsum four seasons world",
+  "generator": "scripts/create-four-seasons-world.py",
+  "seed": 2026120402,
+  "blender": "4.3.2",
+  "coordinateSystem": "glTF Y-up, forward -Z",
+  "cameraStart": {
+    "position": [
+      0,
+      5,
+      40
+    ],
+    "target": [
+      0,
+      6,
+      0
+    ]
+  },
+  "treeCount": 325,
+  "prototypeHeights": {
+    "broadleaf": 4.569682760164142,
+    "pine": 7.025861203670502
+  },
+  "staticMeshCount": 21,
+  "staticVertices": 122052,
+  "staticPolygons": 109218,
+  "sources": {
+    "treeRepository": "hslcrb/reviewthetimes-hanbomhigh",
+    "treeCommit": "8751da1282f9c52fc10f45722a91c230dcbd2895",
+    "treeLicense": "CC0 Poly Haven, redistributed separately",
+    "architectureAndPlacementReference": "hslcrb/gyeongju-digital-twin@23f623558a166033759910ed5c29ef67783d71f0",
+    "landscape": "Original authored fantasy composition, not a surveyed reconstruction"
+  },
+  "files": {
+    "landscape.glb": {
+      "bytes": 6949848,
+      "sha256": "bb4a3eb276cc5e4db0469d18714f5f44cb5d2dacd1a1e06614673dbfa00eff1b"
+    },
+    "placement.json": {
+      "bytes": 37852,
+      "sha256": "6486dd2ff48bb81f59537ba4fbe80fab84f238b2232e8c6203cbf0606947df31"
+    },
+    "winter-poster.webp": {
+      "bytes": 444602,
+      "sha256": "cc3c1094b1692da9e1b1dd5d25ef09aa1a69ca2400d365c965cb3646ef186f4c"
+    },
+    "world.blend": {
+      "bytes": 5938537,
+      "sha256": "f4780e05613188c9eee9929ddc29aaa4b9552890e245fc147990836c838ec2fd"
+    }
+  }
+}

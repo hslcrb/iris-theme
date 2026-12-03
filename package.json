@@ -14,7 +14,7 @@
         "lint": "eslint app components lib",
         "test:presentation": "node --test scripts/test-presentation-timeline.mjs scripts/test-static-segments.mjs app/third-portfolio/presentation/steps.test.mjs app/third-portfolio/presentation/wheel-gesture.test.mjs",
         "test:journal": "npm run prepare:journal && node --test scripts/test-development-journal.mjs",
-        "test:hero": "node --test scripts/test-ai-native-hero.mjs scripts/test-stationary-dots.mjs scripts/test-world-introduction.mjs",
+        "test:hero": "node --test scripts/test-ai-native-hero.mjs scripts/test-stationary-dots.mjs scripts/test-world-introduction.mjs scripts/test-seasons-journey.mjs",
         "test:portfolio": "node --test scripts/test-portfolio-editions.mjs scripts/test-portfolio-locale.mjs app/third-portfolio/contribution-skyline-model.test.mjs scripts/test-contribution-skyline-scene.mjs",
         "notes:presentation": "node scripts/export-presentation-notes.mjs",
         "prepare:21st": "node scripts/build-21st-runtime.mjs",

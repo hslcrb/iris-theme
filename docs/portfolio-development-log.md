@@ -39,10 +39,12 @@ The 1 December additions continue the record through the Third Portfolio replace
 - [Part XXVIII: one Markdown source, automatic journal compilation and publication](#markdown-journal-pipeline)
 - [Part XXIX: complete bilingual journal authoring in one source](#bilingual-journal-source)
 - [Part XXX: Into the World, a living magic-hour landscape](#into-the-world-magic-hour)
+- [Part XXXI: a winter-first cinematic journey through four seasons](#winter-first-seasonal-journey)
 <!-- journal:ko -->
 - [Part XXVIII: 단일 Markdown 원본과 개발기 자동 컴파일·공개](#markdown-journal-pipeline)
 - [Part XXIX: 하나의 원본에서 완전한 한·영 개발기 작성](#bilingual-journal-source)
 - [Part XXX: Into the World, 살아 있는 매직아워 풍경](#into-the-world-magic-hour)
+- [Part XXXI: 겨울에서 시작하는 사계절의 시네마틱 여정](#winter-first-seasonal-journey)
 <!-- journal:end -->
 - [Recorded commit sequence](#recorded-commit-sequence)
 
@@ -3555,6 +3557,260 @@ No implementation change was required after this live review. Reduced-motion pre
 영어 작은 화면 스크린샷은 386×834 JPEG이며 크기는 27,084바이트다. 부분 문장은 언어 이동 뒤 관찰한 타이핑 상태로, 현지화가 잘려 나간 결함이 아니다. 브라우저 전송이 이미지를 감싸는 응답의 형식을 PNG로 설명했지만, 세 파일 모두 실제 크기를 가진 JPEG 바이너리임을 확인했다. 따라서 저장 파일은 올바른 `.jpg` 확장자를 유지하며 개발기 자체의 이미지 자산과 함께 공개한다.
 
 이 실제 화면 검토 뒤에는 구현을 변경할 필요가 없었다. 모션 감소 선호 변경과 의도적인 그래픽 컨텍스트 실패는 이번 브라우저 세션에서 수동으로 실행하지 않았으며, 해당 증거는 앞서 설명한 소스 리뷰와 적용 가능한 모델 테스트로 한정한다. 지속적인 GPU 프레임률도 측정하지 않았으므로 초당 60/30프레임 설정은 성능 결과가 아니라 상한이다. 그림을 포함한 이번 후속 기록은 이제 실제로 관찰한 후보 배포를 남기고, 후속 공개를 위해 한·영 서술을 고정한다. 이 기록 자체의 최종 소스 커밋 및 배포 증빙은 별도의 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 남긴다. 따라서 스크린샷이나 이번 후속 기록이 앞선 후보 빌드에 이미 들어 있었다고 주장하지 않는다.
+
+<!-- journal:end -->
+
+<a id="winter-first-seasonal-journey"></a>
+
+<!-- journal:en -->
+## Part XXXI: a winter-first cinematic journey through four seasons
+
+### 4 December 2026: replacing the current hero with a new seasonal brief
+
+The owner requested a full reset of the current Third Portfolio hero after the magic-hour landscape in Part XXX. The new direction starts in winter and unfolds as a continuous three-dimensional cinematic journey through spring, summer and autumn as the visitor scrolls. It is a new scene and spatial sequence, rather than a request to adjust the earlier meadow's palette. The preceding source checkpoint in this workspace is `7dffdc935651f436499099e97c9e46b74b042bc7`. The earlier Blender asset, running hero observations and release results remain a record of that earlier delivery; they cannot establish the implementation or quality of this replacement.
+
+The requested landscape connects recognizably Korean rural details with a broad cinematic view: road and address signs, an elevated mountain viewpoint with a road and cars below, an old palace across the road with the moon behind it, and a distant sea with a large sun or moon. The seasons must join without abrupt cuts. Browser appearance determines the day or night presentation, so this requirement is distinct from using the visitor's current clock time. These are the owner's new composition requirements at the start of the task, not descriptions of a rendered scene already inspected.
+
+The new composition is to use Lorem ipsum placeholder copy and the exact Pretendard GOV typeface. The font treatment must be enforced within the current Third Portfolio rather than changing the separate root portal, archived portfolio or development reader. Application work remains confined to the current hero and its necessary integration; the existing lower project evidence and connected presentations are not a new redesign brief. The earlier “into the world” headline and timed introduction are historical behavior, not requirements that automatically survive this explicit reset.
+
+### 4 December 2026: separating requested source assets from confirmed provenance
+
+The owner explicitly extended the earlier repository boundary to permit a new public Blender asset repository holding the exact tree from `reviewthetimes-hanbomhigh`. The website implementation remains in `hslcrb/iris-theme`. The new asset repository is an expressly requested companion deliverable, not permission to alter unrelated projects. The existing `gyeongju-digital-twin` work is also named for investigation of its mountain forms, tree placement and hanok references. At this initial writing, these are source targets to inspect. This entry does not yet claim that the tree has been retrieved, that its original bytes have been compared, that the new repository exists, or that any reference scene has been reproduced.
+
+Implementation, scene construction, source investigation, verification and this bilingual narrative have separate agent responsibilities. The journal writer has reread the repository's current authoring and release instructions, the chapter index, the edition split and bilingual publication context, and the preceding landscape account. This initial entry records the new requirement before implementation evidence arrives. Subsequent sections will identify actual source paths and assets, explain the camera and season transitions, retain observed failures and corrections, and distinguish source tests, rendered captures and native deployment results. No new winter scene screenshot or successful seasonal build is asserted at this checkpoint.
+
+### 4 December 2026: reading the Gyeongju geometry and streetscape references
+
+The reference investigation obtained a read-only checkout of `hslcrb/gyeongju-digital-twin` at [commit 23f6235](https://github.com/hslcrb/gyeongju-digital-twin/tree/23f623558a166033759910ed5c29ef67783d71f0). Its actual [terrain authoring script](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/scripts/model.py) interpolates the same triangle diagonal used by the mesh when placing objects on the terrain, rather than using an inconsistent second height surface. That project uses a 0.001 coordinate scale and twofold vertical exaggeration. Those values explain the existing reference; they are not automatically the scale of the new fictional journey. The [forest model](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/src/gyeongju-forest-data.ts) separates seeded placement, representative species, terrain-sensitive density and understory growth. The [clearance implementation](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/src/forest-clearance.ts) checks actual architecture triangles and vertical ranges when excluding trees. These concrete patterns explain how a dense landscape can follow the terrain without planting through roads or buildings; they do not provide the exact Hanbom tree requested separately.
+
+The [Bulguksa construction script](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/scripts/build-bulguksa.py) supplies an inspected example of curved tile roofs, lifted corners, halls and corridors. The investigator also read the [Silla bell structure](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/scripts/build-silla-bell.py) for its stone base, vermilion columns and bracket composition. The [streetscape generator](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/scripts/build-road-streetscape.py) builds actual-thickness blue road-name plates, separate white borders and extruded glyph geometry. Its plate dimensions are 0.8 by 0.20 metres with a 0.003-metre sheet and 0.012-metre corner radius. These are measurements in the reference source, not measurements of a newly created sign. The new placeholder-copy requirement remains distinct from the existing real Korean road names.
+
+The source's [licensing and reuse notice](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/LICENSE.en.md) distinguishes project-authored work from OpenStreetMap roads, Copernicus terrain, ESA WorldCover vegetation and other separately attributed material; it does not grant one blanket license to everything in the repository. The owner's explicit request to reference this project does not turn those geographic datasets into original fictional geometry. The implementation direction therefore separates the observed construction ideas from the data and exact source assets, whose actual use must be recorded individually. No copied Gyeongju terrain or newly rendered seasonal scene is asserted by this source-reading checkpoint.
+
+The investigator also opened three existing rendered references: the [Bulguksa stone gates](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/docs/renders/bulguksa-stone-gates-v2.jpg), [Silla great bell exterior](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/docs/renders/silla-great-bell-exterior.jpg) and [Toham woodland](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/docs/renders/gyeongju-forest-tall-toham.jpg). The observations were paired granite stairs and long low colonnades; deep curved eaves, red columns and jade-colored brackets; and denser foothill stands with thinner ridges and mixed mature trees and shrubs. These are actual viewed images from the reference project. They are linked as visual research, not inserted as captures of the new portfolio or treated as proof that its geometry has been completed.
+
+### 4 December 2026: recovering the exact tree assets and rejecting a broken pine reduction
+
+The asset investigation confirmed two active tree payloads in the owner's named Hanbom source. The original broadleaf GLB measures 1,777,220 bytes with SHA-256 `cd32def2bcf45d10052a1ab02c4e55fefe48ca5a04fd89d0506ae40965994d57`; the original pine-sapling GLB measures 1,388,172 bytes with SHA-256 `2f6f03c727bebf9709ffbc0f930bc9f0deeaedce3eb956e07f78a5f6ba216208`. The investigator identified Poly Haven's Tree Small 02 by Rico Cilliers and Pine Sapling Medium by Rico Cilliers and Rob Tuytel, and checked their official CC0 provenance. These original payload measurements will distinguish faithful source preservation from the separately prepared lower-detail web variants. Only the requested assets are being prepared for the new public package; private application source is not being copied into the journal or asset repository.
+
+A direct unauthenticated clone of the private source failed, so the investigator retrieved the needed assets through the authorized repository connector. That is an access-route limitation rather than a damaged model or a successful public source checkout. Blender library and browser-oriented reduction work then exposed a real visual defect: collapsing the pine geometry produced large black triangles even though the exported material retained alpha masking and UVs. A structurally valid file was therefore not accepted as a faithful visual result. The next correction replaces collapse of the needle cards with removal of whole disconnected card islands, retaining the geometry and UVs of the remaining cards, while treating bark reduction and dead branches separately. At this checkpoint, the corrected pine preview, final asset hashes and public package publication remain pending.
+
+### 4 December 2026: replacing the landing composition with one native-scroll journey
+
+The current `PortfolioExperience.tsx` now mounts `SeasonsJourney` as its landing composition. The former navigation, project cards, profile sections and glass wall are unmounted from this page so the reset can occupy the whole experience. Their retained source, the archived edition and connected presentation routes are not deleted. This clarifies the application boundary of the initial brief: preservation of existing project evidence does not mean keeping the earlier long portfolio composition visible beneath the new cinematic sequence. The current landing metadata also replaces the earlier identity copy with the requested Lorem ipsum wording.
+
+`SeasonsJourney.tsx` and its scoped stylesheet provide one sticky, viewport-height scene within a native scroll track of `700svh`, or seven small-viewport heights, reduced to `650svh` on compact widths, with a 3,500-pixel minimum track height. Five HTML copy groups appear at different points in the journey. The pure `seasons-journey.ts` model derives progress from the track's absolute position and usable scroll distance, clamps it to zero through one and uses a bounded exponential response for smooth updates. This makes forward travel, reverse scrolling, restored page position and arrival at the end use the same coordinate system. No next-step button or wheel interception advances a separate hidden slide index. The pause icon controls animation while the document retains native scrolling.
+
+The copy model positions its five centers at progress 0, 0.26, 0.5, 0.74 and 1, fades their visibility smoothly and removes vertical copy motion for reduced-motion users. The React owner observes scroll, size, visibility, browser appearance and motion preferences, imports the scene lazily and ignores stale initialization callbacks. It passes progress, pointer, pause and theme changes to the renderer and tears down observers and listeners when released. Four new journey behavior tests passed. Those results concern the model's scroll and transition contract, not the appearance of a completed seasonal landscape. An initial patch application rejected duplicate operations on one file before writing anything; the corrected patch applied normally. No application failure is inferred from that editing-tool rejection.
+
+### 4 December 2026: enforcing the exact government font and appearance boundary
+
+The implementation obtained the unmodified Pretendard GOV Variable WOFF2 from the [official Pretendard GOV package](https://github.com/orioncactus/pretendard/tree/main/packages/pretendard-gov). The file measures 5,405,612 bytes, corresponds to upstream Git blob `39432c2b9c752fc342653742627026ad44904cae` and has SHA-256 `a2f477842d55918053db560007dd615ab44eab848d3aa09dd61e96b4da76210e`. It is self-hosted at `public/fonts/pretendard-gov/PretendardGOVVariable.woff2`, with the original SIL Open Font License retained alongside it and attribution added to `THIRD-PARTY-NOTICES.md`. This is the requested GOV face, not the earlier renamed portfolio subset or an approximation using another sans-serif font.
+
+The current Third Portfolio layout now wraps its content in `#third-portfolio-font-scope`. The scoped stylesheet supplies the complete GOV-first font stack and applies its family with `!important` to the wrapper, descendants and pseudo-elements, including controls. The scope follows the current Third Portfolio route tree; the separate archived edition, root portal and development reader retain their own typography. Visible scene copy uses the placeholder phrases, while accessible controls retain meaningful Korean or English action labels so the pause button remains understandable without its icon.
+
+Day and night are selected from the browser's `prefers-color-scheme` result, with the existing persistent Deep mode also selecting the night world. Appearance changes update the scene through its theme contract rather than consulting a clock or adding an unrelated theme selector. Motion-preference changes recreate the graphics owner with the new reduced-motion policy. This describes the implemented wrapper behavior inspected in source. Live rendering of both appearances, actual font selection and the integrated native build remain unverified at this checkpoint while the scene and asset specialists continue their work.
+
+### 4 December 2026: stopping the separate repository plan after the owner's correction
+
+During implementation the owner challenged why a new repository was being created. The earlier wording about a public Blender asset repository had been interpreted as a request for a companion asset library, never as a move of the portfolio away from `hslcrb/iris-theme`. The initial entry above preserves that interpretation as part of the work's chronology; the owner's intervention supersedes the delivery plan. Creation of the separate repository was stopped, while the seasonal portfolio implementation continues in the existing repository.
+
+At the interruption, a repository-creation form had only been filled in. Its Create action had not been clicked. No new external repository existed or had received a publication. The prepared local asset-library folder likewise had no configured origin. Preparation of exact source assets, derived web variants and provenance does not by itself constitute external publication. The reusable files and documentation are now to remain with the existing portfolio repository, and the subsequent account must identify their actual integration there rather than invent a public companion URL or successful asset-repository release.
+
+### 4 December 2026: isolating the remaining pine distortion and retaining faithful originals
+
+The first card-island correction did not fully solve the pine defect. Its preview still showed black membrane-like shapes. Inspection then isolated the remaining distortion in the reduced bark: the largest triangle area was 0.5868, compared with 0.0140 in the original mesh. The final correction keeps the pine's entire bark and dead-branch meshes unchanged and retains one in six complete needle-card islands. This is a narrower solution than decimating every material group. The final actual comparison render was opened and inspected: the reduced pine is visibly sparser, as expected from card thinning, but the large distorted membranes were absent in that image. This does not make its appearance or bytes identical to the original; the untouched original asset remains separately preserved.
+
+The frozen broadleaf web variant measures 968,352 bytes and 5,536 triangles, with SHA-256 `38c336c7ed9c050132ec438f40ec1cc4379d46a016315415fef98b24030b959b`. The pine web variant measures 682,064 bytes and 8,911 triangles, with SHA-256 `b995fa19bf1787900f8dbf728819a34f83ce4818df4040f85e3f60270c7d0273`. The original broadleaf and pine each contain three mesh parts and respectively 22,606 and 23,960 triangles. The packed editable Blender library measures 3,640,302 bytes and contains four marked asset collections for the original and web variants. UVs, alpha masking and embedded textures were checked. These values describe the prepared tree package, not the total landscape download or its rendered draw-call count.
+
+Public provenance comes from the official [Tree Small 02 page](https://polyhaven.com/a/tree_small_02), [Pine Sapling Medium page](https://polyhaven.com/a/pine_sapling_medium) and [Poly Haven license](https://polyhaven.com/license). The named creators and CC0 attribution remain associated with those assets, while any new landscape geometry is documented separately. The package is frozen locally for integration into the existing portfolio, following the owner's repository correction. No separate public repository was created by this work, and these local export results are not represented as an external release.
+
+### 4 December 2026: building the original rural terrain and architectural world
+
+The new `scripts/create-four-seasons-world.py` authors the static world in Blender. Its initial geometry export was approximately 5.9 MB before the final terrain and normal corrections. The composition includes a Korean palace courtyard with curved tiled eaves, layered painted brackets, latticed doors, granite walls and paired stairs; an open bell pavilion with a revolved bell; seven rural houses; three greenhouses; and a graded road with markings, guardrails, utility wires and blue address-sign plates. The plates are blank geometry at this stage, so their presence is not yet proof of finished sign lettering. Exact shared Hanbom-source tree originals were imported into the Blender authoring preview. The runtime is responsible for instanced trees, moving traffic, sky, snow and the ocean surface.
+
+The placement export at this checkpoint contains 318 accepted trees with their actual ground heights. Numerical inspection found that the first road at the outer ridge climbed to approximately sixty-eight metres. The landscape author therefore reopened the terrain to form a graded highway corridor targeting roughly 1.1 to 3.5 metres rather than accepting that unintended climb. Terrain and one side of a roof also required face-winding corrections for their normals before the final export. The first real scene render was still running when these findings were reported. They establish actual construction and correction work, but no finished-scene image, camera composition or browser quality result is claimed at this intermediate point.
+
+### 4 December 2026: integrating the reusable library inside the existing repository
+
+The tree package was integrated under [the Hanbom tree artwork directory](artwork/hanbom-trees/README.md) in this repository. Its [manifest](artwork/hanbom-trees/manifest.json) retains the original source identity, byte measurements, material names, bounds and planting anchors. The two untouched source GLBs, packed Blender library, actual comparison render, licensing notice and reproducible authoring scripts are retained together. The runtime web variants are `public/third-portfolio/seasons/hanbom-tree.glb` and `public/third-portfolio/seasons/hanbom-pine.glb`. All five binary files matched their manifest sizes and hashes after integration, and the adapted build and preview scripts passed syntax checks. Both runtime GLBs retain three material primitives, UVs on every primitive and embedded images. Integration therefore does not depend on a separate asset host or the private application's source code.
+
+The planting contract matters for the pine: some dead needles and branches extend below the trunk's actual ground contact. Aligning the whole object's minimum bound to the ground would lift its trunk. The manifest supplies separate glTF Y-up and Blender Z-up contact coordinates so the renderer can plant the bark correctly while preserving the original geometry. The reference trees are generic licensed visual assets, not evidence of the species growing at the school. Their original creators remain credited. This completes the local asset integration after the repository-plan correction, while website rendering and source publication remain separate checks.
+
+![Actual Blender comparison of original and reduced broadleaf and pine assets](images/development/2026-12-04-seasonal-tree-source-comparison.webp)
+
+The retained comparison shows the original broadleaf, web broadleaf, original pine and web pine from left to right. It is a Blender authoring render, not a screenshot of the seasonal website. The journal copy is a 1440-by-720 WebP measuring 117,556 bytes, prepared from the actual PNG retained with the library. It makes the pine density tradeoff visible while documenting the corrected silhouette without oversized bark triangles.
+
+### 4 December 2026: implementing a continuous seasonal camera and living world
+
+The runtime work is contained in `seasons-scene.ts` and `seasons-shaders.ts`. A continuous Catmull–Rom camera path moves from the forest to the road valley, palace and ocean, with a separate target path preserving the horizon and the large moon in the composition. Seasonal weights blend winter, spring, summer and autumn rather than replacing the entire scene at a threshold. The implemented transition intervals are progress 0.16–0.30, 0.40–0.52 and 0.66–0.78, followed by a return toward winter over 0.90–1.00. The final return is a composition choice that closes the seasonal journey. The weights sum to one and drive material colors, fog and weather together.
+
+The actual tree and pine material parts are instanced using the authored terrain placements and the trunk contact anchors. Compact rendering retains nearby forest detail while thinning farther stands. Original three-dimensional cars follow the authored road centerline, while snow, petal and leaf particles express the changing season. The sea uses a shader-driven water surface; the sun and moon are spherical meshes; the sky contributes stars and the Milky Way. A theme change updates lights, fog and celestial visibility through the existing renderer rather than rebuilding the world. These are implemented scene responsibilities, not yet observations of a running browser image.
+
+The renderer limits pixel ratio to 1.15 on compact screens and 1.5 on wider screens and schedules paint ceilings of thirty and sixty frames per second respectively. These are explicit budgets, not measured device performance. Reduced motion removes the ambient animation loop while allowing direct scene updates from manual scroll progress. Loading has a thirty-second abort boundary, late parses are guarded against disposed owners, and teardown releases owned geometry, materials, textures, animation frames and context listeners without forcing context loss. This retains the earlier lesson about recreating a renderer on a reused canvas.
+
+A fresh TypeScript check initially caught use of `Color.addScaledVector`, which is not a Three.js Color API. The correction computes the weighted color components explicitly and writes them with `Color.setRGB`. The repeated `npx tsc --noEmit` and scoped ESLint checks passed. This is a concrete source-level defect and correction; it is not a claimed shader screenshot or successful native export. At this point the actual browser output, seasonal framing and integrated production build still require their own observations.
+
+A separate geometry check used the actual Three.js loader to parse the Blender landscape in Node and raycast the terrain below 201 points on the camera path. Every sampled camera position was above the ground; the minimum sampled vertical clearance was approximately 5.0165 metres at progress zero. This verifies those sampled terrain relationships, not every possible obstruction or the visual composition between samples. It also does not measure browser frame rate. The placement count at that check remained 318 actual trees, rather than the generator's larger candidate budget.
+
+### 4 December 2026: checking the integrated source and reopening two lifecycle boundaries
+
+The integrated application checks passed sixty-seven tests: twenty-six hero checks including the four new journey cases, twenty-four portfolio checks and seventeen presentation checks. The owned interface passed scoped ESLint, and the full TypeScript check passed. The current bilingual account independently passed all fourteen journal tests at its 352-heading checkpoint, with zero untranslated Korean source fragments. These are fresh source and journal results. They do not claim that a native production build or browser review has already passed for this new scene.
+
+An optional attempt to inspect the font's internal metadata with Python fontTools could not proceed because that environment lacked the Brotli extension required to decode WOFF2. The font file was not changed to accommodate the inspection tool. Its computed Git blob still matched the official `39432c2b9c752fc342653742627026ad44904cae` source and its 5,405,612-byte length. Internal-metadata inspection and byte-identity verification are separate checks; the failed former attempt is not represented as a corrupt font or a completed browser font-loading test.
+
+Independent source review then identified two lifecycle defects requiring correction. Disposing tree geometries and materials did not release the additional GPU instance buffers owned by `InstancedMesh`; the requested correction must deduplicate and dispose the instances themselves during teardown. Separately, a theme change while paused could update the HTML palette but leave the canvas showing the previous appearance, creating a contrast mismatch. The requested correction must paint one frame for the new theme without resuming ambient motion. These are findings from review of the implementation, not recorded manual browser reproductions. At this writing the corrections have been assigned and remain pending recheck.
+
+### 4 December 2026: correcting instance disposal and paused appearance changes
+
+The renderer correction collects `InstancedMesh` owners in a deduplicated set and calls their disposal in addition to releasing shared geometry, materials and textures. This explicitly releases the per-instance GPU buffers that the earlier cleanup missed. The paused-theme correction now snaps the night uniform to the requested appearance and paints one still frame. It does not advance the ambient clock or resume the animation loop. The same source owner therefore updates the canvas appearance when the HTML palette changes, while preserving the user's paused state. Scoped ESLint and TypeScript passed after both corrections.
+
+Authoring and runtime camera settings were also aligned around a thirty-degree vertical opening lens. During the first fifth of the scroll journey, the runtime gradually opens the field of view toward forty-nine degrees on desktop and fifty-nine on compact screens. Projection updates are skipped until the change exceeds 0.01 degrees. When assets finish loading, the camera now starts at the actual current scroll progress instead of beginning at winter's opening position and catching up from there. These are explicit framing and restoration changes, not a claim that a paused theme change, mid-page reload or final lens transition has already been checked in a live browser. The final framing recheck remains separate from the successful lifecycle source checks.
+
+### 4 December 2026: refining the real winter render and freezing the authored landscape
+
+The first actual winter-opening render used thirty-two Cycles samples. Its composition placed the forest around the path and the distant palace, but the image was too gray and grainy, with overly heavy atmosphere. The author reduced the volume density from 0.006 to 0.002, raised exposure from 0.4 to 0.85, brightened the lighting and increased the render to sixty-four samples. Blender 4.3.2 was run without denoising because this environment's build lacks the denoiser, as established in the preceding task. The final image retains visible fine grain; it is not described as noise-free. Both the winter opening and a separate palace overview were actually opened for inspection before the authoring files were frozen.
+
+![Actual Blender winter-opening render with the retained tree geometry and distant palace](images/development/2026-12-04-seasons-winter-render.webp)
+
+The winter-opening image is a 1920-by-1080 WebP measuring 444,602 bytes. Snow-colored trees flank the winding foreground path, and the palace appears through the center of the forest. It is the actual Blender authoring render and also the source of the static fallback poster. It does not show the browser's independently shaded seasonal materials, running particles, moving cars or text overlay. The original tree geometry is used in this authoring scene, while the browser loads the documented lighter variants.
+
+![Actual Blender overview of the original fictional palace courtyard and tiled roofs](images/development/2026-12-04-seasons-palace-render.webp)
+
+The palace overview is a 1440-by-1080 WebP measuring 114,512 bytes. Its higher authoring camera exposes the enclosed courtyard, tiled roof curves, columns, latticed fronts, granite walls and entrance stairs. This makes the completed geometry inspectable beyond the opening's distant view. It is an original fictional architectural composition informed by the inspected references, not a surveyed reconstruction of a named palace and not a production-browser capture.
+
+The frozen landscape GLB measures 6,949,848 bytes, with SHA-256 `bb4a3eb276cc5e4db0469d18714f5f44cb5d2dacd1a1e06614673dbfa00eff1b`. The editable `world.blend` measures 5,938,537 bytes, with SHA-256 `f4780e05613188c9eee9929ddc29aaa4b9552890e245fc147990836c838ec2fd`. The fallback poster's SHA-256 is `cc3c1094b1692da9e1b1dd5d25ef09aa1a69ca2400d365c965cb3646ef186f4c`. The [world manifest](artwork/four-seasons/manifest.json) records these files and the reproducible generator. Its static Blender geometry contains 122,052 vertices and 109,218 polygons. The actual Three.js parse contains twenty-one meshes, 233,546 exported vertices and 221,068 triangles; split normals and triangulation make those different measurement domains. They are not interchangeable draw-call or performance counts.
+
+The finalized terrain and slope-density mask accept 325 tree placements, superseding the earlier 318-placement checkpoint. The authored world retains shared original tree geometry rather than duplicating the source mesh for every tree in the Blender file. The final terrain normals have positive Y components from approximately 0.22259 to 1, and the road's actual Y values range from approximately 1.26058 to 3.65999 after grading. The script passes Python compilation and rebuilds from the retained source GLBs under the existing artwork directory, without a temporary external-folder dependency. Raw PNG intermediates and Blender backup files were excluded from the final asset set.
+
+A separate projection inspection used the parsed final GLB with a 1532-by-700 frame and the forty-nine-degree desktop field of view. Palace roof vertices remained within that computed frame at progress 0.4, 0.5, 0.6 and 0.65, while the central hall remained in frame at 0.7. The moon center remained above it. Nine central-roof ray targets at each of those five positions found no terrain obstruction. After 0.75 the palace leaves the lower frame as the camera continues toward the sea. This is mathematical framing and terrain-visibility evidence; it does not establish tree occlusion, actual browser appearance or performance. The authored files are now frozen for integration, with the live scene and native production build still requiring their own review.
+
+The final `public/third-portfolio/seasons/placement.json` measures 37,852 bytes with SHA-256 `6486dd2ff48bb81f59537ba4fbe80fab84f238b2232e8c6203cbf0606947df31`, binding the 325 placements and road data to this candidate. Independent review confirmed both lifecycle corrections before the runtime, tree package and Blender files were frozen together. The separate repository form was closed without creating a repository. This candidate account is frozen for publication through the existing main-branch pipeline; actual source publication, the native build and live browser observations will be recorded only after they occur.
+
+<!-- journal:ko -->
+## Part XXXI: 겨울에서 시작하는 사계절의 시네마틱 여정
+
+### 2026년 12월 4일: 현행 히어로를 새로운 계절 요구로 교체
+
+소유자는 Part XXX의 매직아워 풍경 이후 현행 제3 포트폴리오 히어로를 완전히 초기화하도록 요청했다. 새 방향은 겨울에서 시작하여 방문자가 스크롤함에 따라 봄, 여름, 가을로 이어지는 연속적인 3차원 시네마틱 여정이다. 이전 초원의 색상만 조정하는 요청이 아니라 새로운 장면과 공간의 순서를 만드는 작업이다. 이 작업 공간의 직전 소스 체크포인트는 `7dffdc935651f436499099e97c9e46b74b042bc7`이다. 앞선 Blender 자산, 실행 중인 히어로 관찰 및 배포 결과는 이전 결과물의 기록으로 남으며 이번 교체의 구현이나 품질을 입증하지 않는다.
+
+요청한 풍경은 한국 시골의 구체적인 모습과 넓은 영화적 시야를 연결한다. 도로 표지판과 주소 표지판, 아래쪽 도로와 차량이 보이는 높은 산의 시점, 도로 건너편의 고궁과 그 뒤에 떠 있는 달, 먼 바다와 커다란 태양 또는 달을 포함한다. 계절은 갑작스러운 화면 전환 없이 이어져야 한다. 브라우저의 화면 모드가 낮과 밤의 표현을 결정하므로 방문자의 현재 시각을 사용하는 요구와는 구분한다. 이는 작업을 시작할 때 받은 소유자의 새 구도 요구이며 이미 렌더링하여 확인한 장면의 설명이 아니다.
+
+새 구성에는 Lorem ipsum 임시 문구와 정확한 Pretendard GOV 글꼴을 사용한다. 글꼴은 별도의 루트 포털, 보존한 구 포트폴리오 및 개발기 열람 페이지를 바꾸지 않고 현행 제3 포트폴리오 범위 안에 강제로 적용해야 한다. 애플리케이션 작업은 현행 히어로와 이에 필요한 통합에 한정하며, 기존 아래쪽 프로젝트 증거와 연결된 발표 자료까지 새로 디자인하라는 요청으로 확대하지 않는다. 이전의 “into the world” 제목과 시간에 따라 바뀌는 소개문은 과거 동작이며 이번의 명시적인 초기화 이후에도 자동으로 유지해야 하는 요구는 아니다.
+
+### 2026년 12월 4일: 요청한 원본 자산과 확인된 출처 구분
+
+소유자는 `reviewthetimes-hanbomhigh`의 정확한 나무를 담는 새로운 공개 Blender 자산 저장소를 만들 수 있도록 이전의 저장소 범위를 명시적으로 확장했다. 웹사이트 구현은 계속 `hslcrb/iris-theme`에 둔다. 새 자산 저장소는 명시적으로 요청한 동반 결과물이며 관계없는 프로젝트를 수정해도 된다는 뜻이 아니다. 기존 `gyeongju-digital-twin` 작업도 산의 형태, 나무 배치 및 한옥 레퍼런스를 조사할 대상으로 지정했다. 이 최초 작성 시점에서 이들은 확인할 원본의 대상이다. 나무를 이미 가져왔거나, 원본 바이트를 비교했거나, 새 저장소가 존재하거나, 레퍼런스 장면을 재현했다고 아직 주장하지 않는다.
+
+구현, 장면 제작, 원본 조사, 검증 및 이 한·영 서술은 에이전트별 책임으로 나누어 진행한다. 개발기 작성자는 저장소의 현재 작성·배포 지침, 챕터 색인, 버전 분리와 한·영 공개의 맥락 및 앞선 풍경 기록을 다시 읽었다. 이 최초 항목은 구현 증거를 전달받기 전에 새 요구를 기록한다. 이후 절에서는 실제 소스 경로와 자산을 식별하고 카메라와 계절 전환 방식을 설명하며, 관찰한 실패와 수정을 보존하고 소스 검사·렌더 캡처·기본 배포 결과를 구분한다. 이 체크포인트에서 새 겨울 장면의 스크린샷이나 계절 빌드의 성공을 주장하지 않는다.
+
+### 2026년 12월 4일: 경주의 지오메트리와 거리 구성 레퍼런스 읽기
+
+레퍼런스 조사에서는 `hslcrb/gyeongju-digital-twin`의 [커밋 23f6235](https://github.com/hslcrb/gyeongju-digital-twin/tree/23f623558a166033759910ed5c29ef67783d71f0)를 읽기 전용으로 체크아웃했다. 실제 [지형 제작 스크립트](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/scripts/model.py)는 지형 위에 물체를 배치할 때 별개의 불일치하는 높이 표면을 사용하지 않고 메시와 같은 삼각형 대각선으로 보간한다. 해당 프로젝트는 좌표 배율 0.001과 수직 과장 2배를 사용한다. 이 값은 기존 레퍼런스를 설명하며 새로운 가상 여정에 자동으로 같은 배율을 적용한다는 뜻은 아니다. [숲 모델](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/src/gyeongju-forest-data.ts)은 시드 기반 배치, 대표 수종, 지형에 따른 밀도 및 하층 식생을 분리한다. [이격 검사 구현](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/src/forest-clearance.ts)은 나무를 제외할 때 실제 건축물의 삼각형과 수직 범위를 확인한다. 이 구체적인 방식은 도로나 건물을 뚫고 나무를 심지 않으면서 빽빽한 풍경이 지형을 따르게 하는 방법을 설명한다. 별도로 요청한 정확한 한봄 나무를 제공하는 것은 아니다.
+
+[Bulguksa 제작 스크립트](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/scripts/build-bulguksa.py)에서는 굽은 기와지붕과 들린 모서리, 전각 및 회랑의 실제 구현을 읽었다. 조사 담당자는 석재 기단, 붉은 기둥과 공포 구성을 확인하기 위해 [신라 종각 구조](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/scripts/build-silla-bell.py)도 읽었다. [거리 생성기](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/scripts/build-road-streetscape.py)는 실제 두께가 있는 파란 도로명 표지판과 분리된 흰 테두리, 돌출한 글리프 지오메트리를 만든다. 표지판은 가로 0.8미터, 세로 0.20미터이며 판 두께는 0.003미터, 모서리 반지름은 0.012미터다. 이는 레퍼런스 소스의 수치이며 새로 만든 표지판을 측정한 값이 아니다. 새 임시 문구 요구는 기존의 실제 한국 도로명과 별도로 적용한다.
+
+원본의 [라이선스와 재사용 안내](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/LICENSE.en.md)는 프로젝트 자체 제작물과 OpenStreetMap 도로, Copernicus 지형, ESA WorldCover 식생 및 기타 개별 출처 자료를 구분하며 저장소 전체에 하나의 포괄적인 라이선스를 부여하지 않는다. 소유자가 이 프로젝트의 참고를 명시적으로 요청했다는 사실이 그러한 지리 데이터를 독창적인 가상 지오메트리로 바꾸지는 않는다. 따라서 구현 방향은 관찰한 제작 아이디어를 데이터 및 정확한 원본 자산과 구분하고, 실제 사용한 것은 각각 기록하도록 한다. 이 소스 읽기 체크포인트만으로 경주 지형을 복사했거나 새 계절 장면을 렌더링했다고 주장하지 않는다.
+
+조사 담당자는 기존 렌더 레퍼런스 세 장도 실제로 열었다. [불국사의 석재 문과 계단](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/docs/renders/bulguksa-stone-gates-v2.jpg), [신라대종 외관](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/docs/renders/silla-great-bell-exterior.jpg), [토함산 숲](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/docs/renders/gyeongju-forest-tall-toham.jpg)이다. 관찰한 특징은 짝을 이루는 화강암 계단과 길고 낮은 열주, 깊게 굽은 처마와 붉은 기둥 및 옥색 공포, 산기슭에는 더 빽빽하고 능선에서는 성기며 성목과 관목이 섞인 숲이었다. 이들은 레퍼런스 프로젝트에서 실제로 본 이미지다. 시각 조사로 연결하며 새 포트폴리오의 캡처로 삽입하거나 그 지오메트리가 완성됐다는 증거로 취급하지 않는다.
+
+### 2026년 12월 4일: 정확한 나무 자산을 확보하고 깨진 소나무 축소 결과 거부
+
+자산 조사에서는 소유자가 지정한 한봄 원본에서 실제로 사용되는 나무 페이로드 두 개를 확인했다. 원본 활엽수 GLB는 1,777,220바이트이며 SHA-256은 `cd32def2bcf45d10052a1ab02c4e55fefe48ca5a04fd89d0506ae40965994d57`이다. 원본 소나무 묘목 GLB는 1,388,172바이트이며 SHA-256은 `2f6f03c727bebf9709ffbc0f930bc9f0deeaedce3eb956e07f78a5f6ba216208`이다. 조사 담당자는 Rico Cilliers의 Poly Haven Tree Small 02와 Rico Cilliers·Rob Tuytel의 Pine Sapling Medium을 식별하고 공식 CC0 출처를 확인했다. 이 원본 페이로드 측정값은 정확한 원본 보존과 별도로 준비하는 웹용 저해상도 변형을 구분한다. 새 공개 패키지에는 요청한 자산만 준비하며 비공개 애플리케이션 소스를 개발기나 자산 저장소에 복사하지 않는다.
+
+비공개 원본을 인증 없이 직접 복제하는 시도는 실패하여 조사 담당자가 승인된 저장소 커넥터를 통해 필요한 자산을 가져왔다. 이는 접근 경로의 제약이며 모델 손상이나 성공적인 공개 소스 체크아웃으로 설명하지 않는다. 이후 Blender 라이브러리와 브라우저용 축소 작업에서 실제 시각 결함이 드러났다. 소나무 지오메트리를 붕괴 방식으로 축소하자 내보낸 재질에 알파 마스킹과 UV가 남아 있는데도 커다란 검은 삼각형이 나타났다. 따라서 구조적으로 유효한 파일을 원본에 충실한 시각 결과로 받아들이지 않았다. 다음 수정에서는 침엽 카드의 붕괴를 서로 떨어진 카드 섬 전체를 제거하는 방식으로 바꾸어 남은 카드의 지오메트리와 UV를 보존하며, 나무껍질 축소와 죽은 가지는 별도로 다룬다. 이 체크포인트에는 수정한 소나무 미리보기, 최종 자산 해시 및 공개 패키지 발행이 아직 남아 있다.
+
+### 2026년 12월 4일: 랜딩 구성을 하나의 기본 스크롤 여정으로 교체
+
+현행 `PortfolioExperience.tsx`는 이제 랜딩 구성으로 `SeasonsJourney`를 배치한다. 초기화한 경험이 화면 전체를 차지하도록 이전 내비게이션, 프로젝트 카드, 프로필 구역 및 유리벽은 이 페이지에서 마운트하지 않는다. 보존한 소스와 구 버전, 연결된 발표 경로를 삭제한 것은 아니다. 이는 최초 요구의 애플리케이션 범위를 구체화한다. 기존 프로젝트 증거를 보존한다는 것이 새 시네마틱 시퀀스 아래에 이전의 긴 포트폴리오 구성을 계속 노출해야 한다는 뜻은 아니다. 현행 랜딩 메타데이터도 이전 소개 문구를 요청한 Lorem ipsum 문구로 교체한다.
+
+`SeasonsJourney.tsx`와 범위를 한정한 스타일시트는 기본 스크롤 트랙 안에 뷰포트 높이의 고정 장면 하나를 둔다. 트랙은 `700svh`, 즉 작은 뷰포트 높이의 7배이며 작은 화면에서는 `650svh`로 줄이고, 최소 높이는 3,500픽셀이다. HTML 문구 그룹 다섯 개가 여정의 서로 다른 지점에서 나타난다. 순수 모델인 `seasons-journey.ts`는 트랙의 절대 위치와 사용 가능한 스크롤 거리로 진행률을 구하고 0부터 1까지로 제한하며, 한도를 둔 지수 응답으로 부드럽게 갱신한다. 따라서 앞으로 이동, 역방향 스크롤, 복원한 페이지 위치 및 끝에 도달하는 동작이 같은 좌표계를 사용한다. 다음 단계 버튼이나 휠 가로채기로 별도의 숨겨진 슬라이드 번호를 전진시키지 않는다. 일시정지 아이콘은 애니메이션을 제어하고 문서는 기본 스크롤을 유지한다.
+
+문구 모델은 다섯 구간의 중심을 진행률 0, 0.26, 0.5, 0.74 및 1에 두고 가시성을 부드럽게 바꾸며, 모션 감소 사용자에게는 문구의 수직 움직임을 제거한다. React 관리부는 스크롤, 크기, 가시성, 브라우저 화면 모드 및 모션 선호를 관찰하고 장면을 지연 로드하며 오래된 초기화 콜백은 무시한다. 렌더러에 진행률·포인터·정지·테마 변경을 전달하고 해제 시 옵저버와 리스너를 정리한다. 새 여정 동작 테스트 4개는 통과했다. 이 결과는 모델의 스크롤 및 전환 규칙을 다루며 완성한 계절 풍경의 외관을 입증하지 않는다. 최초 패치 적용은 한 파일에 중복된 작업이 있어 아무것도 쓰기 전에 거부됐고, 수정한 패치는 정상 적용됐다. 이 편집 도구의 거부를 애플리케이션 실패로 추론하지 않는다.
+
+### 2026년 12월 4일: 정확한 GOV 글꼴과 화면 모드 범위 적용
+
+구현에서는 [공식 Pretendard GOV 패키지](https://github.com/orioncactus/pretendard/tree/main/packages/pretendard-gov)에서 수정하지 않은 Pretendard GOV Variable WOFF2를 확보했다. 파일 크기는 5,405,612바이트이며 업스트림 Git 블롭 `39432c2b9c752fc342653742627026ad44904cae`에 대응하고 SHA-256은 `a2f477842d55918053db560007dd615ab44eab848d3aa09dd61e96b4da76210e`다. `public/fonts/pretendard-gov/PretendardGOVVariable.woff2`에서 직접 제공하며 원래 SIL Open Font License를 함께 보존하고 `THIRD-PARTY-NOTICES.md`에 출처를 추가했다. 이는 요청한 GOV 글꼴이며 이전에 이름을 바꾼 포트폴리오 서브셋이나 다른 산세리프 글꼴로 흉내 낸 결과가 아니다.
+
+현행 제3 포트폴리오 레이아웃은 이제 내용을 `#third-portfolio-font-scope`로 감싼다. 범위를 한정한 스타일시트는 GOV를 먼저 사용하는 완전한 글꼴 스택을 제공하고 래퍼, 모든 하위 요소 및 가상 요소에 컨트롤을 포함하여 `!important`로 글꼴을 적용한다. 범위는 현행 제3 포트폴리오의 경로 트리를 따르며 별도의 구 버전, 루트 포털 및 개발기 열람 페이지는 각자의 타이포그래피를 유지한다. 장면에 보이는 문구는 임시 문장을 사용하되 접근성 컨트롤에는 의미 있는 한국어 또는 영어 동작 이름을 남겨 아이콘 없이도 일시정지 버튼을 이해할 수 있게 한다.
+
+낮과 밤은 브라우저의 `prefers-color-scheme` 결과로 선택하고, 기존에 저장되는 Deep 모드도 밤의 세계를 선택한다. 화면 모드가 바뀌면 시계를 읽거나 관계없는 테마 선택기를 추가하지 않고 장면의 테마 규칙을 통해 갱신한다. 모션 선호가 바뀌면 새로운 모션 감소 정책으로 그래픽 관리 객체를 다시 만든다. 이는 소스에서 확인한 래퍼의 구현 동작을 설명한다. 장면 및 자산 담당자가 작업을 계속하는 이 체크포인트에는 양쪽 화면 모드의 실제 렌더링, 실제 글꼴 선택 및 통합 기본 빌드가 아직 검증되지 않았다.
+
+### 2026년 12월 4일: 소유자의 정정에 따라 별도 저장소 계획 중단
+
+구현 도중 소유자는 왜 새 저장소를 만들고 있는지 물었다. 앞서 공개 Blender 자산 저장소를 언급한 문구는 동반 자산 라이브러리를 요청한 것으로 해석했으며, 포트폴리오를 `hslcrb/iris-theme` 밖으로 옮기라는 뜻으로 처리한 적은 없다. 위 최초 항목은 그 해석을 작업의 시간순 기록으로 보존하지만 소유자의 개입에 따라 전달 계획을 변경한다. 별도 저장소 생성은 중단하고 계절 포트폴리오 구현은 기존 저장소에서 계속한다.
+
+중단 당시에는 저장소 생성 폼만 입력한 상태였고 Create 동작은 클릭하지 않았다. 새 외부 저장소는 존재하지 않았으며 발행한 내용도 없다. 준비한 로컬 자산 라이브러리 폴더에도 origin을 설정하지 않았다. 정확한 원본 자산, 파생 웹 변형 및 출처 자료를 준비한 것만으로 외부 공개가 이루어진 것은 아니다. 재사용 파일과 문서는 이제 기존 포트폴리오 저장소에 유지하며, 이후 기록도 그곳의 실제 통합을 식별해야 한다. 존재하지 않는 공개 동반 URL이나 성공한 자산 저장소 배포를 만들어 기록하지 않는다.
+
+### 2026년 12월 4일: 남은 소나무 왜곡을 분리하고 정확한 원본 보존
+
+첫 카드 섬 수정만으로 소나무 결함이 완전히 해결되지는 않았다. 미리보기에는 여전히 검은 막처럼 보이는 형태가 나타났다. 검사 결과 남은 왜곡을 축소한 나무껍질에서 분리해 확인했다. 가장 큰 삼각형 면적은 0.5868로 원본 메시의 0.0140보다 컸다. 최종 수정은 소나무의 나무껍질과 죽은 가지 메시 전체를 변경하지 않고 보존하며 완전한 침엽 카드 섬 여섯 개 중 하나를 남긴다. 이는 모든 재질 그룹을 일괄 축소하는 것보다 범위를 좁힌 해결책이다. 최종 실제 비교 렌더를 열어 확인했으며, 축소한 소나무는 카드 수를 줄인 만큼 눈에 띄게 성기지만 해당 이미지에서는 크게 왜곡된 막이 보이지 않았다. 이것이 원본과 외관이나 바이트가 동일하다는 뜻은 아니며 수정하지 않은 원본 자산도 별도로 보존한다.
+
+고정한 활엽수 웹 변형은 968,352바이트와 삼각형 5,536개이며 SHA-256은 `38c336c7ed9c050132ec438f40ec1cc4379d46a016315415fef98b24030b959b`다. 소나무 웹 변형은 682,064바이트와 삼각형 8,911개이며 SHA-256은 `b995fa19bf1787900f8dbf728819a34f83ce4818df4040f85e3f60270c7d0273`이다. 원본 활엽수와 소나무는 각각 메시 부분 3개를 포함하며 삼각형은 각각 22,606개와 23,960개다. 자산을 묶은 편집 가능한 Blender 라이브러리는 3,640,302바이트이며 원본과 웹 변형에 대응하는 자산 표시 컬렉션 4개를 포함한다. UV, 알파 마스킹 및 포함된 텍스처도 확인했다. 이 값은 준비한 나무 패키지를 설명하며 전체 풍경 다운로드나 렌더링 드로 콜 수를 뜻하지 않는다.
+
+공개 출처는 공식 [Tree Small 02 페이지](https://polyhaven.com/a/tree_small_02), [Pine Sapling Medium 페이지](https://polyhaven.com/a/pine_sapling_medium) 및 [Poly Haven 라이선스](https://polyhaven.com/license)다. 해당 자산에는 명시한 제작자와 CC0 출처를 계속 연결하고 새로 만든 풍경 지오메트리는 별도로 기록한다. 소유자의 저장소 정정에 따라 패키지는 기존 포트폴리오에 통합할 수 있도록 로컬에서 고정했다. 이 작업으로 별도 공개 저장소를 만들지 않았으며 로컬 내보내기 결과를 외부 배포로 설명하지 않는다.
+
+### 2026년 12월 4일: 독창적인 시골 지형과 건축 세계 제작
+
+새 `scripts/create-four-seasons-world.py`는 Blender에서 정적인 세계를 제작한다. 최종 지형과 노멀을 수정하기 전 최초 지오메트리 내보내기는 약 5.9 MB였다. 구성에는 굽은 기와 처마와 여러 층의 채색 공포, 격자문, 화강암 담장과 짝 계단을 가진 한국식 궁궐 마당, 회전 형태로 만든 종이 있는 개방형 종각, 시골집 7채, 비닐하우스 3개, 차선과 가드레일·전선·파란 주소 표지판을 갖춘 경사 조정 도로가 포함된다. 이 단계의 표지판은 글자가 없는 지오메트리이므로 존재 자체가 표지판 문구의 완성을 입증하지는 않는다. Blender 제작 미리보기에는 공유한 한봄 원본의 정확한 나무 자산을 가져왔다. 인스턴스 나무, 움직이는 교통, 하늘, 눈 및 바다 표면은 런타임에서 담당한다.
+
+이 체크포인트의 배치 내보내기에는 실제 지면 높이를 가진 채택된 나무 318개가 있다. 수치 검사에서는 최초 외곽 능선의 도로가 약 68미터까지 올라가는 것을 발견했다. 따라서 제작자는 의도하지 않은 상승을 받아들이지 않고 지형을 다시 열어 약 1.1~3.5미터를 목표로 경사를 조정한 도로 구간을 만들기로 했다. 최종 내보내기 전에는 지형과 지붕의 한쪽 면도 노멀을 위해 면 감기 방향을 수정해야 했다. 이러한 발견을 전달할 때 첫 실제 장면 렌더는 아직 실행 중이었다. 이는 실제 제작과 수정 작업을 입증하지만 이 중간 시점에서 완성한 장면 이미지, 카메라 구도 또는 브라우저 품질 결과를 주장하지 않는다.
+
+### 2026년 12월 4일: 기존 저장소 안에 재사용 라이브러리 통합
+
+나무 패키지는 이 저장소의 [한봄 나무 제작 디렉터리](artwork/hanbom-trees/README.md)에 통합했다. [매니페스트](artwork/hanbom-trees/manifest.json)는 원본의 식별 정보와 바이트 측정값, 재질 이름, 경계 및 식재 기준점을 보존한다. 수정하지 않은 원본 GLB 두 개, 자산을 묶은 Blender 라이브러리, 실제 비교 렌더, 라이선스 안내 및 재현 가능한 제작 스크립트를 함께 보존했다. 런타임 웹 변형은 `public/third-portfolio/seasons/hanbom-tree.glb`와 `public/third-portfolio/seasons/hanbom-pine.glb`다. 통합 뒤 바이너리 파일 다섯 개 모두 매니페스트의 크기와 해시에 일치했고, 조정한 제작 및 미리보기 스크립트는 문법 검사를 통과했다. 런타임 GLB 두 개는 모두 재질 프리미티브 3개, 모든 프리미티브의 UV 및 내부에 포함된 이미지를 유지한다. 따라서 통합은 별도의 자산 호스트나 비공개 애플리케이션 소스 코드에 의존하지 않는다.
+
+소나무는 일부 죽은 침엽과 가지가 줄기의 실제 접지점보다 아래로 내려가므로 식재 규칙이 중요하다. 물체 전체의 최소 경계를 지면에 맞추면 줄기가 들린다. 매니페스트는 별도의 glTF Y-up 및 Blender Z-up 접촉 좌표를 제공하여 원본 지오메트리를 유지하면서 렌더러가 나무껍질을 바르게 심도록 한다. 참고한 나무는 라이선스가 있는 일반 시각 자산이며 학교에서 자라는 수종의 증거가 아니다. 원래 제작자 표기도 유지한다. 이로써 저장소 계획을 정정한 뒤 로컬 자산 통합을 완료했지만 웹사이트 렌더링과 소스 공개는 별도로 확인해야 한다.
+
+![원본 및 축소한 활엽수와 소나무 자산의 실제 Blender 비교 렌더](images/development/2026-12-04-seasonal-tree-source-comparison.webp)
+
+보존한 비교 화면은 왼쪽부터 원본 활엽수, 웹 활엽수, 원본 소나무, 웹 소나무를 보여 준다. 이는 Blender 제작 렌더이며 계절 웹사이트의 스크린샷이 아니다. 개발기에 넣은 사본은 라이브러리와 함께 보존한 실제 PNG에서 준비한 1440×720 WebP이며 크기는 117,556바이트다. 소나무의 밀도를 줄인 차이를 보여 주면서 지나치게 큰 나무껍질 삼각형을 제거한 형태를 기록한다.
+
+### 2026년 12월 4일: 연속된 계절 카메라와 살아 있는 세계 구현
+
+런타임 작업은 `seasons-scene.ts`와 `seasons-shaders.ts`에 한정한다. 연속적인 Catmull–Rom 카메라 경로는 숲에서 도로 계곡, 궁궐, 바다로 이동하며 별도의 시선 대상 경로가 구도 안의 수평선과 커다란 달을 유지한다. 계절 가중치는 특정 지점에서 장면 전체를 교체하는 대신 겨울, 봄, 여름, 가을을 혼합한다. 구현한 전환 구간은 진행률 0.16~0.30, 0.40~0.52 및 0.66~0.78이며, 마지막 0.90~1.00에서는 다시 겨울 쪽으로 돌아간다. 마지막 귀환은 계절 여정을 닫는 구성상의 선택이다. 가중치의 합은 1이며 재질 색상, 안개 및 날씨를 함께 제어한다.
+
+실제 나무와 소나무의 재질 부분을 제작한 지형 배치와 줄기 접촉 기준점에 따라 인스턴스로 만든다. 작은 화면은 가까운 숲의 디테일을 유지하면서 먼 군락을 줄인다. 직접 만든 3차원 차량은 제작한 도로 중심선을 따르고, 눈·꽃잎·나뭇잎 입자는 계절의 변화를 표현한다. 바다는 셰이더로 움직이는 수면을 사용하고, 태양과 달은 구형 메시이며, 하늘은 별과 은하수를 더한다. 테마가 바뀌면 세계를 다시 만들지 않고 기존 렌더러를 통해 빛, 안개 및 천체의 가시성을 갱신한다. 이는 구현한 장면의 책임이며 아직 실행 중인 브라우저 이미지에서 관찰한 결과가 아니다.
+
+렌더러는 픽셀 비율을 작은 화면에서 1.15, 넓은 화면에서 1.5로 제한하고 그리기 상한을 각각 초당 30프레임과 60프레임으로 설정한다. 이는 명시적인 예산이며 측정한 기기 성능이 아니다. 모션 감소 환경에서는 주변 애니메이션 루프를 제거하되 수동 스크롤 진행률에 따른 직접적인 장면 갱신은 허용한다. 로딩은 30초의 중단 경계를 가지며 뒤늦게 끝난 파싱은 이미 해제한 관리 객체에 적용되지 않도록 검사한다. 정리 시에는 컨텍스트 손실을 강제로 발생시키지 않고 소유한 지오메트리·재질·텍스처·애니메이션 프레임 및 컨텍스트 리스너를 해제한다. 이는 재사용하는 캔버스에서 렌더러를 다시 만들 때 얻은 이전의 교훈을 유지한다.
+
+새 TypeScript 검사에서는 Three.js Color API에 없는 `Color.addScaledVector` 사용을 처음 발견했다. 수정은 가중치를 적용한 색상 성분을 명시적으로 계산하여 `Color.setRGB`로 기록한다. 다시 실행한 `npx tsc --noEmit`와 범위를 한정한 ESLint 검사는 통과했다. 이는 구체적인 소스 수준의 결함과 수정이며 셰이더 스크린샷이나 성공한 기본 내보내기를 주장하는 것이 아니다. 이 시점에도 실제 브라우저 출력, 계절별 구도 및 통합 프로덕션 빌드는 각각 관찰해야 한다.
+
+별도의 지오메트리 검사는 실제 Three.js 로더로 Node에서 Blender 풍경을 해석하고 카메라 경로의 201개 지점 아래로 지형 레이캐스트를 수행했다. 표본 카메라 위치는 모두 지면 위였으며 최소 표본 수직 여유는 진행률 0에서 약 5.0165미터였다. 이는 표본 지점의 지형 관계를 검증하며 모든 가능한 장애물이나 표본 사이의 시각적 구도를 입증하지는 않는다. 브라우저 프레임률도 측정하지 않는다. 해당 검사에서 실제 배치된 나무는 318개로, 생성기의 더 큰 후보 예산과 구분한다.
+
+### 2026년 12월 4일: 통합 소스를 검사하고 두 생명주기 경계 재검토
+
+통합 애플리케이션 검사는 총 67개 테스트를 통과했다. 새 여정 사례 4개를 포함한 히어로 검사 26개, 포트폴리오 검사 24개 및 발표 검사 17개다. 이번 인터페이스는 범위를 한정한 ESLint 검사를 통과했고 전체 TypeScript 검사도 통과했다. 현재 한·영 기록은 제목 352개 체크포인트에서 개발기 테스트 14개를 독립적으로 통과했으며 번역되지 않은 한국어 원문 조각은 없었다. 이는 새로 실행한 소스와 개발기 검사 결과다. 새 장면의 기본 프로덕션 빌드나 브라우저 리뷰까지 이미 통과했다고 주장하지 않는다.
+
+Python fontTools로 글꼴 내부 메타데이터를 읽는 선택적 검사는 해당 환경에 WOFF2 디코딩에 필요한 Brotli 확장이 없어 진행하지 못했다. 검사 도구에 맞추려고 글꼴 파일을 변경하지 않았다. 계산한 Git 블롭은 계속 공식 `39432c2b9c752fc342653742627026ad44904cae` 원본 및 5,405,612바이트 길이와 일치했다. 내부 메타데이터 검사와 바이트 동일성 검증은 별개의 확인이며, 전자의 실패를 손상된 글꼴이나 완료한 브라우저 글꼴 로드 테스트로 설명하지 않는다.
+
+이후 독립 소스 리뷰에서는 수정해야 할 생명주기 결함 두 가지를 식별했다. 나무 지오메트리와 재질을 해제하는 것만으로는 `InstancedMesh`가 소유하는 추가 GPU 인스턴스 버퍼를 해제하지 못했다. 요청한 수정은 정리할 때 인스턴스 자체도 중복 없이 해제해야 한다. 또한 일시정지 중 테마가 바뀌면 HTML 팔레트만 갱신되고 캔버스는 이전 화면 모드를 표시하여 대비가 어긋날 수 있었다. 요청한 수정은 주변 움직임을 다시 재생하지 않으면서 새 테마의 프레임 하나를 그려야 한다. 이들은 구현 리뷰의 발견 사항이며 수동 브라우저 재현을 기록한 것이 아니다. 이 작성 시점에는 수정을 배정했으며 다시 확인하는 절차가 남아 있다.
+
+### 2026년 12월 4일: 인스턴스 해제와 정지 중 화면 모드 변경 수정
+
+렌더러 수정은 `InstancedMesh` 관리 객체를 중복 없는 집합으로 모아 공유 지오메트리, 재질 및 텍스처의 해제와 함께 인스턴스의 해제도 호출한다. 이로써 이전 정리에서 빠뜨린 인스턴스별 GPU 버퍼를 명시적으로 해제한다. 정지 중 테마 수정은 이제 밤 가중치 uniform을 요청한 화면 모드에 바로 맞추고 정지 프레임 하나를 그린다. 주변 시계를 전진시키거나 애니메이션 루프를 재개하지 않는다. 따라서 같은 소스 관리부가 사용자의 정지 상태를 유지하면서 HTML 팔레트 변경에 맞춰 캔버스 화면 모드를 갱신한다. 두 수정 뒤 범위를 한정한 ESLint와 TypeScript 검사는 통과했다.
+
+제작 장면과 런타임 카메라 설정도 시작 시점의 수직 30도 렌즈를 기준으로 맞췄다. 스크롤 여정의 첫 5분의 1 동안 런타임은 시야각을 데스크톱 49도, 작은 화면 59도까지 점차 넓힌다. 변화가 0.01도를 넘기 전에는 투영 갱신을 생략한다. 자산 로드가 끝나면 카메라는 겨울의 시작 위치에서 뒤늦게 따라가는 대신 실제 현재 스크롤 진행률에서 출발한다. 이는 명시적인 구도와 위치 복원 변경이며 정지 중 테마 변경, 페이지 중간 재로드 또는 최종 렌즈 전환을 이미 실제 브라우저에서 검사했다는 뜻이 아니다. 최종 구도 재검토는 성공한 생명주기 소스 검사와 별도로 남아 있다.
+
+### 2026년 12월 4일: 실제 겨울 렌더를 다듬고 제작 풍경 고정
+
+첫 실제 겨울 시작 렌더는 Cycles 32샘플을 사용했다. 구도는 길과 먼 궁궐 주위에 숲을 두었지만 화면이 지나치게 회색이고 거칠었으며 대기 효과가 무거웠다. 제작자는 볼륨 밀도를 0.006에서 0.002로 낮추고 노출을 0.4에서 0.85로 높였으며 조명을 밝히고 렌더를 64샘플로 늘렸다. 앞선 작업에서 확인했듯 이 환경의 빌드는 디노이저를 지원하지 않아 Blender 4.3.2는 디노이징 없이 실행했다. 최종 이미지에도 미세한 입자가 보이므로 노이즈가 전혀 없다고 설명하지 않는다. 제작 파일을 고정하기 전에 겨울 시작 화면과 별도 궁궐 조감도를 모두 실제로 열어 확인했다.
+
+![보존한 나무 지오메트리와 먼 궁궐을 담은 실제 Blender 겨울 시작 렌더](images/development/2026-12-04-seasons-winter-render.webp)
+
+겨울 시작 이미지는 1920×1080 WebP이며 크기는 444,602바이트다. 눈빛의 나무가 굽은 전경 길 양쪽에 서 있고 궁궐은 숲 중앙 너머로 보인다. 이는 실제 Blender 제작 렌더이자 정적 대체 포스터의 원본이다. 브라우저에서 별도로 셰이딩하는 계절 재질, 실행 중인 입자, 움직이는 차량 또는 문구 오버레이를 보여 주는 것은 아니다. 이 제작 장면은 원본 나무 지오메트리를 사용하고 브라우저는 기록한 가벼운 변형을 로드한다.
+
+![독창적인 가상 궁궐의 마당과 기와지붕을 보여 주는 실제 Blender 조감 렌더](images/development/2026-12-04-seasons-palace-render.webp)
+
+궁궐 조감도는 1440×1080 WebP이며 크기는 114,512바이트다. 더 높은 제작 카메라가 둘러싸인 마당, 기와지붕의 곡선, 기둥, 격자형 전면, 화강암 담장 및 입구 계단을 드러낸다. 따라서 시작 화면의 먼 풍경만으로 보이지 않는 완성 지오메트리를 검사할 수 있다. 이는 확인한 레퍼런스를 참고한 독창적인 가상 건축 구성으로, 특정 궁궐을 실측 복원한 결과나 프로덕션 브라우저 캡처가 아니다.
+
+고정한 풍경 GLB는 6,949,848바이트이며 SHA-256은 `bb4a3eb276cc5e4db0469d18714f5f44cb5d2dacd1a1e06614673dbfa00eff1b`다. 편집 가능한 `world.blend`는 5,938,537바이트이며 SHA-256은 `f4780e05613188c9eee9929ddc29aaa4b9552890e245fc147990836c838ec2fd`다. 대체 포스터의 SHA-256은 `cc3c1094b1692da9e1b1dd5d25ef09aa1a69ca2400d365c965cb3646ef186f4c`다. [세계 매니페스트](artwork/four-seasons/manifest.json)는 이러한 파일과 재현 가능한 생성기를 기록한다. 정적인 Blender 지오메트리는 정점 122,052개와 폴리곤 109,218개를 포함한다. 실제 Three.js 파싱 결과는 메시 21개, 내보낸 정점 233,546개 및 삼각형 221,068개다. 분리한 노멀과 삼각 분할로 인해 측정 범위가 다르며 서로 대체할 수 있는 드로 콜 또는 성능 수치가 아니다.
+
+최종 지형과 경사별 밀도 마스크는 앞선 318개 배치 체크포인트 대신 나무 배치 325개를 채택한다. 제작한 세계는 Blender 파일의 나무마다 원본 메시를 복제하지 않고 공유된 원본 나무 지오메트리를 유지한다. 최종 지형 노멀의 Y 성분은 약 0.22259부터 1까지 양수이며, 경사를 조정한 뒤 도로의 실제 Y 값은 약 1.26058부터 3.65999까지다. 스크립트는 Python 컴파일을 통과하고 임시 외부 폴더 의존성 없이 기존 제작 디렉터리에 보존한 원본 GLB에서 재생성할 수 있다. 최종 자산 묶음에는 원시 PNG 중간 파일과 Blender 백업 파일을 포함하지 않았다.
+
+별도의 투영 검사는 파싱한 최종 GLB에 1532×700 프레임과 데스크톱 시야각 49도를 적용했다. 진행률 0.4, 0.5, 0.6 및 0.65에서 궁궐 지붕 정점은 계산한 프레임 안에 남았고 0.7에서도 중앙 전각이 프레임 안에 있었다. 달의 중심은 그 위쪽에 유지됐다. 이 다섯 위치마다 중앙 지붕 대상 9개에 보낸 레이는 지형 장애물을 만나지 않았다. 0.75 이후에는 카메라가 바다 쪽으로 계속 이동하면서 궁궐이 프레임 아래로 벗어난다. 이는 수학적인 구도 및 지형 가시성 증거이며 나무의 가림, 실제 브라우저 외관이나 성능을 입증하지 않는다. 제작 파일은 이제 통합용으로 고정했으며 실행 중인 장면과 기본 프로덕션 빌드는 별도로 검토해야 한다.
+
+최종 `public/third-portfolio/seasons/placement.json`은 37,852바이트이며 SHA-256은 `6486dd2ff48bb81f59537ba4fbe80fab84f238b2232e8c6203cbf0606947df31`로, 배치 325개 및 도로 데이터를 이 후보에 연결한다. 독립 리뷰에서 두 생명주기 수정을 확인한 뒤 런타임, 나무 패키지 및 Blender 파일을 함께 고정했다. 별도 저장소 폼은 저장소를 만들지 않고 닫았다. 이번 후보 기록은 기존 main 브랜치 파이프라인을 통한 공개용으로 고정하며, 실제 소스 공개·기본 빌드·실행 중인 브라우저 관찰은 해당 일이 이루어진 뒤에만 기록한다.
 
 <!-- journal:end -->
 

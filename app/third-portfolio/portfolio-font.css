@@ -1,18 +1,25 @@
 @font-face {
-    font-family: "IRIS Wanted Hangul";
-    src: url("/fonts/wanted-sans/WantedSansVariable.woff2") format("woff2");
+    font-family: "Pretendard GOV Variable";
+    src: url("/fonts/pretendard-gov/PretendardGOVVariable.woff2") format("woff2");
     font-style: normal;
-    font-weight: 400 1000;
+    font-weight: 100 900;
     font-display: swap;
-    unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF;
 }
 
-.portfolio-language {
-    --font-portfolio: "IRIS Wanted Hangul", var(--font-sans), Arial, sans-serif;
-    font-family: var(--font-portfolio);
+#third-portfolio-font-scope {
+    --font-portfolio: "Pretendard GOV Variable", "Pretendard GOV", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+    --font-sans: var(--font-portfolio);
+    --font-serif: var(--font-portfolio);
 }
 
-.portfolio-language:lang(ko) {
+#third-portfolio-font-scope,
+#third-portfolio-font-scope *,
+#third-portfolio-font-scope *::before,
+#third-portfolio-font-scope *::after {
+    font-family: var(--font-portfolio) !important;
+}
+
+#third-portfolio-font-scope :lang(ko) {
     word-break: keep-all;
     overflow-wrap: break-word;
 }

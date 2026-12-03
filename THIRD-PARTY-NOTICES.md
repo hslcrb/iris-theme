@@ -31,3 +31,11 @@ Next.js, React, GSAP, Lucide, and their dependencies retain their respective lic
 ## IRIS Portfolio Sans
 
 The Korean edition includes a renamed Pretendard subset under the SIL Open Font License 1.1. The [license and copyright notice](public/fonts/iris-portfolio/OFL.txt) accompany the distributed WOFF2 file.
+
+## Pretendard GOV
+
+The current Third Portfolio self-hosts the unmodified Pretendard GOV Variable WOFF2 from [orioncactus/pretendard](https://github.com/orioncactus/pretendard/tree/main/packages/pretendard-gov). Copyright and SIL Open Font License 1.1 are preserved in `public/fonts/pretendard-gov/LICENSE.txt`. Upstream Git blob `39432c2b9c752fc342653742627026ad44904cae`; file SHA-256 `a2f477842d55918053db560007dd615ab44eab848d3aa09dd61e96b4da76210e`. Font-family enforcement is scoped to the Third Portfolio layout.
+
+## Hanbom reference trees
+
+The seasonal scene reuses Poly Haven Tree Small 02 by Rico Cilliers and Pine Sapling Medium, both CC0, as already used in the owner-provided Hanbom project. Their untouched original GLBs, source identities, textures and attribution are preserved in `docs/artwork/hanbom-trees/`. Separately generated web derivatives are `public/third-portfolio/seasons/hanbom-tree.glb` and `hanbom-pine.glb`; see the per-asset manifest and CC0 license for exact provenance and modifications. [Poly Haven licensing](https://polyhaven.com/license). The new fictional palace and world are not survey replicas of Bulguksa, the Silla bell pavilion or Manwoldae.

@@ -1,0 +1,39 @@
+.track { position: relative; height: 700svh; min-height: 3500px; background: #e9edf0; }
+.frame { position: sticky; top: 0; width: 100%; height: 100svh; min-height: 360px; overflow: hidden; isolation: isolate; color: #293438; background: #e9edf0; --journey-progress: 0; }
+.poster, .canvas, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.poster { object-fit: cover; z-index: -3; }
+.canvas { z-index: -2; display: block; opacity: 0; transition: opacity 1.2s ease; }
+.frame[data-scene="ready"] .canvas { opacity: 1; }
+.shade { z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(246 248 249 / 9%), transparent 32%, transparent 72%, rgb(239 244 247 / 18%)); }
+.copyLayer { position: absolute; inset: 0; pointer-events: none; }
+.copy { position: absolute; width: min(78vw, 900px); will-change: transform, opacity; }
+.copy h1, .copy h2 { font-size: clamp(54px, 7.9vw, 126px); font-weight: 200; line-height: 1.06; letter-spacing: -.065em; margin: 0; text-wrap: balance; }
+.copy p { margin: 26px 0 0; font-size: clamp(12px, 1.08vw, 17px); line-height: 1.8; font-weight: 400; letter-spacing: -.02em; text-wrap: balance; }
+.center { left: 11%; top: 41%; text-align: center; }
+.side { left: 8%; top: 31%; width: min(64vw, 780px); text-align: left; }
+.side p { max-width: 390px; }
+.bottom { position: absolute; left: 36px; right: 36px; bottom: 27px; display: grid; grid-template-columns: 44px 1fr 44px; gap: 24px; align-items: center; }
+.scrollMark { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; opacity: calc(1 - var(--journey-progress)); }
+.progress { justify-self: center; width: 110px; height: 1px; background: rgb(51 68 74 / 16%); overflow: hidden; }
+.progress span { display: block; height: 100%; width: 100%; background: currentColor; transform-origin: left; transform: scaleX(var(--journey-progress)); }
+.pause { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; opacity: .7; }
+.pause:hover { background: rgb(120 137 143 / 10%); opacity: 1; }
+.pause:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+.frame[data-appearance="night"] { color: #f0f3f2; background: #0d1825; }
+.frame[data-appearance="night"] .shade { background: linear-gradient(180deg, rgb(4 10 19 / 13%), transparent 40%, transparent 72%, rgb(3 9 17 / 25%)); }
+.frame[data-appearance="night"] .poster { filter: brightness(.32) saturate(.65); }
+.frame[data-appearance="night"] .progress { background: rgb(255 255 255 / 25%); }
+@media (prefers-color-scheme: dark) { .frame:not([data-scene="ready"]) { color: #eef2f3; background: #0d1825; } }
+@media (max-width: 700px) {
+    .track { height: 650svh; }
+    .copy { width: 84%; }
+    .center { left: 8%; top: 43%; }
+    .copy h1, .copy h2 { font-size: clamp(49px, 13vw, 85px); letter-spacing: -.06em; }
+    .copy p { margin-top: 20px; font-size: 12px; line-height: 1.85; }
+    .side { top: 32%; }
+    .side p { max-width: 260px; }
+    .bottom { left: 15px; right: 15px; bottom: 15px; }
+    .progress { width: 72px; }
+}
+@media (max-height: 500px) and (min-width: 701px) { .center { top: 32%; } .copy h1, .copy h2 { font-size: 64px; } .copy p { margin-top: 15px; } }
+@media (prefers-reduced-motion: reduce) { .canvas { transition: none; } .copy { will-change: auto; } }

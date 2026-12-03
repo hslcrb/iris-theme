@@ -1,68 +1,15 @@
 "use client";
 
-import { MotionConfig } from "framer-motion";
-import Link from "next/link";
 import { useEffect } from "react";
-import IntoTheWorldHero from "./IntoTheWorldHero";
-import PortfolioEntry from "./PortfolioEntry";
-import GlassTilesDemo from "./GlassTilesDemo";
-import {
-    CredentialsOutline,
-    IntroductionOutline,
-    PortraitOutline,
-    PresentationOutline,
-    ProjectsOutline,
-    SkillsOutline,
-} from "./PortfolioOutline";
-import PortfolioOutlineArrival from "./PortfolioOutlineArrival";
-import { LanguageLinks } from "./locale-links";
+import SeasonsJourney from "./SeasonsJourney";
 import type { PortfolioLocale } from "./locale";
-import "@/components/twentyfirst/generated/styles.css";
-import styles from "./PortfolioExperience.module.css";
 
 export default function PortfolioExperience({ locale }: { locale: PortfolioLocale }) {
-    const l = (en: string, ko: string) => locale === "en" ? en : ko;
-
     useEffect(() => {
         const previous = document.documentElement.lang;
         document.documentElement.lang = locale;
         return () => { document.documentElement.lang = previous; };
     }, [locale]);
 
-    return (
-        <MotionConfig reducedMotion="user">
-            <div className={styles.portfolio} lang={locale}>
-                <a href="#about" className={styles["skip-link"]}>{l("Skip to introduction", "자기소개로 바로 가기")}</a>
-                <header className={styles["site-header"]}>
-                    <nav aria-label={l("Portfolio navigation", "포트폴리오 메뉴")}>
-                        <a href="#about">{l("Introduction", "소개")}</a>
-                        <a href="#projects">{l("Projects", "프로젝트")}</a>
-                        <a href="#presentation">{l("Employment-linked projects", "채용연계 프로젝트")}</a>
-                        <a href="#credentials">{l("Qualifications", "자격증")}</a>
-                        <a href="#skills">{l("Programs", "프로그램")}</a>
-                        <a href="#portrait">{l("Profile", "프로필")}</a>
-                        <Link href="/development/" prefetch={false}>{l("Journal", "개발기")}</Link>
-                    </nav>
-                    <div className={styles["language-switch"]} role="group" aria-label={l("Language", "언어")}><LanguageLinks locale={locale} /></div>
-                </header>
-
-                <PortfolioOutlineArrival />
-                <main>
-                    <div id="portfolio-before-glass">
-                        <IntoTheWorldHero locale={locale} />
-                        <PortfolioEntry locale={locale} />
-                        <IntroductionOutline locale={locale} />
-                        <div id="work">
-                            <ProjectsOutline locale={locale} />
-                        </div>
-                        <PresentationOutline locale={locale} />
-                        <CredentialsOutline locale={locale} />
-                        <SkillsOutline locale={locale} />
-                        <PortraitOutline locale={locale} />
-                    </div>
-                    <GlassTilesDemo locale={locale} />
-                </main>
-            </div>
-        </MotionConfig>
-    );
+    return <div className="seasons-portfolio" lang={locale}><SeasonsJourney locale={locale} /></div>;
 }
