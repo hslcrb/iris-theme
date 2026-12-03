@@ -38,9 +38,11 @@ The 1 December additions continue the record through the Third Portfolio replace
 <!-- journal:en -->
 - [Part XXVIII: one Markdown source, automatic journal compilation and publication](#markdown-journal-pipeline)
 - [Part XXIX: complete bilingual journal authoring in one source](#bilingual-journal-source)
+- [Part XXX: Into the World, a living magic-hour landscape](#into-the-world-magic-hour)
 <!-- journal:ko -->
 - [Part XXVIII: 단일 Markdown 원본과 개발기 자동 컴파일·공개](#markdown-journal-pipeline)
 - [Part XXIX: 하나의 원본에서 완전한 한·영 개발기 작성](#bilingual-journal-source)
+- [Part XXX: Into the World, 살아 있는 매직아워 풍경](#into-the-world-magic-hour)
 <!-- journal:end -->
 - [Recorded commit sequence](#recorded-commit-sequence)
 
@@ -3324,6 +3326,176 @@ The test changes compare the English source after marker removal with its render
 ### 2026년 12월 4일: 양쪽 언어 검증 및 증거 보존
 
 변경된 테스트는 표시를 제거한 영문 원본과 렌더링된 제목을 비교하고, 양쪽 컴파일 언어판에 번역되지 않은 원문 조각이 하나도 없도록 요구하며 제목·문단·이미지·목록·표가 포함된 한·영 테스트 사례를 추가한다. 이 사례는 언어 분리, 공통 앵커, 잘못된 표시 거부, 구조 차이, 변경된 증거 링크 및 누락된 번역을 검사한다. 기존 전문·이미지·기본 앵커·내보내기 테스트는 유지한다. 이는 외부 번역 API가 아니라 결정론적 빌드 계약이다. 소스 수준 편집과 테스트 정의만으로 새로운 기본 빌드나 배포 성공을 확정할 수는 없다. 실제 결과는 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 남긴다. 앞선 아키텍처 도식은 기존 컴파일러 설계의 역사적 증거이며 새로운 한·영 열람 페이지를 관찰한 자료가 아니다. 새로운 브라우저 스크린샷을 촬영하지 않았다.
+<!-- journal:end -->
+
+<a id="into-the-world-magic-hour"></a>
+
+<!-- journal:en -->
+## Part XXX: Into the World, a living magic-hour landscape
+
+### 4 December 2026: starting from the current edition and the new artistic brief
+
+The owner asked the Third Portfolio to become an interactive artwork: an emotional introduction appearing through typing, sentences rising from below to suggest scrolling, the exact copy “into the world,” and a painterly landscape that is genuinely three-dimensional. The requested setting combines a Japanese-animation-like meadow at magic hour with the Milky Way. The emotional references are the atmosphere associated with Sparkle in Your Name and Perplexity's Comet introduction. Blender is an explicit production requirement, and interaction is central to the brief rather than a decorative addition after a static page has been completed. These references establish mood and movement; they do not supply a licensed soundtrack, a copied film frame or a claim that the portfolio owner made those reference works.
+
+Work began from main at `c3efe7f7a76de9d94ba373611a4fb6e6a0ddb9d0` in the existing `hslcrb/iris-theme` repository. The current `PortfolioExperience.tsx` mounts the stationary, pointer-responsive `AiNativeHero`, followed by the recently added project entry, the portfolio outline and the tool glass wall. The current hero draws its dot field on a two-dimensional canvas; the new request therefore changes the medium and the first-scene composition, not merely the field's colors. The old Third Portfolio has already been separated under its own route and asset paths. This task targets the current edition while preserving that archive, the real project evidence, the connected presentations and the contribution records described in the preceding chapters.
+
+The implementation, reference research, bilingual journal and verification responsibilities were separated across actual agents in the shared workspace. The journal review checked the repository instructions, the complete chapter index, the original portal and appearance context, the stationary-dot replacement and later typing correction, and the latest edition and publication chapters. The much larger historical record remains unchanged; this task does not claim to have freshly repeated its previous research or browser tests. The environment exposed `/usr/bin/blender`, establishing that the requested native authoring application is available. An available executable is not yet evidence of a completed model, an export, a browser frame or a deployed scene. Those outcomes are recorded below only as they are observed.
+
+### 4 December 2026: researching a continuous world and readable motion
+
+The reference investigation distinguished the [current Comet product page](https://www.perplexity.ai/comet) from [Studio Freight's account of its Comet introduction](https://studiofreight.com/work/perplexity-comet) and the [launch experience linked by that studio](https://perplexity.studiofreight.dev/). The studio describes a journey from stars to Earth, orbital trajectories and variable typography responding to hover. The useful connection to this portfolio is a continuous change of viewpoint and scale, with a small amount of readable language in an expansive world. It is not a requirement to copy a browser product's feature cards or pricing structure. The [official Your Name work page](https://www.cwfilms.jp/products/article/kiminona.html) provided the production context, official images and music credits for the other named reference. The proposed original landscape translates the brief into cool meadow shadows, a warm horizon and a large evening sky.
+
+The requested 21st.dev connection returned the full Typewriter Text component and usage example from [educalvolpz](https://21st.dev/@educalvolpz/components/typewriter-text), demo `18768`, and the Word Rotate component from [dillionverma](https://21st.dev/@dillionverma/components/word-rotate), demo `1483`. The [SmoothUI documentation](https://smoothui.dev/docs/components/typewriter-text) and [upstream MIT license](https://github.com/educlopez/smoothui/blob/main/LICENSE) identify the first implementation; the [Magic UI documentation](https://magicui.design/docs/components/word-rotate) describes the second. These were actual source retrievals, not names inferred from preview images. Typewriter Text uses React state and timer cleanup, while Word Rotate uses the existing Framer Motion animation model. The latter's default travel direction is opposite to the requested upward movement, so direct unmodified insertion would not satisfy the brief.
+
+Research proposed typing at roughly 45 to 65 milliseconds per character, a readable hold after completion and an incoming line rising from below while its predecessor exits above. Those values were design suggestions at this point, not measured runtime behavior. The fixed “into the world” title should remain readable during the rotating introduction; it should not disappear every time another sentence enters. Native wheel and touch scrolling must continue to move through the portfolio, and reduced motion needs a complete static introduction. The scene should also stop unnecessary work while offscreen or while its tab is hidden. The subsequent implementation establishes the actual timing and lifecycle contract rather than silently treating this research proposal as a tested result.
+
+### 4 December 2026: authoring an actual landscape and correcting its first render
+
+The landscape work uses Blender 4.3.2 and a reproducible Python generator, `scripts/create-magic-hour-meadow.py`. It builds rolling terrain, a winding path, three distant mountain ridges, meadow blades, small wildflowers and a tree with a branching trunk and sculpted canopy. The browser asset is `public/third-portfolio/world/magic-hour-meadow.glb`; the editable scene is retained as `docs/artwork/into-the-world/magic-hour-meadow.blend`. A manifest records the generator, deterministic seed, coordinate system, camera, mesh inventory, asset size and digest. This makes the geometry an inspectable authored object rather than a flat background labelled as three-dimensional. The original geometry does not depend on a remotely hosted scene or an unknown model download.
+
+The first Blender render failed because this installed build lacks OpenImageDenoise support. The correction disabled denoising and rendered with forty-eight Cycles samples. That failure concerned the offline renderer, not the website's JavaScript. Inspecting the first resulting poster then revealed two composition problems: the world-normal direction made the sky too uniformly warm, and the low camera target put too much foreground into the image. The artist corrected the world direction with a negative vector scale, developed a procedural nebula band and raised the shared camera target. The camera contract now uses glTF's Y-up coordinates, position `[0, 2.5, 9]`, target `[0, 5, -15]` and a desktop vertical field of view of 41.1 degrees. This view leaves room for the sky and the central introduction.
+
+The first GLB was approximately 3.9 MB. Concentrating meadow blades in the useful camera region and reducing the terrain grid lowered the intermediate export to approximately 2.6 MB before a richer tree canopy was added. The asset was being revised for both composition and delivery size, so those intermediate sizes do not stand in for the final manifest. The poster comes from the Blender scene and is used as the initial paint and graphics fallback. It is a rendered still, not a screenshot of the live browser. The animated sky is separately implemented in the web renderer because a Blender world shader does not automatically become a portable glTF sky material.
+
+### 4 December 2026: giving the browser world its own rendering lifecycle
+
+`magic-hour-scene.ts` owns the Three.js renderer, the loaded GLB and the graphics resources; `magic-hour-shaders.ts` owns the original sky and firefly shader source. The scene uses an actual perspective camera and lit landscape meshes. A sky sphere supplies the dusk-to-night gradient, the setting sun, elongated cloud filaments, the diagonal Milky Way, deterministic stars and an occasional comet. Wind moves the grass tips, while seeded fireflies add a small foreground motion. Pointer position gently changes the camera, and ordinary document scroll changes its forward position. Neither effect takes ownership of the page's wheel or touch scrolling.
+
+Binary inspection of the exported GLB caught a concrete authoring-to-runtime mismatch. Blender's blade UVs were authored with root zero and tip one, but the glTF exporter inverted the V coordinate: the exported root is one and the tip is zero. Using the original assumed weight would therefore move the base most strongly. The runtime correction uses `(1-uv.y)^2`, keeping the roots anchored and the tips flexible. Meshes whose names begin with Grass but lack UVs, including the separate flower geometry, are excluded from this wind patch. The manifest records the same export contract so a later contributor does not accidentally reverse it again.
+
+The renderer caps device-pixel ratio at 1.6 on wider screens and 1.25 on compact screens. Its paint schedule targets ceilings of sixty and thirty frames per second respectively; these are configured limits, not measured frame rates. Compact screens draw thirty-six fireflies rather than seventy-two. The GLB request has a twenty-second cancellation timeout. Loading failure, shader failure and graphics-context interruption report a fallback state to the React wrapper. Context restoration may resume a successfully loaded scene. Disposal aborts pending loading, cancels animation, removes context listeners and releases geometry, material, texture and renderer resources. The wrapper separately suspends rendering and the introduction clock for pause, reduced motion, offscreen state and document visibility.
+
+### 4 December 2026: making the introduction type and rise without moving the document
+
+`IntoTheWorldHero.tsx` replaces only the hero import and placement in the current `PortfolioExperience.tsx`; the project entry and all later sections retain their existing order. Its scoped stylesheet gives the landscape the full first-screen stage, while a restrained translucent treatment lets the current header remain readable above it. The exact “into the world” wording is ordinary HTML in the main heading and stays visible independently of the introduction cycle. The “Explore my work” link targets the existing project-entry heading. The old edition, root portal and presentation routes are not repurposed for this scene.
+
+The introduction's behavior is defined in the pure `world-introduction.ts` model. Each of the three localized lines receives 6,200 milliseconds, with an 850-millisecond upward handoff. After a 350-millisecond local delay, typing advances every fifty-five milliseconds by Unicode grapheme, using `Intl.Segmenter` so combined characters are not split. The outgoing complete sentence moves above the clipped line window while the new line rises from below. This creates the requested scroll-like illusion inside the introduction without automatically changing the visitor's document position. The elapsed-time helper freezes when suspended and clamps accepted frame deltas to sixty-four milliseconds, preventing a long inactive interval from skipping the text sequence.
+
+The Korean introduction moves from a scene kept in the imagination, to an experience that can become part of another person's day, to the owner's name. The English copy follows the same three-part intent. Complete semantic copy remains in the document, while the visual typing layers are hidden from accessibility APIs to avoid announcing each partial word. Reduced motion selects the complete last introduction and a fixed camera. The native pause control changes both text and scene playback; changing the operating-system motion preference recreates the graphics owner with the new policy and discards stale asynchronous callbacks. Three.js is imported lazily from the client effect, and its versions are recorded in the dependency lockfile.
+
+The retrieved SmoothUI and Magic UI components informed the timer cleanup, reduced-motion handling and rising-word transition. The production introduction is a new deterministic model adapted to this portfolio's shared suspension and bilingual contract; it is not represented as an unmodified copy of either retrieved component. Five new focused tests in `scripts/test-world-introduction.mjs` passed for complete readable holds in both locales, upward transitions including wraparound, complex graphemes, stable reduced motion and suspension of the clock. Those model tests establish the text contract. They do not establish the appearance, GPU behavior or production deployment of the new scene.
+
+
+### 4 December 2026: completing the Blender export and reviewing interruption boundaries
+
+The first complete candidate from `blender -b --python scripts/create-magic-hour-meadow.py` produced the editable scene, portable mesh asset and a 1920-by-1080 WebP poster using Cycles with forty-eight samples and AgX color management. That candidate GLB measures 2,781,256 bytes, with SHA-256 `af9f9c9215bcb631a3d350b3ca6250e3e1ec7e6e4f3296388362e52297b2beab`. The compressed Blender file measures 1,397,421 bytes. The poster measures 104,736 bytes, with SHA-256 `6c39fa3622d913cacb011de8afc7d51e9f0784dc31c6fbf0763734bd34daef06`. The manifest records nineteen Blender meshes, 61,201 vertices and 31,653 polygons. Those are Blender scene counts; they are not a claim that glTF triangulation or runtime draw calls have the same counts.
+
+The actual candidate poster was opened and inspected. Its revised composition gives the upper sky a dark indigo nebula, places a pink horizon above layered distant mountains and retains the meadow, wildflowers, lone tree and winding path. This establishes the content of the fallback image, not the exact appearance of the browser's separately shaded sky. The completed model and poster contain no external texture request. Both are reproducible from the retained authoring script and original scene rather than dependent on an unavailable private image.
+
+Source review also checked interrupted initialization. The renderer now paints a still frame if the GLB finishes loading while the user has already paused, after a paused resize and after graphics-context restoration. Without that explicit still-paint path, a loaded scene could become visible before it had ever been drawn. The independent reviewer additionally identified a possible race when a motion-preference change disposes and recreates a renderer on the same canvas: forcing context loss during cleanup could arrive after the replacement had initialized. The forced-loss call was removed while explicit renderer and scene-resource disposal remained. This was a source-review hazard corrected before a demonstrated browser failure, and it is recorded as such.
+
+Scoped ESLint and the full TypeScript check passed after these corrections. The initial direct TypeScript attempt had exposed the need to generate the repository's existing 21st.dev runtime modules and one shader-callback parameter that lacked an explicit type. Running the normal preparation path generated those modules; adding the callback's actual Three.js type resolved the owned error. The check did not require weakening TypeScript or replacing the original component bundles. Fresh integrated export, browser observation and native release verification remain distinct checks below.
+
+
+### 4 December 2026: reopening the visual candidate and separating local checks from browser evidence
+
+A second visual review of the completed poster did not accept it as the finished artistic result. The meadow looked too sparse and faceted for the requested painterly atmosphere. The landscape therefore returned to refinement: denser growth, a narrower winding trail and a more detailed leaf canopy, with a larger permitted geometry budget. The 2,781,256-byte GLB and 104,736-byte poster above identify the earlier completed candidate only. A successful file export did not close the visual task, and the new asset measurements are recorded separately when that revision is complete.
+
+The connected Chrome browser successfully opened and captured the Comet reference. It could not reach the workspace preview: the local address returned connection refused and the alternate preview hostname was blocked by the client. These results limit the available inspection route; they are not a rendered-layout failure of the portfolio and do not establish that the scene is visually correct. The next visual check is planned against the existing production site after a source-bound native build. Any production screenshots must come from that actual scene, rather than from the Blender fallback or the older portfolio.
+
+The focused application suites passed sixty-three checks: twenty-two hero tests including the five new introduction cases, twenty-four portfolio tests and seventeen presentation tests. The new bilingual journal separately passed all fourteen journal tests, compiling 334 headings per language with zero missing Korean source fragments at that checkpoint. These outcomes preserve the distinction between the current model and regression checks and the later integrated export. They do not reuse the successful checks from earlier chapters as evidence for the new WebGL work.
+
+The full repository lint command exposed four existing anchor-rule errors in the unchanged root portal file `components/iris-experience.tsx`, around lines 292 and 616, where the earlier edition work had linked to the Korean Third Portfolio with ordinary anchors. It also retained the two existing diagonal-review warnings. This task does not silently modify the separate root portal to make that command green. A new warning in the owned hero about reading a mutable playback ref during effect cleanup was corrected by capturing the state object for that lifecycle. Scoped validation of the owned implementation and the repository-wide lint result are reported separately so a clean scoped run is not mistaken for a fully clean repository.
+
+
+### 4 December 2026: identifying the local production-build network boundary
+
+The full `npm run typecheck` and scoped ESLint checks of the new hero and scene passed. The local production build then failed while the existing shared `app/layout.tsx` requested Cormorant Garamond and Manrope through `next/font/google`: connections to the Google font host could not complete. Turbopack subsequently reported its unresolved internal font virtual module. The observed sequence ties this local build failure to font acquisition in the environment; it is not a passed export and does not establish a defect in the new landscape shader. The shared site fonts were not replaced or weakened merely to work around that inspection environment.
+
+A separate release preflight had confirmed that the existing native Cloudflare trigger is operational, tracks main and runs `npm ci && npm run build` before its established static deployment command. The currently active source at that check was the starting commit `c3efe7f7a76de9d94ba373611a4fb6e6a0ddb9d0`, not this new candidate. The native build can therefore provide an independent production-export result for the exact forthcoming source commit. Its result must be observed after publication; the prior successful deployment is not evidence that this new candidate builds. The [release record](deployment.md) and [verification record](verification.md) retain the concrete source and deployment identities independently of the rendered journal.
+
+
+### 4 December 2026: freezing the denser landscape for the first source-bound release
+
+The refined Blender candidate replaces the sparse meadow with 23,443 finer grass blades, accepted from 24,000 placement candidates after path clearance, and 10,500 leaf quads, while narrowing the trail and giving its boundary a less regular edge. The source scene now contains 201,274 vertices and 82,355 polygons; the exported asset has twenty-one drawable primitives. The increased density is a deliberate response to the actual poster review, not an unobserved performance optimization. The geometry remains original and editable in Blender. Its added detail increases the download compared with the first candidate, so the renderer retains the explicit pixel-ratio, paint-rate and compact-particle limits already described.
+
+The final GLB measures 6,451,748 bytes with SHA-256 `6ffd2914e2c8882ca6909b256846fe5b866f4b2f972a68b8144c2c781f52175b`. The 1920-by-1080 WebP poster measures 197,824 bytes with SHA-256 `2572a174df839dff3458a47f2e12ccf6da69dbcb09c700e64ab7510420fb78ee`. The editable compressed Blender file measures 5,451,054 bytes. These measurements supersede the earlier candidate for the forthcoming source release, while the earlier values remain in the record to explain the visual iteration. The generator's deterministic `KHR_mesh_quantization` pass stores normals as signed sixteen-bit values, colors as eight-bit RGBA and UVs as unsigned sixteen-bit values, while keeping positions as exact thirty-two-bit floating-point values. It needs no separate decoder download.
+
+The actual Three.js `GLTFLoader.parseAsync` successfully read the completed asset. This checks the runtime loader's ability to parse the exported geometry and quantization extension; it does not measure device rendering speed or establish a browser screenshot. The source, fallback, authored scene, manifest and current bilingual narrative were then held together for publication through the existing main-branch native pipeline. Browser inspection of the running scene and any resulting illustrated continuation remain pending at this freeze. The release receipts identify the exact commit, native build and active deployment once those results are observed.
+
+<!-- journal:ko -->
+## Part XXX: Into the World, 살아 있는 매직아워 풍경
+
+### 2026년 12월 4일: 현행 버전과 새로운 예술적 요구에서 출발
+
+소유자는 제3 포트폴리오를 인터랙티브 아트로 만들도록 요청했다. 감성적인 소개문이 타이핑되며 나타나고, 문장이 아래에서 위로 올라와 스크롤되는 듯한 착시를 만들며, 정확히 “into the world”라는 카피와 그림 같으면서도 실제로는 입체인 풍경을 담아야 한다. 배경은 일본 애니메이션을 연상시키는 매직아워의 초원과 은하수를 결합한다. 감성적 참고 대상은 너의 이름은의 Sparkle에서 느껴지는 분위기와 Perplexity의 Comet 소개 화면이다. Blender는 명시적인 제작 요구이며, 인터랙션은 정적인 화면을 완성한 뒤 덧붙이는 장식이 아니라 작업의 중심이다. 이러한 참고 대상은 분위기와 움직임의 방향을 정하며, 사용이 허가된 음원이나 복제할 영화 장면을 제공하거나 참고 작품을 포트폴리오 소유자의 작업으로 주장하는 근거가 되지는 않는다.
+
+작업은 기존 `hslcrb/iris-theme` 저장소의 main 커밋 `c3efe7f7a76de9d94ba373611a4fb6e6a0ddb9d0`에서 시작했다. 현행 `PortfolioExperience.tsx`는 포인터에 반응하는 정지 점 배경의 `AiNativeHero` 다음에 최근 추가한 프로젝트 진입부, 포트폴리오 개요 및 도구 유리벽을 배치한다. 기존 히어로는 2차원 캔버스에 점 배경을 그린다. 따라서 새로운 요청은 색상만 바꾸는 일이 아니라 표현 매체와 첫 장면의 구성을 바꾸는 작업이다. 구 제3 포트폴리오는 이미 독립된 경로와 자산 경로로 분리돼 있다. 이번 작업은 현행 버전을 대상으로 하며, 구 버전과 실제 프로젝트 증거, 연결된 발표 자료 및 앞선 장에서 설명한 기여 기록은 보존한다.
+
+구현, 레퍼런스 조사, 한·영 개발기 작성 및 검증 책임을 공유 작업 공간에서 실제로 실행한 에이전트들에게 나눴다. 개발기 검토에서는 저장소 지침, 전체 챕터 색인, 최초 포털과 외관의 맥락, 정지 점 배경으로의 교체와 후속 타이핑 수정, 최신 버전 분리 및 공개 구조에 관한 장을 확인했다. 방대한 이전 기록은 변경하지 않으며, 그때 수행한 조사나 브라우저 검증을 이번 작업에서 새로 반복했다고 주장하지 않는다. 실행 환경에서 `/usr/bin/blender`를 확인하여 요청한 원본 제작 애플리케이션을 사용할 수 있음을 확인했다. 실행 파일의 존재만으로 모델 완성, 내보내기, 브라우저 화면 또는 배포된 장면을 입증할 수는 없다. 그러한 결과는 실제로 관찰한 시점에만 아래에 기록한다.
+
+### 2026년 12월 4일: 연속된 세계와 읽을 수 있는 움직임 조사
+
+레퍼런스 조사에서는 [현재 Comet 제품 페이지](https://www.perplexity.ai/comet), [Studio Freight가 작성한 Comet 소개 제작기](https://studiofreight.com/work/perplexity-comet), 해당 제작사가 연결한 [출시 당시 경험](https://perplexity.studiofreight.dev/)을 구분했다. 제작기는 별에서 지구로 이어지는 여정, 궤도 형태의 경로 및 포인터를 올리면 반응하는 가변 타이포그래피를 설명한다. 이 포트폴리오에 가져올 수 있는 핵심은 넓은 세계 안에 읽을 수 있는 짧은 문장을 두고 시점과 크기를 연속적으로 바꾸는 방식이다. 브라우저 제품의 기능 카드나 가격 구성을 복제해야 한다는 뜻은 아니다. [너의 이름은 공식 작품 페이지](https://www.cwfilms.jp/products/article/kiminona.html)는 또 다른 참고 작품의 제작 맥락, 공식 이미지 및 음악 크레딧을 제공했다. 제안한 독창적인 풍경은 차가운 초원의 그림자, 따뜻한 지평선과 넓은 저녁 하늘로 이 요구를 옮긴다.
+
+요청한 21st.dev 연결에서 [educalvolpz](https://21st.dev/@educalvolpz/components/typewriter-text)의 Typewriter Text 컴포넌트와 사용 예제, demo `18768`, 그리고 [dillionverma](https://21st.dev/@dillionverma/components/word-rotate)의 Word Rotate 컴포넌트, demo `1483`의 전체 소스를 반환받았다. [SmoothUI 문서](https://smoothui.dev/docs/components/typewriter-text)와 [원본 MIT 라이선스](https://github.com/educlopez/smoothui/blob/main/LICENSE)는 첫 구현의 출처를 설명하고, [Magic UI 문서](https://magicui.design/docs/components/word-rotate)는 두 번째 구현을 설명한다. 이는 미리보기 이미지에서 이름을 추측한 것이 아니라 실제 소스를 가져온 결과다. Typewriter Text는 React 상태와 타이머 정리를 사용하고, Word Rotate는 기존 프로젝트에도 있는 Framer Motion 애니메이션 방식을 사용한다. 후자의 기본 이동 방향은 요청한 상향 움직임과 반대이므로 원본을 수정 없이 넣는 것만으로는 요구를 충족하지 못한다.
+
+조사에서는 문자당 약 45~65밀리초의 타이핑, 완성한 문장을 읽을 수 있는 유지 시간, 다음 문장이 아래에서 들어오고 이전 문장이 위로 나가는 교체를 제안했다. 이 값은 당시의 설계 제안이지 측정한 런타임 결과가 아니다. 고정된 “into the world” 제목은 순환하는 소개문 옆에서 계속 읽을 수 있어야 하며 다른 문장이 들어올 때마다 함께 사라져서는 안 된다. 휠과 터치는 기본 스크롤로 포트폴리오를 계속 이동할 수 있어야 하고, 모션 감소 환경에서는 완성된 정적 소개를 제공해야 한다. 장면이 화면 밖에 있거나 탭이 숨겨지면 불필요한 작업도 멈춰야 한다. 이후 구현에서 실제 시간 및 생명주기 규칙을 확정하며, 조사 단계의 제안을 검증된 결과로 간주하지 않는다.
+
+### 2026년 12월 4일: 실제 풍경을 제작하고 첫 렌더 결과 수정
+
+풍경 제작에는 Blender 4.3.2와 재현 가능한 Python 생성기 `scripts/create-magic-hour-meadow.py`를 사용한다. 이 생성기는 완만한 지형, 굽이치는 길, 세 겹의 먼 산 능선, 초원의 풀잎, 작은 야생화와 가지 및 조형된 수관을 가진 나무를 만든다. 브라우저 자산은 `public/third-portfolio/world/magic-hour-meadow.glb`이며, 편집 가능한 장면은 `docs/artwork/into-the-world/magic-hour-meadow.blend`로 보존한다. 매니페스트에는 생성기, 결정론적 시드, 좌표계, 카메라, 메시 목록, 자산 크기 및 다이제스트를 기록한다. 따라서 이 지형은 평면 배경에 3D라는 이름을 붙인 것이 아니라 직접 검사할 수 있는 제작 객체다. 원본 지오메트리는 외부에 호스팅한 장면이나 출처를 모르는 모델 다운로드에 의존하지 않는다.
+
+첫 Blender 렌더는 설치된 빌드에 OpenImageDenoise 지원이 없어 실패했다. 디노이징을 끄고 Cycles 샘플 수를 48로 설정하여 수정했다. 이는 오프라인 렌더러의 실패이며 웹사이트 JavaScript의 결함이 아니다. 이어 실제로 생성된 첫 포스터를 확인하자 두 가지 구도 문제가 드러났다. 월드 노멀 방향 때문에 하늘이 지나치게 균일한 따뜻한 색으로 보였고, 낮은 카메라 목표점 때문에 전경이 이미지에서 너무 많은 면적을 차지했다. 제작 담당은 음수 벡터 스케일로 월드 방향을 바로잡고, 절차적인 성운 띠를 발전시키며, 공유 카메라 목표점을 높였다. 현재 카메라 규칙은 glTF의 Y-up 좌표계에서 위치 `[0, 2.5, 9]`, 목표점 `[0, 5, -15]`, 데스크톱 수직 시야각 41.1도를 사용한다. 이 시점은 하늘과 중앙 소개문이 자리할 공간을 남긴다.
+
+첫 GLB는 약 3.9 MB였다. 풀잎을 카메라에서 유용하게 보이는 영역에 집중하고 지형 격자를 줄여 중간 내보내기 결과를 약 2.6 MB로 낮춘 뒤, 더 풍부한 나무 수관을 추가했다. 구도와 전송 크기를 함께 조정하는 중이었으므로 이 중간 수치를 최종 매니페스트 대신 사용할 수는 없다. 포스터는 Blender 장면을 렌더링한 결과로 첫 화면과 그래픽 대체 화면에 사용한다. 실시간 브라우저의 스크린샷이 아니라 렌더링한 정지 이미지다. Blender의 월드 셰이더가 이식 가능한 glTF 하늘 재질로 자동 변환되지는 않으므로 움직이는 하늘은 웹 렌더러에서 별도로 구현한다.
+
+### 2026년 12월 4일: 브라우저 세계의 렌더링 생명주기 분리
+
+`magic-hour-scene.ts`는 Three.js 렌더러, 로드한 GLB 및 그래픽 자원을 관리하고, `magic-hour-shaders.ts`는 직접 작성한 하늘과 반딧불 셰이더 소스를 관리한다. 장면은 실제 원근 카메라와 조명을 받는 풍경 메시를 사용한다. 하늘 구체는 황혼에서 밤으로 이어지는 그라데이션, 지는 태양, 길게 늘어난 구름 결, 대각선 은하수, 결정론적인 별과 간헐적인 혜성을 표현한다. 바람은 풀잎 끝을 움직이고, 시드가 있는 반딧불은 전경에 작은 움직임을 더한다. 포인터 위치는 카메라를 부드럽게 바꾸며 일반 문서 스크롤은 카메라의 전진 위치를 바꾼다. 두 효과 모두 페이지의 휠이나 터치 스크롤을 가로채지 않는다.
+
+내보낸 GLB의 바이너리 검사에서 제작 단계와 런타임 사이의 실제 불일치를 발견했다. Blender의 풀잎 UV는 뿌리를 0, 끝을 1로 작성했지만 glTF 내보내기는 V 좌표를 반전시켜 결과에서 뿌리는 1, 끝은 0이 됐다. 처음 가정한 가중치를 그대로 사용하면 밑동이 가장 크게 움직이게 된다. 런타임을 `(1-uv.y)^2`로 수정하여 뿌리는 고정하고 끝만 유연하게 움직이도록 했다. 이름이 Grass로 시작하더라도 UV가 없는 메시, 별도로 만든 꽃 지오메트리 등을 이 바람 패치에서 제외한다. 이후 기여자가 실수로 다시 뒤집지 않도록 매니페스트에도 같은 내보내기 규칙을 기록한다.
+
+렌더러는 넓은 화면에서 기기 픽셀 비율을 1.6, 작은 화면에서 1.25로 제한한다. 그리기 일정은 각각 초당 60프레임과 30프레임을 상한으로 설정한다. 이는 설정된 한도이며 측정한 프레임률이 아니다. 작은 화면에서는 반딧불 72개 대신 36개를 그린다. GLB 요청은 20초 뒤 취소되는 제한 시간을 가진다. 로드 실패, 셰이더 실패 및 그래픽 컨텍스트 중단은 React 래퍼에 대체 화면 상태를 알린다. 컨텍스트가 복구되면 성공적으로 로드했던 장면을 재개할 수 있다. 해제 시에는 대기 중인 요청을 중단하고 애니메이션을 취소하며 컨텍스트 리스너와 지오메트리·재질·텍스처·렌더러 자원을 정리한다. 래퍼는 일시정지, 모션 감소, 화면 밖 상태 및 문서 가시성에 따라 렌더링과 소개문의 시계를 함께 멈춘다.
+
+### 2026년 12월 4일: 문서를 이동시키지 않고 소개문을 타이핑하며 위로 흐르게 구성
+
+`IntoTheWorldHero.tsx`는 현행 `PortfolioExperience.tsx`에서 히어로의 가져오기와 배치만 교체한다. 프로젝트 진입부와 이후 모든 구역은 기존 순서를 유지한다. 범위를 한정한 스타일시트가 첫 화면 전체를 풍경에 배정하고, 절제된 반투명 처리가 현재 헤더를 그 위에서도 읽을 수 있게 한다. 정확한 “into the world” 문구는 기본 HTML 주제목이며 소개문 순환과 독립적으로 계속 표시된다. “Explore my work” 링크는 기존 프로젝트 진입부의 제목을 대상으로 한다. 구 버전, 루트 포털 및 발표 경로를 이 장면용으로 전환하지 않는다.
+
+소개문의 동작은 순수 모델인 `world-introduction.ts`에 정의한다. 현지화한 세 문장은 각각 6,200밀리초를 가지며 850밀리초 동안 위쪽으로 교대한다. 각 구간의 350밀리초 대기 이후 55밀리초마다 유니코드 문자소 단위로 타이핑하며, 결합 문자가 분리되지 않도록 `Intl.Segmenter`를 사용한다. 나가는 완성 문장은 잘린 문장 창 위로 이동하고 새로운 문장은 아래에서 올라온다. 따라서 방문자의 실제 문서 위치를 자동으로 바꾸지 않고 소개문 내부에서 요청한 스크롤 착시를 만든다. 경과 시간 헬퍼는 중단 상태에서 멈추며 허용하는 프레임 간격을 64밀리초로 제한하여 긴 비활성 시간 뒤에 문장 순서가 건너뛰지 않게 한다.
+
+한국어 소개는 마음속에 머물던 장면에서 다른 사람의 일상 일부가 될 경험으로, 다시 소유자의 이름으로 이어진다. 영어 문구도 같은 세 단계의 의도를 따른다. 완전한 의미 전달용 문장은 문서에 남기고, 시각적인 타이핑 레이어는 접근성 API에서 숨겨 부분 단어가 매번 낭독되지 않도록 한다. 모션 감소 환경에서는 마지막 소개문 전체와 고정 카메라를 선택한다. 기본 일시정지 컨트롤은 문장과 장면의 재생을 함께 바꾼다. 운영체제의 모션 선호가 바뀌면 새 정책으로 그래픽 관리 객체를 다시 만들고 이전 비동기 콜백은 버린다. Three.js는 클라이언트 이펙트에서 지연 로드하며 버전은 의존성 잠금 파일에 기록한다.
+
+가져온 SmoothUI와 Magic UI 컴포넌트는 타이머 정리, 모션 감소 처리 및 위로 이동하는 단어 전환에 참고했다. 실제 소개문은 이 포트폴리오의 공통 중단 및 한·영 규칙에 맞춘 새로운 결정론적 모델이며, 가져온 두 컴포넌트 중 어느 하나를 수정 없이 복사한 결과로 설명하지 않는다. `scripts/test-world-introduction.mjs`에 추가한 집중 테스트 5개는 양쪽 언어의 완성 문장 유지, 마지막에서 처음으로 돌아오는 경우를 포함한 상향 전환, 복합 문자소, 안정된 모션 감소 및 시계 중단을 검증하여 통과했다. 이 모델 테스트는 문장의 동작 규칙을 입증한다. 새 장면의 외관, GPU 동작 또는 프로덕션 배포를 입증하는 것은 아니다.
+
+
+### 2026년 12월 4일: Blender 내보내기를 완료하고 중단 경계 검토
+
+`blender -b --python scripts/create-magic-hour-meadow.py`의 첫 완성 후보 실행은 Cycles 48샘플과 AgX 색 관리를 사용하여 편집 가능한 장면, 이식 가능한 메시 자산 및 1920×1080 WebP 포스터를 생성했다. 해당 후보의 GLB 크기는 2,781,256바이트이며 SHA-256은 `af9f9c9215bcb631a3d350b3ca6250e3e1ec7e6e4f3296388362e52297b2beab`이다. 압축한 Blender 파일은 1,397,421바이트다. 포스터는 104,736바이트이며 SHA-256은 `6c39fa3622d913cacb011de8afc7d51e9f0784dc31c6fbf0763734bd34daef06`이다. 매니페스트는 Blender 메시 19개, 정점 61,201개 및 폴리곤 31,653개를 기록한다. 이는 Blender 장면의 수치이며 glTF 삼각 분할이나 런타임 드로 콜 수가 동일하다는 뜻은 아니다.
+
+실제 후보 포스터를 열어 확인했다. 수정한 구도는 상단 하늘에 짙은 남색 성운을 두고 여러 겹의 먼 산 위로 분홍색 지평선을 배치하며, 초원과 야생화, 홀로 선 나무 및 굽이치는 길을 유지한다. 이는 대체 이미지의 내용을 확인한 것이며 별도로 셰이딩하는 브라우저 하늘의 정확한 외관을 입증하지는 않는다. 완성한 모델과 포스터에는 외부 텍스처 요청이 없다. 둘 다 사용할 수 없는 비공개 이미지에 의존하지 않고 보존한 제작 스크립트와 원본 장면에서 재현할 수 있다.
+
+소스 리뷰에서는 초기화가 중단되는 경우도 확인했다. 이제 사용자가 이미 멈춤을 누른 상태에서 GLB 로드가 끝날 때, 정지한 장면의 크기가 바뀔 때 및 그래픽 컨텍스트가 복구될 때 렌더러가 정지 프레임을 그린다. 이 명시적인 정지 그리기 경로가 없으면 로드한 장면을 한 번도 그리지 않은 상태로 노출할 수 있었다. 독립 리뷰어는 모션 선호 변경으로 같은 캔버스의 렌더러를 정리하고 다시 만들 때 발생할 수 있는 경쟁 조건도 발견했다. 정리 단계에서 강제로 발생시킨 컨텍스트 손실 이벤트가 새 렌더러 초기화 뒤에 도착할 수 있다는 점이다. 렌더러와 장면 자원의 명시적 정리는 유지하면서 강제 손실 호출을 제거했다. 이는 브라우저에서 실제 실패를 재현한 뒤의 수정이 아니라 소스 리뷰에서 미리 발견하여 수정한 위험이며, 그 구분을 유지한다.
+
+수정 이후 범위를 한정한 ESLint와 전체 TypeScript 검사가 통과했다. 최초의 직접 TypeScript 실행에서는 저장소의 기존 21st.dev 런타임 모듈을 생성해야 한다는 조건과 셰이더 콜백 매개변수 하나의 명시적 타입 누락이 드러났다. 정상적인 준비 경로를 실행하여 해당 모듈을 생성하고 실제 Three.js 콜백 타입을 추가하여 이번 작업 소유의 오류를 해결했다. TypeScript 검사를 약화하거나 원본 컴포넌트 묶음을 교체할 필요는 없었다. 새 통합 내보내기, 브라우저 관찰 및 기본 배포 검증은 아래에서 각각 별도의 검사로 다룬다.
+
+
+### 2026년 12월 4일: 시각 후보를 다시 다듬고 로컬 검사와 브라우저 증거 구분
+
+완성한 포스터를 두 번째로 시각 검토했을 때 이를 최종 예술적 결과로 받아들이지 않았다. 요청한 회화적 분위기에 비해 초원이 지나치게 성기고 면이 도드라져 보였다. 따라서 식생 밀도를 높이고 굽이치는 길을 좁히며 잎 수관을 더 세밀하게 만드는 보완으로 돌아갔고, 허용할 지오메트리 용량도 늘렸다. 앞서 적은 2,781,256바이트 GLB와 104,736바이트 포스터는 이전의 완성 후보만을 가리킨다. 파일 내보내기의 성공이 시각 작업의 완료를 의미하지 않으며, 수정한 자산의 수치는 해당 버전이 완성된 뒤 별도로 기록한다.
+
+연결된 Chrome 브라우저에서는 Comet 레퍼런스를 정상적으로 열어 캡처했다. 그러나 작업 공간의 미리보기에는 접근하지 못했다. 로컬 주소는 연결 거부를 반환했고 대체 미리보기 호스트 이름은 클라이언트에서 차단됐다. 이는 사용할 수 있는 관찰 경로의 제약이며, 포트폴리오를 렌더링한 결과에서 발견한 배치 결함이 아니다. 장면의 시각적 정확성을 입증하지도 않는다. 다음 시각 검사는 소스가 특정된 기본 빌드가 끝난 뒤 기존 프로덕션 사이트에서 진행할 예정이다. 프로덕션 스크린샷은 Blender 대체 이미지나 구 포트폴리오가 아니라 실제 해당 장면에서 얻어야 한다.
+
+집중 애플리케이션 테스트 묶음은 총 63개 검사를 통과했다. 새 소개문 사례 5개를 포함한 히어로 테스트 22개, 포트폴리오 테스트 24개 및 발표 테스트 17개다. 새 한·영 개발기는 별도로 개발기 테스트 14개를 모두 통과했고, 그 체크포인트에서 언어마다 제목 334개와 누락된 한국어 원문 조각 0개를 컴파일했다. 이 결과는 현재 모델 및 회귀 검사와 이후의 통합 내보내기를 구분한다. 앞선 장에서 통과한 검사를 새로운 WebGL 작업의 증거로 재사용하지 않는다.
+
+전체 저장소 lint 명령은 변경하지 않은 루트 포털 파일 `components/iris-experience.tsx`의 약 292행 및 616행에서 기존 앵커 규칙 오류 4개를 드러냈다. 앞선 버전 분리 작업이 일반 앵커로 한국어 제3 포트폴리오에 연결한 부분이다. 기존 대각선 리뷰 컴포넌트의 경고 2개도 남아 있었다. 이 명령의 결과를 통과로 만들기 위해 별도 루트 포털을 이번 작업에서 몰래 수정하지 않는다. 이번 히어로에서 이펙트 정리 중 변경 가능한 playback ref를 읽는다는 새 경고는 해당 생명주기에 사용할 상태 객체를 먼저 잡아 두도록 수정했다. 이번 구현을 대상으로 한 검증과 저장소 전체 lint 결과를 별도로 보고하여, 범위를 한정한 통과를 저장소 전체의 무오류 결과로 오해하지 않게 한다.
+
+
+### 2026년 12월 4일: 로컬 프로덕션 빌드의 네트워크 경계 확인
+
+전체 `npm run typecheck`와 새 히어로 및 장면을 대상으로 한 ESLint 검사는 통과했다. 이후 로컬 프로덕션 빌드는 기존 공통 `app/layout.tsx`가 `next/font/google`을 통해 Cormorant Garamond와 Manrope를 요청하는 과정에서 실패했다. Google 폰트 호스트와의 연결이 완료되지 못했고, Turbopack은 이어서 내부 폰트 가상 모듈을 찾을 수 없다고 보고했다. 관찰한 순서는 이번 로컬 빌드 실패가 해당 환경의 폰트 획득과 관련됨을 보여 준다. 이는 통과한 내보내기가 아니며 새 풍경 셰이더의 결함을 입증하지도 않는다. 관찰 환경을 우회하기 위해 사이트의 공통 폰트를 교체하거나 설정을 약화하지 않았다.
+
+별도의 배포 사전 점검에서는 기존 Cloudflare 기본 트리거가 정상적으로 동작하며 main을 추적하고, 기존 정적 배포 명령 전에 `npm ci && npm run build`를 실행함을 확인했다. 당시 실제로 활성화된 소스는 이번 새 후보가 아니라 시작 커밋 `c3efe7f7a76de9d94ba373611a4fb6e6a0ddb9d0`였다. 따라서 기본 빌드는 곧 공개할 정확한 소스 커밋의 프로덕션 내보내기에 대해 별도의 결과를 제공할 수 있다. 공개한 뒤 실제 결과를 확인해야 하며, 앞선 성공적인 배포는 새 후보가 빌드된다는 증거가 아니다. [배포 기록](deployment.md)과 [검증 기록](verification.md)은 렌더링하는 개발기와 독립적으로 구체적인 소스 및 배포 식별자를 보존한다.
+
+
+### 2026년 12월 4일: 밀도를 높인 풍경을 첫 소스 연계 배포용으로 고정
+
+보완한 Blender 후보는 성긴 초원을 길 영역을 비운 뒤 배치 후보 24,000개 중 남은 더 가는 풀잎 23,443개와 잎 사각형 10,500개로 교체하고, 길을 좁히며 경계를 덜 규칙적인 형태로 다듬었다. 원본 장면에는 정점 201,274개와 폴리곤 82,355개가 있으며, 내보낸 자산에는 그릴 수 있는 프리미티브 21개가 있다. 밀도를 높인 것은 실제 포스터 리뷰에 대한 의도적인 대응이며 관찰하지 않은 성능 최적화가 아니다. 지오메트리는 독창적인 형태와 Blender에서의 편집 가능성을 유지한다. 첫 후보보다 디테일이 늘어 다운로드 크기도 커지므로 렌더러는 앞서 설명한 명시적인 픽셀 비율, 그리기 빈도 및 작은 화면의 입자 수 제한을 유지한다.
+
+최종 GLB는 6,451,748바이트이며 SHA-256은 `6ffd2914e2c8882ca6909b256846fe5b866f4b2f972a68b8144c2c781f52175b`이다. 1920×1080 WebP 포스터는 197,824바이트이며 SHA-256은 `2572a174df839dff3458a47f2e12ccf6da69dbcb09c700e64ab7510420fb78ee`이다. 편집 가능한 압축 Blender 파일은 5,451,054바이트다. 곧 공개할 소스에는 이 측정치를 적용하며, 이전 수치는 시각적인 반복 수정 과정을 설명하기 위해 기록에 남긴다. 생성기의 결정론적 `KHR_mesh_quantization` 단계는 노멀을 부호 있는 16비트 값으로, 색상을 8비트 RGBA로, UV를 부호 없는 16비트 값으로 저장하며 위치는 정확한 32비트 부동소수점 값으로 유지한다. 별도의 디코더 다운로드는 필요하지 않다.
+
+실제 Three.js `GLTFLoader.parseAsync`가 완성한 자산을 정상적으로 읽었다. 이는 런타임 로더가 내보낸 지오메트리와 양자화 확장을 해석할 수 있는지 확인한 결과이며, 기기 렌더링 속도나 브라우저 스크린샷을 입증하지는 않는다. 이후 소스, 대체 이미지, 제작 장면, 매니페스트와 현재 한·영 서술을 묶어 기존 main 브랜치 기본 파이프라인을 통한 공개용으로 고정했다. 이 고정 시점에는 실행 중인 장면의 브라우저 관찰과 그에 따른 그림을 포함한 후속 기록이 아직 남아 있다. 실제 결과를 관찰한 뒤 배포 기록에서 정확한 커밋, 기본 빌드 및 활성 배포를 식별한다.
+
 <!-- journal:end -->
 
 ## Recorded commit sequence

@@ -115,9 +115,11 @@
     align-items: center;
     gap: 24px;
     min-height: 74px;
+    margin-bottom: -74px;
     padding: 12px 48px;
-    border-bottom: 1px solid #1b1b1f;
-    background: #000;
+    border-bottom: 1px solid rgb(228 233 246 / 12%);
+    background: rgb(9 14 28 / 70%);
+    backdrop-filter: blur(16px);
 }
 
 /* Keep the supplied full-height card stage unobscured on short landscape screens. */
@@ -1504,6 +1506,7 @@
         grid-template-columns: 1fr auto;
         gap: 4px 20px;
         min-height: 66px;
+        margin-bottom: -66px;
         padding: 12px 20px;
     }
 

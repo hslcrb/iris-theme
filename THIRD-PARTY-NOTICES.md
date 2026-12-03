@@ -20,6 +20,10 @@ The third portfolio adapts the owner's supplied Contribution Skyline by `kedhare
 
 ## Other dependencies
 
+The current Third Portfolio's Into the World scene uses Three.js 0.187.0 under the MIT license. Its original notice is retained in the installed package. Source: https://github.com/mrdoob/three.js.
+
+The type-and-rise interaction was researched using SmoothUI Typewriter Text by Eduardo Calvo (21st.dev demo 18768, MIT, Copyright (c) 2024 Eduardo Calvo; https://github.com/educlopez/smoothui/blob/main/LICENSE) and Magic UI Word Rotate (21st.dev demo 1483, MIT; https://magicui.design/docs/components/word-rotate). The portfolio's grapheme-aware timeline, shared pause clock and HTML integration are independently implemented; these retrieved examples are reference material, not new entries in the preserved thirteen original demos. The Blender geometry, procedural sky shaders and landscape render are original work for this portfolio, with reproducible source in `scripts/create-magic-hour-meadow.py` and `docs/artwork/into-the-world/`. Film and Comet references inform mood and composition only; no soundtrack or third-party still is distributed.
+
 The development journal is rendered at build time with Marked 18.3.0, under the MIT license. Marked's copyright and license remain in its installed `LICENSE` file. Source: https://github.com/markedjs/marked. Its parser is not included in browser JavaScript.
 
 Next.js, React, GSAP, Lucide, and their dependencies retain their respective licenses. Their package notices remain with the installed source. The GPL declaration for this application's code does not replace a dependency's original attribution or terms.

@@ -3,7 +3,7 @@
 import { MotionConfig } from "framer-motion";
 import Link from "next/link";
 import { useEffect } from "react";
-import AiNativeHero from "./AiNativeHero";
+import IntoTheWorldHero from "./IntoTheWorldHero";
 import PortfolioEntry from "./PortfolioEntry";
 import GlassTilesDemo from "./GlassTilesDemo";
 import {
@@ -49,7 +49,7 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
                 <PortfolioOutlineArrival />
                 <main>
                     <div id="portfolio-before-glass">
-                        <AiNativeHero locale={locale} />
+                        <IntoTheWorldHero locale={locale} />
                         <PortfolioEntry locale={locale} />
                         <IntroductionOutline locale={locale} />
                         <div id="work">
