@@ -43,7 +43,13 @@
 
 ### Task 4: Review and delivery
 
-- [ ] Independently review scene and UI lifecycle, test narrow and desktop rendering.
-- [ ] Complete detailed bilingual journal with observed evidence.
-- [ ] Run focused regressions, lint, typecheck and production export.
-- [ ] Publish using GitHub REST, verify exact native deployment, and add receipts.
+- [x] Independently review scene and UI lifecycle, test narrow and desktop rendering.
+- [x] Complete detailed bilingual journal with observed evidence.
+- [x] Run focused regressions, lint, typecheck and production export.
+- [x] Publish using GitHub REST, verify exact native deployment, and add receipts.
+
+## Verified delivery
+
+Source commit `635fa5a11f6e06c70127c6181a6857513c436bc7` passed native build `d054b4e9-c423-476c-a32d-3e3e348bef1e` and activated Worker version `7952b577-80a0-4491-ba19-7189fc2fffa0` at 100 percent. Desktop and compact Korean and English browser checks confirmed a ready GLB scene, working typing/rise, pause/resume, native section navigation and no horizontal overflow or console errors. Original browser captures accompany the canonical journal.
+
+All 77 focused application and journal checks passed. Scoped lint and TypeScript passed. Full-repository lint retains existing unrelated link errors; the local Google font fetch was unavailable, while the actual native production build succeeded. Reduced-motion text behavior has deterministic tests; graphics fallback and lifecycle were reviewed in source. Production device settings and WebGL failures were not forcibly changed or injected. See the canonical journal and deployment receipts for details and exact test limits.

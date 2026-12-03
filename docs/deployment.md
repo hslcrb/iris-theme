@@ -1,5 +1,27 @@
 # Deployment
 
+## Into the World: native deployment of the Blender landscape - 4 December 2026
+
+**Content checkpoint: the interactive hero source is published on main and its exact native Cloudflare build is active at 100% traffic.** This receipt records candidate source [635fa5a](https://github.com/hslcrb/iris-theme/commit/635fa5a11f6e06c70127c6181a6857513c436bc7), tree `08aa5824c2a392ccb320123f873690fd989ef692`. It does not assume later visual-evidence or receipt commits have the same release identity. The full bilingual implementation account is [Part XXX](portfolio-development-log.md#into-the-world-magic-hour).
+
+| Release identity | Observed value |
+| --- | --- |
+| Repository and branch | `hslcrb/iris-theme` / `main` |
+| Source commit | `635fa5a11f6e06c70127c6181a6857513c436bc7` |
+| Source tree | `08aa5824c2a392ccb320123f873690fd989ef692` |
+| Native build | `d054b4e9-c423-476c-a32d-3e3e348bef1e` |
+| Trigger event | `push_event`, branch `main`, exact source above |
+| Build created | `2026-12-03T16:01:37.347Z` |
+| Build completed | `2026-12-03T16:03:58.963Z`, outcome `success` (4 December 01:03:58 KST) |
+| Logged and independently active Worker version | `7952b577-80a0-4491-ba19-7189fc2fffa0` |
+| Active deployment | `f631c94b-7180-4b39-8f3e-31bcc50d758c` |
+| Deployment created | `2026-12-03T16:03:51.490366Z` |
+| Observed traffic | 100% on the exact logged version |
+
+Fresh preflight reads confirmed automatic builds enabled for the existing Worker, previews disabled, repository `hslcrb/iris-theme`, branch `main`, path inclusion `*` and no exclusions. Trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc` retains build command `npm ci && npm run build`, deployment command `npx --yes cf@1.0.0-rc.6 deploy ./out`, and the dedicated token named `iris-theme main deployment`. No configuration was changed, no GitHub Actions were invoked, and no manual asset deployment was substituted.
+
+The native build prepared 100 existing journal image assets, compiled canonical Markdown SHA-256 `3f9f5b777f29dcb0c3f24ca08dda4a93a5d29006ad93c609655ba2f517dbd82e`, and emitted 337 headings in each language with zero source-language fragments in Korean. All 14 journal tests, optimized compilation, TypeScript, 35 static pages, and the three complete-article export checks passed. Deployment uploaded 137 changed assets and reused 493; its log includes the new Blender GLB and identifies the exact Worker version independently observed above. Source/export validation and native activation are established here. Subsequent production browser checks observed the actual GLB scene ready, animated Korean and English copy, working pause and resume, native exploration navigation, and a compact layout without horizontal overflow. No source correction was needed after that review. [Verification](verification.md) records the measured browser observations separately from the native build and identifies untested physical-device and failure-injection conditions.
+
 ## Complete bilingual journal publication - 4 December 2026
 
 **Status: successfully deployed with zero untranslated source fragments in the Korean edition.** Source [1a04e73](https://github.com/hslcrb/iris-theme/commit/1a04e73afd404bf078deaf7af6d19e5aa2490e9e), tree `23de29fdc5e6d738ea0df4e2a02ed912bb92ca45`, triggered native build `b6b37e37-5147-4cd6-af9d-934db82c0405`. The build completed successfully at `2026-12-03T15:24:53.412Z` (4 December 00:24:53 KST). Its logged Worker version `864f8142-cec5-4a08-93e1-c2b9bee0cc16` matches the separately retrieved deployment `cd50e68b-52a0-46dc-81e4-987355be8f11` at 100% traffic. The CLI reported 139 changed assets uploaded and 488 already present, with both the custom domain and workers.dev trigger deployed.

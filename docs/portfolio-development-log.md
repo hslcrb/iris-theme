@@ -3413,6 +3413,36 @@ The final GLB measures 6,451,748 bytes with SHA-256 `6ffd2914e2c8882ca6909b25684
 
 The actual Three.js `GLTFLoader.parseAsync` successfully read the completed asset. This checks the runtime loader's ability to parse the exported geometry and quantization extension; it does not measure device rendering speed or establish a browser screenshot. The source, fallback, authored scene, manifest and current bilingual narrative were then held together for publication through the existing main-branch native pipeline. Browser inspection of the running scene and any resulting illustrated continuation remain pending at this freeze. The release receipts identify the exact commit, native build and active deployment once those results are observed.
 
+### 4 December 2026: observing the exact candidate build and active deployment
+
+The frozen implementation was published as [commit 635fa5a](https://github.com/hslcrb/iris-theme/commit/635fa5a11f6e06c70127c6181a6857513c436bc7). Cloudflare's native build `d054b4e9-c423-476c-a32d-3e3e348bef1e` succeeded at `2026-12-03T16:03:58.963Z`, or 4 December at 01:03:58 in Asia/Seoul. That build completed TypeScript validation, the thirty-five-page export, all fourteen journal tests and the three journal export checks. The candidate journal contained 337 headings per language. Worker version `7952b577-80a0-4491-ba19-7189fc2fffa0` became active through deployment `f631c94b-7180-4b39-8f3e-31bcc50d758c` with one hundred percent of traffic. This closes the previously pending production-export check for this precise source; it does not rewrite the earlier local font-download failure as a local success.
+
+A final independent asset inspection parsed twenty-one render meshes and 141,267 triangles with the actual Three.js loader. The grass positions remain Float32 data in the exported Y-up coordinates. Its normalized Uint16 UV values span zero to one: 46,886 root vertices have V equal to one and 23,443 tip vertices have V equal to zero, confirming the 23,443 blades and the wind shader's anchored-root contract. The reviewer reported no findings in that final review. These are loader and geometry observations; the following browser session supplies the separate evidence that the published canvas actually drew.
+
+### 4 December 2026: checking the live desktop scene and its pause boundary
+
+The connected Chrome browser opened the production Korean portfolio at a measured 1532-by-700 viewport. The hero reached its `ready` state, and the observed browser log contained no errors or warnings. The rendered scene showed the violet sky, warm horizon, meadow and solitary tree behind the fixed “into the world” heading. The introduction advanced to its second sentence while the title stayed readable. This was the running WebGL hero, rather than the Blender poster used to establish the earlier art direction.
+
+The pause control was activated and reported its pressed state as true. Reading the introduction again six seconds later showed the same line and transform, establishing that the visible text clock had stopped. After resuming, the inspection observed a changing upward translation, including a sampled Y value of 52.2919, and the second copy. The “Explore my work” link then used native document navigation to the existing project entry, whose top was observed one hundred pixels below the viewport's upper edge. These observations distinguish the automatic movement within the clipped introduction from ordinary visitor-controlled page navigation.
+
+![Live Korean desktop hero with the second introduction sentence above the meadow](images/development/2026-12-04-into-the-world-desktop.jpg)
+
+The desktop screenshot is an actual 1532-by-685 JPEG, measuring 77,602 bytes. It captures the live Korean hero during its second sentence, with the fixed heading, compact navigation and landscape in the same frame. The image dimensions describe the saved browser capture and are intentionally recorded separately from the measured browser viewport. A single screenshot establishes this composition and text state, while the timed pause and resume observations above establish the interaction.
+
+### 4 December 2026: checking compact layouts, language navigation and the final evidence boundary
+
+Responsive browser inspection requested a 390-by-844 viewport and measured a document width of 386.4 pixels without horizontal overflow. The Korean compact view retained the full heading and second introduction sentence over the active landscape. Following its English language link preserved the existing URL fragment and rebuilt the GLB scene to `ready`; the English introduction was visibly partway through normal typing. Returning to Korean also reached `ready`. The first English-link inspection encountered a browser transport timeout, after which a fresh DOM read recovered the page. This was an automation-transport interruption, not an observed application console error.
+
+![Live compact Korean hero with the second introduction sentence and the landscape](images/development/2026-12-04-into-the-world-mobile-ko.jpg)
+
+The Korean compact screenshot is a 386-by-834 JPEG measuring 27,141 bytes. It records the second sentence, the two-line title and the lower exploration and playback controls in the compact composition. This is responsive browser evidence; no claim of a physical-phone test is made.
+
+![Live compact English hero during normal partial typing after language navigation](images/development/2026-12-04-into-the-world-mobile-en.jpg)
+
+The English compact screenshot is a 386-by-834 JPEG measuring 27,084 bytes. Its partial sentence is the observed typing state after language navigation, not a truncated localization defect. All three files were checked as JPEG binaries with their actual dimensions even though the browser transport described its surrounding image envelope as PNG. The saved files therefore retain the correct `.jpg` extension and are published with the journal's own image assets.
+
+No implementation change was required after this live review. Reduced-motion preference changes and deliberately induced graphics-context failures were not manually exercised in this browser session; their evidence remains the source review and applicable model tests already described. The session also did not measure sustained GPU frame rate, so the configured sixty/thirty-frame ceilings remain limits rather than performance results. This illustrated continuation records the now-observed candidate deployment and freezes the bilingual narrative for a follow-up publication. Its own final source commit and deployment receipt belong in the separate [release record](deployment.md) and [verification record](verification.md), avoiding a claim that the screenshots or this continuation were already contained in the earlier candidate build.
+
 <!-- journal:ko -->
 ## Part XXX: Into the World, 살아 있는 매직아워 풍경
 
@@ -3495,6 +3525,36 @@ The actual Three.js `GLTFLoader.parseAsync` successfully read the completed asse
 최종 GLB는 6,451,748바이트이며 SHA-256은 `6ffd2914e2c8882ca6909b256846fe5b866f4b2f972a68b8144c2c781f52175b`이다. 1920×1080 WebP 포스터는 197,824바이트이며 SHA-256은 `2572a174df839dff3458a47f2e12ccf6da69dbcb09c700e64ab7510420fb78ee`이다. 편집 가능한 압축 Blender 파일은 5,451,054바이트다. 곧 공개할 소스에는 이 측정치를 적용하며, 이전 수치는 시각적인 반복 수정 과정을 설명하기 위해 기록에 남긴다. 생성기의 결정론적 `KHR_mesh_quantization` 단계는 노멀을 부호 있는 16비트 값으로, 색상을 8비트 RGBA로, UV를 부호 없는 16비트 값으로 저장하며 위치는 정확한 32비트 부동소수점 값으로 유지한다. 별도의 디코더 다운로드는 필요하지 않다.
 
 실제 Three.js `GLTFLoader.parseAsync`가 완성한 자산을 정상적으로 읽었다. 이는 런타임 로더가 내보낸 지오메트리와 양자화 확장을 해석할 수 있는지 확인한 결과이며, 기기 렌더링 속도나 브라우저 스크린샷을 입증하지는 않는다. 이후 소스, 대체 이미지, 제작 장면, 매니페스트와 현재 한·영 서술을 묶어 기존 main 브랜치 기본 파이프라인을 통한 공개용으로 고정했다. 이 고정 시점에는 실행 중인 장면의 브라우저 관찰과 그에 따른 그림을 포함한 후속 기록이 아직 남아 있다. 실제 결과를 관찰한 뒤 배포 기록에서 정확한 커밋, 기본 빌드 및 활성 배포를 식별한다.
+
+### 2026년 12월 4일: 정확한 후보의 빌드와 활성 배포 확인
+
+고정한 구현은 [커밋 635fa5a](https://github.com/hslcrb/iris-theme/commit/635fa5a11f6e06c70127c6181a6857513c436bc7)로 공개했다. Cloudflare 기본 빌드 `d054b4e9-c423-476c-a32d-3e3e348bef1e`는 `2026-12-03T16:03:58.963Z`, 한국 시간으로 12월 4일 01시 03분 58초에 성공했다. 해당 빌드는 TypeScript 검사, 35개 페이지 내보내기, 개발기 테스트 14개 및 개발기 내보내기 검사 3개를 완료했다. 후보 개발기는 언어마다 제목 337개를 포함했다. Worker 버전 `7952b577-80a0-4491-ba19-7189fc2fffa0`은 배포 `f631c94b-7180-4b39-8f3e-31bcc50d758c`를 통해 트래픽 100%를 받는 활성 버전이 됐다. 이로써 앞서 남겨 둔 정확한 소스의 프로덕션 내보내기 검사를 완료했다. 앞선 로컬 폰트 다운로드 실패를 로컬 성공으로 다시 쓰는 것은 아니다.
+
+마지막 독립 자산 검사에서는 실제 Three.js 로더로 렌더 메시 21개와 삼각형 141,267개를 해석했다. 풀잎 위치는 내보낸 Y-up 좌표계의 Float32 데이터로 유지된다. 정규화한 Uint16 UV 값의 범위는 0부터 1이다. 뿌리 정점 46,886개의 V는 1이고 끝 정점 23,443개의 V는 0으로, 풀잎 23,443개와 바람 셰이더가 뿌리를 고정하는 규칙을 확인했다. 리뷰어는 이 마지막 검토에서 발견 사항이 없다고 보고했다. 이는 로더 및 지오메트리 관찰이며, 아래의 브라우저 세션은 공개한 캔버스가 실제로 그려졌다는 별도의 증거를 제공한다.
+
+### 2026년 12월 4일: 실제 데스크톱 장면과 일시정지 경계 검사
+
+연결된 Chrome 브라우저에서 프로덕션 한국어 포트폴리오를 열었고 측정한 뷰포트는 1532×700이었다. 히어로는 `ready` 상태에 도달했으며 관찰한 브라우저 로그에는 오류나 경고가 없었다. 실제 렌더 화면은 고정된 “into the world” 제목 뒤에 보랏빛 하늘, 따뜻한 지평선, 초원 및 홀로 선 나무를 보여 줬다. 제목을 계속 읽을 수 있는 상태에서 소개문은 두 번째 문장으로 진행했다. 이는 앞서 미술 방향을 확인한 Blender 포스터가 아니라 실행 중인 WebGL 히어로였다.
+
+일시정지 컨트롤을 활성화하자 눌림 상태가 true로 보고됐다. 6초 뒤 소개문을 다시 읽었을 때 같은 문장과 transform이 유지되어 눈에 보이는 문장의 시계가 멈췄음을 확인했다. 다시 재생한 뒤에는 샘플 Y 값 52.2919를 포함하여 변하는 상향 이동과 두 번째 문구를 관찰했다. 이어서 “Explore my work” 링크는 기본 문서 탐색으로 기존 프로젝트 진입부에 도달했고, 대상의 상단은 뷰포트 위쪽 경계에서 100픽셀 아래에 있었다. 이러한 관찰은 잘린 소개문 내부의 자동 움직임과 방문자가 직접 수행하는 일반 페이지 탐색을 구분한다.
+
+![초원 위에 두 번째 소개문이 표시된 실제 한국어 데스크톱 히어로](images/development/2026-12-04-into-the-world-desktop.jpg)
+
+데스크톱 스크린샷은 실제 1532×685 JPEG이며 크기는 77,602바이트다. 두 번째 문장이 표시되는 한국어 히어로에서 고정 제목, 간결한 내비게이션 및 풍경을 한 화면에 담았다. 이미지 크기는 저장한 브라우저 캡처를 설명하므로 측정한 브라우저 뷰포트와 의도적으로 구분하여 기록한다. 한 장의 스크린샷은 이 구도와 문장 상태를 입증하고, 앞선 시간 간격을 둔 정지 및 재생 관찰은 인터랙션을 입증한다.
+
+### 2026년 12월 4일: 작은 화면과 언어 이동을 확인하고 최종 증거 범위 고정
+
+반응형 브라우저 검사에서는 390×844 뷰포트를 요청했고, 문서 너비는 386.4픽셀로 측정됐으며 가로 넘침은 없었다. 한국어 작은 화면은 실행 중인 풍경 위에 완전한 제목과 두 번째 소개문을 유지했다. 영어 언어 링크를 따라가자 기존 URL 프래그먼트를 보존하면서 GLB 장면을 다시 구성하여 `ready`에 도달했고, 영어 소개문은 정상적인 타이핑 도중의 부분 문장으로 나타났다. 한국어로 돌아왔을 때도 `ready`에 도달했다. 첫 영어 링크 관찰에서는 브라우저 전송 시간 초과가 발생했지만 새로운 DOM 읽기로 페이지를 다시 확인할 수 있었다. 이는 자동화 전송의 중단이며 관찰된 애플리케이션 콘솔 오류가 아니다.
+
+![두 번째 소개문과 풍경이 함께 표시된 실제 한국어 작은 화면 히어로](images/development/2026-12-04-into-the-world-mobile-ko.jpg)
+
+한국어 작은 화면 스크린샷은 386×834 JPEG이며 크기는 27,141바이트다. 작은 화면 구도에서 두 번째 문장, 두 줄 제목 및 아래쪽 탐색·재생 컨트롤을 기록한다. 이는 반응형 브라우저의 증거이며 실제 휴대전화로 시험했다고 주장하지 않는다.
+
+![언어 이동 뒤 정상적인 부분 타이핑 상태를 보여 주는 실제 영어 작은 화면 히어로](images/development/2026-12-04-into-the-world-mobile-en.jpg)
+
+영어 작은 화면 스크린샷은 386×834 JPEG이며 크기는 27,084바이트다. 부분 문장은 언어 이동 뒤 관찰한 타이핑 상태로, 현지화가 잘려 나간 결함이 아니다. 브라우저 전송이 이미지를 감싸는 응답의 형식을 PNG로 설명했지만, 세 파일 모두 실제 크기를 가진 JPEG 바이너리임을 확인했다. 따라서 저장 파일은 올바른 `.jpg` 확장자를 유지하며 개발기 자체의 이미지 자산과 함께 공개한다.
+
+이 실제 화면 검토 뒤에는 구현을 변경할 필요가 없었다. 모션 감소 선호 변경과 의도적인 그래픽 컨텍스트 실패는 이번 브라우저 세션에서 수동으로 실행하지 않았으며, 해당 증거는 앞서 설명한 소스 리뷰와 적용 가능한 모델 테스트로 한정한다. 지속적인 GPU 프레임률도 측정하지 않았으므로 초당 60/30프레임 설정은 성능 결과가 아니라 상한이다. 그림을 포함한 이번 후속 기록은 이제 실제로 관찰한 후보 배포를 남기고, 후속 공개를 위해 한·영 서술을 고정한다. 이 기록 자체의 최종 소스 커밋 및 배포 증빙은 별도의 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 남긴다. 따라서 스크린샷이나 이번 후속 기록이 앞선 후보 빌드에 이미 들어 있었다고 주장하지 않는다.
 
 <!-- journal:end -->
 
