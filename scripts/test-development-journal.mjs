@@ -6,10 +6,10 @@ import { Marked } from "marked";
 import sharp from "sharp";
 import { compileDevelopmentJournal, getDevelopmentJournal, journalDestination, renderDevelopmentJournal } from "../lib/development-journal.ts";
 import { chooseJournalLocale, journalDateLabel, journalLocaleHref } from "../lib/development-journal-locale.ts";
-import { journalSourceHash, journalTranslationSegments, normalizeJournalPunctuation, restoreJournalSegment } from "../lib/development-journal-translations.mjs";
+import { journalSourceHash, journalTranslationSegments, normalizeJournalPunctuation, restoreJournalSegment, splitBilingualJournal } from "../lib/development-journal-translations.mjs";
 
 test("the complete canonical journal renders all headings, anchors, images and table rows", () => {
-    const source = readFileSync(new URL("../docs/portfolio-development-log.md", import.meta.url), "utf8");
+    const source = splitBilingualJournal(readFileSync(new URL("../docs/portfolio-development-log.md", import.meta.url), "utf8")).markdown;
     const parsed = new Marked().lexer(source);
     const journal = renderDevelopmentJournal(source);
     assert.deepEqual(journal.headings.map(({ text, depth }) => ({ text, depth })), parsed.filter((token) => token.type === "heading").map(({ text, depth }) => ({ text, depth })));
@@ -85,7 +85,7 @@ test("the task index groups dated and continuing headings without altering artic
 });
 
 test("the canonical index reaches every task once and leaves the long-form source in the article", () => {
-    const source = readFileSync(new URL("../docs/portfolio-development-log.md", import.meta.url), "utf8");
+    const source = splitBilingualJournal(readFileSync(new URL("../docs/portfolio-development-log.md", import.meta.url), "utf8")).markdown;
     const { headings, taskGroups, html } = renderDevelopmentJournal(source);
     const allIds = taskGroups.flatMap(({ tasks }) => tasks.map(({ id }) => id));
     assert.equal(allIds.length, new Set(allIds).size);
@@ -209,4 +209,43 @@ test("the generated journal artifact is an exact current-source compilation for 
     assert.deepEqual(artifact.editions.en, getDevelopmentJournal("en"));
     assert.deepEqual(artifact.editions.ko, getDevelopmentJournal("ko"));
     assert.equal(artifact.editions.en.sourceLanguageFragments, 0);
+    assert.equal(artifact.editions.ko.sourceLanguageFragments, 0);
+    assert.ok(!artifact.editions.en.html.includes("<!-- journal:"));
+    assert.ok(!artifact.editions.ko.html.includes("<!-- journal:"));
+});
+
+
+test("one Markdown source compiles distinct complete English and Korean editions", () => {
+    const initial = "# Journal\n\n";
+    const pair = [
+        "<!-- journal:en -->", "### 4 December 2026: A new bilingual task",
+        "", "New [evidence](content-sources.md) with `literal`.",
+        "", "![New diagram](images/development/initial-portal.png)",
+        "", "- First item", "- Second item",
+        "", "| Result | Count |", "| --- | --- |", "| Passed | 13 |",
+        "<!-- journal:ko -->", "### 2026년 12월 4일: 새로운 이중 언어 작업",
+        "", "`literal`을 포함한 새 [증거](content-sources.md).",
+        "", "![새 도식](images/development/initial-portal.png)",
+        "", "- 첫 번째 항목", "- 두 번째 항목",
+        "", "| 결과 | 개수 |", "| --- | --- |", "| 통과 | 13 |",
+        "<!-- journal:end -->", "",
+    ].join("\n");
+    const { markdown, entries, pairs } = splitBilingualJournal(initial + pair);
+    assert.equal(pairs, 1);
+    assert.ok(!markdown.includes("새로운"));
+    const catalog = { schemaVersion: 1, locale: "ko", sourceSha256: journalSourceHash(initial), entries: { ...entries, ...Object.fromEntries(journalTranslationSegments(initial).map(({ id }) => [id, "개발기"])) } };
+    const en = renderDevelopmentJournal(markdown);
+    const ko = renderDevelopmentJournal(markdown, "ko", catalog);
+    assert.ok(en.html.includes("A new bilingual task"));
+    assert.ok(!en.html.includes("새로운"));
+    assert.ok(ko.html.includes("새로운 이중 언어 작업"));
+    assert.ok(!ko.html.includes("A new bilingual task"));
+    assert.ok(ko.html.includes('alt="새 도식"'));
+    assert.deepEqual(en.headings.map(h => h.id), ko.headings.map(h => h.id));
+    assert.equal(ko.sourceLanguageFragments, 0);
+    assert.throws(() => splitBilingualJournal(pair.replace("<!-- journal:end -->", "")), /Unclosed/);
+    assert.throws(() => splitBilingualJournal(pair.replace("### 2026년", "## 2026년")), /structures differ/);
+    assert.throws(() => splitBilingualJournal(pair.replace("[증거](content-sources.md)", "[증거](different.md)")), /literal evidence/);
+    assert.throws(() => splitBilingualJournal(pair.replace("- 두 번째 항목\n", "")), /structures differ/);
+    assert.throws(() => renderDevelopmentJournal(markdown + "\n\nMissing new translation.", "ko", catalog), /Missing Korean/);
 });

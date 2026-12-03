@@ -1,11 +1,12 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { journalProtectionVersion, journalSourceHash, journalTranslationModel, journalTranslationPrompt, journalTranslationLegacyPrompt, journalTranslationSegments, restoreJournalSegment, validateJournalTranslation } from "../lib/development-journal-translations.mjs";
+import { splitBilingualJournal, journalProtectionVersion, journalSourceHash, journalTranslationModel, journalTranslationPrompt, journalTranslationLegacyPrompt, journalTranslationSegments, restoreJournalSegment, validateJournalTranslation } from "../lib/development-journal-translations.mjs";
 
 const directory = process.argv[2];
 if (!directory) throw new Error("Pass the scratch directory containing translation responses");
-const source = await readFile(new URL("../docs/portfolio-development-log.md", import.meta.url), "utf8");
-const segments = journalTranslationSegments(source);
+const rawSource = await readFile(new URL("../docs/portfolio-development-log.md", import.meta.url), "utf8");
+const { markdown: source, entries: authoredTranslations } = splitBilingualJournal(rawSource);
+const segments = journalTranslationSegments(source).filter(({ id }) => !authoredTranslations[id]);
 const byId = new Map(segments.map((segment) => [segment.id, segment]));
 const destination = new URL("../docs/translations/development-journal.ko.json", import.meta.url);
 let previous = { entries: {} };

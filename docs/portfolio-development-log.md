@@ -35,7 +35,13 @@ The 1 December additions continue the record through the Third Portfolio replace
 - [Part XXV: semantic reference analysis, shared emphasis and the localized journal](#semantic-references-and-localized-journal)
 - [Part XXVI: turning real contribution records into an interactive skyline](#contribution-skyline)
 - [Part XXVII: preserving the original edition and opening the enhanced Third Portfolio](#third-portfolio-edition-split)
+<!-- journal:en -->
 - [Part XXVIII: one Markdown source, automatic journal compilation and publication](#markdown-journal-pipeline)
+- [Part XXIX: complete bilingual journal authoring in one source](#bilingual-journal-source)
+<!-- journal:ko -->
+- [Part XXVIII: 단일 Markdown 원본과 개발기 자동 컴파일·공개](#markdown-journal-pipeline)
+- [Part XXIX: 하나의 원본에서 완전한 한·영 개발기 작성](#bilingual-journal-source)
+<!-- journal:end -->
 - [Recorded commit sequence](#recorded-commit-sequence)
 
 <a id="original-portal"></a>
@@ -3214,6 +3220,7 @@ The work used GitHub REST operations because the available execution environment
 
 <a id="markdown-journal-pipeline"></a>
 
+<!-- journal:en -->
 ## Part XXVIII: one Markdown source, automatic journal compilation and publication
 
 ### 4 December 2026: removing the separate publication obligation from writing
@@ -3243,6 +3250,81 @@ The automatic Cloudflare main-branch pipeline is not replaced. Its normal build 
 ### 4 December 2026: correcting the callback type exposed by the production gate
 
 The first native build of [the compiler change](https://github.com/hslcrb/iris-theme/commit/1f4055b775a59868ccc317210a5a2d68339b685b) completed the journal compiler and all thirteen journal tests successfully. It prepared one hundred evidence images, produced 321 headings in each locale, and reported fourteen distinct uncached source fragments in the Korean edition. Next.js compiled the application, but TypeScript then rejected the source-fallback callback in `lib/development-journal.ts` with TS2322: the untyped, zero-parameter default callback in the JavaScript translation module was inferred as `() => void`, while its consumer receives a fragment identifier. This was a type-contract defect, not a missing narrative, image or failed localization assertion. The native build stopped before deployment, leaving the preceding production version active. The correction gives the optional default callback an explicit JSDoc signature accepting a string identifier, matching the actual invocation and the TypeScript consumer without weakening the runtime evidence checks. The correction is subject to a fresh automatic production build and export gate; the earlier successful tests do not constitute a deployment result.
+<!-- journal:ko -->
+## Part XXVIII: 단일 Markdown 원본과 개발기 자동 컴파일·공개
+
+### 2026년 12월 4일: 기록 작성과 별도 공개 작업의 분리
+
+소유자는 별도의 TSX 페이지를 편집하는 대신 하나의 Markdown 파일을 작성하면 빌드 중 사이트의 개발기가 생성되도록 요청했다. 스크린샷, 도식 및 기타 보조 증거도 개발기의 자연스러운 구성 요소로 유지해야 한다. 바로 앞선 소스 체크포인트는 [포트폴리오 버전 분리 커밋](https://github.com/hslcrb/iris-theme/commit/9d6c66e0832cef80b654c2b75944686740c4f71e)이다. 이전 개발기는 해당 배포 과정에 정본 영문 Markdown과 별도로 관리되는 한국어 JSON 카탈로그가 모두 필요했던 이유를 기록한다. 기존 열람 페이지도 정적 생성 시 서버 컴포넌트에서 Markdown을 파싱하고 있었으므로 수동으로 관리하는 두 번째 TSX 문서를 만드는 방식은 실제 문제를 해결하지 못한다. 운영상의 병목은 소유자가 문단 하나만 추가하더라도 전체 소스 해시가 번역 카탈로그와 일치해야 한다는 조건이었다. 이 결합을 제거하되 기존 번역 작업은 폐기하지 않고 보존했다.
+
+### 2026년 12월 4일: Next.js 페이지 렌더링 전 전체 소스 컴파일
+
+직접 작성하는 단일 서술 원본은 계속 `docs/portfolio-development-log.md`이다. 기존 이미지 준비 스크립트는 증거 디렉터리를 공개 경로로 복사하고 이미지 크기를 측정한다. 새 `scripts/compile-development-journal.mjs`는 이미지 준비가 끝난 뒤 실행되며 컴파일에 필요한 정본을 한 번 읽는다. 기존의 제한된 Markdown 렌더러를 이용해 양쪽 언어판의 전문, 제목, 날짜별 작업 그룹을 생성한다. 결과는 `artifacts/development-journal.json`에 기록된다. 이 파일은 버전 관리에서 제외되는 빌드 산출물이지 에이전트나 소유자가 직접 편집하거나 커밋하는 문서가 아니다. 소스와 기존 번역 카탈로그의 해시로 정확한 입력을 식별한다.
+
+기존 `JournalDocument.tsx`는 재사용 가능한 에디토리얼 열람 페이지로 유지된다. 프로덕션 빌드에서는 스키마와 입력 해시를 검사한 뒤 컴파일 산출물을 사용하고, 개발 환경에서는 Markdown을 직접 읽는다. 새로운 런타임 콘텐츠 서비스나 의존성은 필요하지 않다. 정적 경로는 기존 자동 언어 선택 진입 페이지와 영문·국문 페이지로 유지한다. 사이드바는 별도로 관리하는 데이터 목록이 아니라 실제 제목 구조에서 생성한다. 본문에 보존된 기존 목차 링크는 일반 Markdown으로 남으며, 새 날짜별 제목은 해당 링크를 추가하지 않아도 생성된 사이드바에 나타난다. 브라우저의 기본 스크롤과 기존 공통 테마 조작 방식도 유지한다.
+
+![선택적 증거 디렉터리, 기존 번역 캐시, 컴파일러, TSX 열람 페이지 및 내보내기 검사를 보여 주는 Markdown 단일 원본 공개 파이프라인 구조도](images/development/markdown-journal-pipeline.svg)
+
+이 자료는 구현된 소스 흐름을 설명하는 아키텍처 도식이며 실행 중인 브라우저의 스크린샷은 아니다. 도식 자체가 일반 Markdown 이미지 처리 과정을 검증하는 역할을 한다. 추가 스크린샷은 허용된 환경에서 실제 관찰한 화면을 캡처한 뒤 증거 디렉터리에 저장하고 Markdown으로 연결해야 한다. 관찰하지 않은 화면을 그려 실제 캡처인 것처럼 설명해서는 안 된다.
+
+### 2026년 12월 4일: 기존 번역을 보존하면서 공개를 막지 않는 구조
+
+한국어 카탈로그는 기존 번역 캐시로 유지된다. 항목의 식별자는 이미 정규화한 정확한 소스 조각과 토큰 종류로부터 생성된다. 따라서 전체 개발기가 변경되더라도 각 조각은 기존 번역을 독립적으로 재사용할 수 있다. 기존의 전체 문서 해시 조건을 정확한 조각 일치 방식으로 대체했다. 문단, 제목, 표 셀 또는 이미지 설명에 해당하는 캐시 번역이 없으면 오래된 번역을 삽입하거나 텍스트를 제거하거나 설정되지 않은 외부 AI 서비스에 요청하지 않고 현재 원문을 유지한다. 기존 번역은 링크, 이미지 경로 또는 코드가 달라지면 거부하는 문자 그대로의 증거 비교를 계속 거친다. 하위 수준의 엄격한 렌더러는 별도의 현지화 작업 및 테스트를 위해 보존한다. 일반 공개 경로는 원문 언어 조각을 명시적으로 허용하고 한국어 열람 페이지에 이를 안내한다. 따라서 미래 영문 문장의 번역률을 보장하지 않지만 완전한 새 기록의 공개는 더 이상 번역의 유무에 의존하지 않는다. 이 변경에 자격 증명, 종량제 번역 서비스 또는 네트워크 의존성을 추가하지 않았다.
+
+### 2026년 12월 4일: 선택적 사후 작업이 아닌 빌드의 일부로서의 검증
+
+패키지 스크립트는 이미지 준비, 컴파일 및 개발기 테스트 묶음을 프로덕션 사전 빌드에 연결한다. 기존 테스트는 전체 소스 구조, 기본 프래그먼트 탐색, 이미지 크기, 현지화 증거 및 원시 HTML 제한을 계속 검사한다. 추가 테스트는 변경하지 않은 기존 카탈로그를 대상으로 새 제목, 링크를 포함한 문단 및 이미지를 추가하는 경우를 검증하고, 수정한 문장이 이전 번역을 잘못 재사용하지 않는지 검사하며, 컴파일 산출물과 현재 소스 렌더러를 비교한다. 새로운 사후 빌드 검증기는 내보낸 HTML 문서 세 개를 읽어 각각 완전한 컴파일 본문이 포함되어 있는지, 생성된 작업 링크와 대상이 있는지, 참조하는 모든 로컬 증거 이미지가 내보내기 결과에 존재하는지 검사한다. 산출물이나 내보내기 결과가 불완전하면 축약된 개발기를 조용히 공개하는 대신 빌드를 중단한다.
+
+Cloudflare의 main 브랜치 자동 파이프라인은 교체하지 않는다. 일반 빌드는 기본 배포 명령을 실행하기 전에 새 사전 빌드 및 사후 빌드 단계를 호출한다. 따라서 소유자는 하나의 Markdown 파일을 수정하고 필요한 경우에만 증거 파일을 추가한 뒤 main에 소스를 커밋한다. 소스 수준 구현과 검사는 그 자체로 성공적인 빌드나 배포의 증거가 되지 않는다. 독립적으로 관찰한 배포 식별자와 실제 테스트 결과는 [배포 기록](deployment.md) 및 [검증 기록](verification.md)에 기록한다. 이 작업에서는 새 열람 페이지의 브라우저 스크린샷을 촬영하지 않았으며 위 설명 도식이 보조 시각 기록이다.
+
+### 2026년 12월 4일: 프로덕션 검증에서 드러난 콜백 타입 수정
+
+[컴파일러 변경 커밋](https://github.com/hslcrb/iris-theme/commit/1f4055b775a59868ccc317210a5a2d68339b685b)의 첫 기본 빌드는 개발기 컴파일 및 13개 개발기 테스트를 모두 성공적으로 마쳤다. 증거 이미지 100개를 준비하고 각 언어판에 제목 321개를 생성했으며 한국어판에 캐시에 없는 원문 조각 14개가 있음을 보고했다. Next.js는 애플리케이션 컴파일을 완료했지만 TypeScript가 `lib/development-journal.ts`의 원문 대체 콜백을 TS2322 오류로 거부했다. JavaScript 번역 모듈의 타입 없는 기본 콜백은 매개변수가 없어 `() => void`로 추론된 반면 이를 사용하는 쪽은 조각 식별자를 전달받기 때문이다. 이는 서술·이미지 누락이나 현지화 검사 실패가 아니라 타입 계약의 결함이었다. 기본 빌드는 배포 전에 중단되었으며 이전 프로덕션 버전이 유지되었다. 수정에서는 선택적 기본 콜백이 문자열 식별자를 받는다는 JSDoc 시그니처를 명시하여 런타임 증거 검사를 약화하지 않으면서 실제 호출과 TypeScript 사용부를 일치시켰다. 수정에는 새로운 자동 프로덕션 빌드와 내보내기 검증이 필요하며 앞서 통과한 테스트만으로 배포 성공을 주장할 수 없다.
+<!-- journal:end -->
+
+<a id="bilingual-journal-source"></a>
+
+<!-- journal:en -->
+## Part XXIX: complete bilingual journal authoring in one source
+
+### 4 December 2026: making language completeness a release requirement
+
+The owner reiterated that every development task must be recorded immediately and in both Korean and English, with the deployment system separating the two languages correctly. The previous implementation had removed the need to update a separate translation file, but allowed newly written English fragments to remain visible in the Korean reader. The verified production build at [the corrected compiler checkpoint](https://github.com/hslcrb/iris-theme/commit/542ad0840e92cf72327f89665a58bce9956a8f93) compiled 322 headings per locale and reported sixteen such fragments. That was an explicit fallback, not a complete Korean edition. The new requirement supersedes that fallback for publication. The entire Part XXVIII narrative and its contents link are now paired with Korean prose, preserving the original English and the historical translation catalog.
+
+### 4 December 2026: separating authored languages before rendering
+
+The canonical Markdown remains `docs/portfolio-development-log.md`. New work is authored as an English block, a corresponding Korean block and an ending marker, using three reserved standalone HTML comment lines. The English block contains the canonical headings and evidence, and the Korean block follows the same paragraph and heading structure. The compiler strips the markers and Korean blocks from the canonical English stream; the Korean fragments become an in-memory translation map keyed by the same source hashes used by the existing historical catalog. The historical catalog stays unchanged. The matching source fragment controls the published heading identifier, so existing chapter links and language switching can continue to target the same section.
+
+In `lib/development-journal-translations.mjs`, the parser rejects unclosed, empty and incorrectly ordered language blocks. It compares block types, heading levels, lists, tables and code blocks before matching text fragments. Each matching fragment is checked against the literal link, image and code evidence already protected by the translation validator. Conflicting translations of the same authored source fragment are rejected. The compiler in `lib/development-journal.ts` merges the authored translations with the historical catalog without writing a second source file. Both published language editions are generated through the existing reader; the Korean edition now requires complete translation coverage. The source digest covers the entire authored Markdown, including Korean text, so a Korean-only correction invalidates the previous build artifact as well.
+
+### 4 December 2026: separating implementation, documentation and verification work
+
+The workflow was divided into an implementation pass, a bilingual writing pass, a verification pass and a release-receipt pass. The repository connector did not provide an executable subagent delegation mechanism, so these roles were performed as separate passes rather than falsely attributed to independently launched agents. The permanent `AGENTS.md` instructions now require this role separation and actual delegation when the environment supports it. They also require complete English and Korean narrative in the same Markdown, preservation of evidence, and a journal entry for every change. The reader's source link now describes the bilingual source. The README explains the authoring contract, and the existing optional historical translation tools ignore authored bilingual fragments rather than attempting to translate them again.
+
+### 4 December 2026: checking both languages and preserving evidence
+
+The test changes compare the English source after marker removal with its rendered headings, require zero missing source-language fragments in both compiled editions, and add a bilingual fixture with headings, paragraphs, images, lists and a table. The fixture exercises language isolation, shared anchors, malformed marker rejection, structural differences, changed evidence links and a missing translation. Existing full-article, image, native-anchor and export tests are retained. This is a deterministic build contract rather than an external translation API. The source-level edits and test definitions do not alone establish that the new native build or deployment succeeded; actual results belong in [deployment receipts](deployment.md) and [verification records](verification.md). The previous architecture diagram remains historical evidence of the earlier compiler design, not an observation of the new bilingual reader. No new browser screenshot was captured.
+<!-- journal:ko -->
+## Part XXIX: 하나의 원본에서 완전한 한·영 개발기 작성
+
+### 2026년 12월 4일: 언어별 완전성을 배포 조건으로 설정
+
+소유자는 모든 개발 작업을 즉시 기록하고 한국어와 영어 양쪽으로 작성하며 배포 시스템이 두 언어를 올바르게 분리해야 한다고 다시 강조했다. 이전 구현은 별도 번역 파일을 갱신해야 하는 요구를 제거했지만 새로 작성한 영문 조각이 한국어 열람 페이지에 표시되도록 허용했다. [수정된 컴파일러 체크포인트](https://github.com/hslcrb/iris-theme/commit/542ad0840e92cf72327f89665a58bce9956a8f93)의 검증된 프로덕션 빌드는 각 언어에 제목 322개를 컴파일하고 그러한 조각 16개를 보고했다. 이는 명시적인 대체 표시이지 완전한 한국어판은 아니었다. 새 요구사항은 공개 과정에서 해당 대체 방식을 대체한다. Part XXVIII 전체 서술과 목차 링크에 한국어 문장을 대응시키되 기존 영어 원문과 이전 번역 카탈로그는 보존했다.
+
+### 2026년 12월 4일: 렌더링 전에 작성 언어를 분리
+
+정본 Markdown은 계속 `docs/portfolio-development-log.md`이다. 새로운 작업은 독립된 세 줄의 예약 HTML 주석을 사용해 영문 블록, 대응하는 한국어 블록, 종료 표시 순서로 작성한다. 영문 블록에는 기준 제목과 증거가 들어가며 한국어 블록은 동일한 문단 및 제목 구조를 따른다. 컴파일러는 영어 기준 흐름에서 표시와 한국어 블록을 제거한다. 한국어 조각은 기존 카탈로그에서 사용하던 소스 해시를 키로 하는 메모리 내 번역 맵으로 변환한다. 기존 카탈로그는 변경하지 않는다. 일치하는 원문 조각이 공개된 제목 식별자를 결정하므로 기존 챕터 링크와 언어 전환은 동일한 구역을 계속 대상으로 삼을 수 있다.
+
+`lib/development-journal-translations.mjs`의 파서는 닫히지 않거나 비어 있거나 순서가 잘못된 언어 블록을 거부한다. 텍스트 조각을 대응시키기 전에 블록 종류, 제목 수준, 목록, 표 및 코드 블록을 비교한다. 각 조각은 기존 번역 검증기가 보호하는 원문 링크, 이미지 및 코드 증거와 대조한다. 동일하게 작성된 원문 조각에 서로 다른 번역이 지정되는 경우도 거부한다. `lib/development-journal.ts`의 컴파일러는 두 번째 원본 파일을 만들지 않고 작성한 번역을 기존 카탈로그와 결합한다. 공개되는 양쪽 언어판은 기존 열람 페이지로 생성하며 이제 한국어판도 완전한 번역률을 요구한다. 소스 다이제스트는 한국어 문장을 포함한 작성 Markdown 전체를 대상으로 하므로 한국어만 수정해도 이전 빌드 산출물이 무효화된다.
+
+### 2026년 12월 4일: 구현·문서 작성·검증 작업의 분리
+
+작업 흐름을 구현 단계, 한·영 작성 단계, 검증 단계 및 배포 기록 단계로 구분했다. 저장소 커넥터는 실행 가능한 서브에이전트 위임 기능을 제공하지 않았으므로 독립 실행 에이전트를 시작했다고 허위로 설명하지 않고 각 역할을 분리된 작업 단계로 수행했다. 영구적인 `AGENTS.md` 지침은 이제 이러한 역할 구분과 환경이 지원하는 경우 실제 위임을 요구한다. 또한 동일한 Markdown에 완전한 영어·한국어 서술을 작성하고 증거를 보존하며 모든 변경에 대해 개발기를 기록하도록 요구한다. 열람 페이지의 원본 링크는 이제 한·영 원본을 설명한다. README에는 작성 규칙을 설명하고 기존의 선택적 과거 번역 도구는 직접 작성한 한·영 조각을 다시 번역하려 하지 않고 제외하도록 했다.
+
+### 2026년 12월 4일: 양쪽 언어 검증 및 증거 보존
+
+변경된 테스트는 표시를 제거한 영문 원본과 렌더링된 제목을 비교하고, 양쪽 컴파일 언어판에 번역되지 않은 원문 조각이 하나도 없도록 요구하며 제목·문단·이미지·목록·표가 포함된 한·영 테스트 사례를 추가한다. 이 사례는 언어 분리, 공통 앵커, 잘못된 표시 거부, 구조 차이, 변경된 증거 링크 및 누락된 번역을 검사한다. 기존 전문·이미지·기본 앵커·내보내기 테스트는 유지한다. 이는 외부 번역 API가 아니라 결정론적 빌드 계약이다. 소스 수준 편집과 테스트 정의만으로 새로운 기본 빌드나 배포 성공을 확정할 수는 없다. 실제 결과는 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 남긴다. 앞선 아키텍처 도식은 기존 컴파일러 설계의 역사적 증거이며 새로운 한·영 열람 페이지를 관찰한 자료가 아니다. 새로운 브라우저 스크린샷을 촬영하지 않았다.
+<!-- journal:end -->
 
 ## Recorded commit sequence
 

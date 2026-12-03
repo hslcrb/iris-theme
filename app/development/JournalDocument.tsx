@@ -34,7 +34,7 @@ const copy = {
         contentsLabel: "개발기 목차",
         eyebrow: "2026 개발 기록",
         ledger: "커밋 기록",
-        source: "영문 원본 파일 보기",
+        source: "한·영 개발기 원본 파일 보기",
         onward: "기록은 계속됩니다",
         onwardNavigation: "개발기에서 이동",
         returnHome: "아이리스로 돌아가기",

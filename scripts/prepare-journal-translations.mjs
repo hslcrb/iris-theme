@@ -1,14 +1,15 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { journalProtectionVersion, journalSourceHash, journalTranslationModel, journalTranslationPrompt, journalTranslationSegments } from "../lib/development-journal-translations.mjs";
+import { splitBilingualJournal, journalProtectionVersion, journalSourceHash, journalTranslationModel, journalTranslationPrompt, journalTranslationSegments } from "../lib/development-journal-translations.mjs";
 
-const source = await readFile(new URL("../docs/portfolio-development-log.md", import.meta.url), "utf8");
+const rawSource = await readFile(new URL("../docs/portfolio-development-log.md", import.meta.url), "utf8");
+const { markdown: source, entries: authoredTranslations } = splitBilingualJournal(rawSource);
 const directory = new URL("../docs/translations/", import.meta.url);
 const catalogPath = new URL("development-journal.ko.json", directory);
 let catalog = { schemaVersion: 1, locale: "ko", model: journalTranslationModel, entries: {} };
 try { catalog = JSON.parse(await readFile(catalogPath, "utf8")); } catch (error) {
     if (error.code !== "ENOENT") throw error;
 }
-const segments = journalTranslationSegments(source);
+const segments = journalTranslationSegments(source).filter(({ id }) => !authoredTranslations[id]);
 const missing = segments.filter(({ id }) => !catalog.entries[id] || catalog.protectionVersion !== journalProtectionVersion);
 const batches = [];
 let batch = [];

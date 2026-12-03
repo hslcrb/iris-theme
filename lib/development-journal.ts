@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Marked, Renderer, TextRenderer } from "marked";
-import { journalSourceHash, translateJournalTokens } from "./development-journal-translations.mjs";
+import { journalSourceHash, splitBilingualJournal, translateJournalTokens } from "./development-journal-translations.mjs";
 
 type JournalLocale = "en" | "ko";
 type JournalCatalog = { schemaVersion: number; locale: string; sourceSha256: string; entries: Record<string, string> };
@@ -120,33 +120,34 @@ export function renderDevelopmentJournal(markdown: string, locale: JournalLocale
 }
 
 function readJournalInputs() {
-    const markdown = readFileSync(join(process.cwd(), "docs", "portfolio-development-log.md"), "utf8");
+    const rawSource = readFileSync(join(process.cwd(), "docs", "portfolio-development-log.md"), "utf8");
+    const { markdown, entries } = splitBilingualJournal(rawSource);
     const catalogSource = readFileSync(join(process.cwd(), "docs", "translations", "development-journal.ko.json"), "utf8");
     const catalog: JournalCatalog = JSON.parse(catalogSource);
     if (catalog.schemaVersion !== 1 || catalog.locale !== "ko" || typeof catalog.entries !== "object" || catalog.entries === null) {
         throw new Error("Invalid historical Korean journal translation catalog");
     }
-    return { markdown, catalog, catalogSource };
+    return { rawSource, markdown, catalog: { ...catalog, entries: { ...catalog.entries, ...entries } }, catalogSource };
 }
 
-// The catalog is a historical translation cache, keyed by the exact source fragment.
-// It does not own the current journal or need to be edited for Markdown-only updates.
+// Historical translations and the authored Korean blocks share exact source-fragment keys.
+// The Markdown owns new bilingual content; the historical catalog remains untouched.
 export function getDevelopmentJournal(locale: JournalLocale = "en") {
     const { markdown, catalog } = readJournalInputs();
     return locale === "en"
         ? renderDevelopmentJournal(markdown)
-        : renderDevelopmentJournal(markdown, "ko", catalog, { allowSourceFallback: true });
+        : renderDevelopmentJournal(markdown, "ko", catalog);
 }
 
 export function compileDevelopmentJournal(): CompiledDevelopmentJournal {
-    const { markdown, catalog, catalogSource } = readJournalInputs();
+    const { rawSource, markdown, catalog, catalogSource } = readJournalInputs();
     return {
         schemaVersion: 1,
-        sourceSha256: journalSourceHash(markdown),
+        sourceSha256: journalSourceHash(rawSource),
         catalogSha256: journalSourceHash(catalogSource),
         editions: {
             en: renderDevelopmentJournal(markdown),
-            ko: renderDevelopmentJournal(markdown, "ko", catalog, { allowSourceFallback: true }),
+            ko: renderDevelopmentJournal(markdown, "ko", catalog),
         },
     };
 }
@@ -156,8 +157,8 @@ export function getCompiledDevelopmentJournal(locale: JournalLocale): Developmen
     // compiler is not required to edit text. Images are prepared by the predev hook.
     if (process.env.NODE_ENV !== "production") return getDevelopmentJournal(locale);
     const artifact: CompiledDevelopmentJournal = JSON.parse(readFileSync(join(process.cwd(), "artifacts", "development-journal.json"), "utf8"));
-    const { markdown, catalogSource } = readJournalInputs();
-    if (artifact.schemaVersion !== 1 || artifact.sourceSha256 !== journalSourceHash(markdown) || artifact.catalogSha256 !== journalSourceHash(catalogSource)) {
+    const { rawSource, catalogSource } = readJournalInputs();
+    if (artifact.schemaVersion !== 1 || artifact.sourceSha256 !== journalSourceHash(rawSource) || artifact.catalogSha256 !== journalSourceHash(catalogSource)) {
         throw new Error("Development journal build artifact is stale. Run npm run prepare:journal before next build.");
     }
     return artifact.editions[locale];
