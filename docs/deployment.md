@@ -1,5 +1,24 @@
 # Deployment
 
+## Seasonal world corrections: native content release - 4 December 2026
+
+**Corrective checkpoint: source [dc3eac6](https://github.com/hslcrb/iris-theme/commit/dc3eac6ca354a637fc533e2c214494a0c9da3122) has passed its exact native build and is active at 100% traffic.** Its tree is `082da88d9245962743f696d94fc9ffcfe2715cd1`. The previous candidate and its observed seasonal-ground and floating-foundation defects remain documented below. This checkpoint publishes the corrections and bounded rendering work recorded in [Part XXXI](portfolio-development-log.md#winter-first-seasonal-journey). Subsequent production browser inspection verified the corrected seasonal ground and grounded buildings across the observed night-mode journey, with separate responsive and pause/resume checks.
+
+| Release identity | Observed value |
+| --- | --- |
+| Repository and branch | `hslcrb/iris-theme` / `main` |
+| Source commit | `dc3eac6ca354a637fc533e2c214494a0c9da3122` |
+| Source tree | `082da88d9245962743f696d94fc9ffcfe2715cd1` |
+| Native build | `dc26ec7d-51db-4c06-934f-e1b1f93abc91` |
+| Build created | `2026-12-03T17:09:13.872Z` |
+| Build completed | `2026-12-03T17:10:38.309Z`, outcome `success` (4 December 02:10:38 KST) |
+| Logged and independently active Worker version | `9fe5ba25-492d-43e3-8685-5b13cd40633b` |
+| Active deployment | `66ea5150-9c29-4cb1-a095-f9c8695b2a49` |
+| Deployment created | `2026-12-03T17:10:34.249241Z` |
+| Observed traffic | 100% on the exact logged version |
+
+The native compiler used canonical Markdown SHA-256 `46af51604bb99b37d849df825dc9e6c0c5dfebf37b65b8d2f3534d1e9c3abe15`, prepared 109 journal images, and produced 362 headings in each locale with zero source-language fragments in Korean. All 14 journal tests, optimized compilation, TypeScript, 35 static pages and all three exact journal export checks passed. Deployment uploaded 136 changed assets and reused 505. The same existing main-branch native trigger performed the build and deployment without configuration changes, GitHub Actions or a manual upload. Fresh corrected-scene browser verification observed winter, spring, summer/palace, autumn and the ocean ending; the later ground changed to green and ochre, and the palace and house foundations appeared grounded. Desktop and compact checks retained native scrolling, exact Pretendard GOV loading and working pause/resume. [Verification](verification.md) links the actual captures and records the bounded observations, adaptive-resolution readings and untested day-mode, reduced-motion and physical-device conditions. These build identifiers continue to describe the corrective application source; the illustrated journal publication receives a separate build.
+
 ## Winter-first seasonal world: native content release - 4 December 2026
 
 **Content checkpoint: the winter-first seasonal hero source is published on main, and its exact native Cloudflare build is active at 100% traffic.** This receipt covers [2a17a09](https://github.com/hslcrb/iris-theme/commit/2a17a09e6587a8e748c6859773be2f305a05e652), tree `108db203f7a4f8144ca9378e925793c8cf8cdd07`. It supersedes the previous hero at the current portfolio entry while preserving that release's historical evidence below. The detailed bilingual account is [Part XXXI](portfolio-development-log.md#winter-first-seasonal-journey). All implementation and asset publication remain in `hslcrb/iris-theme`; no companion asset repository was created.

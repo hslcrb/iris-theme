@@ -3753,6 +3753,62 @@ Independent review accepted the runtime corrections, and fresh scoped ESLint, Ty
 
 The final read-only audit expanded foundation coverage to 250 samples: a five-by-five grid for each of the seven houses and three greenhouses. All samples were supported; the maximum signed air gaps were approximately minus 0.2005946 metres for houses and minus 0.07999994 metres for greenhouses, indicating penetration rather than floating. The road-center coordinate data remained exactly unchanged from the published candidate. The corrected actual Three.js parse contains twenty-one meshes, 235,060 vertices and 221,944 triangles, superseding the earlier export counts. This closes the geometry verification for the corrective source without converting the retained old render into new visual evidence.
 
+### 4 December 2026: verifying the corrective source in the active native deployment
+
+The corrective implementation and its full account were published as [commit dc3eac6](https://github.com/hslcrb/iris-theme/commit/dc3eac6ca354a637fc533e2c214494a0c9da3122). Native build `dc26ec7d-51db-4c06-934f-e1b1f93abc91` succeeded at `2026-12-03T17:10:38.309Z`, or 4 December at 02:10:38 in Asia/Seoul. Its logged Worker version `9fe5ba25-492d-43e3-8685-5b13cd40633b` matched the active version in deployment `66ea5150-9c29-4cb1-a095-f9c8695b2a49`, receiving one hundred percent of traffic. The following observations belong to this corrective source, rather than to the first candidate whose pale ground and unsupported houses are retained above.
+
+The corrected browser pass requested a 1280-by-800 desktop viewport and measured a 1276-pixel CSS width. Reloading while the document was at progress 0.744 restored the corresponding autumn scene and reached `ready`, rather than starting from the opening forest. The observed scene progress was also 0.744, with forty-six visible trees and render scale 1.00. Autumn ground was ochre. No tool timeout occurred during this corrective pass, and the inspected application logs contained no errors or warnings. These are observed results for this session; they do not retroactively establish the cause of the earlier timeouts.
+
+### 4 December 2026: observing corrected colors while reversing and completing the desktop journey
+
+The browser deliberately travelled backward as well as forward. Returning to document progress 0.5 produced scene progress approximately 0.502, eighty-two visible trees and render scale 0.65. The mountains and ground were green, the palace remained fully visible and the relocated houses appeared grounded. Continuing backward to document progress 0.26 produced scene progress approximately 0.263 with 104 visible trees at scale 0.65; lighter leaves and remaining melting snow showed the intermediate spring transition. These observations replace the earlier assumption that correct seasonal weights alone were enough to establish a correct landscape appearance.
+
+Near the ending, document progress was 0.999 and scene progress approximately 0.9922. The camera faced the sea and moon with the final Lorem ipsum copy, and the visible-tree selection reached zero at scale 0.65. This is consistent with the forest leaving the view rather than continuing to submit all authored trees. The measured scale and visible counts show that the implemented budgets adapted during real interaction. They are not frame-rate measurements. The following five captures are arranged in landscape order, although the verification itself intentionally included reverse travel and a mid-journey reload.
+
+![Corrected live winter opening with the moon above the forest and the requested placeholder title](images/development/2026-12-04-seasons-live-winter-final.jpg)
+
+The final winter capture is a 1532-by-740 JPEG measuring 179,209 bytes. It was taken after returning to the Korean route and resetting the desktop viewport to approximately 1532 by 742. The scene reached `ready` with both document and scene progress at zero, 104 visible trees and scale 0.85. The loaded GOV face was confirmed again, with no horizontal overflow and no console errors or warnings. This is a new live image of the corrective source, separate from both the first candidate screenshot and the retained Blender poster.
+
+![Corrected live spring transition with new leaves, an earth-colored path and remaining snow](images/development/2026-12-04-seasons-live-spring-final.jpg)
+
+The spring capture is a 1276-by-798 JPEG measuring 137,117 bytes. It shows the early transition around scene progress 0.263: pale green foliage and the earth-colored path emerge while the winter layer has not yet completely disappeared. This intermediate mixture is recorded as observed, rather than relabelled a fully completed spring state.
+
+![Corrected live palace view with green terrain and the rural houses resting on the ground](images/development/2026-12-04-seasons-live-palace-final.jpg)
+
+The palace capture is a 1276-by-798 JPEG measuring 72,783 bytes. Around scene progress 0.502, the full palace composition, green slopes and grounded rural houses are visible below the moon. This supplies live visual evidence alongside the separate foundation ray checks. The reduced render scale is part of the captured output; the image is not described as a full-resolution performance benchmark.
+
+![Corrected live autumn view with ochre slopes and the sea beyond the palace](images/development/2026-12-04-seasons-live-autumn-final.jpg)
+
+The autumn capture is a 1276-by-798 JPEG measuring 73,478 bytes. At progress 0.744, the slopes now show the intended ochre instead of the first candidate's winter-white terrain. The sea, moon and later placeholder copy remain visible as the palace moves toward the lower frame. This is the corrected counterpart to the retained autumn failure image.
+
+![Corrected live ending with the sea, large moon and final Lorem ipsum copy](images/development/2026-12-04-seasons-live-ocean-final.jpg)
+
+The ending capture is a 1276-by-798 JPEG measuring 41,487 bytes. It records the open water, sky and moon near the end of the journey, with the final copy and progress control. The scene has advanced beyond the visible tree stands. The desktop captures establish the observed composition and colors at these points, while the recorded browser actions establish reversible travel and restored progress.
+
+### 4 December 2026: checking compact layout, pause and locale semantics in the corrected scene
+
+Compact inspection requested a 390-by-844 viewport. The measured client width and scroll width were both 386 pixels, with a client height of 844, so there was no horizontal overflow. At the opening, document progress was zero and scene progress approximately 0.0072, with fifty-six visible trees and scale 0.65. The GOV font readiness check returned true. These are measurements from responsive browser emulation, not a claim that the page was tested on a physical touch device.
+
+![Corrected live compact winter opening with the large moon and Lorem ipsum heading](images/development/2026-12-04-seasons-live-mobile-winter-final.jpg)
+
+The compact winter capture is a 386-by-834 JPEG measuring 29,127 bytes. It shows the narrower forest-and-moon composition with the placeholder heading and the scroll and playback controls. The saved capture height is recorded independently of the emulated viewport height, just as in the desktop evidence.
+
+The compact pause control changed to its resume label and reported a pressed state of true. Two observations retained the same scene progress of approximately 0.0001 while document progress was held at 0.008. Resuming restored the pause label and native scrolling advanced the journey again. At the compact palace checkpoint, document progress was 0.5 and scene progress approximately 0.5043, with thirty-six visible trees and scale 0.65. The control and scene therefore completed a fresh pause-and-resume pass on the corrected implementation, not merely on the first candidate.
+
+![Corrected live compact palace checkpoint with green terrain, steps and the ocean horizon](images/development/2026-12-04-seasons-live-mobile-palace-final.jpg)
+
+The compact palace capture is a 386-by-834 JPEG measuring 29,435 bytes. It retains the palace steps and courtyard in the portrait composition, with green terrain, the ocean horizon and the later copy. All seven final files were confirmed as actual JPEGs and opened for inspection. They are production-browser screenshots of the corrective source, not Blender renders or reconstructed illustrations.
+
+Opening the English route exposed an English main-landmark label, the Lorem ipsum heading and the English pause action. Returning to Korean and the wider viewport restored the ready opening and passed the font, overflow and console checks described above. Visible content remained the requested placeholder copy; accessible action labels retained their meaningful locale-specific wording. This checks the real route semantics without claiming that an absent language-switching interface was exercised.
+
+### 4 December 2026: closing the illustrated verification with explicit limits
+
+The corrected night appearance, forward and reverse native travel, restored mid-page progress, responsive layout, font loading, pause and resume, localized accessible controls and observed seasonal material change were checked in the actual browser. No tool timeout occurred during that pass. The visual and geometry evidence supports the terrain-color and foundation corrections. The changed resolution and visible-tree counts were also observed, but no sustained frame rate was measured and the earlier timeouts remain without a proven GPU cause.
+
+The available browser session did not provide appearance-media emulation, so the day and night variants were not both manually exercised; the captured scene is the night variant. Reduced-motion behavior likewise remains supported by source review and applicable model checks rather than a manual preference-toggle session. Physical touch hardware and induced graphics-context failure were not tested. These limits are preserved instead of broadening a successful observed pass into an all-device guarantee.
+
+This final illustrated continuation records the actual corrective deployment and its seven live captures, preserving the first candidate, failures, source corrections and retained-poster provenance. Only the existing `hslcrb/iris-theme` repository was used for publication; no separate repository was created. The current narrative is frozen for its own publication through the same native pipeline. Its eventual source identity and active deployment belong in the independent [release record](deployment.md) and [verification record](verification.md), so this newly appended evidence is not falsely attributed to the already completed corrective build.
+
 <!-- journal:ko -->
 ## Part XXXI: 겨울에서 시작하는 사계절의 시네마틱 여정
 
@@ -3943,6 +3999,62 @@ Python fontTools로 글꼴 내부 메타데이터를 읽는 선택적 검사는 
 독립 리뷰는 런타임 수정을 받아들였으며 새로 실행한 범위 한정 ESLint, TypeScript 및 공백 검사는 통과했다. 런타임 변경 뒤 히어로 테스트 26개도 다시 통과했다. 수정한 지오메트리, 런타임 및 이 한·영 후속 기록은 이제 다음 소스 연계 기본 공개용으로 고정한다. 첫 후보의 성공적인 글꼴 및 일시정지 관찰은 역사적 증거로 남으며, 변경한 계절 색상·기초 배치·적응형 해상도·보이는 나무 선택은 새로운 실제 화면 재검사가 필요하다. 렌더링 예산이 줄었다는 사실만으로 프로덕션 개선이나 측정한 프레임률을 추론하지 않는다.
 
 마지막 읽기 전용 검사는 기초 확인을 집 7채와 비닐하우스 3개 각각의 5×5 격자, 총 표본 250개로 확대했다. 모든 표본은 지지됐으며 최대 부호 있는 공중 간격은 집에서 약 마이너스 0.2005946미터, 비닐하우스에서 약 마이너스 0.07999994미터로 떠 있는 대신 지면 안에 들어가 있음을 나타냈다. 도로 중심 좌표 데이터는 공개된 후보와 정확히 같았다. 수정한 실제 Three.js 파싱 결과는 메시 21개, 정점 235,060개 및 삼각형 221,944개로 앞선 내보내기 수치를 대체한다. 보존한 이전 렌더를 새 시각 증거로 바꾸지 않으면서 수정 소스의 지오메트리 검증을 마무리한다.
+
+### 2026년 12월 4일: 활성 기본 배포에서 수정 소스 확인
+
+수정 구현과 전체 기록은 [커밋 dc3eac6](https://github.com/hslcrb/iris-theme/commit/dc3eac6ca354a637fc533e2c214494a0c9da3122)로 공개했다. 기본 빌드 `dc26ec7d-51db-4c06-934f-e1b1f93abc91`는 `2026-12-03T17:10:38.309Z`, 한국 시간으로 12월 4일 02시 10분 38초에 성공했다. 로그의 Worker 버전 `9fe5ba25-492d-43e3-8685-5b13cd40633b`는 배포 `66ea5150-9c29-4cb1-a095-f9c8695b2a49`의 활성 버전과 일치하며 트래픽 100%를 받았다. 아래 관찰은 위에 밝은 지면과 지지되지 않은 집을 보존한 첫 후보가 아니라 이 수정 소스에 해당한다.
+
+수정한 브라우저 검사는 1280×800 데스크톱 뷰포트를 요청했고 CSS 너비는 1276픽셀로 측정됐다. 문서가 진행률 0.744에 있을 때 다시 로드하자 시작 숲으로 돌아가는 대신 해당 가을 장면을 복원하고 `ready`에 도달했다. 관찰한 장면 진행률도 0.744였으며 보이는 나무는 46개, 렌더 배율은 1.00이었다. 가을 지면은 황토색이었다. 이번 수정 검토에서는 도구 시간 초과가 발생하지 않았으며 확인한 애플리케이션 로그에는 오류나 경고가 없었다. 이는 이번 세션에서 관찰한 결과이며 이전 시간 초과의 원인을 소급하여 확정하지 않는다.
+
+### 2026년 12월 4일: 역방향 이동과 데스크톱 여정 완료에서 수정한 색상 관찰
+
+브라우저에서는 의도적으로 앞뒤 방향을 모두 이동했다. 문서 진행률 0.5로 돌아오자 장면 진행률은 약 0.502였고 보이는 나무는 82개, 렌더 배율은 0.65였다. 산과 지면은 초록색이었고 궁궐 전체가 보였으며 옮긴 시골집은 지면에 놓인 모습이었다. 문서 진행률 0.26까지 더 뒤로 이동하면 장면 진행률은 약 0.263이었고 배율 0.65에서 나무 104개가 보였다. 밝은 잎과 아직 녹고 있는 눈이 중간 봄 전환을 보여 줬다. 이는 계절 가중치가 올바르다는 사실만으로 정확한 풍경 외관을 입증할 수 있다는 앞선 가정을 대체한다.
+
+끝부분에서 문서 진행률은 0.999, 장면 진행률은 약 0.9922였다. 카메라는 마지막 Lorem ipsum 문구와 함께 바다와 달을 향했고, 배율 0.65에서 보이는 나무 선택은 0개가 됐다. 이는 제작한 모든 나무를 계속 제출하는 대신 숲이 시야에서 벗어난 상황과 일치한다. 측정한 배율과 보이는 개수는 구현한 예산이 실제 인터랙션 중 조정됐음을 보여 주며 프레임률 측정값은 아니다. 아래 다섯 캡처는 풍경 순서로 배치하지만 실제 검증에는 의도적인 역방향 이동과 여정 중간의 재로드도 포함됐다.
+
+![숲 위의 달과 요청한 임시 제목이 함께 보이는 수정 후 실제 겨울 시작 화면](images/development/2026-12-04-seasons-live-winter-final.jpg)
+
+최종 겨울 캡처는 1532×740 JPEG이며 크기는 179,209바이트다. 한국어 경로로 돌아가 데스크톱 뷰포트를 약 1532×742로 재설정한 뒤 촬영했다. 장면은 문서 및 장면 진행률이 모두 0, 보이는 나무 104개, 배율 0.85인 상태로 `ready`에 도달했다. 로드된 GOV 글꼴을 다시 확인했으며 가로 넘침과 콘솔 오류·경고가 없었다. 이는 수정 소스의 새로운 실제 화면으로 첫 후보 스크린샷 및 보존한 Blender 포스터와 구분한다.
+
+![새 잎과 흙색 길, 남은 눈이 함께 보이는 수정 후 실제 봄 전환](images/development/2026-12-04-seasons-live-spring-final.jpg)
+
+봄 캡처는 1276×798 JPEG이며 크기는 137,117바이트다. 장면 진행률 약 0.263의 초기 전환을 보여 준다. 겨울층이 완전히 사라지기 전에 밝은 초록 잎과 흙색 길이 나타난다. 이 중간 혼합을 관찰한 그대로 기록하며 완전히 끝난 봄 상태로 다시 이름 붙이지 않는다.
+
+![초록색 지형과 지면에 놓인 시골집이 보이는 수정 후 실제 궁궐 화면](images/development/2026-12-04-seasons-live-palace-final.jpg)
+
+궁궐 캡처는 1276×798 JPEG이며 크기는 72,783바이트다. 장면 진행률 약 0.502에서 궁궐 전체 구성과 초록 비탈, 지면에 놓인 시골집이 달 아래에 보인다. 이는 별도의 기초 레이 검사와 함께 실제 시각 증거를 제공한다. 줄어든 렌더 배율도 캡처된 출력의 일부이며 이 이미지를 원래 해상도의 성능 벤치마크로 설명하지 않는다.
+
+![황토색 비탈과 궁궐 너머 바다가 보이는 수정 후 실제 가을 화면](images/development/2026-12-04-seasons-live-autumn-final.jpg)
+
+가을 캡처는 1276×798 JPEG이며 크기는 73,478바이트다. 진행률 0.744의 비탈은 첫 후보의 겨울 흰색 지형 대신 의도한 황토색을 보여 준다. 궁궐이 프레임 아래쪽으로 이동하는 동안 바다, 달 및 뒤쪽 임시 문구는 계속 보인다. 이는 보존한 가을 실패 이미지에 대응하는 수정 결과다.
+
+![바다와 커다란 달, 마지막 Lorem ipsum 문구가 보이는 수정 후 실제 끝 화면](images/development/2026-12-04-seasons-live-ocean-final.jpg)
+
+끝 화면 캡처는 1276×798 JPEG이며 크기는 41,487바이트다. 여정 끝부분의 열린 수면, 하늘과 달, 마지막 문구 및 진행률 컨트롤을 기록한다. 장면은 보이는 나무 군락을 지나 이동했다. 데스크톱 캡처는 해당 지점에서 관찰한 구도와 색상을 입증하고, 기록한 브라우저 동작은 되돌릴 수 있는 이동과 진행률 복원을 입증한다.
+
+### 2026년 12월 4일: 수정 장면의 작은 화면·일시정지·언어 의미 검사
+
+작은 화면 검사에서는 390×844 뷰포트를 요청했다. 측정한 클라이언트 너비와 스크롤 너비는 모두 386픽셀이었고 클라이언트 높이는 844였으므로 가로 넘침이 없었다. 시작 시점의 문서 진행률은 0, 장면 진행률은 약 0.0072였으며 보이는 나무는 56개, 배율은 0.65였다. GOV 글꼴 준비 상태 검사는 true를 반환했다. 이는 반응형 브라우저 에뮬레이션의 측정값이며 실제 터치 기기로 페이지를 시험했다는 주장은 아니다.
+
+![커다란 달과 Lorem ipsum 제목이 보이는 수정 후 실제 작은 화면의 겨울 시작](images/development/2026-12-04-seasons-live-mobile-winter-final.jpg)
+
+작은 화면 겨울 캡처는 386×834 JPEG이며 크기는 29,127바이트다. 더 좁은 숲과 달의 구도에 임시 제목 및 스크롤·재생 컨트롤이 보인다. 데스크톱 증거와 마찬가지로 저장된 캡처 높이는 에뮬레이션한 뷰포트 높이와 별도로 기록한다.
+
+작은 화면의 일시정지 컨트롤은 재생 이름으로 바뀌고 눌림 상태 true를 보고했다. 두 번의 관찰에서 문서 진행률은 0.008로 유지됐고 장면 진행률은 같은 약 0.0001을 유지했다. 다시 재생하자 일시정지 이름이 돌아왔고 기본 스크롤로 여정을 다시 진행했다. 작은 화면 궁궐 체크포인트의 문서 진행률은 0.5, 장면 진행률은 약 0.5043이었으며 보이는 나무는 36개, 배율은 0.65였다. 따라서 첫 후보에서만 확인한 것이 아니라 수정 구현에서도 컨트롤과 장면의 정지·재생 검사를 새로 완료했다.
+
+![초록 지형과 계단, 바다 수평선이 보이는 수정 후 실제 작은 화면의 궁궐 체크포인트](images/development/2026-12-04-seasons-live-mobile-palace-final.jpg)
+
+작은 화면 궁궐 캡처는 386×834 JPEG이며 크기는 29,435바이트다. 세로 구도 안에 궁궐 계단과 마당, 초록 지형, 바다 수평선 및 뒤쪽 문구를 유지한다. 최종 파일 일곱 개는 모두 실제 JPEG임을 확인하고 열어 검토했다. 이들은 수정 소스의 프로덕션 브라우저 스크린샷이며 Blender 렌더나 재구성한 삽화가 아니다.
+
+영어 경로를 열자 영어 main 랜드마크 이름, Lorem ipsum 제목 및 영어 일시정지 동작이 표시됐다. 한국어와 넓은 뷰포트로 돌아오면 준비된 시작 장면을 복원하고 위에서 설명한 글꼴·넘침·콘솔 검사를 통과했다. 보이는 내용은 요청한 임시 문구를 유지하며 접근성 동작 이름은 언어에 맞는 의미 있는 문구를 유지했다. 이는 실제 경로의 의미를 검사한 것이며 존재하지 않는 언어 전환 인터페이스를 시험했다고 주장하지 않는다.
+
+### 2026년 12월 4일: 검증 한계를 명시하며 그림을 포함한 기록 마무리
+
+수정한 밤 화면, 앞뒤 기본 스크롤 이동, 중간 페이지 진행률 복원, 반응형 배치, 글꼴 로드, 일시정지와 재생, 현지화한 접근성 컨트롤 및 계절 재질 변화는 실제 브라우저에서 확인했다. 이번 검사 중 도구 시간 초과는 없었다. 시각 및 지오메트리 증거는 지형 색상과 기초 수정을 뒷받침한다. 변하는 해상도와 보이는 나무 개수도 관찰했지만 지속적인 프레임률은 측정하지 않았고 이전 시간 초과의 GPU 원인도 입증하지 않았다.
+
+사용할 수 있는 브라우저 세션에는 화면 모드 미디어 에뮬레이션이 없어 낮과 밤을 모두 수동으로 시험하지 않았으며 캡처한 장면은 밤이다. 모션 감소 동작도 수동 선호 전환 세션이 아니라 소스 리뷰 및 적용 가능한 모델 검사로 뒷받침한다. 실제 터치 하드웨어와 의도적인 그래픽 컨텍스트 실패는 시험하지 않았다. 성공한 관찰 결과를 모든 기기에서의 보장으로 넓히는 대신 이러한 한계를 보존한다.
+
+이번 최종 그림 포함 후속 기록은 실제 수정 배포와 실행 화면 캡처 일곱 개를 남기며 첫 후보, 실패, 소스 수정 및 보존한 포스터의 출처를 유지한다. 공개에는 기존 `hslcrb/iris-theme` 저장소만 사용했고 별도 저장소는 만들지 않았다. 현재 서술은 같은 기본 파이프라인을 통한 자체 공개용으로 고정한다. 이후의 소스 식별값과 활성 배포는 독립된 [배포 기록](deployment.md) 및 [검증 기록](verification.md)에 남기므로, 방금 추가한 이 증거를 이미 끝난 수정 빌드에 잘못 귀속하지 않는다.
 
 <!-- journal:end -->
 
