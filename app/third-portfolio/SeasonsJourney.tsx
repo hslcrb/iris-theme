@@ -159,7 +159,7 @@ export default function SeasonsJourney({ locale }: { locale: PortfolioLocale }) 
     }
 
     return (
-        <main ref={track} className={styles.track} aria-label={locale === "ko" ? "사계절을 지나는 3D 풍경" : "A journey through four seasons"}>
+        <section id="seasons-world" ref={track} className={styles.track} aria-label={locale === "ko" ? "사계절을 지나는 3D 풍경" : "A journey through four seasons"}>
             <div ref={frame} className={styles.frame} data-scene="loading" data-appearance="day">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className={styles.poster} src="/third-portfolio/seasons/winter-poster.webp" width={1920} height={1080} alt="" fetchPriority="high" />
@@ -181,6 +181,6 @@ export default function SeasonsJourney({ locale }: { locale: PortfolioLocale }) 
                     </button>
                 </div>
             </div>
-        </main>
+        </section>
     );
 }
