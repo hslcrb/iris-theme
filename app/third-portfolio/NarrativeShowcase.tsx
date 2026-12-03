@@ -50,7 +50,7 @@ export default function NarrativeShowcase({ locale, hasFinale = false }: { local
                     <p className={styles.introNote}>{t.description}</p>
                 </div>
             </section>
-            <section className={styles.work} id="selected-work" aria-labelledby="selected-work-heading">
+            <section className={styles.work} id="selected-work" tabIndex={-1} aria-labelledby="selected-work-heading">
                 <header className={styles.workHeader}>
                     <h2 id="selected-work-heading">{t.selected}</h2>
                     <a href="#project-notes" onClick={() => { if (projectNotes.current) projectNotes.current.open = true; }}>{t.readAll}</a>

@@ -165,6 +165,7 @@ export default function SeasonsJourney({ locale }: { locale: PortfolioLocale }) 
                 <img className={styles.poster} src="/third-portfolio/seasons/winter-poster.webp" width={1920} height={1080} alt="" fetchPriority="high" />
                 <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
                 <div className={styles.shade} aria-hidden="true" />
+                <a className={styles.skipWork} href="#selected-work">{locale === "ko" ? "작업 바로 보기" : "Skip to selected work"}</a>
                 <div className={styles.copyLayer}>
                     {JOURNEY_COPY.map((copy, index) => (
                         <div key={index} ref={el => { cards.current[index] = el; }} className={`${styles.copy} ${index === 0 || index === 4 ? styles.center : styles.side}`} style={{ opacity: index === 0 ? 1 : 0, visibility: index === 0 ? "visible" : "hidden" }}>
