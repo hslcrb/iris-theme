@@ -111,7 +111,7 @@ export default function GitHubActivity({ locale = "ko" }: { locale?: PortfolioLo
             <div className={styles["activity-heading"]}>
                 <h3 className={styles["activity-title"]}>
                     <a href={CONTRIBUTION_PROFILE} className={styles["profile-link"]}>
-                        <Image src="/old-third-portfolio/profile/github-white.svg" width={22} height={22} alt="" aria-hidden="true" />
+                        <Image src="/third-portfolio/archived-landing/profile/github-white.svg" width={22} height={22} alt="" aria-hidden="true" />
                         <span>{isKorean ? "깃허브 기여 기록" : "GitHub contributions"}</span>
                     </a>
                 </h3>
