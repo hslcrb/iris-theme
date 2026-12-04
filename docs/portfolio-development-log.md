@@ -4319,6 +4319,84 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
+<!-- announcement:revision 39cebd12f6f02fbf96866170c00d8fc661de0a7f -->
+
+<a id="global-journal-announcement-system"></a>
+
+<!-- announcement:entry {"anchor":"global-journal-announcement-system","en":"Development updates now appear across IRIS.","ko":"개발 기록의 최신 변경 사항을 IRIS 전역에서 안내합니다."} -->
+
+<!-- journal:en -->
+## Part XXXVI: Mandatory global development announcements
+
+### 4 December 2026: Confirming the archived portfolio navigation
+
+Before introducing the announcement system, the existing desktop header and INDEX navigation were inspected. Both already provide an Archived Third Portfolio link to the independent archive at `/old-third-portfolio/ko/`. The corresponding entries are retained rather than duplicated. This preserves the distinction between the current portfolio and its earlier edition, including the separately cloned content inside the current portfolio.
+
+The previous journal architecture documentation was deployed from commit `67c288c839bd3da97661b319e85cb9207b839a16`. Cloudflare build `43d84613-32de-4d0d-916a-b7856c934f30` completed successfully. Its logs reported 390 headings in each language, zero untranslated source fragments and successful verification of all three journal exports. The deployment receipt `24edf539-7011-4a58-af71-04162975696a` assigned all traffic to version `0cc9d030-9887-4bdd-9b02-e15978c74977`. This is evidence for the preceding journal release, not a claim that the new announcement interface has already passed production verification.
+
+### 4 December 2026: Connecting the journal to a mandatory announcement
+
+Every new development entry must now include a concise public announcement in English and Korean. The canonical Markdown remains the sole editorial source; a separate announcement document or independently maintained page-level message would introduce an unnecessary possibility of inconsistency. The announcement metadata is placed between the entry's unique explicit anchor and its bilingual journal blocks. The most recent valid entry supplies the site-wide notice, and its anchor supplies the destination when a visitor opens that notice.
+
+The new validator checks the registration boundary, entry anchors, metadata shape, language fields, length limits, duplicates, bilingual block ordering and completeness. Existing historical entries preceding the boundary remain intact without retroactively inventing notices. Newly added entries following the boundary cannot omit their announcement. Each notice is limited to 100 Unicode code points per language, must contain ordinary text without control characters or angle brackets, and must match its associated anchor.
+
+A revision seal additionally prevents an edited journal from silently publishing with its previous registration. The seal is the Git blob SHA-1 digest of the complete canonical Markdown after the revision field has been normalized to its pending value. Editing the narrative, metadata or historical material invalidates the registered digest. The explicit command `npm run register:announcement` validates the entry structure and calculates the replacement seal. The build does not repair or register it automatically. This provides a deterministic integrity check rather than a security signature or an assessment of whether the announcement's wording is sufficiently informative.
+
+When a notice is absent, malformed or stale, the validator throws an actionable `[ANNOUNCEMENT REQUIRED]` error explaining that a bilingual announcement must be added and registered. Compilation stops before a new static site can be published. The ordinary Markdown rendering process removes the control metadata while preserving the bilingual narrative and anchors. The agent instructions now require registration after each edit, including corrections, and prohibit moving the historical boundary or bypassing validation.
+
+### 4 December 2026: Installing a single global announcement component
+
+The component is mounted once by the application root layout in `app/layout.tsx`, as the first visible body child. Individual routes do not need to import or render it. The root reads the canonical journal on the server and supplies only the validated latest announcement to the client component. The component selects the localized text using the route and links to the corresponding journal anchor. The ordinary English routes use English; Korean and presentation routes use Korean.
+
+The visual form is a compact full-width strip with bracketed quotation text and an outward-link indication. It uses the locally hosted Pretendard GOV variable font rather than a new external font dependency. Its background and foreground use the shared paper and ink theme tokens, giving a white background in light mode and following the site's dark and Deep modes. The initial height reservation is 40 pixels on larger screens and 56 pixels at the mobile breakpoint. Text can wrap, and a ResizeObserver updates the measured height so the surrounding page can reserve the appropriate space.
+
+The implementation adjusts the main header, reading progress, journal sticky navigation, current and archived portfolio headers, portfolio-show navigation and presentation stage dimensions. The notice is not inserted inside each page and is not dismissible. Existing page layouts retain their own independent content and interactions. The global announcement itself follows the shared site theme rather than overriding the intentionally dark styling of individual archived content.
+
+### 4 December 2026: Verification and release boundary
+
+The interrupted implementation left a previously created component in the feature branch. The existing file was read and retained instead of overwriting it. Duplicate package-script registrations introduced during resumption were removed, leaving a single registration command, a single announcement regression suite invocation and a single export verifier invocation. The remaining changes were divided into small commits to preserve inspectable development history.
+
+Regression tests cover valid registration, stale revisions, omitted announcements, duplicate anchors, missing languages, malformed bilingual blocks and the presence of exactly one root component mount. The static export verifier checks each detected Next.js HTML page for one announcement marker and a link to its journal entry; it also explicitly requires the main page, journal editions and current and archived portfolio pages. Standalone public HTML assets that are not Next.js routes are outside this root-layout contract.
+
+At the time of authoring this entry, the implementation and verification scripts had been committed to the feature branch, but the new production build and browser-level visual inspection had not yet been observed. Successful static verification, native Cloudflare build logs and the active deployment receipt must be checked separately. The failure warning is a build-log error and rejected build status; no external email or messaging notification channel has been configured. The work is organized through issue [#39](https://github.com/hslcrb/iris-theme/issues/39) and the native Git-based deployment process, without introducing GitHub Actions.
+
+<!-- journal:ko -->
+## Part XXXVI: 전역 개발 공지의 의무 등록
+
+### 2026년 12월 4일: 구 제3 포트폴리오 내비게이션 확인
+
+공지 시스템 도입에 앞서 기존 데스크톱 헤더와 INDEX 내비게이션을 확인하였다. 두 영역 모두 독립 구판 주소인 `/old-third-portfolio/ko/`로 연결되는 Archived Third Portfolio 링크를 이미 제공한다. 해당 항목을 중복 생성하지 않고 유지하였다. 이로써 현행 포트폴리오와 이전 판본의 구분 및 현행 포트폴리오 내부에 별도로 복제한 콘텐츠를 함께 보존한다.
+
+앞선 개발기 아키텍처 문서는 커밋 `67c288c839bd3da97661b319e85cb9207b839a16`에서 배포하였다. Cloudflare 빌드 `43d84613-32de-4d0d-916a-b7856c934f30`은 성공적으로 종료되었다. 로그에는 각 언어 제목 390개, 미번역 원문 조각 0개 및 세 개발기 내보내기 결과의 검증 성공이 기록되었다. 배포 기록 `24edf539-7011-4a58-af71-04162975696a`는 버전 `0cc9d030-9887-4bdd-9b02-e15978c74977`에 전체 트래픽을 할당하였다. 이는 직전 개발기 배포에 관한 증거이며 새 공지 인터페이스까지 운영 검증을 통과하였다는 주장은 아니다.
+
+### 2026년 12월 4일: 개발기와 의무 공지의 연결
+
+앞으로 새 개발 기록마다 영어 및 한국어로 간결한 공개 공지를 작성해야 한다. 정본 Markdown을 유일한 편집 원본으로 유지한다. 별도의 공지 문서나 페이지별 독립 메시지를 관리하면 불필요하게 내용이 서로 어긋날 가능성이 생기기 때문이다. 공지 메타데이터는 각 기록의 고유한 명시적 앵커와 한·영 개발기 블록 사이에 배치한다. 가장 최근의 유효한 기록에서 사이트 전역 공지 문구를 가져오고 방문자가 공지를 열었을 때 해당 앵커로 이동하도록 한다.
+
+새 검증기는 등록 경계, 기록 앵커, 메타데이터 형식, 언어 필드, 길이 제한, 중복 여부 및 한·영 블록의 순서와 완전성을 검사한다. 경계 이전의 역사적 기록은 사후적으로 공지를 꾸며 내지 않고 그대로 유지한다. 경계 이후 새로 추가하는 기록은 공지를 생략할 수 없다. 공지 문구는 언어별 유니코드 코드 포인트 100개 이내의 일반 텍스트여야 하며 제어 문자나 꺾쇠괄호를 포함하지 않아야 하고 관련 앵커와 일치해야 한다.
+
+리비전 봉인값을 추가하여 수정된 개발기가 이전 등록 상태로 조용히 공개되는 것을 방지한다. 봉인값은 리비전 필드를 등록 대기 값으로 정규화한 전체 정본 Markdown의 Git blob SHA-1 다이제스트이다. 서술, 메타데이터 또는 이전 기록을 수정하면 기존 등록 다이제스트가 무효화된다. 명시적인 `npm run register:announcement` 명령은 기록 구조를 검증하고 새 봉인값을 계산한다. 빌드는 이를 자동 복구하거나 등록하지 않는다. 이 방식은 결정론적 무결성 검사이지 보안 서명이나 공지 문구의 설명 충실도를 판정하는 장치는 아니다.
+
+공지가 누락되거나 형식이 잘못되었거나 등록이 오래되면 검증기가 한·영 공지 추가 및 등록 방법을 안내하는 `[ANNOUNCEMENT REQUIRED]` 오류를 발생시킨다. 새 정적 사이트가 공개되기 전에 컴파일이 중단된다. 일반 Markdown 렌더링 과정에서는 제어 메타데이터를 제거하면서 한·영 서술과 앵커는 유지한다. 에이전트 지침에는 정정 작업을 포함한 모든 편집 이후 등록해야 한다는 규칙과 과거 기록 경계를 이동하거나 검증을 우회해서는 안 된다는 규칙을 추가하였다.
+
+### 2026년 12월 4일: 단일 전역 공지 컴포넌트 설치
+
+컴포넌트는 애플리케이션 루트 레이아웃인 `app/layout.tsx`에서 첫 번째 가시적 body 자식으로 한 번만 마운트한다. 개별 라우트에서 이를 임포트하거나 렌더링할 필요가 없다. 루트는 서버에서 정본 개발기를 읽고 검증된 최신 공지 데이터만 클라이언트 컴포넌트에 전달한다. 컴포넌트는 라우트를 기준으로 현지화된 문구를 선택하고 대응하는 개발기 앵커로 연결한다. 일반 영문 라우트는 영어를, 한국어 및 발표 라우트는 한국어를 사용한다.
+
+시각적 형식은 인용문과 이중 대괄호 및 외부 이동 표시를 갖춘 간결한 전체 너비의 띠이다. 새로운 외부 글꼴 의존성을 도입하지 않고 로컬 Pretendard GOV 가변 글꼴을 활용한다. 배경색과 전경색에는 공통 paper 및 ink 테마 토큰을 적용하여 라이트 모드에서는 흰색 배경을 제공하고 다크 및 Deep 모드에서도 사이트 테마를 따른다. 초기 높이 예약값은 큰 화면에서 40픽셀, 모바일 분기점에서 56픽셀이다. 문구는 줄바꿈할 수 있으며 ResizeObserver가 실제 측정 높이를 갱신하여 주변 페이지가 적절한 공간을 확보하도록 한다.
+
+메인 헤더, 읽기 진행 표시, 개발기 고정 내비게이션, 현행 및 구판 포트폴리오 헤더, 포트폴리오 쇼 내비게이션과 발표 화면 크기를 조정하였다. 공지는 페이지별로 중복 삽입하지 않으며 닫기 기능을 두지 않는다. 기존 페이지 레이아웃의 독립적인 콘텐츠와 상호작용은 유지한다. 전역 공지 자체는 구판 콘텐츠의 의도적인 어두운 스타일을 덮어쓰지 않고 공통 사이트 테마를 따른다.
+
+### 2026년 12월 4일: 검증 및 배포의 경계
+
+중단되었던 구현 과정에서 기능 브랜치에 기존 공지 컴포넌트가 생성되어 있었다. 기존 파일을 읽은 후 덮어쓰지 않고 유지하였다. 재개 과정에서 중복으로 등록된 패키지 스크립트를 제거하여 등록 명령, 공지 회귀 테스트 실행 및 내보내기 검증기 실행을 각각 하나로 유지하였다. 나머지 변경은 작은 단위의 커밋으로 나누어 검토 가능한 개발 이력을 보존하였다.
+
+회귀 테스트는 올바른 등록, 오래된 리비전, 공지 누락, 중복 앵커, 언어 누락, 잘못 구성된 한·영 블록 및 단일 루트 컴포넌트 마운트를 다룬다. 정적 내보내기 검증기는 감지한 각 Next.js HTML 페이지에 공지 표식 하나와 개발기 항목으로 이어지는 링크가 있는지 검사하며 메인 페이지, 개발기 언어판 및 현행·구판 포트폴리오 페이지의 존재도 명시적으로 요구한다. Next.js 라우트가 아닌 독립 공개 HTML 자산은 이 루트 레이아웃 계약의 적용 범위 밖이다.
+
+이 기록을 작성하는 시점에는 구현 및 검증 스크립트가 기능 브랜치에 커밋되어 있었지만 신규 운영 빌드와 실제 브라우저 시각 검수는 관찰하지 않았다. 정적 검증 성공, Cloudflare 자체 빌드 로그 및 활성 배포 기록은 별도로 확인해야 한다. 실패 경고는 빌드 로그 오류 및 빌드 반려 상태이며 외부 이메일이나 메시지 알림 채널은 설정하지 않았다. 이 작업은 이슈 [#39](https://github.com/hslcrb/iris-theme/issues/39)와 Git 기반 기본 배포 절차에 따라 진행하며 GitHub Actions를 도입하지 않는다.
+
+<!-- journal:end -->
+
 ## Recorded commit sequence
 
 These are the repository records available before the mandatory journal-and-delivery rule was added. Deployment-note commits record releases; they are kept separate from the application changes they describe.
