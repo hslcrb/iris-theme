@@ -34,7 +34,7 @@ export default function ShaderArrival({ locale }: { locale: PortfolioLocale }) {
         const state = playback.current;
         const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
         let gl: WebGL2RenderingContext | null = null;
-        try { gl = surface.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" }); } catch { /* CSS fallback remains visible. */ }
+        try { gl = surface.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" }); } catch { /* The solid black stage remains visible. */ }
         if (!gl) { section.dataset.renderer = "fallback"; return; }
         const context = gl;
         let vertex: WebGLShader | null = null;
@@ -123,7 +123,7 @@ export default function ShaderArrival({ locale }: { locale: PortfolioLocale }) {
             section!.dataset.renderer = "fallback";
         }
         function onContextRestored() {
-            // Do not reuse invalid GPU objects; the static fallback stays usable.
+            // Do not reuse invalid GPU objects; the solid black stage stays usable.
             section!.dataset.renderer = "fallback";
         }
 
@@ -162,7 +162,6 @@ export default function ShaderArrival({ locale }: { locale: PortfolioLocale }) {
 
     return (
         <section ref={root} className={styles.arrival} data-third-portfolio-shader-arrival="" data-renderer="loading" aria-label={korean ? "제3 포트폴리오 오프닝" : "Third Portfolio opening"}>
-            <div className={styles.fallback} aria-hidden="true" />
             <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
             <div className={styles.controls}>
                 <a href="#seasons-world" className={styles.continue}>{korean ? "포트폴리오 보기" : "Enter portfolio"} <ArrowDown size={15} aria-hidden="true" /></a>

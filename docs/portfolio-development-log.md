@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 13702babe1ee097651537e66b4c2816f7489fbea -->
+<!-- announcement:revision 491ece1d9a337fdcfbb713e97d2cb710270b1fcd -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4447,6 +4447,47 @@ The existing edition regression suite is extended to check the ordering, the ind
 ### 2026년 12월 4일: 소스 검사와 배포 계약
 
 기존 판본 회귀 테스트에는 배치 순서, 독립 구판 경계, 시간 모델의 양 끝점, 단조 증가하는 열림 및 픽셀 상한 검사를 추가하였다. 위에는 개념도를 첨부하였으며 실제 프레임 캡처가 아니다. 커넥터 환경은 GitHub 및 Cloudflare API를 읽을 수 있었지만 격리 셸에서는 GitHub의 호스트 이름을 해석할 수 없어 로컬 의존성 설치, 전체 Next.js 빌드 및 브라우저 시각 검사를 수행했다고 주장하지 않는다. 기존 main 자체 트리거를 확인하였으며 `npm ci && npm run build`를 실행하고 정적 내보내기를 기존 Worker에 배포한다. 개발기 등록은 기존 검증기의 정규화된 Git blob 다이제스트를 사용하며 자체 빌드가 이를 독립적으로 승인해야 한다. 소유자는 결과 전달 시 검증된 운영 URL과 정확한 배포 식별 정보도 요구한다. 실제 빌드 및 배포 근거는 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 남기며 대기 중인 빌드를 성공한 릴리스로 표현해서는 안 된다.
+
+<!-- journal:end -->
+
+
+<a id="third-portfolio-solid-black-arrival"></a>
+
+<!-- announcement:entry {"anchor":"third-portfolio-solid-black-arrival","en":"The Third Portfolio removes the purple loading oval before its shader opening.","ko":"제3 포트폴리오 셰이더 진입 전 보라색 로딩 타원을 제거했습니다."} -->
+
+<!-- journal:en -->
+## Part XXXVIII: Removing the unintended purple loading oval
+
+### 4 December 2026: Trace the unwanted shape to the pre-render stage
+
+After the dual-shader release, the owner reported a rough purple oval briefly appearing at the very beginning of the current Third Portfolio. Inspection of [ShaderArrival.module.css](../app/third-portfolio/ShaderArrival.module.css) found the literal radial gradient centered at 55% and 48%, beginning with the purple colour #62609a. The associated decorative fallback element in [ShaderArrival.tsx](../app/third-portfolio/ShaderArrival.tsx) was present in the initial HTML while the canvas was invisible. This is a direct source-level explanation consistent with the reported symptom: before WebGL initialization and its first draw, the browser can paint that gradient. The previous deployment's build verification did not establish actual first-paint appearance. The owner's report supplies that missing observation; this investigation does not claim a new browser capture.
+
+### 4 December 2026: Make the first visible stage a solid black surface
+
+The decorative fallback element and its gradient are removed entirely instead of merely delaying their appearance. The enclosing arrival stage uses pure black, #000, in the initial loading state and in the WebGL failure state. The canvas stays transparent until the existing initialization path has resized and drawn it, and becomes visible only in the ready state. No additional animation, spinner, or replacement shape is introduced. The existing entry link remains available if WebGL is unsupported or lost, while the pause control remains hidden until the renderer is ready. The ripple formula, ATC shader formula, iris timing, viewport bounds, seasonal journey, embedded archive, presentation pages and shared appearance logic are not changed. This is a targeted correction of the pre-render layer, not a redesign of the selected shaders.
+
+### 4 December 2026: Isolate concurrent agent work and verify the candidate
+
+During this task, the owner explicitly required isolated branches for concurrent agents and prohibited main updates without an explicit integration instruction. Accordingly the candidate is prepared on `fix/third-portfolio-solid-black-arrival-20261204` from the inspected main commit `a540c4a4988b8f647654bdca526a979d5d7af56f`. The repository's [agent instructions](../AGENTS.md) now make branch isolation and explicit integration authorization superior to the earlier automatic publication requirement. An open pull request is the handoff boundary; a general implementation or deployment request does not authorize merging. A concurrent change to the canonical journal must be reconciled while retaining each entry and its bilingual announcement, followed by registration of the combined source.
+
+The new regression case in [the portfolio edition tests](../scripts/test-portfolio-editions.mjs) checks the solid background, absence of gradient and fallback markup, initial loading state, hidden canvas, first-draw readiness order, fallback state and remaining entry link. The equivalent source assertions were executed directly against the candidate strings and passed; the former purple-gradient rule was also positively identified in the base source. Full dependency-backed tests, actual browser first-paint inspection and production build verification are not claimed for the isolated candidate. The source is registered using the existing announcement integrity contract and submitted for review without changing main. The existing production URL remains the previous release until an explicitly authorized integration triggers its native Cloudflare build. Actual production receipts must be appended to [deployment](deployment.md) and [verification](verification.md) only once observed.
+
+<!-- journal:ko -->
+## Part XXXVIII: 의도하지 않은 보라색 로딩 타원 제거
+
+### 2026년 12월 4일: 렌더링 전 단계에서 불필요한 도형의 원인 추적
+
+두 셰이더 릴리스 이후 소유자는 현행 제3 포트폴리오의 맨 처음에 엉성한 보라색 타원이 잠시 나타난다고 보고하였다. [ShaderArrival.module.css](../app/third-portfolio/ShaderArrival.module.css)를 검사하여 55%와 48% 위치를 중심으로 보라색 #62609a부터 시작하는 실제 방사형 그라데이션을 발견하였다. [ShaderArrival.tsx](../app/third-portfolio/ShaderArrival.tsx)의 해당 장식용 대체 요소는 캔버스가 보이지 않는 상태에서도 초기 HTML에 존재하였다. 이는 보고된 증상에 부합하는 직접적인 소스 수준의 설명이다. WebGL 초기화와 첫 그리기 이전에 브라우저가 그라데이션을 표시할 수 있기 때문이다. 이전 배포의 빌드 검증은 실제 최초 화면의 외형까지 확인하지 못하였다. 소유자의 보고가 그 누락된 관찰을 제공하며 이번 조사에서 새로운 브라우저 캡처를 수행했다고 주장하지 않는다.
+
+### 2026년 12월 4일: 첫 화면을 순수한 검은색 표면으로 정리
+
+장식용 대체 요소와 그라데이션을 단순히 늦게 표시하는 대신 완전히 제거하였다. 진입 화면 전체는 초기 로딩 상태와 WebGL 실패 상태에서 순수 검정인 #000을 사용한다. 캔버스는 기존 초기화 경로가 크기를 조정하고 첫 프레임을 그릴 때까지 투명한 상태를 유지하며 준비 완료 상태에서만 나타난다. 추가 애니메이션, 로딩 회전 표시 또는 대체 도형을 도입하지 않는다. WebGL을 지원하지 않거나 컨텍스트가 손실된 경우에도 기존 진입 링크를 사용할 수 있으며 일시정지 조작부는 렌더러가 준비될 때까지 숨긴다. 파동 수식, ATC 셰이더 수식, 홍채 전환 시간, 뷰포트 상한, 사계절 여정, 내장 구판, 발표 페이지 및 공통 외관 로직은 변경하지 않는다. 이는 선택한 셰이더의 재설계가 아닌 렌더링 전 계층의 국소적 수정이다.
+
+### 2026년 12월 4일: 동시 에이전트 작업 격리와 후보 검증
+
+이번 작업 도중 소유자는 동시 작업을 위한 격리 브랜치를 명시적으로 요구하고 명시적인 통합 지시 없이는 main 갱신을 금지하였다. 이에 따라 검사한 main 커밋 `a540c4a4988b8f647654bdca526a979d5d7af56f`을 기반으로 `fix/third-portfolio-solid-black-arrival-20261204`에서 후보를 준비한다. 저장소의 [에이전트 지침](../AGENTS.md)은 브랜치 격리와 명시적 통합 권한을 기존 자동 공개 의무보다 우선하도록 정립하였다. 열린 풀 리퀘스트가 인수인계의 경계이며 일반적인 구현 또는 배포 요청은 병합을 승인하지 않는다. 정본 개발기에 동시 변경이 발생하면 각 기록과 한·영 공지를 보존하며 조정하고 통합 원본을 다시 등록해야 한다.
+
+[포트폴리오 판본 테스트](../scripts/test-portfolio-editions.mjs)의 새 회귀 검사는 단색 배경, 그라데이션 및 대체 마크업의 부재, 초기 로딩 상태, 숨겨진 캔버스, 첫 그리기와 준비 완료의 순서, 실패 대체 상태 및 남아 있는 진입 링크를 검사한다. 이에 대응하는 소스 검사를 후보 문자열에 직접 실행하여 모두 통과하였으며 기반 소스에서 기존 보라색 그라데이션 규칙의 존재도 명확히 확인하였다. 격리 후보에 대해 전체 의존성 기반 테스트, 실제 브라우저 최초 화면 검사 및 운영 빌드 검증까지 수행했다고 주장하지 않는다. 기존 공지 무결성 계약에 따라 원본을 등록하고 main을 변경하지 않은 채 검토를 요청한다. 기존 운영 URL은 명시적으로 승인된 통합에 의해 Cloudflare 자체 빌드가 실행되기 전까지 이전 릴리스를 제공한다. 실제 운영 근거는 관찰한 이후에만 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 추가해야 한다.
 
 <!-- journal:end -->
 
