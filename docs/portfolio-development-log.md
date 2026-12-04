@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision b671b428e2808ca3de678354f29132bf18766606 -->
+<!-- announcement:revision d148fba7c7858967d2483e694bd2c7e7bbeee4a3 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4629,6 +4629,99 @@ The work is recorded on the isolated agent/third-portfolio-scanline-transition-2
 ### 2026년 12월 4일: 검증 및 동시 작업 통합의 한계
 
 작업은 격리된 agent/third-portfolio-scanline-transition-20261204 브랜치에 기록한다. 레지스트리 원본과 통합 파일은 GitHub를 통해 커밋하였다. 기존 개발기와 공지 체계를 확인하고 이번 한·영 기록에 신규 공지를 등록한다. 커넥터만 사용하는 이번 작업에서는 전체 의존성 빌드, 실제 WebGL 출력, fullPage 생명주기 상호작용, 모바일 터치 제스처 및 Cloudflare 배포를 실행하거나 검증하지 못하였다. 특히 네이티브 스크롤 설정과 별도의 휠 인계는 실제 브라우저 회귀 검증이 필요하며 화면 캡처를 확보했다고 주장하지 않는다. 영어 번역과 절제된 붉은 색상은 구현상의 선택이다. 격리 작업 당시에는 명시적 통합 승인 전까지 main과 운영 배포를 변경하지 않았다. 이후 소유자가 이 저장소의 열린 PR 전체 병합을 명시적으로 승인하고 지정한 Scanline Bloom을 반드시 배경으로 사용하라고 재차 지시하였다. 이전 셰이더 통합 및 배포 기록인 PR 45를 먼저 병합하였다. 레지스트리 원본을 다시 조회하여 출처 주석 한 줄을 제외한 커밋 파일과 바이트 단위로 대조한 결과 정확히 일치하였다. PR 45의 별도 Part XXXIX를 보존하기 위해 이번 기록은 Part XL로 번호를 조정하며 두 기록과 공지를 모두 통합 원본에 유지한다. 이 통합 기록에서 신규 빌드나 운영 배포 성공을 주장하지 않는다.
+
+<!-- journal:end -->
+
+
+<a id="third-portfolio-scanline-parallel-integration-and-recovery"></a>
+
+<!-- announcement:entry {"anchor":"third-portfolio-scanline-parallel-integration-and-recovery","en":"Document the Scanline Bloom integration and successful build recovery.","ko":"Scanline Bloom 병렬 작업 통합과 빌드 실패·복구 과정을 기록했습니다."} -->
+
+<!-- journal:en -->
+## Part XLI: Parallel integration and recovery of the Scanline Bloom release
+
+### 4 December 2026: Identify the simultaneous work and its integration boundary
+
+The owner requested the remaining pull requests to be merged. At the beginning of that integration pass, the inspected main head was [909c4e2](https://github.com/hslcrb/iris-theme/commit/909c4e2afd199149e10d9d52cee38daacfaafb82), with two open pull requests targeting that same base. [PR #45](https://github.com/hslcrb/iris-theme/pull/45) contained the completed shader opening and solid-black correction narrative, together with its release evidence. [PR #44](https://github.com/hslcrb/iris-theme/pull/44) introduced the AI-native statement and its Scanline Bloom background. Both independently appended a Part XXXIX to the canonical journal and registered an announcement for their respective complete source. The two code changes were largely separable, but their journal appends and revision seals overlapped. Preserving either branch's seal without recomputing it after combining the entries would have violated the publishing contract.
+
+The first integration inspection recovered the actual heads `da1e4fd21625a0bfd3c38e28d5cabebf26f79bde` and `294bdda49b42469a7cf09f1fa33eb7e8ea12c3ef`. It inspected both diffs and validated their journal registrations against the normalized Git blob digests. An integration candidate was prepared in memory to preserve both entries, give them distinct chapter numbers, and check the source compatibility of the opening. Before publishing it, a fresh main read rejected its stale base. This was a protective precondition failure, not a failed production deployment. No branch or commit from that candidate was published and no existing branch was overwritten. The change in main required a fresh inspection rather than repeating the same write.
+
+### 4 December 2026: Establish what the other agent actually merged
+
+The subsequent GitHub inspection showed that the parallel agent had already integrated the two requests. The documentation PR was merged first at 14:54:14 KST as [50bc6ac](https://github.com/hslcrb/iris-theme/commit/50bc6acb7b48f442e93ce43569488473bf2e313f). The Scanline branch then received reconciliation commit [d2b9683](https://github.com/hslcrb/iris-theme/commit/d2b96830f40d81a42df48ed297979d041695c45d) at 14:55:34 KST. Its parents contain the original Scanline journal commit and the newly integrated documentation source. At 14:55:46 KST PR #44 was merged as [622479b](https://github.com/hslcrb/iris-theme/commit/622479b7e56669be302924d15d3dca76bf7ec335), tree `243ede4a27cdfb74e26c3cc27bd2ad4fb838484c`. The API then returned zero open pull requests. The checking agent stopped its competing integration attempt, because the requested result was already present. It did not attribute those merge operations to itself.
+
+The resulting journal retains Part XXXIX for the previous shader release account and Part XL for the AI-native declaration. Their explicit anchors, language pairs and announcements remain separate. Its registered normalized digest is `b671b428e2808ca3de678354f29132bf18766606`, which was independently recalculated and matched. Part XL records the other agent's fresh registry comparison of Scanline Bloom and the attributed local file, excluding the attribution comment. That recorded comparison is historical evidence from the implementing agent, not a newly performed external retrieval in this documentation pass.
+
+### 4 December 2026: Inspect the combined portfolio rather than assume that a clean merge proves behavior
+
+In the integrated [PortfolioExperience.tsx](../app/third-portfolio/PortfolioExperience.tsx), the opening pair is enclosed by FullpagePrelude before SeasonsJourney. [FullpagePrelude.tsx](../app/third-portfolio/FullpagePrelude.tsx) registers the two sections through the existing fullPage loader with native scrolling, while its bounded wheel controller handles navigation between them. The seasonal track remains outside that wrapper. The statement preserves the owner's exact Korean wording: 새로운 AI 네이티브, 이전까지 경험하지 못했던, 보다 올라운더의 인재. Its English copy is an editorial translation. [ShaderArrival.tsx](../app/third-portfolio/ShaderArrival.tsx) now links to the statement instead of directly skipping to the seasons. The earlier solid-black loading stage still has no decorative gradient or fallback element.
+
+The [Scanline Bloom source](../app/third-portfolio/ScanlineBloom.tsx) is retained with the original attribution. The surrounding statement mounts it according to intersection visibility, with the pointer interaction and frame disabled. Its red ink and muted highlights are wrapper settings. The [prelude stylesheet](../app/third-portfolio/FullpagePrelude.module.css) defines the dark statement surface, scrim, staggered opacity and blur transition, and reduced-motion behavior. The implementation is intended to limit the new full-screen transition to the opening pair rather than transform the entire document and compromise the sticky seasonal scene. That intention and the source configuration are visible in the merged files; the actual fullPage lifecycle, wheel handoff and real GPU rendering have not been observed in a browser.
+
+The verification pass repeated 12 direct source assertions against the exact merged commit. These covered the new composition, solid black stage, absence of the unwanted gradient and decorative markup, updated navigation destination, matching statement anchor, exact Korean lines, native-scroll configuration, visibility-gated shader mounting, reduced-motion styling, registry attribution and fullPage cleanup call. All assertions passed. This means those expected source patterns exist; it does not establish that a visual animation, touch gesture or wheel interaction behaves correctly at runtime.
+
+### 4 December 2026: Investigate the failed native build and retry the exact source
+
+The intermediate documentation merge received a successful native build `ed351012-ca5d-4e98-9184-3ec99d7639b8` at 14:55:38 KST. The final Scanline merge then triggered build `5cded29a-cf9a-4cd7-91c4-d27d507d5747` at 14:55:48 KST. Unlike the intermediate build, this attempt ended unsuccessfully at 14:59:02 KST. The build log reported two Turbopack errors from the root layout's Google Fonts integration: Cormorant Garamond and Manrope could not be fetched. The errors occurred in the existing next/font dependency on external font delivery, not in an identified shader or announcement compilation failure. The log establishes the failed font retrieval but does not establish a definitive network-side cause.
+
+The failed build did not displace the previously active production deployment. Rather than altering the root layout, introducing unrelated font changes, bypassing the journal gate or manually uploading assets, the agent used Cloudflare Workers Builds' native retry operation for the identical main commit. Retry `a20325bc-70cb-458c-b078-76d27c381888` was created at 14:59:44 KST and retained the source `622479b7e56669be302924d15d3dca76bf7ec335`. This distinguishes a recovery of the existing release pipeline from a new implementation. The font request succeeded on the retry; the decision to retry did not require changing the approved source. The dependency on external font retrieval remains a potential future reliability issue, even though the second attempt succeeded.
+
+### 4 December 2026: Verify the successful release independently of GitHub
+
+The retry completed successfully at 15:01:18 KST. The build compiled canonical Markdown SHA-256 `14857df42c052ef9aefcd3f2ba9c11ab3f67987c7461e5d1a0d69263efd9e3fc`, prepared 120 journal images and reported 416 English headings and 416 Korean headings, with zero untranslated Korean source fragments. All 18 journal and announcement tests passed. Next.js optimized compilation and TypeScript finished, 35 static pages were generated, and postbuild verified all three full journal exports and the single announcement on 34 exported Next.js pages. The native deploy command uploaded 132 assets and reused 658.
+
+The deployment log reported version `11a20a92-900a-494a-8a01-e62020b7b7ed`. An independent Cloudflare deployment query returned active deployment `0db6b03e-39b7-4e2f-a9b8-065aa8da995c`, assigning 100% traffic to exactly that version. The production domain mapping associates iristheme.rhee.life with the iris-theme Worker. The result was also recorded in [the integration PR discussion](https://github.com/hslcrb/iris-theme/pull/44#issuecomment-7402996221). Subsequent checks in this documentation task obtained the same successful build, exact source and active version again. The [deployment receipt](deployment.md#scanline-bloom-parallel-integration-and-recovery---4-december-2026) and [verification receipt](verification.md#scanline-bloom-integration-verification---4-december-2026) preserve these separate source and release identities.
+
+### 4 December 2026: Leave the outstanding regression work explicit
+
+The integrated [portfolio regression suite](../scripts/test-portfolio-editions.mjs) still contains two assertions against the previous composition and the previous seasonal fragment link. The actual component now uses FullpagePrelude and the statement destination. A direct comparison of the committed assertion patterns with the committed component strings returned a mismatch in both cases. The native production prebuild runs the journal suite, not the entire portfolio-specific suite, which explains why successful production compilation does not resolve this discrepancy. Updating those regression expectations should be a subsequent isolated change that preserves the new statement and the original black-stage checks.
+
+A second source-level concern is that the imported Bloom canvas uses utility class names for absolute positioning and full-size dimensions. The inspected global stylesheet does not import a general Tailwind utility layer, and the statement stylesheet does not include an explicit scoped canvas layout rule. That evidence warrants inspection of the computed dimensions and rendered background. It is not sufficient to declare the deployed canvas visibly broken: other styles, actual export behavior and device rendering have not been evaluated in a browser. The next implementation task should confirm the issue and, if necessary, provide local layout rules rather than indiscriminately enable global utility CSS. No such code correction is included in this documentation-only task.
+
+The browser restriction in [AGENTS.md](../AGENTS.md) was respected. This pass did not run a new public HTTP request, browser capture, full portfolio-specific Node suite, physical-device test or GPU performance measurement. No screenshot is asserted. The checks were performed in separate source, release and bilingual documentation passes without delegating to independent subagents. After an interrupted verification response, the task re-read main and repeated the source assertions instead of blindly repeating a write. The new chapter itself is prepared on `docs/scanline-concurrent-merge-release-journal-20261204`, not directly on main. Its complete combined announcement registration and matching bilingual structure are checked through the connector. The previous two PRs are already integrated and their release is active; this newly authored journal candidate is a separate pending integration, requiring its own native build after explicit authorization.
+
+<!-- journal:ko -->
+## Part XLI: Scanline Bloom 릴리스의 병렬 통합과 빌드 복구
+
+### 2026년 12월 4일: 동시 작업과 통합 경계의 확인
+
+소유자는 남은 풀 리퀘스트의 전체 병합을 요청하였다. 해당 통합 작업을 시작했을 때 검사한 main 헤드는 [909c4e2](https://github.com/hslcrb/iris-theme/commit/909c4e2afd199149e10d9d52cee38daacfaafb82)였으며 같은 기반을 대상으로 하는 열린 풀 리퀘스트 두 개가 존재하였다. [PR #45](https://github.com/hslcrb/iris-theme/pull/45)는 셰이더 오프닝과 검정 화면 수정의 완결된 서술 및 배포 근거를 포함하였다. [PR #44](https://github.com/hslcrb/iris-theme/pull/44)는 AI 네이티브 선언문과 Scanline Bloom 배경을 도입하였다. 양쪽은 독립적으로 정본 개발기에 Part XXXIX를 추가하고 각 전체 원본에 대응하는 공지를 등록하였다. 두 코드 변경의 대부분은 분리할 수 있었지만 개발기 추가 위치와 리비전 봉인값은 겹쳤다. 항목들을 결합한 후 봉인값을 재계산하지 않고 어느 한쪽의 값을 유지하면 공개 계약을 위반하게 된다.
+
+최초 통합 검사에서 실제 헤드인 `da1e4fd21625a0bfd3c38e28d5cabebf26f79bde`와 `294bdda49b42469a7cf09f1fa33eb7e8ea12c3ef`를 확보하였다. 양쪽 변경사항을 검사하고 정규화된 Git blob 다이제스트와 대조하여 개발기 등록을 검증하였다. 두 항목을 모두 보존하고 서로 다른 장 번호를 부여하며 오프닝 소스의 호환성을 확인하기 위한 통합 후보를 메모리에서 구성하였다. 공개하기 직전의 새 main 조회에서 더 이상 유효하지 않은 기반이 발견되어 진행을 중단하였다. 이는 운영 배포의 실패가 아니라 보호를 위한 사전 조건 검사 실패였다. 해당 후보의 브랜치나 커밋을 공개하지 않았으며 기존 브랜치도 덮어쓰지 않았다. main이 바뀌었으므로 같은 쓰기 작업을 반복하지 않고 새로 검사해야 했다.
+
+### 2026년 12월 4일: 다른 에이전트가 실제 통합한 내용의 확인
+
+후속 GitHub 검사 결과 병렬 에이전트가 이미 두 요청을 통합한 상태였다. 문서 PR은 한국 시간 14:54:14에 [50bc6ac](https://github.com/hslcrb/iris-theme/commit/50bc6acb7b48f442e93ce43569488473bf2e313f)로 먼저 병합되었다. 이후 Scanline 브랜치에는 한국 시간 14:55:34의 조정 커밋 [d2b9683](https://github.com/hslcrb/iris-theme/commit/d2b96830f40d81a42df48ed297979d041695c45d)이 추가되었다. 이 커밋의 부모에는 기존 Scanline 개발기 커밋과 새로 통합한 문서 소스가 들어 있다. 한국 시간 14:55:46에 PR #44는 [622479b](https://github.com/hslcrb/iris-theme/commit/622479b7e56669be302924d15d3dca76bf7ec335)로 병합되었으며 트리는 `243ede4a27cdfb74e26c3cc27bd2ad4fb838484c`이다. 그 뒤 API는 열린 풀 리퀘스트가 없음을 반환하였다. 검사 담당 에이전트는 요청한 결과가 이미 존재하므로 경쟁하는 통합 시도를 중단하였다. 다른 에이전트가 수행한 병합을 자신이 실행하였다고 기록하지 않는다.
+
+결과 개발기는 앞선 셰이더 배포 기록을 Part XXXIX로, AI 네이티브 선언을 Part XL로 각각 보존한다. 명시적 앵커, 양쪽 언어판 및 공지 역시 독립적으로 유지된다. 등록된 정규화 다이제스트는 `b671b428e2808ca3de678354f29132bf18766606`이며 독립적으로 다시 계산한 값과 일치하였다. Part XL에는 다른 에이전트가 Scanline Bloom을 새로 조회하여 출처 주석을 제외한 로컬 파일과 대조한 결과가 기록되어 있다. 해당 대조는 구현 담당 에이전트가 남긴 과거 증거이며 이번 문서 작성 과정에서 외부 원본을 새로 가져와 비교한 것은 아니다.
+
+### 2026년 12월 4일: 충돌 없는 병합을 동작 검증으로 간주하지 않고 통합 포트폴리오 검사
+
+통합된 [PortfolioExperience.tsx](../app/third-portfolio/PortfolioExperience.tsx)에서는 오프닝 두 영역이 FullpagePrelude 안에 배치되고 그 뒤에 SeasonsJourney가 이어진다. [FullpagePrelude.tsx](../app/third-portfolio/FullpagePrelude.tsx)는 기존 fullPage 로더에서 두 영역을 기본 스크롤 방식으로 등록하며 별도의 제한된 휠 제어기가 두 영역 사이의 이동을 처리한다. 사계절 트랙은 해당 래퍼 밖에 유지한다. 선언문은 소유자가 지정한 정확한 한국어 문구인 새로운 AI 네이티브, 이전까지 경험하지 못했던, 보다 올라운더의 인재를 보존한다. 영어 문구는 편집 과정에서 번역한 것이다. [ShaderArrival.tsx](../app/third-portfolio/ShaderArrival.tsx)의 진입 링크는 사계절로 직접 건너뛰는 대신 이제 선언문을 가리킨다. 앞서 수정한 단색 검정 로딩 표면에는 여전히 장식용 그라데이션과 대체 요소가 존재하지 않는다.
+
+[Scanline Bloom 원본](../app/third-portfolio/ScanlineBloom.tsx)은 원작자 표기와 함께 보존된다. 주변 선언 영역은 뷰포트 교차 가시성에 따라 이를 마운트하며 포인터 상호작용과 프레임을 비활성화한다. 붉은 잉크와 절제된 강조색은 래퍼의 설정이다. [전환 영역 스타일시트](../app/third-portfolio/FullpagePrelude.module.css)는 어두운 선언 표면과 차광 계층, 순차적인 불투명도 및 블러 전환, 동작 줄이기 처리를 정의한다. 새 전체 화면 전환을 오프닝 두 영역에 제한하여 문서 전체를 변환하고 사계절의 고정형 장면을 훼손하지 않도록 하는 것이 구현의 의도다. 이러한 의도와 소스 설정은 병합된 파일에서 확인할 수 있지만 실제 fullPage 생명주기, 휠 제어 인계 및 GPU 렌더링을 브라우저에서 관찰한 것은 아니다.
+
+검증 단계에서 정확한 병합 커밋에 대해 12개의 직접 소스 검사를 반복하였다. 새 배치, 단색 검정 표면, 불필요한 그라데이션과 장식 마크업의 부재, 갱신된 진입 목적지, 대응 선언 앵커, 정확한 한국어 세 줄, 기본 스크롤 설정, 가시성에 따른 셰이더 마운트, 동작 줄이기 스타일, 레지스트리 출처 표기 및 fullPage 정리 호출을 검사하였다. 모든 검사가 통과하였다. 이는 예상한 소스 패턴들이 존재한다는 의미이며 실제 시각적 애니메이션, 터치 제스처 또는 휠 상호작용의 정상 동작까지 확립하지는 않는다.
+
+### 2026년 12월 4일: 자체 빌드 실패 조사와 동일 소스 재시도
+
+중간 문서 병합은 한국 시간 14:55:38에 자체 빌드 `ed351012-ca5d-4e98-9184-3ec99d7639b8`을 성공적으로 완료하였다. 최종 Scanline 병합은 한국 시간 14:55:48에 빌드 `5cded29a-cf9a-4cd7-91c4-d27d507d5747`을 시작하였다. 중간 빌드와 달리 해당 시도는 한국 시간 14:59:02에 실패로 종료되었다. 빌드 로그는 루트 레이아웃의 Google Fonts 통합에서 발생한 두 개의 Turbopack 오류를 보고하였다. Cormorant Garamond 및 Manrope 글꼴을 가져오지 못하였다. 확인된 오류는 기존 next/font의 외부 글꼴 제공 의존성에서 발생했으며 셰이더나 공지 컴파일의 실패로 확인된 것이 아니다. 로그는 글꼴 요청 실패를 확립하지만 네트워크 측의 정확한 원인까지 확립하지 않는다.
+
+실패한 빌드는 이전 활성 운영 배포를 교체하지 못하였다. 에이전트는 루트 레이아웃을 수정하거나 무관한 글꼴 변경을 도입하거나 개발기 검증을 우회하거나 자산을 수동 업로드하는 대신, 동일한 main 커밋에 대해 Cloudflare Workers Builds의 자체 재시도 기능을 사용하였다. 재시도 `a20325bc-70cb-458c-b078-76d27c381888`은 한국 시간 14:59:44에 생성되었으며 소스 `622479b7e56669be302924d15d3dca76bf7ec335`를 유지하였다. 이를 통해 기존 배포 파이프라인의 복구와 새로운 구현을 구분한다. 재시도에서는 글꼴 요청이 성공하였으며 승인된 소스를 변경할 필요가 없었다. 다만 두 번째 시도가 성공하였어도 외부 글꼴 요청에 대한 의존성 자체는 이후 신뢰성에 영향을 미칠 가능성이 남아 있다.
+
+### 2026년 12월 4일: GitHub와 독립적으로 성공한 운영 배포의 검증
+
+재시도는 한국 시간 15:01:18에 성공적으로 종료되었다. 빌드는 정본 Markdown SHA-256 `14857df42c052ef9aefcd3f2ba9c11ab3f67987c7461e5d1a0d69263efd9e3fc`를 컴파일하고 개발기 이미지 120개를 준비하였다. 영어 제목 416개와 한국어 제목 416개를 생성하였으며 한국어판 미번역 원문 조각은 0개였다. 개발기 및 공지 테스트 18개가 모두 통과하였다. Next.js 최적화 컴파일과 TypeScript 검사가 완료되었고 정적 페이지 35개를 생성하였다. 빌드 후 검사에서 완전한 개발기 내보내기 3개 및 내보낸 Next.js 페이지 34개의 단일 공지를 확인하였다. 자체 배포 명령은 자산 132개를 업로드하고 658개를 재사용하였다.
+
+배포 로그는 버전 `11a20a92-900a-494a-8a01-e62020b7b7ed`를 보고하였다. 독립적인 Cloudflare 배포 조회에서는 해당 버전에 정확히 트래픽 100%를 할당한 활성 배포 `0db6b03e-39b7-4e2f-a9b8-065aa8da995c`를 반환하였다. 운영 도메인 매핑은 iristheme.rhee.life를 iris-theme Worker에 연결한다. 해당 결과는 [통합 PR 토론](https://github.com/hslcrb/iris-theme/pull/44#issuecomment-7402996221)에도 기록하였다. 이번 개발기 작업의 후속 검사에서 동일한 빌드 성공, 정확한 소스 및 활성 버전을 다시 확인하였다. [배포 기록](deployment.md#scanline-bloom-parallel-integration-and-recovery---4-december-2026)과 [검증 기록](verification.md#scanline-bloom-integration-verification---4-december-2026)은 이렇게 구분된 소스 및 배포 식별 정보를 보존한다.
+
+### 2026년 12월 4일: 남은 회귀 검증 작업을 명시
+
+통합된 [포트폴리오 회귀 테스트](../scripts/test-portfolio-editions.mjs)에는 여전히 이전 배치와 이전 사계절 프래그먼트 링크를 가정한 두 검사가 남아 있다. 실제 컴포넌트는 이제 FullpagePrelude와 선언문 목적지를 사용한다. 커밋된 검사 패턴과 커밋된 컴포넌트 문자열을 직접 대조하였을 때 두 경우 모두 불일치하였다. 운영 자체 빌드의 prebuild는 개발기 테스트를 실행하지만 전체 포트폴리오 전용 테스트는 실행하지 않으므로 운영 컴파일의 성공만으로 이 불일치가 해소되지 않는다. 후속 격리 작업에서 새 선언문과 기존 검정 화면 검사를 보존하면서 회귀 테스트의 예상 결과를 갱신해야 한다.
+
+두 번째 소스 수준의 우려는 가져온 Bloom 캔버스가 절대 위치 및 전체 크기를 표현하기 위해 유틸리티 클래스 이름을 사용한다는 점이다. 검사한 전역 스타일시트에는 일반 Tailwind 유틸리티 계층을 임포트하는 구문이 없고 선언 영역 스타일시트에는 명시적인 지역 캔버스 배치 규칙이 없다. 이러한 근거는 계산된 크기와 렌더링된 배경을 검사할 필요성을 보여준다. 다만 다른 스타일과 실제 내보내기 동작 및 기기 렌더링을 브라우저에서 평가하지 않았으므로 운영 캔버스가 시각적으로 깨졌다고 단정할 수는 없다. 다음 구현 작업에서는 문제를 확인하고 필요하다면 전역 유틸리티 CSS를 무분별하게 활성화하는 대신 지역 배치 규칙을 제공해야 한다. 이번 문서 전용 작업에는 그러한 코드 수정이 포함되지 않는다.
+
+[AGENTS.md](../AGENTS.md)의 브라우저 조작 제한을 준수하였다. 이번 작업에서는 새로운 공개 HTTP 요청, 브라우저 캡처, 전체 포트폴리오 전용 Node 테스트, 실제 기기 검사 또는 GPU 성능 측정을 수행하지 않았다. 스크린샷을 확보하였다고 주장하지 않는다. 독립 서브에이전트에게 위임하지 않고 소스 검사, 배포 검토 및 한·영 문서 작성 단계를 분리하여 수행하였다. 검증 응답이 중단된 이후에도 쓰기 작업을 무작정 반복하지 않고 main을 다시 읽고 소스 검사를 반복하였다. 이번 새 장은 main에 직접 작성하지 않고 `docs/scanline-concurrent-merge-release-journal-20261204`에서 준비한다. 결합된 전체 공지 등록과 대응하는 한·영 구조를 커넥터를 통해 검사한다. 앞선 두 PR은 이미 통합되었고 해당 릴리스는 활성 상태이지만 이번 신규 개발기 후보는 별도의 통합 대기 사항으로, 명시적인 승인 후 자체 빌드가 필요하다.
 
 <!-- journal:end -->
 

@@ -1,5 +1,25 @@
 # Deployment
 
+## Scanline Bloom parallel integration and recovery - 4 December 2026
+
+The owner-authorized integrations of [PR #45](https://github.com/hslcrb/iris-theme/pull/45) and [PR #44](https://github.com/hslcrb/iris-theme/pull/44) were completed by a parallel agent in that order. The first merge was `50bc6acb7b48f442e93ce43569488473bf2e313f`; the final merge was [622479b](https://github.com/hslcrb/iris-theme/commit/622479b7e56669be302924d15d3dca76bf7ec335), tree `243ede4a27cdfb74e26c3cc27bd2ad4fb838484c`. The competing integration attempt was stopped when its base ceased to match main. Both journal entries and announcements were preserved, with registered revision `b671b428e2808ca3de678354f29132bf18766606`.
+
+| Release evidence | Observed value |
+| --- | --- |
+| Intermediate documentation build | `ed351012-ca5d-4e98-9184-3ec99d7639b8`, success |
+| Initial final-source build | `5cded29a-cf9a-4cd7-91c4-d27d507d5747`, fail |
+| Initial failure time (UTC) | `2026-12-04T05:59:02.514Z` |
+| Native retry | `a20325bc-70cb-458c-b078-76d27c381888`, success |
+| Retry created / stopped (UTC) | `2026-12-04T05:59:44.485Z` / `2026-12-04T06:01:18.764Z` |
+| Exact deployed source | `622479b7e56669be302924d15d3dca76bf7ec335` |
+| Active deployment | `0db6b03e-39b7-4e2f-a9b8-065aa8da995c` |
+| Active version | `11a20a92-900a-494a-8a01-e62020b7b7ed`, 100% traffic |
+| Domain | `iristheme.rhee.life` / `iris-theme` / production |
+
+The initial final-source build failed because Next.js could not fetch Cormorant Garamond and Manrope from Google Fonts. Cloudflare's existing native retry mechanism recovered the exact same commit without modifying the source, changing deployment configuration or manually uploading assets. The successful retry compiled journal SHA-256 `14857df42c052ef9aefcd3f2ba9c11ab3f67987c7461e5d1a0d69263efd9e3fc`. It passed 18 journal and announcement tests, produced 416 headings per language with zero untranslated Korean fragments, prepared 120 images, passed Next.js compilation and TypeScript, generated 35 static pages, verified the three journal exports and a single announcement on 34 exported Next.js pages. The deployment uploaded 132 assets and reused 658. The logged version matched the independently queried active deployment, including a subsequent query during this documentation task. See [verification](verification.md#scanline-bloom-integration-verification---4-december-2026).
+
+The production URLs are [Third Portfolio](https://iristheme.rhee.life/third-portfolio/ko/) and [AI-native statement development journal](https://iristheme.rhee.life/development/ko/#fullpage-scanline-ai-native-prelude). The newly authored Part XLI describes these observed prior release events and remains an isolated documentation candidate until authorized integration. No fresh HTTP response or browser playback is claimed.
+
 ## Final main checkpoint after shader correction and receipt integration - 4 December 2026
 
 The owner authorized the remaining [PR #43](https://github.com/hslcrb/iris-theme/pull/43), which was merged as [909c4e2](https://github.com/hslcrb/iris-theme/commit/909c4e2afd199149e10d9d52cee38daacfaafb82), tree `d84b314766a44066678c77493e80b86610168036`. Compared with the corrective source `b983152b92259419f18769ad3a94a33cdb56cc98`, only the non-rendered deployment and verification documents changed. The all-path main trigger nevertheless initiated a native build. The earlier response observed it initializing; the subsequent journal task retrieved its completed outcome.

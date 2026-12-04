@@ -1,5 +1,25 @@
 # Verification
 
+## Scanline Bloom integration verification - 4 December 2026
+
+### Concurrent integration and journal preservation
+
+GitHub showed [PR #45](https://github.com/hslcrb/iris-theme/pull/45) merged as `50bc6acb7b48f442e93ce43569488473bf2e313f` at 14:54:14 KST, then [PR #44](https://github.com/hslcrb/iris-theme/pull/44) merged as `622479b7e56669be302924d15d3dca76bf7ec335` at 14:55:46 KST after reconciliation commit `d2b96830f40d81a42df48ed297979d041695c45d`. The checking agent rejected its stale integration candidate and did not publish competing code or overwrite another branch. Both PRs were closed and merged, and the open PR list was empty before this documentation task. The final journal preserves Part XXXIX and Part XL with their distinct bilingual entries and announcements. The independently recalculated normalized Git blob digest matched `b671b428e2808ca3de678354f29132bf18766606`.
+
+### Direct source assertions and outstanding regression findings
+
+Twelve source-level assertions against the exact merged source passed: prelude composition, solid black arrival, no arrival gradient, no placeholder markup, updated statement link, corresponding statement anchor, exact Korean text, native-scroll options, visibility-gated Bloom mounting, reduced-motion styling, registry attribution and the fullPage cleanup call. The previous portfolio-specific test file still expects a direct ShaderArrival-to-SeasonsJourney composition and a direct seasons-world link. Both old assertion patterns were compared against the actual merged source and failed to match. The full Node portfolio test suite was not executed. The native build's journal tests are a separate test scope.
+
+Scanline Bloom's imported canvas markup depends on absolute-position and full-size utility classes. The inspected global stylesheet contains no general Tailwind import, and the prelude stylesheet lacks an explicit scoped canvas-sizing rule. This is a source-supported layout risk, not an observed browser defect. Browser inspection and targeted follow-up work remain necessary. This documentation task does not change application code.
+
+### Build failure and recovery
+
+Native build `5cded29a-cf9a-4cd7-91c4-d27d507d5747` failed for final source `622479b7e56669be302924d15d3dca76bf7ec335` because next/font could not retrieve Cormorant Garamond and Manrope from Google Fonts. Native retry `a20325bc-70cb-458c-b078-76d27c381888` succeeded at 2026-12-04T06:01:18.764Z for the same commit. Its logs establish journal SHA-256 `14857df42c052ef9aefcd3f2ba9c11ab3f67987c7461e5d1a0d69263efd9e3fc`, 416 headings per language, zero untranslated Korean fragments, 18 passing tests, successful Next.js compilation and TypeScript, 35 static pages, three journal exports, 34 single-announcement page checks, and version `11a20a92-900a-494a-8a01-e62020b7b7ed`. A separate deployment query established that exact version at 100% traffic under deployment `0db6b03e-39b7-4e2f-a9b8-065aa8da995c`. The domain mapping was confirmed again in the current documentation task. See [deployment](deployment.md#scanline-bloom-parallel-integration-and-recovery---4-december-2026) and [PR evidence](https://github.com/hslcrb/iris-theme/pull/44#issuecomment-7402996221).
+
+### Verification boundary
+
+No new browser operation, screenshot, direct HTTP request, physical-device test, GPU measurement or full portfolio-specific Node suite was performed. The interrupted verification response was recovered by re-reading main and rerunning the direct source assertions, not by repeating a repository write. The newly authored Part XLI and these receipts are prepared on an isolated branch; their own full compile and deployment have not been observed. Earlier build results are evidence for the already integrated production source, not for this new documentation candidate.
+
 ## Final main checkpoint verification - 4 December 2026
 
 The journal completion task re-read the previous final main head `909c4e2afd199149e10d9d52cee38daacfaafb82`, the merged PRs #42 and #43, the open PR list (zero before this task), and compared the last two merge commits. The final merge modified only `docs/deployment.md` and `docs/verification.md`. A fresh source inspection passed 12 checks: solid black stage, absence of gradients and fallback markup, loading state, hidden canvas before readiness, visible ready canvas, resize and draw before readiness, retained entry link, fallback state, unchanged GLSL blob, unchanged timing blob and regression test presence. The base announcement revision was independently checked against its normalized Git blob.
