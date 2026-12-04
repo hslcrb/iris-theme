@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision f2727a0e77b88c176a38193a6c2cb03422e6d708 -->
+<!-- announcement:revision b671b428e2808ca3de678354f29132bf18766606 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4589,6 +4589,46 @@ The present documentation work itself is a new task, not a continuation of the e
 이번 개발기 갱신을 위해 정확한 최종 main 소스를 다시 읽었다. 변경되지 않은 GLSL blob과 시간 모델 blob을 포함하여 12개 소스 검사가 다시 모두 통과하였다. Git 병합 성공을 운영 배포 성공의 대리 지표로 사용하지 않도록 GitHub와 Cloudflare를 별도로 조회하였다. 검증된 애플리케이션 및 개발기 릴리스의 구성된 주소는 [현행 한국어 포트폴리오](https://iristheme.rhee.life/third-portfolio/ko/)와 [현행 한국어 개발기 항목](https://iristheme.rhee.life/development/ko/#third-portfolio-solid-black-arrival)이다. 앞선 직접 HTTP 조회는 이용할 수 없었으며 이번 검사는 구성된 도메인, 정확한 소스의 빌드 성공 및 활성 버전을 확인한 것이지 새로운 HTTP 응답이나 브라우저 최초 화면을 관찰한 것이 아니다. 이 커넥터 세션에서 전체 포트폴리오용 Node 테스트 스위트를 실행하지 않았다. 실제 기기 재생, 타원이 사라졌는지에 대한 시각적 확인 및 GPU 성능은 확보한 증거 범위 밖에 있다. 새 스크린샷을 확보했다고 주장하지 않는다. 실제 독립 서브에이전트는 호출하지 않았으며 소스 검사, 한·영 서술 작성, 무결성 검사 및 배포 검토를 구분된 단계로 수행하였다.
 
 이번 문서 작업 자체는 새로운 작업이며 앞서 열려 있던 PR의 병합을 승인한 지시의 연속적인 권한이 아니다. 새 거버넌스에 따라 `docs/third-portfolio-shader-integration-journal-20261204`에 공개하고 검토 대상으로 남긴다. 렌더러, 시간 모델, 원본 셰이더 소스, 과거 번역 카탈로그 또는 생성된 TSX를 수정하지 않고 누락된 시간순 서술과 최종 main 배포 근거를 정본 개발기 및 배포·검증 기록에 추가한다. 기존 등록 스크립트가 사용하는 정규화된 Git blob 다이제스트와 한·영 구조를 커넥터로 검사하며 이 브랜치에서 셸 명령과 새로운 콘텐츠의 전체 빌드를 실행하였다고 주장하지 않는다. 이 새 개발기 장을 운영 열람 페이지에 공개하려면 새로운 명시적 통합 지시와 자체 빌드 성공이 필요하다. 후속 에이전트는 역사적 기록을 보존하고 이전 승인을 영구적 권한으로 해석하지 않으며 이 문서 후보와 이미 검증한 운영 체크포인트를 구분해야 한다.
+
+<!-- journal:end -->
+
+<a id="fullpage-scanline-ai-native-prelude"></a>
+<!-- announcement:entry {"anchor":"fullpage-scanline-ai-native-prelude","en":"Add a full-screen AI-native statement with Scanline Bloom","ko":"제3 포트폴리오에 셰이더와 AI 네이티브 문구 전환 추가"} -->
+<!-- journal:en -->
+
+## Part XL: An AI-native statement between the opening and the seasons
+
+### 4 December 2026: Establish the transition boundary
+
+The owner requested a full-screen transition between the current shader opening and the former four-season 3D hero. Three supplied reference frames showed successive stages of text resolving from blur into legible lines. The white reference surface was not to be reproduced. The selected background was [Scanline Bloom by kedhareswer](https://21st.dev/@kedhareswer/components/scanline-bloom). The initial placeholder copy was superseded by the owner's explicit three-line AI-native statement. The Korean words are retained literally, while the English edition uses an editorial translation.
+
+### 4 December 2026: Integrate the source and protect the seasonal track
+
+The current [portfolio composition](../app/third-portfolio/PortfolioExperience.tsx) places ShaderArrival before SeasonsJourney. The latter is a long native-scroll track with a sticky WebGL viewport, so making the whole document a conventional transformed fullPage slide would risk breaking its progress calculation. The existing dependency already pins fullPage.js 4.0.41 and exposes a shared loader. The new [FullpagePrelude](../app/third-portfolio/FullpagePrelude.tsx) uses that loader in native-scroll mode for the opening pair, with a bounded smooth wheel transition to the next section. The seasonal track and the archive remain outside the prelude. The opening link now targets the statement rather than skipping it.
+
+The [Scanline Bloom source](../app/third-portfolio/ScanlineBloom.tsx) was retrieved directly from the component registry and attributed to its author. The BloomStatement wrapper mounts the shader when the statement intersects the viewport and removes it when it leaves, limiting GPU work outside the scene. The dark red ink, softer highlights, dark surface, disabled frame and pointer lens are deliberate adaptations rather than changes to the original shader mathematics. The [local stylesheet](../app/third-portfolio/FullpagePrelude.module.css) layers a dark scrim below the centered words and staggers their opacity, blur and translation. Reduced-motion styling removes the reveal transitions and the wheel controller yields to ordinary scrolling.
+
+### 4 December 2026: Verification and concurrent integration limits
+
+The work is recorded on the isolated agent/third-portfolio-scanline-transition-20261204 branch. The original registry source and the integration files were committed through GitHub. The existing journal and announcement mechanism were examined and this bilingual entry registers the new notice. The full dependency build, real WebGL output, fullPage lifecycle interactions, mobile touch gestures and Cloudflare release have not been executed or verified in this connector-only pass. In particular, the native-scroll configuration and custom wheel handoff require real browser regression testing; no visual screenshot is claimed. The English copy and muted red palette are implementation choices. At the time of the isolated pass, main and production were intentionally unchanged pending authorization. The owner subsequently explicitly authorized merging all open pull requests in this repository and reiterated that the background must be the specified Scanline Bloom component. PR 45, containing the earlier shader integration and release account, was merged first. A fresh registry retrieval was compared byte for byte with the committed shader after excluding its attribution comment and matched exactly. This entry is renumbered to Part XL to preserve the distinct Part XXXIX from PR 45; both records and announcements remain in the reconciled source. No new build or production deployment is claimed in this integration record.
+
+<!-- journal:ko -->
+
+## Part XL: 오프닝과 사계절 사이의 AI 네이티브 선언
+
+### 2026년 12월 4일: 화면 전환의 경계 설정
+
+소유자는 현행 셰이더 오프닝과 종전 첫 히어로인 사계절 3D 사이에 전체 화면 전환을 요청하였다. 제공된 세 참고 화면은 흐릿한 텍스트가 순차적으로 선명해지는 과정을 보여주었다. 참고 화면의 흰 배경은 재현하지 않고 [kedhareswer의 Scanline Bloom](https://21st.dev/@kedhareswer/components/scanline-bloom)을 배경으로 선택하였다. 최초 임시 문구는 소유자가 직접 지정한 AI 네이티브 세 줄 문구로 대체하였다. 한국어 원문은 그대로 유지하고 영어판은 의미에 맞게 번역하였다.
+
+### 2026년 12월 4일: 원본 통합과 사계절 스크롤 보호
+
+현행 [포트폴리오 구성](../app/third-portfolio/PortfolioExperience.tsx)은 ShaderArrival 다음에 SeasonsJourney를 배치한다. 후자는 고정형 WebGL 뷰포트를 가진 긴 네이티브 스크롤 트랙이므로 문서 전체를 일반적인 변환형 fullPage 슬라이드로 만들면 진행률 계산이 깨질 위험이 있다. 기존 의존성에는 fullPage.js 4.0.41과 공용 로더가 이미 존재한다. 새 [FullpagePrelude](../app/third-portfolio/FullpagePrelude.tsx)는 오프닝 두 화면에 해당 로더를 네이티브 스크롤 모드로 사용하고 다음 영역까지 제한적인 부드러운 휠 전환을 제공한다. 사계절 트랙과 구판은 전환 영역 밖에 유지한다. 오프닝 링크도 선언문을 건너뛰지 않도록 변경하였다.
+
+[Scanline Bloom 원본](../app/third-portfolio/ScanlineBloom.tsx)은 컴포넌트 레지스트리에서 직접 가져오고 원작자를 명시하였다. BloomStatement 래퍼는 선언문이 화면에 진입할 때 셰이더를 마운트하고 벗어날 때 제거하여 장면 밖 GPU 작업을 제한한다. 어두운 붉은 잉크, 부드러운 강조색, 어두운 배경, 프레임과 포인터 렌즈 비활성화는 원본 셰이더 수식을 바꾸지 않는 의도적인 조정이다. [전용 스타일시트](../app/third-portfolio/FullpagePrelude.module.css)는 중앙 문구 아래 어두운 막을 배치하고 투명도, 블러, 위치를 순차적으로 전환한다. 모션 감소 설정에서는 등장 전환을 없애고 휠 제어도 일반 스크롤에 양보한다.
+
+### 2026년 12월 4일: 검증 및 동시 작업 통합의 한계
+
+작업은 격리된 agent/third-portfolio-scanline-transition-20261204 브랜치에 기록한다. 레지스트리 원본과 통합 파일은 GitHub를 통해 커밋하였다. 기존 개발기와 공지 체계를 확인하고 이번 한·영 기록에 신규 공지를 등록한다. 커넥터만 사용하는 이번 작업에서는 전체 의존성 빌드, 실제 WebGL 출력, fullPage 생명주기 상호작용, 모바일 터치 제스처 및 Cloudflare 배포를 실행하거나 검증하지 못하였다. 특히 네이티브 스크롤 설정과 별도의 휠 인계는 실제 브라우저 회귀 검증이 필요하며 화면 캡처를 확보했다고 주장하지 않는다. 영어 번역과 절제된 붉은 색상은 구현상의 선택이다. 격리 작업 당시에는 명시적 통합 승인 전까지 main과 운영 배포를 변경하지 않았다. 이후 소유자가 이 저장소의 열린 PR 전체 병합을 명시적으로 승인하고 지정한 Scanline Bloom을 반드시 배경으로 사용하라고 재차 지시하였다. 이전 셰이더 통합 및 배포 기록인 PR 45를 먼저 병합하였다. 레지스트리 원본을 다시 조회하여 출처 주석 한 줄을 제외한 커밋 파일과 바이트 단위로 대조한 결과 정확히 일치하였다. PR 45의 별도 Part XXXIX를 보존하기 위해 이번 기록은 Part XL로 번호를 조정하며 두 기록과 공지를 모두 통합 원본에 유지한다. 이 통합 기록에서 신규 빌드나 운영 배포 성공을 주장하지 않는다.
 
 <!-- journal:end -->
 
