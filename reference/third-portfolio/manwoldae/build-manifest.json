@@ -1,0 +1,28 @@
+{
+  "source": "reference/third-portfolio/manwoldae/manwoldae.blend",
+  "meshObjects": 64,
+  "uniqueMeshData": 55,
+  "placedTriangles": 160679,
+  "historicalScope": "Imagined central palace scene, not a measured reconstruction",
+  "rawGlbBytes": 6747964,
+  "glb": {
+    "bytes": 1240852,
+    "sha256": "28967ac9a50502879df0f61e3eb637248f5a5e1e226e761e766d52e22e72ff32",
+    "bufferExtension": "EXT_meshopt_compression",
+    "meshes": 55,
+    "nodes": 128,
+    "imageTextures": 0
+  },
+  "posters": {
+    "wide": {
+      "width": 1440,
+      "height": 900,
+      "bytes": 167362
+    },
+    "portrait": {
+      "width": 760,
+      "height": 1200,
+      "bytes": 83304
+    }
+  }
+}
