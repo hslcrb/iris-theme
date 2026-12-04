@@ -1,4 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import SiteAnnouncement from "@/components/site-announcement";
+import { readJournalAnnouncements } from "@/lib/journal-announcements.mjs";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { DeepModeEasterEgg } from "@/components/deep-mode-easter-egg";
 import { automaticThemeColors, deepModeBootstrap } from "@/lib/color-mode";
@@ -36,12 +40,15 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+    const source = readFileSync(join(process.cwd(), "docs", "portfolio-development-log.md"), "utf8");
+    const announcement = readJournalAnnouncements(source).latest;
     return (
         <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
             <head>
                 <script id="iris-color-mode" dangerouslySetInnerHTML={{ __html: deepModeBootstrap }} />
             </head>
             <body>
+                <SiteAnnouncement announcement={announcement} />
                 <DeepModeEasterEgg />
                 {children}
             </body>
