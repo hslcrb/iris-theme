@@ -290,6 +290,7 @@ export function IrisExperience() {
                 <span className="header-caption">THE WORLD OF RHEE</span>
                 <nav className="desktop-nav" aria-label="Main navigation">
                     <a href="/third-portfolio/ko/">Third Portfolio</a>
+                    <a href="/old-third-portfolio/ko/">Archived Third Portfolio</a>
                     <a href="/portfolio-shows/">Portfolio shows</a>
                     <a href="#selected-work">Selected work</a>
                     <a href="#about">About</a>
@@ -333,6 +334,9 @@ export function IrisExperience() {
                         ))}
                         <Link className="index-journal" href="/third-portfolio/ko/" onNavigate={closeMenu}>
                             Third Portfolio <ArrowUpRight aria-hidden="true" />
+                        </Link>
+                        <Link className="index-journal" href="/old-third-portfolio/ko/" onNavigate={closeMenu}>
+                            Archived Third Portfolio <ArrowUpRight aria-hidden="true" />
                         </Link>
                         <Link className="index-journal" href="/development/" onNavigate={closeMenu}>
                             Development journal <ArrowUpRight aria-hidden="true" />
