@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision c3447cd7720cb448b189a6ea3e40ad81ff91736a -->
+<!-- announcement:revision 0c7d7b6a36c759c321ec003417dc57a23aba024e -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4728,7 +4728,7 @@ The browser restriction in [AGENTS.md](../AGENTS.md) was respected. This pass di
 
 <a id="ai-native-staggered-blur-reveal"></a>
 
-<!-- announcement:entry {"anchor":"ai-native-staggered-blur-reveal","en":"Document the AI-native statement's staggered blur reveal and typography.","ko":"AI 네이티브 선언문에 적용된 순차 블러 해제 효과와 타이포그래피를 기록했습니다."} -->
+<!-- announcement:entry {"anchor":"ai-native-staggered-blur-reveal","en":"Document the AI-native statement's typography, staggered reveal and visual diagrams.","ko":"AI 네이티브 선언문의 타이포그래피, 순차 블러 해제 효과 및 SVG 도식을 기록했습니다."} -->
 
 <!-- journal:en -->
 ## Part XLII: The typography and staggered blur reveal of the AI-native statement
@@ -4743,7 +4743,11 @@ The statement is implemented by BloomStatement inside [FullpagePrelude.tsx](../a
 
 The heading's span elements are block-level elements inside a centered grid. The stylesheet applies CSS transitions to three properties, opacity, filter and transform, each with a duration of 0.85 seconds and the standard CSS ease timing function. In the inactive state the selector for the false visibility attribute sets opacity to 0.08, filter to blur(12px), and transform to translateY(12px). Once the attribute becomes true, those overrides no longer match. The properties transition to their ordinary values: full opacity, no blur and no translation. The result is a faint, blurred line rising slightly into focus, rather than a typewriter, clip-path wipe, animated text gradient or per-character effect.
 
+![Source-derived property state diagram: opacity, blur and translation before and after activation, including reduced motion](images/development/2026-12-04-ai-native-reveal-properties.svg)
+
 The first line has the default zero delay, the second has a delay of 0.16 seconds, and the third has a delay of 0.32 seconds. Relative to the common activation moment, the nominal forward intervals are 0 to 850 milliseconds, 160 to 1010 milliseconds, and 320 to 1170 milliseconds. They overlap deliberately instead of waiting for each previous line to finish. The complete nominal reveal therefore spans 1.17 seconds. This is a calculation from the declarations, not a measured frame duration, and does not include page-scroll travel, scheduling latency or shader initialization.
+
+![Millisecond timeline of the three overlapping 850 ms transitions with starts at 0, 160 and 320 ms and endpoints at 850, 1010 and 1170 ms](images/development/2026-12-04-ai-native-reveal-timeline.svg)
 
 The same delays belong to the spans themselves rather than to a forward-only keyframe sequence. Consequently they also apply to a transition back toward the inactive state. A rapid change in visibility can interrupt an in-progress transition; this source does not implement a once-only playback latch or an independent timeline. Those are properties of the existing design, not newly reported visual failures.
 
@@ -4752,6 +4756,8 @@ The same delays belong to the spans themselves rather than to a forward-only key
 BloomStatement initializes its React visibility state to false. Its effect observes the statement element using IntersectionObserver with a threshold of 0.25 and updates the state from the entry's isIntersecting flag. React reflects the state in the data-visible attribute and conditionally mounts the separate Scanline Bloom background. The observer configuration includes a 25 percent threshold, but the callback does not compare intersectionRatio with that threshold; it reads isIntersecting. It would therefore be inaccurate to promise that the text always begins at exactly 25 percent of the element's area. Initial observations and boundary crossings can also influence the callback. The observer is disconnected when the component is unmounted.
 
 The text uses React state and native CSS transitions, without Framer Motion, GSAP or an animation-specific runtime in this component. The existing fullPage.js integration and native smooth-scroll handoff move the viewport between the two opening sections; they do not animate individual letters. The background is the attributed [ScanlineBloom.tsx](../app/third-portfolio/ScanlineBloom.tsx) WebGL component, mounted separately as a decorative layer. Its ink, highlights and shader motion are not applied as filters to the heading. The dark scrim is another separate layer that provides visual contrast beneath the readable white text. These distinctions make it possible to tune the copy, background and scroll behavior independently.
+
+![Source architecture of the observer, React visibility, native CSS, semantic text, scrim and Scanline Bloom rendering layers](images/development/2026-12-04-ai-native-reveal-layers.svg)
 
 The heading uses responsive typography from 25 pixels through a viewport-relative 4.2vw value to a maximum of 66 pixels, font weight 700, line-height 1.4, letter-spacing -0.045em, a grid gap of 0.25em, padding of 24 pixels and maximum width of 95 percent. The Korean word-breaking rule is keep-all. The [portfolio font scope](../app/third-portfolio/portfolio-font.css) supplies Pretendard GOV Variable and its existing fallback stack to the current edition; the source points to the locally hosted font file. These values describe the declared typography, not a computed-style measurement on a particular screen.
 
@@ -4780,7 +4786,11 @@ The new explanatory chapter is prepared on `docs/ai-native-staggered-blur-reveal
 
 제목의 span 요소는 중앙 정렬된 그리드 내부의 블록 요소이다. 스타일시트는 opacity, filter, transform이라는 세 속성에 CSS 전환을 적용하며 각각 지속 시간은 0.85초이고 표준 CSS ease 시간 함수를 사용한다. 비활성 상태에서는 가시성 속성이 false인 경우의 선택자가 불투명도 0.08, 필터 blur(12px), 변환 translateY(12px)를 지정한다. 해당 속성이 true가 되면 이 재정의 선택자가 더 이상 일치하지 않는다. 각 속성은 완전한 불투명도, 블러 없음, 이동 없음이라는 일반 값으로 전환한다. 그 결과는 희미하고 흐릿한 문장이 살짝 위로 올라오면서 초점이 맞춰지는 연출이며 타이핑, clip-path 와이프, 움직이는 텍스트 그라데이션 또는 글자별 효과가 아니다.
 
+![소스 기반 속성 상태 도식: 활성화 전후의 불투명도, 블러와 이동 및 동작 줄이기 처리](images/development/2026-12-04-ai-native-reveal-properties.svg)
+
 첫 줄은 기본 지연 0초, 두 번째 줄은 0.16초, 세 번째 줄은 0.32초의 지연을 갖는다. 공통 활성화 시점을 기준으로 순방향의 명목상 구간은 0~850밀리초, 160~1010밀리초, 320~1170밀리초이다. 각 줄이 완전히 끝날 때까지 기다리지 않고 의도적으로 겹쳐 진행된다. 따라서 전체 명목상 등장 시간은 1.17초이다. 이는 선언값으로부터 계산한 시간이며 실제 측정한 프레임 지속 시간이 아니다. 페이지 스크롤 이동, 실행 일정 지연 또는 셰이더 초기화 시간도 포함하지 않는다.
+
+![0·160·320ms에서 시작하여 850·1010·1170ms에서 종료되는 세 개의 겹치는 850ms 전환 타임라인](images/development/2026-12-04-ai-native-reveal-timeline.svg)
 
 동일한 지연은 순방향 전용 키프레임 시퀀스가 아니라 span 자체에 적용된다. 따라서 비활성 상태로 되돌아가는 전환에도 적용된다. 가시성이 빠르게 바뀌면 진행 중인 전환이 중단될 수 있으며 이 소스는 한 번만 재생하도록 고정하는 상태나 별도 타임라인을 구현하지 않는다. 이는 기존 설계의 특성이며 새롭게 보고된 시각적 장애가 아니다.
 
@@ -4789,6 +4799,8 @@ The new explanatory chapter is prepared on `docs/ai-native-staggered-blur-reveal
 BloomStatement는 React 가시성 상태를 false로 초기화한다. 효과 훅에서 IntersectionObserver와 0.25 임계값을 사용하여 선언 영역을 관찰하고 관찰 항목의 isIntersecting 값으로 상태를 갱신한다. React는 data-visible 속성에 이 상태를 반영하고 별도의 Scanline Bloom 배경을 조건에 따라 마운트한다. 관찰기 설정에는 25% 임계값이 있으나 콜백은 intersectionRatio를 해당 임계값과 비교하지 않고 isIntersecting을 읽는다. 그러므로 항상 요소 면적의 정확히 25%에서 텍스트가 등장하기 시작한다고 약속하는 것은 부정확하다. 최초 관찰과 교차 경계 통과도 콜백에 영향을 미칠 수 있다. 컴포넌트가 언마운트되면 관찰기를 해제한다.
 
 텍스트는 React 상태 및 기본 CSS 전환을 사용하며 이 컴포넌트에 Framer Motion, GSAP 또는 애니메이션 전용 런타임을 임포트하지 않는다. 기존 fullPage.js 통합과 브라우저의 부드러운 스크롤 인계는 두 오프닝 영역 사이에서 뷰포트를 이동시키며 개별 글자를 움직이지 않는다. 배경은 출처를 표시한 [ScanlineBloom.tsx](../app/third-portfolio/ScanlineBloom.tsx) WebGL 컴포넌트로서 별도의 장식 계층에 마운트된다. 잉크, 강조색 및 셰이더 움직임은 제목에 필터로 적용되지 않는다. 어두운 차광층 역시 읽기 쉬운 흰색 텍스트 아래 대비를 확보하는 별도 계층이다. 이러한 구분 덕분에 문구, 배경 및 스크롤 동작을 독립적으로 조정할 수 있다.
+
+![관찰기, React 가시성, 기본 CSS, 의미론적 텍스트, 차광층과 Scanline Bloom의 소스 구조도](images/development/2026-12-04-ai-native-reveal-layers.svg)
 
 제목은 최소 25픽셀, 뷰포트 기준 4.2vw, 최대 66픽셀의 반응형 글자 크기와 글꼴 굵기 700, 줄 높이 1.4, 자간 -0.045em, 그리드 간격 0.25em, 안쪽 여백 24픽셀 및 최대 너비 95%를 사용한다. 한국어 단어 줄바꿈 규칙은 keep-all이다. [포트폴리오 글꼴 범위](../app/third-portfolio/portfolio-font.css)는 현행 판본에 Pretendard GOV Variable과 기존 대체 글꼴 목록을 제공하며 소스는 자체 호스팅 글꼴 파일을 참조한다. 이 값들은 선언된 타이포그래피이며 특정 화면에서 계산된 스타일을 측정한 값은 아니다.
 
@@ -4803,6 +4815,58 @@ BloomStatement는 React 가시성 상태를 false로 초기화한다. 효과 훅
 문서 작성을 마무리하기 전 재시도의 완료 기록을 다시 조회하였다. 동일한 커밋 및 정본 개발기 SHA-256 `888eaaf9f5915d1440f5a09247480ca735a250f516e5fc146e30bb6be61f4f6f`에 대해 한국 시간 15:31:04에 성공적으로 종료되었다. 로그에는 언어별 제목 423개, 한국어판 미번역 조각 0개, 개발기 테스트 18개 통과, TypeScript 컴파일 성공, 정적 페이지 35개, 완전한 개발기 내보내기 3개 및 내보낸 페이지 34개의 단일 공지 검증이 기록되었다. 배포에서는 자산 128개를 업로드하고 662개를 재사용하였다. 로그의 버전 `9235c94b-b423-448e-ac5c-34555573f0ac`은 별도의 배포 조회가 반환한 트래픽 100%의 활성 배포 `72994ca5-a7b9-4a5f-adb2-ff8f66627657`과 일치하였다. 이는 앞서 병합한 Part XLI의 공개 복구를 확립하지만 이번 신규 Part XLII의 공개를 확립하지는 않는다. 증거는 [배포 기록](deployment.md#part-xli-journal-deployment-recovery---4-december-2026)과 [검증 기록](verification.md#ai-native-text-effect-and-part-xli-release-verification---4-december-2026)에 보존한다.
 
 새로운 설명 장은 기존 한·영 정본 Markdown 및 공지 등록 계약을 사용하여 `docs/ai-native-staggered-blur-reveal-20261204`에서 준비한다. 한 에이전트가 소스 검사, 서술 작성 및 검증을 구분된 단계로 수행하였으며 독립 서브에이전트나 브라우저는 호출하지 않았다. 기존 개발기를 보존하고 새 장은 격리 브랜치에서 검토용으로 공개한다. 이번 문서가 main과 운영 열람 페이지에 들어가려면 새로운 명시적 통합 지시가 필요하다. 이미 승인받은 이전 빌드의 재시도는 이 새 장의 병합 권한이 아니다.
+
+<!-- journal:end -->
+
+<a id="ai-native-reveal-visual-evidence"></a>
+
+<!-- announcement:entry {"anchor":"ai-native-reveal-visual-evidence","en":"Add SVG diagrams for the AI-native text timing, properties and rendering layers.","ko":"AI 네이티브 문구의 밀리초 타임라인, 속성 상태 및 렌더링 계층 SVG 도식을 추가했습니다."} -->
+
+<!-- journal:en -->
+## Part XLIII: Making the AI-native reveal visually inspectable
+
+### 4 December 2026: Resume the interrupted documentation handoff
+
+The owner resumed the preceding conversation, explicitly requested that the millisecond diagram and other supporting diagrams be included in the development account, and authorized merging all open pull requests. A second message reported a message-stream error and asked for slower, smaller steps. The repository was checked again instead of treating the previous answer as evidence of completion. The inspected main commit was [5bc9108](https://github.com/hslcrb/iris-theme/commit/5bc9108b35dbe669fccb738f0822a9665abba9e7); [PR 47](https://github.com/hslcrb/iris-theme/pull/47) was open and mergeable with head [27ac826](https://github.com/hslcrb/iris-theme/commit/27ac8263b937390f0f3b47f9e74cec89529c154f), and was the only open PR in the initial listing. The journal on that head contained 4,842 lines and already explained the CSS values, observer and separate WebGL layer, but Part XLII had no image references. Earlier chapters did have screenshot and SVG evidence. Thus the missing material was the visual evidence for this particular explanation, not an absence of the prose itself.
+
+### 4 December 2026: Convert the stylesheet and component into three explanatory SVGs
+
+The source in [FullpagePrelude.module.css](../app/third-portfolio/FullpagePrelude.module.css) and [FullpagePrelude.tsx](../app/third-portfolio/FullpagePrelude.tsx) was inspected again. The first figure in Part XLII is a state comparison: opacity 0.08 to 1, blur(12px) to none, and translateY(12px) to none. It records the same 850 ms CSS ease transition for all three properties and the reduced-motion override. It does not draw an invented linear interpolation or represent a sampled easing curve. The ordinary final transform is represented as none rather than implying that an explicit translateY(0px) declaration exists.
+
+The second figure is a scaled millisecond timeline. Its horizontal coordinate is 340 + 0.65 × elapsed milliseconds; the three bars consequently have equal 552.5 SVG-unit widths for 850 ms, and their left edges are at 340, 444 and 548. Their nominal endpoints are 892.5, 996.5 and 1100.5 SVG units, corresponding to 850, 1010 and 1170 ms. The 200 ms grid is a reading aid, not a frame sampling interval. The overlapping colored bars depict the duration and stagger, not the value of an animated property. The total 1170 ms interval starts at the common activation reference and excludes the time to reach the section, observer scheduling, and shader startup. The Korean and English line labels preserve the actual source strings.
+
+The third figure separates the observer callback, React state, data-visible attribute and CSS from the three display layers. It records the configured threshold .25 and the actual isIntersecting callback, without treating 25 percent as an experimentally established trigger. The foreground is an HTML h2 with three spans, the radial scrim is behind it at z-index -1, and the conditionally mounted Scanline Bloom layer is behind the scrim at z-index -2. FullPage registration and native scrolling move the viewport; they are not the text animation engine. The diagram is a structural model, not a GPU render or a browser screenshot.
+
+### 4 December 2026: Preserve bilingual publishing and prepare the authorized integration
+
+The three original vector assets are stored in docs/images/development with explicit dimensions, viewBox, accessible SVG titles and descriptions, and bilingual labels. Both language blocks in Part XLII receive the same three relative Markdown image references in corresponding positions, with localized alternative text. Existing paragraphs, earlier chapters and the historic commit ledger are retained. This separate chapter records why the figures were added rather than silently rewriting the earlier account. The announcement for the amended chapter is updated, and this follow-up receives its own unique announcement.
+
+The previous announcement seal was independently verified by replacing the revision with PENDING and obtaining the Git blob SHA-1 of the normalized UTF-8 source. It matched c3447cd7720cb448b189a6ea3e40ad81ff91736a exactly. The same algorithm in lib/journal-announcements.mjs is used for the amended source through the GitHub Git-data API. This is equivalent to the hash calculation of the repository registration command; the npm command itself was not available in the connector-only execution path. The full native build remains responsible for running the repository's journal compiler, announcement validator and export checks. No generated TSX, journal artifact or application animation code is edited.
+
+The initial read-only connector inspection encountered an argument-name mismatch; subsequent requests used the documented repository selector and returned the required PR and file data. The reported message-stream interruption was a conversation delivery symptom, not evidence of a repository or deployment failure. No browser automation or independent subagent was used. Source inspection, SVG authoring, registration and integration checks are separate passes by one agent. The owner's new instruction authorizes merging the continued PR, but the GitHub merge result and the actual production deployment must be independently verified; neither is asserted in this pre-integration narrative. Release receipts belong in deployment.md and verification.md once actual results are observed.
+
+<!-- journal:ko -->
+## Part XLIII: AI 네이티브 등장 효과를 시각적으로 검증 가능한 개발기로 확장
+
+### 2026년 12월 4일: 중단된 문서화 작업의 인계와 재개
+
+소유자는 앞선 대화를 이어서 밀리초 도식과 기타 보조 도식을 개발기에 포함할 것을 명시적으로 요구하고 열려 있는 모든 풀 리퀘스트의 병합을 승인하였다. 이어진 메시지에서 메시지 스트림 오류를 언급하며 더 작은 단위로 천천히 진행할 것을 요청하였다. 이전 답변을 완료의 증거로 간주하지 않고 저장소를 다시 검사하였다. 확인한 main 커밋은 [5bc9108](https://github.com/hslcrb/iris-theme/commit/5bc9108b35dbe669fccb738f0822a9665abba9e7)이며, [PR 47](https://github.com/hslcrb/iris-theme/pull/47)은 [27ac826](https://github.com/hslcrb/iris-theme/commit/27ac8263b937390f0f3b47f9e74cec89529c154f)를 헤드로 열려 있었고 병합 가능하였다. 최초 목록에서 열린 PR은 이것 하나였다. 해당 헤드의 개발기는 4,842줄이며 CSS 값, 관찰기 및 별도 WebGL 계층을 이미 설명하고 있었지만 Part XLII에는 이미지 참조가 없었다. 앞선 장들에는 스크린샷과 SVG 증거가 존재하였다. 따라서 부족한 것은 서술 자체가 아니라 해당 설명에 대응하는 시각 자료였다.
+
+### 2026년 12월 4일: 스타일시트와 컴포넌트를 세 개의 설명 SVG로 전환
+
+[FullpagePrelude.module.css](../app/third-portfolio/FullpagePrelude.module.css) 및 [FullpagePrelude.tsx](../app/third-portfolio/FullpagePrelude.tsx)의 소스를 다시 검사하였다. Part XLII의 첫 도식은 불투명도 0.08에서 1, blur(12px)에서 none, translateY(12px)에서 none으로 변하는 상태 비교이다. 세 속성에 동일한 850ms CSS ease 전환이 적용되며 동작 줄이기 재정의가 있음을 기록한다. 존재하지 않는 선형 보간이나 표본 추출된 이징 곡선을 그리지 않았다. 최종 변환은 명시적인 translateY(0px) 선언이 있는 것처럼 표시하지 않고 일반 상태의 none으로 표현하였다.
+
+두 번째 도식은 밀리초 단위의 축척 타임라인이다. 가로 좌표는 340 + 0.65 × 경과 밀리초로 환산한다. 따라서 세 막대는 850ms에 대응하는 동일한 552.5 SVG 단위 너비를 가지며 시작점은 340, 444, 548이다. 명목상 종료점은 892.5, 996.5, 1100.5 SVG 단위로 각각 850, 1010, 1170ms에 대응한다. 200ms 눈금은 읽기 보조 수단이지 프레임 샘플링 간격이 아니다. 겹치는 색상 막대는 속성의 변화량이 아닌 지속 시간과 순차 지연을 나타낸다. 전체 1170ms 구간은 공통 활성화 기준에서 시작하며 영역에 도달하는 시간, 관찰기 실행 일정 및 셰이더 초기화 시간은 제외한다. 한국어와 영어 줄별 표기는 실제 소스 문자열을 보존한다.
+
+세 번째 도식은 관찰기 콜백, React 상태, data-visible 속성, CSS와 세 표시 계층을 분리한다. 설정된 임계값 .25 및 실제 isIntersecting 콜백을 기록하지만 25%를 실험적으로 확정한 발동 지점으로 취급하지 않는다. 전경은 span 세 개가 들어 있는 HTML h2이며 그 뒤에는 z-index -1의 방사형 차광층이, 차광층 뒤에는 z-index -2의 조건부 Scanline Bloom 계층이 존재한다. fullPage 등록과 기본 스크롤은 뷰포트를 이동시키며 텍스트 애니메이션 엔진이 아니다. 이 도식은 구조 모델이지 GPU 출력이나 브라우저 스크린샷이 아니다.
+
+### 2026년 12월 4일: 한·영 공개 구조 보존 및 승인된 통합 준비
+
+세 개의 원본 벡터 자료는 명시적인 크기, viewBox, 접근성 SVG 제목과 설명, 한·영 표기와 함께 docs/images/development에 저장한다. Part XLII 양 언어 블록의 대응하는 위치에 동일한 세 상대경로 Markdown 이미지 참조를 삽입하며 대체 텍스트는 각 언어로 작성한다. 기존 문단, 앞선 장들과 역사적 커밋 장부를 보존한다. 이전 기록을 조용히 다시 쓰는 대신 별도 장에서 도식을 추가한 이유를 기록한다. 보완한 장의 공지를 갱신하고 이번 후속 장에는 고유 공지를 등록한다.
+
+기존 공지 봉인은 revision을 PENDING으로 바꾸고 정규화한 UTF-8 원본의 Git blob SHA-1을 얻어 독립적으로 확인하였다. c3447cd7720cb448b189a6ea3e40ad81ff91736a와 정확히 일치하였다. 수정한 원본에도 lib/journal-announcements.mjs의 동일한 알고리즘을 GitHub Git 데이터 API로 적용한다. 이는 저장소 등록 명령의 해시 계산과 동등하지만 커넥터만 사용하는 실행 경로에서 npm 명령 자체는 실행하지 못하였다. 저장소 개발기 컴파일러, 공지 검증기 및 내보내기 검사는 정식 자체 빌드가 실행해야 한다. 생성된 TSX, 개발기 산출물 및 애플리케이션 애니메이션 코드는 수정하지 않는다.
+
+초기 읽기 전용 커넥터 검사에서 인수 이름 불일치가 발생하였다. 이후 문서화된 저장소 선택자를 사용하여 필요한 PR 및 파일 데이터를 조회하였다. 사용자가 알린 메시지 스트림 중단은 대화 전달 증상이지 저장소 또는 배포 실패의 증거가 아니다. 브라우저 자동화나 독립 서브에이전트는 사용하지 않았다. 한 에이전트가 소스 검사, SVG 작성, 등록 및 통합 검사를 구분된 단계로 수행한다. 소유자의 신규 지시로 이어서 작업한 PR의 병합이 승인되었으나 실제 GitHub 병합 결과 및 운영 배포는 독립적으로 확인해야 한다. 병합 이전의 이 서술에서 둘 중 어느 것도 성공하였다고 주장하지 않는다. 실제 결과를 관찰한 후 배포 및 검증 기록은 deployment.md와 verification.md에 남긴다.
 
 <!-- journal:end -->
 
