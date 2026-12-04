@@ -1,5 +1,25 @@
 # Deployment
 
+## Part XLII–XLIII reveal diagrams and journal production release - 4 December 2026
+
+The owner resumed the interrupted documentation task, asked for the millisecond timeline and other explanatory SVG diagrams, and authorized merging every PR. The continued isolated branch `docs/ai-native-staggered-blur-reveal-20261204` received commit [684781a](https://github.com/hslcrb/iris-theme/commit/684781a656b58df1419f1fd131a88f6c00c36731). Its English and Korean journal blocks preserve the existing narrative, embed three original SVGs, and record the follow-up in Part XLIII. GitHub's raw PR state was clean and mergeable after the initial transient calculation. [PR #47](https://github.com/hslcrb/iris-theme/pull/47) was merged using the reviewed head as the expected SHA. The subsequent main and PR queries confirmed the exact merge commit and no remaining open PRs at that checkpoint.
+
+| Release evidence | Observed value |
+| --- | --- |
+| Deployed main source | `a450b95bbf3b316bff18398da488635d0bbffc5d` |
+| Native trigger | `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc`, GitHub main push, all paths |
+| Native build | `87ec3dbd-54ff-4dc5-9da3-ac00a0e1e1f6`, success |
+| Build created / stopped (UTC) | `2026-12-04T07:03:38.289Z` / `2026-12-04T07:05:03.039Z` |
+| Deployment | `bdb6fedc-37f6-44d2-a12a-9b1208890165` |
+| Deployment creation (UTC) | `2026-12-04T07:04:58.71338Z` |
+| Active version | `562e213b-cdfe-49ee-a8a9-1181f963a0f9`, 100% traffic |
+| Canonical journal SHA-256 | `0744028cebb73e86c3363bfb630843ecf59187debb778afb00f095e79be9ecb2` |
+| Domain | `iristheme.rhee.life` / `iris-theme` / production |
+
+The build completed at 16:05:03 KST. The log established 123 prepared journal images, 432 headings in each language, zero untranslated Korean fragments, 18 passing journal tests, successful Next.js compilation and TypeScript, 35 static pages, and complete article, task-link and local-image verification in all three journal exports. It also verified one global announcement on each of 34 exported Next.js pages. All three new SVG assets were explicitly listed in the upload log. The asset upload reported 132 uploaded and 661 already uploaded. The version in the log matched the independently queried deployment at 100% traffic; a separate domain API query confirmed the production mapping. The existing native trigger, dedicated build token and custom domain were not changed. No manual deployment or GitHub Actions workflow was used.
+
+The earlier Part XLI receipt remains historical evidence; its statement that Part XLII was not yet deployed is superseded by this release. The public entries are [Korean journal](https://iristheme.rhee.life/development/ko/#ai-native-staggered-blur-reveal), [English journal](https://iristheme.rhee.life/development/en/#ai-native-staggered-blur-reveal), [follow-up chapter](https://iristheme.rhee.life/development/ko/#ai-native-reveal-visual-evidence), and [Third Portfolio](https://iristheme.rhee.life/third-portfolio/ko/). See [verification](verification.md#ai-native-reveal-visual-evidence-verification---4-december-2026). This is a Cloudflare build, deployment, version and domain API verification, not a new browser or direct HTTP rendering observation. Receipt-only changes do not alter the rendered canonical journal.
+
 ## Part XLI journal deployment recovery - 4 December 2026
 
 The authorized [PR #46](https://github.com/hslcrb/iris-theme/pull/46) was merged as [5bc9108](https://github.com/hslcrb/iris-theme/commit/5bc9108b35dbe669fccb738f0822a9665abba9e7). Its tree `f756db808af454dbbb5fc1808696bcbea09a3260` matched the reviewed branch tree. Only the three journal and receipt documents changed. The first native build passed compilation and export validation but failed in the deployment stage because the Worker name could not be validated against the build system's expectation. The exact authorized source was retried through the existing Cloudflare Workers Builds mechanism, without changing the source or configuration.
