@@ -9,13 +9,13 @@ export type PortfolioTool = {
     monochrome?: boolean;
 };
 
-const asset = (name: string) => `/images/old-third-portfolio/tools/${name}.svg`;
+const asset = (name: string) => `/images/third-portfolio/archived-landing/tools/${name}.svg`;
 
 export const portfolioTools: readonly PortfolioTool[] = [
     { id: "claude", name: "Claude", category: "AI", detail: "Reasoning and creative collaboration", logo: asset("claude"), color: "#D97757" },
-    { id: "codex", name: "Codex", category: "AI", detail: "Agentic coding and implementation", logo: "/old-third-portfolio/profile/codex-white.svg", color: "#E8ECEF", monochrome: true },
+    { id: "codex", name: "Codex", category: "AI", detail: "Agentic coding and implementation", logo: "/third-portfolio/archived-landing/profile/codex-white.svg", color: "#E8ECEF", monochrome: true },
     { id: "blender", name: "Blender", category: "3D", detail: "3D scenes and visual production", logo: asset("blender"), color: "#EA7600" },
-    { id: "figma", name: "Figma", category: "Design", detail: "Interface design and prototypes", logo: "/images/old-third-portfolio/figma.svg", color: "#A259FF" },
+    { id: "figma", name: "Figma", category: "Design", detail: "Interface design and prototypes", logo: "/images/third-portfolio/archived-landing/figma.svg", color: "#A259FF" },
     { id: "figjam", name: "FigJam", category: "Design", detail: "Journeys, planning and wireframes", logo: asset("figjam"), color: "#9747FF" },
     { id: "illustrator", name: "Illustrator", category: "Design", detail: "Vector artwork and graphics", logo: asset("illustrator"), color: "#FF9A00" },
     { id: "vscode", name: "VS Code", category: "Code", detail: "Editing and development", logo: asset("vscode"), color: "#23A9F2" },
