@@ -12,10 +12,21 @@
     --font-serif: var(--font-portfolio);
 }
 
+/* Preserve the standalone archive typography without changing the current edition. */
+:root {
+    --iris-archive-font-sans: var(--font-sans);
+    --iris-archive-font-serif: var(--font-serif);
+}
+
+#third-portfolio-font-scope [data-portfolio-embedded="true"] {
+    --font-sans: var(--iris-archive-font-sans);
+    --font-serif: var(--iris-archive-font-serif);
+}
+
 #third-portfolio-font-scope,
-#third-portfolio-font-scope *,
-#third-portfolio-font-scope *::before,
-#third-portfolio-font-scope *::after {
+#third-portfolio-font-scope :not([data-portfolio-embedded="true"], [data-portfolio-embedded="true"] *),
+#third-portfolio-font-scope :not([data-portfolio-embedded="true"], [data-portfolio-embedded="true"] *)::before,
+#third-portfolio-font-scope :not([data-portfolio-embedded="true"], [data-portfolio-embedded="true"] *)::after {
     font-family: var(--font-portfolio) !important;
 }
 
