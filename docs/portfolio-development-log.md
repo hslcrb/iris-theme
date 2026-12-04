@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 0c7d7b6a36c759c321ec003417dc57a23aba024e -->
+<!-- announcement:revision ef9fbd65859e29be9d618341ec934474a2446e29 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4867,6 +4867,28 @@ The initial read-only connector inspection encountered an argument-name mismatch
 기존 공지 봉인은 revision을 PENDING으로 바꾸고 정규화한 UTF-8 원본의 Git blob SHA-1을 얻어 독립적으로 확인하였다. c3447cd7720cb448b189a6ea3e40ad81ff91736a와 정확히 일치하였다. 수정한 원본에도 lib/journal-announcements.mjs의 동일한 알고리즘을 GitHub Git 데이터 API로 적용한다. 이는 저장소 등록 명령의 해시 계산과 동등하지만 커넥터만 사용하는 실행 경로에서 npm 명령 자체는 실행하지 못하였다. 저장소 개발기 컴파일러, 공지 검증기 및 내보내기 검사는 정식 자체 빌드가 실행해야 한다. 생성된 TSX, 개발기 산출물 및 애플리케이션 애니메이션 코드는 수정하지 않는다.
 
 초기 읽기 전용 커넥터 검사에서 인수 이름 불일치가 발생하였다. 이후 문서화된 저장소 선택자를 사용하여 필요한 PR 및 파일 데이터를 조회하였다. 사용자가 알린 메시지 스트림 중단은 대화 전달 증상이지 저장소 또는 배포 실패의 증거가 아니다. 브라우저 자동화나 독립 서브에이전트는 사용하지 않았다. 한 에이전트가 소스 검사, SVG 작성, 등록 및 통합 검사를 구분된 단계로 수행한다. 소유자의 신규 지시로 이어서 작업한 PR의 병합이 승인되었으나 실제 GitHub 병합 결과 및 운영 배포는 독립적으로 확인해야 한다. 병합 이전의 이 서술에서 둘 중 어느 것도 성공하였다고 주장하지 않는다. 실제 결과를 관찰한 후 배포 및 검증 기록은 deployment.md와 verification.md에 남긴다.
+
+<!-- journal:end -->
+
+<a id="integrated-history-reader-20261204"></a>
+<!-- announcement:entry {"anchor":"integrated-history-reader-20261204","en":"Trilingual integrated history reader and build input","ko":"한영일 통합 역사 리더와 빌드 원천 추가"} -->
+<!-- journal:en -->
+## Part XLIV: An evidence-linked integrated history reader
+
+### 4 December 2026: Preserving the original journal while adding the history reader
+
+The owner requested a Korean, English and Japanese history compiled from a single Markdown source, without rewriting the existing portfolio copy or replacing previous journal entries. The current main was inspected at f114145ef58a05c7f10bbcd93c6a9d4c46617588. The existing bilingual journal compiler and announcement rules were preserved. A new supplementary [integrated history source](./integrated-development-history.md) uses matched section and evidence identifiers for its three languages; this task entry records implementation rather than duplicating that history. The new reader reuses the journal stylesheet and global appearance tokens. A generator accepts a restricted Markdown grammar, checks source and evidence parity, serializes text as React data rather than executable markup, and generates TSX in the ignored artifacts directory. The package scripts request generation before development, typechecking and the existing prebuild sequence; the reader is designed for the separate development/integrated-history route. Existing portfolio and archived card files are unchanged.
+
+The partial investigation used pinned files, recent commit metadata and two comparisons. The first attempt to construct a Git tree used an incorrect commit metadata shape and stopped before the tree write; the subsequent Git data endpoint supplied the correct tree. The source and generator were committed separately. In the connector JavaScript runtime the actual generator functions accepted five matched sections in each language and nine evidence links, rejected five malformed inputs and demonstrated Korean-source changes without changing the other two language editions. The separate Node test command and full Next.js build were not executed. A local git ls-remote command failed with exit 128 and the message Could not resolve host: github.com; the available Node v22.16.0 is also below the documented minimum. Full ancestry, visual inspection, typechecking, browser accessibility and export verification remain outstanding. No browser automation, production deployment, merge or independent subagent is claimed. The announcement revision is computed with Git blob SHA-1 over the normalized source, matching the existing registration algorithm; the npm registration command itself is not executed in this environment.
+
+<!-- journal:ko -->
+## Part XLIV: 근거와 연결되는 통합 역사 리더
+
+### 2026년 12월 4일: 기존 개발기를 보존하며 역사 리더 추가
+
+소유자는 기존 포트폴리오 카피를 다시 쓰거나 앞선 개발기를 교체하지 않고, 단일 Markdown 원천에서 한국어·영어·일본어 역사를 컴파일하도록 요청하였다. 현행 main f114145ef58a05c7f10bbcd93c6a9d4c46617588을 확인하였다. 기존 한영 개발기 컴파일러와 공지 규칙을 보존하였다. 새 보충 [통합 역사 원천](./integrated-development-history.md)은 세 언어에서 대응하는 절 및 근거 식별자를 사용하며 이번 작업 기록은 역사를 중복 서술하지 않고 구현을 기록한다. 새 리더는 기존 개발기 스타일시트와 전역 외관 토큰을 재사용한다. 생성기는 제한된 Markdown 문법을 받아 원천과 근거 대응 관계를 검사하고 텍스트를 실행 가능한 마크업이 아닌 React 데이터로 직렬화하여 Git 추적에서 제외된 artifacts 디렉터리에 TSX를 생성한다. 패키지 스크립트는 개발·타입 검사·기존 prebuild 순서에 앞서 생성을 요청하며 별도 development/integrated-history 경로에서 읽도록 설계하였다. 기존 포트폴리오와 보존판 카드 파일은 변경하지 않았다.
+
+부분 조사에는 고정 소스, 최근 커밋 메타데이터 및 두 비교 구간을 사용하였다. Git tree 구성의 첫 시도는 잘못된 커밋 메타데이터 형태를 사용하여 tree 쓰기 전에 중단되었고 이후 Git 데이터 엔드포인트에서 정확한 tree를 확보하였다. 원천과 생성기를 구분하여 커밋하였다. 커넥터 JavaScript 실행 환경에서 실제 생성기 함수는 세 언어마다 대응하는 다섯 절과 아홉 근거 링크를 받아들였고 잘못된 입력 다섯 건을 거부했으며 한국어 원천 변경이 다른 두 언어를 변경하지 않음을 확인하였다. 별도 Node 시험 명령과 전체 Next.js 빌드는 실행하지 못하였다. 로컬 git ls-remote 명령은 종료 코드 128과 Could not resolve host: github.com 메시지로 실패하였고 사용 가능한 Node v22.16.0 역시 문서의 최소 버전에 미달한다. 전체 조상 조사, 시각 검토, 타입 검사, 브라우저 접근성 및 export 검증은 남아 있다. 브라우저 자동화, 운영 배포, 병합 또는 독립 서브에이전트 실행을 주장하지 않는다. 공지 revision은 기존 등록 알고리즘과 동일하게 정규화 원천의 Git blob SHA-1으로 계산하며 npm 등록 명령 자체는 이 환경에서 실행하지 못하였다.
 
 <!-- journal:end -->
 
