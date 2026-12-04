@@ -1,5 +1,37 @@
 # Verification
 
+## AI-native reveal visual evidence verification - 4 December 2026
+
+### Source inspection and visual-evidence integrity
+
+The continued documentation branch preserves the preceding Part XLII prose and introduces Part XLIII as a separate bilingual entry, including the owner's follow-up, the source-derived diagram design, the integration process and its limits. The original application behavior was not changed. The three SVG files under `docs/images/development/` use the declarations from the inspected prelude component and CSS rather than invented browser measurements.
+
+| Evidence | Verified content |
+| --- | --- |
+| `2026-12-04-ai-native-reveal-timeline.svg` | Three 850 ms line transitions, delayed by 0, 160 and 320 ms; nominal ends at 850, 1010 and 1170 ms. |
+| `2026-12-04-ai-native-reveal-properties.svg` | Opacity 8% to 100%, blur 12 px to none, translation 12 px to zero, and the transition timing function. |
+| `2026-12-04-ai-native-reveal-layers.svg` | IntersectionObserver and the React visibility state control CSS transitions of the three spans, with Scanline Bloom represented separately as a decorative WebGL layer. |
+
+The canonical Markdown seal was computed from the normalized Git blob, and a fresh retrieval of the committed journal reproduced revision `0c7d7b6a36c759c321ec003417dc57a23aba024e`. Both localized blocks reference the same three evidence paths with localized alternative text and descriptive context. The reviewed branch commit was `684781a656b58df1419f1fd131a88f6c00c36731`. The expected-head merge of PR #47 produced `a450b95bbf3b316bff18398da488635d0bbffc5d`; a separate query confirmed that main head and an empty open-PR list. No forced ref update or generated-reader hand editing was used.
+
+### Native compilation and production deployment
+
+Cloudflare's build record identified the merged source exactly, the existing GitHub main push trigger and a successful outcome. The following results are from native build `87ec3dbd-54ff-4dc5-9da3-ac00a0e1e1f6`, not carried forward from a previous release:
+
+- Prepared 123 journal images with intrinsic dimensions.
+- Compiled canonical Markdown SHA-256 `0744028cebb73e86c3363bfb630843ecf59187debb778afb00f095e79be9ecb2`; 432 headings per language, zero untranslated Korean fragments.
+- Journal and announcement tests: 18 passed, 0 failed, 0 skipped.
+- Next.js 16.4.6 production compilation and TypeScript succeeded, and all 35 static pages were generated.
+- Postbuild verified the complete article, task links and local images for development/index.html, development/en/index.html and development/ko/index.html.
+- Postbuild verified a single global announcement on 34 exported Next.js pages.
+- Asset deployment explicitly listed all three reveal SVGs and completed 132 uploads, with 661 files already uploaded.
+
+The build completed at 2026-12-04T07:05:03.039Z (16:05:03 KST). Its logged version `562e213b-cdfe-49ee-a8a9-1181f963a0f9` was confirmed independently at 100% traffic under deployment `bdb6fedc-37f6-44d2-a12a-9b1208890165`. A further Worker domain API query confirmed `iristheme.rhee.life` routes to `iris-theme` in production. See [deployment](deployment.md#part-xliixliii-reveal-diagrams-and-journal-production-release---4-december-2026).
+
+### Verification boundary and warnings
+
+The original CSS transition declarations remain unchanged. The figures show source-derived nominal timing, not measured frame-by-frame performance. No browser playback, screenshot, GPU capture, physical-device observation or direct HTTP rendering probe was performed. The build issued non-fatal warnings about typeless package modules, disabled build cache and the installed deprecated ESLint version; none caused the compilation, validation or deployment to fail. The existing portfolio-specific regression and shader-layout concerns recorded in earlier receipts remain outside this journal-only change. No new application tests are claimed. The receipt branch changes only the non-rendered deployment and verification documents so it does not invalidate the verified journal content.
+
 ## AI-native text effect and Part XLI release verification - 4 December 2026
 
 The source inspection pinned `5bc9108b35dbe669fccb738f0822a9665abba9e7`. Thirteen direct assertions matched: initial false visibility state, IntersectionObserver threshold and actual isIntersecting callback, separate line spans, data-visible binding, three-property CSS transition, inactive property values, second and third delays, reduced-motion override, statement entry link, absence of a text-motion library import, and the Pretendard GOV font scope. CSS duration and delay arithmetic establishes nominal intervals of 0–850, 160–1010 and 320–1170 ms, not measured browser timing. No application code was modified. Actual browser playback, computed typography, physical-device timing and GPU behavior were not inspected.
