@@ -1,5 +1,11 @@
 # Verification
 
+## AI-native text effect and Part XLI release verification - 4 December 2026
+
+The source inspection pinned `5bc9108b35dbe669fccb738f0822a9665abba9e7`. Thirteen direct assertions matched: initial false visibility state, IntersectionObserver threshold and actual isIntersecting callback, separate line spans, data-visible binding, three-property CSS transition, inactive property values, second and third delays, reduced-motion override, statement entry link, absence of a text-motion library import, and the Pretendard GOV font scope. CSS duration and delay arithmetic establishes nominal intervals of 0–850, 160–1010 and 320–1170 ms, not measured browser timing. No application code was modified. Actual browser playback, computed typography, physical-device timing and GPU behavior were not inspected.
+
+The previously authorized PR #46 native build `a612ee15-fcec-4f18-92fc-6fbb98ad6406` compiled and validated the journal but failed the deployment-stage Worker-name validation. The native same-commit retry `6dc25928-f394-40b8-a012-00d66122f2c8` succeeded at 2026-12-04T06:31:04.464Z. Logs showed 423 headings in each language, zero untranslated Korean fragments, 18 passing journal tests, 35 static pages, three verified journal exports and 34 single-announcement page checks. The logged version `9235c94b-b423-448e-ac5c-34555573f0ac` was confirmed independently at 100% traffic under deployment `72994ca5-a7b9-4a5f-adb2-ff8f66627657`. See [deployment](deployment.md#part-xli-journal-deployment-recovery---4-december-2026). The new explanatory chapter remains in an isolated branch; its full compilation and release have not yet occurred.
+
 ## Scanline Bloom integration verification - 4 December 2026
 
 ### Concurrent integration and journal preservation

@@ -1,5 +1,21 @@
 # Deployment
 
+## Part XLI journal deployment recovery - 4 December 2026
+
+The authorized [PR #46](https://github.com/hslcrb/iris-theme/pull/46) was merged as [5bc9108](https://github.com/hslcrb/iris-theme/commit/5bc9108b35dbe669fccb738f0822a9665abba9e7). Its tree `f756db808af454dbbb5fc1808696bcbea09a3260` matched the reviewed branch tree. Only the three journal and receipt documents changed. The first native build passed compilation and export validation but failed in the deployment stage because the Worker name could not be validated against the build system's expectation. The exact authorized source was retried through the existing Cloudflare Workers Builds mechanism, without changing the source or configuration.
+
+| Release evidence | Observed value |
+| --- | --- |
+| Source | `5bc9108b35dbe669fccb738f0822a9665abba9e7` |
+| Initial build | `a612ee15-fcec-4f18-92fc-6fbb98ad6406`, deployment failure |
+| Initial stopped time (UTC) | `2026-12-04T06:21:40.103Z` |
+| Native retry | `6dc25928-f394-40b8-a012-00d66122f2c8`, success |
+| Retry stopped time (UTC) | `2026-12-04T06:31:04.464Z` |
+| Active deployment | `72994ca5-a7b9-4a5f-adb2-ff8f66627657` |
+| Active version | `9235c94b-b423-448e-ac5c-34555573f0ac`, 100% traffic |
+
+The successful retry compiled canonical journal SHA-256 `888eaaf9f5915d1440f5a09247480ca735a250f516e5fc146e30bb6be61f4f6f`, with 423 headings per language, zero untranslated Korean fragments, 18 passing journal tests, successful Next.js compilation and TypeScript, 35 static pages, three complete journal exports and one announcement on 34 exported Next.js pages. The deployment uploaded 128 assets and reused 662. The version in its log matched the independently queried active deployment. [Part XLI](https://iristheme.rhee.life/development/ko/#third-portfolio-scanline-parallel-integration-and-recovery) belongs to this verified release. The new Part XLII is a separate isolated documentation candidate and is not included in that release. See [verification](verification.md#ai-native-text-effect-and-part-xli-release-verification---4-december-2026). No new browser or direct public HTTP observation is claimed.
+
 ## Scanline Bloom parallel integration and recovery - 4 December 2026
 
 The owner-authorized integrations of [PR #45](https://github.com/hslcrb/iris-theme/pull/45) and [PR #44](https://github.com/hslcrb/iris-theme/pull/44) were completed by a parallel agent in that order. The first merge was `50bc6acb7b48f442e93ce43569488473bf2e313f`; the final merge was [622479b](https://github.com/hslcrb/iris-theme/commit/622479b7e56669be302924d15d3dca76bf7ec335), tree `243ede4a27cdfb74e26c3cc27bd2ad4fb838484c`. The competing integration attempt was stopped when its base ceased to match main. Both journal entries and announcements were preserved, with registered revision `b671b428e2808ca3de678354f29132bf18766606`.
