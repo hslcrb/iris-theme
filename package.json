@@ -4,9 +4,9 @@
     "private": true,
     "license": "GPL-3.0-only",
     "scripts": {
-        "predev": "node scripts/prepare-development-journal.mjs && npm run prepare:21st",
+        "predev": "npm run prepare:integrated-history && node scripts/prepare-development-journal.mjs && npm run prepare:21st",
         "dev": "next dev --hostname 0.0.0.0",
-        "prebuild": "node scripts/vendor-fullpage.mjs && npm run test:journal && npm run prepare:21st",
+        "prebuild": "npm run test:integrated-history && node scripts/vendor-fullpage.mjs && npm run test:journal && npm run prepare:21st",
         "build": "next build",
         "postbuild": "node scripts/normalize-static-segments.mjs && node scripts/verify-development-journal-export.mjs && node scripts/verify-announcement-export.mjs",
         "start": "node scripts/preview.mjs",
@@ -20,7 +20,9 @@
         "notes:presentation": "node scripts/export-presentation-notes.mjs",
         "prepare:21st": "node scripts/build-21st-runtime.mjs",
         "verify:21st": "npm run prepare:21st && node scripts/check-21st-runtime.mjs",
-        "pretypecheck": "npm run prepare:21st",
+        "pretypecheck": "npm run prepare:integrated-history && npm run prepare:21st",
+        "prepare:integrated-history": "node scripts/compile-integrated-history.mjs",
+        "test:integrated-history": "npm run prepare:integrated-history && node --test scripts/test-integrated-history.mjs",
         "prepare:journal": "node scripts/prepare-development-journal.mjs && node scripts/compile-development-journal.mjs"
     },
     "dependencies": {
