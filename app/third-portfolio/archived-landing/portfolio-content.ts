@@ -125,7 +125,7 @@ export const profile = {
         en: "I use AI to explore and implement ideas, then inspect the result, test its behavior and keep the decisions in a development journal.",
         ko: "AI와 함께 아이디어를 넓히고 구현합니다. 결과는 직접 살피고, 동작을 확인하고, 선택한 이유를 개발기에 남깁니다.",
     },
-    portrait: { src: "/old-third-portfolio/profile/rhee-hose.png", width: 413, height: 531 },
+    portrait: { src: "/third-portfolio/archived-landing/profile/rhee-hose.png", width: 413, height: 531 },
     email: "hee@rheehose.com",
     github: "https://github.com/hslcrb",
     mainSite: "https://www.iris.rhee.life/",
