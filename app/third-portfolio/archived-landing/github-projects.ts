@@ -7,7 +7,7 @@ export type GitHubProject = {
     href?: string;
 };
 
-const image = (id: string) => `/old-third-portfolio/projects/github/placeholders/${id}.svg`;
+const image = (id: string) => `/third-portfolio/archived-landing/projects/github/placeholders/${id}.svg`;
 const repository = (name: string) => `https://github.com/hslcrb/${name}`;
 
 /** Sanitized, manually curated metadata. No private source or account payload is shipped. */
