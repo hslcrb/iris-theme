@@ -47,7 +47,6 @@ export default function FullpagePrelude({ opening, statement }: { opening: React
                 afterLoad: () => {}, onLeave: () => {},
             });
         }).catch(() => {});
-        let last = 0;
         let lockUntil = 0;
         function onWheel(e: WheelEvent) {
             if (motion.matches || e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -62,7 +61,6 @@ export default function FullpagePrelude({ opening, statement }: { opening: React
             if (now < lockUntil) { e.preventDefault(); return; }
             if (Math.abs(y - next) < 8 && e.deltaY > 0) return;
             if (Math.abs(y - positions[0]) < 8 && e.deltaY < 0) return;
-            if (now - last > 160) last = now;
             const stops = [...positions, next];
             const target = e.deltaY > 0 ? stops.find(v => v > y + 8) : stops.slice().reverse().find(v => v < y - 8);
             if (target === undefined) return;
