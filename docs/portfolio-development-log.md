@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision d148fba7c7858967d2483e694bd2c7e7bbeee4a3 -->
+<!-- announcement:revision 564b7d7eff77d0eb6ab28daebe23f6e1a6ce0a90 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4722,6 +4722,83 @@ The browser restriction in [AGENTS.md](../AGENTS.md) was respected. This pass di
 두 번째 소스 수준의 우려는 가져온 Bloom 캔버스가 절대 위치 및 전체 크기를 표현하기 위해 유틸리티 클래스 이름을 사용한다는 점이다. 검사한 전역 스타일시트에는 일반 Tailwind 유틸리티 계층을 임포트하는 구문이 없고 선언 영역 스타일시트에는 명시적인 지역 캔버스 배치 규칙이 없다. 이러한 근거는 계산된 크기와 렌더링된 배경을 검사할 필요성을 보여준다. 다만 다른 스타일과 실제 내보내기 동작 및 기기 렌더링을 브라우저에서 평가하지 않았으므로 운영 캔버스가 시각적으로 깨졌다고 단정할 수는 없다. 다음 구현 작업에서는 문제를 확인하고 필요하다면 전역 유틸리티 CSS를 무분별하게 활성화하는 대신 지역 배치 규칙을 제공해야 한다. 이번 문서 전용 작업에는 그러한 코드 수정이 포함되지 않는다.
 
 [AGENTS.md](../AGENTS.md)의 브라우저 조작 제한을 준수하였다. 이번 작업에서는 새로운 공개 HTTP 요청, 브라우저 캡처, 전체 포트폴리오 전용 Node 테스트, 실제 기기 검사 또는 GPU 성능 측정을 수행하지 않았다. 스크린샷을 확보하였다고 주장하지 않는다. 독립 서브에이전트에게 위임하지 않고 소스 검사, 배포 검토 및 한·영 문서 작성 단계를 분리하여 수행하였다. 검증 응답이 중단된 이후에도 쓰기 작업을 무작정 반복하지 않고 main을 다시 읽고 소스 검사를 반복하였다. 이번 새 장은 main에 직접 작성하지 않고 `docs/scanline-concurrent-merge-release-journal-20261204`에서 준비한다. 결합된 전체 공지 등록과 대응하는 한·영 구조를 커넥터를 통해 검사한다. 앞선 두 PR은 이미 통합되었고 해당 릴리스는 활성 상태이지만 이번 신규 개발기 후보는 별도의 통합 대기 사항으로, 명시적인 승인 후 자체 빌드가 필요하다.
+
+<!-- journal:end -->
+
+
+<a id="ai-native-staggered-blur-reveal"></a>
+
+<!-- announcement:entry {"anchor":"ai-native-staggered-blur-reveal","en":"Document the AI-native statement's staggered blur reveal and typography.","ko":"AI 네이티브 선언문에 적용된 순차 블러 해제 효과와 타이포그래피를 기록했습니다."} -->
+
+<!-- journal:en -->
+## Part XLII: The typography and staggered blur reveal of the AI-native statement
+
+### 4 December 2026: Identify the actual text effect, separately from the background
+
+The owner asked which effect was applied specifically to the three-line statement ending in 보다 올라운더의 인재 and requested its development account. This is a source inspection and documentation task, not a request to replace the existing effect. The exact inspected main commit is [5bc9108](https://github.com/hslcrb/iris-theme/commit/5bc9108b35dbe669fccb738f0822a9665abba9e7). The previous chapters explain the shader arrival, Scanline Bloom integration and concurrent merge. This chapter isolates the text's own implementation so a later developer does not mistakenly attribute its reveal to the background shader, the page-scrolling library or the older typewriter effect.
+
+The statement is implemented by BloomStatement inside [FullpagePrelude.tsx](../app/third-portfolio/FullpagePrelude.tsx), with its animation in [FullpagePrelude.module.css](../app/third-portfolio/FullpagePrelude.module.css). It renders a real HTML heading with three separate span elements, in their original order. The Korean strings are 새로운 AI 네이티브, 이전까지 경험하지 못했던, 보다 올라운더의 인재. The English edition renders its existing editorial translation. The text is already present in the rendered markup rather than being assembled a character at a time or drawn into the WebGL canvas. A descriptive name for this combination is Staggered Blur Reveal, or staggered focus reveal; the implementation does not import a separately named animation component.
+
+### 4 December 2026: Derive the starting state and the reveal clock from the stylesheet
+
+The heading's span elements are block-level elements inside a centered grid. The stylesheet applies CSS transitions to three properties, opacity, filter and transform, each with a duration of 0.85 seconds and the standard CSS ease timing function. In the inactive state the selector for the false visibility attribute sets opacity to 0.08, filter to blur(12px), and transform to translateY(12px). Once the attribute becomes true, those overrides no longer match. The properties transition to their ordinary values: full opacity, no blur and no translation. The result is a faint, blurred line rising slightly into focus, rather than a typewriter, clip-path wipe, animated text gradient or per-character effect.
+
+The first line has the default zero delay, the second has a delay of 0.16 seconds, and the third has a delay of 0.32 seconds. Relative to the common activation moment, the nominal forward intervals are 0 to 850 milliseconds, 160 to 1010 milliseconds, and 320 to 1170 milliseconds. They overlap deliberately instead of waiting for each previous line to finish. The complete nominal reveal therefore spans 1.17 seconds. This is a calculation from the declarations, not a measured frame duration, and does not include page-scroll travel, scheduling latency or shader initialization.
+
+The same delays belong to the spans themselves rather than to a forward-only keyframe sequence. Consequently they also apply to a transition back toward the inactive state. A rapid change in visibility can interrupt an in-progress transition; this source does not implement a once-only playback latch or an independent timeline. Those are properties of the existing design, not newly reported visual failures.
+
+### 4 December 2026: Trace visibility, semantic markup and the separate animation layers
+
+BloomStatement initializes its React visibility state to false. Its effect observes the statement element using IntersectionObserver with a threshold of 0.25 and updates the state from the entry's isIntersecting flag. React reflects the state in the data-visible attribute and conditionally mounts the separate Scanline Bloom background. The observer configuration includes a 25 percent threshold, but the callback does not compare intersectionRatio with that threshold; it reads isIntersecting. It would therefore be inaccurate to promise that the text always begins at exactly 25 percent of the element's area. Initial observations and boundary crossings can also influence the callback. The observer is disconnected when the component is unmounted.
+
+The text uses React state and native CSS transitions, without Framer Motion, GSAP or an animation-specific runtime in this component. The existing fullPage.js integration and native smooth-scroll handoff move the viewport between the two opening sections; they do not animate individual letters. The background is the attributed [ScanlineBloom.tsx](../app/third-portfolio/ScanlineBloom.tsx) WebGL component, mounted separately as a decorative layer. Its ink, highlights and shader motion are not applied as filters to the heading. The dark scrim is another separate layer that provides visual contrast beneath the readable white text. These distinctions make it possible to tune the copy, background and scroll behavior independently.
+
+The heading uses responsive typography from 25 pixels through a viewport-relative 4.2vw value to a maximum of 66 pixels, font weight 700, line-height 1.4, letter-spacing -0.045em, a grid gap of 0.25em, padding of 24 pixels and maximum width of 95 percent. The Korean word-breaking rule is keep-all. The [portfolio font scope](../app/third-portfolio/portfolio-font.css) supplies Pretendard GOV Variable and its existing fallback stack to the current edition; the source points to the locally hosted font file. These values describe the declared typography, not a computed-style measurement on a particular screen.
+
+For reduced-motion users, the media query forces the lines to full opacity, removes blur and translation, and disables their transitions. Thus the default hidden visual style does not require an animation in that mode. The separate scrolling controller also yields to ordinary scrolling when its reduced-motion query matches. This does not prove all accessibility or keyboard behavior, but the text remains semantic HTML and has an explicit reduced-motion treatment.
+
+### 4 December 2026: Verify the source and distinguish the previous release from this document
+
+The inspection checked 13 source-level conditions against the exact main commit: initially false visibility, the observer threshold and its actual callback, one span per line, the visibility attribute, the three-property transition, the inactive property values, both stagger delays, reduced-motion rules, the entry link destination, absence of a text-motion library import, and the Pretendard GOV font scope. All matched. The timing values were independently calculated from the CSS durations and delays. No application code was modified and no new implementation defect was claimed from these checks. Actual browser playback, computed styles, intersection timing, responsive screenshots and GPU output were not inspected. The older regression and Bloom layout concerns remain documented in [Part XLI](#third-portfolio-scanline-parallel-integration-and-recovery). The current task does not correct those separate issues.
+
+During this inspection the previous journal release's native build was queried again. Build `a612ee15-fcec-4f18-92fc-6fbb98ad6406` for the already authorized main commit passed the build command, producing 423 headings per language, zero untranslated Korean fragments, 18 passing journal tests, 35 static pages and the complete journal and announcement export checks. It nevertheless failed the deployment command at 15:21:40 KST because the build system could not validate the expected Worker name. The active version at that observation remained `11a20a92-900a-494a-8a01-e62020b7b7ed` at 100 percent traffic. A successful compile therefore was not sufficient to establish publication of Part XLI. After checking main had not advanced, the native retry operation was requested for that same authorized source, creating build `6dc25928-f394-40b8-a012-00d66122f2c8`. The retry was observed running during preparation of this chapter. No configuration change, manual deployment or new main commit was needed for the retry. Its eventual outcome must be recorded separately from the earlier failure.
+
+The new explanatory chapter is prepared on `docs/ai-native-staggered-blur-reveal-20261204` using the existing canonical bilingual Markdown and announcement registration contract. Source inspection, writing and validation are separate passes by one agent; no independent subagent or browser was invoked. The original journal is preserved, and the new chapter is published for review on an isolated branch. An explicit new integration instruction is required before this documentation can enter main and the production reader. The previous authorized build retry is not authorization to merge this new chapter.
+
+<!-- journal:ko -->
+## Part XLII: AI 네이티브 선언문의 타이포그래피와 순차 블러 해제
+
+### 2026년 12월 4일: 배경과 분리하여 실제 텍스트 효과 확인
+
+소유자는 보다 올라운더의 인재로 끝나는 세 줄 선언문에 구체적으로 어떤 효과를 적용하였는지 질문하고 그 개발기 작성을 요구하였다. 이번 작업은 소스 검사 및 문서화이며 기존 효과의 교체 요청은 아니다. 정확히 검사한 main 커밋은 [5bc9108](https://github.com/hslcrb/iris-theme/commit/5bc9108b35dbe669fccb738f0822a9665abba9e7)이다. 앞선 장에서는 셰이더 진입부, Scanline Bloom 통합 및 동시 병합을 설명하였다. 이번 장은 텍스트 자체의 구현을 분리하여 후속 개발자가 등장 효과를 배경 셰이더, 페이지 스크롤 라이브러리 또는 이전 타이핑 효과와 혼동하지 않도록 한다.
+
+선언문은 [FullpagePrelude.tsx](../app/third-portfolio/FullpagePrelude.tsx) 내부의 BloomStatement에서 구현하며 애니메이션은 [FullpagePrelude.module.css](../app/third-portfolio/FullpagePrelude.module.css)에 작성되어 있다. 실제 HTML 제목 내부에 각 문장에 대응하는 span 요소 세 개를 원래 순서대로 렌더링한다. 한국어 문구는 새로운 AI 네이티브, 이전까지 경험하지 못했던, 보다 올라운더의 인재이다. 영어판에는 기존 편집 번역 문구가 렌더링된다. 글자는 하나씩 조립하거나 WebGL 캔버스에 그리는 대신 렌더링 마크업에 이미 존재한다. 이 조합을 설명하는 명칭은 Staggered Blur Reveal, 즉 순차 블러 해제 또는 순차 초점 등장 효과이다. 구현 자체가 별도로 이름 붙은 애니메이션 컴포넌트를 임포트하는 것은 아니다.
+
+### 2026년 12월 4일: 스타일시트에서 시작 상태와 등장 시간 모델 도출
+
+제목의 span 요소는 중앙 정렬된 그리드 내부의 블록 요소이다. 스타일시트는 opacity, filter, transform이라는 세 속성에 CSS 전환을 적용하며 각각 지속 시간은 0.85초이고 표준 CSS ease 시간 함수를 사용한다. 비활성 상태에서는 가시성 속성이 false인 경우의 선택자가 불투명도 0.08, 필터 blur(12px), 변환 translateY(12px)를 지정한다. 해당 속성이 true가 되면 이 재정의 선택자가 더 이상 일치하지 않는다. 각 속성은 완전한 불투명도, 블러 없음, 이동 없음이라는 일반 값으로 전환한다. 그 결과는 희미하고 흐릿한 문장이 살짝 위로 올라오면서 초점이 맞춰지는 연출이며 타이핑, clip-path 와이프, 움직이는 텍스트 그라데이션 또는 글자별 효과가 아니다.
+
+첫 줄은 기본 지연 0초, 두 번째 줄은 0.16초, 세 번째 줄은 0.32초의 지연을 갖는다. 공통 활성화 시점을 기준으로 순방향의 명목상 구간은 0~850밀리초, 160~1010밀리초, 320~1170밀리초이다. 각 줄이 완전히 끝날 때까지 기다리지 않고 의도적으로 겹쳐 진행된다. 따라서 전체 명목상 등장 시간은 1.17초이다. 이는 선언값으로부터 계산한 시간이며 실제 측정한 프레임 지속 시간이 아니다. 페이지 스크롤 이동, 실행 일정 지연 또는 셰이더 초기화 시간도 포함하지 않는다.
+
+동일한 지연은 순방향 전용 키프레임 시퀀스가 아니라 span 자체에 적용된다. 따라서 비활성 상태로 되돌아가는 전환에도 적용된다. 가시성이 빠르게 바뀌면 진행 중인 전환이 중단될 수 있으며 이 소스는 한 번만 재생하도록 고정하는 상태나 별도 타임라인을 구현하지 않는다. 이는 기존 설계의 특성이며 새롭게 보고된 시각적 장애가 아니다.
+
+### 2026년 12월 4일: 가시성, 의미론적 마크업 및 독립적인 애니메이션 계층 추적
+
+BloomStatement는 React 가시성 상태를 false로 초기화한다. 효과 훅에서 IntersectionObserver와 0.25 임계값을 사용하여 선언 영역을 관찰하고 관찰 항목의 isIntersecting 값으로 상태를 갱신한다. React는 data-visible 속성에 이 상태를 반영하고 별도의 Scanline Bloom 배경을 조건에 따라 마운트한다. 관찰기 설정에는 25% 임계값이 있으나 콜백은 intersectionRatio를 해당 임계값과 비교하지 않고 isIntersecting을 읽는다. 그러므로 항상 요소 면적의 정확히 25%에서 텍스트가 등장하기 시작한다고 약속하는 것은 부정확하다. 최초 관찰과 교차 경계 통과도 콜백에 영향을 미칠 수 있다. 컴포넌트가 언마운트되면 관찰기를 해제한다.
+
+텍스트는 React 상태 및 기본 CSS 전환을 사용하며 이 컴포넌트에 Framer Motion, GSAP 또는 애니메이션 전용 런타임을 임포트하지 않는다. 기존 fullPage.js 통합과 브라우저의 부드러운 스크롤 인계는 두 오프닝 영역 사이에서 뷰포트를 이동시키며 개별 글자를 움직이지 않는다. 배경은 출처를 표시한 [ScanlineBloom.tsx](../app/third-portfolio/ScanlineBloom.tsx) WebGL 컴포넌트로서 별도의 장식 계층에 마운트된다. 잉크, 강조색 및 셰이더 움직임은 제목에 필터로 적용되지 않는다. 어두운 차광층 역시 읽기 쉬운 흰색 텍스트 아래 대비를 확보하는 별도 계층이다. 이러한 구분 덕분에 문구, 배경 및 스크롤 동작을 독립적으로 조정할 수 있다.
+
+제목은 최소 25픽셀, 뷰포트 기준 4.2vw, 최대 66픽셀의 반응형 글자 크기와 글꼴 굵기 700, 줄 높이 1.4, 자간 -0.045em, 그리드 간격 0.25em, 안쪽 여백 24픽셀 및 최대 너비 95%를 사용한다. 한국어 단어 줄바꿈 규칙은 keep-all이다. [포트폴리오 글꼴 범위](../app/third-portfolio/portfolio-font.css)는 현행 판본에 Pretendard GOV Variable과 기존 대체 글꼴 목록을 제공하며 소스는 자체 호스팅 글꼴 파일을 참조한다. 이 값들은 선언된 타이포그래피이며 특정 화면에서 계산된 스타일을 측정한 값은 아니다.
+
+동작 줄이기 사용자를 위해 미디어 쿼리는 각 줄의 불투명도를 최대로 강제하고 블러 및 이동을 제거하며 전환을 비활성화한다. 따라서 이 설정에서는 기본 숨김 표현을 해제하기 위해 애니메이션을 거칠 필요가 없다. 별도의 스크롤 제어기도 동작 줄이기 쿼리가 일치할 때 기본 스크롤에 양보한다. 이는 모든 접근성 또는 키보드 동작을 증명하지는 않지만 텍스트는 의미론적 HTML로 유지되며 명시적인 동작 줄이기 처리가 존재한다.
+
+### 2026년 12월 4일: 소스 검증 및 이전 릴리스와 이번 문서의 구별
+
+정확한 main 커밋에서 소스 수준의 조건 13개를 검사하였다. 최초 가시성 false, 관찰기 임계값과 실제 콜백, 줄마다 하나의 span, 가시성 속성, 세 속성의 전환, 비활성 상태의 속성값, 두 순차 지연, 동작 줄이기 규칙, 진입 링크 목적지, 텍스트 모션 라이브러리 임포트 부재 및 Pretendard GOV 글꼴 범위를 확인하였다. 모두 일치하였다. 시간값도 CSS 지속 시간과 지연에서 독립적으로 계산하였다. 애플리케이션 코드를 수정하지 않았으며 이 검사로 새 구현 장애가 발견되었다고 주장하지 않는다. 실제 브라우저 재생, 계산된 스타일, 교차 시점, 반응형 스크린샷 및 GPU 출력은 검사하지 않았다. 기존 회귀 검사와 Bloom 배치에 관한 우려는 [Part XLI](#third-portfolio-scanline-parallel-integration-and-recovery)에 그대로 기록되어 있다. 이번 작업은 해당 별도 문제를 수정하지 않는다.
+
+이번 검사 과정에서 이전 개발기 릴리스의 자체 빌드를 다시 조회하였다. 이미 승인된 main 커밋을 대상으로 한 빌드 `a612ee15-fcec-4f18-92fc-6fbb98ad6406`은 빌드 명령을 통과하여 언어별 제목 423개, 한국어판 미번역 조각 0개, 개발기 테스트 18개 통과, 정적 페이지 35개 및 완전한 개발기와 공지 내보내기 검사 성공을 기록하였다. 그러나 빌드 시스템에서 예상 Worker 이름을 검증하지 못하여 한국 시간 15:21:40에 배포 명령이 실패하였다. 해당 관찰 시점의 활성 버전은 여전히 트래픽 100%를 할당받은 `11a20a92-900a-494a-8a01-e62020b7b7ed`였다. 따라서 컴파일 성공만으로 Part XLI의 운영 공개가 완료되었다고 볼 수 없었다. main이 변경되지 않았음을 확인한 뒤 동일하게 승인된 소스에 대해 자체 재시도를 요청하여 빌드 `6dc25928-f394-40b8-a012-00d66122f2c8`이 생성되었다. 이 장을 준비하는 동안 재시도가 실행 중임을 관찰하였다. 재시도에 설정 변경, 수동 배포 또는 새로운 main 커밋은 필요하지 않았다. 재시도의 최종 결과는 이전 실패와 구분하여 별도로 기록해야 한다.
+
+새로운 설명 장은 기존 한·영 정본 Markdown 및 공지 등록 계약을 사용하여 `docs/ai-native-staggered-blur-reveal-20261204`에서 준비한다. 한 에이전트가 소스 검사, 서술 작성 및 검증을 구분된 단계로 수행하였으며 독립 서브에이전트나 브라우저는 호출하지 않았다. 기존 개발기를 보존하고 새 장은 격리 브랜치에서 검토용으로 공개한다. 이번 문서가 main과 운영 열람 페이지에 들어가려면 새로운 명시적 통합 지시가 필요하다. 이미 승인받은 이전 빌드의 재시도는 이 새 장의 병합 권한이 아니다.
 
 <!-- journal:end -->
 
