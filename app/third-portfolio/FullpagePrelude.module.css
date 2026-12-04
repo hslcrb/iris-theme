@@ -1,0 +1,12 @@
+.prelude { position: relative; background: #000; }
+.prelude > [data-prelude-slide] { min-height: calc(100svh - var(--iris-announcement-height, 40px)); }
+.statement { position: relative; isolation: isolate; display: grid; place-items: center; height: max(320px, calc(100svh - var(--iris-announcement-height, 40px))); overflow: hidden; background: #090609; color: #fff; }
+.print, .scrim { position: absolute; inset: 0; }
+.print { z-index: -2; }
+.scrim { z-index: -1; background: radial-gradient(ellipse at center, rgb(0 0 0 / 72%), rgb(0 0 0 / 24%)); }
+.copy { display: grid; gap: .25em; padding: 24px; max-width: 95%; text-align: center; font-size: clamp(25px, 4.2vw, 66px); font-weight: 700; line-height: 1.4; letter-spacing: -.045em; word-break: keep-all; }
+.copy span { display: block; transition: opacity .85s ease, filter .85s ease, transform .85s ease; }
+.statement[data-visible="false"] .copy span { opacity: .08; filter: blur(12px); transform: translateY(12px); }
+.copy span:nth-child(2) { transition-delay: .16s; }
+.copy span:nth-child(3) { transition-delay: .32s; }
+@media (prefers-reduced-motion: reduce) { .copy span, .statement[data-visible="false"] .copy span { opacity: 1; filter: none; transform: none; transition: none; } }
