@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 564b7d7eff77d0eb6ab28daebe23f6e1a6ce0a90 -->
+<!-- announcement:revision c3447cd7720cb448b189a6ea3e40ad81ff91736a -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4763,6 +4763,8 @@ The inspection checked 13 source-level conditions against the exact main commit:
 
 During this inspection the previous journal release's native build was queried again. Build `a612ee15-fcec-4f18-92fc-6fbb98ad6406` for the already authorized main commit passed the build command, producing 423 headings per language, zero untranslated Korean fragments, 18 passing journal tests, 35 static pages and the complete journal and announcement export checks. It nevertheless failed the deployment command at 15:21:40 KST because the build system could not validate the expected Worker name. The active version at that observation remained `11a20a92-900a-494a-8a01-e62020b7b7ed` at 100 percent traffic. A successful compile therefore was not sufficient to establish publication of Part XLI. After checking main had not advanced, the native retry operation was requested for that same authorized source, creating build `6dc25928-f394-40b8-a012-00d66122f2c8`. The retry was observed running during preparation of this chapter. No configuration change, manual deployment or new main commit was needed for the retry. Its eventual outcome must be recorded separately from the earlier failure.
 
+Before finishing the documentation, the retry's completed record was retrieved again. It succeeded at 15:31:04 KST for the same commit and canonical journal SHA-256 `888eaaf9f5915d1440f5a09247480ca735a250f516e5fc146e30bb6be61f4f6f`. The logs confirmed 423 headings in each language, zero untranslated Korean fragments, 18 passing journal tests, successful TypeScript compilation, 35 static pages, three complete journal exports and a single announcement on 34 exported pages. The deployment uploaded 128 assets and reused 662. The logged version `9235c94b-b423-448e-ac5c-34555573f0ac` matched an independent deployment query returning `72994ca5-a7b9-4a5f-adb2-ff8f66627657` at 100 percent traffic. This establishes recovery of the previously merged Part XLI, without establishing publication of this new Part XLII. The evidence is preserved in the [deployment receipt](deployment.md#part-xli-journal-deployment-recovery---4-december-2026) and [verification receipt](verification.md#ai-native-text-effect-and-part-xli-release-verification---4-december-2026).
+
 The new explanatory chapter is prepared on `docs/ai-native-staggered-blur-reveal-20261204` using the existing canonical bilingual Markdown and announcement registration contract. Source inspection, writing and validation are separate passes by one agent; no independent subagent or browser was invoked. The original journal is preserved, and the new chapter is published for review on an isolated branch. An explicit new integration instruction is required before this documentation can enter main and the production reader. The previous authorized build retry is not authorization to merge this new chapter.
 
 <!-- journal:ko -->
@@ -4797,6 +4799,8 @@ BloomStatement는 React 가시성 상태를 false로 초기화한다. 효과 훅
 정확한 main 커밋에서 소스 수준의 조건 13개를 검사하였다. 최초 가시성 false, 관찰기 임계값과 실제 콜백, 줄마다 하나의 span, 가시성 속성, 세 속성의 전환, 비활성 상태의 속성값, 두 순차 지연, 동작 줄이기 규칙, 진입 링크 목적지, 텍스트 모션 라이브러리 임포트 부재 및 Pretendard GOV 글꼴 범위를 확인하였다. 모두 일치하였다. 시간값도 CSS 지속 시간과 지연에서 독립적으로 계산하였다. 애플리케이션 코드를 수정하지 않았으며 이 검사로 새 구현 장애가 발견되었다고 주장하지 않는다. 실제 브라우저 재생, 계산된 스타일, 교차 시점, 반응형 스크린샷 및 GPU 출력은 검사하지 않았다. 기존 회귀 검사와 Bloom 배치에 관한 우려는 [Part XLI](#third-portfolio-scanline-parallel-integration-and-recovery)에 그대로 기록되어 있다. 이번 작업은 해당 별도 문제를 수정하지 않는다.
 
 이번 검사 과정에서 이전 개발기 릴리스의 자체 빌드를 다시 조회하였다. 이미 승인된 main 커밋을 대상으로 한 빌드 `a612ee15-fcec-4f18-92fc-6fbb98ad6406`은 빌드 명령을 통과하여 언어별 제목 423개, 한국어판 미번역 조각 0개, 개발기 테스트 18개 통과, 정적 페이지 35개 및 완전한 개발기와 공지 내보내기 검사 성공을 기록하였다. 그러나 빌드 시스템에서 예상 Worker 이름을 검증하지 못하여 한국 시간 15:21:40에 배포 명령이 실패하였다. 해당 관찰 시점의 활성 버전은 여전히 트래픽 100%를 할당받은 `11a20a92-900a-494a-8a01-e62020b7b7ed`였다. 따라서 컴파일 성공만으로 Part XLI의 운영 공개가 완료되었다고 볼 수 없었다. main이 변경되지 않았음을 확인한 뒤 동일하게 승인된 소스에 대해 자체 재시도를 요청하여 빌드 `6dc25928-f394-40b8-a012-00d66122f2c8`이 생성되었다. 이 장을 준비하는 동안 재시도가 실행 중임을 관찰하였다. 재시도에 설정 변경, 수동 배포 또는 새로운 main 커밋은 필요하지 않았다. 재시도의 최종 결과는 이전 실패와 구분하여 별도로 기록해야 한다.
+
+문서 작성을 마무리하기 전 재시도의 완료 기록을 다시 조회하였다. 동일한 커밋 및 정본 개발기 SHA-256 `888eaaf9f5915d1440f5a09247480ca735a250f516e5fc146e30bb6be61f4f6f`에 대해 한국 시간 15:31:04에 성공적으로 종료되었다. 로그에는 언어별 제목 423개, 한국어판 미번역 조각 0개, 개발기 테스트 18개 통과, TypeScript 컴파일 성공, 정적 페이지 35개, 완전한 개발기 내보내기 3개 및 내보낸 페이지 34개의 단일 공지 검증이 기록되었다. 배포에서는 자산 128개를 업로드하고 662개를 재사용하였다. 로그의 버전 `9235c94b-b423-448e-ac5c-34555573f0ac`은 별도의 배포 조회가 반환한 트래픽 100%의 활성 배포 `72994ca5-a7b9-4a5f-adb2-ff8f66627657`과 일치하였다. 이는 앞서 병합한 Part XLI의 공개 복구를 확립하지만 이번 신규 Part XLII의 공개를 확립하지는 않는다. 증거는 [배포 기록](deployment.md#part-xli-journal-deployment-recovery---4-december-2026)과 [검증 기록](verification.md#ai-native-text-effect-and-part-xli-release-verification---4-december-2026)에 보존한다.
 
 새로운 설명 장은 기존 한·영 정본 Markdown 및 공지 등록 계약을 사용하여 `docs/ai-native-staggered-blur-reveal-20261204`에서 준비한다. 한 에이전트가 소스 검사, 서술 작성 및 검증을 구분된 단계로 수행하였으며 독립 서브에이전트나 브라우저는 호출하지 않았다. 기존 개발기를 보존하고 새 장은 격리 브랜치에서 검토용으로 공개한다. 이번 문서가 main과 운영 열람 페이지에 들어가려면 새로운 명시적 통합 지시가 필요하다. 이미 승인받은 이전 빌드의 재시도는 이 새 장의 병합 권한이 아니다.
 
