@@ -164,7 +164,7 @@ export default function ShaderArrival({ locale }: { locale: PortfolioLocale }) {
         <section ref={root} className={styles.arrival} data-third-portfolio-shader-arrival="" data-renderer="loading" aria-label={korean ? "제3 포트폴리오 오프닝" : "Third Portfolio opening"}>
             <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
             <div className={styles.controls}>
-                <a href="#seasons-world" className={styles.continue}>{korean ? "포트폴리오 보기" : "Enter portfolio"} <ArrowDown size={15} aria-hidden="true" /></a>
+                <a href="#ai-native-statement" className={styles.continue}>{korean ? "포트폴리오 보기" : "Enter portfolio"} <ArrowDown size={15} aria-hidden="true" /></a>
                 <button type="button" className={styles.pause} onClick={toggle} aria-pressed={paused} aria-label={korean ? (paused ? "셰이더 재생" : "셰이더 일시정지") : (paused ? "Resume shader" : "Pause shader")}>
                     {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
                 </button>
