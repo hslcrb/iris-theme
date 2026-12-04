@@ -1,5 +1,23 @@
 # Verification
 
+## Dual shader arrival verification - 4 December 2026
+
+### Scope and source
+
+Compared the published commit `e39cfa808a22ea6f55a6c98cd4b953082c0c7801` against `e77c63493770483724fa774485ccee0e19fcfea1`. Ten paths changed: the new current-edition renderer, timing model, shader sources and scoped CSS; current-edition composition; edition regression test; canonical bilingual journal and its conceptual diagram; third-party notice and delivery governance. No source path under the independent old portfolio, presentation or another application route changed. The native global notice intentionally changes site-wide. Verified the previous normalized Git blob revision `39cebd12f6f02fbf96866170c00d8fc661de0a7f` against the original source; the new registered revision is `13702babe1ee097651537e66b4c2816f7489fbea`. Both managed entries and matching bilingual structures were checked before publication; the actual native compiler and registration tests then accepted the sealed canonical source.
+
+### Independent timing and resolution checks
+
+The isolated Node 22.16.0 check used a copy of `app/third-portfolio/entry-shader-timing.ts` whose Git blob hash was verified against the committed blob `530a82172f6a420028adf84b9fad5c03c074da93`. Node with `--experimental-strip-types` successfully imported the exact timing module. Assertions passed for the initial hold, intermediate reveal, end of the transition at 3 seconds, retained ATC state, immediate reduced-motion state, monotonic progress and preservation of aspect ratio under the pixel budget. The tested 390 by 844 viewport at DPR 3 produced a 585 by 1266 drawing buffer; 1920 by 1080 at DPR 2 produced 1264 by 711; 3440 by 1440 at DPR 1 produced 1466 by 613. These are computed drawing-buffer dimensions, not measured frame rates or evidence of physical-device performance. The complete edition regression suite was not run locally because the shell could not resolve GitHub and install the repository dependencies.
+
+### Native production checks
+
+Build `5bb49e9c-c928-491b-958c-38eb6b359eb9` succeeded for the exact published source. Its logs verified journal preparation, 18 passing tests, zero failures, zero untranslated fragments, TypeScript, all 35 static pages, all three journal exports and the single announcement on 34 exported Next.js pages. The deploy command returned version `8b29213d-b309-4eae-a38b-da67fd17f17c`; a separate deployment query confirmed that same version at 100% traffic under deployment `5cc4b824-670e-42e4-b439-d53437dae660`. An independent domain query confirmed the production service `iris-theme` for `iristheme.rhee.life`. See [deployment](deployment.md#dual-shader-arrival-native-production-release---4-december-2026).
+
+### Remaining verification boundary
+
+The live [Korean portfolio](https://iristheme.rhee.life/third-portfolio/ko/) and [journal entry](https://iristheme.rhee.life/development/ko/#third-portfolio-dual-shader-arrival) were requested through the available public HTTP retrieval facility, which reported both URLs inaccessible through that facility. This does not establish an origin failure or success. The repository's prohibition on browser operation was respected. Neither live WebGL shader compilation on the visitor's browser, visual appearance, actual frame rate, nor physical-device input and context loss behavior were observed. The new SVG is a conceptual timing diagram, not a screenshot. The deployment is verified at the Cloudflare control plane, with endpoint response and visual verification explicitly outstanding. No separate license declaration appeared in the retrieved shader bundles; provenance is documented, and no additional license grant has been verified.
+
 ## After the winter forest: narrative and coast - 4 December 2026
 
 The release candidate's reviewed tree `6b3b5d5a8369c9ba17ec609d98979cd76eec3dad` equals the published merge tree. Scoped lint and typecheck passed. The 75 source tests comprise 26 hero, 24 portfolio, 17 presentation and 8 showcase/finale cases. Final `npm run build` passed 14 journal checks, compiled 35 pages, and verified the three static journal exports with 372 headings per language and zero English source fragments in the Korean section. The final canonical Markdown digest was `847ba6c95b0478d590af54c8352589b2620518e142cf3412366cfa1fccc5ab59`.

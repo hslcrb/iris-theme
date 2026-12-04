@@ -1,5 +1,22 @@
 # Deployment
 
+## Dual shader arrival: native production release - 4 December 2026
+
+The source [e39cfa8](https://github.com/hslcrb/iris-theme/commit/e39cfa808a22ea6f55a6c98cd4b953082c0c7801), tree `b9586db51fceb299438be6dfcc70ed7658464c7b`, was pushed to main using the existing Git integration. The existing trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc` includes main and runs `npm ci && npm run build`, followed by `npx --yes cf@1.0.0-rc.6 deploy ./out`. No GitHub Actions, manual asset upload, alternate Worker or trigger changes were used.
+
+| Release evidence | Observed value |
+| --- | --- |
+| Native source | `hslcrb/iris-theme` / `main` / `e39cfa808a22ea6f55a6c98cd4b953082c0c7801` |
+| Native build | `5bb49e9c-c928-491b-958c-38eb6b359eb9`, success |
+| Build created / stopped (UTC) | `2026-12-04T05:19:46.197Z` / `2026-12-04T05:21:13.691Z` |
+| Active deployment | `5cc4b824-670e-42e4-b439-d53437dae660` |
+| Logged and independently active version | `8b29213d-b309-4eae-a38b-da67fd17f17c`, 100% traffic |
+| Domain API | `iristheme.rhee.life` maps to `iris-theme`, production environment |
+| Production portfolio | [Korean](https://iristheme.rhee.life/third-portfolio/ko/) / [English](https://iristheme.rhee.life/third-portfolio/en/) |
+| Journal | [Korean](https://iristheme.rhee.life/development/ko/#third-portfolio-dual-shader-arrival) / [English](https://iristheme.rhee.life/development/en/#third-portfolio-dual-shader-arrival) |
+
+The build compiled the exact canonical journal (SHA-256 `cd8d5027e7704e879fd84e26eb2163b51fa93abe1d8219117ef0377d175aa73d`), prepared 120 journal images, reported 400 headings in each language and zero untranslated source fragments in Korean, and passed all 18 journal and announcement tests. Next.js compilation and TypeScript finished, 35 static pages were generated, all three journal exports were verified, and exactly one announcement was verified on 34 exported Next.js pages. 132 files were uploaded and 658 reused. The deploy log's version identifier matches the independently queried active deployment and the domain mapping. The public HTTP retrieval facility could not access the portfolio or journal, and the local isolated shell could not resolve GitHub; direct endpoint response and real-browser WebGL playback were not established. This is a verified native production deployment, not a claim of observed live animation. See [verification](verification.md#dual-shader-arrival-verification---4-december-2026) for the independent timing checks and remaining limitations.
+
 ## After the winter forest: narrative and coast - 4 December 2026
 
 [PR #31](https://github.com/hslcrb/iris-theme/pull/31) merged the verified showcase, Blender coast and canonical bilingual journal into the existing production path. The native build is tied to [content commit `4102f09`](https://github.com/hslcrb/iris-theme/commit/4102f0966633ba9381d3e6cbfdc864570cd93ea3) at tree `6b3b5d5a8369c9ba17ec609d98979cd76eec3dad`. No GitHub Actions, manual deployment or trigger changes were performed.
