@@ -1,5 +1,37 @@
 # Deployment
 
+## Final main checkpoint after shader correction and receipt integration - 4 December 2026
+
+The owner authorized the remaining [PR #43](https://github.com/hslcrb/iris-theme/pull/43), which was merged as [909c4e2](https://github.com/hslcrb/iris-theme/commit/909c4e2afd199149e10d9d52cee38daacfaafb82), tree `d84b314766a44066678c77493e80b86610168036`. Compared with the corrective source `b983152b92259419f18769ad3a94a33cdb56cc98`, only the non-rendered deployment and verification documents changed. The all-path main trigger nevertheless initiated a native build. The earlier response observed it initializing; the subsequent journal task retrieved its completed outcome.
+
+| Release evidence | Observed value |
+| --- | --- |
+| Native source | `main` / `909c4e2afd199149e10d9d52cee38daacfaafb82` |
+| Native build | `e6c9c073-334e-4639-ba57-5d76624f92f9`, success |
+| Build created / stopped (UTC) | `2026-12-04T05:38:45.406Z` / `2026-12-04T05:41:09.226Z` |
+| Active deployment | `52e195e5-ea77-4a98-9b70-9d4977a58327` |
+| Active version | `3ede83bb-e23a-49d6-940f-ce7bfed9a633`, 100% traffic |
+| Domain mapping | `iristheme.rhee.life` / `iris-theme` / production |
+
+The exact same canonical journal SHA-256 `92dc2544a50213e98fbc4f50522410914993aa74d7a47384f731f482a980e967` compiled with 404 headings per language and zero untranslated Korean fragments. All 18 journal and announcement tests, Next.js compilation, TypeScript, 35 static pages, three journal exports and single-announcement verification on 34 exported Next.js pages passed. The deploy command uploaded 128 files and reused 662 files. Its logged version matched the independent active deployment query. No GitHub Actions, trigger change or manual deployment occurred. This receipt records the observed previous main checkpoint; the new Part XXXIX journal candidate is isolated and not yet deployed. See [verification](verification.md#final-main-checkpoint-verification---4-december-2026).
+
+## Solid black shader arrival: native production release - 4 December 2026
+
+The owner explicitly authorized integration of [PR #42](https://github.com/hslcrb/iris-theme/pull/42). The reviewed isolated branch head `b2c43a956ab0b1ff6c103e5e3128f2d08fed9720` was merged without conflicts. The resulting main source [b983152](https://github.com/hslcrb/iris-theme/commit/b983152b92259419f18769ad3a94a33cdb56cc98) has the identical reviewed tree `d74657af6386b3f0b5159615f78f51f893c291ca`. The existing main-only native build trigger was retained; no GitHub Actions, manual deploy or forced ref update was used.
+
+| Release evidence | Observed value |
+| --- | --- |
+| Native build | `e27cb086-6126-48df-b8bb-c795195d4dd7`, success |
+| Source | `main` / `b983152b92259419f18769ad3a94a33cdb56cc98` |
+| Build created / stopped (UTC) | `2026-12-04T05:35:02.598Z` / `2026-12-04T05:36:28.055Z` |
+| Active deployment | `e8b6bfca-2a89-4c96-9883-25abd1e18c31` |
+| Logged and independently queried active version | `25194149-cfbd-41a6-9d8e-c7f2062bfcc1`, 100% traffic |
+| Domain | `iristheme.rhee.life` mapped to `iris-theme`, production |
+| Portfolio | [Korean](https://iristheme.rhee.life/third-portfolio/ko/) / [English](https://iristheme.rhee.life/third-portfolio/en/) |
+| Journal | [Korean](https://iristheme.rhee.life/development/ko/#third-portfolio-solid-black-arrival) / [English](https://iristheme.rhee.life/development/en/#third-portfolio-solid-black-arrival) |
+
+The build compiled canonical journal SHA-256 `92dc2544a50213e98fbc4f50522410914993aa74d7a47384f731f482a980e967`, prepared 120 journal images, produced 404 headings in each language with zero untranslated source fragments in Korean, and passed 18 journal and announcement tests. Next.js compilation, TypeScript, 35 static pages, all three journal exports and the single global announcement on 34 exported Next.js pages passed. The native deploy uploaded 130 assets and reused 660. The deploy log's version matches the independently queried active production version. Public HTTP retrieval was unavailable; real-browser first-paint appearance remains unverified. See [verification](verification.md#solid-black-shader-arrival-verification---4-december-2026). This non-rendered receipt is submitted through an isolated branch and open PR; it is not another authorized main integration.
+
 ## Dual shader arrival: native production release - 4 December 2026
 
 The source [e39cfa8](https://github.com/hslcrb/iris-theme/commit/e39cfa808a22ea6f55a6c98cd4b953082c0c7801), tree `b9586db51fceb299438be6dfcc70ed7658464c7b`, was pushed to main using the existing Git integration. The existing trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc` includes main and runs `npm ci && npm run build`, followed by `npx --yes cf@1.0.0-rc.6 deploy ./out`. No GitHub Actions, manual asset upload, alternate Worker or trigger changes were used.
