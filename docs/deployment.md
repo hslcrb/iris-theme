@@ -1,5 +1,18 @@
 # Deployment
 
+## Manwoldae moon garden - 4 December 2026
+
+[PR #32](https://github.com/hslcrb/iris-theme/pull/32) merged at 09:32:34 KST. Native Cloudflare Workers Builds on `main` used content commit [`073745c`](https://github.com/hslcrb/iris-theme/commit/073745c17a4d80c5bea8223298a5cdbc9d1d8b86), tree `3e722a59cfef24ab5069daaae21d783d9fd4604c`, equal to the locally validated candidate. The existing Git trigger and build command were preserved. No manual deployment or GitHub Actions.
+
+| Release signal | Verified value |
+| --- | --- |
+| Build | `876c51d7-f9fd-4bd4-87fa-4c0e6233df87`, success |
+| Build created / stopped (UTC) | `2026-12-04T00:32:36.815Z` / `2026-12-04T00:34:29.635Z` |
+| Active deployment / version | `3ed0a7ef-9827-48d5-8fb2-cf9e69b22f80` / `ba404d22-5f3f-4f80-b8f0-400b1b4ca588` |
+| Traffic and source mapping | 100%; version lookup maps back to that exact successful build and content commit |
+
+Public HTTPS returned the new hero with the work and coast anchors in Korean and English, and the matching bilingual development chapter with its evidence references. The three public scene files were byte-identical to the verified candidate, as listed in [verification](verification.md#manwoldae-moon-garden---4-december-2026). This receipt commit changes no application or canonical journal content.
+
 ## After the winter forest: narrative and coast - 4 December 2026
 
 [PR #31](https://github.com/hslcrb/iris-theme/pull/31) merged the verified showcase, Blender coast and canonical bilingual journal into the existing production path. The native build is tied to [content commit `4102f09`](https://github.com/hslcrb/iris-theme/commit/4102f0966633ba9381d3e6cbfdc864570cd93ea3) at tree `6b3b5d5a8369c9ba17ec609d98979cd76eec3dad`. No GitHub Actions, manual deployment or trigger changes were performed.

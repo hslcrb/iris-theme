@@ -11,14 +11,15 @@ test("the archived edition owns its route, language state and presentation navig
     assert.ok(read("app/old-third-portfolio/PortfolioExperience.tsx").includes("(구) 제3포트폴리오"));
     assert.ok(existsSync(new URL("../public/old-third-portfolio/profile/hanbom-crest-white.svg", import.meta.url)));
 });
-test("IRIS navigation reaches both editions and the current landing keeps the seasonal world first", () => {
+test("IRIS navigation reaches both editions and the current landing keeps the secret garden first", () => {
     const home = read("components/iris-experience.tsx");
     assert.match(home, /<nav className="desktop-nav"[\s\S]*?href="\/third-portfolio\/ko\/"/);
     assert.match(home, /<nav aria-label="Chapter index">[\s\S]*?href="\/third-portfolio\/ko\/"/);
     assert.match(home, /<nav className="desktop-nav"[\s\S]*?href="\/old-third-portfolio\/ko\/"/);
     assert.match(home, /<nav aria-label="Chapter index">[\s\S]*?href="\/old-third-portfolio\/ko\/"/);
     const current = read("app/third-portfolio/PortfolioExperience.tsx");
-    assert.ok(current.includes("<SeasonsJourney locale={locale} />"));
+    assert.ok(current.includes("<SecretGarden locale={locale} />"));
+    assert.ok(!current.includes("<SeasonsJourney"));
     assert.ok(!current.includes("<PortfolioEntry"));
     assert.ok(!current.includes("<GlassTilesDemo"));
     assert.ok(!current.includes("<IntroductionOutline"));
@@ -37,7 +38,7 @@ test("current contact precedes the complete archived landing and the archive rem
     const font = read("app/third-portfolio/portfolio-font.css");
     const language = read("app/old-third-portfolio/locale-links.tsx");
     assert.match(edition, /archive=\{<ArchivedPortfolioExperience locale=\{locale\} embedded \/>\}/);
-    assert.match(current, /<SeasonsJourney locale=\{locale\} \/>[\s\S]*<NarrativeShowcase[\s\S]*\{finale\}[\s\S]*<NarrativeContact locale=\{locale\} \/>[\s\S]*\{archive\}/);
+    assert.match(current, /<SecretGarden locale=\{locale\} \/>[\s\S]*<NarrativeShowcase[\s\S]*\{finale\}[\s\S]*<NarrativeContact locale=\{locale\} \/>[\s\S]*\{archive\}/);
     assert.match(archive, /embedded \? "div" : "main"/);
     assert.match(archive, /if \(embedded\) return;/);
     assert.match(archive, /<AiNativeHero[\s\S]*<IntroductionOutline[\s\S]*<ProjectsOutline[\s\S]*<PresentationOutline[\s\S]*<CredentialsOutline[\s\S]*<SkillsOutline[\s\S]*<PortraitOutline[\s\S]*<GlassTilesDemo/);
