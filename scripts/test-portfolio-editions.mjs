@@ -11,10 +11,12 @@ test("the archived edition owns its route, language state and presentation navig
     assert.ok(read("app/old-third-portfolio/PortfolioExperience.tsx").includes("(구) 제3포트폴리오"));
     assert.ok(existsSync(new URL("../public/old-third-portfolio/profile/hanbom-crest-white.svg", import.meta.url)));
 });
-test("IRIS navigation reaches the current edition and the replacement mounts only the seasonal world", () => {
+test("IRIS navigation reaches both editions and the current landing keeps the seasonal world first", () => {
     const home = read("components/iris-experience.tsx");
     assert.match(home, /<nav className="desktop-nav"[\s\S]*?href="\/third-portfolio\/ko\/"/);
     assert.match(home, /<nav aria-label="Chapter index">[\s\S]*?href="\/third-portfolio\/ko\/"/);
+    assert.match(home, /<nav className="desktop-nav"[\s\S]*?href="\/old-third-portfolio\/ko\/"/);
+    assert.match(home, /<nav aria-label="Chapter index">[\s\S]*?href="\/old-third-portfolio\/ko\/"/);
     const current = read("app/third-portfolio/PortfolioExperience.tsx");
     assert.ok(current.includes("<SeasonsJourney locale={locale} />"));
     assert.ok(!current.includes("<PortfolioEntry"));
@@ -25,4 +27,24 @@ test("IRIS navigation reaches the current edition and the replacement mounts onl
     assert.ok(entry.includes("/work/"));
     assert.ok(entry.includes("/third-portfolio/pres/"));
     assert.ok(entry.includes("/third-portfolio/pres-2/"));
+});
+
+test("current contact precedes the complete archived landing and the archive remains independently usable", () => {
+    const current = read("app/third-portfolio/PortfolioExperience.tsx");
+    const edition = read("app/third-portfolio/edition.tsx");
+    const archive = read("app/old-third-portfolio/PortfolioExperience.tsx");
+    const theme = read("app/old-third-portfolio/PortfolioExperience.module.css");
+    const font = read("app/third-portfolio/portfolio-font.css");
+    const language = read("app/old-third-portfolio/locale-links.tsx");
+    assert.match(edition, /archive=\{<ArchivedPortfolioExperience locale=\{locale\} embedded \/>\}/);
+    assert.match(current, /<SeasonsJourney locale=\{locale\} \/>[\s\S]*<NarrativeShowcase[\s\S]*\{finale\}[\s\S]*<NarrativeContact locale=\{locale\} \/>[\s\S]*\{archive\}/);
+    assert.match(archive, /embedded \? "div" : "main"/);
+    assert.match(archive, /if \(embedded\) return;/);
+    assert.match(archive, /<AiNativeHero[\s\S]*<IntroductionOutline[\s\S]*<ProjectsOutline[\s\S]*<PresentationOutline[\s\S]*<CredentialsOutline[\s\S]*<SkillsOutline[\s\S]*<PortraitOutline[\s\S]*<GlassTilesDemo/);
+    assert.match(theme, /:global\(html\):has\(\.portfolio:not\(\[data-portfolio-embedded="true"\]\)\)/);
+    assert.match(font, /:not\(\[data-portfolio-embedded="true"\], \[data-portfolio-embedded="true"\] \*\)/);
+    assert.match(language, /iris:third-portfolio:language/);
+    assert.match(language, /iris:old-third-portfolio:language/);
+    assert.match(language, /\/third-portfolio\/\$\{next\}\//);
+    assert.match(read("app/old-third-portfolio/edition.tsx"), /<PortfolioExperience locale=\{locale\} \/>/);
 });
