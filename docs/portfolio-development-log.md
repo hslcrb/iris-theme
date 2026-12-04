@@ -4233,6 +4233,92 @@ Git 트리 조회 결과는 잘리지 않았다. 복제 소스 64개와 미디�
 
 <!-- journal:end -->
 
+<a id="markdown-driven-journal-publishing-system"></a>
+
+<!-- journal:en -->
+## Part XXXV: inside the Markdown-driven bilingual journal publishing system
+
+### 4 December 2026: a development journal that is also a publishing system
+
+IRIS treats the development record as a durable engineering artifact rather than a disposable release note. A reader should be able to understand not only what changed but why the change was made, how the implementation evolved, what failed, how the failure was investigated, and what was actually verified. This chapter introduces the existing publishing architecture as a self-contained technical case study. It complements the historical implementation accounts in Parts XXVIII and XXIX instead of replacing them. The architectural goal is to make recording the work and publishing the record a single authoring operation, while keeping the presentation layer reusable.
+
+The authoritative authored narrative is [portfolio-development-log.md](portfolio-development-log.md). It is deliberately a continuous Markdown document with a stable file path and Git history. New prose does not require editing a page component, duplicating the article into another file, manually constructing navigation, or maintaining a second translation source. This makes the record useful to the owner, collaborators, and subsequent AI agents as well as to visitors reading the portfolio. It also makes documentation changes reviewable as ordinary source changes.
+
+### 4 December 2026: one source with two complete language editions
+
+A new dated entry begins with the reserved marker `<!-- journal:en -->`, followed by its complete English Markdown. The marker `<!-- journal:ko -->` introduces the corresponding Korean Markdown, and `<!-- journal:end -->` closes the pair. Each marker occupies its own line in the actual source. These are syntax delimiters for the authoring pipeline, not visible content intended for the reader. Both editions must explain the complete work; the Korean text is not an abbreviated version of the English text.
+
+[The bilingual parser](../lib/development-journal-translations.mjs) removes the delimiters and Korean blocks from the canonical English flow, then matches the Korean fragments with the English fragments using their source hashes and token types. It rejects empty or unclosed pairs, inconsistent Markdown structures, different fragment kinds or counts, conflicting translations, and changed literal evidence such as links or code. Shared heading identifiers enable navigation to the corresponding content across languages. The historical translation catalog remains a compatibility resource for older prose; newly authored translations live in the same Markdown and do not need a separately maintained catalog entry. This separation is deterministic compilation of authored text, not automatic machine translation at deployment time.
+
+### 4 December 2026: from Markdown to a reusable TSX reader
+
+![The implemented journal pipeline: authored Markdown and evidence enter the compiler, which supplies the reusable reader and static export checks](images/development/markdown-journal-pipeline.svg)
+
+The preparation and compilation stages are defined in [package.json](../package.json). The image preparation script, [prepare-development-journal.mjs](../scripts/prepare-development-journal.mjs), publishes local evidence assets and records their real image dimensions. Then [compile-development-journal.mjs](../scripts/compile-development-journal.mjs) invokes [the journal compiler and renderer](../lib/development-journal.ts). The compiler reads the Markdown, combines the authored bilingual fragments with the historical translation cache, and renders both complete articles. Its output is a structured artifact at `artifacts/development-journal.json` containing the rendered HTML, heading hierarchy, dated task groups, and source and catalog SHA-256 fingerprints. It is generated during the build and is not the canonical document.
+
+The presentation layer is [JournalDocument.tsx](../app/development/JournalDocument.tsx), a reusable Next.js reader shared by the default entry and localized pages. It consumes the compiled article in production, while the development environment reads the Markdown directly. The production reader checks the artifact schema and input hashes to prevent stale content from being rendered. The compiler derives the heading and task navigation from the narrative itself, processes links and supported Markdown constructs, and supplies image information for stable layout. The TSX file is an application template, not a second copy of the journal. More precisely, this architecture is Markdown-to-structured-artifact-to-TSX-rendered-static-HTML publishing: it does not generate a separate TSX file for every chapter.
+
+### 4 December 2026: an automatic deployment with enforceable quality gates
+
+A documentation edit is published through the same repository and release process as a code edit. A commit reaching the `main` branch triggers the existing Cloudflare Workers Builds Git integration. The build command is `npm ci && npm run build`. The npm prebuild hook runs `npm run test:journal`, which in turn prepares and compiles the journal through `npm run prepare:journal` and executes the journal regression suite. Next.js renders the static site, and the postbuild hook runs [verify-development-journal-export.mjs](../scripts/verify-development-journal-export.mjs) against the resulting files. The deployment command is `npx --yes cf@1.0.0-rc.6 deploy ./out`. This route requires neither a separate manual page-publication operation nor GitHub Actions.
+
+The [journal regression suite](../scripts/test-development-journal.mjs) checks content fidelity, anchors, heading and task navigation, evidence links, image dimensions and language completeness. The export verifier checks that the complete compiled article, task links and local images are present in the exported default page and both language pages. Invalid authored structures, missing translations, unsafe content, missing image assets or a stale compilation are defects to resolve, not signals to silently drop sections. A successful Git commit is not itself evidence that the new content is live; the build and deployment result must be checked separately.
+
+### 4 December 2026: evidence from a real production release
+
+The preceding archive-copy release, [main commit e658e69](https://github.com/hslcrb/iris-theme/commit/e658e69f0e2d545efebd6b666b261ead28b8fbf5), is a concrete demonstration of the pipeline working with a newly extended bilingual journal. Cloudflare build `82453c3c-e7cc-4700-b731-90a0b4dfaaa7` completed successfully at 10:03:41 KST. The actual build log recorded the compiled source fingerprint `d5f4fa7a6c492fc8adc8e87b9fb20f7a413501967dd7e3ca58156216f1b34c19`, 383 English headings, 383 Korean headings and 0 source-language fragments in the Korean edition. It also recorded successful validation of `development/index.html`, `development/en/index.html` and `development/ko/index.html`, followed by successful build and deployment commands. The associated deployment `ac4bcd45-3196-4a04-bec0-591a0e2e4df5` assigned 100% of traffic to version `4bf5a5df-1719-4c6f-8dda-d3474d3eb0a8`.
+
+These are observed results for that preceding release, not predicted counts for the chapter being added here. The immediately earlier archive integration build `6dde965b-c291-42ae-8a32-cf79613eebaf` failed; the retrieved log excerpt did not establish its root cause. The successful later release demonstrates a working pipeline but does not retroactively establish the earlier failure's cause. Export checks and deployment API evidence do not replace a visual browser inspection, and no new browser screenshot is claimed for this chapter.
+
+### 4 December 2026: how to extend the journal in future work
+
+An author should first read the existing record, then add a dated English and Korean pair to the canonical Markdown before the historical commit ledger. The narrative should document the implementation process, decision rationale, problems and remedies, and actual verification evidence. Supporting images belong under `docs/images/development/` and are referenced by ordinary relative Markdown image links; screenshots must be real, and explanatory diagrams should be identified as such. Local authors can use `npm run test:journal` and `npm run build` to exercise the same publishing contract before merging. After merging, the native production build and active deployment must be checked. The release identifiers and actual results belong in [deployment.md](deployment.md) and [verification.md](verification.md), rather than a circular claim that the new journal entry has already deployed itself.
+
+The resulting system combines an editorial development journal, a version-controlled knowledge base and a build-time content pipeline without requiring an additional content management service. Its practical benefit is a narrower maintenance boundary: authors maintain the factual record and its two languages, the compiler and tests enforce the publishing contract, and the reusable reader presents the result. The automatic pipeline handles publication, not the intellectual responsibility of writing the account. This chapter is itself a documentation-only addition requested in [issue #37](https://github.com/hslcrb/iris-theme/issues/37); it does not change the existing compiler, TSX reader or deployment configuration.
+
+<!-- journal:ko -->
+## Part XXXV: Markdown 기반 한·영 개발기 자동 공개 시스템의 내부
+
+### 2026년 12월 4일: 개발기이자 하나의 공개 시스템
+
+IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로 활용할 수 있는 공학적 산출물로 다룬다. 독자는 무엇이 변경되었는지뿐 아니라 왜 변경했는지, 구현이 어떻게 발전했는지, 무엇이 실패했는지, 그 실패를 어떻게 조사했는지, 실제로 무엇을 검증했는지 이해할 수 있어야 한다. 이 장은 기존 공개 아키텍처를 독립적으로 읽을 수 있는 기술 사례로 소개한다. Part XXVIII 및 XXIX의 역사적 구현 기록을 대체하지 않고 보완한다. 아키텍처의 목표는 표현 계층을 재사용할 수 있도록 유지하면서 작업을 기록하는 행위와 그 기록을 공개하는 행위를 하나의 작성 작업으로 통합하는 것이다.
+
+작성 서술의 정본은 [portfolio-development-log.md](portfolio-development-log.md)이다. 안정적인 파일 경로와 Git 이력을 가진 연속적인 Markdown 문서로 의도적으로 구성했다. 새 서술을 작성할 때 페이지 컴포넌트를 수정하거나 다른 파일에 전문을 중복 작성하거나 내비게이션을 수동으로 구성하거나 두 번째 번역 원본을 유지할 필요가 없다. 이는 포트폴리오를 읽는 방문객뿐 아니라 소유자, 협업자 및 후속 AI 에이전트도 개발 기록을 활용할 수 있게 한다. 문서 변경 역시 일반적인 소스 변경처럼 검토할 수 있다.
+
+### 2026년 12월 4일: 하나의 원본에서 완전한 두 언어판을 생성
+
+새로운 날짜별 기록은 예약 표시 `<!-- journal:en -->`으로 시작하고 그 뒤에 완전한 영어 Markdown을 작성한다. 표시 `<!-- journal:ko -->` 다음에는 대응하는 한국어 Markdown을 작성하고 `<!-- journal:end -->`으로 쌍을 닫는다. 실제 원본에서는 각 표시가 독립된 한 줄을 차지한다. 이는 독자에게 노출할 본문이 아니라 작성 파이프라인의 구문 구분자다. 두 언어판 모두 전체 작업을 설명해야 하며 한국어판은 영문판을 축약한 문서가 아니다.
+
+[한·영 파서](../lib/development-journal-translations.mjs)는 기준 영문 흐름에서 구분자와 한국어 블록을 제거한 후 원문 해시와 토큰 종류를 이용해 한국어 조각을 영문 조각에 대응시킨다. 비어 있거나 닫히지 않은 쌍, 일치하지 않는 Markdown 구조, 서로 다른 조각의 종류와 개수, 충돌하는 번역 및 링크와 코드 같은 리터럴 증거의 변경을 거부한다. 공통 제목 식별자는 언어 사이에서 대응하는 내용으로 이동할 수 있게 한다. 과거 번역 카탈로그는 이전 서술을 위한 호환성 리소스로 유지하며 새로 작성하는 번역은 같은 Markdown에 존재하므로 별도로 카탈로그 항목을 유지할 필요가 없다. 이 분리는 작성된 텍스트를 결정론적으로 컴파일하는 과정이지 배포 시점에 수행하는 기계 번역이 아니다.
+
+### 2026년 12월 4일: Markdown에서 재사용 가능한 TSX 열람 페이지로
+
+![구현된 개발기 파이프라인: 작성 Markdown과 증거가 컴파일러에 입력되고 재사용 열람 페이지와 정적 내보내기 검증으로 이어지는 구조](images/development/markdown-journal-pipeline.svg)
+
+준비 및 컴파일 단계는 [package.json](../package.json)에 정의되어 있다. 이미지 준비 스크립트인 [prepare-development-journal.mjs](../scripts/prepare-development-journal.mjs)는 로컬 증거 자산을 공개 경로에 배치하고 실제 이미지 크기를 기록한다. 이어 [compile-development-journal.mjs](../scripts/compile-development-journal.mjs)가 [개발기 컴파일러 및 렌더러](../lib/development-journal.ts)를 호출한다. 컴파일러는 Markdown을 읽고 작성된 한·영 조각을 과거 번역 캐시와 결합해 두 언어판의 전문을 렌더링한다. 출력은 `artifacts/development-journal.json`에 생성되는 구조화된 산출물이며 렌더링된 HTML, 제목 계층, 날짜별 작업 그룹, 원본 및 카탈로그의 SHA-256 지문을 담는다. 이 파일은 빌드 중 생성되며 정본 문서가 아니다.
+
+표현 계층은 [JournalDocument.tsx](../app/development/JournalDocument.tsx)이며 기본 진입 페이지와 언어별 페이지가 공유하는 재사용 가능한 Next.js 열람 페이지다. 프로덕션에서는 컴파일된 전문을 사용하고 개발 환경에서는 Markdown을 직접 읽는다. 프로덕션 열람 페이지는 오래된 내용이 표시되지 않도록 산출물의 스키마 및 입력 해시를 검사한다. 컴파일러는 서술에서 제목과 작업 내비게이션을 도출하고 링크와 지원하는 Markdown 문법을 처리하며 안정적인 레이아웃을 위한 이미지 정보를 제공한다. TSX 파일은 애플리케이션 템플릿이지 개발기의 두 번째 사본이 아니다. 더 정확히 표현하면 Markdown에서 구조화 산출물로, 그리고 TSX로 렌더링한 정적 HTML로 이어지는 공개 구조이며 각 장을 위해 별도의 TSX 파일을 생성하는 방식은 아니다.
+
+### 2026년 12월 4일: 품질 검증을 강제하는 자동 배포
+
+문서 수정은 코드 수정과 같은 저장소 및 릴리스 과정을 거쳐 공개된다. 커밋이 `main` 브랜치에 도달하면 기존 Cloudflare Workers Builds Git 연동이 작동한다. 빌드 명령은 `npm ci && npm run build`이다. npm prebuild 훅은 `npm run test:journal`을 실행하고 이 명령은 다시 `npm run prepare:journal`을 통해 개발기를 준비·컴파일한 후 개발기 회귀 테스트 모음을 실행한다. Next.js가 정적 사이트를 렌더링하고 postbuild 훅이 생성된 파일에 대해 [verify-development-journal-export.mjs](../scripts/verify-development-journal-export.mjs)를 실행한다. 배포 명령은 `npx --yes cf@1.0.0-rc.6 deploy ./out`이다. 이 과정에는 별도의 수동 페이지 공개 작업도 GitHub Actions도 필요하지 않다.
+
+[개발기 회귀 테스트 모음](../scripts/test-development-journal.mjs)은 내용 충실도, 앵커, 제목 및 작업 내비게이션, 증거 링크, 이미지 크기와 언어별 완전성을 검사한다. 내보내기 검증기는 컴파일된 전문과 작업 링크 및 로컬 이미지가 기본 페이지와 양쪽 언어의 내보낸 페이지에 존재하는지 확인한다. 잘못된 작성 구조, 누락된 번역, 안전하지 않은 내용, 누락된 이미지 자산 또는 오래된 컴파일 산출물은 섹션을 조용히 누락시킬 이유가 아니라 해결해야 할 결함이다. Git 커밋의 성공만으로 새 내용이 운영 환경에 공개되었다고 입증할 수 없으며 빌드 및 배포 결과는 별도로 확인해야 한다.
+
+### 2026년 12월 4일: 실제 프로덕션 릴리스에서 확인한 증거
+
+직전 구판 복제 릴리스인 [main 커밋 e658e69](https://github.com/hslcrb/iris-theme/commit/e658e69f0e2d545efebd6b666b261ead28b8fbf5)는 새롭게 확장된 한·영 개발기에 대해 파이프라인이 작동한 구체적인 사례다. Cloudflare 빌드 `82453c3c-e7cc-4700-b731-90a0b4dfaaa7`은 한국 시각 10:03:41 KST에 성공적으로 종료됐다. 실제 빌드 로그에는 컴파일 원본 지문 `d5f4fa7a6c492fc8adc8e87b9fb20f7a413501967dd7e3ca58156216f1b34c19`, 영어 제목 383개, 한국어 제목 383개, 한국어판의 미번역 원문 조각 0개가 기록됐다. 또한 `development/index.html`, `development/en/index.html`, `development/ko/index.html`의 검증 성공과 이어진 빌드 및 배포 명령의 성공을 확인했다. 관련 배포 `ac4bcd45-3196-4a04-bec0-591a0e2e4df5`는 버전 `4bf5a5df-1719-4c6f-8dda-d3474d3eb0a8`에 트래픽 100%를 할당했다.
+
+이는 직전 릴리스에서 관찰한 결과이며 이번에 추가하는 장의 예상 수치가 아니다. 바로 앞 구판 통합 빌드 `6dde965b-c291-42ae-8a32-cf79613eebaf`는 실패했으나 조회한 로그 발췌만으로 근본 원인을 확정하지 못했다. 이후의 성공한 릴리스는 파이프라인이 작동함을 보여주지만 이전 실패의 원인까지 소급하여 입증하지는 않는다. 내보내기 검사와 배포 API 증거는 실제 브라우저 시각 검수를 대체하지 않으며 이 장을 위해 새 브라우저 스크린샷을 촬영했다고 주장하지 않는다.
+
+### 2026년 12월 4일: 향후 개발기 확장 방법
+
+작성자는 먼저 기존 기록을 읽고 역사적 커밋 원장 앞 정본 Markdown에 날짜가 명시된 영문 및 한국어 쌍을 추가한다. 서술에는 구현 과정, 결정의 근거, 문제와 해결 및 실제 검증 증거를 기록한다. 보조 이미지는 `docs/images/development/` 아래에 두고 일반적인 상대 Markdown 이미지 링크로 참조한다. 스크린샷은 실제 관찰 자료여야 하며 설명용 도식은 도식임을 명시한다. 로컬 작성자는 병합하기 전에 `npm run test:journal`과 `npm run build`로 동일한 공개 계약을 검사할 수 있다. 병합 후에는 네이티브 프로덕션 빌드와 활성 배포를 확인해야 한다. 릴리스 식별자와 실제 결과는 새 개발기 항목이 이미 스스로 배포되었다는 순환적인 주장 대신 [deployment.md](deployment.md) 및 [verification.md](verification.md)에 남긴다.
+
+이 시스템은 별도의 콘텐츠 관리 서비스 없이 편집형 개발기, 버전 관리되는 지식 기반 및 빌드 시점 콘텐츠 파이프라인을 결합한다. 실질적인 이점은 유지보수 범위의 축소다. 작성자는 사실에 근거한 기록과 두 언어를 관리하고 컴파일러와 테스트는 공개 계약을 강제하며 재사용 열람 페이지는 결과를 표현한다. 자동화 파이프라인은 공개를 담당하지만 기록 작성에 필요한 지적 책임까지 대신하지는 않는다. 이 장 자체는 [이슈 #37](https://github.com/hslcrb/iris-theme/issues/37)의 요청에 따른 문서 전용 추가 사항이며 기존 컴파일러, TSX 열람 페이지 또는 배포 설정을 변경하지 않는다.
+
+<!-- journal:end -->
+
 ## Recorded commit sequence
 
 These are the repository records available before the mandatory journal-and-delivery rule was added. Deployment-note commits record releases; they are kept separate from the application changes they describe.
