@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="410" viewBox="0 0 1080 410">
+<rect width="1080" height="410" rx="16" fill="#0c1018"/>
+<g font-family="sans-serif" fill="#f1f4f7">
+<text x="36" y="44" font-size="21" font-weight="700">Third Portfolio / opening sequence</text>
+<text x="36" y="70" font-size="13" fill="#a5aebd">Conceptual timing diagram - not a runtime screenshot</text>
+<g transform="translate(36 94)"><rect width="312" height="204" rx="10" fill="#06070b" stroke="#424753"/>
+<g fill="none" stroke-width="2"><circle cx="156" cy="102" r="26" stroke="#e691ec"/><circle cx="156" cy="102" r="43" stroke="#6cd7ff"/><circle cx="156" cy="102" r="60" stroke="#b5ed97"/><circle cx="156" cy="102" r="77" stroke="#ec91d0"/><circle cx="156" cy="102" r="95" stroke="#96c1f2"/></g>
+<text x="0" y="229" font-size="18">01 / Shader Animation</text><text x="0" y="253" font-size="13" fill="#a5aebd">0 to 1.35 s / ripple</text></g>
+<g transform="translate(384 94)"><rect width="312" height="204" rx="10" fill="#06070b" stroke="#424753"/><circle cx="156" cy="102" r="83" stroke="#b7bdff" fill="#222a43" stroke-width="2"/>
+<g fill="none" stroke="#7584c4"><ellipse cx="156" cy="102" rx="59" ry="25" transform="rotate(-28 156 102)"/><ellipse cx="156" cy="102" rx="73" ry="41" transform="rotate(-28 156 102)"/></g>
+<text x="0" y="229" font-size="18">02 / Opening iris</text><text x="0" y="253" font-size="13" fill="#a5aebd">1.35 to 3.00 s / radial blend</text></g>
+<g transform="translate(732 94)"><rect width="312" height="204" rx="10" fill="#151d31" stroke="#424753"/><g fill="none" stroke="#8193d6" stroke-width="2"><ellipse cx="156" cy="102" rx="50" ry="24" transform="rotate(-28 156 102)"/><ellipse cx="156" cy="102" rx="88" ry="45" transform="rotate(-28 156 102)"/><ellipse cx="156" cy="102" rx="130" ry="73" transform="rotate(-28 156 102)"/></g>
+<text x="0" y="229" font-size="18">03 / ATC Shader</text><text x="0" y="253" font-size="13" fill="#a5aebd">3.00 s onward / native scroll</text></g>
+<path d="M351 196h27m-7-7 7 7-7 7M699 196h27m-7-7 7 7-7 7" stroke="#f1f4f7" stroke-width="2" fill="none"/>
+<text x="36" y="388" font-size="13" fill="#a5aebd">One WebGL2 canvas / existing seasonal journey below / pause and reduced-motion support</text></g></svg>

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import { irisProgress, shaderSize, MAX_SHADER_PIXELS } from "../app/third-portfolio/entry-shader-timing.ts";
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 test("the archived edition owns its route, language state and presentation navigation", () => {
     const old = read("app/old-third-portfolio/locale.ts");
@@ -11,14 +12,14 @@ test("the archived edition owns its route, language state and presentation navig
     assert.ok(read("app/old-third-portfolio/PortfolioExperience.tsx").includes("(구) 제3포트폴리오"));
     assert.ok(existsSync(new URL("../public/old-third-portfolio/profile/hanbom-crest-white.svg", import.meta.url)));
 });
-test("IRIS navigation reaches both editions and the current landing keeps the seasonal world first", () => {
+test("IRIS navigation reaches both editions and the current landing opens with shaders before the seasonal world", () => {
     const home = read("components/iris-experience.tsx");
     assert.match(home, /<nav className="desktop-nav"[\s\S]*?href="\/third-portfolio\/ko\/"/);
     assert.match(home, /<nav aria-label="Chapter index">[\s\S]*?href="\/third-portfolio\/ko\/"/);
     assert.match(home, /<nav className="desktop-nav"[\s\S]*?href="\/old-third-portfolio\/ko\/"/);
     assert.match(home, /<nav aria-label="Chapter index">[\s\S]*?href="\/old-third-portfolio\/ko\/"/);
     const current = read("app/third-portfolio/PortfolioExperience.tsx");
-    assert.ok(current.includes("<SeasonsJourney locale={locale} />"));
+    assert.match(current, /<ShaderArrival locale=\{locale\} \/>\s*<SeasonsJourney locale=\{locale\} \/>/);
     assert.ok(!current.includes("<PortfolioEntry"));
     assert.ok(!current.includes("<GlassTilesDemo"));
     assert.ok(!current.includes("<IntroductionOutline"));
@@ -59,4 +60,20 @@ test("the cloned landing has its own source and media paths", () => {
     assert.ok(existsSync(new URL("../public/third-portfolio/archived-landing/profile/hanbom-crest-white.svg", import.meta.url)));
     assert.ok(read(root + "PortfolioOutline.tsx").includes("/third-portfolio/archived-landing/"));
     assert.equal(read(root + "AiNativeHero.tsx"), read("app/old-third-portfolio/AiNativeHero.tsx"));
+});
+
+test("shader opening timing is bounded and monotonic, and reduced motion skips the wipe", () => {
+    assert.equal(irisProgress(0), 0);
+    assert.equal(irisProgress(1.35), 0);
+    assert.ok(irisProgress(2) > 0 && irisProgress(2) < 1);
+    assert.equal(irisProgress(3), 1);
+    assert.equal(irisProgress(9), 1);
+    assert.equal(irisProgress(0, true), 1);
+    for (let t = 0; t < 4; t += .05) assert.ok(irisProgress(t + .05) >= irisProgress(t));
+    for (const [w,h,dpr] of [[390,844,3],[1920,1080,2],[3440,1440,1]]) {
+        const size = shaderSize(w,h,dpr);
+        assert.ok(size.width * size.height <= MAX_SHADER_PIXELS);
+        assert.ok(Math.abs(size.width / size.height - w/h) < .02);
+    }
+    assert.ok(!read("app/old-third-portfolio/PortfolioExperience.tsx").includes("ShaderArrival"));
 });

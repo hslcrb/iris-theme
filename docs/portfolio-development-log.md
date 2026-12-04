@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 39cebd12f6f02fbf96866170c00d8fc661de0a7f -->
+<!-- announcement:revision 13702babe1ee097651537e66b4c2816f7489fbea -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4394,6 +4394,59 @@ At the time of authoring this entry, the implementation and verification scripts
 회귀 테스트는 올바른 등록, 오래된 리비전, 공지 누락, 중복 앵커, 언어 누락, 잘못 구성된 한·영 블록 및 단일 루트 컴포넌트 마운트를 다룬다. 정적 내보내기 검증기는 감지한 각 Next.js HTML 페이지에 공지 표식 하나와 개발기 항목으로 이어지는 링크가 있는지 검사하며 메인 페이지, 개발기 언어판 및 현행·구판 포트폴리오 페이지의 존재도 명시적으로 요구한다. Next.js 라우트가 아닌 독립 공개 HTML 자산은 이 루트 레이아웃 계약의 적용 범위 밖이다.
 
 이 기록을 작성하는 시점에는 구현 및 검증 스크립트가 기능 브랜치에 커밋되어 있었지만 신규 운영 빌드와 실제 브라우저 시각 검수는 관찰하지 않았다. 정적 검증 성공, Cloudflare 자체 빌드 로그 및 활성 배포 기록은 별도로 확인해야 한다. 실패 경고는 빌드 로그 오류 및 빌드 반려 상태이며 외부 이메일이나 메시지 알림 채널은 설정하지 않았다. 이 작업은 이슈 [#39](https://github.com/hslcrb/iris-theme/issues/39)와 Git 기반 기본 배포 절차에 따라 진행하며 GitHub Actions를 도입하지 않는다.
+
+<!-- journal:end -->
+
+
+<a id="third-portfolio-dual-shader-arrival"></a>
+
+<!-- announcement:entry {"anchor":"third-portfolio-dual-shader-arrival","en":"The Third Portfolio opens with a two-shader iris transition.","ko":"제3 포트폴리오에 두 셰이더를 잇는 홍채형 오프닝을 추가했습니다."} -->
+
+<!-- journal:en -->
+## Part XXXVII: Opening the Third Portfolio through two shaders
+
+### 4 December 2026: Preserve the current edition while changing its first impression
+
+The owner selected [Shader Animation](https://21st.dev/@designali-in/components/shader-animation) and [ATC Shader](https://21st.dev/@xordev/components/atc-shader) in that order, with a natural opening transition. The existing entry on main was the winter-first seasonal journey, followed by the embedded independent archive, the narrative showcase, the coast and contact. Rather than replacing these sections or modifying the independent archived route and presentation routes, the new opening is composed directly before the seasonal journey in the current localized landing. Both language editions use the same scene; the existing global announcement retains its position above it.
+
+### 4 December 2026: Port the source mathematics into one rendering surface
+
+The 21st.dev connector returned the actual component and demonstration sources for designali-in (demo 5625) and xordev (demo 6769). The first used Three.js and a channel-wise concentric ripple; the second used a WebGL2 fragment program with a fifty-step spatial accumulation. In `entry-shaders.ts` these formulas are adapted into one GLSL ES 3.00 fragment program, retaining the first effect's original colour-channel offsets, ripple spacing and moving phase and the second effect's rotated spatial samples and accumulated colour. A finite ripple denominator and bounded exponential reduce numerical singularities. The ATC time begins at the opening instead of accumulating through the preceding hold. The two sources and the absence of a separately declared license in their retrieved bundles are recorded in [third-party notices](../THIRD-PARTY-NOTICES.md); no new license is asserted for their original material.
+
+![Conceptual diagram of the opening sequence](images/development/third-portfolio-dual-shader-arrival.svg)
+
+The timing model in `entry-shader-timing.ts` holds the first scene for 1.35 seconds, then eases a circular reveal over 1.65 seconds. The reveal radius is normalized against the farthest viewport corner, so portrait and landscape canvases reach a complete ATC frame. Only the soft boundary evaluates and mixes both shaders; the rest of the screen evaluates the corresponding scene. This produces a continuous iris opening in a single drawing surface rather than coordinating two independent animation loops or embedding external demos. The timing and mask are integration decisions, not parameters supplied by the owner. The last scene stays visible until the visitor scrolls or selects the entry link; native scrolling leads to the unchanged seasonal experience without forced navigation.
+
+### 4 December 2026: Integrate playback and failure boundaries
+
+The client component `ShaderArrival.tsx` owns the WebGL2 program, one fullscreen triangle, resize observer, intersection observer and playback controls. The pixel budget is 900,000 and the device pixel ratio is capped at 1.5; actual performance still depends on the GPU. The clock pauses outside the viewport, in hidden tabs and on explicit pause. Reduced motion goes directly to a still ATC frame. Unsupported contexts, shader compilation failure and context loss retain a static CSS fallback and the localized link to the existing seasonal section. The link is a normal fragment link, and the pause button is keyboard accessible. Cleanup cancels the frame loop, disconnects observers, removes listeners and releases the created GPU objects. The existing dependencies and global layout are unchanged.
+
+### 4 December 2026: Source checks and the release contract
+
+The existing edition regression suite is extended to check the ordering, the independent archive boundary, timing endpoints, monotonic opening and the pixel cap. A conceptual diagram is included above; it is not a captured frame. The connector environment could read GitHub and Cloudflare APIs, but the isolated shell could not resolve GitHub, so a local dependency installation, full Next.js build and browser-level visual check are not claimed. The existing native main trigger was inspected: it runs `npm ci && npm run build` and deploys the static export to the existing Worker. The journal registration uses the existing validator's normalized Git blob digest; the native build must independently accept it. The owner also requires the verified production URL and exact deployment identity in delivery responses. Actual build and deployment evidence belongs in [deployment](deployment.md) and [verification](verification.md), and a pending build must not be represented as a successful release.
+
+<!-- journal:ko -->
+## Part XXXVII: 두 셰이더로 열리는 제3 포트폴리오
+
+### 2026년 12월 4일: 현행 판본을 보존하면서 첫인상 변경
+
+소유자는 [Shader Animation](https://21st.dev/@designali-in/components/shader-animation)과 [ATC Shader](https://21st.dev/@xordev/components/atc-shader)를 이 순서로 선택하고 자연스럽게 열리는 전환을 요구하였다. 기존 main의 진입부는 겨울에서 시작하는 사계절 여정이며 그 뒤에 독립 구판의 내장 사본, 서사형 작업 소개, 해안 및 연락처가 이어졌다. 이 영역을 대체하거나 독립 구판 및 발표 라우트를 수정하는 대신, 현행 언어별 랜딩의 사계절 여정 바로 앞에 새 오프닝을 배치하였다. 양쪽 언어판은 동일한 장면을 사용하고 기존 전역 공지는 그 위의 위치를 유지한다.
+
+### 2026년 12월 4일: 하나의 렌더링 표면으로 원본 수식 이식
+
+21st.dev 커넥터로 designali-in의 실제 컴포넌트 및 시연 원본(데모 5625)과 xordev의 원본(데모 6769)을 확보하였다. 첫 번째는 Three.js와 색상 채널별 동심원 파동을, 두 번째는 50단계 공간 누적을 수행하는 WebGL2 프래그먼트 프로그램을 사용하였다. `entry-shaders.ts`에서는 첫 번째 효과의 원본 색상 채널 오프셋과 파동 간격, 움직이는 위상 및 두 번째 효과의 회전된 공간 표본과 누적 색상을 유지하면서 하나의 GLSL ES 3.00 프래그먼트 프로그램으로 수식을 이식하였다. 유한한 파동 분모와 제한된 지수 계산은 수치 특이점을 줄인다. ATC 시간은 앞선 유지 구간 전체를 누적하지 않고 열리는 시점에서 시작한다. 두 출처와 확보한 묶음에 별도 라이선스 선언이 없었다는 사실은 [제3자 고지](../THIRD-PARTY-NOTICES.md)에 기록하며 원본 자료에 새로운 라이선스를 부여한다고 주장하지 않는다.
+
+![오프닝 순서를 설명하는 개념도](images/development/third-portfolio-dual-shader-arrival.svg)
+
+`entry-shader-timing.ts`의 시간 모델은 첫 장면을 1.35초 유지하고 1.65초 동안 원형 공개 전환을 부드럽게 진행한다. 공개 반경은 뷰포트에서 가장 먼 모서리를 기준으로 정규화하여 세로 및 가로 캔버스 모두 완전한 ATC 프레임에 도달한다. 부드러운 경계에서만 두 셰이더를 평가하고 혼합하며 나머지 화면은 해당 장면만 계산한다. 외부 시연을 삽입하거나 독립적인 두 애니메이션 루프를 조율하는 대신 하나의 그리기 표면에서 연속적인 홍채형 열림을 제공한다. 시간 및 마스크는 소유자가 지정한 매개변수가 아니라 통합 과정의 설계 결정이다. 마지막 장면은 방문자가 스크롤하거나 진입 링크를 선택할 때까지 유지되며 강제 이동 없이 브라우저의 기본 스크롤로 변경하지 않은 사계절 경험에 진입한다.
+
+### 2026년 12월 4일: 재생 및 실패 경계의 통합
+
+클라이언트 컴포넌트 `ShaderArrival.tsx`는 WebGL2 프로그램, 전체 화면 삼각형 하나, 크기 관찰자, 교차 관찰자 및 재생 조작부를 소유한다. 픽셀 예산은 900,000이고 기기 픽셀 비율은 1.5로 제한하지만 실제 성능은 GPU에 따라 달라진다. 뷰포트 밖이나 숨겨진 탭, 명시적인 일시정지 상태에서는 시간이 멈춘다. 동작 줄이기 설정에서는 정지된 ATC 프레임으로 바로 이동한다. 지원하지 않는 컨텍스트, 셰이더 컴파일 실패 및 컨텍스트 손실 시에는 정적인 CSS 대체 화면과 기존 사계절 영역으로 연결되는 현지화 링크를 유지한다. 링크는 일반 프래그먼트 링크이며 일시정지 버튼은 키보드로 접근할 수 있다. 정리 단계에서는 프레임 루프를 취소하고 관찰자를 해제하며 리스너를 제거하고 생성한 GPU 객체를 해제한다. 기존 의존성과 전역 레이아웃은 변경하지 않는다.
+
+### 2026년 12월 4일: 소스 검사와 배포 계약
+
+기존 판본 회귀 테스트에는 배치 순서, 독립 구판 경계, 시간 모델의 양 끝점, 단조 증가하는 열림 및 픽셀 상한 검사를 추가하였다. 위에는 개념도를 첨부하였으며 실제 프레임 캡처가 아니다. 커넥터 환경은 GitHub 및 Cloudflare API를 읽을 수 있었지만 격리 셸에서는 GitHub의 호스트 이름을 해석할 수 없어 로컬 의존성 설치, 전체 Next.js 빌드 및 브라우저 시각 검사를 수행했다고 주장하지 않는다. 기존 main 자체 트리거를 확인하였으며 `npm ci && npm run build`를 실행하고 정적 내보내기를 기존 Worker에 배포한다. 개발기 등록은 기존 검증기의 정규화된 Git blob 다이제스트를 사용하며 자체 빌드가 이를 독립적으로 승인해야 한다. 소유자는 결과 전달 시 검증된 운영 URL과 정확한 배포 식별 정보도 요구한다. 실제 빌드 및 배포 근거는 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 남기며 대기 중인 빌드를 성공한 릴리스로 표현해서는 안 된다.
 
 <!-- journal:end -->
 

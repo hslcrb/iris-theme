@@ -39,3 +39,7 @@ The current Third Portfolio self-hosts the unmodified Pretendard GOV Variable WO
 ## Hanbom reference trees
 
 The seasonal scene reuses Poly Haven Tree Small 02 by Rico Cilliers and Pine Sapling Medium, both CC0, as already used in the owner-provided Hanbom project. Their untouched original GLBs, source identities, textures and attribution are preserved in `docs/artwork/hanbom-trees/`. Separately generated web derivatives are `public/third-portfolio/seasons/hanbom-tree.glb` and `hanbom-pine.glb`; see the per-asset manifest and CC0 license for exact provenance and modifications. [Poly Haven licensing](https://polyhaven.com/license). The new fictional palace and world are not survey replicas of Bulguksa, the Silla bell pavilion or Manwoldae.
+
+## Third Portfolio shader arrival
+
+The current portfolio adapts the shader mathematics of [Shader Animation by designali-in](https://21st.dev/@designali-in/components/shader-animation) (21st.dev demo 5625, Three.js reference) and [ATC Shader by xordev](https://21st.dev/@xordev/components/atc-shader) (demo 6769, WebGL2 reference), retrieved through the 21st.dev connector on 4 December 2026. The local single-pass GLSL ES 3.00 implementation, iris mask, playback clock, bounds, resource cleanup and controls are integration changes. Neither retrieved component bundle stated a separate license; this attribution does not assign a new license to the original material or establish additional redistribution rights. The site does not embed the reference demos or call their registry at runtime.
