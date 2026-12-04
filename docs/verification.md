@@ -1,5 +1,21 @@
 # Verification
 
+## Solid black shader arrival verification - 4 December 2026
+
+### Integration and journal
+
+Before merging [PR #42](https://github.com/hslcrb/iris-theme/pull/42), the inspected main head was `a540c4a4988b8f647654bdca526a979d5d7af56f`. GitHub reported the PR clean and mergeable; it was the only open PR at the time of inspection. The reviewed head `b2c43a956ab0b1ff6c103e5e3128f2d08fed9720` was supplied as the expected head for the authorized merge. The merged main commit `b983152b92259419f18769ad3a94a33cdb56cc98` and reviewed head share the identical tree `d74657af6386b3f0b5159615f78f51f893c291ca`. The bilingual journal entry and announcement were inspected, and the normalized Git blob digest independently matched the registered revision `491ece1d9a337fdcfbb713e97d2cb710270b1fcd`.
+
+### Source checks
+
+Twelve direct source checks against the exact merged commit passed: solid black background, no gradient, no fallback markup, initial loading state, hidden undrawn canvas, ready-state visibility, resize and draw before ready, retained entry link, fallback state, unchanged shader blob, unchanged timing blob and presence of the new regression case. The full portfolio-specific Node test suite was not run; these are direct source assertions, not runtime rendering tests.
+
+### Native deployment and limitations
+
+The native main-only build `e27cb086-6126-48df-b8bb-c795195d4dd7` succeeded for the merge commit. Its logs confirmed 18 passing journal and announcement tests, zero failures, 404 headings per language, zero untranslated Korean fragments, Next.js compilation, TypeScript, 35 static pages, all three complete journal exports and exactly one announcement on 34 exported Next.js pages. The logged version `25194149-cfbd-41a6-9d8e-c7f2062bfcc1` matches the independent active deployment query (`e8b6bfca-2a89-4c96-9883-25abd1e18c31`, 100% traffic). The production domain API independently confirmed `iristheme.rhee.life` maps to `iris-theme`. See [deployment](deployment.md#solid-black-shader-arrival-native-production-release---4-december-2026).
+
+The public HTTP retrieval facility could not access the portfolio or journal before or after deployment; an isolated curl attempt before deployment reported DNS resolution failures. This does not establish an origin failure. No browser automation was used in accordance with the repository's restriction. The reported purple placeholder was removed at source, but no actual first-paint capture or measured visual playback is claimed. The deployment and source checks are verified separately from this outstanding visual check. The receipt is isolated for review under the new agent governance.
+
 ## Dual shader arrival verification - 4 December 2026
 
 ### Scope and source
