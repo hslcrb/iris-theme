@@ -46,18 +46,26 @@ export function ChooseBrowserLanguage() {
     return null;
 }
 
-export function LanguageLinks({ locale }: { locale: PortfolioLocale }) {
+const archiveFragments = new Set(["#introduction", "#hero-introduction", "#about", "#work", "#projects", "#presentation", "#credentials", "#skills", "#portrait", "#glass-tiles"]);
+
+export function LanguageLinks({ locale, embedded = false }: { locale: PortfolioLocale; embedded?: boolean }) {
     const pathname = usePathname();
     const hash = useSyncExternalStore(subscribeToHash, getHash, getServerHash);
 
+    function destination(next: PortfolioLocale) {
+        return embedded
+            ? `/third-portfolio/${next}/${archiveFragments.has(hash) ? hash : "#introduction"}`
+            : portfolioLocaleHref(next, pathname, hash);
+    }
+
     function remember(next: PortfolioLocale) {
-        try { window.localStorage.setItem(storageKey, next); } catch {}
+        try { window.localStorage.setItem(embedded ? "iris:third-portfolio:language" : storageKey, next); } catch {}
     }
 
     return (
         <>
             <Link
-                href={portfolioLocaleHref("en", pathname, hash)}
+                href={destination("en")}
                 hrefLang="en"
                 lang="en"
                 aria-label="English"
@@ -67,7 +75,7 @@ export function LanguageLinks({ locale }: { locale: PortfolioLocale }) {
                 EN
             </Link>
             <Link
-                href={portfolioLocaleHref("ko", pathname, hash)}
+                href={destination("ko")}
                 hrefLang="ko"
                 lang="ko"
                 aria-current={locale === "ko" ? "page" : undefined}

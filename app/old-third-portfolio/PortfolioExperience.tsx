@@ -44,7 +44,7 @@ export default function PortfolioExperience({ locale, embedded = false }: { loca
                         <a href="#portrait">{l("Profile", "프로필")}</a>
                         <Link href="/development/" prefetch={false}>{l("Journal", "개발기")}</Link>
                     </nav>
-                    <div className={styles["language-switch"]} role="group" aria-label={l("Language", "언어")}><LanguageLinks locale={locale} /></div>
+                    <div className={styles["language-switch"]} role="group" aria-label={l("Language", "언어")}><LanguageLinks locale={locale} embedded={embedded} /></div>
                 </header>
 
                 <aside aria-label={l("Archived edition", "구버전 안내")} style={{display:"flex", flexWrap:"wrap", alignItems:"center", justifyContent:"space-between", gap:"12px", padding:"14px clamp(20px, 5vw, 64px)", borderBottom:"1px solid #28282c", color:"#c7c7cd", fontSize:"14px"}}>
