@@ -1,5 +1,13 @@
 # Verification
 
+## Final main checkpoint verification - 4 December 2026
+
+The journal completion task re-read the previous final main head `909c4e2afd199149e10d9d52cee38daacfaafb82`, the merged PRs #42 and #43, the open PR list (zero before this task), and compared the last two merge commits. The final merge modified only `docs/deployment.md` and `docs/verification.md`. A fresh source inspection passed 12 checks: solid black stage, absence of gradients and fallback markup, loading state, hidden canvas before readiness, visible ready canvas, resize and draw before readiness, retained entry link, fallback state, unchanged GLSL blob, unchanged timing blob and regression test presence. The base announcement revision was independently checked against its normalized Git blob.
+
+Cloudflare build `e6c9c073-334e-4639-ba57-5d76624f92f9` succeeded for that exact source at 2026-12-04T05:41:09.226Z. The logs reported canonical journal SHA-256 `92dc2544a50213e98fbc4f50522410914993aa74d7a47384f731f482a980e967`, 18 passing tests, 404 headings per language, no untranslated Korean fragments, successful Next.js compilation and TypeScript, 35 generated static pages, three verified journal exports and one global announcement on each of 34 exported Next.js pages. The logged version matched the separately queried active deployment `52e195e5-ea77-4a98-9b70-9d4977a58327`, serving version `3ede83bb-e23a-49d6-940f-ce7bfed9a633` at 100% traffic. The existing domain mapping was confirmed independently. See [deployment](deployment.md#final-main-checkpoint-after-shader-correction-and-receipt-integration---4-december-2026).
+
+The earlier HTTP and visual verification limitations remain; this pass did not conduct browser playback, a fresh direct HTTP request or the full portfolio-specific test suite. The new journal chapter describes observed prior releases and remains an isolated documentation candidate. Full compilation and its own production release require a later explicit integration instruction.
+
 ## Solid black shader arrival verification - 4 December 2026
 
 ### Integration and journal

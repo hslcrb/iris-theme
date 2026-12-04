@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 491ece1d9a337fdcfbb713e97d2cb710270b1fcd -->
+<!-- announcement:revision f2727a0e77b88c176a38193a6c2cb03422e6d708 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4488,6 +4488,107 @@ The new regression case in [the portfolio edition tests](../scripts/test-portfol
 이번 작업 도중 소유자는 동시 작업을 위한 격리 브랜치를 명시적으로 요구하고 명시적인 통합 지시 없이는 main 갱신을 금지하였다. 이에 따라 검사한 main 커밋 `a540c4a4988b8f647654bdca526a979d5d7af56f`을 기반으로 `fix/third-portfolio-solid-black-arrival-20261204`에서 후보를 준비한다. 저장소의 [에이전트 지침](../AGENTS.md)은 브랜치 격리와 명시적 통합 권한을 기존 자동 공개 의무보다 우선하도록 정립하였다. 열린 풀 리퀘스트가 인수인계의 경계이며 일반적인 구현 또는 배포 요청은 병합을 승인하지 않는다. 정본 개발기에 동시 변경이 발생하면 각 기록과 한·영 공지를 보존하며 조정하고 통합 원본을 다시 등록해야 한다.
 
 [포트폴리오 판본 테스트](../scripts/test-portfolio-editions.mjs)의 새 회귀 검사는 단색 배경, 그라데이션 및 대체 마크업의 부재, 초기 로딩 상태, 숨겨진 캔버스, 첫 그리기와 준비 완료의 순서, 실패 대체 상태 및 남아 있는 진입 링크를 검사한다. 이에 대응하는 소스 검사를 후보 문자열에 직접 실행하여 모두 통과하였으며 기반 소스에서 기존 보라색 그라데이션 규칙의 존재도 명확히 확인하였다. 격리 후보에 대해 전체 의존성 기반 테스트, 실제 브라우저 최초 화면 검사 및 운영 빌드 검증까지 수행했다고 주장하지 않는다. 기존 공지 무결성 계약에 따라 원본을 등록하고 main을 변경하지 않은 채 검토를 요청한다. 기존 운영 URL은 명시적으로 승인된 통합에 의해 Cloudflare 자체 빌드가 실행되기 전까지 이전 릴리스를 제공한다. 실제 운영 근거는 관찰한 이후에만 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 추가해야 한다.
+
+<!-- journal:end -->
+
+
+<a id="third-portfolio-shader-integration-and-release"></a>
+
+<!-- announcement:entry {"anchor":"third-portfolio-shader-integration-and-release","en":"The Third Portfolio shader release and integration verification are documented.","ko":"제3 포트폴리오 셰이더 구현·통합·운영 검증의 상세 기록을 보완했습니다."} -->
+
+<!-- journal:en -->
+## Part XXXIX: Completing the shader opening's development, integration and release account
+
+### 4 December 2026: Preserve the reason for the opening and distinguish its successive revisions
+
+This chapter continues [the two-shader implementation](#third-portfolio-dual-shader-arrival) and [the black-stage correction](#third-portfolio-solid-black-arrival). Those chapters describe their respective candidate states, not a final release receipt. The owner requested that the entire recent development sequence be recorded rather than leaving the implementation, two integrations and production evidence scattered across conversation responses and separate receipt files. The new account preserves the original chapters and the change in the owner's instructions over time. It does not replace the earlier narrative with a summary or change its historical anchors.
+
+The initial request selected [designali-in's Shader Animation](https://21st.dev/@designali-in/components/shader-animation) followed by [xordev's ATC Shader](https://21st.dev/@xordev/components/atc-shader). The actual 21st.dev component sources were retrieved, and the implementation adapted their shader mathematics into one WebGL2 surface. The first scene is held for 1.35 seconds and the circular reveal takes 1.65 seconds; after 3 seconds the ATC scene remains while the visitor can use native scrolling or the entry link. The reveal shape and timing were integration decisions, not settings prescribed by the owner. The existing seasonal journey, embedded archived landing, project showcase, coast, contact and independent presentation routes were retained. The conceptual diagram in the previous chapter explains the intended sequence, not an observed frame. The third-party notice records the retrieved source origins without asserting an unverified separate license grant.
+
+The initial implementation was published as [e39cfa8](https://github.com/hslcrb/iris-theme/commit/e39cfa808a22ea6f55a6c98cd4b953082c0c7801) at 14:19:42 KST. At that time the repository required automatic main publication. Its native build completed successfully at 14:21:13 KST, with 18 passing journal and announcement tests, 400 headings per language and no untranslated Korean source fragments. [a540c4a](https://github.com/hslcrb/iris-theme/commit/a540c4a4988b8f647654bdca526a979d5d7af56f) added its release records at 14:23:30 KST. The first release was verified through the build and deployment APIs, not by watching the animation in a browser. Consequently the source-level implementation and the observed appearance on an actual visitor's first paint must remain distinct claims.
+
+### 4 December 2026: Investigate the loading flash without rewriting the chosen shaders
+
+The owner subsequently observed an unwanted purple oval at entry. Inspection of the then-published stylesheet identified the decorative fallback's radial gradient, beginning at #62609a and centered at 55% and 48%. Because the canvas initially has zero opacity, that decorative layer could be visible before client initialization and the first WebGL draw. This explained the reported symptom at source level and revealed a weakness in the initial design: the placeholder had its own conspicuous composition instead of simply reserving the background of the actual scene.
+
+The correction removed the fallback element in [ShaderArrival.tsx](../app/third-portfolio/ShaderArrival.tsx) and the corresponding gradient rule in [ShaderArrival.module.css](../app/third-portfolio/ShaderArrival.module.css). The stage now paints solid #000 while loading and on renderer failure. It keeps its canvas hidden until the existing initialization calls resize and draw and marks the renderer ready. The normal entry link remains available without WebGL. No new loading animation or artificial delay was introduced. Both the shader-math file and the timing model were intentionally left byte-identical to the original implementation, so the fix addresses the pre-render layer rather than the requested iris transition. The regression case was added to [test-portfolio-editions.mjs](../scripts/test-portfolio-editions.mjs) to detect reintroduction of the decorative gradient or loss of the readiness and navigation contract.
+
+### 4 December 2026: Change the collaboration protocol while keeping automatic deployment
+
+During this correction the owner introduced a stronger collaboration requirement: different agents must be able to work independently, each using a distinct branch, and integration into main requires an explicit instruction. The earlier automatic-publication requirement could otherwise be interpreted as allowing every agent to integrate its changes without coordination. The new [AGENTS.md](../AGENTS.md) policy resolves that conflict by making task isolation and explicit integration authorization superior to routine publication. It forbids direct main ref updates, unapproved merges, auto-merge and production deployment of unintegrated work. It also requires preserving each author's canonical bilingual journal entry and announcement when concurrent changes overlap. Combined journal edits must be registered again after reconciliation, since the seal covers the complete source rather than an individual entry.
+
+The correction and policy changes were prepared on the isolated branch `fix/third-portfolio-solid-black-arrival-20261204` at [b2c43a9](https://github.com/hslcrb/iris-theme/commit/b2c43a956ab0b1ff6c103e5e3128f2d08fed9720), committed at 14:28:45 KST. The five changed files comprised the two arrival files, the regression suite, the canonical journal and the agent instructions. [PR #42](https://github.com/hslcrb/iris-theme/pull/42) was initially left open, rather than treating the correction request as permission to integrate. The existing main-only Cloudflare trigger was not altered. Isolation is a source-governance boundary, not a new hosting architecture.
+
+### 4 December 2026: Integrate only the reviewed tree after explicit authorization
+
+The owner's subsequent merge instruction authorized the pending correction PR. Before integration, the main ref, open PR list, candidate head, mergeability and canonical journal registration were checked. The base was [a540c4a](https://github.com/hslcrb/iris-theme/commit/a540c4a4988b8f647654bdca526a979d5d7af56f), the expected candidate was [b2c43a9](https://github.com/hslcrb/iris-theme/commit/b2c43a956ab0b1ff6c103e5e3128f2d08fed9720), and GitHub reported a clean merge. The PR was integrated at 14:35:00 KST as [b983152](https://github.com/hslcrb/iris-theme/commit/b983152b92259419f18769ad3a94a33cdb56cc98). A separate read of the resulting commit established that its tree was exactly `d74657af6386b3f0b5159615f78f51f893c291ca`, identical to the reviewed branch tree. There was no force update, conflict repair or replacement of another contributor's files.
+
+The merged commit was also checked directly for the solid black background, absence of gradients and fallback markup, initial loading state, hidden undrawn canvas, ready-state canvas visibility, resize and draw before readiness, retained entry link, fallback state, unchanged shader blob, unchanged timing blob and the presence of the regression test. These 12 direct source assertions passed. They are separate from executing the complete portfolio test suite and do not establish GPU output. The journal's registered revision `491ece1d9a337fdcfbb713e97d2cb710270b1fcd` matched the normalized Git blob digest before integration.
+
+### 4 December 2026: Verify the corrective production build and preserve its receipt
+
+The corrective merge initiated native build `e27cb086-6126-48df-b8bb-c795195d4dd7`, which stopped successfully at 14:36:28 KST. The log reported 120 prepared journal images, 404 English headings and 404 Korean headings, zero untranslated source fragments in Korean, 18 passing journal and announcement tests and zero failures. The source passed optimized Next.js compilation and TypeScript; 35 static pages were generated. The postbuild checks verified all three complete journal exports and a single global announcement on 34 exported Next.js pages. The deployment uploaded 130 files and reused 660 previously uploaded files.
+
+The version recorded in that deployment log was `25194149-cfbd-41a6-9d8e-c7f2062bfcc1`. The independent deployment query returned `e8b6bfca-2a89-4c96-9883-25abd1e18c31` with all traffic assigned to that exact version. The domain query also associated the production hostname with the existing iris-theme Worker. The evidence is preserved in [deployment](deployment.md#solid-black-shader-arrival-native-production-release---4-december-2026) and [verification](verification.md#solid-black-shader-arrival-verification---4-december-2026). Build completion and active version identification are the verified facts; they do not substitute for a browser check of the purple flash.
+
+### 4 December 2026: Complete the second integration and verify the final main checkpoint
+
+Following the new isolation policy, the corrective deployment receipt was committed separately as [758800f](https://github.com/hslcrb/iris-theme/commit/758800f0bf7d04c3129c411342b146ab6603dbd4) at 14:37:27 KST and submitted as [PR #43](https://github.com/hslcrb/iris-theme/pull/43). It contained only 17 added lines in the deployment record and 16 added lines in the verification record. The owner subsequently authorized all remaining integrations. A new PR listing showed that this was the only remaining open PR. Its exact head and clean merge status were checked and it was merged at 14:38:43 KST as [909c4e2](https://github.com/hslcrb/iris-theme/commit/909c4e2afd199149e10d9d52cee38daacfaafb82). The reviewed receipt tree and final main tree were identical, with tree ID `d84b314766a44066678c77493e80b86610168036`. The following PR listing returned zero open PRs. Comparing the two merge commits showed that only the two non-rendered receipt files changed. The journal and renderer were untouched.
+
+Although that receipt-only merge did not require new application content, the existing all-path main trigger automatically initiated build `e6c9c073-334e-4639-ba57-5d76624f92f9`. At the previous response this build was still initializing, and only the earlier corrective build had been verified active. The current journal task re-read its final build record and logs. It completed successfully at 14:41:09 KST. The canonical journal SHA-256 remained `92dc2544a50213e98fbc4f50522410914993aa74d7a47384f731f482a980e967`, providing independent evidence that the same journal content was built. The logs again confirmed 404 headings in each language, zero untranslated Korean fragments, 18 passing journal and announcement tests, optimized compilation, TypeScript, 35 static pages, the three complete journal exports and the single global announcement on 34 exported pages. The deploy step uploaded 128 files and reused 662 files. The logged version `3ede83bb-e23a-49d6-940f-ce7bfed9a633` matched the active deployment `52e195e5-ea77-4a98-9b70-9d4977a58327` at 100% traffic. The production domain mapping was independently confirmed again. This closes the previously pending final-main rebuild.
+
+### 4 December 2026: Define the verified result, the remaining uncertainty and the next handoff
+
+For this journal update, the exact final main source was read again. All 12 source assertions passed anew, including the unchanged GLSL blob and timing blob. GitHub and Cloudflare were queried separately so a successful Git merge was never used as a proxy for successful delivery. The verified application and journal release is available at the configured [current Korean portfolio](https://iristheme.rhee.life/third-portfolio/ko/) and [current Korean journal entry](https://iristheme.rhee.life/development/ko/#third-portfolio-solid-black-arrival). Earlier direct HTTP retrieval was unavailable; this pass establishes the configured domain, successful exact-source build and active version, not a new HTTP response or browser first-paint observation. The full portfolio-specific Node suite was not executed in this connector session. Actual device playback, visual confirmation that the oval is absent, and GPU performance remain outside the evidence collected. No new screenshot is claimed. No actual independent subagents were invoked; source inspection, bilingual writing, integrity checks and release review were conducted as distinct passes.
+
+The present documentation work itself is a new task, not a continuation of the earlier authorization to merge the then-open PRs. It is published on `docs/third-portfolio-shader-integration-journal-20261204` and left for review under the new governance. It appends the missing chronological narrative and the final-main deployment evidence to the canonical journal and receipt documents, without editing the renderer, timing, original shader source, historical translation catalog or generated TSX. The existing registration script's normalized Git blob digest and bilingual structure are checked through the connector; the shell command and full new-content build are not claimed to have been run on this branch. Publishing this new journal chapter to the live reader requires a fresh explicit integration instruction and successful native build. Subsequent agents must preserve the historical entries, avoid treating an earlier authorization as perpetual permission, and distinguish this documentation candidate from the already verified production checkpoint.
+
+<!-- journal:ko -->
+## Part XXXIX: 셰이더 오프닝의 개발·통합·배포 전 과정 기록 완결
+
+### 2026년 12월 4일: 오프닝의 변경 이유를 보존하고 각 리비전 구분
+
+이 장은 [두 셰이더 구현](#third-portfolio-dual-shader-arrival)과 [검정 화면 수정](#third-portfolio-solid-black-arrival)에 이어진다. 앞선 장들은 각 시점의 후보 상태를 다루며 최종 배포 기록 그 자체는 아니다. 소유자는 구현과 두 차례 통합 및 운영 검증 근거를 대화 응답과 별도 배포 기록에 흩어진 상태로 두지 않고 최근 개발 전 과정을 기록하라고 요구하였다. 이번 기록은 기존 장들을 보존하고 소유자의 지시가 시간에 따라 변화한 과정도 유지한다. 앞선 서술을 요약으로 대체하거나 역사적 앵커를 변경하지 않는다.
+
+최초 요청은 [designali-in의 Shader Animation](https://21st.dev/@designali-in/components/shader-animation)에 [xordev의 ATC Shader](https://21st.dev/@xordev/components/atc-shader)를 잇는 연출이었다. 실제 21st.dev 컴포넌트 원본을 확보하고 셰이더 수식을 하나의 WebGL2 표면으로 이식하였다. 첫 장면을 1.35초 유지하고 원형 공개 전환에 1.65초를 사용하며 3초 이후에는 ATC 장면을 유지하면서 방문자가 기본 스크롤 또는 진입 링크를 사용할 수 있다. 공개 전환의 형태와 시간은 소유자가 지정한 설정이 아니라 통합 과정의 설계 결정이었다. 기존 사계절 여정, 내장 구판 랜딩, 작업 소개, 해안, 연락처 및 독립 발표 라우트를 유지하였다. 앞선 장의 개념도는 의도한 연출 순서를 설명한 것이며 관찰한 실제 프레임이 아니다. 제3자 고지에는 확보한 원본의 출처를 기록하되 검증되지 않은 별도 라이선스 부여를 주장하지 않았다.
+
+최초 구현은 한국 시간 14:19:42의 [e39cfa8](https://github.com/hslcrb/iris-theme/commit/e39cfa808a22ea6f55a6c98cd4b953082c0c7801)로 공개하였다. 당시 저장소는 main 자동 공개를 요구하였다. 자체 빌드는 한국 시간 14:21:13에 성공적으로 종료되었으며 개발기·공지 테스트 18개 통과, 언어별 제목 400개 및 한국어판 미번역 원문 조각 0개를 기록하였다. 한국 시간 14:23:30의 [a540c4a](https://github.com/hslcrb/iris-theme/commit/a540c4a4988b8f647654bdca526a979d5d7af56f)에서 해당 배포 기록을 추가하였다. 첫 릴리스는 빌드 및 배포 API로 검증하였으며 브라우저에서 애니메이션을 직접 재생해 관찰한 것은 아니었다. 따라서 소스 수준의 구현 사실과 실제 방문자의 최초 화면에 관해 관찰한 사실은 구별해야 한다.
+
+### 2026년 12월 4일: 선택한 셰이더를 다시 작성하지 않고 로딩 순간의 깜빡임 조사
+
+이후 소유자는 진입 순간 의도하지 않은 보라색 타원이 나타난다고 보고하였다. 당시 공개된 스타일시트를 검사하여 #62609a부터 시작하고 55%와 48% 위치를 중심으로 하는 장식용 대체 화면의 방사형 그라데이션을 확인하였다. 캔버스는 처음에 불투명도 0이므로 클라이언트 초기화와 첫 WebGL 그리기 전에 해당 장식 계층이 보일 수 있었다. 이는 보고된 증상을 소스 수준에서 설명하며 최초 설계의 약점도 드러냈다. 실제 장면의 배경만 확보하는 대신 대체 화면 자체에 눈에 띄는 별도 구성이 존재했던 것이다.
+
+수정 과정에서 [ShaderArrival.tsx](../app/third-portfolio/ShaderArrival.tsx)의 대체 요소와 [ShaderArrival.module.css](../app/third-portfolio/ShaderArrival.module.css)의 대응 그라데이션 규칙을 제거하였다. 이제 화면은 로딩 중이나 렌더러 실패 시 단색 #000을 표시한다. 기존 초기화가 크기를 조정하고 그리기를 수행한 뒤 준비 완료 상태를 표시할 때까지 캔버스를 숨긴다. WebGL 없이도 일반 진입 링크를 사용할 수 있도록 유지하였다. 새로운 로딩 애니메이션이나 인위적인 지연은 도입하지 않았다. 셰이더 수식 파일과 시간 모델은 최초 구현과 바이트 단위로 동일하게 의도적으로 유지하였다. 따라서 이번 수정은 요청한 홍채 전환이 아니라 렌더링 전 계층을 대상으로 한다. [test-portfolio-editions.mjs](../scripts/test-portfolio-editions.mjs)에 회귀 검사를 추가하여 장식 그라데이션의 재도입이나 준비 상태 및 탐색 계약의 손실을 감지하도록 하였다.
+
+### 2026년 12월 4일: 자동 배포를 유지하면서 협업 절차 변경
+
+이번 수정 과정에서 소유자는 더 엄격한 협업 요구사항을 도입하였다. 서로 다른 에이전트가 각각 별도 브랜치를 사용하여 독립적으로 작업할 수 있어야 하고 main 통합에는 명시적 지시가 필요하다. 이전의 자동 공개 의무는 자칫 모든 에이전트가 조율 없이 변경을 통합할 수 있다는 의미로 해석될 수 있었다. 새로운 [AGENTS.md](../AGENTS.md) 규칙은 작업 격리와 명시적인 통합 권한을 일반적인 공개 의무보다 우선하도록 하여 충돌을 해소한다. main의 직접 참조 갱신, 승인받지 않은 병합, 자동 병합 및 통합하지 않은 작업의 운영 배포를 금지한다. 동시 변경이 겹치면 각 작성자의 정본 한·영 개발기 항목과 공지를 보존해야 한다. 봉인값은 개별 기록이 아닌 전체 원본을 대상으로 하므로 개발기를 조정하여 결합한 후 다시 등록해야 한다.
+
+수정 및 규칙 변경은 격리 브랜치 `fix/third-portfolio-solid-black-arrival-20261204`에서 한국 시간 14:28:45의 [b2c43a9](https://github.com/hslcrb/iris-theme/commit/b2c43a956ab0b1ff6c103e5e3128f2d08fed9720)로 준비하였다. 변경 파일 5개는 진입 관련 파일 두 개, 회귀 테스트, 정본 개발기 및 에이전트 지침이었다. 수정 요청 자체를 통합 권한으로 해석하지 않고 [PR #42](https://github.com/hslcrb/iris-theme/pull/42)를 처음에는 열린 상태로 두었다. 기존 main 전용 Cloudflare 트리거는 변경하지 않았다. 격리는 소스 거버넌스의 경계이며 새로운 호스팅 아키텍처가 아니다.
+
+### 2026년 12월 4일: 명시적 승인 후 검토한 트리만 통합
+
+이후 소유자의 병합 지시가 대기 중이던 수정 PR의 통합을 승인하였다. 통합 전 main 참조, 열린 PR 목록, 후보 헤드, 병합 가능 여부 및 정본 개발기 등록을 검사하였다. 기반은 [a540c4a](https://github.com/hslcrb/iris-theme/commit/a540c4a4988b8f647654bdca526a979d5d7af56f), 예상 후보는 [b2c43a9](https://github.com/hslcrb/iris-theme/commit/b2c43a956ab0b1ff6c103e5e3128f2d08fed9720)였으며 GitHub는 충돌 없는 병합이 가능하다고 보고하였다. 한국 시간 14:35:00에 [b983152](https://github.com/hslcrb/iris-theme/commit/b983152b92259419f18769ad3a94a33cdb56cc98)로 PR을 통합하였다. 결과 커밋을 별도로 조회하여 트리가 정확히 `d74657af6386b3f0b5159615f78f51f893c291ca`이며 검토한 브랜치의 트리와 동일함을 확인하였다. 강제 갱신, 충돌 수리 또는 다른 작업자 파일의 덮어쓰기는 없었다.
+
+병합 커밋에 대해서도 단색 검정 배경, 그라데이션 및 대체 마크업의 부재, 초기 로딩 상태, 그리기 전 캔버스 숨김, 준비 완료 상태의 캔버스 가시성, 준비 완료 이전 크기 조정과 그리기, 기존 진입 링크, 실패 대체 상태, 동일한 셰이더 blob, 동일한 시간 모델 blob 및 회귀 검사 존재 여부를 직접 확인하였다. 이 12개 소스 검사는 통과하였다. 이는 전체 포트폴리오 테스트 스위트의 실행과 별개이며 GPU 출력까지 확인한 것이 아니다. 통합 전에 개발기의 등록 리비전 `491ece1d9a337fdcfbb713e97d2cb710270b1fcd`이 정규화된 Git blob 다이제스트와 일치함도 확인하였다.
+
+### 2026년 12월 4일: 수정 운영 빌드를 검증하고 배포 근거 보존
+
+수정 병합은 자체 빌드 `e27cb086-6126-48df-b8bb-c795195d4dd7`을 시작하였으며 한국 시간 14:36:28에 성공적으로 종료되었다. 로그에는 개발기 이미지 120개 준비, 영어 제목 404개와 한국어 제목 404개, 한국어판 미번역 원문 조각 0개, 개발기·공지 테스트 18개 통과 및 실패 0개가 기록되었다. 소스는 최적화된 Next.js 컴파일과 TypeScript를 통과하였고 정적 페이지 35개를 생성하였다. 빌드 후 검사에서는 완전한 개발기 내보내기 3개 및 내보낸 Next.js 페이지 34개의 단일 전역 공지를 확인하였다. 배포에서는 파일 130개를 업로드하고 이전에 업로드한 파일 660개를 재사용하였다.
+
+해당 배포 로그에 기록된 버전은 `25194149-cfbd-41a6-9d8e-c7f2062bfcc1`이었다. 별도의 배포 조회에서는 정확히 그 버전에 전체 트래픽이 할당된 `e8b6bfca-2a89-4c96-9883-25abd1e18c31`을 반환하였다. 도메인 조회 역시 운영 호스트 이름이 기존 iris-theme Worker에 연결되어 있음을 확인하였다. 증거는 [배포 기록](deployment.md#solid-black-shader-arrival-native-production-release---4-december-2026)과 [검증 기록](verification.md#solid-black-shader-arrival-verification---4-december-2026)에 보존하였다. 검증한 사실은 빌드 완료와 활성 버전 식별이며, 이를 보라색 깜빡임의 브라우저 검사를 대체하는 근거로 사용하지 않는다.
+
+### 2026년 12월 4일: 두 번째 통합을 완료하고 최종 main 체크포인트 검증
+
+새 격리 정책에 따라 수정 배포 기록은 한국 시간 14:37:27의 [758800f](https://github.com/hslcrb/iris-theme/commit/758800f0bf7d04c3129c411342b146ab6603dbd4)로 별도 커밋하고 [PR #43](https://github.com/hslcrb/iris-theme/pull/43)으로 제출하였다. 배포 기록 17줄과 검증 기록 16줄의 추가만 포함하였다. 이후 소유자가 남은 모든 통합을 승인하였다. 다시 조회한 PR 목록에서 이것이 유일하게 남아 있던 열린 PR이었다. 정확한 헤드와 충돌 없는 병합 가능 상태를 확인하고 한국 시간 14:38:43에 [909c4e2](https://github.com/hslcrb/iris-theme/commit/909c4e2afd199149e10d9d52cee38daacfaafb82)로 병합하였다. 검토한 배포 기록 트리와 최종 main 트리는 동일하였으며 트리 ID는 `d84b314766a44066678c77493e80b86610168036`이었다. 후속 PR 조회는 열린 PR 0개를 반환하였다. 두 병합 커밋을 비교한 결과 렌더링하지 않는 배포·검증 기록 파일 두 개만 변경하였다. 개발기와 렌더러는 변경하지 않았다.
+
+배포 기록만의 병합에는 새 애플리케이션 콘텐츠가 필요하지 않았지만 기존의 모든 경로를 대상으로 하는 main 트리거가 자동으로 빌드 `e6c9c073-334e-4639-ba57-5d76624f92f9`를 시작하였다. 앞선 응답 시점에는 이 빌드가 아직 초기화 중이었으며 활성 상태로 검증된 것은 이전 수정 빌드뿐이었다. 이번 개발기 작업에서 최종 빌드 기록과 로그를 다시 조회하였다. 한국 시간 14:41:09에 성공적으로 종료된 것을 확인하였다. 정본 개발기 SHA-256은 `92dc2544a50213e98fbc4f50522410914993aa74d7a47384f731f482a980e967`으로 유지되어 동일한 개발기 콘텐츠를 빌드했다는 독립적인 근거를 제공한다. 로그는 언어별 제목 404개, 한국어판 미번역 조각 0개, 개발기·공지 테스트 18개 통과, 최적화 컴파일, TypeScript, 정적 페이지 35개, 완전한 개발기 내보내기 3개 및 내보낸 페이지 34개의 단일 전역 공지를 다시 확인하였다. 배포 단계는 파일 128개를 업로드하고 662개를 재사용하였다. 로그에 나타난 버전 `3ede83bb-e23a-49d6-940f-ce7bfed9a633`은 트래픽 100%를 할당받은 활성 배포 `52e195e5-ea77-4a98-9b70-9d4977a58327`의 버전과 일치하였다. 운영 도메인 연결도 별도로 재확인하였다. 이로써 앞서 대기 중이던 최종 main 재빌드를 마무리하였다.
+
+### 2026년 12월 4일: 검증한 결과와 남은 불확실성 및 다음 작업의 인수인계 경계
+
+이번 개발기 갱신을 위해 정확한 최종 main 소스를 다시 읽었다. 변경되지 않은 GLSL blob과 시간 모델 blob을 포함하여 12개 소스 검사가 다시 모두 통과하였다. Git 병합 성공을 운영 배포 성공의 대리 지표로 사용하지 않도록 GitHub와 Cloudflare를 별도로 조회하였다. 검증된 애플리케이션 및 개발기 릴리스의 구성된 주소는 [현행 한국어 포트폴리오](https://iristheme.rhee.life/third-portfolio/ko/)와 [현행 한국어 개발기 항목](https://iristheme.rhee.life/development/ko/#third-portfolio-solid-black-arrival)이다. 앞선 직접 HTTP 조회는 이용할 수 없었으며 이번 검사는 구성된 도메인, 정확한 소스의 빌드 성공 및 활성 버전을 확인한 것이지 새로운 HTTP 응답이나 브라우저 최초 화면을 관찰한 것이 아니다. 이 커넥터 세션에서 전체 포트폴리오용 Node 테스트 스위트를 실행하지 않았다. 실제 기기 재생, 타원이 사라졌는지에 대한 시각적 확인 및 GPU 성능은 확보한 증거 범위 밖에 있다. 새 스크린샷을 확보했다고 주장하지 않는다. 실제 독립 서브에이전트는 호출하지 않았으며 소스 검사, 한·영 서술 작성, 무결성 검사 및 배포 검토를 구분된 단계로 수행하였다.
+
+이번 문서 작업 자체는 새로운 작업이며 앞서 열려 있던 PR의 병합을 승인한 지시의 연속적인 권한이 아니다. 새 거버넌스에 따라 `docs/third-portfolio-shader-integration-journal-20261204`에 공개하고 검토 대상으로 남긴다. 렌더러, 시간 모델, 원본 셰이더 소스, 과거 번역 카탈로그 또는 생성된 TSX를 수정하지 않고 누락된 시간순 서술과 최종 main 배포 근거를 정본 개발기 및 배포·검증 기록에 추가한다. 기존 등록 스크립트가 사용하는 정규화된 Git blob 다이제스트와 한·영 구조를 커넥터로 검사하며 이 브랜치에서 셸 명령과 새로운 콘텐츠의 전체 빌드를 실행하였다고 주장하지 않는다. 이 새 개발기 장을 운영 열람 페이지에 공개하려면 새로운 명시적 통합 지시와 자체 빌드 성공이 필요하다. 후속 에이전트는 역사적 기록을 보존하고 이전 승인을 영구적 권한으로 해석하지 않으며 이 문서 후보와 이미 검증한 운영 체크포인트를 구분해야 한다.
 
 <!-- journal:end -->
 
