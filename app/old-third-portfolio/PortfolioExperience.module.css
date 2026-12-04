@@ -23,13 +23,13 @@
     isolation: isolate;
 }
 
-:global(html):has(.portfolio) {
+:global(html):has(.portfolio:not([data-portfolio-embedded="true"])) {
     background: #000;
     color-scheme: dark;
     scrollbar-gutter: stable;
 }
 
-:global(body):has(.portfolio) {
+:global(body):has(.portfolio:not([data-portfolio-embedded="true"])) {
     background: #000;
 }
 
