@@ -109,7 +109,7 @@
 .site-header {
     position: sticky;
     z-index: 50;
-    top: 0;
+    top: var(--iris-announcement-height, 0px);
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
