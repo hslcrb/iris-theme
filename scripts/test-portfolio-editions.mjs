@@ -77,3 +77,17 @@ test("shader opening timing is bounded and monotonic, and reduced motion skips t
     }
     assert.ok(!read("app/old-third-portfolio/PortfolioExperience.tsx").includes("ShaderArrival"));
 });
+
+test("shader arrival starts on solid black with no placeholder gradient or visible undrawn canvas", () => {
+    const css = read("app/third-portfolio/ShaderArrival.module.css");
+    const component = read("app/third-portfolio/ShaderArrival.tsx");
+    assert.match(css, /\.arrival\s*\{[^}]*\bbackground:\s*#000;/);
+    assert.doesNotMatch(css, /(?:radial-gradient|conic-gradient|linear-gradient)\s*\(/);
+    assert.doesNotMatch(component, /styles\.fallback/);
+    assert.match(component, /data-renderer="loading"/);
+    assert.match(css, /\.canvas\s*\{[^}]*\bopacity:\s*0;/);
+    assert.match(css, /\.arrival\[data-renderer="ready"\]\s+\.canvas\s*\{\s*opacity:\s*1;/);
+    assert.match(component, /resize\(\);\s*section\.dataset\.renderer = "ready";/);
+    assert.match(component, /href="#seasons-world"/);
+    assert.match(component, /section!?\.dataset\.renderer = "fallback";/);
+});
