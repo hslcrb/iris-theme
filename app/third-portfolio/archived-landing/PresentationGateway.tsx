@@ -35,7 +35,7 @@ const presentations = [
             { en: "Detail design", ko: "상세페이지" },
         ],
         image: {
-            src: "/old-third-portfolio/projects/hetras/01-product.webp",
+            src: "/third-portfolio/archived-landing/projects/hetras/01-product.webp",
             width: 860,
             height: 1300,
             alt: { en: "Hetras hand cream detail design with the product and fig", ko: "핸드크림 제품과 무화과를 배치한 헤트라스 상세페이지 디자인" },
@@ -57,7 +57,7 @@ const presentations = [
             { en: "Website", ko: "웹사이트" },
         ],
         image: {
-            src: "/old-third-portfolio/projects/sejong/03-home.webp",
+            src: "/third-portfolio/archived-landing/projects/sejong/03-home.webp",
             width: 1440,
             height: 1000,
             alt: { en: "Sejong Center renewal homepage featuring the Ilmu performance", ko: "일무 공연과 관람 정보를 함께 보여주는 세종문화회관 리뉴얼 첫 화면" },
