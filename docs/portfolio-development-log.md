@@ -41,14 +41,12 @@ The 1 December additions continue the record through the Third Portfolio replace
 - [Part XXX: Into the World, a living magic-hour landscape](#into-the-world-magic-hour)
 - [Part XXXI: a winter-first cinematic journey through four seasons](#winter-first-seasonal-journey)
 - [Part XXXII: after the winter forest, eight projects and the coast](#after-the-winter-projects-and-coast)
-- [Part XXXIII: the moonlit garden at Manwoldae](#the-moonlit-garden-at-manwoldae)
 <!-- journal:ko -->
 - [Part XXVIII: 단일 Markdown 원본과 개발기 자동 컴파일·공개](#markdown-journal-pipeline)
 - [Part XXIX: 하나의 원본에서 완전한 한·영 개발기 작성](#bilingual-journal-source)
 - [Part XXX: Into the World, 살아 있는 매직아워 풍경](#into-the-world-magic-hour)
 - [Part XXXI: 겨울에서 시작하는 사계절의 시네마틱 여정](#winter-first-seasonal-journey)
 - [Part XXXII: 겨울 숲 너머, 여덟 가지 작업과 해안](#after-the-winter-projects-and-coast)
-- [Part XXXIII: 달이 뜨는 만월대의 비밀정원](#the-moonlit-garden-at-manwoldae)
 <!-- journal:end -->
 - [Recorded commit sequence](#recorded-commit-sequence)
 
@@ -4131,74 +4129,10 @@ The first data check overconstrained project names by length and rejected a vali
 <!-- journal:end -->
 
 
-<a id="the-moonlit-garden-at-manwoldae"></a>
-
-<!-- journal:en -->
-## Part XXXIII: the moonlit garden at Manwoldae
-
-### 4 December 2026: replace the winter entrance, not the work it leads to
-
-The opening had been a multi-screen journey from a winter forest. This time the brief called for one garden to discover under a pink moon, with an actual modeled palace and trees. The [official Secret Garden video](https://weverse.io/ohmygirl/media/3-104688189) and [teaser](https://weverse.io/ohmygirl/media/4-104686334) frame the visual inquiry: flowers, a starry dream space and a landscape small enough to feel personal. [IU's behind-the-scenes film](https://www.youtube.com/watch?v=aZFDfNgAfMQ) and [the production artist's VFX stills](https://www.behance.net/gallery/149250949/IU-Strawberry-moon-MV-CGVFX) informed the rose, lilac and indigo palette and the impossible scale of the moon. No lyrics, audio, video frames, concept photographs or outside models are distributed. Work remains one link away, with no scroll lock. The eight projects, notes, coast, presentations and archived edition remain.
-
-### 4 December 2026: what is excavated and what is imagined
-
-The [excavation plan and photographs](https://www.manwoldae.org/front/yugu/yuguView.do?sId=2) distinguish the central building group and its massed stone approach. The [National Museum of Korea video](https://modu.museum.go.kr/explore/video/641) gives a sense of the roof-support rhythm. The [archive comparison of Hoegyeongjeon proposals](https://www.manwoldae.org/front/cont/contentview.do?conId=268) documents competing one- and two-storey models and more than one roof form. The owner's visual reference is a frontal image of a hall with paired wings and two roof registers. We used that silhouette and the exhibition's [two-storey proposal](https://www.manwoldae.org/front/record/recordView.do?iId=145900) to make an imagined Hoegyeongjeon, not an authoritative replica. The slate and celadon-colored tiles, illuminated lattice, gardens, moon and terrain treatment are artistic decisions; even the approach is adapted rather than survey-exact. The hero identifies the work as imagined in both languages.
-
-### 4 December 2026: model the silhouettes before adding sparkle
-
-The Blender source keeps nine named editable palace assemblies, with the curling tile courses, supporting brackets, individual columns, lattice, stone platform and steps modeled separately within those assemblies. The three reusable tree meshes have individual branches, pointed needle clusters and curved petals; twelve separately placed trees share those meshes in the editable scene. The foreground uses separate basin edges, lotus leaves, modeled flowers, flagstones and lanterns. The Songak-inspired slopes and the moon are geometric surfaces. The moon's pink basins are vertex colors and need no borrowed texture. We moved the moon down and widened the landscape camera after the initial render cut the disc and roof wing too close to the edges. A separate portrait camera keeps the building clear of the links.
-
-### 4 December 2026: export a first view that works without a GPU
-
-The first Cycles attempt enabled a denoiser not built into this Blender 4.3.2 binary. Removing that dependency and increasing the cycle samples produced the two stills. Desktop uses the 1440×900 render and portrait uses the dedicated 760×1200 render, not a center crop of the wide image. The actual Blender file is in `reference/third-portfolio/manwoldae/` with the build manifest. The raw export was 6,747,964 bytes; gltfpack preserved the triangle count and compressed it to 1,240,480 bytes with meshopt. It contains 55 mesh definitions and no image textures. The 160,679 placed triangles include shared instances. The landscape and portrait WebPs are 143,550 and 83,304 bytes. The still appears before the model; the model starts loading only with the hero in view and motion requested. A frame interval and a pixel budget cap the work; the explicit pause and the visible tab state stop the frame loop. No WebGL or JavaScript is required for the work and journal links.
-
-### 4 December 2026: look at the rendered page, not at a mock-up
-
-In the first desktop browser capture the moon still touched the top of the frame. The wide Blender and Three.js cameras now aim higher, leaving space above the disc; the portrait composition stays independently framed. The optional control registration also moved into the visibility callback after the hooks linter found a synchronous state change in an effect. After both revisions, Chromium at 1440×900 Korean, 390×844 English and 320×720 Korean showed no horizontal overflow or page errors. The first normal desktop load requested the GLB once; each reduced-motion screen initially requested zero. Explicit Play on the small English view loaded it once. Keyboard Space and Enter changed playback; the work shortcut reached the existing selected project. Terminating WebGL and separately aborting the GLB request preserved the still and links. With JavaScript disabled, the small Korean view opened the matching journal anchor. These are software Chromium measurements, not hardware phone FPS, and the color grade is distinct between the ray-traced still and the live scene.
-
-![Production export in Chromium: Manwoldae under the rose moon with the Korean desktop hero and work link](images/development/2026-12-04-manwoldae-webgl-desktop.jpg)
-
-![Production export in Chromium: the dedicated portrait still with English text and the pause preference respected](images/development/2026-12-04-manwoldae-still-mobile.jpg)
-
-### 4 December 2026: recreate the source and separate release evidence
-
-From the repository root, run `blender -b -t 8 --python-exit-code 3 -P scripts/create-manwoldae-garden.py`. Use `npx --yes --package=gltfpack@1.3.0 gltfpack -i /tmp/iris-manwoldae-raw.glb -o /tmp/iris-manwoldae-optimized.glb -c -ce ext -vp 15 -kn -km` and then `node scripts/finish-manwoldae-garden.mjs /tmp/iris-manwoldae-optimized.glb`. The manifest records the runtime geometry digest. Deployment and exact follow-up measurements belong in the [deployment record](deployment.md) and [verification record](verification.md), not in the release's own source identity.
-<!-- journal:ko -->
-## Part XXXIII: 달이 뜨는 만월대의 비밀정원
-
-### 2026년 12월 4일: 겨울 입구를 바꾸되, 그 뒤의 작업은 남긴다
-
-첫 화면은 겨울 숲에서 출발해 여러 화면을 지나는 여정이었다. 이번에는 분홍달 아래 발견하는 하나의 정원과, 실제로 모델링한 궁궐과 나무가 필요했다. [오마이걸 공식 비밀정원 뮤직비디오](https://weverse.io/ohmygirl/media/3-104688189)와 [티저](https://weverse.io/ohmygirl/media/4-104686334)에서 꽃과 별이 떠 있는 아늑한 꿈의 풍경을 참고했다. [아이유의 뮤직비디오 제작 영상](https://www.youtube.com/watch?v=aZFDfNgAfMQ)과 [제작진의 VFX 스틸](https://www.behance.net/gallery/149250949/IU-Strawberry-moon-MV-CGVFX)에서는 장밋빛·라일락·남색과 비현실적으로 큰 달의 감각을 가져왔다. 가사, 음원, 영상 캡처, 콘셉트 사진, 외부 모델은 사이트에 넣지 않았다. 스크롤을 붙잡지 않고 한 번 눌러 바로 작업으로 간다. 여덟 가지 프로젝트, 제작 노트, 해안, 발표와 구판은 남겼다.
-
-### 2026년 12월 4일: 발굴된 것과 상상한 것을 가른다
-
-[중심건축군 도면과 현장 사진](https://www.manwoldae.org/front/yugu/yuguView.do?sId=2)에서 큰 석축과 계단으로 진입하는 구조를 살폈다. [국립중앙박물관 영상](https://modu.museum.go.kr/explore/video/641)은 지붕을 받치는 촘촘한 공포의 인상을 보여준다. [회경전 복원안 비교](https://www.manwoldae.org/front/cont/contentview.do?conId=268)에는 단층과 중층, 여러 가지 지붕 형태가 함께 나온다. 사용자 참고 이미지의 대칭 익랑과 두 단의 지붕, 전시 기록의 [중층안](https://www.manwoldae.org/front/record/recordView.do?iId=145900)을 바탕으로 회경전을 상상해 만들었으며 확정 복원본이 아니다. 슬레이트·청자색 기와, 불 밝힌 창살, 정원·달·지형은 연출이고 계단도 실측 치수를 재현하지 않았다. 첫 화면에서 두 언어 모두 상상 복원임을 밝혔다.
-
-### 2026년 12월 4일: 반짝임보다 실루엣을 먼저 만든다
-
-Blender에서 궁궐은 이름 붙인 편집용 조립체 아홉 개로 구성했다. 말려 올라간 기와 골, 공포, 기둥, 창살, 석축과 계단을 그 안에서 각각 모델링했다. 재사용하는 나무 메시 세 종은 개별 가지, 솔잎과 굽은 꽃잎을 갖고, 열두 그루가 편집 원본에서 이를 공유한다. 전경에는 연못 테두리, 연잎, 입체 꽃, 돌길과 석등을 따로 만들었다. 송악산에서 착안한 산등성이와 달도 기하 구조다. 달의 분홍빛 분지는 정점에 색을 넣어 외부 텍스처가 필요 없다. 첫 렌더에서 달과 지붕 끝이 화면 가장자리에 너무 가까워 달을 낮추고 가로 카메라를 넓혔다. 세로 카메라는 전각을 링크 위로 올려 가리지 않도록 따로 잡았다.
-
-### 2026년 12월 4일: GPU 없이도 보이는 첫 화면
-
-첫 Cycles 렌더는 이 Blender 4.3.2 배포판에 노이즈 제거 기능이 없어 실패했다. 해당 옵션을 끄고 샘플을 늘려 두 장을 다시 렌더했다. 가로 화면은 1440×900, 세로 화면은 가로를 잘라 쓰지 않고 760×1200으로 따로 제작했다. `reference/third-portfolio/manwoldae/`에 실제 Blender 원본과 기록을 보존했다. 원본 GLB 6,747,964바이트를 gltfpack으로 삼각형 수를 유지하며 1,240,480바이트로 압축했다. 메시 정의는 55개, 이미지 텍스처는 0개다. 배치 기준 160,679개 삼각형에는 재사용 인스턴스가 포함된다. 가로·세로 WebP는 각각 143,550바이트와 83,304바이트다. 정지 이미지가 먼저 뜨고, 히어로가 화면에 있으며 동작이 요청된 때 모델을 읽는다. 프레임 간격과 픽셀 상한을 두고 화면 밖이나 탭 비활성, 일시정지에서는 프레임 반복을 멈춘다. GPU나 JavaScript가 없어도 작업과 개발기 링크는 읽고 누를 수 있다.
-
-### 2026년 12월 4일: 시안이 아닌 실제 페이지를 본다
-
-첫 데스크톱 브라우저 캡처에서는 달이 화면 위쪽에 닿았다. 가로용 Blender와 Three.js 카메라가 조금 위를 보도록 맞춰 달 위로 여백을 만들었고, 세로 구도는 따로 유지했다. 린트가 부수효과에서 즉시 상태를 바꾸는 코드를 잡아, 재생 버튼 표시 여부를 가시성 콜백으로 옮겼다. 두 수정 후 Chromium 1440×900 한국어, 390×844 영어, 320×720 한국어 화면에서 가로 넘침이나 페이지 오류가 없었다. 모션이 기본인 데스크톱은 첫 화면에서 GLB 한 건을 요청했다. 모션 감소 화면 둘은 초기 요청이 없고, 좁은 영어 화면에서 직접 재생을 눌렀을 때만 한 건 요청했다. Enter·Space로 재생 상태가 바뀌고 작업 버튼은 기존 선택 작품으로 이동했다. WebGL을 강제로 끊거나 GLB 요청을 따로 막아도 정지 화면과 링크가 남았다. JavaScript를 끈 좁은 한국어 화면에서도 해당 개발기로 열렸다. 소프트웨어 Chromium 검증이며 실물 휴대폰 FPS는 재지 않았다. 광선 추적 정지 이미지와 실시간 화면의 색조는 동일하다고 주장하지 않는다.
-
-![Chromium 내보내기 실제 화면: 장밋빛 달 아래 만월대와 한국어 데스크톱 히어로, 작업 링크](images/development/2026-12-04-manwoldae-webgl-desktop.jpg)
-
-![Chromium 내보내기 실제 화면: 영어 세로 화면에 전용 정지 렌더와 모션 감소 상태](images/development/2026-12-04-manwoldae-still-mobile.jpg)
-
-### 2026년 12월 4일: 원본 재생성과 배포 검증을 나눈다
-
-저장소 루트에서 `blender -b -t 8 --python-exit-code 3 -P scripts/create-manwoldae-garden.py`를 실행한다. 이어 `npx --yes --package=gltfpack@1.3.0 gltfpack -i /tmp/iris-manwoldae-raw.glb -o /tmp/iris-manwoldae-optimized.glb -c -ce ext -vp 15 -kn -km`, `node scripts/finish-manwoldae-garden.mjs /tmp/iris-manwoldae-optimized.glb`로 정리한다. 매니페스트에는 런타임 메시 파일의 해시를 남긴다. 실제 운영 식별값과 증거는 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 남겨 릴리스가 자기 커밋 ID를 서술에 다시 넣는 순환을 피한다.
-<!-- journal:end -->
-
 <a id="archived-landing-below-current-portfolio"></a>
 
 <!-- journal:en -->
-## Part XXXIV: the archived AI-native landing after the current portfolio
+## Part XXXIII: the archived AI-native landing after the current portfolio
 
 ### 4 December 2026: give both editions an explicit entry
 
@@ -4216,12 +4150,14 @@ The archived stylesheet previously forced the entire HTML and body backgrounds a
 
 The branch started at [dfe40a4](https://github.com/hslcrb/iris-theme/commit/dfe40a41a0cf89dc43c822eac217c3ebe26a6ed2). Seven small commits recorded the navigation, embeddable archive, dark theme boundary, insertion, original font boundary, language context and regression assertions separately. During the work main advanced six commits to [811f497](https://github.com/hslcrb/iris-theme/commit/811f4970185864d7c9da7f46f562ad2c6a89cb06), including the moonlit Manwoldae SecretGarden and its own journal and evidence. Comparing both branches exposed two overlapping source files: the current composition and its edition regression test. The integration retained SecretGarden instead of SeasonsJourney, retained the new main tree including all artwork and receipts, and reapplied the archive slot and matching tests. The two-parent integration commit [ccd1413](https://github.com/hslcrb/iris-theme/commit/ccd14131b548de6b33b2f6e0f83bf047bdbc12db) records both histories without force-pushing or deleting the parallel work.
 
+A subsequent explicit rollback on main, [a4eab45](https://github.com/hslcrb/iris-theme/commit/a4eab453eccc12bf31135816b2f390eb543eaa82), restored the exact tree of the original baseline and removed the Manwoldae release from the active source. This task respects that rollback: it restores the seasonal opening and its matching assertions, retains only the archive changes, and adds this account to the restored journal. The previously integrated garden remains historical Git evidence, not part of the proposed live page.
+
 ### 4 December 2026: distinguish source inspection from deployment evidence
 
-The implementation and review were separated into navigation, composition, style and language isolation, regression assertions, and journal passes. The available connector does not expose a separate subagent runner, so these are role-separated passes by one agent, not claims of independent agent approvals. The existing edition test was amended to check both index links, the new garden as the first scene, the contact-before-archive ordering, the complete archived section sequence, the single main boundary, the scoped theme and font rules, and separate language destinations. The repository's source and branch comparison were inspected through GitHub. The added Node test, full Next.js build, native deployment and visual interaction checks are separate evidence gates; this entry does not claim that those commands or browser checks have passed. No new screenshots were captured. Actual build and deployment results belong in [deployment](deployment.md) and [verification](verification.md).
+The implementation and review were separated into navigation, composition, style and language isolation, regression assertions, and journal passes. The available connector does not expose a separate subagent runner, so these are role-separated passes by one agent, not claims of independent agent approvals. The existing edition test was amended to check both index links, the restored seasonal world as the first scene, the contact-before-archive ordering, the complete archived section sequence, the single main boundary, the scoped theme and font rules, and separate language destinations. The repository's source and branch comparison were inspected through GitHub. The added Node test, full Next.js build, native deployment and visual interaction checks are separate evidence gates; this entry does not claim that those commands or browser checks have passed. No new screenshots were captured. Actual build and deployment results belong in [deployment](deployment.md) and [verification](verification.md).
 
 <!-- journal:ko -->
-## Part XXXIV: 현행 포트폴리오 뒤에 이어지는 구판 AI 네이티브 랜딩
+## Part XXXIII: 현행 포트폴리오 뒤에 이어지는 구판 AI 네이티브 랜딩
 
 ### 2026년 12월 4일: 두 판본에 명시적인 진입점 제공
 
@@ -4239,9 +4175,11 @@ The implementation and review were separated into navigation, composition, style
 
 작업 브랜치는 [dfe40a4](https://github.com/hslcrb/iris-theme/commit/dfe40a41a0cf89dc43c822eac217c3ebe26a6ed2)에서 시작했다. 내비게이션, 삽입 가능한 구판, 다크 테마 경계, 삽입, 원래 글꼴 경계, 언어 문맥, 회귀 단언을 일곱 개의 작은 커밋으로 각각 기록했다. 작업 중 main은 달빛 아래 만월대 SecretGarden과 자체 개발기 및 증거를 포함하여 여섯 커밋 앞선 [811f497](https://github.com/hslcrb/iris-theme/commit/811f4970185864d7c9da7f46f562ad2c6a89cb06)이 되었다. 두 브랜치를 비교한 결과 현행 조립 컴포넌트와 판본 회귀 테스트 두 소스 파일이 겹쳤다. SeasonsJourney 대신 SecretGarden을 유지하고 모든 아트워크와 영수증을 포함한 최신 main 트리를 바탕으로 구판 슬롯 및 대응 테스트를 다시 적용했다. 두 부모를 가진 통합 커밋 [ccd1413](https://github.com/hslcrb/iris-theme/commit/ccd14131b548de6b33b2f6e0f83bf047bdbc12db)은 강제 푸시하거나 병행 작업을 삭제하지 않고 두 이력을 기록한다.
 
+이후 main의 명시적 롤백 [a4eab45](https://github.com/hslcrb/iris-theme/commit/a4eab453eccc12bf31135816b2f390eb543eaa82)이 처음 기준점의 정확한 트리를 복원하고 만월대 릴리스를 활성 소스에서 제거했다. 이번 작업은 그 롤백을 존중하여 사계절 첫 장면 및 대응 단언을 복원하고 구판 추가분만 유지하며 복원된 개발기에 이 기록을 덧붙인다. 앞서 통합한 정원은 Git 이력의 증거이지 이번 공개 페이지에 포함되지 않는다.
+
 ### 2026년 12월 4일: 소스 검토와 배포 증거 구분
 
-구현 및 검토를 내비게이션, 조립, 스타일과 언어 격리, 회귀 단언, 개발기 작성으로 나눴다. 사용 가능한 커넥터에는 별도 서브에이전트 실행기가 없어 실제 독립 에이전트의 승인이 아니라 한 에이전트가 역할별로 분리한 검토다. 기존 판본 테스트에는 인덱스 두 링크, 첫 장면인 새 정원, 연락처 다음 구판 순서, 구판 전체 섹션 순서, 단일 main 경계, 테마와 글꼴 범위, 별도 언어 목적지에 대한 검사를 추가했다. GitHub를 통해 저장소 소스와 브랜치 비교 결과를 검토했다. 추가한 Node 테스트와 전체 Next.js 빌드, 기본 배포, 화면 인터랙션 검사는 별개 증거 단계이며 이 기록은 해당 명령이나 브라우저 검사가 통과했다고 주장하지 않는다. 새 스크린샷은 촬영하지 않았다. 실제 빌드 및 배포 결과는 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 남긴다.
+구현 및 검토를 내비게이션, 조립, 스타일과 언어 격리, 회귀 단언, 개발기 작성으로 나눴다. 사용 가능한 커넥터에는 별도 서브에이전트 실행기가 없어 실제 독립 에이전트의 승인이 아니라 한 에이전트가 역할별로 분리한 검토다. 기존 판본 테스트에는 인덱스 두 링크, 첫 장면으로 복원된 사계절 세계, 연락처 다음 구판 순서, 구판 전체 섹션 순서, 단일 main 경계, 테마와 글꼴 범위, 별도 언어 목적지에 대한 검사를 추가했다. GitHub를 통해 저장소 소스와 브랜치 비교 결과를 검토했다. 추가한 Node 테스트와 전체 Next.js 빌드, 기본 배포, 화면 인터랙션 검사는 별개 증거 단계이며 이 기록은 해당 명령이나 브라우저 검사가 통과했다고 주장하지 않는다. 새 스크린샷은 촬영하지 않았다. 실제 빌드 및 배포 결과는 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 남긴다.
 
 <!-- journal:end -->
 

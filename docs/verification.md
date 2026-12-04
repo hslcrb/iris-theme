@@ -1,19 +1,5 @@
 # Verification
 
-## Manwoldae moon garden - 4 December 2026
-
-Source tree `3e722a59cfef24ab5069daaae21d783d9fd4604c` passed 78 source tests, 14 journal checks, the changed-component ESLint scope, Next.js build/type checking and export of 35 static routes with all three development-journal pages verified. The reviewed export was exercised in software Chromium at 1440×900 Korean, 390×844 English and 320×720 Korean. Each reduced-motion case initially used the portrait poster without a GLB request. Explicit play then loaded the GLB once on the 390px case. Desktop Enter/Space, direct work navigation, independently forced WebGL context loss and aborted GLB both retained the links. Without JavaScript the portrait image and journal anchor still worked. The journal images are local Chromium export screenshots, not production or hardware FPS measurements.
-
-After Workers Builds reported success, public HTTPS rendered the two current portfolio routes and both language journals with the new hero and journal anchor. The live asset bytes matched the content commit candidate:
-
-| File | Bytes | SHA-256 |
-| --- | ---: | --- |
-| `manwoldae.glb` | 1,240,480 | `b97d1ab3719d4596f6e173325382981eb4ec17c95cc0be6802a32cdf768a2c43` |
-| `garden-wide.webp` | 143,550 | `edc470a1181d435026eb75797aa29cdf681dab8bb5ae7dd082c2329b51dece8e` |
-| `garden-portrait.webp` | 83,304 | `c8de16e903d4398bd286277688772eadd496055c04c945670b4d6907e4185df1` |
-
-See the [deployment record](deployment.md#manwoldae-moon-garden---4-december-2026) for Workers build and active version mapping. No operating browser control, manual deployment, or production benchmarking was performed.
-
 ## After the winter forest: narrative and coast - 4 December 2026
 
 The release candidate's reviewed tree `6b3b5d5a8369c9ba17ec609d98979cd76eec3dad` equals the published merge tree. Scoped lint and typecheck passed. The 75 source tests comprise 26 hero, 24 portfolio, 17 presentation and 8 showcase/finale cases. Final `npm run build` passed 14 journal checks, compiled 35 pages, and verified the three static journal exports with 372 headings per language and zero English source fragments in the Korean section. The final canonical Markdown digest was `847ba6c95b0478d590af54c8352589b2620518e142cf3412366cfa1fccc5ab59`.

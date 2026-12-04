@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import SecretGarden from "./SecretGarden";
+import SeasonsJourney from "./SeasonsJourney";
 import NarrativeShowcase, { NarrativeContact } from "./NarrativeShowcase";
 import type { ReactNode } from "react";
 import type { PortfolioLocale } from "./locale";
@@ -15,7 +15,7 @@ export default function PortfolioExperience({ locale, finale, archive }: { local
 
     return (
         <main className="seasons-portfolio" lang={locale}>
-            <SecretGarden locale={locale} />
+            <SeasonsJourney locale={locale} />
             <NarrativeShowcase locale={locale} hasFinale={Boolean(finale)} />
             {finale}
             <NarrativeContact locale={locale} />

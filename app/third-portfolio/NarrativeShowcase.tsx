@@ -37,7 +37,7 @@ export default function NarrativeShowcase({ locale, hasFinale = false }: { local
     return (
         <div className={styles.story}>
             <nav aria-label={t.index} className={styles.index}>
-                <a href="#journey">{t.world}</a>
+                <a href="#seasons-world">{t.world}</a>
                 <a href="#selected-work">{t.work}</a>
                 <a href="#making-process">{t.process}</a>
                 {hasFinale && <a href="#coastal-finale">{t.finale}</a>}
