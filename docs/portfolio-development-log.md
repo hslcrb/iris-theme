@@ -4129,6 +4129,60 @@ The first data check overconstrained project names by length and rejected a vali
 <!-- journal:end -->
 
 
+<a id="archived-landing-below-current-portfolio"></a>
+
+<!-- journal:en -->
+## Part XXXIII: the archived AI-native landing after the current portfolio
+
+### 4 December 2026: give both editions an explicit entry
+
+The owner requested an additional index link to the archived Third Portfolio and the entire earlier AI-native landing below the current page's footer-like contact section. The archived edition had previously been isolated under `/old-third-portfolio/`; the current edition was not to be replaced. [Issue #33](https://github.com/hslcrb/iris-theme/issues/33) records the acceptance scope. The first change adds the Korean archive destination beside the current destination in both the desktop navigation and the chapter-index dialog, with the existing dialog-close behavior retained. The independent archive, its English route, and its presentation and case destinations remain available.
+
+### 4 December 2026: reuse the actual landing rather than imitate its appearance
+
+The archived `PortfolioExperience` already assembles the AI-native canvas headline, introduction, project list and contribution content, employment-linked presentations, qualifications, programs, portrait and the glass tool wall. Importing that same experience avoids copying individual assets, dropping interactive sections or maintaining two different versions of the archived work. The current edition passes it as an explicit React content slot after `NarrativeContact`, leaving the existing opening, selected works and coastal finale in their original order. The archive is not an iframe or an external redirect. Its embedded mode uses a normal content container in place of the nested main landmark and skips the duplicate document-language effect; the standalone edition retains its original main landmark and language lifecycle. The existing archived header and fragment navigation remain, and its edition link opens the independent archived page instead of pointing back to the page that already contains it.
+
+### 4 December 2026: separate the document-wide effects from the archived visual identity
+
+The archived stylesheet previously forced the entire HTML and body backgrounds and color scheme to black whenever the portfolio wrapper existed. Embedding that wrapper would also force the current edition's outer document dark. The selectors now restrict that document-wide behavior to the standalone archive, while the embedded wrapper keeps its original dark surface and local selection and focus styles. The current GOV font scope previously overrode every descendant; the embedded archive is excluded from that override and receives the root font variables so its original typography is retained. This is a deliberate compatibility choice for the requested faithful copy, not a redesign of the current page. The embedded language links remain in the current edition and preserve a recognized archive fragment, falling back to the AI-native introduction. Standalone language links and their stored preference remain separate. The existing hero's intersection and visibility logic is retained rather than starting an additional always-running canvas. This is a source-level lifecycle observation, not a measured performance result.
+
+### 4 December 2026: reconcile a moving main branch without reverting the new garden
+
+The branch started at [dfe40a4](https://github.com/hslcrb/iris-theme/commit/dfe40a41a0cf89dc43c822eac217c3ebe26a6ed2). Seven small commits recorded the navigation, embeddable archive, dark theme boundary, insertion, original font boundary, language context and regression assertions separately. During the work main advanced six commits to [811f497](https://github.com/hslcrb/iris-theme/commit/811f4970185864d7c9da7f46f562ad2c6a89cb06), including the moonlit Manwoldae SecretGarden and its own journal and evidence. Comparing both branches exposed two overlapping source files: the current composition and its edition regression test. The integration retained SecretGarden instead of SeasonsJourney, retained the new main tree including all artwork and receipts, and reapplied the archive slot and matching tests. The two-parent integration commit [ccd1413](https://github.com/hslcrb/iris-theme/commit/ccd14131b548de6b33b2f6e0f83bf047bdbc12db) records both histories without force-pushing or deleting the parallel work.
+
+A subsequent explicit rollback on main, [a4eab45](https://github.com/hslcrb/iris-theme/commit/a4eab453eccc12bf31135816b2f390eb543eaa82), restored the exact tree of the original baseline and removed the Manwoldae release from the active source. This task respects that rollback: it restores the seasonal opening and its matching assertions, retains only the archive changes, and adds this account to the restored journal. The previously integrated garden remains historical Git evidence, not part of the proposed live page.
+
+### 4 December 2026: distinguish source inspection from deployment evidence
+
+The implementation and review were separated into navigation, composition, style and language isolation, regression assertions, and journal passes. The available connector does not expose a separate subagent runner, so these are role-separated passes by one agent, not claims of independent agent approvals. The existing edition test was amended to check both index links, the restored seasonal world as the first scene, the contact-before-archive ordering, the complete archived section sequence, the single main boundary, the scoped theme and font rules, and separate language destinations. The repository's source and branch comparison were inspected through GitHub. The added Node test, full Next.js build, native deployment and visual interaction checks are separate evidence gates; this entry does not claim that those commands or browser checks have passed. No new screenshots were captured. Actual build and deployment results belong in [deployment](deployment.md) and [verification](verification.md).
+
+<!-- journal:ko -->
+## Part XXXIII: 현행 포트폴리오 뒤에 이어지는 구판 AI 네이티브 랜딩
+
+### 2026년 12월 4일: 두 판본에 명시적인 진입점 제공
+
+소유자는 인덱스 링크에도 구 제3 포트폴리오를 추가하고 현행 페이지의 푸터 성격을 가진 연락처 섹션 뒤에 이전 AI 네이티브 랜딩 전체를 붙일 것을 요청했다. 구판은 앞서 `/old-third-portfolio/` 아래에 분리되어 있었으며 현행 판본 자체를 다시 교체하는 요청은 아니었다. [이슈 #33](https://github.com/hslcrb/iris-theme/issues/33)에 수용 범위를 기록했다. 첫 변경으로 데스크톱 내비게이션과 챕터 인덱스 대화상자 양쪽에 현행 주소 옆 한국어 구판 주소를 추가하고 기존 대화상자 닫기 동작을 유지했다. 독립 구판과 영어 경로, 발표 및 사례 목적지도 계속 사용할 수 있도록 보존했다.
+
+### 2026년 12월 4일: 외형을 모방하지 않고 실제 랜딩 재사용
+
+구판의 `PortfolioExperience`에는 이미 AI 네이티브 캔버스 헤드라인, 자기소개, 프로젝트 목록과 기여 활동, 채용연계 발표, 자격증, 프로그램, 프로필, 유리 도구 벽이 조립되어 있다. 동일한 경험 컴포넌트를 가져오는 방식은 개별 자산을 복사하거나 인터랙티브 섹션을 누락하거나 구판을 서로 다른 두 코드로 관리하는 일을 피한다. 현행 판본은 이를 명시적인 React 콘텐츠 슬롯으로 `NarrativeContact` 뒤에 전달하며 기존 첫 장면, 선정 작업과 해안 피날레의 순서를 유지한다. 아이프레임이나 외부 페이지 이동이 아니다. 삽입 모드에서는 중첩 main 랜드마크 대신 일반 콘텐츠 컨테이너를 쓰고 문서 언어를 중복 수정하지 않는다. 독립 구판은 기존 main 랜드마크와 언어 생명주기를 유지한다. 기존 구판 헤더와 프래그먼트 이동도 남기고, 판본 이동 링크는 이미 구판이 포함된 현행 페이지를 다시 가리키지 않고 독립 구판을 연다.
+
+### 2026년 12월 4일: 문서 전체에 미치는 효과와 구판의 시각적 정체성 분리
+
+기존 구판 스타일은 포트폴리오 래퍼가 존재하면 HTML과 body 전체의 배경과 색상 체계를 검은색으로 강제했다. 그대로 삽입하면 현행 판본의 바깥 문서까지 다크로 바뀔 수 있었다. 선택자를 수정해 문서 전체의 동작은 독립 구판에서만 적용되게 하고 삽입 래퍼의 검은 배경, 선택과 포커스 스타일은 유지했다. 현행 GOV 글꼴 범위는 기존에 모든 자손을 강제했으므로 삽입 구판을 해당 강제 범위에서 제외하고 루트 글꼴 변수를 전달해 원래 서체를 보존했다. 이는 현행 디자인을 바꾸려는 것이 아니라 요청받은 원본에 충실한 삽입을 위한 호환성 선택이다. 삽입 구판의 언어 링크는 현행 판본 안에서 이동하며 인식하는 구판 프래그먼트를 보존하고 그 외에는 AI 네이티브 소개로 이동한다. 독립 구판의 언어 링크와 저장된 선호값은 별도로 유지한다. 기존 히어로의 교차 및 가시성 처리도 유지해 항상 실행되는 캔버스를 추가하지 않았다. 이는 소스 수준의 생명주기 관찰이며 측정한 성능 결과는 아니다.
+
+### 2026년 12월 4일: 이동하는 main에서 새 정원을 되돌리지 않고 통합
+
+작업 브랜치는 [dfe40a4](https://github.com/hslcrb/iris-theme/commit/dfe40a41a0cf89dc43c822eac217c3ebe26a6ed2)에서 시작했다. 내비게이션, 삽입 가능한 구판, 다크 테마 경계, 삽입, 원래 글꼴 경계, 언어 문맥, 회귀 단언을 일곱 개의 작은 커밋으로 각각 기록했다. 작업 중 main은 달빛 아래 만월대 SecretGarden과 자체 개발기 및 증거를 포함하여 여섯 커밋 앞선 [811f497](https://github.com/hslcrb/iris-theme/commit/811f4970185864d7c9da7f46f562ad2c6a89cb06)이 되었다. 두 브랜치를 비교한 결과 현행 조립 컴포넌트와 판본 회귀 테스트 두 소스 파일이 겹쳤다. SeasonsJourney 대신 SecretGarden을 유지하고 모든 아트워크와 영수증을 포함한 최신 main 트리를 바탕으로 구판 슬롯 및 대응 테스트를 다시 적용했다. 두 부모를 가진 통합 커밋 [ccd1413](https://github.com/hslcrb/iris-theme/commit/ccd14131b548de6b33b2f6e0f83bf047bdbc12db)은 강제 푸시하거나 병행 작업을 삭제하지 않고 두 이력을 기록한다.
+
+이후 main의 명시적 롤백 [a4eab45](https://github.com/hslcrb/iris-theme/commit/a4eab453eccc12bf31135816b2f390eb543eaa82)이 처음 기준점의 정확한 트리를 복원하고 만월대 릴리스를 활성 소스에서 제거했다. 이번 작업은 그 롤백을 존중하여 사계절 첫 장면 및 대응 단언을 복원하고 구판 추가분만 유지하며 복원된 개발기에 이 기록을 덧붙인다. 앞서 통합한 정원은 Git 이력의 증거이지 이번 공개 페이지에 포함되지 않는다.
+
+### 2026년 12월 4일: 소스 검토와 배포 증거 구분
+
+구현 및 검토를 내비게이션, 조립, 스타일과 언어 격리, 회귀 단언, 개발기 작성으로 나눴다. 사용 가능한 커넥터에는 별도 서브에이전트 실행기가 없어 실제 독립 에이전트의 승인이 아니라 한 에이전트가 역할별로 분리한 검토다. 기존 판본 테스트에는 인덱스 두 링크, 첫 장면으로 복원된 사계절 세계, 연락처 다음 구판 순서, 구판 전체 섹션 순서, 단일 main 경계, 테마와 글꼴 범위, 별도 언어 목적지에 대한 검사를 추가했다. GitHub를 통해 저장소 소스와 브랜치 비교 결과를 검토했다. 추가한 Node 테스트와 전체 Next.js 빌드, 기본 배포, 화면 인터랙션 검사는 별개 증거 단계이며 이 기록은 해당 명령이나 브라우저 검사가 통과했다고 주장하지 않는다. 새 스크린샷은 촬영하지 않았다. 실제 빌드 및 배포 결과는 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 남긴다.
+
+<!-- journal:end -->
+
 ## Recorded commit sequence
 
 These are the repository records available before the mandatory journal-and-delivery rule was added. Deployment-note commits record releases; they are kept separate from the application changes they describe.

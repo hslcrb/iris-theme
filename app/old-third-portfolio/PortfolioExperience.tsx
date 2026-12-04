@@ -19,18 +19,20 @@ import type { PortfolioLocale } from "./locale";
 import "@/components/twentyfirst/generated/styles.css";
 import styles from "./PortfolioExperience.module.css";
 
-export default function PortfolioExperience({ locale }: { locale: PortfolioLocale }) {
+export default function PortfolioExperience({ locale, embedded = false }: { locale: PortfolioLocale; embedded?: boolean }) {
+    const Content = embedded ? "div" : "main";
     const l = (en: string, ko: string) => locale === "en" ? en : ko;
 
     useEffect(() => {
+        if (embedded) return;
         const previous = document.documentElement.lang;
         document.documentElement.lang = locale;
         return () => { document.documentElement.lang = previous; };
-    }, [locale]);
+    }, [locale, embedded]);
 
     return (
         <MotionConfig reducedMotion="user">
-            <div className={styles.portfolio} lang={locale}>
+            <div className={styles.portfolio} lang={locale} data-portfolio-embedded={embedded ? "true" : undefined}>
                 <a href="#about" className={styles["skip-link"]}>{l("Skip to introduction", "자기소개로 바로 가기")}</a>
                 <header className={styles["site-header"]}>
                     <nav aria-label={l("Portfolio navigation", "포트폴리오 메뉴")}>
@@ -42,15 +44,17 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
                         <a href="#portrait">{l("Profile", "프로필")}</a>
                         <Link href="/development/" prefetch={false}>{l("Journal", "개발기")}</Link>
                     </nav>
-                    <div className={styles["language-switch"]} role="group" aria-label={l("Language", "언어")}><LanguageLinks locale={locale} /></div>
+                    <div className={styles["language-switch"]} role="group" aria-label={l("Language", "언어")}><LanguageLinks locale={locale} embedded={embedded} /></div>
                 </header>
 
                 <aside aria-label={l("Archived edition", "구버전 안내")} style={{display:"flex", flexWrap:"wrap", alignItems:"center", justifyContent:"space-between", gap:"12px", padding:"14px clamp(20px, 5vw, 64px)", borderBottom:"1px solid #28282c", color:"#c7c7cd", fontSize:"14px"}}>
                     <span>{l("Archived Third Portfolio · 3 December 2026", "(구) 제3포트폴리오 · 2026년 12월 3일")}</span>
-                    <Link href={`/third-portfolio/${locale}/`} prefetch={false}>{l("Open current portfolio →", "현재 제3포트폴리오 →")}</Link>
+                    <Link href={embedded ? `/old-third-portfolio/${locale}/` : `/third-portfolio/${locale}/`} prefetch={false}>
+                        {embedded ? l("Open archived portfolio →", "(구) 제3포트폴리오 →") : l("Open current portfolio →", "현재 제3포트폴리오 →")}
+                    </Link>
                 </aside>
                 <PortfolioOutlineArrival />
-                <main>
+                <Content>
                     <div id="portfolio-before-glass">
                         <AiNativeHero locale={locale} />
                         <IntroductionOutline locale={locale} />
@@ -63,7 +67,7 @@ export default function PortfolioExperience({ locale }: { locale: PortfolioLocal
                         <PortraitOutline locale={locale} />
                     </div>
                     <GlassTilesDemo locale={locale} />
-                </main>
+                </Content>
             </div>
         </MotionConfig>
     );
