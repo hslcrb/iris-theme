@@ -11,12 +11,13 @@ test("the archived edition owns its route, language state and presentation navig
     assert.ok(read("app/old-third-portfolio/PortfolioExperience.tsx").includes("(구) 제3포트폴리오"));
     assert.ok(existsSync(new URL("../public/old-third-portfolio/profile/hanbom-crest-white.svg", import.meta.url)));
 });
-test("IRIS navigation reaches the current edition and the replacement mounts only the seasonal world", () => {
+test("IRIS navigation reaches the current edition and its garden replaces the seasonal intro", () => {
     const home = read("components/iris-experience.tsx");
     assert.match(home, /<nav className="desktop-nav"[\s\S]*?href="\/third-portfolio\/ko\/"/);
     assert.match(home, /<nav aria-label="Chapter index">[\s\S]*?href="\/third-portfolio\/ko\/"/);
     const current = read("app/third-portfolio/PortfolioExperience.tsx");
-    assert.ok(current.includes("<SeasonsJourney locale={locale} />"));
+    assert.ok(current.includes("<SecretGarden locale={locale} />"));
+    assert.ok(!current.includes("<SeasonsJourney"));
     assert.ok(!current.includes("<PortfolioEntry"));
     assert.ok(!current.includes("<GlassTilesDemo"));
     assert.ok(!current.includes("<IntroductionOutline"));
