@@ -311,7 +311,7 @@ def camera(name, coords, target, fov):
     data.clip_end = 300
     return obj
 
-wide = camera("Landscape / garden", (-3.5,-44.5,7.5), (-7.8,6,6.8), 38.2)
+wide = camera("Landscape / garden", (-3.5,-44.5,7.5), (-7.8,6,9.3), 38.2)
 portrait = camera("Portrait / garden", (-3.5,-57,8.9), (.2,6,4.3), 56)
 scene.camera = wide
 scene.render.engine = "CYCLES"

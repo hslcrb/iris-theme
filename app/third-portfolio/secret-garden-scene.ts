@@ -115,7 +115,7 @@ export async function openGarden(canvas: HTMLCanvasElement, url: string, signal:
                 camera.aspect = a;
                 camera.fov = portrait ? Math.min(65, 52 + (0.65 - a) * 23) : Math.max(36, Math.min(50, 38.2 + (1.6 - a) * 14));
                 camera.position.set(-3.5 + Math.sin(t * .34) * .53 + px * .38, portrait ? 8.9 - py * .26 : 7.5 - py * .31, portrait ? 57 : 44.5);
-                camera.lookAt(portrait ? .2 : -7.8, portrait ? 4.3 : 6.8, -6);
+                camera.lookAt(portrait ? .2 : -7.8, portrait ? 4.3 : 9.3, -6);
                 camera.updateProjectionMatrix();
                 for (let i = 0; i < motes; i++) {
                     const [x, y, z, phase] = seeds[i];
