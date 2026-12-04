@@ -10,7 +10,7 @@ export default function GitHubProjects({ locale = "ko" }: { locale?: PortfolioLo
             locale={locale}
             items={githubProjects.map((project, index) => ({
                 id: project.id,
-                src: `/old-third-portfolio/projects/github/arc-reference/photo-${index % 10 + 1}.webp`,
+                src: `/third-portfolio/archived-landing/projects/github/arc-reference/photo-${index % 10 + 1}.webp`,
                 title: project.name,
                 meta: project.summary[locale],
                 href: project.href,
