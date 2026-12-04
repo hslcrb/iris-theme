@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Marked, Renderer, TextRenderer } from "marked";
 import { journalSourceHash, splitBilingualJournal, translateJournalTokens } from "./development-journal-translations.mjs";
+import { readJournalAnnouncements } from "./journal-announcements.mjs";
 
 type JournalLocale = "en" | "ko";
 type JournalCatalog = { schemaVersion: number; locale: string; sourceSha256: string; entries: Record<string, string> };
@@ -121,6 +122,7 @@ export function renderDevelopmentJournal(markdown: string, locale: JournalLocale
 
 function readJournalInputs() {
     const rawSource = readFileSync(join(process.cwd(), "docs", "portfolio-development-log.md"), "utf8");
+    readJournalAnnouncements(rawSource);
     const { markdown, entries } = splitBilingualJournal(rawSource);
     const catalogSource = readFileSync(join(process.cwd(), "docs", "translations", "development-journal.ko.json"), "utf8");
     const catalog: JournalCatalog = JSON.parse(catalogSource);
