@@ -4183,6 +4183,56 @@ The implementation and review were separated into navigation, composition, style
 
 <!-- journal:end -->
 
+<a id="cloned-archive-after-four-seasons"></a>
+
+<!-- journal:en -->
+## Part XXXIV: an independent archived landing immediately after the four-season world
+
+### 4 December 2026: request, file ownership and original sequence
+
+The owner clarified the preceding integration: the archived Third Portfolio is to follow the seasonal hero directly, not the existing current-page contact section. Merely importing the old route's component is insufficient, because the next design iteration must be able to edit the copied implementation without changing the independent archived edition. Issue [#35](https://github.com/hslcrb/iris-theme/issues/35) records this follow-up to PR #34. The task started from main at `9d2d1c0ab0c262dcaf76a301688b198a1f5e432f`; the prior journal and its explicit Manwoldae rollback remain intact.
+
+The archived route's existing composition, rather than a screenshot or a newly invented approximation, is the source of truth. Its sequence includes the original header and edition notice, AI-native hero, introduction, projects and contribution activity, employment-linked presentations, qualifications, skills and tools, portrait, and the interactive glass-tool section. The archived composition ends at that tool section; it does not mount a separate footer component. The inactive source files containing footer-related implementation are also copied, rather than manufacturing a new footer in the active composition. The current portfolio's own contact section remains intact.
+
+### 4 December 2026: independent source and asset copies
+
+Commit `a417d7a1aa8e732701f61a006121ab21f2613c43` creates `app/third-portfolio/archived-landing/` from the archived route's source tree. All 64 selected source files initially retain their original Git blob identities. Route entry files, layouts and test files are excluded to avoid introducing unintended Next.js routes and duplicate tests. Presentation components and content modules are included. Shared UI primitives and common font resources remain shared infrastructure; the separate archive composition and its local modules are physical repository copies, not re-exports of the old route.
+
+Commit `aa1270e5c72550c55c59cf8f187bba0991d99ffa` copies both archive-specific public media namespaces to `public/third-portfolio/archived-landing/` and `public/images/third-portfolio/archived-landing/`. The 126 media files total 5,370,478 bytes. Git tree entries point to the same original blobs, so the copied paths contain identical bytes without re-encoding or re-rendering images. Seven source modules are subsequently adjusted to resolve their media through the copied namespaces: portfolio-content, github-projects, tool-catalog, PresentationGateway, PortfolioOutline, GitHubProjects and GitHubActivity. Actual navigation destinations for the standalone archived edition and its presentation routes remain valid; changing a media prefix must not accidentally change a route.
+
+### 4 December 2026: composition and compatibility
+
+The current edition now imports `./archived-landing/PortfolioExperience` instead of `../old-third-portfolio/PortfolioExperience` (`88305685f3b25e7f67f3adccf91f96a3369fd089`). In `PortfolioExperience.tsx`, the archive slot moves directly below `<SeasonsJourney locale={locale} />` and before the narrative showcase (`102766ab6edfa0d94022483a851d76deaf63a853`). The slot is present only once. The existing current-page showcase, coastal finale and contact are not deleted. The archived landing continues to use embedded mode, preserving the single main landmark, document-language ownership, and local dark-theme and typography scopes established by the preceding integration. Existing independent archived routes are not replaced by the copy.
+
+### 4 December 2026: source verification and release boundary
+
+The Git tree comparison returned an untruncated tree. It found 64 copied source files and 126 copied media files, with 57 source files still byte-identical to their originals and all 126 media files identical by Git blob SHA. The seven adjusted source modules correspond to the media-path changes. Regression assertions in `scripts/test-portfolio-editions.mjs` now check adjacency of the seasonal hero and archive slot, the local import, one mounted slot, archived component sequence, embedded safeguards, and representative copied files. The test code was added, but a local Node or Next build was not executed in the GitHub connector session. Native Cloudflare build results and visual fidelity must be verified separately; no browser inspection or independent subagent execution is claimed. Small commits separate source copying, media copying, path changes, composition, tests and this journal entry.
+
+<!-- journal:ko -->
+## Part XXXIV: 사계절 세계 바로 아래에 배치하는 독립 구판 랜딩
+
+### 2026년 12월 4일: 요청, 파일 소유권 및 원본 구성 순서
+
+사용자는 앞선 통합 작업을 정정하여 구 제3 포트폴리오가 현행 연락처 아래가 아닌 사계절 히어로 바로 다음에 나오도록 요청했다. 기존 구판의 컴포넌트를 가져와 쓰는 것만으로는 부족하며, 다음 디자인 작업에서 독립된 구판에 영향을 주지 않고 현행 복제본만 수정할 수 있어야 한다. 이 후속 요청은 PR #34에 이어 이슈 [#35](https://github.com/hslcrb/iris-theme/issues/35)에 기록했다. 기준 main은 `9d2d1c0ab0c262dcaf76a301688b198a1f5e432f`이며 기존 개발기와 명시적인 만월대 롤백 이력을 보존한다.
+
+복제의 기준은 스크린샷이나 새롭게 추정하여 만든 화면이 아니라 실제 구판 라우트의 구성이다. 원본 헤더와 판본 안내, AI 네이티브 히어로, 자기소개, 프로젝트와 기여 활동, 채용연계 발표, 자격증, 기술과 도구, 프로필, 인터랙티브 글라스 도구 영역 순서를 유지한다. 실제 구판 구성은 도구 영역에서 종료하며 별도 푸터 컴포넌트를 렌더링하지 않는다. 따라서 활성 구성에 존재하지 않는 푸터를 임의로 만들지 않고 푸터 관련 구현을 포함하는 비활성 소스도 함께 복제했다. 현행 포트폴리오 자체의 연락처 영역은 보존한다.
+
+### 2026년 12월 4일: 소스와 미디어의 독립 복제
+
+커밋 `a417d7a1aa8e732701f61a006121ab21f2613c43`에서 구판 소스 트리를 바탕으로 `app/third-portfolio/archived-landing/`을 생성했다. 선택한 소스 파일 64개는 최초 복제 시 원본 Git blob 식별자를 그대로 유지했다. 의도하지 않은 Next.js 라우트와 중복 테스트 생성을 막기 위해 라우트 진입점과 레이아웃, 테스트 파일은 제외했다. 발표 컴포넌트와 콘텐츠 모듈은 포함했다. 공통 UI 기본 컴포넌트와 글꼴 리소스는 공유 인프라로 유지하되 구판 구성과 그 로컬 모듈은 재수출이 아닌 저장소 내 실제 파일로 복제했다.
+
+커밋 `aa1270e5c72550c55c59cf8f187bba0991d99ffa`에서는 구판 전용 공개 미디어의 두 경로를 `public/third-portfolio/archived-landing/` 및 `public/images/third-portfolio/archived-landing/`으로 복제했다. 미디어 126개의 크기 합은 5,370,478바이트다. Git 트리에서 원본 blob을 그대로 사용했으므로 재인코딩하거나 다시 렌더링하지 않고 동일한 바이트를 별도의 파일 경로에 두었다. 이후 portfolio-content, github-projects, tool-catalog, PresentationGateway, PortfolioOutline, GitHubProjects, GitHubActivity의 일곱 소스 모듈에서 미디어를 복제된 경로로 읽도록 변경했다. 독립 구판과 발표 페이지의 실제 이동 경로는 유지하며 미디어 경로 변경이 라우트 변경으로 이어지지 않도록 구분했다.
+
+### 2026년 12월 4일: 구성 배치와 호환성
+
+현행 판본은 `../old-third-portfolio/PortfolioExperience` 대신 `./archived-landing/PortfolioExperience`에서 복제본을 불러온다(`88305685f3b25e7f67f3adccf91f96a3369fd089`). `PortfolioExperience.tsx`에서는 구판 슬롯을 `<SeasonsJourney locale={locale} />` 직후, 내러티브 쇼케이스 직전으로 이동했다(`102766ab6edfa0d94022483a851d76deaf63a853`). 슬롯은 한 번만 존재한다. 현행 쇼케이스와 해안 피날레, 연락처는 삭제하지 않았다. 구판 랜딩은 앞선 통합에서 확립한 단일 main 랜드마크, 문서 언어의 소유권, 국소 다크 테마와 글꼴 범위를 유지하도록 embedded 모드로 불러온다. 기존 독립 구판 라우트를 복제본으로 덮어쓰지 않았다.
+
+### 2026년 12월 4일: 소스 검증 및 배포 확인 범위
+
+Git 트리 조회 결과는 잘리지 않았다. 복제 소스 64개와 미디어 126개를 확인했고, 그중 소스 57개는 원본과 바이트가 동일한 상태이며 미디어 126개 전체는 원본과 Git blob SHA가 동일했다. 변경된 소스 일곱 개는 미디어 경로 조정에 해당한다. `scripts/test-portfolio-editions.mjs`에는 사계절 히어로와 구판 슬롯의 인접성, 로컬 복제본 import, 단일 슬롯, 구판 구성 순서, embedded 안전장치와 대표 복제 파일을 검증하는 회귀 단언을 추가했다. 다만 GitHub 커넥터 세션에서는 Node 테스트 및 Next 빌드를 직접 실행하지 않았다. Cloudflare의 네이티브 빌드 결과와 실제 화면은 별도로 확인해야 하며 브라우저 검사나 독립 서브에이전트 실행을 했다고 기록하지 않는다. 소스 복제, 미디어 복제, 경로 변경, 배치 변경, 테스트 및 개발기 작성은 작은 단위의 커밋으로 구분했다.
+
+<!-- journal:end -->
+
 ## Recorded commit sequence
 
 These are the repository records available before the mandatory journal-and-delivery rule was added. Deployment-note commits record releases; they are kept separate from the application changes they describe.

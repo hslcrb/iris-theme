@@ -1,6 +1,6 @@
 import PortfolioExperience from "./PortfolioExperience";
 import CoastalFinale from "./CoastalFinale";
-import ArchivedPortfolioExperience from "../old-third-portfolio/PortfolioExperience";
+import ArchivedPortfolioExperience from "./archived-landing/PortfolioExperience";
 import type { PortfolioLocale } from "./locale";
 
 export function PortfolioEdition({ locale = "en" }: { locale?: PortfolioLocale }) {

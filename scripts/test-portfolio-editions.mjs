@@ -29,15 +29,17 @@ test("IRIS navigation reaches both editions and the current landing keeps the se
     assert.ok(entry.includes("/third-portfolio/pres-2/"));
 });
 
-test("current contact precedes the complete archived landing and the archive remains independently usable", () => {
+test("the independent landing copy immediately follows the seasonal hero", () => {
     const current = read("app/third-portfolio/PortfolioExperience.tsx");
     const edition = read("app/third-portfolio/edition.tsx");
-    const archive = read("app/old-third-portfolio/PortfolioExperience.tsx");
-    const theme = read("app/old-third-portfolio/PortfolioExperience.module.css");
+    const archive = read("app/third-portfolio/archived-landing/PortfolioExperience.tsx");
+    const theme = read("app/third-portfolio/archived-landing/PortfolioExperience.module.css");
     const font = read("app/third-portfolio/portfolio-font.css");
-    const language = read("app/old-third-portfolio/locale-links.tsx");
+    const language = read("app/third-portfolio/archived-landing/locale-links.tsx");
     assert.match(edition, /archive=\{<ArchivedPortfolioExperience locale=\{locale\} embedded \/>\}/);
-    assert.match(current, /<SeasonsJourney locale=\{locale\} \/>[\s\S]*<NarrativeShowcase[\s\S]*\{finale\}[\s\S]*<NarrativeContact locale=\{locale\} \/>[\s\S]*\{archive\}/);
+    assert.match(current, /<SeasonsJourney locale=\{locale\} \/>\s*\{archive\}\s*<NarrativeShowcase[\s\S]*\{finale\}[\s\S]*<NarrativeContact locale=\{locale\} \/>/);
+    assert.match(edition, /from "\.\/archived-landing\/PortfolioExperience"/);
+    assert.equal((current.match(/\{archive\}/g) ?? []).length, 1);
     assert.match(archive, /embedded \? "div" : "main"/);
     assert.match(archive, /if \(embedded\) return;/);
     assert.match(archive, /<AiNativeHero[\s\S]*<IntroductionOutline[\s\S]*<ProjectsOutline[\s\S]*<PresentationOutline[\s\S]*<CredentialsOutline[\s\S]*<SkillsOutline[\s\S]*<PortraitOutline[\s\S]*<GlassTilesDemo/);
@@ -47,4 +49,14 @@ test("current contact precedes the complete archived landing and the archive rem
     assert.match(language, /iris:old-third-portfolio:language/);
     assert.match(language, /\/third-portfolio\/\$\{next\}\//);
     assert.match(read("app/old-third-portfolio/edition.tsx"), /<PortfolioExperience locale=\{locale\} \/>/);
+});
+
+test("the cloned landing has its own source and media paths", () => {
+    const root = "app/third-portfolio/archived-landing/";
+    for (const name of ["AiNativeHero.tsx", "GlassTilesDemo.tsx", "PortfolioOutline.tsx", "PortfolioExperience.module.css", "presentation/CasePresentation.tsx"]) {
+        assert.ok(existsSync(new URL("../" + root + name, import.meta.url)), name);
+    }
+    assert.ok(existsSync(new URL("../public/third-portfolio/archived-landing/profile/hanbom-crest-white.svg", import.meta.url)));
+    assert.ok(read(root + "PortfolioOutline.tsx").includes("/third-portfolio/archived-landing/"));
+    assert.equal(read(root + "AiNativeHero.tsx"), read("app/old-third-portfolio/AiNativeHero.tsx"));
 });

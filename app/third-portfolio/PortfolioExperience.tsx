@@ -16,10 +16,10 @@ export default function PortfolioExperience({ locale, finale, archive }: { local
     return (
         <main className="seasons-portfolio" lang={locale}>
             <SeasonsJourney locale={locale} />
+            {archive}
             <NarrativeShowcase locale={locale} hasFinale={Boolean(finale)} />
             {finale}
             <NarrativeContact locale={locale} />
-            {archive}
         </main>
     );
 }
