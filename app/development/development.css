@@ -33,7 +33,7 @@
 
 .journal-header {
     position: sticky;
-    top: 0;
+    top: var(--iris-announcement-height, 0px);
     z-index: 20;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -112,8 +112,8 @@
 
 .journal-sidebar {
     position: sticky;
-    top: 130px;
-    max-height: calc(100svh - 155px);
+    top: calc(130px + var(--iris-announcement-height, 0px));
+    max-height: calc(100svh - 155px - var(--iris-announcement-height, 0px));
     overflow-y: auto;
     font-size: 12px;
     line-height: 1.75;
