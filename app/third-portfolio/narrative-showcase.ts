@@ -86,7 +86,7 @@ export const chapters: readonly Chapter[] = [
 
 export const showcaseCopy = {
     ko: {
-        index: "장면 목록", world: "비밀정원", work: "작업", process: "만드는 순서", finale: "해안",
+        index: "장면 목록", world: "사계절", work: "작업", process: "만드는 순서", finale: "해안",
         intro: "이호세 / 웹 콘텐츠와 인터랙션", title: "길을 만들고, 사람이 어디서 멈추는지 본다.",
         description: "공연을 찾는 길을 정리하고, 교정의 보도를 다시 그린다. 화면을 만들 때도 공간을 만들 때도, 다음에 무엇을 할 수 있는지가 먼저다.",
         selected: "여덟 가지 작업", pick: "작업 고르기", open: "프로젝트 열기", private: "비공개 작업 · 소개만 제공",
@@ -99,7 +99,7 @@ export const showcaseCopy = {
         contact: "연락과 기록", journal: "개발기 읽기", github: "GitHub 프로필", website: "이호세 웹사이트",
     },
     en: {
-        index: "Scene index", world: "Secret garden", work: "Selected work", process: "How I work", finale: "Coast",
+        index: "Scene index", world: "Four seasons", work: "Selected work", process: "How I work", finale: "Coast",
         intro: "Hose Rhee / Web content and interaction", title: "I make paths, then watch where people stop.",
         description: "A way to find a performance; a path across a campus. On a screen or in a place, I start with what someone can do next.",
         selected: "Eight projects", pick: "Choose a project", open: "Open project", private: "Private project · notes only",
