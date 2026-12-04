@@ -47,7 +47,7 @@ export function IntroductionOutline({ locale, children }: Props) {
                     <div>
                         <dt>{t("School", "학교")}</dt>
                         <dd className={styles["identity-fact"]}>
-                            <Image className={styles["school-crest"]} src="/old-third-portfolio/profile/hanbom-crest-white.svg" width={443} height={539} alt="" aria-hidden="true" />
+                            <Image className={styles["school-crest"]} src="/third-portfolio/archived-landing/profile/hanbom-crest-white.svg" width={443} height={539} alt="" aria-hidden="true" />
                             <span>{localize(profile.school, locale)}</span>
                         </dd>
                     </div>
@@ -56,7 +56,7 @@ export function IntroductionOutline({ locale, children }: Props) {
                         <dd className={styles["identity-fact"]}>
                             <Image
                                 className={styles["department-emblem"]}
-                                src="/old-third-portfolio/profile/cyberguardians-white.png"
+                                src="/third-portfolio/archived-landing/profile/cyberguardians-white.png"
                                 width={512}
                                 height={512}
                                 alt={t("CyberGuardians", "사이버가디언즈")}
@@ -67,7 +67,7 @@ export function IntroductionOutline({ locale, children }: Props) {
                     <div>
                         <dt>{t("Location", "지역")}</dt>
                         <dd className={styles["identity-fact"]}>
-                            <Image className={styles["city-emblem"]} src="/old-third-portfolio/profile/suwon-emblem-white.svg" width={61} height={84} alt="" aria-hidden="true" />
+                            <Image className={styles["city-emblem"]} src="/third-portfolio/archived-landing/profile/suwon-emblem-white.svg" width={61} height={84} alt="" aria-hidden="true" />
                             <span>{t("Suwon, Gyeonggi-do", "경기도 수원시")}</span>
                         </dd>
                     </div>
@@ -141,7 +141,7 @@ export function PortraitOutline({ locale, children }: Props) {
         <Section id="portrait" title={t("Profile", "프로필")}>
             <div className={styles.portraitGrid}>
                 <figure className={styles.portrait}>
-                    <Image src="/images/old-third-portfolio/hose-rhee-portrait.png" alt={t("Portrait of Hose Rhee", "이호세의 프로필 사진")} width={413} height={531} unoptimized className={styles.portraitImage} />
+                    <Image src="/images/third-portfolio/archived-landing/hose-rhee-portrait.png" alt={t("Portrait of Hose Rhee", "이호세의 프로필 사진")} width={413} height={531} unoptimized className={styles.portraitImage} />
                 </figure>
                 <div>
                     <h3 className={styles.name}>{localize(profile.name, locale)}</h3>
@@ -155,7 +155,7 @@ export function PortraitOutline({ locale, children }: Props) {
                         ].map((item) => (
                             <li key={item.id}>
                                 <a href={item.href} className={styles["profile-link"]} aria-label={item.label} title={item.label}>
-                                    <Image src={`/old-third-portfolio/profile/${item.id}-white.svg`} width={40} height={40} alt="" aria-hidden="true" />
+                                    <Image src={`/third-portfolio/archived-landing/profile/${item.id}-white.svg`} width={40} height={40} alt="" aria-hidden="true" />
                                     <span>{item.label}</span>
                                 </a>
                             </li>
