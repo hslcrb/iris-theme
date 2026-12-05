@@ -9,7 +9,10 @@ from pathlib import Path
 import json
 import math
 import random
+import sys
 import bpy
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ecosystem_surface_material import make_terrain_material, assign_spherical_uv
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +20,7 @@ PUBLIC = ROOT / "public/third-portfolio/levitating-ecosystem"
 ART = ROOT / "docs/artwork/levitating-ecosystem"
 TAU = math.tau
 ROCK = ["#3a4132", "#747765", "#9c9b83", "#c0bca6", "#555749"]
-MOSS = ["#394b14", "#53601b", "#657c20", "#819530", "#a9b850", "#c1c876"]
+MOSS = ["#24330b", "#39470f", "#4b5e15", "#61741d", "#7c8e2b", "#a1ad49"]
 
 def xyz(v):
     x, y, z = v
@@ -41,7 +44,8 @@ def distortion(x,y,z):
     return (.075*math.sin(4.8*x+2.3*y)*math.cos(4.2*z-y)
             +.045*math.sin(9.3*x-6.5*z+5*y)
             +.024*math.cos(18*x+13*y-11*z)
-            +.012*math.sin(41*x-28*z+17*y))
+            +.022*math.sin(41*x-28*z+17*y)
+            +.009*math.cos(75*x+47*z-36*y))
 
 def surface(n):
     x,y,z=n
@@ -129,20 +133,24 @@ def group(name,position=(0,0,0),scale=1):
     obj.scale=(scale,scale,scale)
     return obj
 
-def build_island(parent,seed,segments,rings,moss_count,fern_count,mats):
+def build_island(parent,seed,segments,rings,moss_count,fern_count,mats,terrain_mat):
     rng=random.Random(seed)
     base=MeshBatch()
     base.ball(Vector((0,0,0)),(1,1,1),segments,rings,0,sculpt=True)
-    base.finish(parent.name+" terrain",parent,mats,True)
+    terrain=base.finish(parent.name+" terrain",parent,mats,True)
+    terrain.data.materials.clear()
+    terrain.data.materials.append(terrain_mat)
+    for poly in terrain.data.polygons:poly.material_index=0
+    assign_spherical_uv(terrain.data)
     moss=MeshBatch()
     for _ in range(moss_count):
         n=direction(rng)
         for _ in range(32):
             if covered(n):break
             n=direction(rng)
-        size=.025+rng.random()**2.2*.145
-        p=surface(n)+n*size*.32
-        moss.ball(p,(size*(1+rng.random()),size*(.5+rng.random()*.65),size*(.7+rng.random())),7,4,len(ROCK)+rng.randrange(len(MOSS)),n)
+        size=.013+rng.random()**2.6*.085
+        p=surface(n)+n*size*.10
+        moss.ball(p,(size*(1+rng.random()),size*(.20+rng.random()*.55),size*(.7+rng.random())),6,3,len(ROCK)+rng.randrange(len(MOSS)),n)
     moss.finish(parent.name+" moss",parent,mats,True)
     leaves=MeshBatch()
     for _ in range(fern_count):
@@ -203,12 +211,13 @@ def run():
     metal=material("Brushed metal","#a9aca4",.37,.68)
     shield=material("Shield","#e5e7df",.44)
     solar=material("Solar cells","#25394a",.28,.45)
+    terrain_mat=make_terrain_material()
     main=group("Island")
-    build_island(main,29,112,78,3100,110,mats)
+    build_island(main,29,144,96,5200,130,mats,terrain_mat)
     sensor(main,metal,shield,solar)
     for i,(x,y,z,s) in enumerate([(-5.4,2.7,-3.5,.31),(-4.1,-1.3,-2.2,.48),(5.2,.5,-2.7,.37),(4.8,-1.8,1,.28),(1.7,3.3,-10,.22),(-7,0,-14,.45)]):
         child=group("Satellite"+str(i),(x,y,z),s)
-        build_island(child,71+i*13,44,30,340,8,mats)
+        build_island(child,71+i*13,48,34,480,10,mats,terrain_mat)
     scene=bpy.context.scene
     scene.world=bpy.data.worlds.new("Cloudy atmosphere")
     scene.world.use_nodes=True
@@ -220,10 +229,11 @@ def run():
     light.rotation_euler=(-light.location).to_track_quat("-Z","Y").to_euler()
     bpy.ops.object.camera_add(location=xyz((0,2.55,10.4)))
     camera=bpy.context.object
-    camera.rotation_euler=(Vector(xyz((0,.15,0)))-camera.location).to_track_quat("-Z","Y").to_euler()
+    camera.rotation_euler=(Vector(xyz((0,.65,0)))-camera.location).to_track_quat("-Z","Y").to_euler()
     camera.data.lens=42;scene.camera=camera
     ART.mkdir(parents=True,exist_ok=True)
     PUBLIC.mkdir(parents=True,exist_ok=True)
+    bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(ART/"scene.blend"))
     bpy.ops.object.select_all(action="DESELECT")
     for ob in scene.objects:
@@ -232,7 +242,7 @@ def run():
     # Write the readiness manifest only after a successful export.
     model=PUBLIC/"ecosystem.glb"
     if model.stat().st_size<20:raise RuntimeError("Empty Blender export")
-    (PUBLIC/"scene.json").write_text(json.dumps({"model":"ecosystem.glb","authoring":"Blender","schema":1},indent=2)+"\n",encoding="utf-8")
+    (PUBLIC/"scene.json").write_text(json.dumps({"model":"ecosystem.glb","authoring":"Blender","schema":1},indent=2)+"\n",encoding="utf-8",newline="\n")
 
 if __name__=="__main__":
     run()

@@ -38,3 +38,31 @@ test("copy and telemetry occupy their intended scroll bands",()=>{
     assert.equal(clamp(-.2),0);assert.equal(clamp(2),1);
     assert.equal(smooth(.3,.5,.2),0);assert.equal(smooth(.3,.5,.8),1);
 });
+
+import { readFileSync } from "node:fs";
+
+test("the published Blender GLB contains all scene groups and packed textures",()=>{
+    const assets=new URL("../../../public/third-portfolio/levitating-ecosystem/",import.meta.url);
+    const manifest=JSON.parse(readFileSync(new URL("scene.json",assets),"utf8"));
+    assert.equal(manifest.authoring,"Blender");
+    assert.equal(manifest.model,"ecosystem.glb");
+    const b=readFileSync(new URL(manifest.model,assets));
+    assert.equal(b.toString("ascii",0,4),"glTF");
+    assert.equal(b.readUInt32LE(4),2);
+    assert.equal(b.readUInt32LE(8),b.length);
+    assert.ok(b.length<25*1024*1024,"Worker asset size limit");
+    assert.equal(b.readUInt32LE(16),0x4e4f534a);
+    const document=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString("utf8"));
+    assert.match(document.asset.generator,/Blender/i);
+    const nodes=new Map(document.nodes.map(n=>[n.name,n]));
+    for(const name of ["Island","Field sensor",...Array.from({length:6},(_,i)=>"Satellite"+i)]){
+        assert.ok(nodes.has(name),name);
+        assert.ok(nodes.get(name).children?.length,name+" must contain authored geometry");
+    }
+    assert.ok(document.meshes.length>=42);
+    assert.ok(document.images.length>=2);
+    assert.ok(document.images.every(i=>Number.isInteger(i.bufferView)&&!i.uri));
+    assert.ok(document.buffers.every(i=>!i.uri));
+    assert.ok(document.materials.some(m=>m.normalTexture&&m.pbrMetallicRoughness?.baseColorTexture));
+    assert.ok(readFileSync(new URL("../../../docs/artwork/levitating-ecosystem/scene.blend",import.meta.url)).length>1000);
+});

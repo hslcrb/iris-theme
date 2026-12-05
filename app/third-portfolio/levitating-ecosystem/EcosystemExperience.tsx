@@ -32,6 +32,7 @@ export default function EcosystemExperience() {
         let world:ReturnType<typeof makeEcosystem>|undefined;
         const camera=new THREE.PerspectiveCamera(43,1,.08,130);
         let exported:THREE.Object3D|undefined;
+        let exportedSensor:THREE.Object3D|undefined;
         const exportedSatellites:THREE.Object3D[]=[];
         const abort=new AbortController();
 
@@ -40,13 +41,14 @@ export default function EcosystemExperience() {
             for(const key of ["hero","transition","ground","data","blur"] as const) s.style.setProperty("--"+key,String(pose[key]));
             s.style.setProperty("--camera-blur",reduced.matches?"0px":pose.blur.toFixed(2)+"px");
             s.style.setProperty("--approach",String(pose.approach));
-            if(!renderer||!world)return;
+            if(!renderer||!world||!exported)return;
             const {scene,background,main,satellites}=world;
             const drift=reduced.matches?0:clock;
             const floating=(1-pose.approach)*Math.sin(drift*.72)*.065;
             main.position.y=floating;
+            if(exportedSensor)exportedSensor.visible=pose.approach>.5;
             main.rotation.y=(1-pose.approach)*Math.sin(drift*.18)*.055;
-            if(exported){exported.position.copy(main.position);exported.rotation.copy(main.rotation);}
+            exported.position.copy(main.position);exported.rotation.copy(main.rotation);
             satellites.forEach(({group,x,y,z,s:scale,phase},i)=>{
                 group.position.set(x+Math.sin(drift*.19+phase)*.12,y+Math.sin(drift*.45+phase)*.11,z);
                 group.scale.setScalar(scale*pose.satellites);
@@ -106,27 +108,26 @@ export default function EcosystemExperience() {
             renderer.toneMapping=THREE.ACESFilmicToneMapping;
             renderer.toneMappingExposure=1.04;
             world=makeEcosystem();
-            s.dataset.graphics="live";
-            s.dataset.modelSource="procedural-preview";
-            // Only a manifest published by the Blender exporter enables the
-            // optional model. No reference media or implicit asset fetch.
+            // Keep the photographic fallback until all Blender nodes load.
+            // No duplicate procedural geometry or reference media is rendered.
             fetch(base+"/scene.json",{signal:abort.signal}).then(res=>res.ok?res.json():null).then(async manifest=>{
-                if(disposed||!world||manifest?.model!=="ecosystem.glb")return;
+                if(disposed||!world)return;
+                if(manifest?.model!=="ecosystem.glb")throw new Error("Missing Blender asset manifest");
                 const loaded=await new GLTFLoader().loadAsync(base+"/ecosystem.glb");
                 if(disposed||!world){disposeScene(loaded.scene);return;}
-                // The authoring coordinate system exports Y-up and the named
-                // island shares the procedural preview's origin and dimensions.
+                // Blender exports named scene groups in Y-up coordinates.
                 const model=loaded.scene.getObjectByName("Island");
-                if(!model){disposeScene(loaded.scene);return;}
+                if(!model){disposeScene(loaded.scene);throw new Error("Missing Blender island");}
                 const models=world.satellites.map((_,i)=>loaded.scene.getObjectByName("Satellite"+i));
-                if(models.some(item=>!item)){disposeScene(loaded.scene);return;}
+                const sensor=loaded.scene.getObjectByName("Field sensor");
+                if(models.some(item=>!item)||!sensor){disposeScene(loaded.scene);throw new Error("Incomplete Blender scene");}
                 exported=model;
+                exportedSensor=sensor;
                 for(const item of models) if(item) exportedSatellites.push(item);
-                world.main.visible=false;
-                world.satellites.forEach(({group})=>{group.visible=false;});
                 world.scene.add(loaded.scene);
-                s.dataset.modelSource="blender";
-            }).catch(()=>{ /* The deterministic preview stays usable. */ });
+                paint(current);
+                if(renderer){s.dataset.graphics="live";s.dataset.modelSource="blender";}
+            }).catch(()=>{if(!disposed)s.dataset.graphics="fallback";});
         } catch {
             renderer?.dispose();renderer=undefined;
             if(world){disposeScene(world.scene);world=undefined;}

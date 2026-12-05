@@ -19,7 +19,7 @@ export function ecosystemPose(progress) {
         approach,
         end,
         camera: [mix(0, -.32, approach), mix(2.55, 2.5, approach) + .22 * Math.sin(approach * Math.PI), mix(10.4, 3.35, approach)],
-        target: [mix(0, .2, settle), mix(.15, 1.65, approach), mix(0, -1.8, approach)],
+        target: [mix(0, .2, settle), mix(.65, 1.65, approach), mix(0, -1.8, approach)],
         fov: mix(43, 53, approach),
         satellites: 1 - .32 * approach,
         blur: 3.4 * Math.sin(approach * Math.PI),
