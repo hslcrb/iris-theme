@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision c9a0af3800708314b9dfd370ec2354f9725330a5 -->
+<!-- announcement:revision 1faf71950083c23ef42ae378edf71b01bcf206cd -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6638,6 +6638,35 @@ Inspection of app/page.tsx and components/iris-experience.tsx confirmed that the
 최종 통합 [PR #76](https://github.com/hslcrb/iris-theme/pull/76)을 [73cacca](https://github.com/hslcrb/iris-theme/commit/73cacca59b1757f4817f4e376162ad797ca3eeb3)에 병합했다. 트리는 검토한 통합 헤드 52e740ce83c25f2cf30c1311e1cebefea4ad8a2b와 일치하며 원래 Index 헤드 03bd07226cf73e869e77106a62fa2ba261a8b49c도 부모로 보존했다. GitHub 재조회에서 PR 73~76 모두 병합됐고 열린 PR은 0건이었다. 중간의 배포 증빙 전용 main 빌드 1000ee87-7a3b-44e8-8106-4d690a17c774는 성공했다. 이후 통합 빌드 a2778c60-4d5c-4272-881c-8d7a83b7251d는 한국 시각 22:54:48.103에 실패로 종료했다. 통합 이력 시험 네 개 및 개발기 시험 20개를 전부 통과한 뒤 포트폴리오 시험 39개 중 38개를 통과했다. scripts/test-portfolio-editions.mjs의 실패 단언은 챕터 Index 마크업 뒤에 구 포트폴리오의 리터럴 href가 있어야 한다고 검사했다. 새로운 Index는 챕터 프래그먼트와 데이터 기반 경로 목록을 의도적으로 분리하므로 해당 소스 문자열 시험은 더 이상 목표 구현을 정확히 설명하지 않는다.
 
 app/page.tsx와 components/iris-experience.tsx를 조사해 서버가 정본 인벤토리 파싱 결과를 IrisExperience에 전달하고 Index 목록에서 각 경로를 href={route.href}인 네이티브 앵커로 렌더링하며 데스크톱 내비게이션의 두 포트폴리오 주소는 명시적으로 유지함을 확인했다. 342b10ddb3583ab860bfb552b29592eaf855e3d8에서 기존 범위가 제한되지 않은 정규식 시험을 데스크톱·챕터·경로 내비게이션 각각의 범위 검사로 대체했다. 실제 파싱된 인벤토리에 두 한국어 포트폴리오 주소가 정확히 한 번씩 포함되는지, 서버에서 컴포넌트로 데이터가 전달되는지, 생태계 경로가 포함되는지를 검사하며 앞선 셰이더·계절·아카이브 단언은 유지한다. 신규 postbuild 전체 내보내기 검증기는 여전히 모든 렌더된 앵커와 목적지를 인벤토리와 비교하고 작성 페이지를 순회해 누락을 찾는다. UI와 Blender 자산은 변경하지 않았으며 시험 관문을 해제하지 않았다. 교정은 fix/20261205-index-edition-verification에 격리한다. 실패한 통합 빌드는 마지막 성공 배포를 대체하지 않았으므로 수정된 통합의 배포 결과는 신규 네이티브 빌드에서 확인해야 한다. 교정 PR 공개 전 원격에서 조회한 전체 개발기에 저장소의 공지 파서를 실행하자 새 영문 공지가 100자 제한을 초과하여 거부됐다. 본문을 바꾸거나 검증을 해제하지 않고 공지를 줄였으며 전체 개발기를 정규화 Git 블롭 규칙으로 다시 봉인했다.
+
+<!-- journal:end -->
+
+<a id="ecosystem-delivery-verification-20261205"></a>
+
+<!-- announcement:entry {"anchor":"ecosystem-delivery-verification-20261205","en":"Verified the complete ecosystem source, navigation regression and production model integrity.","ko":"생태계 원천과 내비게이션 회귀 시험 및 운영 모델 무결성을 검증했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Complete the ecosystem handoff with source-pinned verification","ko":"원천 커밋에 고정된 검증으로 생태계 인도 마무리"} -->
+### 5 December 2026: Complete the ecosystem handoff with source-pinned verification
+
+The final repair was independently checked from a new detached worktree at [44f6595](https://github.com/hslcrb/iris-theme/commit/44f6595f131d30727321155d7c4c209db122e03d), rather than from the earlier Blender checkout or an old static export. The task checkout fetched the isolated repair branch, created the detached verification directory with Git long-path support and LF checkout settings, and executed the locked project source with Node 24.14.0. The command node --test scripts/test-portfolio-editions.mjs passed all six tests, including the previously failing edition navigation regression. The exact parser and inventory checked by node scripts/verify-public-route-index.mjs yielded 41 unique destinations in eight groups. The actual node scripts/register-journal-announcement.mjs command registered 38 managed entries and 505 chapter/task notices; the subsequent Git diff check showed no journal change. The verification process exited successfully. These observations were attached to [PR #77](https://github.com/hslcrb/iris-theme/pull/77#issuecomment-7439364625) before integration. They are focused tests, not a browser or GPU measurement.
+
+PR #77 was merged using its expected head, producing [f92358a](https://github.com/hslcrb/iris-theme/commit/f92358a515e9443d0b9a523310a964c8961309ea). The integrated tree b4db96da8e1db236589818c93af5f23253c16652 has no file differences from the tested repair head. GitHub returned zero open pull requests at the following readback. The correction changes only scripts/test-portfolio-editions.mjs and this canonical journal; it does not replace the Blender model, photograph selection or scene implementation. The previously published application assets and both original integration branches remain reachable in main. All seven test groups and the postbuild route-directory verifier are still required.
+
+A separate Cloudflare API read confirmed that the intermediate receipt-only main source 7de8afe had passed build 1000ee87-7a3b-44e8-8106-4d690a17c774 at 22:51:12.192 KST. Deployment 0a8380d0-5a54-460d-9229-156ba9b246a6, version a3e7c46c-2337-4d98-918c-f64f573e96ed, was serving 100 percent of traffic while the newer repair build bde4edbf-cb57-4eb4-a9a0-b5e6888033a8 was queued. The build-minute limit was not reached. The build subsequently entered the running state, cloned the repository and invoked its native npm ci and npm run build command. No manual upload, trigger modification or alternative project was used.
+
+The public site was checked again by ordinary HTTP requests from the authorized remote PC during that interval. The root, ecosystem page, Korean journal and scene manifest each returned HTTP 200. The ecosystem HTML contained its expected heading and the manifest identified the Blender-authored ecosystem.glb. A complete download of the 19,723,600-byte GLB returned model/gltf-binary and SHA-256 b830d0769973b7d75bbcf9abb28fe47d95e1422663d3584dfc603458a08c176d, matching the earlier source and export. The root did not yet contain the new route-directory anchors and the Korean journal did not yet contain the repair anchor. Those negative observations were retained: they demonstrate that the still-active intermediate deployment served the ecosystem without the later integrated Index, not that the latest main was already live. The release outcome is recorded separately in the [deployment receipt](deployment.md) and [verification record](verification.md), so the journal does not have to contain a self-referential build identifier. No browser automation or pixel-exact visual acceptance is claimed.
+
+<!-- journal:ko -->
+### 2026년 12월 5일: 원천 커밋에 고정된 검증으로 생태계 인도 마무리
+
+최종 교정은 앞선 Blender 체크아웃이나 예전 정적 내보내기를 재사용하지 않고 [44f6595](https://github.com/hslcrb/iris-theme/commit/44f6595f131d30727321155d7c4c209db122e03d)의 신규 분리 워크트리에서 별도로 검사했다. 작업 체크아웃에서 격리 교정 브랜치를 가져오고 Git 긴 경로 지원 및 LF 체크아웃 설정으로 분리 검증 디렉터리를 생성한 뒤 Node 24.14.0에서 잠금 프로젝트 원천을 실행했다. node --test scripts/test-portfolio-editions.mjs 명령은 앞서 실패한 포트폴리오 이동 회귀 시험을 포함한 여섯 시험 전부를 통과했다. node scripts/verify-public-route-index.mjs에서 실제 파서와 인벤토리를 검사하여 여덟 그룹에 고유 목적지 41개를 확인했다. 실제 node scripts/register-journal-announcement.mjs 명령은 관리 항목 38개와 기록 공지 505개를 등록했으며 이후 Git 차이 검사에서 개발기 변경이 없었다. 검증 프로세스는 정상 종료했다. 이 관측 결과는 통합 전에 [PR #77](https://github.com/hslcrb/iris-theme/pull/77#issuecomment-7439364625)에 기록했다. 이는 범위를 정한 시험이지 브라우저나 GPU 측정은 아니다.
+
+PR #77은 예상 헤드를 지정해 병합했으며 [f92358a](https://github.com/hslcrb/iris-theme/commit/f92358a515e9443d0b9a523310a964c8961309ea)를 생성했다. 통합 트리 b4db96da8e1db236589818c93af5f23253c16652는 시험한 교정 헤드와 파일 차이가 없다. 이후 GitHub 조회에서 열린 PR은 0건이었다. 교정은 scripts/test-portfolio-editions.mjs와 정본 개발기만 바꾸므로 Blender 모델, 사진 선정 또는 장면 구현을 대체하지 않는다. 앞서 공개한 애플리케이션 자산과 원래 두 통합 브랜치의 이력도 main에서 도달 가능하다. 일곱 시험 그룹과 postbuild 경로 목록 검증기는 모두 계속 요구된다.
+
+Cloudflare API를 별도로 조회해 중간 증빙 전용 main 원천 7de8afe의 빌드 1000ee87-7a3b-44e8-8106-4d690a17c774가 한국 시각 22:51:12.192에 성공했음을 확인했다. 새 교정 빌드 bde4edbf-cb57-4eb4-a9a0-b5e6888033a8이 대기 중일 때 배포 0a8380d0-5a54-460d-9229-156ba9b246a6의 버전 a3e7c46c-2337-4d98-918c-f64f573e96ed가 트래픽 100퍼센트를 담당했다. 빌드 시간 한도에는 도달하지 않았다. 이후 빌드는 실행 상태로 바뀌어 저장소를 복제하고 네이티브 npm ci 및 npm run build 명령을 호출했다. 수동 업로드나 트리거 변경 또는 다른 프로젝트 사용은 없었다.
+
+그 사이 허가된 원격 PC에서 일반 HTTP 요청으로 운영 사이트를 재확인했다. 루트, 생태계 페이지, 한국어 개발기 및 장면 매니페스트 모두 HTTP 200을 반환했다. 생태계 HTML에는 예상 제목이 있었으며 매니페스트는 Blender 제작 ecosystem.glb를 가리켰다. 19,723,600바이트 GLB 전체 다운로드는 model/gltf-binary 및 SHA-256 b830d0769973b7d75bbcf9abb28fe47d95e1422663d3584dfc603458a08c176d를 반환하여 앞선 원천과 내보내기와 일치했다. 루트에는 새 경로 목록 앵커가 아직 없었고 한국어 개발기에는 교정 앵커가 아직 없었다. 이러한 부정 관측도 보존한다. 이는 당시 활성화된 중간 배포가 이후 통합 Index 없이 생태계를 제공했다는 의미이며 최신 main이 이미 운영 중이라는 뜻이 아니다. 배포 결과는 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 별도로 남겨 개발기가 자기 자신의 빌드 식별자를 재귀적으로 기록하지 않도록 한다. 브라우저 자동화나 픽셀 단위 시각적 승인을 주장하지 않는다.
 
 <!-- journal:end -->
 
