@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { sample, smoothStep } from './motion.mjs';
 import { photos, order, imageUrl } from './photos';
 import Camera from './Camera';
@@ -93,7 +94,7 @@ export default function ShorelineExperience(){
   <section ref={track} className={s.track} aria-label="Shoreline Motion interactive exhibition">
    <div ref={stage} className={s.stage} data-motion="static" data-dark="false">
     <header className={s.header}>
-     <a className={s.mark} href="/third-portfolio/ko/" aria-label="Return to the Third Portfolio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c2 8 5 10 13 14-8 2-11 5-13 14C14 21 10 18 3 16 10 12 14 10 16 2Z" fill="currentColor"/><circle cx="16" cy="16" r="3" fill="#c8b8b3"/></svg></a>
+     <Link className={s.mark} href="/third-portfolio/ko/" prefetch={false} aria-label="Return to the Third Portfolio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c2 8 5 10 13 14-8 2-11 5-13 14C14 21 10 18 3 16 10 12 14 10 16 2Z" fill="currentColor"/><circle cx="16" cy="16" r="3" fill="#c8b8b3"/></svg></Link>
      <nav aria-label="Scene navigation"><button onClick={()=>jump(0)}>Home</button><button onClick={()=>jump(80)}>Our Team</button><button onClick={()=>jump(113)}>Cases</button><button onClick={()=>jump(155)}>Features</button><button onClick={()=>jump(190)}>Process</button><a href="#shoreline-credits">Contact</a></nav>
      <button className={s.cta} onClick={()=>jump(112)}>View Collection <span aria-hidden="true">↗</span></button>
     </header>
@@ -119,7 +120,7 @@ export default function ShorelineExperience(){
   <footer id="shoreline-credits" className={s.credits}>
    <h2>Image collection</h2><p>Independent motion study by IRIS. Photographs via Unsplash.</p>
    <div className={s.creditGrid}>{photos.map(photo=><a key={photo.title} href={photo.source} target="_blank" rel="noreferrer"><span>{photo.title}</span><small>{photo.author} ↗</small></a>)}</div>
-   <a href="/third-portfolio/ko/">Return to the portfolio ↗</a>
+   <Link href="/third-portfolio/ko/" prefetch={false}>Return to the portfolio ↗</Link>
   </footer>
  </main>
 }
