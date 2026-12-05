@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title description">
+<title id="title">Coastal gallery motion timeline / 해안 갤러리 모션 타임라인</title>
+<desc id="description">Derived seven-second timeline, wall camera, card extraction and staggered strips; schematic, not a screenshot.</desc>
+<rect width="1200" height="520" rx="16" fill="#15110e"/>
+<g font-family="sans-serif" fill="#f6e9d7">
+<text x="44" y="44" font-size="24" font-weight="bold">IRIS · Coastal gallery / 모션 설계</text>
+<text x="44" y="70" font-size="14" fill="#b6a89a">7 seconds · 30 fps · 210 frame samples / 설명 도식 · not a frame capture</text>
+</g>
+<g transform="translate(235 104)" font-family="sans-serif" font-size="12" fill="#d4c6b4">
+<path d="M0 0v235" stroke="#5a4c42" stroke-dasharray="3 5"/><text x="0" y="-8" text-anchor="middle">0s</text><path d="M128 0v235" stroke="#5a4c42" stroke-dasharray="3 5"/><text x="128" y="-8" text-anchor="middle">1s</text><path d="M256 0v235" stroke="#5a4c42" stroke-dasharray="3 5"/><text x="256" y="-8" text-anchor="middle">2s</text><path d="M384 0v235" stroke="#5a4c42" stroke-dasharray="3 5"/><text x="384" y="-8" text-anchor="middle">3s</text><path d="M512 0v235" stroke="#5a4c42" stroke-dasharray="3 5"/><text x="512" y="-8" text-anchor="middle">4s</text><path d="M640 0v235" stroke="#5a4c42" stroke-dasharray="3 5"/><text x="640" y="-8" text-anchor="middle">5s</text><path d="M768 0v235" stroke="#5a4c42" stroke-dasharray="3 5"/><text x="768" y="-8" text-anchor="middle">6s</text><path d="M896 0v235" stroke="#5a4c42" stroke-dasharray="3 5"/><text x="896" y="-8" text-anchor="middle">7s</text>
+<g>
+<rect x="0" y="7" width="246" height="27" rx="4" fill="#705d4b"/>
+<rect x="181.76" y="40" width="128" height="27" rx="4" fill="#557879"/>
+<rect x="250.88" y="73" width="193.28" height="27" rx="4" fill="#9b7259"/>
+<rect x="483.84" y="106" width="25.6" height="27" rx="4" fill="#9d5c4f"/>
+<rect x="509.44" y="139" width="25.6" height="27" rx="4" fill="#c7a47c"/>
+<rect x="605.44" y="172" width="35.584" height="27" rx="3" fill="#8fb5b1"/><rect x="674.56" y="172" width="35.584" height="27" rx="3" fill="#8fb5b1"/><rect x="746.24" y="172" width="35.584" height="27" rx="3" fill="#8fb5b1"/><rect x="815.36" y="172" width="35.584" height="27" rx="3" fill="#8fb5b1"/>
+<rect x="850.944" y="205" width="45.056" height="27" rx="3" fill="#d4b68f"/>
+</g>
+</g>
+<g font-family="sans-serif" font-size="14" fill="#f6e9d7">
+<text x="44" y="131">Tunnel / 원근 이동</text><text x="44" y="164">Turn / 벽면 전환</text>
+<text x="44" y="197">Overhead / 탑뷰</text><text x="44" y="230">Vacant slot / 빈 슬롯</text>
+<text x="44" y="263">Pull / 추출 확대</text><text x="44" y="296">10 strips / 슬라이스</text>
+<text x="44" y="329">Hold / 최종 유지</text>
+</g>
+<g transform="translate(44 370)" stroke="#d4c6b4" stroke-width="1.6" fill="none">
+<path d="M0 0L88 13 88 53 0 66Z M93 13L151 20 151 46 93 53Z M156 20L191 24 191 42 156 46Z M196 24L215 27 215 39 196 42Z"/>
+<path d="M240 33h70m-10-7 10 7-10 7"/>
+<path d="M340 3L492 14 495 60 340 71Z M350 27L481 35 M350 46L481 48"/>
+<path d="M520 33h70m-10-7 10 7-10 7"/>
+<rect x="620" y="0" width="180" height="70" rx="2"/>
+<path d="M638 0v70" stroke="#8fb5b1"/><path d="M656 0v70" stroke="#8fb5b1"/><path d="M674 0v70" stroke="#8fb5b1"/><path d="M692 0v70" stroke="#8fb5b1"/><path d="M710 0v70" stroke="#8fb5b1"/><path d="M728 0v70" stroke="#8fb5b1"/><path d="M746 0v70" stroke="#8fb5b1"/><path d="M764 0v70" stroke="#8fb5b1"/><path d="M782 0v70" stroke="#8fb5b1"/>
+</g>
+<g font-family="sans-serif" font-size="13" fill="#b6a89a"><text x="44" y="478">Projected quads / 사영 카드</text><text x="384" y="478">Extracted card / 독립 확대 카드</text><text x="664" y="478">12ms stagger · 170ms rotation / 순차 회전</text></g>
+</svg>
