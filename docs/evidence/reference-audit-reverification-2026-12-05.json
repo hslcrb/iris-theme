@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "repository": "hslcrb/iris-theme",
+  "baseline": "27196016e483269f2f0edaf4d9f93106222a723a",
+  "issue": 28,
+  "scope": "reference research audit; not universal third-party interaction acceptance",
+  "historical": {
+    "journalAnchor": "after-the-winter-projects-and-coast",
+    "journal": "docs/portfolio-development-log.md",
+    "manifest": "docs/references/2026-12-04-21st-narrative/manifest.json",
+    "references": [
+      "https://aitech.soijeong.com/",
+      "https://www.soijeong.com/project/portfolio",
+      "https://3d.soijeong.com/",
+      "https://www.poscoflow.com/kr/",
+      "https://www.cssdesignawards.com/sites/snowflake/50211/",
+      "https://www.framer.com/marketplace/templates/categories/designers/",
+      "https://toss.im/en-us",
+      "https://toss.im/impact"
+    ],
+    "freshSubset": [
+      "SOI.LAB 3D",
+      "POSCO FLOW",
+      "Toss"
+    ],
+    "caseIds": [
+      "sejong",
+      "hetras",
+      "gyeongju",
+      "hanbom",
+      "school-data",
+      "document",
+      "file-tools",
+      "ascii"
+    ]
+  },
+  "environment": {
+    "remoteDevices": {
+      "registered": 3,
+      "online": 0
+    },
+    "browser": "Cloudflare Browser Rendering Playwright",
+    "attempts": [
+      {
+        "status": 422,
+        "message": "SyntaxError: Unexpected token 'const'"
+      },
+      {
+        "status": 422,
+        "message": "Script execution failed"
+      },
+      {
+        "status": 429,
+        "message": "Rate limit exceeded",
+        "retryAfterSeconds": 20
+      },
+      {
+        "status": 408,
+        "message": "Script timed out after 45000ms",
+        "rayId": "a65075dc0d0c6438-NRT"
+      }
+    ],
+    "portfolio": {
+      "url": "https://iristheme.rhee.life/third-portfolio/ko/",
+      "status": 200,
+      "title": "제3 포트폴리오 | 이호세"
+    },
+    "screenshots": {
+      "captured": 0,
+      "reason": "locator.screenshot: Timeout 37ms exceeded"
+    }
+  },
+  "toss": {
+    "url": "https://toss.im/en-us",
+    "status": 200,
+    "viewport": [
+      1360,
+      900
+    ],
+    "action": "click Business then click the unique anchor with href /en-us/business/loan",
+    "menuGroups": [
+      "Get customers",
+      "Take payments",
+      "Get funding",
+      "Partner with Toss"
+    ],
+    "menuOpenerAddressUnchanged": true,
+    "destination": "https://toss.im/en-us/business/loan",
+    "destinationTitle": "Toss",
+    "heading": "Compare business loans and find the right one for you",
+    "result": "verified native menu and navigation"
+  },
+  "posco": {
+    "url": "https://www.poscoflow.com/kr/",
+    "status": 200,
+    "language": "ko",
+    "desktop": [
+      1360,
+      900
+    ],
+    "desktopBounds": [
+      [
+        1269.34375,
+        -53.421875,
+        34,
+        34
+      ],
+      [
+        1269.34375,
+        -21.59375,
+        34,
+        34
+      ]
+    ],
+    "initialClick": {
+      "timeoutMs": 2000,
+      "message": "element is outside of the viewport"
+    },
+    "keyboard": {
+      "focusThenEnter": true,
+      "menuOptions": [],
+      "addressUnchanged": true
+    },
+    "scroll": {
+      "down": 650,
+      "up": 650,
+      "boundsUnchanged": true
+    },
+    "mobile": [
+      390,
+      844
+    ],
+    "mobileBounds": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "viewportEdgeHit": [
+      false,
+      false
+    ],
+    "englishHref": "/en/",
+    "directDestination": {
+      "status": 200,
+      "url": "https://www.poscoflow.com/en/",
+      "title": "POSCO FLOW | Global Integrated Logistics Company",
+      "language": "en"
+    },
+    "result": "both locale destinations verified; actual menu activation not verified"
+  },
+  "jakomo": {
+    "lab": "https://3d.soijeong.com/",
+    "status": 200,
+    "iframe": "https://jakomo3d.soijeong.com/3d.php",
+    "productStatus": 200,
+    "desktop": [
+      1360,
+      900
+    ],
+    "canvasRect": [
+      0,
+      102,
+      1034,
+      798
+    ],
+    "initialSelection": "블루",
+    "firstCaptureError": "locator.screenshot: Timeout 37ms exceeded",
+    "compactAttempt": {
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "width": 778,
+        "height": 691,
+        "encodedLength": 17650,
+        "hash": "2af84611"
+      },
+      "idleSame": true,
+      "error": "locator.click: Timeout 2500ms exceeded"
+    },
+    "swatch": {
+      "target": "그레이",
+      "point": [
+        1141.03125,
+        362.21875
+      ],
+      "hit": true,
+      "action": "normal mouse click",
+      "before": [
+        "블루"
+      ],
+      "after": [
+        "그레이"
+      ],
+      "canvas": [
+        1034,
+        798
+      ],
+      "subsequentError": "locator.boundingBox: Timeout 1500ms exceeded",
+      "result": "active selection verified; rendered material not independently verified"
+    },
+    "rotation": {
+      "point": [
+        465.3,
+        501
+      ],
+      "hit": true,
+      "dragDelta": [
+        180,
+        -25
+      ],
+      "steps": 5,
+      "dragSent": true,
+      "before": {
+        "width": 1034,
+        "height": 798,
+        "encodedLength": 25854,
+        "hash": "542ecc5e"
+      },
+      "idleHash": "542ecc5e",
+      "afterHash": "542ecc5e",
+      "result": "pointer drag delivered; visual rotation inconclusive"
+    }
+  },
+  "priorVerifiedRelease": {
+    "source": "27196016e483269f2f0edaf4d9f93106222a723a",
+    "tree": "f311339506231f881f0b7ca35f943366a990b668",
+    "build": "ca2c94ea-8e3a-42f1-8e4e-4957ac6de4a0",
+    "stoppedAt": "2026-12-05T04:13:00.457Z",
+    "tests": {
+      "passed": 107,
+      "total": 107
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 2
+    },
+    "staticPages": 38,
+    "headingsPerLanguage": 476,
+    "untranslatedKorean": 0,
+    "recordNoticesPerEdition": 474,
+    "globalNoticePages": 37,
+    "version": "b30786bb-bef2-46b1-813a-e4d79645dc17",
+    "deployment": "f259b80b-124b-4f35-aeec-2bdcf81080a4",
+    "trafficPercent": 100
+  },
+  "limitations": [
+    "No new screenshot captured",
+    "No physical-device inspection",
+    "No fresh operation of the five historical references outside the three follow-up targets",
+    "No full new-portfolio runtime interaction acceptance",
+    "No proof of successful POSCO language-menu activation",
+    "No visual proof of JAKOMO material or rotation change"
+  ],
+  "decision": "Research audit completed with explicitly recorded observed failures and environment limitations, not all interaction tests passing."
+}
