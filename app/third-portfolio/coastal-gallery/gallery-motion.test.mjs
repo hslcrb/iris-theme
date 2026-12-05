@@ -1,65 +1,48 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CARD_WIDTH, CARD_HEIGHT, COLS, ROWS, DURATION, FPS, REVEALS, SELECTED, SLICE_COUNT, detailQuad, isVisible, quadMatrix, sceneAt, selectionAt, sliceProgress, tileQuad } from "./gallery-motion.ts";
+import { readFileSync } from "node:fs";
+import { cameraAt, COLUMNS, panelPosition, PLACE_COUNT, placeAt, placeProgress, scrollProgress, WALL_RADIUS } from "./gallery-motion.ts";
 
-function cross(a,b,c) {
-    return (b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);
-}
-function verifyQuad(q,w,h) {
-    assert.ok(q.every((p,i)=>cross(p,q[(i+1)%4],q[(i+2)%4])>0),"convex and consistently wound");
-    const m=quadMatrix(q,w,h).slice(9,-1).split(",").map(Number);
-    assert.equal(m.length,16);
-    assert.ok(m.every(Number.isFinite));
-    let error=0;
-    [[0,0],[CARD_WIDTH,0],[CARD_WIDTH,CARD_HEIGHT],[0,CARD_HEIGHT]].forEach(([x,y],i)=>{
-        const denominator=m[3]*x+m[7]*y+m[15];
-        assert.ok(denominator>0,"positive homogeneous denominator");
-        error=Math.max(error,Math.hypot((m[0]*x+m[4]*y+m[12])/denominator-q[i][0]*w,(m[1]*x+m[5]*y+m[13])/denominator-q[i][1]*h));
-    });
-    assert.ok(error<.01,`corner projection error: ${error}`);
-    return error;
-}
-test("all 210 source-clock samples keep visible tiles and detail quads finite",()=>{
-    let count=0,maxError=0;
-    for(let frame=0;frame<DURATION*FPS;frame++){
-        const time=frame/FPS;
-        for(let col=0;col<COLS;col++)for(let row=0;row<ROWS;row++){
-            const q=tileQuad(col,row,time);
-            if(isVisible(q)){maxError=Math.max(maxError,verifyQuad(q,720,406));count++;}
-        }
-        for(const [w,h] of [[720,406],[390,844],[1920,1080]]){
-            maxError=Math.max(maxError,verifyQuad(detailQuad(time,w/h<.95),w,h));count++;
-        }
-    }
-    assert.equal(count,12814);
-    console.log(`Checked ${count} quads; largest corner error ${maxError.toFixed(6)} px`);
+test("native scroll progress clamps, reverses and handles a zero-length track", () => {
+    assert.equal(scrollProgress(-20, 6000, 1000), 0);
+    assert.equal(scrollProgress(2500, 6000, 1000), .5);
+    assert.equal(scrollProgress(6000, 6000, 1000), 1);
+    assert.equal(scrollProgress(20, 500, 500), 0);
+    const positions = [0, 500, 2500, 5000, 2500, 500, 0];
+    assert.deepEqual(positions.map(y => scrollProgress(y,6000,1000)), [0,.1,.5,1,.5,.1,0]);
 });
-test("the selected slot and extracted card agree at launch",()=>{
-    assert.deepEqual(detailQuad(3.98),tileQuad(SELECTED.col,SELECTED.row,3.98));
-    assert.equal(sceneAt(3.98).pull,0);
-    assert.equal(sceneAt(4.18).pull,1);
-    assert.deepEqual(detailQuad(4.18),detailQuad(7));
-    assert.notDeepEqual(detailQuad(7,true),detailQuad(7,false));
-});
-test("all five destinations and ten staggered strips settle before the next cue",()=>{
-    for(let index=0;index<REVEALS.length;index++){
-        assert.equal(selectionAt(REVEALS[index]),index);
-        const end=REVEALS[index+1]??DURATION;
-        for(let strip=0;strip<SLICE_COUNT;strip++){
-            assert.equal(sliceProgress(end-.001,index,strip),1);
-            if(index>0)assert.equal(sliceProgress(REVEALS[index]-.001,index,strip),0);
-            let previous=0;
-            for(let time=REVEALS[index];time<end;time+=.01){const value=sliceProgress(time,index,strip);assert.ok(value>=previous&&value<=1);previous=value;}
-        }
+test("every destination centers its physical wall station", () => {
+    assert.equal(placeAt(0), -1);
+    for (let i=0; i<PLACE_COUNT; i++) {
+        const p = placeProgress(i), view = cameraAt(p, 1.6), panel = panelPosition(i*4, 1);
+        assert.equal(placeAt(p), i);
+        assert.ok(Math.abs(view.target[0] - panel.x) < 1e-9);
+        assert.ok(Math.abs(view.target[2] - panel.z) < 1e-9);
+        assert.ok(Math.abs(view.target[1] - panel.y) < .15);
+        assert.equal(view.focus, 1);
     }
 });
-test("scene state is bounded and the final composition remains stable",()=>{
-    for(let f=0;f<=DURATION*FPS;f++){
-        const state=sceneAt(f/FPS);
-        for(const name of ["pull","floor","figure","wallShade","captionOne","captionTwo","captionThree","details"]) assert.ok(state[name]>=0&&state[name]<=1,name);
+test("camera stays inside the curved wall and is deterministic across responsive viewports", () => {
+    for (const aspect of [.42,.5,1,1.78,2.4]) {
+        for(let i=0; i<=1000; i++){
+            const p=i/1000, view=cameraAt(p,aspect,.8,-.9);
+            assert.ok([...view.position,...view.target,view.focus].every(Number.isFinite));
+            assert.ok(Math.hypot(view.position[0],view.position[2]) < WALL_RADIUS-2);
+            assert.ok(view.focus >= 0 && view.focus <= 1);
+            assert.deepEqual(view, cameraAt(p,aspect,.8,-.9));
+        }
     }
-    assert.equal(sceneAt(-2).time,0);
-    assert.equal(sceneAt(20).time,DURATION);
-    assert.equal(sceneAt(7).index,4);
-    assert.deepEqual(sceneAt(7),sceneAt(8));
+    assert.ok(Math.hypot(...[cameraAt(.2,.42).position[0],cameraAt(.2,.42).position[2]]) < Math.hypot(...[cameraAt(.2,1.8).position[0],cameraAt(.2,1.8).position[2]]));
+    for(let c=0;c<COLUMNS;c++) assert.ok(Math.abs(Math.hypot(panelPosition(c,1).x,panelPosition(c,1).z)-WALL_RADIUS)<1e-9);
+});
+test("route uses shader meshes, scroll invalidation and no autoplay or human silhouette", () => {
+    const component=readFileSync(new URL("./CoastalGallery.tsx",import.meta.url),"utf8");
+    const renderer=readFileSync(new URL("./gallery-webgl.ts",import.meta.url),"utf8");
+    assert.match(component,/addEventListener\("scroll", schedule, \{ passive: true \}\)/);
+    assert.match(renderer,/new THREE\.WebGLRenderer/);
+    assert.match(renderer,/new THREE\.ShaderMaterial/);
+    assert.match(renderer,/new THREE\.PerspectiveCamera/);
+    assert.match(renderer,/new THREE\.Raycaster/);
+    assert.doesNotMatch(component,/\b(?:Visitor|playingRef|DURATION|setInterval)\b|<video\b/);
+    assert.doesNotMatch(renderer,/\b(?:uTime|clock|Visitor)\b/);
 });
