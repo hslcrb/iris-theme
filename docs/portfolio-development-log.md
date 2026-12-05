@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 50cad4c9e157cc7cf45e4d53c5ae4f5e3e9f253b -->
+<!-- announcement:revision 31016d40ec8dfbf8379c0f0fda12d7adf5d4c6bb -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4903,6 +4903,53 @@ On Node v22.16.0, `node scripts/compile-integrated-history.mjs` generated the tr
 Node v22.16.0에서 `node scripts/compile-integrated-history.mjs`로 삼언어 TSX를 생성하였다(종료 0). `node --test scripts/test-integrated-history.mjs`는 4개 시험 모두 통과하였다(종료 0). 범위를 제한한 Python 문자 계수에서 Markdown, 생성기, 시험 및 생성 TSX의 U+2014는 모두 0건이었다. 원천 16건과 생성기 1건을 정리하였다. Git blob 해시를 조회 원본 및 시험한 수정본과 대조했으며 생성 TSX의 blob 해시는 595ff5a3db811b81947e4c6819ae2a7840cd44b3이다. 기존 artifacts 제외 정책을 유지한다. 문단당 근거 한 개의 이유를 세 언어에 명시하였다.
 
 `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main`은 종료 코드 128 및 Could not resolve host: github.com으로 실패하였다. 전체 개발기는 GitHub 커넥터로 읽었으나 로컬 다운로드는 차단되었다. 변경하지 않은 검증기와 라이브러리로 `node scripts/verify-announcement-export.mjs`를 실제 한 차례 실행하였으며 부분 로컬 작업본에서 `ENOENT: no such file or directory, open 'docs/portfolio-development-log.md'`로 종료 코드 1을 반환하였다. 실제 export 산출물을 확보하지 못하였으므로 export PASS, 전체 빌드 또는 배포 성공을 주장하지 않는다. 전체 정규화 개발기의 Git blob SHA-1로 공지 revision을 재계산하고 기존 공지 앵커와 앞선 기록을 보존한다.
+
+<!-- journal:end -->
+
+<a id="third-portfolio-runtime-performance-20261205"></a>
+<!-- announcement:entry {"anchor":"third-portfolio-runtime-performance-20261205","en":"Reduce portfolio rendering overhead and start font loading earlier","ko":"제3포트폴리오 렌더링 중복 연산과 폰트 로딩 지연 개선"} -->
+
+<!-- journal:en -->
+## Third Portfolio runtime performance without a redesign
+
+### 5 December 2026: Establish the performance-only boundary
+
+The owner asked for the current Third Portfolio and every subordinate page to become faster without changing the existing appearance, interaction or animation design. The inspected main commit was `2af1caa63f2248c4cb1ccf10954e9bac8931e5c5`. Work was isolated in `perf/third-portfolio-runtime-20261205`. The source tree includes the Korean and English landings, case studies, both presentations and the original component demonstrations; the landing also embeds an independent archived edition. The route layout is common to these pages. The seasonal landscape alone includes a 6,991,556-byte GLB, so competing downloads and repeated graphics work deserve attention. No asset quality, animation timings, section order, geometry, copy, stylesheets, external destination or rendering resolution policy was changed. Re-encoding assets, changing when scenes mount or reducing visual fidelity was deliberately not attempted without real visual and loading measurements.
+
+### 5 December 2026: Remove redundant graphics work and start the existing font earlier
+
+In [the seasonal scene](../app/third-portfolio/seasons-scene.ts), the previous selection pipeline constructed a temporary object for every tree, filtered it, sorted it and wrote every visible instance matrix to every mesh part whenever culling was evaluated. The replacement checks distance and the same frustum predicate before allocating a candidate, retains the stable distance ordering and the same responsive budgets, and remembers the ordered indices from the last selection. Since tree and part transforms are fixed, an identical selection does not require another matrix write or instance buffer update. A changed selection, including an empty selection after a nonempty one, still updates the count and buffer. The camera, fog, LOD limits and culling schedule are preserved. The first commit was `5abf15c76690eaeef1c41cfdde205b4b7811fd93`.
+
+In [the contribution skyline](../app/third-portfolio/ContributionSkyline.tsx), the painter depth of a cell depends only on the sine and cosine of yaw, not on color highlighting, canvas size or height animation. The existing stable sort now uses one Float64 depth value per cell and runs only when the yaw coefficients differ. This preserves the existing order for ties and avoids repeating depth computation inside the comparator. Month and weekday labels are derived once per scene using the same locale and UTC formatters, rather than constructing and formatting dates on every draw. The current copy and [embedded archived copy](../app/third-portfolio/archived-landing/ContributionSkyline.tsx) were byte-identical before the change and the same implementation was applied to both, in commits `980f43124defcc2f5c79b9339424b24163518c77` and `b048b4213e5d3146b23de135e71f187f7f6619b3`. The separate old-portfolio route was not edited.
+
+The [shared route layout](../app/third-portfolio/layout.tsx) now declares a font preload for the exact existing Pretendard GOV Variable WOFF2 URL with the anonymous CORS mode used for font requests. This lets resource discovery start earlier on all pages under the Third Portfolio, rather than waiting for the font-face stylesheet. The existing wrapper, font family, font-display mode and CSS remain unchanged. Commit `8c7902f5aad22df4314c391e2bcedab28e414d4c` contains this change. The actual preload request priority and its effect on competing downloads still require a production-style export and measurement.
+
+### 5 December 2026: Check equivalence and retain the remaining release gates
+
+The original and modified selection functions were fetched at their exact refs and executed in the connector JavaScript environment with mocked camera, frustum, matrices and mesh upload counters. Across 22 input states at widths 640 and 1200, including repeated selections, a transition to empty and recovery, ordered visible slots and reported tree counts matched. At width 640 matrix writes were 252 versus 140 and buffer update requests 11 versus 6; at width 1200 writes were 396 versus 220 and requests 11 versus 6. These are mock operation counts, not GPU timing or measured browser speed. The extracted original and modified skyline sorting statements matched across 14 yaw frames with 366 synthetic cells. Thirty localized month and weekday labels matched across Korean and English, and the two updated skyline files matched byte for byte. No implementation failure was observed in these targeted checks.
+
+The local `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main` command failed with `Could not resolve host: github.com`; local Node is v22.16.0 and npm 10.9.2. A complete locked checkout, installed Next.js documentation, full build, lint, typecheck, existing test suites and browser performance or pixel comparison were not available. No Lighthouse score, LCP improvement or deployment result is claimed. The announcement revision is calculated using the existing normalized Git blob SHA-1 registration algorithm through GitHub because the npm registration command cannot run on the full local source. The parallel PRs #51 and #52 share the canonical journal but did not overlap the four implementation paths when inspected. Journal entries must be reconciled and registered again before authorized integration. No main update or production deployment is authorized by this task. The implementation, journal and verification passes were performed separately in one agent; no independent subagent was invoked.
+
+<!-- journal:ko -->
+## 디자인 변경 없는 제3포트폴리오 실행 성능 개선
+
+### 2026년 12월 5일: 성능에 한정하는 작업 경계 설정
+
+소유자는 현행 제3포트폴리오와 모든 하위 페이지에서 기존 외관, 인터랙션과 애니메이션 설계를 변경하지 않고 속도만 높이도록 요청하였다. 조사한 main 커밋은 `2af1caa63f2248c4cb1ccf10954e9bac8931e5c5`이며 `perf/third-portfolio-runtime-20261205` 독립 브랜치에서 작업하였다. 원천 트리에는 한국어·영어 랜딩, 사례 상세, 두 발표 페이지와 원본 컴포넌트 데모가 있고 랜딩에는 독립 보존판도 내장되어 있다. 라우트 레이아웃은 해당 페이지가 공유한다. 사계절 풍경에만 6,991,556바이트 GLB가 있어 다운로드 경합과 반복 그래픽 연산을 검토할 이유가 있다. 자산 품질, 애니메이션 시간, 절 순서, 형상, 문구, 스타일시트, 외부 목적지 및 렌더링 해상도 정책은 변경하지 않았다. 실제 시각·로딩 계측 없이 자산 재인코딩, 장면 마운트 시점 변경 또는 시각 품질 저하는 시도하지 않았다.
+
+### 2026년 12월 5일: 중복 그래픽 연산 제거와 기존 폰트 로딩 선행
+
+[사계절 장면](../app/third-portfolio/seasons-scene.ts)의 기존 선택 과정은 컬링을 평가할 때마다 모든 나무에 대한 임시 객체를 만들고 필터링·정렬한 다음 각 메시 부품에 보이는 인스턴스 행렬을 모두 기록하였다. 변경한 방식은 거리 및 동일한 프러스텀 조건을 만족하는 경우에만 후보 객체를 만들고 기존의 안정 거리 정렬과 반응형 개수 제한을 유지하며 직전 선택 순서의 인덱스를 저장한다. 나무와 부품 변환 행렬이 고정되어 있으므로 동일한 선택에 행렬 기록과 인스턴스 버퍼 갱신을 반복하지 않는다. 비어 있지 않은 선택이 빈 선택으로 바뀌는 경우를 포함하여 선택이 달라지면 개수 및 버퍼를 갱신한다. 카메라, 안개, LOD 한도와 컬링 주기는 유지하였다. 첫 커밋은 `5abf15c76690eaeef1c41cfdde205b4b7811fd93`이다.
+
+[기여 스카이라인](../app/third-portfolio/ContributionSkyline.tsx)의 칸 깊이는 색 강조, 캔버스 크기나 높이 애니메이션이 아닌 요 각도의 사인·코사인에만 의존한다. 기존 안정 정렬은 칸마다 Float64 깊이 값 하나를 활용하며 요 계수가 달라질 때만 수행한다. 기존 동률 순서를 보존하며 비교 함수 안의 반복 깊이 계산을 피한다. 월·요일 라벨은 매 그리기마다 날짜를 만들고 포맷하지 않고 동일한 언어와 UTC 포매터로 장면마다 한 번 도출한다. 현행 원본과 [내장 보존판](../app/third-portfolio/archived-landing/ContributionSkyline.tsx)은 변경 전 바이트 단위로 동일하여 커밋 `980f43124defcc2f5c79b9339424b24163518c77` 및 `b048b4213e5d3146b23de135e71f187f7f6619b3`에서 두 파일에 같은 구현을 적용하였다. 별도의 구 포트폴리오 라우트는 수정하지 않았다.
+
+[공통 라우트 레이아웃](../app/third-portfolio/layout.tsx)은 기존 Pretendard GOV Variable WOFF2와 정확히 같은 URL을 폰트 요청에 쓰이는 익명 CORS 모드로 선행 로딩하도록 선언한다. 제3포트폴리오 아래 모든 페이지가 폰트 선언 스타일시트의 발견을 기다리지 않고 자원 탐색을 먼저 시작할 수 있다. 기존 래퍼, 글꼴 이름, font-display 방식과 CSS는 그대로 유지하였다. 해당 변경은 커밋 `8c7902f5aad22df4314c391e2bcedab28e414d4c`에 있다. 실제 preload 요청 우선순위와 경쟁 다운로드에 대한 영향은 운영 형태의 export와 계측이 필요하다.
+
+### 2026년 12월 5일: 동등성 검사와 남은 배포 게이트 기록
+
+원본 및 변경한 선택 함수를 정확한 ref로 조회하여 커넥터 JavaScript 실행 환경에서 모의 카메라·프러스텀·행렬·메시 업로드 계수로 실행하였다. 너비 640 및 1200의 22개 입력 상태에서 반복 선택과 빈 선택으로의 전환·복구를 포함하여 순서 있는 가시 슬롯 및 표시 나무 개수가 일치했다. 너비 640에서는 행렬 기록 252회 대비 140회, 버퍼 갱신 요청 11회 대비 6회였고 너비 1200에서는 기록 396회 대비 220회, 요청 11회 대비 6회였다. 이는 모의 연산 횟수이며 GPU 시간 또는 브라우저 속도 실측이 아니다. 추출한 원본·변경 스카이라인 정렬문은 합성 칸 366개에 대한 요 변화 14프레임에서 일치하였다. 한국어·영어 월 및 요일 라벨 30개가 일치했고 변경된 두 스카이라인 파일도 바이트 단위로 일치하였다. 해당 제한 시험에서 구현 오류는 관찰하지 않았다.
+
+로컬 `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main` 명령은 `Could not resolve host: github.com`으로 실패하였다. 로컬 Node는 v22.16.0, npm은 10.9.2이다. 잠금 의존성을 설치한 전체 체크아웃, Next.js 설치 문서, 전체 빌드·린트·타입 검사·기존 시험 모음 및 브라우저 성능·픽셀 대조는 수행할 수 없었다. Lighthouse 점수, LCP 개선 폭 또는 배포 결과를 주장하지 않는다. 전체 로컬 원천에서 npm 등록 명령을 실행할 수 없어 기존 정규화 Git blob SHA-1 등록 알고리즘을 GitHub로 적용하여 공지 revision을 계산한다. 조회 시 병렬 PR #51과 #52는 공통 개발기에만 겹쳤으며 네 구현 경로에는 겹침이 없었다. 승인된 통합 전에 각 개발기를 보존하여 조정하고 다시 등록해야 한다. 이번 작업에는 main 갱신이나 운영 배포 권한이 없다. 구현·개발기·검증을 한 에이전트에서 분리하여 수행했으며 독립 서브에이전트는 호출하지 않았다.
 
 <!-- journal:end -->
 
