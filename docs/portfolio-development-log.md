@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision c2731af28051cf5b75a40af1315512cd5ad0d5d5 -->
+<!-- announcement:revision 4cd92ee16daaf437e3a37507aa04517f21ee7041 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6179,6 +6179,33 @@ app/docs/read/DocumentReader.tsx는 선택한 정확한 원문 바이트를 가�
 검증을 위해 lib/repository-documents.mjs, scripts/prepare-repository-documents.mjs 및 scripts/test-repository-documents.mjs의 실제 GitHub 블롭을 로컬 실행 환경에서 복원하고 git hash-object로 각각 6bcf4a71c0e1b50ed8ebda54502e1f3c02d91432, 61fac70f2053398be13cea83efa25fe27376aeee 및 088784ed78ef2016b3c47bd261310124ec171680과 일치함을 독립 확인했다. Node 22.16.0에서 node --test scripts/test-repository-documents.mjs를 실행한 결과 시험 두 개가 통과했고 실패와 건너뛰기는 0개였다. 제외 스킬 경로, 코드 펜스 내부 헤딩, 유니코드와 특수문자 경로, 실행 URL 거부, 외부 이미지 제한, 커밋된 파일만 게시, CRLF 원문 바이트 해시, 중복 콘텐츠 및 오래된 자산 제거를 검증했다. 전체 운영 체크아웃이 아닌 시험용 Git 저장소를 사용한 검증이다. 운영 저장소에 대한 직접 git ls-remote는 GitHub DNS 이름 확인 오류를 반환했으며 Desktop Commander는 등록된 장치가 모두 오프라인이라고 표시했다. 따라서 전체 의존성 설치, Next 타입 검사, 린트, 네이티브 개발기 등록 명령, 전체 정적 내보내기 및 브라우저 리비전 상호작용을 로컬에서 실행하지 못했다. 개발기 리비전은 정해진 정규화 Git 블롭 해시 규칙을 Git 데이터 API로 적용하여 봉인하며 npm 등록 명령 실행 성공으로 기록하지 않는다. 독립 서브에이전트를 사용할 수 없으므로 구현·검증·개발기 작성은 같은 세션에서 분리된 단계로 수행했다.
 
 main 네이티브 빌드 및 공개 배포는 별도의 릴리스 결과다. 게시 전 main을 재조회했을 때 최초 조사한 기준 커밋을 그대로 가리켰고 경쟁 열린 PR은 없었다. 브랜치 시험 및 원격 Git 트리 확인은 원천 증거일 뿐이며 운영 빌드 소요 시간, 활성 배포 및 공개 HTTP 결과는 실제 네이티브 빌드와 배포 API로 확인해야 한다. 수동 배포 또는 GitHub Actions 워크플로를 도입하지 않았다.
+
+<!-- journal:end -->
+
+
+<a id="repository-docs-react-commit-sha"></a>
+<!-- announcement:entry {"anchor":"repository-docs-react-commit-sha","en":"Repair document catalogue compilation without changing its publication scope.","ko":"문서 게시 범위를 유지하며 문서 목록의 컴파일 오류를 수정했습니다."} -->
+
+<!-- journal:en -->
+
+<!-- announcement:record {"en":"Document catalogue compiler correction","ko":"문서 목록 컴파일 오류 수정"} -->
+### 5 December 2026 · Document catalogue compiler correction
+
+The native production build for PR 61, main commit 35df47ad3c3ba178b1a2fad6a961238999536115, stopped before static export. The document catalogue used a property named ref for a Git commit identifier. The React compiler treated that property and the associated JSX prop as React refs and reported a render-time ref access error. The isolated fix at bda015cb83d2bcb6aec448e7952d2bea8ffa4df9 renames the catalogue field and reader/history props to commitSha. The generator, TypeScript declaration, catalogue page, reader and export validator now share that field; Git URL query parameters and the public revision URL remain unchanged.
+
+The fix preserves the tracked-document-only publication policy and the explicit exclusion of the entire Lemonade skill package. It changes neither the SHA-256 content-addressed assets nor the publication scope. The fixture now asserts that the catalogue has a full commit SHA, does not contain the ambiguous field and changes the commit identifier after a new commit.
+
+The updated generator and test file were reconstructed locally and their Git blob hashes matched the published fix. Running node --test scripts/test-repository-documents.mjs on Node 22.16.0 passed both tests with zero failures. The full native build and deployment of the correction are separate evidence; this entry does not claim they have already succeeded.
+
+<!-- journal:ko -->
+
+### 2026년 12월 5일 · 문서 목록 컴파일 오류 수정
+
+PR 61의 main 커밋 35df47ad3c3ba178b1a2fad6a961238999536115에 대한 네이티브 운영 빌드는 정적 내보내기 전에 중단됐다. 문서 목록에서 Git 커밋 식별자에 ref라는 속성명을 사용했는데 React 컴파일러가 이 속성과 관련 JSX 전달값을 React ref로 해석하여 렌더링 중 ref 접근 오류를 보고했다. 격리 브랜치의 bda015cb83d2bcb6aec448e7952d2bea8ffa4df9는 목록 필드와 열람기·이력 전달값을 commitSha로 바꾼다. 생성기, TypeScript 선언, 목록 화면, 열람기 및 내보내기 검증기가 같은 필드를 사용하며 Git URL 매개변수와 공개 리비전 주소는 유지한다.
+
+수정은 커밋된 문서만 게시하는 정책과 Lemonade 스킬 패키지 전체를 명시적으로 제외하는 범위를 보존한다. SHA-256 기반 원문 자산 및 게시 범위도 변경하지 않는다. 시험 자료는 목록의 전체 커밋 SHA, 혼동을 일으킨 필드의 부재 및 새 커밋 이후 식별자의 변경을 추가 검사한다.
+
+수정된 생성기와 시험 파일을 로컬에서 복원했으며 Git 블롭 해시가 게시된 수정본과 일치했다. Node 22.16.0에서 node --test scripts/test-repository-documents.mjs를 실행한 결과 두 시험이 통과했고 실패는 0개였다. 수정 이후의 전체 네이티브 빌드 및 운영 배포는 별도 증거이며 이 항목은 아직 성공하지 않은 배포를 성공으로 기록하지 않는다.
 
 <!-- journal:end -->
 
