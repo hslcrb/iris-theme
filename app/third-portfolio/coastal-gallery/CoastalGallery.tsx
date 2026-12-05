@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { places, cardTitles, photoBackground, type Place } from "./gallery-data";
-import { CARD_HEIGHT, CARD_WIDTH, COLS, ROWS, DURATION, REVEALS, SELECTED, SLICE_COUNT, clamp, detailQuad, isVisible, quadMatrix, sceneAt, sliceProgress, tileQuad } from "./gallery-motion";
+import { CARD_WIDTH, COLS, ROWS, DURATION, REVEALS, SELECTED, SLICE_COUNT, clamp, detailQuad, isVisible, quadMatrix, sceneAt, sliceProgress, tileQuad } from "./gallery-motion";
 import styles from "./CoastalGallery.module.css";
 
 const tiles = Array.from({ length: COLS*ROWS }, (_, i) => {
@@ -214,7 +215,7 @@ export default function CoastalGallery() {
                 </div>
             </div>
             <header className={styles.header}>
-                <a className={styles.mark} href="/third-portfolio/ko/">IRIS &amp; Coast</a>
+                <Link className={styles.mark} href="/third-portfolio/ko/" prefetch={false}>IRIS &amp; Coast</Link>
                 <nav aria-label="Gallery controls">
                     <button ref={menuTrigger} type="button" aria-expanded={menu} aria-controls={menu?"gallery-index":undefined} onClick={()=>{pause();setMenu(v=>!v);}}>Index</button>
                     <span className={styles.rule}/>
