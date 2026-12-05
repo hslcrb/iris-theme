@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -11,7 +11,7 @@ import styles from "./EcosystemExperience.module.css";
 const base = "/third-portfolio/levitating-ecosystem";
 const photos = [
     { title:"The living surface", subtitle:"01 / Ground observation", photo:"photo-1755591169837-01288ab3c111", credit:"Riven Moss", source:"https://unsplash.com/photos/moss-covered-rocks-and-ferns-in-a-sunlit-forest-D2MGkerNYDw" },
-    { title:"The ecosystem at work", subtitle:"02 / Natural processes", photo:"photo-1755591169837-01288ab3c111", credit:"Riven Moss", source:"https://unsplash.com/photos/moss-covered-rocks-and-ferns-in-a-sunlit-forest-D2MGkerNYDw" },
+    { title:"The ecosystem at work", subtitle:"02 / Natural processes", photo:"photo-1698675908112-66f28615431a", credit:"Dave Hoefler", source:"https://unsplash.com/photos/a-rock-covered-in-green-moss-and-leaves-6hkJCFsErmU" },
     { title:"A measurable world", subtitle:"03 / Field instrumentation", photo:"photo-1762535122771-d0730bea1351", credit:"Vladislav Anchuk", source:"https://unsplash.com/photos/weather-station-on-a-grassy-mountain-peak-dWHdH-wixQQ" },
 ];
 
@@ -21,7 +21,6 @@ function imageUrl(photo:string) {
 
 export default function EcosystemExperience() {
     const track=useRef<HTMLDivElement>(null), stage=useRef<HTMLDivElement>(null), canvas=useRef<HTMLCanvasElement>(null);
-    const [graphics,setGraphics]=useState<"loading"|"live"|"fallback">("loading");
 
     useEffect(()=>{
         const t=track.current, s=stage.current, c=canvas.current;
@@ -33,6 +32,7 @@ export default function EcosystemExperience() {
         let world:ReturnType<typeof makeEcosystem>|undefined;
         const camera=new THREE.PerspectiveCamera(43,1,.08,130);
         let exported:THREE.Object3D|undefined;
+        const exportedSatellites:THREE.Object3D[]=[];
         const abort=new AbortController();
 
         const paint=(p:number)=>{
@@ -47,20 +47,25 @@ export default function EcosystemExperience() {
             main.position.y=floating;
             main.rotation.y=(1-pose.approach)*Math.sin(drift*.18)*.055;
             if(exported){exported.position.copy(main.position);exported.rotation.copy(main.rotation);}
-            satellites.forEach(({group,x,y,z,s:scale,phase})=>{
+            satellites.forEach(({group,x,y,z,s:scale,phase},i)=>{
                 group.position.set(x+Math.sin(drift*.19+phase)*.12,y+Math.sin(drift*.45+phase)*.11,z);
                 group.scale.setScalar(scale*pose.satellites);
+                const model=exportedSatellites[i];
+                if(model){model.position.copy(group.position);model.scale.copy(group.scale);model.rotation.copy(group.rotation);}
             });
-            camera.position.set(pose.camera[0]+offsetX*(1-pose.approach)*.28,pose.camera[1]+offsetY*.16,pose.camera[2]);
+            const mobile=Math.max(0,Math.min(1,1-camera.aspect));
+            camera.position.set(pose.camera[0]+offsetX*(1-pose.approach)*.28,pose.camera[1]+offsetY*.16,pose.camera[2]+mobile*4*(1-pose.approach));
             camera.lookAt(pose.target[0],pose.target[1],pose.target[2]);
-            if(Math.abs(camera.fov-pose.fov)>.015){camera.fov=pose.fov;camera.updateProjectionMatrix();}
+            const fov=pose.fov+mobile*17;
+            if(Math.abs(camera.fov-fov)>.015){camera.fov=fov;camera.updateProjectionMatrix();}
             background.position.copy(camera.position);
             background.material.uniforms.uTime.value=drift;
             renderer.render(scene,camera);
         };
 
         const measure=()=>{
-            target=clamp(-t.getBoundingClientRect().top/Math.max(1,t.offsetHeight-s.clientHeight));
+            const offset=parseFloat(getComputedStyle(s).top)||0;
+            target=clamp((offset-t.getBoundingClientRect().top)/Math.max(1,t.offsetHeight-s.clientHeight));
             if(reduced.matches)current=target;
         };
         const resize=()=>{
@@ -101,7 +106,8 @@ export default function EcosystemExperience() {
             renderer.toneMapping=THREE.ACESFilmicToneMapping;
             renderer.toneMappingExposure=1.04;
             world=makeEcosystem();
-            setGraphics("live");
+            s.dataset.graphics="live";
+            s.dataset.modelSource="procedural-preview";
             // Only a manifest published by the Blender exporter enables the
             // optional model. No reference media or implicit asset fetch.
             fetch(base+"/scene.json",{signal:abort.signal}).then(res=>res.ok?res.json():null).then(async manifest=>{
@@ -112,17 +118,21 @@ export default function EcosystemExperience() {
                 // island shares the procedural preview's origin and dimensions.
                 const model=loaded.scene.getObjectByName("Island");
                 if(!model){disposeScene(loaded.scene);return;}
-                // Keep the generated scene graph intact, rather than detaching
-                // the named object and losing its export transform.
-                exported=loaded.scene;
-                world.main.visible=false;world.scene.add(exported);
+                const models=world.satellites.map((_,i)=>loaded.scene.getObjectByName("Satellite"+i));
+                if(models.some(item=>!item)){disposeScene(loaded.scene);return;}
+                exported=model;
+                for(const item of models) if(item) exportedSatellites.push(item);
+                world.main.visible=false;
+                world.satellites.forEach(({group})=>{group.visible=false;});
+                world.scene.add(loaded.scene);
+                s.dataset.modelSource="blender";
             }).catch(()=>{ /* The deterministic preview stays usable. */ });
         } catch {
             renderer?.dispose();renderer=undefined;
             if(world){disposeScene(world.scene);world=undefined;}
-            setGraphics("fallback");
+            s.dataset.graphics="fallback";
         }
-        const contextLost=(event:Event)=>{event.preventDefault();stop();renderer?.dispose();renderer=undefined;setGraphics("fallback");start();};
+        const contextLost=(event:Event)=>{event.preventDefault();stop();renderer?.dispose();renderer=undefined;s.dataset.graphics="fallback";start();};
         c.addEventListener("webglcontextlost",contextLost);
         const observer=new IntersectionObserver(([entry])=>{
             inView=entry.isIntersecting;
@@ -149,7 +159,7 @@ export default function EcosystemExperience() {
     return (
         <main className={styles.experience}>
             <div className={styles.track} ref={track}>
-                <div className={styles.stage} ref={stage} data-graphics={graphics}>
+                <div className={styles.stage} ref={stage} data-graphics="loading" data-model-source="none">
                     <div className={styles.backdrop} aria-hidden="true"><div className={styles.fallbackIsland}/><div className={styles.fallbackSatellite}/></div>
                     <canvas className={styles.canvas} ref={canvas} aria-hidden="true"/>
                     <header className={styles.header}>
