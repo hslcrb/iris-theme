@@ -5,5 +5,10 @@ import "./portfolio-font.css";
 export const viewport: Viewport = { colorScheme: "light dark", themeColor: automaticThemeColors };
 
 export default function ThirdPortfolioLayout({ children }: { children: React.ReactNode }) {
-    return <div id="third-portfolio-font-scope">{children}</div>;
+    return (
+        <>
+            <link rel="preload" href="/fonts/pretendard-gov/PretendardGOVVariable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+            <div id="third-portfolio-font-scope">{children}</div>
+        </>
+    );
 }
