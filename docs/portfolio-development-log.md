@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 1ad9d6ce2108b6a0ab76de9b6da9713ed14f14be -->
+<!-- announcement:revision 9efbaf713eec3379f86edbbdfbcefb9847c9e36e -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6378,6 +6378,11 @@ The journal was compared with each branch's actual base after normalizing only t
 
 The integration agent read the open PR descriptions, changed paths, comments and review threads. Codex automatic review reported a usage limit and CodeRabbit skipped automatic review because of the repository's star count. No successful external review is inferred. The GitHub API is available, but the actual local Git command git ls-remote failed with exit 128 and could not resolve github.com. The complete locked Next.js build, native tests, shader compilation and browser checks are not claimed as executed in this integration pass. Source review, announcement structure and Git object verification are distinct from runtime tests. The native main build remains the release gate; production is not considered current until its source commit, build result and active deployment are independently read back. No screenshots or visual fidelity results were invented, and no original branch was force-pushed.
 
+
+The first source checkpoint [610a080](https://github.com/hslcrb/iris-theme/commit/610a0806514c520ed9b0ff3a378205e3b3f40182) records five ordered parents: the unchanged main base and all four original PR heads. The second checkpoint [65e6410](https://github.com/hslcrb/iris-theme/commit/65e6410fab1e95fdcb4585ed4faa8d1f0eedf926) implements the three planned adjustments. The complete tree readback shows 3,200 tracked non-tree objects in the base and 3,219 in the combined source, 30 changed paths, zero removed paths and zero unrelated changes. Twenty-six of the 28 non-journal source paths have exactly their originating blob and mode; package.json extends the original test command without removing the document-history tests, and ShorelineExperience.tsx changes only the two internal portfolio links and their import. The 30th path is the dated route inventory extension, which preserves the previous counts and records 38 authored pages and two metadata endpoints. The first-parent merge and all four source heads remain reachable.
+
+In a separate verification pass, six original committed test bodies were executed against the combined source in a JavaScript assertion harness: three field tests and three shoreline tests passed. The field motion and geometry modules were loaded after removing only their number annotations, import/export syntax and const assertion; the tests used equivalent equality and regular-expression assertions and actual committed source text for the GPU/no-video contract. This checked 1,001 field poses, 62,000 points, damping in both directions, and 2,091 shoreline samples, stage transitions and reverse convergence. It did not execute the locked Node test command, Next build, lint or a real GPU. The earlier document-history test result is historical; no new native Git document test execution is claimed here. The announcement parser's actual structure functions accepted 30 managed entries and 497 record notices with the correct latest anchor. Registration used the normalized Markdown Git blob SHA because the local checkout and npm execution were unavailable; the native build must still run its own registration and all gates. The source verification and the production release receipt must remain separate.
+
 <!-- journal:ko -->
 ### 2026년 12월 5일: 병렬 작업 네 건과 원본 이력 보존
 
@@ -6388,6 +6393,11 @@ The integration agent read the open PR descriptions, changed paths, comments and
 공지 봉인값만 정규화한 뒤 각 브랜치의 개발기를 실제 기준과 대조했다. 서술을 추가하는 세 브랜치는 이전 전체 접두부 및 동일한 커밋 원장을 보존했고 관리 항목을 정확히 하나씩 추가했다. main에 있던 기존 해안 갤러리 항목도 유지했다. 양언어 신규 항목 세 건과 공지를 원문 그대로 이어 붙여 각각의 검증 범위를 다시 쓰거나 비공개 참고 자료를 노출하지 않는다. 통합 브랜치는 main을 첫 부모로, 원본 헤드를 추가 커밋 부모로 사용하여 파일 내용과 원래 커밋 모두 보존한다. 통합 전용 조정 계획은 두 신규 라우트의 시험을 기존 회귀 명령에 연결하고 날짜별 공개 경로 목록을 유지하며 Shoreline 내부 포트폴리오 이동에 기존 Next Link 컴포넌트를 사용하는 것이다. 기존 애플리케이션 기능을 의도적으로 제거하지 않는다. 최초 Git 객체 일괄 생성은 도구 호출 한도에 걸렸고 통합 브랜치가 원래 기준에 그대로 남아 있어 개발기 등록과 트리 구성을 작은 체크포인트로 분리했다.
 
 통합 에이전트는 열린 PR의 설명, 변경 경로, 댓글과 리뷰 스레드를 확인했다. Codex 자동 리뷰는 사용량 한도를 보고했고 CodeRabbit은 저장소 별 개수 조건으로 자동 리뷰를 생략했다. 성공한 외부 리뷰로 추론하지 않는다. GitHub API는 접근 가능했으나 실제 로컬 Git 명령 git ls-remote는 종료 코드 128과 github.com DNS 확인 실패로 끝났다. 이번 통합 단계에서 잠금 의존성 전체 Next.js 빌드, 네이티브 시험, 셰이더 컴파일 및 브라우저 검사를 실행했다고 주장하지 않는다. 소스 검토, 공지 구조 및 Git 객체 검증은 런타임 시험과 별개다. main 네이티브 빌드는 배포 관문이며 소스 커밋, 빌드 결과 및 활성 배포를 별도로 읽어 확인하기 전에는 운영 배포가 최신이라고 보지 않는다. 스크린샷이나 시각 일치 결과를 지어내지 않았으며 원래 브랜치를 강제 푸시하지 않았다.
+
+
+첫 원천 체크포인트 [610a080](https://github.com/hslcrb/iris-theme/commit/610a0806514c520ed9b0ff3a378205e3b3f40182)은 바뀌지 않은 main 기준과 네 원본 PR 헤드라는 순서 있는 다섯 부모를 기록했다. 두 번째 체크포인트 [65e6410](https://github.com/hslcrb/iris-theme/commit/65e6410fab1e95fdcb4585ed4faa8d1f0eedf926)은 계획한 세 조정을 구현했다. 전체 트리 재조회 결과 기준 추적 비트리 객체 3,200개, 통합 원천 3,219개이며 변경 경로 30개, 삭제 경로 0개, 무관한 변경 0개이다. 개발기를 제외한 원천 경로 28개 중 26개는 원래 블롭과 모드가 정확히 일치한다. package.json은 문서 이력 시험을 제거하지 않고 원래 시험 명령을 확장하며 ShorelineExperience.tsx는 포트폴리오 내부 링크 두 개와 해당 import만 바꾼다. 30번째 경로는 과거 수치를 보존하고 작성된 페이지 38개 및 메타데이터 주소 2개를 기록하는 날짜별 경로 목록 확장이다. 첫 부모 병합 및 네 원본 헤드 모두 도달 가능하게 유지한다.
+
+분리한 검증 과정에서 통합 원천을 대상으로 커밋된 원래 시험 본문 여섯 개를 JavaScript 단언 환경에서 실행했다. 꽃밭 세 시험 및 Shoreline 세 시험이 모두 통과했다. 꽃밭 모션과 기하 모듈은 숫자 타입 표기, import/export 구문, const 단언만 제거해 읽었고, 동등한 일치 및 정규식 단언과 실제 커밋 원문으로 GPU 사용 및 동영상 미사용 계약을 검사했다. 꽃밭 자세 1,001개, 점 62,000개, 양방향 감쇠, Shoreline 표본 2,091개, 장면 전환 및 역방향 수렴을 확인했다. 잠금된 Node 시험 명령, Next 빌드, 린트나 실제 GPU는 실행하지 않았다. 앞선 문서 이력 시험 결과는 과거 기록이며 여기서 새로운 네이티브 Git 문서 시험 실행을 주장하지 않는다. 공지 파서의 실제 구조 검사 함수가 관리 항목 30개, 기록 공지 497개와 올바른 최신 앵커를 받아들였다. 로컬 체크아웃 및 npm 실행이 불가하여 정규화한 Markdown Git 블롭 SHA로 등록했으며 네이티브 빌드는 자체 등록과 모든 검증 관문을 다시 실행해야 한다. 원천 검증과 운영 배포 영수증은 구분한다.
 
 <!-- journal:end -->
 
