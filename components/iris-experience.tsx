@@ -289,8 +289,8 @@ export function IrisExperience() {
                 </a>
                 <span className="header-caption">THE WORLD OF RHEE</span>
                 <nav className="desktop-nav" aria-label="Main navigation">
-                    <a href="/third-portfolio/ko/">Third Portfolio</a>
-                    <a href="/old-third-portfolio/ko/">Archived Third Portfolio</a>
+                    <Link href="/third-portfolio/ko/" prefetch={false}>Third Portfolio</Link>
+                    <Link href="/old-third-portfolio/ko/" prefetch={false}>Archived Third Portfolio</Link>
                     <a href="/portfolio-shows/">Portfolio shows</a>
                     <a href="#selected-work">Selected work</a>
                     <a href="#about">About</a>
@@ -617,9 +617,9 @@ export function IrisExperience() {
                             <br />
                             Making is how I follow it through.
                             <br />
-                            <a href="/third-portfolio/ko/">
+                            <Link href="/third-portfolio/ko/" prefetch={false}>
                                 THIRD PORTFOLIO / 2026 <ArrowUpRight size={17} />
-                            </a>
+                            </Link>
                             <br />
                             <a href="/portfolio-shows/">
                                 WATCH THE PORTFOLIO / 3:00 <ArrowUpRight size={17} />

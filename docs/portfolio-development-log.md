@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision aade6a214b11d2fec67f51e82c98b065e47723a8 -->
+<!-- announcement:revision 1794000bc7a76624c4ea8bbb2ebae55d839e9453 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -5828,6 +5828,32 @@ The failed assertion in scripts/test-portfolio-editions.mjs still required the s
 소유자는 합쳐진 작업의 통합을 승인했다. [PR 54](https://github.com/hslcrb/iris-theme/pull/54)가 검토한 트리를 20c09f03bf32f79dbd5cb1e63cb7db52297ae93b로 병합했으며 API로 PR 51, 52, 53도 병합됐고 main 트리가 후보와 정확히 일치함을 확인했다. Cloudflare 자체 빌드 26f340d3-63c1-40d6-8467-d76a8b347426은 잠긴 의존성을 설치하고 통합 역사 시험 네 개를 모두 통과했으며 개발기 이미지 125개를 준비했다. 실제 컴파일러는 양 언어 제목 469개와 한국어 원문 언어 조각 0개를 보고했다. 기록 공지의 일치와 누락 공지 거부를 포함한 개발기 시험 스무 개도 모두 통과했다. 정식 등록 명령은 관리 항목 16개와 장·작업 기록 467개를 보고했다. 다음 포트폴리오 시험 28개 중 27개를 통과한 뒤 빌드가 배포 전에 중단됐다.
 
 scripts/test-portfolio-editions.mjs의 실패 단언은 앞서 승인된 전체 화면 전환이 사계절 세계 앞에 AI 네이티브 선언문을 삽입했는데도 셰이더 오프닝 링크가 사계절 세계로 바로 연결되기를 요구했다. 통합 담당자는 ShaderArrival과 FullpagePrelude를 검사해 실제 링크와 이미 존재하는 대상을 확인했다. 이제 단언은 AI 네이티브 선언문 링크와 일치하는 프래그먼트 식별자를 검사한다. 검은 대체 화면, 동작 줄이기 동작, 셰이더 준비 상태 검사 및 기존 페이지 순서는 제거하지 않는다. 이번 수정은 애플리케이션이나 애니메이션 원천을 변경하지 않는다. 실패한 빌드도 근거로 보존하며 새 자체 빌드에서 남은 시험, 린트, 내보내기 및 배포 결과를 확인해야 한다.
+
+<!-- journal:end -->
+
+<a id="integration-lint-and-runtime-verification-20261205"></a>
+<!-- announcement:entry {"anchor":"integration-lint-and-runtime-verification-20261205","en":"Integrated runtime tests and lint corrections","ko":"통합 런타임 시험과 린트 오류 교정"} -->
+<!-- journal:en -->
+
+<!-- announcement:record {"en":"Integrated runtime tests and lint corrections","ko":"통합 런타임 시험과 린트 오류 교정"} -->
+## Part LI: Integrated runtime tests and lint corrections
+
+<!-- announcement:record {"en":"Native build results and regression corrections","ko":"네이티브 빌드 결과와 회귀 오류 교정"} -->
+### 5 December 2026: Native build results and regression corrections
+
+The main merge of the three independently developed portfolio features preserved their complete ancestry and original source blobs. The first native Cloudflare build, 26f340d3-63c1-40d6-8467-d76a8b347426, passed the integrated history and journal suites but stopped at a stale portfolio assertion. PR 55 corrected the assertion to match the existing full-page prelude's actual navigation target. The second native build, f18f18b4-873f-4761-8523-7eb1d05054a0, then passed all 107 real Node tests across six suites: integrated history 4, journal 20, portfolio 28, hero 26, presentation 17, and integration 12. It compiled 125 journal images, found no untranslated Korean fragments, and registered 17 managed announcements and 469 chapter/task records. However, the newly enforced lint gate reported 10 errors and four warnings and stopped deployment.
+
+The two React ref errors came from ScanlineBloom assigning settings and callback refs during render. Both are now synchronized in a layout effect after React commits props, before paint, without adding those props as WebGL initialization dependencies. This retains the existing renderer lifetime and the idle repaint mechanism. The now-unused lint suppression is removed. The coastal gallery drops an unused constant and uses Next Link for its portfolio return link. The main experience uses Next Link for the three flagged internal portfolio links; prefetch is disabled and destinations and labels are unchanged. Same-page anchors are untouched. These are deliberate follow-up corrections to the merged source rather than a replacement of any agent's work. The existing diagonal-review warnings are not concealed. The next native build must establish the actual lint, typecheck, static export, and deployment result; the preceding 107 passing tests alone are not production deployment evidence.
+
+<!-- journal:ko -->
+
+## Part LI: 통합 런타임 시험과 린트 오류 교정
+
+### 2026년 12월 5일: 네이티브 빌드 결과와 회귀 오류 교정
+
+독립 개발된 포트폴리오 기능 세 건의 main 병합은 전체 커밋 계보와 원본 소스 블롭을 보존했다. 최초 Cloudflare 네이티브 빌드 26f340d3-63c1-40d6-8467-d76a8b347426은 통합 역사 및 개발기 시험을 통과했으나 오래된 포트폴리오 단언에서 중단됐다. PR 55에서 기존 풀페이지 프렐류드의 실제 이동 대상에 맞게 단언을 교정했다. 이후 두 번째 네이티브 빌드 f18f18b4-873f-4761-8523-7eb1d05054a0에서는 통합 역사 4개, 개발기 20개, 포트폴리오 28개, 히어로 26개, 발표 17개, 통합 12개로 구성된 여섯 시험 모음의 실제 Node 테스트 107개가 모두 통과했다. 개발기 이미지 125개를 컴파일했고 한국어 미번역 조각 없이 관리 공지 17개와 장·작업 공지 469개를 등록했다. 그러나 새로 적용한 린트 관문에서 오류 10개와 경고 4개가 발견되어 배포는 중단됐다.
+
+ScanlineBloom의 React ref 오류 두 건은 렌더링 중 설정 및 콜백 ref에 값을 대입하는 코드에서 발생했다. React가 props를 커밋한 뒤 화면을 그리기 전 레이아웃 이펙트에서 두 ref를 동기화하도록 바꾸되, WebGL 초기화 의존성에는 추가하지 않았다. 기존 렌더러 수명과 유휴 상태의 다시 그리기 동작을 유지한다. 불필요해진 린트 억제 지시도 제거했다. 해안 갤러리는 미사용 상수를 제거하고 포트폴리오 복귀 링크에 Next Link를 적용했다. 메인 경험의 내부 포트폴리오 링크 세 건에도 Next Link를 적용하되 프리페치는 비활성화하고 목적지와 문구는 그대로 유지했다. 같은 페이지 안의 앵커는 변경하지 않았다. 이는 에이전트의 작업을 대체하는 것이 아니라 병합된 소스에 대한 의도적인 후속 교정이다. 기존 대각선 리뷰 컴포넌트 경고는 숨기지 않는다. 다음 네이티브 빌드에서 린트, 타입 검사, 정적 내보내기 및 배포 결과를 실제 확인해야 하며, 앞선 107개 시험 통과만으로 운영 배포를 주장하지 않는다.
 
 <!-- journal:end -->
 

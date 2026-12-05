@@ -812,9 +812,12 @@ export default function ScanlineBloom({
     paused,
   }
   const settingsRef = React.useRef(settings)
-  settingsRef.current = settings
   const onBloomRef = React.useRef(onBloom)
-  onBloomRef.current = onBloom
+  // Synchronize committed props before paint without rebuilding the renderer.
+  React.useLayoutEffect(() => {
+    settingsRef.current = settings
+    onBloomRef.current = onBloom
+  })
   const kickRef = React.useRef(() => {})
   const bloomRef = React.useRef<(to?: number) => void>(() => {})
 
@@ -1101,7 +1104,6 @@ export default function ScanlineBloom({
       gl.deleteProgram(program)
     }
     // settingsRef carries every other prop; only these need a rebuild.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced, generation, src])
 
   // A new seed prop scans its bouquet in; the first render already painted it.
