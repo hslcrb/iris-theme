@@ -10,12 +10,12 @@ const modules = new Map();
 function load(name) {
     if (modules.has(name)) return modules.get(name);
     const result = ts.transpileModule(read(name + ".ts"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } });
-    const module = { exports: {} };
-    modules.set(name, module.exports);
+    const compiledModule = { exports: {} };
+    modules.set(name, compiledModule.exports);
     const require = spec => spec.startsWith("./") ? load(spec) : nativeRequire(spec);
-    new Function("module", "exports", "require", result.outputText)(module, module.exports, require);
-    modules.set(name, module.exports);
-    return module.exports;
+    new Function("module", "exports", "require", result.outputText)(compiledModule, compiledModule.exports, require);
+    modules.set(name, compiledModule.exports);
+    return compiledModule.exports;
 }
 const { scrollProgress, fieldPose, damping } = load("./field-motion");
 const { makeField, FIELD_POINTS, STRIDE } = load("./field-geometry");
