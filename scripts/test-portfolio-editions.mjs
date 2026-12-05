@@ -19,7 +19,7 @@ test("IRIS navigation reaches both editions and the current landing opens with s
     assert.match(home, /<nav className="desktop-nav"[\s\S]*?href="\/old-third-portfolio\/ko\/"/);
     assert.match(home, /<nav aria-label="Chapter index">[\s\S]*?href="\/old-third-portfolio\/ko\/"/);
     const current = read("app/third-portfolio/PortfolioExperience.tsx");
-    assert.match(current, /<ShaderArrival locale=\{locale\} \/>\s*<SeasonsJourney locale=\{locale\} \/>/);
+    assert.match(current, /<FullpagePrelude opening=\{<ShaderArrival locale=\{locale\} \/>\} statement=\{<BloomStatement locale=\{locale\} \/>\} \/>\s*<SeasonsJourney locale=\{locale\} \/>/);
     assert.ok(!current.includes("<PortfolioEntry"));
     assert.ok(!current.includes("<GlassTilesDemo"));
     assert.ok(!current.includes("<IntroductionOutline"));

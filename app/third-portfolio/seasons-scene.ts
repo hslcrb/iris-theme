@@ -115,7 +115,7 @@ export function createSeasonsScene({ canvas, onReady, onError, reducedMotion, da
     const timeout = window.setTimeout(() => abort.abort(), 30000);
     const materialCache = new Map<THREE.Material, THREE.Material>();
     type TreeRecord = { matrix: THREE.Matrix4; sphere: THREE.Sphere };
-    const treeBatches: { records: TreeRecord[]; parts: { mesh: THREE.InstancedMesh; localMatrix: THREE.Matrix4 }[]; isPine: boolean }[] = [];
+    const treeBatches: { records: TreeRecord[]; parts: { mesh: THREE.InstancedMesh; localMatrix: THREE.Matrix4 }[]; isPine: boolean; selected: number[] }[] = [];
     const frustum = new THREE.Frustum();
     const projectionView = new THREE.Matrix4();
 
@@ -267,7 +267,7 @@ export function createSeasonsScene({ canvas, onReady, onError, reducedMotion, da
                 sphere: new THREE.Sphere(new THREE.Vector3(record.position[0], record.position[1] + prototypeHeight * record.scale / 2, record.position[2]), prototypeRadius * record.scale * 1.2),
             };
         });
-        const batch = { records, parts: [] as { mesh: THREE.InstancedMesh; localMatrix: THREE.Matrix4 }[], isPine };
+        const batch = { records, parts: [] as { mesh: THREE.InstancedMesh; localMatrix: THREE.Matrix4 }[], isPine, selected: [] as number[] };
         prototype.traverse(object => {
             if (!(object instanceof THREE.Mesh)) return;
             const sourceMaterials = Array.isArray(object.material) ? object.material : [object.material];
@@ -297,17 +297,24 @@ export function createSeasonsScene({ canvas, onReady, onError, reducedMotion, da
         let visibleTreeCount = 0;
         for (const batch of treeBatches) {
             const budget = width < 720 ? (batch.isPine ? 36 : 28) : (batch.isPine ? 60 : 44);
-            const visible = batch.records
-                .map((record, index) => ({ index, distance: camera.position.distanceTo(record.sphere.center) - record.sphere.radius }))
-                .filter(item => item.distance < maxDistance && frustum.intersectsSphere(batch.records[item.index].sphere))
-                .sort((a, b) => a.distance - b.distance)
-                .slice(0, budget);
+            const candidates: { index: number; distance: number }[] = [];
+            for (let index = 0; index < batch.records.length; index++) {
+                const { sphere } = batch.records[index];
+                const distance = camera.position.distanceTo(sphere.center) - sphere.radius;
+                if (distance < maxDistance && frustum.intersectsSphere(sphere)) candidates.push({ index, distance });
+            }
+            candidates.sort((a, b) => a.distance - b.distance);
+            const visible = candidates.slice(0, budget).map(item => item.index);
             visibleTreeCount += visible.length;
+            // Tree transforms are immutable. Skip the matrix writes and GPU upload
+            // when the same ordered selection is already resident in every part.
+            if (visible.length === batch.selected.length && visible.every((index, slot) => index === batch.selected[slot])) continue;
             for (const part of batch.parts) {
-                visible.forEach((item, index) => part.mesh.setMatrixAt(index, carMatrix.multiplyMatrices(batch.records[item.index].matrix, part.localMatrix)));
+                visible.forEach((index, slot) => part.mesh.setMatrixAt(slot, carMatrix.multiplyMatrices(batch.records[index].matrix, part.localMatrix)));
                 part.mesh.count = visible.length;
                 part.mesh.instanceMatrix.needsUpdate = true;
             }
+            batch.selected = visible;
         }
         canvas.dataset.visibleTrees = String(visibleTreeCount);
     }

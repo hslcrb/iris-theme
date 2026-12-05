@@ -430,3 +430,16 @@
 /* The source-language notice occupies the article column without changing native scrolling. */
 .journal-article-column { min-width: 0; }
 .journal-source-language-note { max-width: 70ch; margin: 0 0 28px; padding: 12px 16px; border-inline-start: 2px solid currentColor; font-size: 0.875rem; line-height: 1.65; }
+
+/* A record notice is a localized annotation, not another heading or sticky banner. */
+.journal-prose .journal-record-announcement {
+    margin: -8px 0 24px;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 5%, var(--paper));
+    padding: 8px 12px;
+    font-family: "IRIS Announcement GOV", "Pretendard GOV", sans-serif;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.journal-prose .journal-record-announcement [aria-hidden] { opacity: .7; }

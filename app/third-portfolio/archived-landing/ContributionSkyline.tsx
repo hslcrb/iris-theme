@@ -71,10 +71,15 @@ function createScene({ canvas, stage, tooltip, model, locale, initialDate, onAct
     const highlights = new Float32Array(count);
     const dimmed = new Float32Array(count);
     const order = cells.map((_, index) => index);
+    const depths = new Float64Array(count);
+    let previousDepthCs = NaN;
+    let previousDepthSn = NaN;
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const monthFormat = new Intl.DateTimeFormat(locale === "ko" ? "ko-KR" : "en-GB", { month: "short", timeZone: "UTC" });
     const weekdayFormat = new Intl.DateTimeFormat(locale === "ko" ? "ko-KR" : "en-GB", { weekday: "short", timeZone: "UTC" });
     const origin = cells[0].time - cells[0].day * DAY_MS;
+    const monthLabels = model.months.map(month => ({ week: month.week, label: monthFormat.format(new Date(`${month.date}T00:00:00Z`)) }));
+    const weekdayLabels = [1, 3, 5].map(day => ({ day, label: weekdayFormat.format(new Date(origin + day * DAY_MS)) }));
     let reduced = motionQuery.matches;
     let width = 0;
     let height = 0;
@@ -138,7 +143,16 @@ function createScene({ canvas, stage, tooltip, model, locale, initialDate, onAct
         const py = (x: number, y: number, z: number) => offsetY + ((x * view.sn + y * view.cs) * view.se - z * view.ce) * scale;
         context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
         context.clearRect(0, 0, width, height);
-        order.sort((left, right) => depthOf(view, cells[left].week + 0.5, cells[left].day + 0.5) - depthOf(view, cells[right].week + 0.5, cells[right].day + 0.5));
+        // Depth depends only on yaw, not height, highlighting or canvas size.
+        // Preserve the stable painter order and reuse it while yaw is unchanged.
+        if (view.cs !== previousDepthCs || view.sn !== previousDepthSn) {
+            for (let index = 0; index < count; index += 1) {
+                depths[index] = depthOf(view, cells[index].week + 0.5, cells[index].day + 0.5);
+            }
+            order.sort((left, right) => depths[left] - depths[right]);
+            previousDepthCs = view.cs;
+            previousDepthSn = view.sn;
+        }
 
         for (const index of order) {
             const cell = cells[index];
@@ -194,8 +208,8 @@ function createScene({ canvas, stage, tooltip, model, locale, initialDate, onAct
         context.font = `${width < 520 ? 10 : 11}px ${getComputedStyle(canvas).fontFamily}`;
         context.textAlign = "left";
         let edge = -Infinity;
-        for (const month of model.months) {
-            const label = monthFormat.format(new Date(`${month.date}T00:00:00Z`));
+        for (const month of monthLabels) {
+            const label = month.label;
             const x = px(month.week + 0.1, eased * 7.3);
             const y = py(month.week + 0.1, eased * 7.3, 0) + lerp(-10, 10, eased);
             const labelWidth = context.measureText(label).width;
@@ -209,8 +223,8 @@ function createScene({ canvas, stage, tooltip, model, locale, initialDate, onAct
             context.fillStyle = `rgb(133 140 135 / ${(1 - eased / 0.4) * 100}%)`;
             context.textAlign = "right";
             context.textBaseline = "middle";
-            for (const day of [1, 3, 5]) {
-                context.fillText(weekdayFormat.format(new Date(origin + day * DAY_MS)), px(0, day + 0.5) - 6, py(0, day + 0.5, 0));
+            for (const { day, label } of weekdayLabels) {
+                context.fillText(label, px(0, day + 0.5) - 6, py(0, day + 0.5, 0));
             }
         }
         if (active >= 0) {
