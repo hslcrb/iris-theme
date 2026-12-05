@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision ef9fbd65859e29be9d618341ec934474a2446e29 -->
+<!-- announcement:revision 38b16f510d104bc79e4383296e70d5e8be9d8dfe -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4889,6 +4889,52 @@ The partial investigation used pinned files, recent commit metadata and two comp
 소유자는 기존 포트폴리오 카피를 다시 쓰거나 앞선 개발기를 교체하지 않고, 단일 Markdown 원천에서 한국어·영어·일본어 역사를 컴파일하도록 요청하였다. 현행 main f114145ef58a05c7f10bbcd93c6a9d4c46617588을 확인하였다. 기존 한영 개발기 컴파일러와 공지 규칙을 보존하였다. 새 보충 [통합 역사 원천](./integrated-development-history.md)은 세 언어에서 대응하는 절 및 근거 식별자를 사용하며 이번 작업 기록은 역사를 중복 서술하지 않고 구현을 기록한다. 새 리더는 기존 개발기 스타일시트와 전역 외관 토큰을 재사용한다. 생성기는 제한된 Markdown 문법을 받아 원천과 근거 대응 관계를 검사하고 텍스트를 실행 가능한 마크업이 아닌 React 데이터로 직렬화하여 Git 추적에서 제외된 artifacts 디렉터리에 TSX를 생성한다. 패키지 스크립트는 개발·타입 검사·기존 prebuild 순서에 앞서 생성을 요청하며 별도 development/integrated-history 경로에서 읽도록 설계하였다. 기존 포트폴리오와 보존판 카드 파일은 변경하지 않았다.
 
 부분 조사에는 고정 소스, 최근 커밋 메타데이터 및 두 비교 구간을 사용하였다. Git tree 구성의 첫 시도는 잘못된 커밋 메타데이터 형태를 사용하여 tree 쓰기 전에 중단되었고 이후 Git 데이터 엔드포인트에서 정확한 tree를 확보하였다. 원천과 생성기를 구분하여 커밋하였다. 커넥터 JavaScript 실행 환경에서 실제 생성기 함수는 세 언어마다 대응하는 다섯 절과 아홉 근거 링크를 받아들였고 잘못된 입력 다섯 건을 거부했으며 한국어 원천 변경이 다른 두 언어를 변경하지 않음을 확인하였다. 별도 Node 시험 명령과 전체 Next.js 빌드는 실행하지 못하였다. 로컬 git ls-remote 명령은 종료 코드 128과 Could not resolve host: github.com 메시지로 실패하였고 사용 가능한 Node v22.16.0 역시 문서의 최소 버전에 미달한다. 전체 조상 조사, 시각 검토, 타입 검사, 브라우저 접근성 및 export 검증은 남아 있다. 브라우저 자동화, 운영 배포, 병합 또는 독립 서브에이전트 실행을 주장하지 않는다. 공지 revision은 기존 등록 알고리즘과 동일하게 정규화 원천의 Git blob SHA-1으로 계산하며 npm 등록 명령 자체는 이 환경에서 실행하지 못하였다.
+
+<!-- journal:end -->
+
+<a id="third-portfolio-sonic-studio-20261205"></a>
+<!-- announcement:entry {"anchor":"third-portfolio-sonic-studio-20261205","en":"New interactive Sonic Studio portfolio study with a replaceable 3D stage.","ko":"교체형 3D 스테이지와 스크롤 모션을 적용한 Sonic Studio 포트폴리오 연구 페이지 추가."} -->
+<!-- journal:en -->
+## Part XLV: A tactile standalone portfolio study
+
+### 5 December 2026: Establish the visual sequence and its isolation boundary
+
+The owner supplied a private moving reference as the design requirement and requested a separate route below the Third Portfolio, not a replacement of the current landing. Its filename, frames, audio and original asset are not published. Before changing source, the canonical journal, AGENTS.md, package configuration, static-export configuration, portfolio layout and existing project assets were inspected at main commit [44dafab](https://github.com/hslcrb/iris-theme/commit/44dafabe9afe83def5c00cd060af4329e3861e3e). An isolated branch named feat/third-portfolio-sonic-studio-20261205 was created from that exact commit. Another contributor's open P09 review PR was observed; no shared branch, existing landing, dependency manifest, global CSS or deployment configuration is changed by this study. The shared journal is the only intended pre-existing file change.
+
+The local decoder reported 720 by 406 pixels, 30 frames per second, seven seconds and 210 frames. All 209 adjacent grayscale frame differences were calculated, ranging from 0.003 to 50.513 intensity units. Forty-two visual samples at five-frame intervals were inspected as contact sheets. Frame ranges 0–40 show a dark full-screen hero, very large pale-gold lettering, a foreground object following the pointer and a small bottom contact control. Frames 40–65 show the hero moving out and two offset rows of cropped portfolio cards passing through the viewport. Frames 65–90 bring in the gold About heading, lines of body copy, decorative objects and the rounded upper edge of a white panel. Frames 90–140 progressively expose the five numbered service entries; frames 140–209 transition back to the dark project area, where a subsequent outlined card covers part of the preceding card. Mean adjacent differences for those five ranges are respectively 6.061, 41.997, 22.456, 17.713 and 30.061. These measurements distinguish motion phases, not scroll distance or original easing parameters. The recording is not an executable specification of its original camera, CSS or model; the sample times are observations of recorded navigation, not compulsory autoplay timestamps.
+
+### 5 December 2026: Construct the replaceable object and scroll composition
+
+The owner explicitly replaced the difficult headphone-model requirement with a temporary Three.js rectangular box because a proper asset will be supplied later. [PlaceholderStage.tsx](../app/third-portfolio/sonic-studio/PlaceholderStage.tsx) therefore contains one BoxGeometry, a yellow material, perspective camera, hemisphere and directional lights, and a replaceable subject group. No headphone geometry or model file is authored or included. Pointer coordinates are normalized against the hero and clamped to a stable range. Exponential damping, with a capped frame interval, converts input into position and rotation; reduced motion, offscreen visibility and hidden-document states suppress the animation loop. Device pixel ratio is bounded to limit render load. Geometry, material, observers and listeners are released on unmount. The CSS fallback is a static gold block, visible before WebGL becomes ready and when the context is unavailable.
+
+The independent route [sonic-studio](../app/third-portfolio/sonic-studio/page.tsx) uses React, the existing Next.js export and local CSS modules. Its English display headings retain the reference's short, heavy visual rhythm, while the author name and Korean body text describe this portfolio rather than presenting somebody else's studio identity or unverified client experience. The dark-gold stage is followed by two oppositely shifted gallery rails, a centered About block with decorative disc, note, radio and pointer silhouettes, a rounded white Services surface with five sequential numbers, and three dark outlined project cards. Two stacked small images and one larger image compose each project card. Desktop sticky positioning and increasing stacking order approximate the observed overlap; narrow screens use ordinary document flow and a horizontally scrollable gallery. The contact controls lead to the portfolio's public GitHub profile, not an invented contact or price. Image selection reuses existing repository assets and project links rather than introducing external stock downloads. All motion is driven by native scrolling and pointer input, not by a video background or timed navigation recording.
+
+### 5 December 2026: Correct state-dependent layout measurement and record verification limits
+
+The implementation was split into source commits for the replaceable stage and motion primitives, the standalone page composition, and defensive corrections. In the correction pass the scroll reveal measurement was changed to layout offsets so the preceding CSS translation cannot feed into the next scroll sample. A WebGL-context-loss flag prevents visibility or media-query events from restarting the loop until restoration, and the mobile gallery permits horizontal scrolling. These are source-review corrections rather than claims about an observed browser failure. The shared global announcement, portfolio font scope and existing navigation were preserved; no common route is rewritten.
+
+The actual local command `node --test /tmp/sonic-check/stage-motion.test.mjs` returned three passes and zero failures. The two locally tested files were checked by `git hash-object`: stage-motion.mjs is 822b3f81e1d0c81af4bb7c4daf32a0de840719b4 and stage-motion.test.mjs is ccb8ec01096586d294512d5db14c291633e8bf41; both match the published GitHub blobs. The tests cover centered and bounded pointer input, zero-size input, non-overshooting damping, the long-frame cap and reveal boundaries. A full checkout could not be obtained: `git ls-remote` returned exit 128 and Could not resolve host: github.com. The local Node version is v22.16.0. Consequently the Next.js build, TypeScript and lint of the complete application, browser-based visual comparison and responsive or WebGL runtime verification have not been performed. Browser automation was not used, consistent with the repository rule. The journal registration is performed through the same normalized Git-blob SHA-1 calculation as the repository's registration command; running the npm registration command itself and the complete journal compiler remains pending. No independent subagent, perfect visual match, merge or production deployment is claimed. Concurrent journal edits must be reconciled and the combined journal registered again before any authorized integration.
+
+<!-- journal:ko -->
+## Part XLV: 촉각적인 독립 포트폴리오 연구
+
+### 2026년 12월 5일: 시각적 진행 순서와 격리 범위 확정
+
+소유자는 비공개 동영상 레퍼런스를 설계 요구서로 제공하고, 현재 랜딩을 교체하지 않는 제3 포트폴리오 하위의 별도 경로를 요청하였다. 해당 파일명, 영상 프레임, 음원과 원본 에셋을 공개하지 않는다. 소스를 변경하기 전 main 커밋 [44dafab](https://github.com/hslcrb/iris-theme/commit/44dafabe9afe83def5c00cd060af4329e3861e3e)에서 정본 개발기, AGENTS.md, 패키지 설정, 정적 내보내기 설정, 포트폴리오 레이아웃 및 기존 프로젝트 에셋을 검사하였다. 해당 커밋에서 feat/third-portfolio-sonic-studio-20261205라는 격리 브랜치를 생성하였다. 다른 작업자의 P09 검토 PR이 열려 있음을 확인하였으며 공용 브랜치, 기존 랜딩, 의존성 명세, 전역 CSS 및 배포 설정은 이번 연구로 변경하지 않는다. 정본 개발기가 의도적으로 변경하는 유일한 기존 파일이다.
+
+로컬 디코더는 720×406 픽셀, 초당 30프레임, 7초 및 총 210프레임을 보고하였다. 인접 프레임의 회색조 차이 209개를 모두 계산하였으며 범위는 밝기 단위 0.003부터 50.513까지였다. 5프레임 간격의 시각 표본 42개를 컨택트 시트로 확인하였다. 0–40 프레임은 어두운 전체 화면 히어로, 매우 큰 연한 금색 문구, 포인터를 따라가는 전경 물체와 하단의 작은 연락 버튼을 보여 준다. 40–65 프레임에는 히어로가 화면 밖으로 이동하고 잘린 포트폴리오 카드 두 줄이 서로 어긋난 상태로 뷰포트를 지난다. 65–90 프레임은 금색 About 제목, 본문 줄, 장식 오브젝트 및 흰 패널의 둥근 상단 경계를 드러낸다. 90–140 프레임은 번호가 붙은 서비스 다섯 항목을 순차적으로 보여 주며, 140–209 프레임에서는 어두운 프로젝트 영역으로 복귀하여 뒤따르는 테두리 카드가 이전 카드를 부분적으로 덮는다. 다섯 구간의 인접 프레임 평균 차이는 각각 6.061, 41.997, 22.456, 17.713 및 30.061이다. 이 수치는 움직임 구간을 구별하는 근거이지 스크롤 거리나 원본 이징의 측정값은 아니다. 녹화물은 원본 카메라, CSS나 모델을 실행 가능한 형태로 제공하지 않으며 표본의 시간은 녹화된 탐색의 관찰값이지 자동 재생을 강제하는 타임스탬프가 아니다.
+
+### 2026년 12월 5일: 교체 가능한 물체와 스크롤 화면 구성
+
+소유자는 추후 실제 에셋을 제공할 예정이므로 구현이 어려운 헤드폰 모델을 임시 Three.js 직육면체로 대체하도록 명시적으로 수정 지시하였다. 따라서 [PlaceholderStage.tsx](../app/third-portfolio/sonic-studio/PlaceholderStage.tsx)는 단일 BoxGeometry, 노란 재질, 원근 카메라, 반구광과 방향광 및 교체 가능한 대상 그룹을 사용한다. 헤드폰 형상이나 모델 파일을 별도로 제작하거나 포함하지 않는다. 포인터 좌표는 히어로를 기준으로 정규화하고 안정적인 범위로 제한한다. 프레임 시간 상한을 갖는 지수 감쇠를 통해 입력을 위치와 회전에 적용하며, 동작 줄이기 설정, 화면 밖 가시성 및 문서 숨김 상태에서는 애니메이션 루프를 억제한다. 렌더링 부담을 줄이기 위해 기기 픽셀 비율에도 상한을 둔다. 마운트 해제 시 형상, 재질, 관찰기 및 이벤트 리스너를 해제한다. CSS 대체 표시는 정적인 금색 블록이며 WebGL 준비 전과 컨텍스트를 사용할 수 없는 상태에 표시한다.
+
+독립 경로 [sonic-studio](../app/third-portfolio/sonic-studio/page.tsx)는 React, 기존 Next.js 정적 내보내기 및 지역 CSS 모듈을 이용한다. 영어 디스플레이 제목은 레퍼런스의 짧고 굵은 시각적 리듬을 유지하고 작성자 이름과 한국어 본문은 다른 스튜디오의 정체성이나 검증되지 않은 고객 경험 대신 이 포트폴리오를 설명한다. 어두운 금색 스테이지 뒤로 반대 방향으로 이동하는 갤러리 두 줄, 음반·음표·라디오·포인터 장식이 배치된 중앙 About 블록, 순차적인 번호 다섯 개가 있는 모서리 둥근 흰 Services 영역, 테두리가 있는 어두운 프로젝트 카드 세 개가 이어진다. 각 프로젝트 카드는 세로로 쌓인 작은 이미지 두 개와 큰 이미지 하나로 구성한다. 데스크톱에서는 sticky 위치와 증가하는 쌓임 순서를 통해 관찰된 겹침을 근사하고, 좁은 화면에서는 일반 문서 흐름 및 수평 스크롤 갤러리를 사용한다. 연락 버튼은 가상의 연락처나 가격 대신 공개 GitHub 프로필로 이어진다. 외부 스톡 사진을 새로 다운로드하지 않고 저장소의 기존 에셋과 프로젝트 링크를 재사용한다. 모든 움직임은 영상 배경이나 녹화된 탐색의 시간표가 아니라 기본 스크롤과 포인터 입력으로 구동한다.
+
+### 2026년 12월 5일: 상태 의존 레이아웃 측정 보정과 검증 한계 기록
+
+교체형 스테이지와 모션 함수, 독립 페이지 구성 및 방어적 보정을 소스 커밋으로 분리하였다. 보정 단계에서는 이전 CSS 이동량이 다음 스크롤 표본에 다시 영향을 주지 않도록 등장 효과 측정을 레이아웃 오프셋으로 변경하였다. WebGL 컨텍스트 손실 플래그를 추가하여 복구 전에는 가시성 또는 미디어 쿼리 이벤트로 루프가 재시작하지 않게 하였으며, 모바일 갤러리는 수평 스크롤이 가능하도록 하였다. 이는 브라우저에서 실제 장애가 관찰되었다는 주장이 아니라 소스 검토에 따른 보정이다. 공용 전역 공지, 포트폴리오 글꼴 범위 및 기존 내비게이션은 보존하며 공용 경로는 다시 작성하지 않는다.
+
+실제 로컬 명령 `node --test /tmp/sonic-check/stage-motion.test.mjs`은 3건 통과, 0건 실패를 반환하였다. 로컬 시험 파일 두 개를 `git hash-object`로 확인하였다. stage-motion.mjs는 822b3f81e1d0c81af4bb7c4daf32a0de840719b4, stage-motion.test.mjs는 ccb8ec01096586d294512d5db14c291633e8bf41이며 모두 게시된 GitHub blob과 일치한다. 시험은 포인터 중앙 및 경계값, 크기 0 입력, 오버슈트 없는 감쇠, 긴 프레임 상한과 등장 경계를 다룬다. 전체 체크아웃을 얻지 못하였다. `git ls-remote`는 종료 코드 128 및 Could not resolve host: github.com을 반환하였다. 로컬 Node 버전은 v22.16.0이다. 따라서 Next.js 빌드, 전체 앱의 TypeScript 및 lint, 브라우저 시각 비교, 반응형 및 WebGL 런타임 검증은 실행하지 못하였다. 저장소 규칙에 따라 브라우저 자동화를 사용하지 않았다. 개발기 공지 등록은 저장소 등록 명령과 동일한 정규화 Git blob SHA-1 계산을 이용하며 npm 등록 명령 자체와 전체 개발기 컴파일러 실행은 남아 있다. 독립 서브에이전트, 완벽한 시각 일치, 병합 또는 운영 배포는 주장하지 않는다. 병렬 개발기 편집은 승인된 통합 전에 병합하고 합쳐진 개발기를 다시 등록해야 한다.
 
 <!-- journal:end -->
 
