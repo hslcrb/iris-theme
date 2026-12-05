@@ -8,7 +8,7 @@
         "dev": "next dev --hostname 0.0.0.0",
         "prebuild": "npm run test:integrated-history && node scripts/vendor-fullpage.mjs && npm run test:journal && npm run register:announcement && npm run prepare:21st && npm run test:portfolio && npm run test:hero && npm run test:presentation && npm run test:third-portfolio-integration && npm run test:docs && npm run prepare:docs -- --complete-history && npm run lint",
         "build": "next build",
-        "postbuild": "node scripts/normalize-static-segments.mjs && node scripts/verify-development-journal-export.mjs && node scripts/verify-announcement-export.mjs && node scripts/verify-repository-documents-export.mjs",
+        "postbuild": "node scripts/normalize-static-segments.mjs && node scripts/verify-development-journal-export.mjs && node scripts/verify-announcement-export.mjs && node scripts/verify-repository-documents-export.mjs && node scripts/verify-public-route-index.mjs --export",
         "start": "node scripts/preview.mjs",
         "typecheck": "tsc --noEmit",
         "lint": "eslint app components lib",
