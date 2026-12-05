@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision dd300040aa804cdaefc0599c0e9d1f4f339383cd -->
+<!-- announcement:revision aade6a214b11d2fec67f51e82c98b065e47723a8 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -5802,6 +5802,32 @@ The coordinator also inspected [issue 28](https://github.com/hslcrb/iris-theme/i
 ### 2026년 12월 5일: 완료된 통합과 남은 연구 근거 구분
 
 통합 담당자는 [이슈 28](https://github.com/hslcrb/iris-theme/issues/28)과 기존 근거 댓글도 확인했다. 앞선 담당자는 보존된 개발기와 원천 목록에 여덟 가지 참고 사례와 프로젝트 근거를 기록했지만 소이정 3D 소파 회전 및 재질 변경, POSCO Flow 언어 전환, Toss Business 이동의 실제 조작을 명시적으로 미검증 상태로 남겼다. 이전 원천 기록을 복사한다고 해당 관찰이 통과한 것으로 바뀌지는 않는다. 저장소는 소유자가 해당 규칙을 특별히 변경하지 않는 한 브라우저 조작을 금지하고 있으며 새 상호작용 브라우저 시험을 실행하지 않았다. 따라서 남은 연구 요구사항은 병합되는 코드와 별도로 추적한다. 원천 및 개발기 병합, 자체 빌드 결과와 활성 배포는 구별되는 근거가 필요하다. 배포 및 검증 영수증에는 예상이 아니라 실제 확인한 운영 결과를 기록한다.
+
+<!-- journal:end -->
+
+<a id="third-portfolio-integration-gate-recovery-20261205"></a>
+<!-- announcement:entry {"anchor":"third-portfolio-integration-gate-recovery-20261205","en":"Correct the obsolete opening navigation regression assertion.","ko":"오프닝 이동 경로의 오래된 회귀 시험 단언을 수정했습니다."} -->
+<!-- journal:en -->
+
+<!-- announcement:record {"en":"Recover the first integrated native build","ko":"첫 통합 자체 빌드 복구"} -->
+## Part L: Recovery of the integrated native build
+
+<!-- announcement:record {"en":"Verify the registered journal and correct the obsolete route assertion","ko":"등록된 개발기를 검증하고 오래된 경로 단언 수정"} -->
+### 5 December 2026: The first native integration gate failure
+
+The owner authorized the combined integration. [PR 54](https://github.com/hslcrb/iris-theme/pull/54) merged the reviewed tree as 20c09f03bf32f79dbd5cb1e63cb7db52297ae93b; the API confirmed that PRs 51, 52 and 53 were also merged and that the main tree exactly matched the candidate. Native Cloudflare build 26f340d3-63c1-40d6-8467-d76a8b347426 installed the locked dependencies, passed all four integrated-history tests and prepared 125 journal images. The actual compiler reported 469 headings in each language and zero Korean source-language fragments. All twenty journal tests passed, including record notice parity and rejection of missing notices. The official registration command reported 16 managed entries and 467 chapter/task records. The next portfolio suite passed 27 of 28 tests and stopped the build before deployment.
+
+The failed assertion in scripts/test-portfolio-editions.mjs still required the shader opening link to point directly to the seasonal world, although the earlier accepted full-page transition inserted the AI-native statement before that world. The coordinator inspected ShaderArrival and FullpagePrelude and confirmed the actual link and its existing target. The assertion now checks the AI-native statement link and the matching fragment identifier. It does not remove the black fallback, reduced-motion behavior, shader readiness checks or the existing page sequence. No application or animation source was changed by this correction. The failed build is retained as evidence; the new native build must establish the remaining test, lint, export and deployment outcomes.
+
+<!-- journal:ko -->
+
+## Part L: 통합 자체 빌드 복구
+
+### 2026년 12월 5일: 첫 자체 통합 검증 실패
+
+소유자는 합쳐진 작업의 통합을 승인했다. [PR 54](https://github.com/hslcrb/iris-theme/pull/54)가 검토한 트리를 20c09f03bf32f79dbd5cb1e63cb7db52297ae93b로 병합했으며 API로 PR 51, 52, 53도 병합됐고 main 트리가 후보와 정확히 일치함을 확인했다. Cloudflare 자체 빌드 26f340d3-63c1-40d6-8467-d76a8b347426은 잠긴 의존성을 설치하고 통합 역사 시험 네 개를 모두 통과했으며 개발기 이미지 125개를 준비했다. 실제 컴파일러는 양 언어 제목 469개와 한국어 원문 언어 조각 0개를 보고했다. 기록 공지의 일치와 누락 공지 거부를 포함한 개발기 시험 스무 개도 모두 통과했다. 정식 등록 명령은 관리 항목 16개와 장·작업 기록 467개를 보고했다. 다음 포트폴리오 시험 28개 중 27개를 통과한 뒤 빌드가 배포 전에 중단됐다.
+
+scripts/test-portfolio-editions.mjs의 실패 단언은 앞서 승인된 전체 화면 전환이 사계절 세계 앞에 AI 네이티브 선언문을 삽입했는데도 셰이더 오프닝 링크가 사계절 세계로 바로 연결되기를 요구했다. 통합 담당자는 ShaderArrival과 FullpagePrelude를 검사해 실제 링크와 이미 존재하는 대상을 확인했다. 이제 단언은 AI 네이티브 선언문 링크와 일치하는 프래그먼트 식별자를 검사한다. 검은 대체 화면, 동작 줄이기 동작, 셰이더 준비 상태 검사 및 기존 페이지 순서는 제거하지 않는다. 이번 수정은 애플리케이션이나 애니메이션 원천을 변경하지 않는다. 실패한 빌드도 근거로 보존하며 새 자체 빌드에서 남은 시험, 린트, 내보내기 및 배포 결과를 확인해야 한다.
 
 <!-- journal:end -->
 

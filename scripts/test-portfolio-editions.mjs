@@ -88,6 +88,7 @@ test("shader arrival starts on solid black with no placeholder gradient or visib
     assert.match(css, /\.canvas\s*\{[^}]*\bopacity:\s*0;/);
     assert.match(css, /\.arrival\[data-renderer="ready"\]\s+\.canvas\s*\{\s*opacity:\s*1;/);
     assert.match(component, /resize\(\);\s*section\.dataset\.renderer = "ready";/);
-    assert.match(component, /href="#seasons-world"/);
+    assert.match(component, /href="#ai-native-statement"/);
+    assert.match(read("app/third-portfolio/FullpagePrelude.tsx"), /id="ai-native-statement"/);
     assert.match(component, /section!?\.dataset\.renderer = "fallback";/);
 });
