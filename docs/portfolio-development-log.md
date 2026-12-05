@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 96b224504ae6a0723ed7f12e4982d0c98c4c95b5 -->
+<!-- announcement:revision f29fe8953595ba0169037d04c378a65eecdc468a -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6559,6 +6559,64 @@ The first full Windows build reached the existing integrated-history tests and f
 최종 증빙 이미지 두 장은 scripts/render-levitating-ecosystem.py에서 Cycles 16샘플, CPU 렌더링, 디노이징, 브라우저 카메라의 수직 시야각과 좌표 변환을 적용해 제작했다. Blender는 두 이미지 저장과 45.65초의 정상 종료를 보고했다. 이는 실제 제작 기하의 근거이며 웹사이트 캡처는 아니다. 단색 렌더 배경은 브라우저의 라이브 구름 셰이더나 HTML 오버레이를 검증하는 근거가 아니다. 보정 후 지표 렌더를 관찰했으며 비공개 자료보다 미세 디테일과 사실성이 낮으므로 픽셀 단위 완전 일치 주장을 하지 않는다. 원본 시각 자료 및 내부 파일명은 공개하지 않는다. 수정 원천과 바이너리, 증빙 및 렌더 스크립트는 4661f36에 기록했다.
 
 첫 Windows 전체 빌드는 기존 통합 이력 시험까지 도달했지만 Git의 기본 체크아웃이 LF를 CRLF로 바꾸어 시험 자료의 정확한 LF 문자열 치환이 수행되지 않아 단언 하나가 실패했다. 격리 체크아웃의 추적 LF 파일을 내용 변경 없이 LF로 정규화하자 통합 이력 시험 네 개가 모두 통과했다. 스테이징 차이 검사에서 Python이 생성한 매니페스트의 CRLF도 발견하여 생성기 및 실제 파일을 LF로 수정했고 이후 스테이징 차이 검사를 통과했다. 기존 통합 시험에 연결된 생태계 시험 파일에 바이너리 회귀 시험을 추가했다. 매니페스트, GLB 헤더와 길이, Blender 생성기, 모든 필수 이름을 가진 부모 그룹, 내장 텍스처, 노멀·색상 재질맵 및 자산 크기를 검사한다. node --test app/third-portfolio/levitating-ecosystem/motion.test.mjs는 진행도 210개 검사와 신규 Blender 바이너리 시험을 포함해 네 개 모두 통과하고 실패는 없었다. npm run lint는 오류 0개와 기존 diagonal-review-drift 경고 두 개로 종료했다. 앞선 체크포인트에서는 의존성이나 잠금파일이 아니라 패키지 시험 스크립트만 바꿨다. 전체 네이티브 운영 빌드, 브라우저 GPU 동작 및 활성 원천 버전 확인은 별도의 관문이며 이 로컬 근거만으로 확정하지 않는다. 원천 제작 및 렌더 작업은 서로 구분된 단계에서 수행했으며 독립 서브에이전트에 위임하지 않았다.
+
+<!-- journal:end -->
+
+<a id="header-complete-route-index-20261205"></a>
+
+<!-- announcement:entry {"anchor":"header-complete-route-index-20261205","en":"Open every deployed page directly from the header Index.","ko":"헤더 Index에서 배포된 모든 페이지를 직접 열 수 있도록 추가했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Add a complete public route directory to the header Index.","ko":"헤더 Index에 전체 공개 경로 목록을 추가했습니다."} -->
+### 5 December 2026: A complete link directory in the header Index
+
+After the deployment audit, the owner asked for every site link to appear directly when the existing header Index is opened, using actual HTML anchor elements rather than an external report or a separate navigation page. The task starts from main commit 65b83170802a26306a0374bb61f85c46a7a06269 on the isolated branch feat/header-complete-route-index-20261205. The existing chapter navigation, dialog trigger and close behavior are retained; the four previous standalone page links are replaced by a comprehensive, grouped directory beneath the chapter list.
+
+The canonical [public route inventory](public-route-inventory.md) supplies the directory at build time. The server Home page reads the Markdown file and passes the output of lib/public-route-index.ts to IrisExperience, which renders each entry as a native anchor with a root-relative href, a human-readable description, the visible route path and a decorative arrow. The parser retains the order of the inventory sections and their entries, removes historical count suffixes from section titles, rejects duplicate paths and mismatched or external origins, and refuses an empty directory or one without the root portal. Root-relative links work on both configured site hostnames without duplicate entries or hard-coded cross-origin redirects. The inventory has 38 authored page routes and two metadata destinations in seven nonempty groups. The directory includes archived pages and original preview routes without changing their existing indexing directives; document query permutations, external websites, raw assets and framework-generated errors are not additional authored routes.
+
+The dialog's stylesheet keeps its existing color system and scroll lock, gives the expanded modal its own vertical scrolling and a sticky close area, and lays out route groups in responsive columns with wrapping path text and native focus feedback. It introduces no new dependencies or animations. The original chapter fragment links remain separate from the new page-directory anchors.
+
+The new scripts/verify-public-route-index.mjs is wired to postbuild. It checks source row parity, duplicates, metadata paths and malformed input, then compares the anchors in the exported homepage with the inventory and checks each destination on disk. It also walks exported Next pages carrying the announcement marker, excluding generated error pages, to detect authored pages omitted from the inventory. On the local Node 22 environment the exact parser and verifier files were reconstructed and their Git blob hashes matched the repository objects. Running the verifier on a fixture containing all actual inventory headings and rows returned 40 unique links in seven groups. Running it against a synthetic static export returned 40 anchors with valid destinations; removing the shoreline-motion fixture caused the expected missing-destination assertion. This was a focused unit and fixture test, not a Next.js production build, browser interaction check or live deployment verification. The native production build and actual visual testing remain pending authorized integration. The registration seal follows the existing normalized Git blob hash rule.
+
+<!-- journal:ko -->
+### 2026년 12월 5일: 헤더 Index의 전체 페이지 링크 목록
+
+배포 경로 감사 이후 소유자는 기존 헤더 Index를 열었을 때 외부 보고서나 별도의 탐색 페이지를 거치지 않고 실제 HTML 앵커 요소를 통해 사이트의 모든 링크에 직접 접근하도록 요청했다. main 커밋 65b83170802a26306a0374bb61f85c46a7a06269에서 격리 브랜치 feat/header-complete-route-index-20261205를 시작했다. 기존 챕터 이동, 다이얼로그 실행 및 닫기 동작을 유지하고 기존 네 개의 개별 페이지 링크 대신 챕터 목록 아래에 전체 경로를 그룹별로 표시한다.
+
+정식 [공개 경로 인벤토리](public-route-inventory.md)를 빌드 시점의 단일 원천으로 사용한다. 서버 Home 페이지에서 Markdown 파일을 읽어 lib/public-route-index.ts의 결과를 IrisExperience에 전달하며, 각 항목은 루트 상대 href, 설명, 눈에 보이는 실제 경로 및 장식용 화살표가 있는 네이티브 앵커로 렌더링된다. 파서는 인벤토리의 섹션 및 항목 순서를 보존하고 제목의 역사적 개수 표기를 제거하며 중복 경로, 일치하지 않는 주소와 외부 오리진을 거부하고 빈 목록 또는 루트 포털 누락을 허용하지 않는다. 루트 상대 링크는 중복 항목이나 외부 호스트로의 강제 이동 없이 설정된 두 호스트에서 동작한다. 인벤토리에는 일곱 개의 비어 있지 않은 그룹에 작성된 페이지 경로 38개와 메타데이터 주소 두 개가 포함된다. 구 포트폴리오와 원형 미리보기는 기존 색인 지시를 변경하지 않고 포함하며 문서 열람 쿼리의 모든 조합, 외부 사이트, 원본 자산, 프레임워크 오류 페이지는 별도의 작성 페이지 경로로 계산하지 않는다.
+
+다이얼로그의 기존 색상 체계와 본문 스크롤 잠금을 보존하고 확장된 모달의 세로 스크롤, 고정 닫기 영역, 반응형 그룹 열, 긴 경로 줄바꿈 및 네이티브 포커스 피드백을 제공하도록 스타일을 보강했다. 새 의존성이나 애니메이션을 추가하지 않았으며 기존 챕터 프래그먼트 이동 링크는 새 페이지 목록과 구분한다.
+
+새 scripts/verify-public-route-index.mjs를 postbuild에 연결했다. 인벤토리 원본 행과 목록의 일치, 중복, 메타데이터 경로 및 잘못된 입력을 검사하고 내보낸 홈페이지의 앵커가 목록과 일치하는지와 각 목적지 파일의 존재를 확인한다. 공지 마커를 포함하는 내보낸 Next 페이지도 순회하여 생성된 오류 페이지를 제외한 작성 경로의 인벤토리 누락을 탐지한다. 로컬 Node 22 환경에 파서와 검증기 원문을 재구성하고 Git 블롭 해시가 저장소 객체와 동일함을 확인했다. 실제 인벤토리의 제목과 모든 행을 담은 시험 자료에서 일곱 그룹의 고유 링크 40개를 확인했다. 모의 정적 내보내기에서도 앵커와 목적지 40개를 확인했으며 shoreline-motion 시험 파일을 제거했을 때 예상한 목적지 누락 단언 오류가 발생했다. 이는 제한된 단위 및 시험 자료 검증이며 Next.js 전체 운영 빌드, 브라우저 상호작용 검증 또는 실제 운영 배포 확인이 아니다. 허가된 통합 이후의 네이티브 운영 빌드와 시각 검증은 별도로 필요하다. 공지 등록 봉인은 기존 정규화 Git 블롭 해시 규칙을 따른다.
+
+<!-- journal:end -->
+
+<a id="levitating-ecosystem-final-integration-20261205"></a>
+
+<!-- announcement:entry {"anchor":"levitating-ecosystem-final-integration-20261205","en":"Preserved the complete Blender source, production evidence and all 41 Index destinations.","ko":"Blender 제작 원본과 운영 검증 증빙을 보존하고 Index의 전체 경로 41개를 통합했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Complete ecosystem delivery and preserve the parallel route directory","ko":"생태계 제작 결과의 최종 인도와 병렬 경로 목록 보존"} -->
+### 5 December 2026: Complete ecosystem delivery and preserve the parallel route directory
+
+The owner explicitly requested that the entire Blender production, source publication, PR integration and development record be finished, including the outstanding merge. The implementation PR [#74](https://github.com/hslcrb/iris-theme/pull/74) was merged at [584417d](https://github.com/hslcrb/iris-theme/commit/584417d362b15ee9ea59fe4c11595273798a0a5d). Native main build 216a8023-f756-4bf4-8a54-6248face00c1 completed successfully at 22:37:04.559 KST, and deployment 02b8f66c-a1ac-4195-90a9-f2ab71e37e27 was separately observed with version ef3d6faf-96bd-4152-a134-dcf6cef79b84 at 100 percent of traffic. All 132 Node tests passed, lint produced no errors and the two existing warnings, strict TypeScript passed, and 43 static pages were generated. All three journal exports, 502 chapter notices in each reader, the global announcement on 42 Next pages, and the pinned document catalogue were verified. The actual public HTML and 19,723,600-byte GLB returned HTTP 200; the GLB's SHA-256 matched the checked-out source and static export. Those observations concern the already completed release, not a future deployment of this journal entry.
+
+In the final source audit the main Git tree was enumerated without truncation. The editable Blender original is 11,126,632 bytes at docs/artwork/levitating-ecosystem/scene.blend (Git blob 9d640b7fe392459e9c0a1be1514f371a8be8f730). The web binary is at public/third-portfolio/levitating-ecosystem/ecosystem.glb (blob d3a25b263c7a8535f1ee89b4982bea45b43c2e61), and its verified SHA-256 is b830d0769973b7d75bbcf9abb28fe47d95e1422663d3584dfc603458a08c176d. The model manifest, seven route source and motion-test files, three reproducible Blender Python scripts, and the two actual camera render PNGs are all present on main. The comparison from original implementation head 3c0674e to the implementation merge found no tree differences. The release and verification documentation were preserved by [PR #75](https://github.com/hslcrb/iris-theme/pull/75), merged at [7de8afe](https://github.com/hslcrb/iris-theme/commit/7de8afeda5017cabbe066a82aef35f0cff114345). See the [deployment receipt](deployment.md) and [verification record](verification.md) for the native build, Windows-only fixture and path-separator limitations, live HTTP and hash evidence.
+
+The remaining open [PR #73](https://github.com/hslcrb/iris-theme/pull/73) added the header Index route directory. Its original base 65b8317 predates the ecosystem route, while its original head 03bd07226cf73e869e77106a62fa2ba261a8b49c retains the complete parallel work. The integration compared the changed files against that common base. The five disjoint source files are adopted using their original Git blobs. Both package-script changes are retained: the ecosystem regression suite remains in the prebuild test group and the Index verifier is appended to postbuild. The complete original bilingual Index journal block was extracted and verified to be the only narrative addition to its base after normalization of the revision marker. It is retained unchanged alongside both ecosystem entries. The combined journal uses the existing normalized Git blob seal. The integration uses an isolated branch and a commit with both current main and the original Index head as parents rather than rewriting either task branch or discarding its history. The inventory now contains 41 unique destinations, comprising 39 authored routes and two metadata endpoints, including /third-portfolio/levitating-ecosystem/. The Index reads that inventory at build time, so no duplicated manually maintained destination list is necessary. The original 40-link fixture result remains historical. The combined native build must verify the new count and real exported destinations.
+
+The external Codex review service reported its usage limit for the two reviewed outstanding PRs, and CodeRabbit skipped its automatic review. No inline review threads were returned for either. These are service limitations, not a successful independent review. No verification gate has been disabled. The Blender rendering, source preservation and initial production delivery are established by the recorded artifacts and deployment receipts; browser/GPU visual acceptance and pixel-identical fidelity to the private reference are still not established. The reference media and its internal filename remain excluded from publication.
+
+<!-- journal:ko -->
+### 2026년 12월 5일: 생태계 제작 결과의 최종 인도와 병렬 경로 목록 보존
+
+소유자는 미완료 병합을 포함하여 Blender 제작 원본, 소스 공개, PR 통합 및 개발기 작성을 모두 마무리하도록 명시적으로 요청했다. 구현 [PR #74](https://github.com/hslcrb/iris-theme/pull/74)는 [584417d](https://github.com/hslcrb/iris-theme/commit/584417d362b15ee9ea59fe4c11595273798a0a5d)에서 병합했다. main 네이티브 빌드 216a8023-f756-4bf4-8a54-6248face00c1은 한국 시각 22:37:04.559에 성공적으로 종료했으며 배포 02b8f66c-a1ac-4195-90a9-f2ab71e37e27의 버전 ef3d6faf-96bd-4152-a134-dcf6cef79b84가 트래픽 100퍼센트를 담당하는 것도 별도로 관찰했다. Node 시험 132개 전부 통과, 린트 오류 0개 및 기존 경고 두 개, 엄격한 TypeScript 검사 통과와 정적 페이지 43개 생성 결과를 확인했다. 세 개발기 내보내기 전체, 열람기마다 기록 공지 502개, Next 페이지 42개의 단일 전역 공지 및 고정된 문서 목록도 검증했다. 실제 공개 HTML과 19,723,600바이트 GLB는 HTTP 200을 반환했고 GLB의 SHA-256은 체크아웃 원천 및 정적 내보내기와 일치했다. 이 관측은 이미 완료된 배포에 관한 것이지 이번 개발기 항목이 배포됐다는 뜻은 아니다.
+
+최종 원천 감사에서는 main Git 트리를 누락 없이 조회했다. 편집 가능한 Blender 원본은 docs/artwork/levitating-ecosystem/scene.blend의 11,126,632바이트 파일(Git 블롭 9d640b7fe392459e9c0a1be1514f371a8be8f730)이다. 웹 바이너리는 public/third-portfolio/levitating-ecosystem/ecosystem.glb(블롭 d3a25b263c7a8535f1ee89b4982bea45b43c2e61)이며 검증한 SHA-256은 b830d0769973b7d75bbcf9abb28fe47d95e1422663d3584dfc603458a08c176d이다. 모델 매니페스트, 라우트와 모션 시험 소스 일곱 개, 재현 가능한 Blender Python 스크립트 세 개 및 실제 카메라 렌더 PNG 두 장이 모두 main에 존재한다. 원래 구현 헤드 3c0674e에서 구현 병합 커밋까지의 트리 비교에서도 변경 파일이 없었다. 운영 및 검증 문서는 [PR #75](https://github.com/hslcrb/iris-theme/pull/75)를 통해 [7de8afe](https://github.com/hslcrb/iris-theme/commit/7de8afeda5017cabbe066a82aef35f0cff114345)에 보존했다. 실제 빌드, Windows 전용 시험 자료와 경로 구분자 한계, 운영 HTTP 및 해시 증빙은 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 담았다.
+
+남은 열린 [PR #73](https://github.com/hslcrb/iris-theme/pull/73)은 헤더 Index에 전체 경로 목록을 추가했다. 원래 기준 65b8317은 생태계 경로 추가 이전이며 원래 헤드 03bd07226cf73e869e77106a62fa2ba261a8b49c는 병렬 작업 전체를 보존한다. 통합에서는 공통 기준으로 양쪽 변경 파일을 비교했다. 서로 겹치지 않는 소스 다섯 개는 원래 Git 블롭을 그대로 채택한다. 패키지의 두 변경도 모두 유지한다. prebuild 시험 그룹에 생태계 회귀 시험을 남기고 postbuild에는 Index 검증기를 연결한다. 원래 Index 한영 개발기 블록을 추출하고 리비전 마커 정규화 이후 원래 기준에 추가된 유일한 서술임을 확인했다. 이 블록을 수정하지 않고 생태계 항목 두 개와 함께 보존한다. 통합 개발기는 기존 정규화 Git 블롭 봉인 규칙을 사용한다. 두 작업 브랜치를 재작성하거나 이력을 버리는 대신 현재 main과 원래 Index 헤드를 두 부모로 하는 커밋을 격리 브랜치에 생성하는 방식을 채택했다. 경로 인벤토리는 이제 작성 경로 39개와 메타데이터 주소 두 개를 포함한 고유 목적지 41개이며 /third-portfolio/levitating-ecosystem/도 포함한다. Index는 빌드 시 해당 인벤토리를 읽으므로 별도의 중복 수동 관리 목록이 필요 없다. 기존 링크 40개 시험 결과는 역사적 기록으로 남긴다. 통합 네이티브 빌드에서 신규 개수와 실제 내보낸 목적지를 검증해야 한다.
+
+열린 두 PR의 외부 Codex 리뷰 서비스는 사용량 제한을 보고했으며 CodeRabbit은 자동 리뷰를 생략했다. 양쪽에서 인라인 리뷰 스레드는 반환되지 않았다. 이는 서비스 한계이지 독립 리뷰 성공을 뜻하지 않는다. 검증 관문은 해제하지 않았다. Blender 렌더, 원천 보존과 최초 운영 인도는 기록한 자산 및 배포 근거로 확립했지만 브라우저와 GPU 시각적 승인 및 비공개 자료와 픽셀 단위 일치는 여전히 입증되지 않았다. 참고 원본 영상 및 내부 파일명은 공개에서 제외한다.
 
 <!-- journal:end -->
 
