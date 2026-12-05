@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 1053e763c0aa8c75ac76641bb2ced50b3b721846 -->
+<!-- announcement:revision 573430309b7ddeed4b66c33c773f6b562f61269c -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6071,6 +6071,35 @@ The earlier native release receipts for the historical-evidence recovery and the
 남아 있는 린트 경고는 components/ui/diagonal-review-drift.tsx의 원격 이미지 요소와 컴포넌트 내부 Google Fonts 링크에서 발생한다. 앞선 개발기는 원본 샘플 이미지, Instrument Serif 및 Figtree 서체, 샘플 리뷰 표기를 포함해 제공 구현을 있는 그대로 유지하라는 소유자 지시를 명시적으로 기록한다. 따라서 통합 담당자는 이미지나 폰트의 동작을 바꾸거나 경고를 억제하거나 기존 두 경고를 고쳤다고 주장하지 않았다. 샘플을 고객 추천사로 표현하지도 않는다. 이는 의도적인 원형 보존 판단이며 전체 린트 관문은 실제 오류에 대해서 계속 실패한다.
 
 과거 근거 복원 및 참고 사이트 조사 후속 작업의 네이티브 배포 영수증은 개발기와 PR 대화에 있었지만 별도 배포 및 검증 문서의 최신 부분에 통합되지 않았다. 통합 담당자는 관찰한 결과를 [배포 기록](deployment.md)과 [검증 기록](verification.md) 앞에 추가하고 예전 절과 날짜는 보존했다. 새 관문 변경을 미리 배포 완료로 표시하지 않는다. 해당 네이티브 빌드와 활성 버전 재조회는 별도로 확인해야 하며, 최종 영수증은 렌더링된 개발기에 자기 자신의 배포 식별자를 넣지 않고 PR에 첨부할 수 있다. 작업은 기존 저장소와 확립된 main 전용 네이티브 배포 트리거 범위에서만 수행한다.
+
+<!-- journal:end -->
+
+<a id="public-route-inventory-20261205"></a>
+<!-- announcement:entry {"anchor":"public-route-inventory-20261205","en":"Document every IRIS page address, including archived presentations and isolated previews","ko":"보관 발표와 독립 미리보기를 포함한 IRIS 전체 페이지 주소를 문서화했습니다."} -->
+<!-- journal:en -->
+
+<!-- announcement:record {"en":"Inventory every concrete IRIS route and distinguish search discovery","ko":"IRIS 전체 실제 경로를 조사하고 검색용 목록과 구분"} -->
+### 5 December 2026: Inventory every concrete IRIS route and distinguish search discovery
+
+The owner asked for every site link and a durable record of the inventory. The existing sitemap did not answer that request: its source enumerates sixteen addresses for search discovery, not every authored page. The earlier final integration entry expanded the required export-presence gate to sixteen paths, which is also a different contract. Neither list should be treated as a complete page directory. The interrupted first attempt was restarted in smaller read and write units without broadening the repository scope.
+
+The investigation pinned main to a6f4051e0414de3236240475ee71b7a4ab6b4ca1 and read the complete recursive Git tree, which reported no truncation. The route inspection used app/sitemap.ts, next.config.ts, both portfolio locale modules, both localized work page modules, both isolated original page modules, components/twentyfirst/isolation.ts, the localized development page, and the root pres-2 re-export. The explicit locale and project guards establish the English and Korean editions and the sejong and hetras work IDs. The shared isolation module supplies three exact preview IDs for each portfolio edition. The Next configuration establishes static export with trailing slashes.
+
+The resulting [public route inventory](public-route-inventory.md) distinguishes four portal and original presentation pages, fourteen current Third Portfolio pages, twelve archived Third Portfolio pages, four development pages, and two metadata endpoints. Its thirty-six absolute URL links were counted after reading the committed document back from GitHub, and all thirty-six paths were unique. The root pres-2 address is a compatibility re-export rather than a separate presentation implementation. The isolated original previews explicitly opt out of indexing; documenting them is not an instruction to make them discoverable through the search sitemap. Page fragments, external destinations, public media and font files, framework error documents and hashed build resources are excluded from this authored page directory.
+
+The inventory was committed independently as 900b77f8a0d579938e1d356e4d10c9b49ab017a5 on docs/route-inventory-20261205-1453. No UI, route implementation, dependency, sitemap policy or production deployment configuration was changed. The documentation can be maintained alongside future additions and removals of concrete static paths. The registration script uses a Git blob SHA-1 of the complete Markdown with its revision placeholder normalized to PENDING. The local runtime could not resolve github.com for a checkout and the authorized remote terminal reported no online device, so the npm registration command, full Next build, browser test and fresh production HTTP checks were not executed. The revision is sealed using the same Git blob hash rule through the Git data API; this does not replace running the repository's registration validator and compiler before integration. The previously recorded build results remain historical. This is an isolated documentation task, not permission to merge or deploy.
+
+<!-- journal:ko -->
+
+### 2026년 12월 5일: IRIS 전체 실제 경로를 조사하고 검색용 목록과 구분
+
+소유자는 사이트 전체 링크와 그 목록의 지속적인 문서화를 요청했다. 기존 사이트맵의 원천은 검색용 주소 열여섯 개를 나열하므로 모든 자체 작성 페이지를 알려 달라는 요청에 충분하지 않았다. 앞선 최종 통합 항목에서 필수 내보내기 존재 관문을 열여섯 경로로 늘린 것도 별개의 계약이다. 어느 목록도 전체 페이지 디렉터리로 간주할 수 없다. 중단된 첫 시도는 저장소 작업 범위를 확장하지 않고 작은 조회 및 쓰기 단위로 다시 시작했다.
+
+main을 a6f4051e0414de3236240475ee71b7a4ab6b4ca1로 고정하고 잘리지 않았다고 응답한 전체 재귀 Git 트리를 읽었다. app/sitemap.ts, next.config.ts, 두 포트폴리오 언어 모듈, 두 언어별 작업 페이지 모듈, 두 독립 원형 페이지 모듈, components/twentyfirst/isolation.ts, 언어별 개발기 페이지 및 루트 pres-2 재내보내기를 조사했다. 명시적 언어와 프로젝트 검사는 영문·국문 및 sejong과 hetras 작업 식별자를 확정한다. 공통 격리 모듈은 각 포트폴리오 판본에 정확한 미리보기 식별자 세 개를 제공한다. Next 설정은 말미 슬래시를 사용하는 정적 내보내기를 확정한다.
+
+결과인 [전체 공개 경로 목록](public-route-inventory.md)은 포털 및 기존 발표 네 개, 현행 제3 포트폴리오 열네 개, 보관 제3 포트폴리오 열두 개, 개발기 네 개와 메타데이터 주소 두 개를 구분한다. GitHub에 커밋된 문서를 다시 읽어 절대 URL 링크 서른여섯 개를 계수했으며 모든 경로가 서로 달랐다. 루트 pres-2는 독립 발표 구현이 아니라 호환 재내보내기다. 독립 원형 미리보기는 명시적으로 색인 대상에서 제외되므로 이를 문서화하는 것이 검색 사이트맵에 노출하라는 지시는 아니다. 페이지 내부 조각, 외부 목적지, 공개 미디어 및 폰트 파일, 프레임워크 오류 문서, 해시가 포함된 빌드 자원은 자체 작성 페이지 디렉터리에서 제외한다.
+
+경로 목록은 docs/route-inventory-20261205-1453의 900b77f8a0d579938e1d356e4d10c9b49ab017a5로 독립 커밋했다. UI, 경로 구현, 의존성, 사이트맵 정책, 운영 배포 설정은 변경하지 않았다. 앞으로 실제 정적 경로가 추가되거나 제거되면 문서를 함께 유지보수할 수 있다. 공지 등록 스크립트는 전체 Markdown의 리비전 값을 PENDING으로 정규화한 Git 블롭 SHA-1을 사용한다. 로컬 실행 환경에서는 체크아웃을 위한 github.com 이름 확인에 실패했고 승인된 원격 터미널도 온라인 장치가 없다고 응답했으므로 npm 등록 명령, 전체 Next 빌드, 브라우저 시험 및 새로운 운영 HTTP 검증은 실행하지 못했다. 같은 Git 블롭 해시 규칙으로 Git 데이터 API를 통해 리비전을 봉인하되 이는 통합 전 저장소 등록 검증기 및 컴파일러 실행을 대체하지 않는다. 앞서 기록한 빌드 결과는 과거 결과로 남는다. 이번 작업은 격리된 문서 작업이며 병합·배포 허가가 아니다.
 
 <!-- journal:end -->
 
