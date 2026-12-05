@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 9efbaf713eec3379f86edbbdfbcefb9847c9e36e -->
+<!-- announcement:revision 9dae9315501f5a2a5978c60011c1f2ad5286ee29 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6398,6 +6398,35 @@ In a separate verification pass, six original committed test bodies were execute
 첫 원천 체크포인트 [610a080](https://github.com/hslcrb/iris-theme/commit/610a0806514c520ed9b0ff3a378205e3b3f40182)은 바뀌지 않은 main 기준과 네 원본 PR 헤드라는 순서 있는 다섯 부모를 기록했다. 두 번째 체크포인트 [65e6410](https://github.com/hslcrb/iris-theme/commit/65e6410fab1e95fdcb4585ed4faa8d1f0eedf926)은 계획한 세 조정을 구현했다. 전체 트리 재조회 결과 기준 추적 비트리 객체 3,200개, 통합 원천 3,219개이며 변경 경로 30개, 삭제 경로 0개, 무관한 변경 0개이다. 개발기를 제외한 원천 경로 28개 중 26개는 원래 블롭과 모드가 정확히 일치한다. package.json은 문서 이력 시험을 제거하지 않고 원래 시험 명령을 확장하며 ShorelineExperience.tsx는 포트폴리오 내부 링크 두 개와 해당 import만 바꾼다. 30번째 경로는 과거 수치를 보존하고 작성된 페이지 38개 및 메타데이터 주소 2개를 기록하는 날짜별 경로 목록 확장이다. 첫 부모 병합 및 네 원본 헤드 모두 도달 가능하게 유지한다.
 
 분리한 검증 과정에서 통합 원천을 대상으로 커밋된 원래 시험 본문 여섯 개를 JavaScript 단언 환경에서 실행했다. 꽃밭 세 시험 및 Shoreline 세 시험이 모두 통과했다. 꽃밭 모션과 기하 모듈은 숫자 타입 표기, import/export 구문, const 단언만 제거해 읽었고, 동등한 일치 및 정규식 단언과 실제 커밋 원문으로 GPU 사용 및 동영상 미사용 계약을 검사했다. 꽃밭 자세 1,001개, 점 62,000개, 양방향 감쇠, Shoreline 표본 2,091개, 장면 전환 및 역방향 수렴을 확인했다. 잠금된 Node 시험 명령, Next 빌드, 린트나 실제 GPU는 실행하지 않았다. 앞선 문서 이력 시험 결과는 과거 기록이며 여기서 새로운 네이티브 Git 문서 시험 실행을 주장하지 않는다. 공지 파서의 실제 구조 검사 함수가 관리 항목 30개, 기록 공지 497개와 올바른 최신 앵커를 받아들였다. 로컬 체크아웃 및 npm 실행이 불가하여 정규화한 Markdown Git 블롭 SHA로 등록했으며 네이티브 빌드는 자체 등록과 모든 검증 관문을 다시 실행해야 한다. 원천 검증과 운영 배포 영수증은 구분한다.
+
+<!-- journal:end -->
+
+<a id="parallel-scroll-native-lint-recovery-20261205"></a>
+
+<!-- announcement:entry {"anchor":"parallel-scroll-native-lint-recovery-20261205","en":"Correct the wildflower test's lint error while retaining every native test gate.","ko":"모든 네이티브 시험 관문을 유지하고 야생화 시험의 린트 오류를 교정했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Recover the first native build after all 128 tests passed","ko":"시험 128개 통과 후 첫 네이티브 빌드 복구"} -->
+### 5 December 2026: Recover the first native build after all 128 tests passed
+
+The integration [PR #68](https://github.com/hslcrb/iris-theme/pull/68) was merged with the expected head, producing main [6fba1c7](https://github.com/hslcrb/iris-theme/commit/6fba1c7882a3f5d6cfac7180f0c08c58692bf7c0). The resulting tree c07992b5e2abc21f8a13061aab7112405ca39bda matched the inspected integration branch. GitHub marked all four originating PRs (#63, #65, #66, #67) merged and returned zero open PRs. No force push or external branch modification was performed. The existing Cloudflare native trigger 6954d2e4-f3a7-42af-bdb0-f0d84e5625bc accepted the main push and launched build aa86beb7-f502-40df-bc6a-3f4f4fefa52b, using npm ci and npm run build followed by the configured native deployment.
+
+The first build stopped with outcome fail at 2026-12-05T08:38:50.010Z. Its actual log established 128 passing Node tests in seven suites (4 integrated history, 20 journal, 39 portfolio, 26 hero, 17 presentation, 18 Third Portfolio integration and 4 documents), zero failures. These include the native execution of the six new motion tests and the actual Git history fixtures that the preceding integration entry could only verify with a local JavaScript harness or historical evidence. The journal compiler produced 499 headings in each language, zero untranslated Korean fragments, and the native registration command accepted 30 managed entries and 497 record notices. The document generator reported a complete Git checkout, 565 revisions, 98 documents and 71 unique text assets pinned to 6fba1c7. These are measured results for the first source, not the next release.
+
+The observed failure was in eslint: the test loader in app/third-portfolio/wildflower-field/field-motion.test.mjs assigned a local object to a variable named module, which the Next rule no-assign-module-variable prohibits (line 13). The two warnings in components/ui/diagonal-review-drift.tsx were already present and unrelated. Because all tests passed before lint, removing the test from the build or disabling the rule would hide the actual integration defect. Instead, an isolated repair branch was created from 6fba1c7, and [9a98e71](https://github.com/hslcrb/iris-theme/commit/9a98e7142e7b4249d19b65c24df7426e6447dafd) renamed only the local holder and its references to compiledModule. The CommonJS parameter name supplied to the dynamic function remains module, preserving its interface and the transpile/require behavior. The change does not alter the shader, geometry, interaction, dependency graph or test assertions.
+
+The first failed build never reached Next compilation or deployment; independent active-deployment readback before the failure showed the previous Coastal Gallery version 92db600e-96e8-46c1-842b-6a066cfce408 receiving 100 percent of traffic. The corrected source must pass a new complete native build and active version readback before any production success is recorded. The source-only repair was inspected separately; local GitHub DNS remains unavailable, so the native rerun, rather than an invented local lint result, determines the outcome.
+
+<!-- journal:ko -->
+### 2026년 12월 5일: 시험 128개 통과 후 첫 네이티브 빌드 복구
+
+통합 [PR #68](https://github.com/hslcrb/iris-theme/pull/68)을 예상 헤드로 병합하여 main [6fba1c7](https://github.com/hslcrb/iris-theme/commit/6fba1c7882a3f5d6cfac7180f0c08c58692bf7c0)을 생성했다. 결과 트리 c07992b5e2abc21f8a13061aab7112405ca39bda는 검토한 통합 브랜치와 일치했다. GitHub는 원본 PR 네 건(#63, #65, #66, #67)을 모두 병합 상태로 표시했고 열린 PR은 0건이었다. 강제 푸시나 다른 작업자의 브랜치 수정은 하지 않았다. 기존 Cloudflare 네이티브 트리거 6954d2e4-f3a7-42af-bdb0-f0d84e5625bc가 main 푸시를 받아 빌드 aa86beb7-f502-40df-bc6a-3f4f4fefa52b를 시작했으며 npm ci 및 npm run build 뒤에 설정된 네이티브 배포 명령을 사용한다.
+
+첫 빌드는 2026-12-05T08:38:50.010Z에 실패 상태로 종료했다. 실제 로그에서 일곱 시험 묶음의 Node 시험 128개(통합 이력 4, 개발기 20, 포트폴리오 39, 히어로 26, 발표 17, 제3 포트폴리오 통합 18, 문서 4)가 모두 통과하고 실패는 0개임을 확인했다. 여기에는 앞 통합 항목에서 JavaScript 환경 또는 과거 근거로만 확인한 신규 모션 여섯 시험의 네이티브 실행과 실제 Git 이력 시험 자료가 포함된다. 개발기 컴파일러는 언어별 헤딩 499개, 미번역 한국어 조각 0개를 생성했고 네이티브 등록 명령은 관리 항목 30개와 기록 공지 497개를 받아들였다. 문서 생성기는 6fba1c7에 고정된 완전한 Git 체크아웃, 리비전 565개, 문서 98개 및 고유 텍스트 자산 71개를 보고했다. 이는 첫 원천에 대한 실제 결과이지 다음 배포의 결과가 아니다.
+
+실제로 관찰한 실패는 eslint에서 발생했다. app/third-portfolio/wildflower-field/field-motion.test.mjs의 시험 모듈 로더가 module이라는 지역변수에 객체를 할당했고 Next의 no-assign-module-variable 규칙이 이를 금지했다(13행). components/ui/diagonal-review-drift.tsx의 기존 경고 두 개는 이번 오류와 무관하다. 린트 전 시험이 모두 통과했으므로 빌드에서 시험을 빼거나 규칙을 해제하면 실제 통합 결함을 숨기게 된다. 대신 6fba1c7에서 격리된 교정 브랜치를 만들고 [9a98e71](https://github.com/hslcrb/iris-theme/commit/9a98e7142e7b4249d19b65c24df7426e6447dafd)에서 해당 지역 객체와 참조만 compiledModule로 바꿨다. 동적 함수에 전달하는 CommonJS 인자명 module은 유지하여 인터페이스 및 트랜스파일·require 동작을 보존한다. 셰이더, 기하, 인터랙션, 의존성 그래프 및 시험 단언은 변경하지 않는다.
+
+첫 실패 빌드는 Next 컴파일 또는 배포에 도달하지 않았다. 실패 전 독립 활성 배포 조회에서 이전 해안 갤러리 버전 92db600e-96e8-46c1-842b-6a066cfce408이 트래픽 100%를 받고 있었다. 수정 원천에 대한 전체 네이티브 빌드와 활성 버전 조회가 성공하기 전에는 운영 성공을 기록하지 않는다. 교정 원천은 별도로 검토했으며 로컬 GitHub DNS는 여전히 사용할 수 없으므로 실행하지 않은 로컬 린트 성공이 아니라 네이티브 재실행으로 결과를 판단한다.
 
 <!-- journal:end -->
 
