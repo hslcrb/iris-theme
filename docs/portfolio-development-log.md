@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 1794000bc7a76624c4ea8bbb2ebae55d839e9453 -->
+<!-- announcement:revision 2afb005afb931601b3cc43b762a88ac7665e46c5 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -5854,6 +5854,45 @@ The two React ref errors came from ScanlineBloom assigning settings and callback
 독립 개발된 포트폴리오 기능 세 건의 main 병합은 전체 커밋 계보와 원본 소스 블롭을 보존했다. 최초 Cloudflare 네이티브 빌드 26f340d3-63c1-40d6-8467-d76a8b347426은 통합 역사 및 개발기 시험을 통과했으나 오래된 포트폴리오 단언에서 중단됐다. PR 55에서 기존 풀페이지 프렐류드의 실제 이동 대상에 맞게 단언을 교정했다. 이후 두 번째 네이티브 빌드 f18f18b4-873f-4761-8523-7eb1d05054a0에서는 통합 역사 4개, 개발기 20개, 포트폴리오 28개, 히어로 26개, 발표 17개, 통합 12개로 구성된 여섯 시험 모음의 실제 Node 테스트 107개가 모두 통과했다. 개발기 이미지 125개를 컴파일했고 한국어 미번역 조각 없이 관리 공지 17개와 장·작업 공지 469개를 등록했다. 그러나 새로 적용한 린트 관문에서 오류 10개와 경고 4개가 발견되어 배포는 중단됐다.
 
 ScanlineBloom의 React ref 오류 두 건은 렌더링 중 설정 및 콜백 ref에 값을 대입하는 코드에서 발생했다. React가 props를 커밋한 뒤 화면을 그리기 전 레이아웃 이펙트에서 두 ref를 동기화하도록 바꾸되, WebGL 초기화 의존성에는 추가하지 않았다. 기존 렌더러 수명과 유휴 상태의 다시 그리기 동작을 유지한다. 불필요해진 린트 억제 지시도 제거했다. 해안 갤러리는 미사용 상수를 제거하고 포트폴리오 복귀 링크에 Next Link를 적용했다. 메인 경험의 내부 포트폴리오 링크 세 건에도 Next Link를 적용하되 프리페치는 비활성화하고 목적지와 문구는 그대로 유지했다. 같은 페이지 안의 앵커는 변경하지 않았다. 이는 에이전트의 작업을 대체하는 것이 아니라 병합된 소스에 대한 의도적인 후속 교정이다. 기존 대각선 리뷰 컴포넌트 경고는 숨기지 않는다. 다음 네이티브 빌드에서 린트, 타입 검사, 정적 내보내기 및 배포 결과를 실제 확인해야 하며, 앞선 107개 시험 통과만으로 운영 배포를 주장하지 않는다.
+
+<!-- journal:end -->
+
+<a id="integration-evidence-recovery-and-native-release-20261205"></a>
+<!-- announcement:entry {"anchor":"integration-evidence-recovery-and-native-release-20261205","en":"Restore historical evidence and record the verified native integration release","ko":"과거 검증 근거 복원 및 통합 네이티브 배포 기록"} -->
+<!-- journal:en -->
+
+<!-- announcement:record {"en":"Historical evidence recovery and native integration release","ko":"과거 검증 근거 복원과 통합 네이티브 배포"} -->
+## Part LII: Historical evidence recovery and native integration release
+
+<!-- announcement:record {"en":"Recover the closed PR evidence without reverting current work","ko":"현재 작업을 되돌리지 않고 종료 PR 근거 복원"} -->
+### 5 December 2026: Recover the closed PR evidence without reverting current work
+
+The owner required complete integration without losing any agent's work, so the already closed PRs were included in the audit rather than treated as automatically irrelevant. GitHub reported that PR 22 had been closed unmerged and superseded by merged PR 23. All ten paths in PR 22 appeared in the successor's change list, and the two original Korean journal screenshot blobs and the journal preparation script were identical to the corresponding current main blobs. Reapplying that old patch would overwrite later journal work and is not necessary to recover its evidence.
+
+PR 1 was different. Comparing its final head fc533f864f4b475f596b4ee1125405fed05c44e5 against main f18d0a57aa74277813ff661c66cc8c57f56573a8 established a common ancestor of 294e27b4a76285245831c358bfd221902b638d3b, one unique old commit and 232 newer main commits. The unique commit changed exactly seven files: three QA and release reports, a structured release-evidence JSON file, and three release screenshots. The four evidence assets were absent from main; current QA, deployment and verification documents had advanced. Instead of restoring outdated reports over current records, the integration tree preserves the exact historical JSON and screenshots at their original paths and the three old report blobs under separate historical names. The original commit is included in the evidence recovery commit's parent ancestry. The [recovery manifest](evidence/third-portfolio-release-2026-12-01/README.md) identifies each original SHA and explains the historical scope. No new browser measurement is attributed to these archived screenshots.
+
+<!-- announcement:record {"en":"Native release verification and issue disposition","ko":"네이티브 배포 검증 및 이슈 처리"} -->
+### 5 December 2026: Native release verification and issue disposition
+
+The third native build, 104812ee-040f-42c0-88d1-300cbd479273, succeeded from main f18d0a57aa74277813ff661c66cc8c57f56573a8 after the prior assertion and lint failures were corrected. The six Node suites passed all 107 tests again. Lint reported zero errors and two existing warnings, TypeScript finished successfully and 38 static pages were generated. Postbuild verified the complete journal, task links and local images in all three reader exports, 471 chapter/task notices on each reader, and one latest global announcement on 37 exported Next pages. The native deployment created version 4bdd9fc4-7816-4fa8-8905-3cf7514ccb91 and deployment 4b7ab169-522c-4f9c-bb54-f620a83d95ec; Cloudflare readback confirmed 100 percent traffic and the enabled production custom domain. The successful build stopped at 2026-12-05T04:07:21.974Z. The [deployment receipt](deployment.md) and [verification receipt](verification.md) retain the exact result and evidence scope. The present archival and journal addition must itself pass a new native build.
+
+Issue 41 was closed as completed after the production readback. Issue 28's earlier eight-reference research and eight selected case records remain preserved, but the previously documented gaps in external interaction observation remain unresolved: Soijeong sofa rotation and material switching, POSCO Flow language switching, and Toss Business navigation. A fresh browser operation is prohibited by the current repository instructions without an explicit change by the owner. The issue was therefore updated with the evidence links and left open; a successful application build cannot prove those external actions. The local checkout also remained unavailable because GitHub DNS resolution failed and the remote machines were offline. The coordinator performed separate implementation, source reconciliation, journal and release-verification passes; no independent executable subagent or fresh browser capture was available in this session.
+
+<!-- journal:ko -->
+
+## Part LII: 과거 검증 근거 복원과 통합 네이티브 배포
+
+### 2026년 12월 5일: 현재 작업을 되돌리지 않고 종료 PR 근거 복원
+
+소유자는 어느 에이전트의 작업도 유실하지 않는 완전한 통합을 요구했으므로, 이미 종료된 PR도 자동으로 무관하다고 판단하지 않고 감사 범위에 포함했다. GitHub에 따르면 PR 22는 미병합 종료된 뒤 병합된 PR 23으로 대체됐다. PR 22의 열 개 변경 경로가 모두 후속 PR의 변경 목록에 포함되었으며, 한국어 개발기의 원본 화면 캡처 두 개와 개발기 준비 스크립트는 현재 main의 해당 블롭과 동일했다. 오래된 패치를 다시 적용하면 이후 개발기 작업을 덮어쓰게 되므로 그 근거를 회수하기 위해 재적용할 필요는 없다.
+
+PR 1은 달랐다. 최종 head fc533f864f4b475f596b4ee1125405fed05c44e5와 main f18d0a57aa74277813ff661c66cc8c57f56573a8를 비교한 결과 공통 조상은 294e27b4a76285245831c358bfd221902b638d3b이고, 과거 고유 커밋 한 건과 main의 후속 커밋 232건이 확인됐다. 고유 커밋은 QA 및 배포 보고서 세 개, 구조화된 배포 근거 JSON 파일 한 개, 배포 화면 캡처 세 개 등 정확히 일곱 파일을 변경했다. 근거 자산 네 개는 main에 없었고 현재 QA·배포·검증 문서는 이후 작업으로 진전된 상태였다. 오래된 보고서로 현재 기록을 덮어쓰는 대신 통합 트리에는 과거 JSON 및 캡처 원본을 기존 경로에, 과거 보고서 블롭 세 개를 구분된 역사 보존용 이름으로 유지한다. 원래 커밋은 근거 복원 커밋의 부모 계보에 포함한다. [복원 근거 목록](evidence/third-portfolio-release-2026-12-01/README.md)은 각 원본 SHA와 역사적 범위를 명시한다. 보존한 캡처를 이번에 새로 측정한 브라우저 결과로 간주하지 않는다.
+
+### 2026년 12월 5일: 네이티브 배포 검증 및 이슈 처리
+
+세 번째 네이티브 빌드 104812ee-040f-42c0-88d1-300cbd479273은 앞선 단언 및 린트 실패를 교정한 뒤 main f18d0a57aa74277813ff661c66cc8c57f56573a8에서 성공했다. 여섯 Node 시험 모음의 107개 테스트가 다시 모두 통과했다. 린트 오류는 0개였고 기존 경고 두 개가 남았으며, TypeScript 검사가 성공하고 정적 페이지 38개를 생성했다. 후속 빌드 검사에서 개발기 전체 본문과 작업 링크 및 로컬 이미지를 세 열람용 내보내기에서 검증했고, 각 열람용 페이지의 장·작업 공지 471개 및 Next 내보내기 페이지 37개의 최신 전역 공지 한 개를 확인했다. 네이티브 배포에서 버전 4bdd9fc4-7816-4fa8-8905-3cf7514ccb91 및 배포 4b7ab169-522c-4f9c-bb54-f620a83d95ec가 생성됐으며 Cloudflare 재조회에서 트래픽 100퍼센트와 운영 커스텀 도메인 활성 상태를 확인했다. 성공 빌드는 2026-12-05T04:07:21.974Z에 종료됐다. [배포 영수증](deployment.md)과 [검증 영수증](verification.md)은 정확한 결과와 근거 범위를 유지한다. 이번 역사 자료 복원 및 개발기 추가도 자체적으로 새 네이티브 빌드를 통과해야 한다.
+
+운영 재조회 후 이슈 41을 완료 처리했다. 이슈 28의 기존 참고 사이트 여덟 곳에 대한 연구 및 선정 사례 여덟 건의 기록은 보존하되, 외부 상호작용 관찰에서 앞서 명시한 미확인 항목인 소이정 소파 회전 및 재질 변경, 포스코플로우 언어 전환, 토스 Business 이동은 여전히 해결되지 않았다. 현재 저장소 규칙은 소유자가 명시적으로 지시를 바꾸지 않는 한 새로운 브라우저 조작을 금지한다. 따라서 이슈에 근거 링크를 추가하고 열어 두었으며 애플리케이션 빌드 성공을 외부 조작의 증명으로 대체하지 않는다. GitHub DNS 해석 실패와 원격 장치 오프라인 상태로 로컬 체크아웃도 이용할 수 없었다. 통합 담당자는 구현·소스 조정·개발기·배포 검증을 분리해 진행했으며, 이번 세션에서 독립 실행 서브에이전트나 새로운 브라우저 캡처는 확보하지 못했다.
 
 <!-- journal:end -->
 

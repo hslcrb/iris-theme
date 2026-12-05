@@ -1,5 +1,24 @@
 # Deployment
 
+## Integrated Third Portfolio production release - 5 December 2026
+
+The owner explicitly authorized integration. PRs 51–54 combined the independently authored coastal gallery, Sonic Studio and performance work and the retrospective announcement implementation. PRs 55 and 56 corrected a stale navigation assertion and real lint errors exposed by the native build. The existing main-only Cloudflare trigger was retained.
+
+| Release evidence | Observed value |
+| --- | --- |
+| Published main commit | [f18d0a5](https://github.com/hslcrb/iris-theme/commit/f18d0a57aa74277813ff661c66cc8c57f56573a8) |
+| Git tree | `746c52d34cb24fcc8297169592586d74c5c1c953` |
+| Failed preliminary native builds | `26f340d3-63c1-40d6-8467-d76a8b347426` (stale assertion); `f18f18b4-873f-4761-8523-7eb1d05054a0` (lint) |
+| Successful native build | `104812ee-040f-42c0-88d1-300cbd479273` |
+| Build completed | 2026-12-05T04:07:21.974Z |
+| Worker | `iris-theme` |
+| Active version at readback | `4bdd9fc4-7816-4fa8-8905-3cf7514ccb91` |
+| Deployment | `4b7ab169-522c-4f9c-bb54-f620a83d95ec` |
+| Traffic | 100% |
+| Enabled production domain | https://iristheme.rhee.life/ |
+
+Native build, deployment, and domain APIs independently identify the production release. The build log names the same version as the active deployment. No manual deployment or Actions workflow was introduced. See [verification](verification.md) and [historical evidence recovery](evidence/third-portfolio-release-2026-12-01/README.md). The later archival/journal change is a new build input; the release above describes the successfully deployed application and journal at the specified commit, not an unobserved future build.
+
 ## Part XLII–XLIII reveal diagrams and journal production release - 4 December 2026
 
 The owner resumed the interrupted documentation task, asked for the millisecond timeline and other explanatory SVG diagrams, and authorized merging every PR. The continued isolated branch `docs/ai-native-staggered-blur-reveal-20261204` received commit [684781a](https://github.com/hslcrb/iris-theme/commit/684781a656b58df1419f1fd131a88f6c00c36731). Its English and Korean journal blocks preserve the existing narrative, embed three original SVGs, and record the follow-up in Part XLIII. GitHub's raw PR state was clean and mergeable after the initial transient calculation. [PR #47](https://github.com/hslcrb/iris-theme/pull/47) was merged using the reviewed head as the expected SHA. The subsequent main and PR queries confirmed the exact merge commit and no remaining open PRs at that checkpoint.
