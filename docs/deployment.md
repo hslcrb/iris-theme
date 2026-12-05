@@ -1,5 +1,24 @@
 # Deployment
 
+## Coastal Gallery native scroll-driven WebGL release · 5 December 2026
+
+PR [64](https://github.com/hslcrb/iris-theme/pull/64) was reviewed and merged with an expected head. Cloudflare's existing main-only trigger ran from the push event, not a manual deployment or GitHub Actions. The native build log and active deployment were read back independently of the GitHub merge. The full bilingual account is [in the journal](portfolio-development-log.md#coastal-gallery-native-scroll-webgl-20261205).
+
+| Field | Observed value |
+| --- | --- |
+| Published source | `5481537607b9bc07a8c9f41f120bba3bf77daa84` |
+| Source tree | `1ebb98b13c57c49ec3f2a14bbe7debafad630f12` |
+| Native build | `402b1219-ffd8-40f4-a161-1597e5a1bd73` |
+| Outcome | success, build and deploy commands completed |
+| Completion | 2026-12-05 16:26:16.908 KST |
+| Deployment | `3b147595-6703-49c7-84a7-49b92dbfb52b` |
+| Worker version | `92db600e-96e8-46c1-842b-6a066cfce408` |
+| Active traffic at readback | 100% |
+| Public route | https://iristheme.rhee.life/third-portfolio/coastal-gallery/ |
+
+The existing custom domain and worker were retained. The native pipeline ran npm ci, npm run build, and the configured deploy command, uploading 153 changed files with 749 already uploaded. The public HTTP retrieval tool could not access the route independently; browser rendering and GPU acceptance remain unverified despite the successful active deployment. This receipt is evidence for the named source, not a claim that the receipt branch itself has deployed.
+
+
 ## Final reference-audit and evidence-recovery production checkpoints - 5 December 2026
 
 These are observed historical releases, not a forecast of the next validation-gate build. PR 57 recovered the original historical evidence and preserved its commit ancestry. PR 58 added the reference audit and its explicit access limits; issue 28 was then closed as a bounded research audit, not as universal visual acceptance.

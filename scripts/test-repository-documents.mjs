@@ -58,12 +58,17 @@ test("tracked-only catalogue, byte-exact digest, deduplication and stale asset c
         assert.equal(first.documents[1].sha256, digest);
         assert.deepEqual(readFileSync(join(output, digest + ".txt")), original);
         assert.equal(readdirSync(output).filter(x => x.endsWith(".txt")).length, 2);
+        const firstHistory = JSON.parse(readFileSync(join(output, "history-" + first.commitSha + ".json"), "utf8"));
+        assert.equal(firstHistory.commitSha, first.commitSha);
+        assert.deepEqual(Object.keys(firstHistory.histories).sort(), first.documents.map(doc => doc.path).sort());
+        assert.equal(firstHistory.histories["docs/a.md"][0].blobSha, createHash("sha1").update("blob " + original.length + "\0").update(original).digest("hex"));
         git("rm", "-f", "docs/a.md", "docs/copy.md");
         git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "Remove fixtures");
         const second = prepareRepositoryDocuments(root);
         assert.equal(second.documents.length, 1);
         assert.notEqual(first.commitSha, second.commitSha);
         assert.equal(readdirSync(output).filter(x => x.endsWith(".txt")).length, 1);
+        assert.deepEqual(readdirSync(output).filter(x => x.startsWith("history-")), ["history-" + second.commitSha + ".json"]);
         assert.deepEqual(JSON.parse(readFileSync(join(output, "catalogue.json"), "utf8")), second);
     } finally { rmSync(root, { recursive: true, force: true }); }
 });
