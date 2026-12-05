@@ -1,6 +1,8 @@
 export type DocumentFormat = "markdown" | "text" | "binary";
 export type DocumentEntry = { path: string; title: string; group: string; format: DocumentFormat; bytes: number; sha256: string };
 export type DocumentCatalogue = { version: 1; commitSha: string; documents: DocumentEntry[] };
+export type DocumentRevision = { sha: string; date: string; message: string; blobSha: string };
+export type DocumentHistoryIndex = { version: 1; commitSha: string; complete: boolean; histories: Record<string, DocumentRevision[]> };
 export const repository: string;
 export const commitPattern: RegExp;
 export const digestPattern: RegExp;

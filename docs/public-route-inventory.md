@@ -87,3 +87,14 @@ Added on 5 December 2026 after the original 34-page inventory. The directory is 
 - When adding or removing a route or static parameter, update this inventory and check it against the exported paths after `npm run build`. Keep archived and nonindexed pages distinct from public search discovery. Production HTTP and interactive checks require separate release evidence.
 
 사이트맵은 검색엔진용 목록이며 전체 경로 안내와 동일하지 않다. 점검 시 사이트맵 원천에는 16개 주소만 포함됐고 원형 미리보기는 명시적으로 noindex/nofollow이다. 이 문서를 위해 검색 정책이나 기존 경로를 변경하지 않는다. 페이지 내부 앵커, 외부 주소, 이미지·폰트·오디오 등 자산, 프레임워크 오류 문서와 해시 자원은 제외한다. 이후 경로나 정적 매개변수가 변하면 본 목록도 갱신하고 빌드 내보내기 및 운영 응답은 별도로 검증한다.
+
+## Independent scroll studies · 독립 스크롤 전시 (2 additional pages)
+
+Added in the 5 December 2026 integration of PRs #66 and #67. The earlier 34-page source snapshot and the two later document routes remain historical. These additions bring the recorded concrete authored page count to 38, excluding the two metadata endpoints. This is a source inventory, not deployment evidence. The existing search-index policy is unchanged.
+
+| URL | Purpose · 용도 |
+| --- | --- |
+| [`/third-portfolio/wildflower-field/`](https://iristheme.rhee.life/third-portfolio/wildflower-field/) | Scroll-driven WebGL wildflower field · 스크롤 기반 WebGL 야생화 공간 |
+| [`/third-portfolio/shoreline-motion/`](https://iristheme.rhee.life/third-portfolio/shoreline-motion/) | Photographic motion exhibition · 사진 모션 전시 |
+
+2026년 12월 5일 PR #66 및 #67 통합에서 추가했다. 당시 34개 페이지와 이후 문서 경로 2개를 역사적으로 보존하며 실제 작성된 페이지는 총 38개, 메타데이터 주소는 별도 2개이다. 이는 원천 목록이며 운영 배포 검증은 아니다. 기존 검색 색인 정책은 변경하지 않는다.
