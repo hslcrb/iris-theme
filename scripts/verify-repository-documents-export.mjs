@@ -8,7 +8,7 @@ const index = readFileSync(new URL("docs/index.html", output), "utf8");
 const reader = readFileSync(new URL("docs/read/index.html", output), "utf8");
 const catalogue = JSON.parse(readFileSync(new URL("repository-documents/catalogue.json", output), "utf8"));
 assert.equal(catalogue.version, 1);
-assert.ok(commitPattern.test(catalogue.ref));
+assert.ok(commitPattern.test(catalogue.commitSha));
 assert.ok(catalogue.documents.length > 0);
 assert.ok(reader.includes("문서 원문과 무결성을 확인하는 중"));
 const paths = new Set(), assets = new Set();

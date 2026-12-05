@@ -30,7 +30,7 @@ export default function Catalogue({ catalogue }: { catalogue: DocumentCatalogue 
             <p className="docs-kicker">IRIS / OPEN DOCUMENTATION</p>
             <h1>만들어진 모든 것의<br />기록.</h1>
             <p>개발기, 설계, 연구, 기술 문서. 저장소의 공개 원천을 한곳에서 읽고 변경의 이력을 따라갑니다. Lemonade 스킬 패키지는 문서 아카이브에서 제외합니다.</p>
-            <div className="docs-stats"><span><strong>{catalogue.documents.length}</strong>개 문서</span><span><strong>{groups.length}</strong>개 분류</span><a href={"https://github.com/hslcrb/iris-theme/commit/" + catalogue.ref}>빌드 원천 {catalogue.ref.slice(0, 12)}</a></div>
+            <div className="docs-stats"><span><strong>{catalogue.documents.length}</strong>개 문서</span><span><strong>{groups.length}</strong>개 분류</span><a href={"https://github.com/hslcrb/iris-theme/commit/" + catalogue.commitSha}>빌드 원천 {catalogue.commitSha.slice(0, 12)}</a></div>
         </section>
         {featured && <section className="docs-featured">
             <p className="docs-kicker">DEVELOPMENT JOURNAL · 대표 기록</p>

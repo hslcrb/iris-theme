@@ -5,7 +5,7 @@ import Link from "next/link";
 import { assetRoot, commitPattern, digestPattern, documentHref, documentTitle, repository, sourceLinks, type DocumentCatalogue, type DocumentEntry } from "@/lib/repository-documents.mjs";
 import MarkdownView from "./MarkdownView";
 
-type Ready = { state: "ready"; catalogue: DocumentCatalogue; doc: DocumentEntry; ref: string; revision: string; source: string; sha256: string; integrity: "snapshot" | "git" | "unverified" | "binary" };
+type Ready = { state: "ready"; catalogue: DocumentCatalogue; doc: DocumentEntry; commitSha: string; revision: string; source: string; sha256: string; integrity: "snapshot" | "git" | "unverified" | "binary" };
 type Result = Ready | { state: "loading" } | { state: "error"; message: string; fallback?: string };
 type Revision = { sha: string; date: string; message: string };
 
@@ -22,12 +22,12 @@ async function loadDocument(signal: AbortSignal): Promise<Result> {
     const revision = (params.get("rev") ?? "").toLowerCase();
     if (revision && !commitPattern.test(revision)) return { state: "error", message: "리비전에는 40자리 Git 커밋 SHA가 필요합니다." };
     const catalogue = await (await checkedFetch(assetRoot + "catalogue.json", signal)).json() as DocumentCatalogue;
-    if (catalogue.version !== 1 || !commitPattern.test(catalogue.ref)) throw new Error("Invalid document catalogue");
+    if (catalogue.version !== 1 || !commitPattern.test(catalogue.commitSha)) throw new Error("Invalid document catalogue");
     const doc = catalogue.documents.find(entry => entry.path === path);
     if (!doc || !digestPattern.test(doc.sha256)) return { state: "error", message: "배포 문서 목록에 없는 경로입니다." };
-    const ref = revision || catalogue.ref;
-    const links = sourceLinks(doc.path, ref);
-    if (doc.format === "binary") return { state: "ready", catalogue, doc, ref, revision, source: "", sha256: revision ? "" : doc.sha256, integrity: "binary" };
+    const commitSha = revision || catalogue.commitSha;
+    const links = sourceLinks(doc.path, commitSha);
+    if (doc.format === "binary") return { state: "ready", catalogue, doc, commitSha, revision, source: "", sha256: revision ? "" : doc.sha256, integrity: "binary" };
     try {
         const bytes = await (await checkedFetch(revision ? links.raw : assetRoot + doc.sha256 + ".txt", signal)).arrayBuffer();
         const sha256 = hex(await crypto.subtle.digest("SHA-256", bytes));
@@ -50,14 +50,14 @@ async function loadDocument(signal: AbortSignal): Promise<Result> {
                 if (signal.aborted) throw new Error("Aborted");
             }
         }
-        return { state: "ready", catalogue, doc, ref, revision, source: new TextDecoder().decode(bytes), sha256, integrity };
+        return { state: "ready", catalogue, doc, commitSha, revision, source: new TextDecoder().decode(bytes), sha256, integrity };
     } catch (error) {
         if (signal.aborted) throw error;
         return { state: "error", message: "원문을 읽지 못했습니다. 해당 커밋에 이 경로가 없거나 네트워크 요청이 실패했습니다.", fallback: links.source };
     }
 }
 
-function History({ doc, ref, currentRevision }: { doc: DocumentEntry; ref: string; currentRevision: string }) {
+function History({ doc, commitSha, currentRevision }: { doc: DocumentEntry; commitSha: string; currentRevision: string }) {
     const [rows, setRows] = useState<Revision[]>([]);
     const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(false);
@@ -67,7 +67,7 @@ function History({ doc, ref, currentRevision }: { doc: DocumentEntry; ref: strin
         if (loading || done) return;
         setLoading(true); setError("");
         try {
-            const query = new URLSearchParams({ path: doc.path, sha: ref, per_page: "50", page: String(page) });
+            const query = new URLSearchParams({ path: doc.path, sha: commitSha, per_page: "50", page: String(page) });
             const response = await fetch("https://api.github.com/repos/" + repository + "/commits?" + query);
             if (!response.ok) throw new Error("GitHub HTTP " + response.status);
             const items = await response.json() as { sha?: string; commit?: { message?: string; committer?: { date?: string } } }[];
@@ -87,7 +87,7 @@ function History({ doc, ref, currentRevision }: { doc: DocumentEntry; ref: strin
             <label>커밋 SHA<input name="rev" required pattern="[a-fA-F0-9]{40}" maxLength={40} placeholder="40자리 Git 커밋 SHA" /></label>
             <button type="submit">리비전 열기</button>
         </form>
-        <div className="docs-actions"><button type="button" onClick={nextPage} disabled={loading || done}>{loading ? "조회 중…" : done ? "마지막 페이지" : page === 1 ? "변경 이력 불러오기" : "이전 커밋 더 보기"}</button><a href={sourceLinks(doc.path, ref).history}>GitHub 전체 이력 ↗</a></div>
+        <div className="docs-actions"><button type="button" onClick={nextPage} disabled={loading || done}>{loading ? "조회 중…" : done ? "마지막 페이지" : page === 1 ? "변경 이력 불러오기" : "이전 커밋 더 보기"}</button><a href={sourceLinks(doc.path, commitSha).history}>GitHub 전체 이력 ↗</a></div>
         {error && <p role="alert">GitHub 이력을 조회하지 못했습니다 ({error}). 원본 이력 링크는 계속 사용할 수 있습니다.</p>}
         {done && rows.length === 0 && <p>이 경로의 커밋 이력이 없습니다.</p>}
         {rows.length > 0 && <ol className="docs-revisions">{rows.map(row => <li key={row.sha}>
@@ -99,9 +99,9 @@ function History({ doc, ref, currentRevision }: { doc: DocumentEntry; ref: strin
 }
 
 function ReadyReader({ data }: { data: Ready }) {
-    const { doc, ref, catalogue, revision, source, sha256, integrity } = data;
+    const { doc, commitSha, catalogue, revision, source, sha256, integrity } = data;
     const known = useMemo(() => new Set(catalogue.documents.map(entry => entry.path)), [catalogue]);
-    const links = sourceLinks(doc.path, ref);
+    const links = sourceLinks(doc.path, commitSha);
     return <>
         <section className="docs-reader-head">
             <p className="docs-kicker">{revision ? "HISTORICAL REVISION" : "DEPLOYED SNAPSHOT"}</p>
@@ -112,13 +112,13 @@ function ReadyReader({ data }: { data: Ready }) {
                 {doc.format !== "binary" && !revision && <a href={assetRoot + doc.sha256 + ".txt"} download={doc.path.split("/").at(-1)}>배포 원문 다운로드</a>}
             </div>
             <dl className="docs-integrity">
-                <dt>Git 커밋</dt><dd><a href={"https://github.com/" + repository + "/commit/" + ref}><code>{ref}</code></a></dd>
+                <dt>Git 커밋</dt><dd><a href={"https://github.com/" + repository + "/commit/" + commitSha}><code>{commitSha}</code></a></dd>
                 <dt>SHA-256</dt><dd>{sha256 ? <code>{sha256}</code> : "이 리비전은 원본 파일에서 확인하세요."}</dd>
                 <dt>무결성</dt><dd>{integrity === "snapshot" ? "배포 매니페스트와 원문 SHA-256 일치" : integrity === "git" ? "GitHub 블롭 SHA-1 일치 · SHA-256은 원문에서 계산" : integrity === "binary" ? "빌드 시 파일 해시 기록 · 브라우저 본문 검증 제외" : "SHA-256 계산 완료 · GitHub 블롭 대조 미확인"}</dd>
             </dl>
         </section>
-        <History doc={doc} ref={catalogue.ref} currentRevision={revision} />
-        {doc.format === "markdown" ? <MarkdownView source={source} path={doc.path} refName={ref} known={known} revision={revision} /> : doc.format === "text" ? <pre className="docs-raw">{source}</pre> : <p>바이너리 문서는 <a href={links.source}>GitHub 원본</a>에서 열람하거나 다운로드하세요.</p>}
+        <History doc={doc} commitSha={catalogue.commitSha} currentRevision={revision} />
+        {doc.format === "markdown" ? <MarkdownView source={source} path={doc.path} refName={commitSha} known={known} revision={revision} /> : doc.format === "text" ? <pre className="docs-raw">{source}</pre> : <p>바이너리 문서는 <a href={links.source}>GitHub 원본</a>에서 열람하거나 다운로드하세요.</p>}
     </>;
 }
 
