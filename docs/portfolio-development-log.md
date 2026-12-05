@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 31016d40ec8dfbf8379c0f0fda12d7adf5d4c6bb -->
+<!-- announcement:revision 3c3fccdf8ffc982c1780cca4cb3c323ec5c06c44 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4950,6 +4950,53 @@ The local `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/mai
 원본 및 변경한 선택 함수를 정확한 ref로 조회하여 커넥터 JavaScript 실행 환경에서 모의 카메라·프러스텀·행렬·메시 업로드 계수로 실행하였다. 너비 640 및 1200의 22개 입력 상태에서 반복 선택과 빈 선택으로의 전환·복구를 포함하여 순서 있는 가시 슬롯 및 표시 나무 개수가 일치했다. 너비 640에서는 행렬 기록 252회 대비 140회, 버퍼 갱신 요청 11회 대비 6회였고 너비 1200에서는 기록 396회 대비 220회, 요청 11회 대비 6회였다. 이는 모의 연산 횟수이며 GPU 시간 또는 브라우저 속도 실측이 아니다. 추출한 원본·변경 스카이라인 정렬문은 합성 칸 366개에 대한 요 변화 14프레임에서 일치하였다. 한국어·영어 월 및 요일 라벨 30개가 일치했고 변경된 두 스카이라인 파일도 바이트 단위로 일치하였다. 해당 제한 시험에서 구현 오류는 관찰하지 않았다.
 
 로컬 `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main` 명령은 `Could not resolve host: github.com`으로 실패하였다. 로컬 Node는 v22.16.0, npm은 10.9.2이다. 잠금 의존성을 설치한 전체 체크아웃, Next.js 설치 문서, 전체 빌드·린트·타입 검사·기존 시험 모음 및 브라우저 성능·픽셀 대조는 수행할 수 없었다. Lighthouse 점수, LCP 개선 폭 또는 배포 결과를 주장하지 않는다. 전체 로컬 원천에서 npm 등록 명령을 실행할 수 없어 기존 정규화 Git blob SHA-1 등록 알고리즘을 GitHub로 적용하여 공지 revision을 계산한다. 조회 시 병렬 PR #51과 #52는 공통 개발기에만 겹쳤으며 네 구현 경로에는 겹침이 없었다. 승인된 통합 전에 각 개발기를 보존하여 조정하고 다시 등록해야 한다. 이번 작업에는 main 갱신이나 운영 배포 권한이 없다. 구현·개발기·검증을 한 에이전트에서 분리하여 수행했으며 독립 서브에이전트는 호출하지 않았다.
+
+<!-- journal:end -->
+
+<a id="third-portfolio-runtime-integration-handoff-20261205"></a>
+<!-- announcement:entry {"anchor":"third-portfolio-runtime-integration-handoff-20261205","en":"Add portfolio performance regression checks and integration handoff","ko":"제3포트폴리오 성능 회귀 시험 및 통합 인수인계 추가"} -->
+
+<!-- journal:en -->
+## Third Portfolio performance integration handoff
+
+### 5 December 2026: Convert isolated work into reproducible review material
+
+The owner assigned repository-wide integration to a separate coordinating agent and requested that each task agent finish its own branch and prepare a detailed handoff rather than merge independently. The current main was re-read at `2af1caa63f2248c4cb1ccf10954e9bac8931e5c5`. PR #53 was open as a draft. Its original five commits and the four production implementation files were preserved. No production design, dependency, asset, style or route was changed in this follow-up.
+
+The previous targeted equivalence checks were useful but existed only as connector execution evidence. To make the behavior reproducible for the integrator, [the standalone regression script](../scripts/test-third-portfolio-runtime-performance.mjs) was committed in `d28f37e6de6fda2e8f0b246ee31e1b29fcc28a13`. It reads the actual source, extracts the bounded tree-selection function and skyline sorting statements, and compares them with independently expressed pre-optimization behavior. The tree harness covers both responsive budgets, broadleaf and pine batches, two mesh parts per batch, the selection throttle, repeated selections, an empty transition and recovery. It checks the ordered instance slots and reported counts after every step, then checks that the number of matrix writes and buffer update requests is smaller. The skyline harness retains the original stable sorting behavior across 14 yaw values and verifies zero depth recomputations for repeated coefficients. Separate checks compare thirty Korean and English UTC date labels and verify that the common layout preloads the same WOFF2 URL and anonymous CORS mode used by the existing font. The test intentionally remains a standalone Node entry point instead of editing a shared package script during parallel work.
+
+### 5 December 2026: Recheck the evidence and identify integration risks
+
+The five committed test bodies were executed against the exact branch files fetched through GitHub, using a JavaScript harness that substitutes the filesystem reader, assertions and test runner. All five passed: the two tree cases at widths 640 and 1200, skyline ordering and depth caching, localized labels, and the font declaration correspondence. This confirms targeted source-level behavior with deterministic substitutes; it does not execute Three.js, React hydration, Next.js compilation or a browser. The standard reproduction command is `node --test scripts/test-third-portfolio-runtime-performance.mjs`. That exact command on a full local checkout remains outstanding.
+
+The local environment was checked again: Node v22.16.0 and npm 10.9.2 were present, but `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main` returned `fatal: unable to access 'https://github.com/hslcrb/iris-theme.git/': Could not resolve host: github.com`. The previous full-build limitation therefore remains. A separate source inspection found that the existing portfolio-editions test expects ShaderArrival immediately before SeasonsJourney, while the unchanged baseline PortfolioExperience wraps ShaderArrival in FullpagePrelude. This is a potential existing test mismatch, not a newly observed full-suite failure; the integrator must reproduce it before correcting the assertion, and must not remove the intended prelude merely to satisfy a stale regular expression. The PR discussion also explicitly reported that automatic CodeRabbit review was skipped because the PR is a draft. That notice is not a review approval.
+
+### 5 December 2026: Prepare the lossless integration checklist
+
+[The operational handoff for PR #53](./handoffs/pr-53-runtime-performance.md) was committed in `69a34a2b4680db93cfc8daa06a5540700cf569dc`. It maps each implementation commit to its invariant, separates mock operation counts from actual page-load or GPU measurements, provides the reproduction and locked-build commands, specifies the route and interaction regression matrix, and explains when the cached tree and skyline state must be invalidated if other work changes their inputs. It also identifies the font preload as a hypothesis to verify against competing downloads, not a guaranteed LCP improvement.
+
+The open PR file lists were re-read. At that checkpoint PR #51 and PR #52 overlapped PR #53 only in the canonical journal. This is not a promise that later heads remain conflict-free. The coordinating agent must snapshot every latest head, review the actual diffs, preserve the full bilingual blocks and unique announcement anchors, and register the combined source again before the build. In particular, it must retain both `third-portfolio-runtime-performance-20261205` and `third-portfolio-runtime-integration-handoff-20261205`, as well as the other agents' entries. A branch-specific announcement revision cannot be reused for a combined journal. Neither a GitHub mergeable flag nor a deterministic mock test substitutes for independent review, the full export and production verification. This task agent leaves main, other branches, and deployment unchanged, and retains the draft state to make the remaining gates explicit.
+
+<!-- journal:ko -->
+## 제3포트폴리오 성능 작업의 통합 인수인계
+
+### 2026년 12월 5일: 격리 작업을 재현 가능한 검토 자료로 전환
+
+소유자는 저장소 전체의 통합을 별도의 전담 에이전트에게 맡기고 각 작업 에이전트가 독립적으로 병합하지 말고 자기 브랜치를 마무리하여 상세한 인수인계 자료를 준비하도록 요청하였다. main은 `2af1caa63f2248c4cb1ccf10954e9bac8931e5c5`에서 다시 조회했다. PR #53은 열린 Draft 상태였다. 앞선 다섯 커밋과 네 운영 구현 파일을 보존하였다. 이번 후속 작업에서는 운영 디자인, 의존성, 자산, 스타일 또는 라우트를 변경하지 않았다.
+
+앞선 제한 동등성 검사는 유용하였으나 커넥터 실행 증거로만 존재했다. 통합 담당자가 동작을 재현할 수 있도록 [독립 회귀 시험 스크립트](../scripts/test-third-portfolio-runtime-performance.mjs)를 커밋 `d28f37e6de6fda2e8f0b246ee31e1b29fcc28a13`에 저장했다. 실제 원천을 읽고 범위가 지정된 나무 선택 함수와 스카이라인 정렬문을 추출하여 독립적으로 표현한 최적화 이전 동작과 비교한다. 나무 시험은 두 반응형 개수 한도, 활엽수와 소나무 배치, 배치별 두 메시 부품, 선택 간격 제한, 반복 선택, 빈 선택 전환과 복구를 포함한다. 모든 단계에서 순서가 있는 인스턴스 슬롯과 표시 개수를 검사하고 행렬 기록 및 버퍼 갱신 요청이 감소하였는지 확인한다. 스카이라인 시험은 14개 요 각도 값에서 기존 안정 정렬을 유지하며 계수가 반복될 때 깊이 재계산이 0회인지 확인한다. 별도 시험은 한·영 UTC 날짜 라벨 30개와 공통 레이아웃의 기존 WOFF2 URL 및 익명 CORS 모드 일치를 검사한다. 병렬 작업 중 공유 패키지 스크립트 충돌을 피하기 위해 독립 Node 진입점으로 유지하였다.
+
+### 2026년 12월 5일: 증거 재확인과 통합 위험 식별
+
+GitHub로 조회한 정확한 브랜치 파일에 대해 파일 읽기, 단언 및 시험 실행기를 대체하는 JavaScript 하네스로 커밋된 다섯 시험 본문을 실행하였다. 너비 640과 1200의 나무 시험 두 개, 스카이라인 순서와 깊이 캐싱, 현지화 라벨, 폰트 선언 대응까지 다섯 개가 모두 통과했다. 이는 결정적인 대체 객체를 사용한 제한 원천 수준 동작을 확인한 것이며 Three.js, React 하이드레이션, Next.js 컴파일 또는 브라우저를 실행한 결과가 아니다. 표준 재현 명령은 `node --test scripts/test-third-portfolio-runtime-performance.mjs`이다. 전체 로컬 체크아웃에서 그 명령 자체를 실행하는 일은 남아 있다.
+
+로컬 환경을 재검사했다. Node v22.16.0과 npm 10.9.2는 사용 가능하였으나 `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main`은 `fatal: unable to access 'https://github.com/hslcrb/iris-theme.git/': Could not resolve host: github.com`을 반환하였다. 따라서 기존 전체 빌드 제한은 해소되지 않았다. 별도 원천 검사에서 기존 portfolio-editions 시험은 ShaderArrival 바로 뒤에 SeasonsJourney가 등장하기를 기대하지만 변경하지 않은 기준 PortfolioExperience는 ShaderArrival을 FullpagePrelude로 감싼다는 점을 발견했다. 이는 잠재적인 기존 시험 불일치이지 새로 관찰한 전체 시험 실패가 아니다. 통합 담당자가 직접 재현한 뒤 단언을 보정해야 하며 오래된 정규식을 만족시키기 위해 의도한 프렐류드를 제거하면 안 된다. PR 토론에는 Draft 상태로 인해 CodeRabbit 자동 리뷰가 생략되었다는 안내도 확인했다. 해당 안내는 리뷰 승인이 아니다.
+
+### 2026년 12월 5일: 무손실 통합 체크리스트 준비
+
+[PR #53의 실무 인수인계 문서](./handoffs/pr-53-runtime-performance.md)를 커밋 `69a34a2b4680db93cfc8daa06a5540700cf569dc`에 저장하였다. 각 구현 커밋에 보존할 불변 조건을 연결하고 모의 연산 횟수와 실제 페이지 로딩 또는 GPU 계측을 구분하며 재현 및 잠금 빌드 명령과 라우트·인터랙션 회귀 시험 범위를 명시하였다. 다른 작업이 입력을 변경할 때 나무와 스카이라인의 캐시 상태를 언제 무효화해야 하는지도 설명한다. 폰트 선행 로딩은 경쟁 다운로드를 비교해 검증해야 할 가설이지 보장된 LCP 개선이라고 주장하지 않는다.
+
+열린 PR의 변경 파일 목록을 다시 조회했다. 이 시점의 PR #51 및 PR #52는 PR #53과 공통 개발기에서만 겹쳤다. 이는 이후 head에도 충돌이 없으리라는 약속이 아니다. 전담 통합 에이전트는 각 최신 head를 기록하고 실제 diff를 검토하며 완전한 한·영 블록과 고유 공지 앵커를 보존하고 빌드 전에 통합 원천을 다시 등록해야 한다. 특히 `third-portfolio-runtime-performance-20261205`와 `third-portfolio-runtime-integration-handoff-20261205` 및 다른 작업자의 항목을 모두 유지해야 한다. 개별 브랜치 공지 revision은 합쳐진 개발기에 재사용할 수 없다. GitHub 병합 가능 표시와 결정적 모의 시험은 독립 리뷰, 전체 export 및 운영 검증을 대체하지 않는다. 이 작업자는 main, 다른 브랜치 및 배포를 그대로 두며 남은 게이트를 명확히 표시하기 위해 Draft 상태를 유지한다.
 
 <!-- journal:end -->
 
