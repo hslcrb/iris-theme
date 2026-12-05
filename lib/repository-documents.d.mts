@@ -1,0 +1,13 @@
+export type DocumentFormat = "markdown" | "text" | "binary";
+export type DocumentEntry = { path: string; title: string; group: string; format: DocumentFormat; bytes: number; sha256: string };
+export type DocumentCatalogue = { version: 1; ref: string; documents: DocumentEntry[] };
+export const repository: string;
+export const commitPattern: RegExp;
+export const digestPattern: RegExp;
+export const assetRoot: string;
+export function documentFormat(path: string): DocumentFormat | null;
+export function documentTitle(source: string, path: string): string;
+export function documentHref(path: string, revision?: string, fragment?: string): string;
+export function encodedPath(path: string): string;
+export function sourceLinks(path: string, ref: string): { source: string; raw: string; history: string; metadata: string };
+export function documentLink(href: string, path: string, ref: string, known: ReadonlySet<string>, revision?: string, image?: boolean): string | null;
