@@ -45,7 +45,14 @@
 .visitor{position:absolute;z-index:3;opacity:0;left:57%;top:99%;height:45%;aspect-ratio:110/290;pointer-events:none;filter:drop-shadow(1px 2px 2px #4b2c1e44)}
 .visitorArt{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.79) saturate(.6)}
 .shadow{position:absolute;bottom:-2%;left:-100%;width:180%;height:18%;transform:rotate(34deg);transform-origin:right center;border-radius:50%;background:radial-gradient(ellipse,#29170f85,transparent 72%);filter:blur(5px)}
-.focusCard{z-index:4;box-shadow:2px 5px 15px #10090690;border:1px solid #faebd1;border-radius:1px;overflow:visible;}
+.pullTarget{position:absolute;z-index:4;top:0;left:0;width:240px;height:144px;visibility:hidden;transform-origin:0 0;cursor:pointer;padding:0;}
+.pullTarget:hover,.pullTarget:focus-visible{outline:2px solid #faebd1;outline-offset:-2px;background:#fff5d71a}
+.focusCard{z-index:4;overflow:visible;perspective:650px;--pull-turn:0deg;}
+.pullRotor{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--pull-turn));}
+.pullFace,.pullBack{position:absolute;inset:0;border-radius:1px;box-shadow:2px 5px 15px #10090690;backface-visibility:hidden}
+.pullFace{outline:1px solid #faebd1}
+.pullBack{transform:rotateY(180deg);background:#100906;outline:1px solid #a3876f}
+
 .focusCard .face .paperInk strong{font-size:29px}
 .slice{position:absolute;top:0;height:100%;perspective:360px;pointer-events:none;--flip:180deg;--seam:0}
 .sliceRotor{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--flip));}
@@ -66,7 +73,7 @@
 .captionOne{top:61%;opacity:var(--caption-1)}
 .captionTwo{top:14%;opacity:var(--caption-2)}
 .captionThree{bottom:24%;opacity:var(--caption-3)}
-.detail{bottom:9%;max-width:36%;transition:none}
+.detail{bottom:9%;max-width:36%;transition:none;opacity:0;visibility:hidden}
 .detail h1{font-size:clamp(36px,6.5vw,110px);line-height:.76;letter-spacing:-.065em;margin:.16em 0 .2em}
 .country{font:clamp(11px,1.05vw,17px) var(--gallery-sans);letter-spacing:.13em;text-transform:uppercase}
 .description{font-size:clamp(12px,1.5vw,24px);font-style:italic;line-height:1.1;margin-top:7px}

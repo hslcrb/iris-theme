@@ -64,7 +64,7 @@ export function detailQuad(t: number, narrow = false): Quad {
     const target: Quad = narrow
         ? [[.065,.16],[.935,.19],[.935,.56],[.065,.59]]
         : [[.055,.125],[.565,.18],[.578,.69],[.055,.765]];
-    const pull = easeOut((t - 3.78) / .40);
+    const pull = easeOut((t - 3.98) / .20);
     return interpolateQuad(tileQuad(SELECTED.col, SELECTED.row, t), target, pull);
 }
 
@@ -98,7 +98,7 @@ export function selectionAt(t: number) {
 
 export function sliceProgress(t: number, index: number, strip: number) {
     if (index === 0) return 1;
-    return smooth(REVEALS[index] + strip * .012, REVEALS[index] + strip * .012 + .21, t);
+    return smooth(REVEALS[index] + strip * .012, REVEALS[index] + strip * .012 + .17, t);
 }
 
 export function sceneAt(t: number) {
@@ -108,7 +108,7 @@ export function sceneAt(t: number) {
     const figure = smooth(1.6,2.3,time);
     const close = smooth(2.78,3.45,time);
     return {
-        time, index: selectionAt(time), pull: smooth(3.78,4.18,time),
+        time, index: selectionAt(time), pull: smooth(3.98,4.18,time),
         floor: reveal, floorY: mix(.93,.64,overhead),
         figure, figureX: mix(.83,.57,smooth(1.6,2.65,time)),
         figureY: mix(.58,.99,close) + .09*overhead,

@@ -61,6 +61,9 @@ export default function CoastalGallery() {
     const [menu,setMenu] = useState(false);
     const [finished,setFinished] = useState(false);
     const slider = useRef<HTMLInputElement>(null);
+    const menuTrigger = useRef<HTMLButtonElement>(null);
+    const menuPanel = useRef<HTMLElement>(null);
+    const pullTarget = useRef<HTMLButtonElement>(null);
 
     const paint = useCallback((time: number) => {
         const el = stage.current;
@@ -93,7 +96,9 @@ export default function CoastalGallery() {
             visitor.current.style.transform="translate(-50%,-100%) rotate("+scene.figureAngle+"deg)";
         }
         if(focusCard.current) {
-            focusCard.current.style.visibility=time>=3.78?"visible":"hidden";
+            focusCard.current.style.visibility=time>=3.98?"visible":"hidden";
+            const spin=180*Math.max(0,1-Math.max(0,time-4.03)/.14);
+            focusCard.current.style.setProperty("--pull-turn",spin+"deg");
             focusCard.current.style.transform=quadMatrix(detailQuad(time,w/h<.95),w,h);
         }
         strips.forEach((i)=>{
@@ -108,7 +113,14 @@ export default function CoastalGallery() {
             copy.current.style.setProperty("--caption-2",String(scene.captionTwo));
             copy.current.style.setProperty("--caption-3",String(scene.captionThree));
         }
-        if(detail.current) detail.current.style.opacity=String(scene.details);
+        if(detail.current) {
+            detail.current.style.opacity=String(scene.details);
+            detail.current.style.visibility=scene.details>.05?"visible":"hidden";
+        }
+        if(pullTarget.current) {
+            pullTarget.current.style.visibility=time>=2.8&&time<3.78?"visible":"hidden";
+            pullTarget.current.style.transform=quadMatrix(tileQuad(SELECTED.col,SELECTED.row,time),w,h);
+        }
         if(slider.current) slider.current.value=String(time);
     },[]);
 
@@ -121,11 +133,13 @@ export default function CoastalGallery() {
     },[paint,pause]);
     const choose = useCallback((next: number) => {
         setMenu(false);
+        if (menuPanel.current?.contains(document.activeElement)) menuTrigger.current?.focus();
         const i=(next+places.length)%places.length;
         seek(i===0?4.32:REVEALS[i]+.38);
     },[seek]);
     const toggle = useCallback(() => {
         if(playingRef.current){pause();return;}
+        setMenu(false);
         if(clock.current>=DURATION){clock.current=0;setFinished(false);paint(0);}
         setPlaying(true);playingRef.current=true;
     },[paint,pause]);
@@ -146,25 +160,29 @@ export default function CoastalGallery() {
         const reduce=()=>{if(media.matches)seek(4.32);};
         reduce();
         paint(clock.current);
-        const observer=new ResizeObserver(()=>paint(clock.current));
-        if(stage.current)observer.observe(stage.current);
+        const resize=()=>paint(clock.current);
+        const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(resize):null;
+        if(stage.current)observer?.observe(stage.current);
+        window.addEventListener("resize",resize);
         media.addEventListener("change",reduce);
         frame=requestAnimationFrame(step);
-        return()=>{cancelAnimationFrame(frame);observer.disconnect();media.removeEventListener("change",reduce);};
+        return()=>{cancelAnimationFrame(frame);observer?.disconnect();window.removeEventListener("resize",resize);media.removeEventListener("change",reduce);};
     },[paint,seek]);
 
     useEffect(()=>{
         const onKey=(event:KeyboardEvent)=>{
+            if(event.key==="Escape"&&menuPanel.current){setMenu(false);menuTrigger.current?.focus();return;}
             const target=event.target;
             if(target instanceof HTMLElement && target.closest("button,a,input"))return;
             if(event.key==="ArrowRight"){event.preventDefault();choose(indexRef.current+1);}
             if(event.key==="ArrowLeft"){event.preventDefault();choose(indexRef.current-1);}
             if(event.code==="Space"){event.preventDefault();toggle();}
-            if(event.key==="Escape")setMenu(false);
         };
         window.addEventListener("keydown",onKey);
         return()=>window.removeEventListener("keydown",onKey);
     },[choose,toggle]);
+
+    useEffect(()=>{if(menu)menuPanel.current?.querySelector("button")?.focus();},[menu]);
 
     const place=places[index], previous=places[Math.max(0,index-1)];
     return (
@@ -180,7 +198,11 @@ export default function CoastalGallery() {
                 <div className={styles.captionTwo}><h2>Each one is hand<br/>picked.</h2></div>
                 <div className={styles.captionThree}><h2>Pull one off the wall.</h2><p>Look closer. Take the long way home.</p></div>
             </div>
+            <button ref={pullTarget} className={styles.pullTarget} type="button" onClick={()=>seek(4.32)} aria-label="Pull the Amalfi card off the wall" title="Pull this card off the wall"/>
             <div ref={focusCard} className={styles.focusCard} aria-hidden="true">
+                <div className={styles.pullRotor}>
+                <div className={styles.pullBack}/>
+                <div className={styles.pullFace}>
                 <CardFace place={place} large/>
                 {strips.map(i=><div key={i} ref={node=>{sliceNodes.current[i]=node;}} className={styles.slice} style={{left:(i/SLICE_COUNT*100)+"%",width:(100/SLICE_COUNT+.15)+"%"}}>
                     <div className={styles.sliceRotor}>
@@ -188,16 +210,18 @@ export default function CoastalGallery() {
                         <div className={styles.back}><div className={styles.sliceImage} style={{left:-i*CARD_WIDTH/SLICE_COUNT}}><CardFace place={place} large/></div></div>
                     </div>
                 </div>)}
+                </div>
+                </div>
             </div>
             <header className={styles.header}>
                 <a className={styles.mark} href="/third-portfolio/ko/">IRIS &amp; Coast</a>
                 <nav aria-label="Gallery controls">
-                    <button type="button" aria-expanded={menu} aria-controls="gallery-index" onClick={()=>{pause();setMenu(v=>!v);}}>Index</button>
+                    <button ref={menuTrigger} type="button" aria-expanded={menu} aria-controls={menu?"gallery-index":undefined} onClick={()=>{pause();setMenu(v=>!v);}}>Index</button>
                     <span className={styles.rule}/>
                     <button type="button" onClick={toggle}>{playing?"Pause":finished?"Replay":"Play"}</button>
                 </nav>
             </header>
-            <div ref={detail} className={styles.detail} style={{opacity:0}}>
+            <div ref={detail} className={styles.detail}>
                 <div className={styles.counter}>0{index+1} / 0{places.length}</div>
                 <h1>{place.title}</h1>
                 <p className={styles.country}>{place.country}</p>
@@ -208,9 +232,9 @@ export default function CoastalGallery() {
                     <a href={place.source} target="_blank" rel="noreferrer">Photo by {place.artist} ↗</a>
                 </div>
             </div>
-            {menu&&<nav id="gallery-index" className={styles.index} aria-label="Places">
+            {menu&&<nav ref={menuPanel} id="gallery-index" className={styles.index} aria-label="Places">
                 {places.map((p,i)=><button type="button" key={p.title} onClick={()=>choose(i)} aria-current={i===index?"true":undefined}><span>0{i+1}</span>{p.title}<small>{p.country}</small></button>)}
-                <button type="button" onClick={()=>setMenu(false)}>Close</button>
+                <button type="button" onClick={()=>{setMenu(false);menuTrigger.current?.focus();}}>Close</button>
             </nav>}
             <div className={styles.transport}><label htmlFor="gallery-clock">Sequence</label><input ref={slider} id="gallery-clock" type="range" min="0" max={DURATION} step="0.01" defaultValue="0" onChange={e=>seek(Number(e.target.value))}/><span>07s</span></div>
             <noscript><div className={styles.noScript}><h1>Coastal Gallery</h1>{places.map(p=><p key={p.title}><a href={p.source}>{p.title} · {p.artist}</a></p>)}</div></noscript>
