@@ -1,5 +1,26 @@
 # Verification
 
+## Coastal Gallery native scroll-driven WebGL verification · 5 December 2026
+
+The source under test was main `5481537607b9bc07a8c9f41f120bba3bf77daa84`, produced by PR [64](https://github.com/hslcrb/iris-theme/pull/64). Cloudflare build `402b1219-ffd8-40f4-a161-1597e5a1bd73` completed successfully at 16:26:16.908 KST. This supersedes the pre-merge limitation about not having run the locked native build; it does not retroactively claim local or browser tests.
+
+| Check | Observed result |
+| --- | --- |
+| Coastal gallery Node tests | 4/4 pass |
+| Third Portfolio integration suite | 12/12 pass, including the four gallery tests |
+| Camera model | 5,005 deterministic finite samples at five aspect ratios; five station alignments |
+| Repository document tests | 2/2 pass |
+| ESLint | 0 errors, 2 pre-existing warnings in diagonal-review-drift.tsx |
+| Next.js build and export | success; coastal-gallery route exported |
+| Journal postbuild | full compiled article, task links and local images verified in all three readers |
+| Global announcement | one on each of 39 exported Next pages |
+| Record announcements | 493 on each of three readers |
+| Repository documents | 98 paths and 71 unique assets verified |
+| Worker deployment | successful, version 92db600e-96e8-46c1-842b-6a066cfce408 at 100% |
+
+The source review and pure model tests establish scroll mapping, reversibility, responsive bounds, shader and renderer contract, and absence of autoplay and the illustrated visitor. They do not establish visual fidelity, actual GPU shader compilation, frame rates, remote texture availability, or touch behavior on physical devices. The local Git DNS attempt failed, remote devices were offline, and browser operation was not authorized. The ordinary public URL retrieval tool also returned inaccessible; the confirmed active Cloudflare version and exported route are release evidence, not a public browser screenshot. No fabricated capture or independent approval was reported.
+
+
 ## Final reference-audit and evidence-recovery verification - 5 December 2026
 
 PR 57 and PR 58 both passed their native Cloudflare builds. The latest checkpoint below was reread from the native build log during final gate preparation. The following figures apply to the identified commits only.
