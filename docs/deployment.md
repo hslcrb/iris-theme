@@ -1003,3 +1003,17 @@ This receipt pins the application release before the parallel UI Shows integrati
 - Full native build passed 139 Node tests, TypeScript, 46 generated static pages, 509 journal record notices, and equality of 44 destinations in the rendered header, rendered document and generated Markdown. See [verification](verification.md) and the [integration journal](portfolio-development-log.md#route-directory-ui-shows-integration-20261206).
 
 No owner PC, browser automation, manual upload or GitHub Actions was used for this integration. This receipt documents the exact application release above rather than recursively claiming deployment of its own documentation-only commit.
+
+### Independent HTTPS readback after certificate activation
+
+A subsequent ordinary HTTPS check from the authorized verification PC confirmed the integrated application and the dedicated UI Shows origin, without browser automation. Each of these five requests returned HTTP 200, with the final URL unchanged:
+
+- https://iristheme.rhee.life/third-portfolio/ui-shows/ — UI Shows index.
+- https://iristheme.rhee.life/third-portfolio/ui-shows/seoul-station-tids/ — Seoul Station exhibit; the response contains UI SHOWS 001.
+- https://ui.shows.rhee.life/ — dedicated index, with the expected UI Shows title.
+- https://ui.shows.rhee.life/seoul-station-tids/ — dedicated exhibit; the response contains UI SHOWS 001.
+- https://ui.shows.rhee.life/development/ko/ — Korean journal with the ui-shows-seoul-tids-20261206 anchor.
+
+The preceding receipt recorded the limits of its external retrieval tool, not a permanent site failure. This independent follow-up establishes successful HTTPS delivery of these five pages. The replacement certificate pack 3913ff79-b00e-4436-a0dd-2455d91ba9f4 was active, the hostname-scoped rewrite remained enabled, and native application build fb8f5615-ca63-4d5c-be76-618a47592d0d for 72c95584a6fda5c2f396b2d0186b204814170f99 completed successfully. Active deployment 1a1e02c1-69ad-40e3-a1b8-ffb7348e6152 served Worker version 4980cdcf-14a3-4089-8217-a9c000472a47 at 100% traffic. The receipt-only main commit 34f048f11b72fb6270f4694fd10b6142aa9d5f28 had a separately queued native build at the API read. No new application source was modified in this follow-up. Browser visual fidelity, responsive rendering and interactive behavior were not measured by these HTTP reads.
+
+한국어 확인: 인증서 활성화 후 정식 목록과 서울역 작품, 전용 도메인 목록·작품·한국어 개발기 모두 HTTPS 200을 확인했다. 이전 외부 조회 도구의 접근 한계와 실제 서비스 상태를 구분한다. 기존 기록을 보존하고 이번 독립 확인 결과만 추가했으며, 브라우저 시각 검증을 했다고 주장하지 않는다.
