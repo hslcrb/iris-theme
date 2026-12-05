@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision cac07e47e9ee54fa1edfe5490d7fbaf7ea02740d -->
+<!-- announcement:revision a506ef39a0b2b615941904d9efc273d96e51c751 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6673,6 +6673,44 @@ Cloudflare API를 별도로 조회해 중간 증빙 전용 main 원천 7de8afe�
 이후 교정 통합 빌드 bde4edbf-cb57-4eb4-a9a0-b5e6888033a8이 정확한 원천 f92358a515e9443d0b9a523310a964c8961309ea에서 한국 시각 23:18:10.269에 성공적으로 종료했다. 앞서 실패 단언을 포함했던 포트폴리오 시험 39개를 포함해 Node 시험 132개 전부 통과했다. 전체 내보내기는 정적 페이지 43개 생성, 세 개발기 전체, 열람기마다 기록 공지 505개, Next 페이지 42개의 단일 전역 공지, 문서 경로 98개와 고유 텍스트 자산 71개 및 리비전 592개, 그리고 렌더링된 Index 앵커 41개와 모든 목적지의 존재를 검증했다. 린트는 오류 0개와 기존 경고 두 개를 보고했고 TypeScript도 완료했다. 활성 배포 7d06d4b6-1244-47d3-8202-836b269ecc4b에서 버전 5bb976e7-4ff8-47d5-af24-d79c538dd1e1이 트래픽 100퍼센트를 담당함을 독립 조회했다. 활성화 이후 다시 일반 HTTP 검사로 생태계 경로를 포함한 실제 Index 앵커 41개, 한국어 개발기의 신규 교정 앵커, 페이지 및 Blender 매니페스트 HTTP 200, 동일 SHA-256의 19,723,600바이트 GLB를 확인했다. 앞선 내비게이션 및 개발기 미반영 상태가 운영에서 해소됐음을 확인했으며 단순 병합으로 추정한 결과가 아니다. 이 결과는 교정된 애플리케이션 배포의 근거이고 최종 문서 전용 공개는 별도로 검증한다.
 
 <!-- journal:end -->
+
+<a id="ui-shows-seoul-tids-20261206"></a>
+
+<!-- announcement:entry {"anchor":"ui-shows-seoul-tids-20261206","en":"Added UI Shows, an independent interface archive, beginning with a Seoul Station TIDS study.","ko":"독립 UI 전시 아카이브를 개설하고 서울역 열차 안내 전광판을 첫 작품으로 제작했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Establish UI Shows and reconstruct the Seoul Station departure board","ko":"UI Shows를 개설하고 서울역 열차 출발 안내 전광판 재현"} -->
+### 6 December 2026: Establish UI Shows and reconstruct the Seoul Station departure board
+
+The owner requested a collection of individual interface artifacts under the current Third Portfolio, each on its own plain exhibition page, with a dedicated index and a second access origin at ui.shows.rhee.life. The purpose is practice through observation and reconstruction: examine existing digital and analog interfaces, understand the experience and information architecture behind them, then preserve the resulting independently authored React components as an archive. This is not another full-screen portfolio story, nor a replacement for Portfolio Shows or the archived Third Portfolio. The first exercise is Seoul Station's large departure information display. No private reference was supplied or required.
+
+The task started on 5 December from main at c16c1445d62344ee6b5e780ebd90f5b64b6b269f, with its existing route inventory and canonical bilingual journal. A separate temporary clone and branch feat/20261205-ui-shows-seoul-tids isolate the work from other agents. The source tree confirms a Next App Router static export with trailing slashes, shared appearance variables, global development announcements, and a header Index whose destinations are checked after export. The installed Next documentation for server/client components and static exports was read before implementing the interactive board. The catalogue remains a server-rendered page; only the display simulation needs a client boundary.
+
+The public visual references were the [2025 August photograph of the large Seoul Station screen](https://www.fnnews.com/news/202508221330254248), [the 2025 December station photograph](https://www.yna.co.kr/view/AKR20251223017600004), the [Duotone TIDS implementation case](https://ditoday.com/project/%EC%BD%94%EB%A0%88%EC%9D%BC-%EC%84%9C%EC%9A%B8%EC%97%AD-tids-%EB%94%94%EC%A7%80%ED%84%B8-%EC%82%AC%EC%9D%B4%EB%8B%88%EC%A7%80/), and [the Korail design center interview in DesignDB](https://www.designdb.com/?act=view&bbsno=3159&menuno=1278&siteno=15). They establish the observed upper guidance region, platform schematic, horizontally aligned departure cards, prominent time and platform, blue boarding cards, muted waiting cards and directional strip. The interview explains the importance of the final fifteen minutes of a passenger's journey, the fixed information locations across languages, and the spatial correspondence between the cards and platforms. The implemented study uses original HTML, CSS and SVG, not embedded photographs, an official timetable, a copied logo, or railway operational data. The schematic, destinations, train numbers and times are explicitly synthetic.
+
+The index at /third-portfolio/ui-shows/ reads its catalogue from catalog.ts; each entry contains a stable slug, exhibit number, Korean and English title, category and description. Native relative anchors with target blank and noopener/noreferrer preserve navigation under either the portfolio prefix or the dedicated host. The exhibit at /third-portfolio/ui-shows/seoul-station-tids/ renders SeoulDepartureBoard on a blank white or black stage driven by the existing theme. The global announcement remains present because the repository requires it on every Next page. The board itself retains the dark signage palette regardless of the outer theme. The React composition separates the schematic platform diagram, train cards and stateful display controller. A deterministic data model supplies sorted departures, the eight-card viewport and the inclusive fifteen-minute boarding threshold. The visible clock advances through a fictional twenty-minute loop; departed cards leave and later cards enter. The timer is cleaned up, skips work in a hidden document, and respects reduced-motion preferences by default. The explicit simulation controls and disclosure are part of the board, not additional exhibition content. CSS Grid changes eight columns into four and then two at narrower widths, instead of forcing unreadably tiny cards.
+
+The first model test run passed clock formatting and the fifteen-minute threshold but exposed a real defect: late in the simulation only seven upcoming trains remained, rather than eight. One additional synthetic departure was added after the existing sample window. The same three tests were then run again in Node 24.14.0 and all passed, including every minute in the twenty-minute loop, unsorted input, the exact boarding boundary, removal after departure, and midnight formatting. Scoped ESLint on app/third-portfolio/ui-shows completed with exit code zero. These are source checks, not browser measurements or a pixel-identical validation. No screenshot has been fabricated. The repository currently prohibits browser automation; actual screen comparison and viewport acceptance therefore remain open.
+
+Cloudflare API inspection showed the existing iris-theme Worker connected to iristheme.rhee.life and an active rhee.life zone. No existing DNS record or Worker domain for the requested nested hostname was found, and the URL rewrite phase had no entrypoint ruleset (404 / 10003). The deployment design keeps one native main build and the canonical portfolio path, declares the requested hostname on the existing Worker, and uses a host-scoped URL rewrite for exhibition paths only; shared Next assets, fonts and global journal links must pass through unchanged. The independent branch and review remain the source publication boundary. A domain declaration or control-plane mutation is not evidence that the new exhibit is live. Main integration requires explicit authorization according to AGENTS.md; actual build, HTTPS and routing verification must be recorded separately, and the earlier production route inventory remains historical.
+
+<!-- journal:ko -->
+### 2026년 12월 6일: UI Shows를 개설하고 서울역 열차 출발 안내 전광판 재현
+
+소유자는 현행 제3 포트폴리오 아래에 인터페이스 조각을 하나씩 모으는 독립 전시 아카이브를 요청했다. 작품마다 비어 있는 전시 페이지 하나에 컴포넌트 하나를 배치하고, 별도 목록과 ui.shows.rhee.life라는 추가 접속 도메인을 둔다. 목적은 관찰과 재현을 통한 제작 실습이다. 세상에 이미 존재하는 디지털·아날로그 인터페이스를 관찰하고 그 뒤에 있는 경험과 정보 구조를 이해한 다음 독자적으로 작성한 React 컴포넌트로 보존한다. 새로운 전체 화면 포트폴리오 서사나 Portfolio Shows, 구 제3 포트폴리오를 대체하는 작업은 아니다. 첫 과제는 서울역 대형 열차 출발 안내 전광판이며 비공개 참고자료를 제공받거나 요구하지 않았다.
+
+12월 5일 main의 c16c1445d62344ee6b5e780ebd90f5b64b6b269f에서 기존 전체 경로 목록과 한·영 원본 개발기를 기준으로 시작했다. 별도의 임시 복제본과 feat/20261205-ui-shows-seoul-tids 브랜치를 사용하여 다른 에이전트의 작업과 격리했다. 현재 소스 트리는 말미 슬래시를 사용하는 Next App Router 정적 내보내기, 공용 테마 변수, 전역 개발 공지, 내보내기 이후 목적지를 검증하는 헤더 Index를 갖추고 있다. 인터랙티브 전광판 구현에 앞서 설치된 Next의 서버·클라이언트 컴포넌트 및 정적 내보내기 문서를 확인했다. 목록은 서버 렌더링 페이지로 유지하고, 전광판 시뮬레이션만 클라이언트 경계 안에 둔다.
+
+공개 시각 자료로 [2025년 8월 서울역 대형 전광판 사진](https://www.fnnews.com/news/202508221330254248), [2025년 12월 서울역 현장 사진](https://www.yna.co.kr/view/AKR20251223017600004), [듀오톤의 TIDS 구축 사례](https://ditoday.com/project/%EC%BD%94%EB%A0%88%EC%9D%BC-%EC%84%9C%EC%9A%B8%EC%97%AD-tids-%EB%94%94%EC%A7%80%ED%84%B8-%EC%82%AC%EC%9D%B4%EB%8B%88%EC%A7%80/), [DesignDB의 코레일 디자인센터 인터뷰](https://www.designdb.com/?act=view&bbsno=3159&menuno=1278&siteno=15)를 조사했다. 상단 안내 영역, 승강장 도식, 가로로 배열된 열차별 카드, 큰 출발 시각과 타는 곳 번호, 탑승 안내의 파란 카드와 대기의 저채도 카드, 하단 동선 띠를 관찰할 수 있었다. 인터뷰에서는 여객 여정의 마지막 15분, 언어가 바뀌어도 고정된 정보 위치, 카드 배열과 물리적 승강장 배치의 대응 관계를 설명한다. 이번 실습은 직접 작성한 HTML, CSS, SVG를 이용한다. 사진 삽입, 공식 열차 시간표, 복제 로고 또는 실제 철도 운영 데이터가 아니며 도식·목적지·열차번호·시각은 가상 예시임을 명시한다.
+
+/third-portfolio/ui-shows/ 목록은 catalog.ts에 등록된 고유 슬러그, 작품 번호, 한·영 이름, 분류, 설명을 읽는다. target blank 및 noopener/noreferrer를 설정한 일반 상대 주소 앵커로 포트폴리오 경로와 전용 호스트에서 동일하게 새 탭 탐색을 할 수 있도록 했다. /third-portfolio/ui-shows/seoul-station-tids/ 전시는 기존 테마에 따라 흰색 또는 검은색인 비어 있는 스테이지에 SeoulDepartureBoard를 렌더링한다. 저장소가 모든 Next 페이지에 요구하는 전역 개발 공지는 유지한다. 바깥 테마가 바뀌어도 전광판 자체의 어두운 안내 화면 색상은 유지한다. React 구성에서 승강장 도식, 열차 카드, 상태를 제어하는 전광판을 분리했다. 결정론적 데이터 모델은 출발순 정렬, 여덟 카드의 표시 구간, 출발 15분 전을 포함하는 탑승 안내 판정을 제공한다. 표시 시계는 가상의 20분 주기를 돌고 출발한 카드는 빠지고 뒤의 카드가 들어온다. 타이머는 정리되며 문서가 숨겨져 있을 때 갱신을 건너뛰고 기본적으로 동작 줄이기 설정을 존중한다. 시뮬레이션 조작과 가상정보 표기는 전광판의 일부로 넣어 별도 전시 콘텐츠를 만들지 않았다. CSS Grid는 좁은 폭에서 여덟 열을 네 열과 두 열로 바꿔 카드를 지나치게 작게 축소하지 않도록 했다.
+
+첫 모델 테스트에서 시간 포맷과 15분 경계 검사는 통과했으나 실제 결함이 발견됐다. 시뮬레이션 후반의 남은 열차가 일곱 편뿐이어서 여덟 카드가 유지되지 않았다. 기존 예시 구간보다 뒤의 가상 출발 한 편을 추가했고 Node 24.14.0에서 동일한 세 테스트를 재실행하여 모두 통과했다. 20분 루프의 매 분, 역순 입력, 정확한 탑승 경계, 출발 이후 제거, 자정 시각 포맷을 검증했다. app/third-portfolio/ui-shows에 대한 범위 제한 ESLint는 종료 코드 0으로 끝났다. 이는 소스 검사이지 브라우저 측정이나 픽셀 단위 일치 검증은 아니다. 실제로 촬영하지 않은 화면을 만들지 않았다. 현재 저장소의 브라우저 자동화 금지 규칙으로 인해 실제 화면 비교와 화면 폭별 수용 검증은 남아 있다.
+
+Cloudflare API에서 iristheme.rhee.life에 연결된 기존 iris-theme Worker와 활성 rhee.life 영역을 확인했다. 요청한 다단계 서브도메인의 기존 DNS 레코드나 Worker 도메인은 없었으며 URL 재작성 단계에는 진입점 규칙 집합이 없었다(404 / 10003). 배포 설계는 단일 native main 빌드와 정식 포트폴리오 경로를 유지하고 기존 Worker에 해당 호스트를 선언한 후 전시 경로에 한정된 호스트 조건 URL 재작성을 적용하는 것이다. 공용 Next 자산, 폰트와 전역 개발기 링크는 그대로 통과해야 한다. 격리 브랜치와 리뷰는 원천 공개의 경계로 유지한다. 도메인 선언이나 관리 설정 변경만으로 새 전시가 운영 중이라고 할 수 없다. AGENTS.md에 따라 main 통합은 명시적 허가가 필요하며 실제 빌드, HTTPS, 경로 검증을 별도로 기록해야 한다. 앞선 운영 경로 목록은 역사적 기록으로 보존한다.
+
+<!-- journal:end -->
+
 
 ## Recorded commit sequence
 

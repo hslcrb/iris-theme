@@ -108,3 +108,12 @@ Added in the 5 December 2026 integration of PRs #66 and #67. The earlier 34-page
 This independent route adds one authored page to the preceding inventory (39 total, with two separate metadata endpoints). The earlier snapshots remain historical. The public URL identifies the intended route, not a production verification. Search discovery remains unchanged.
 
 독립 전시 경로 한 개를 추가하여 앞선 원천 목록 기준 작성 페이지 39개(메타데이터 주소 별도 2개)로 기록한다. 이전 조사 결과는 유지한다. 위 주소는 예정 운영 경로이며 배포 검증 결과가 아니다. 검색 색인 정책은 변경하지 않는다.
+
+## UI Shows · 독립 인터페이스 전시 (2 additional pages)
+
+| URL | Purpose · 용도 |
+| --- | --- |
+| [`/third-portfolio/ui-shows/`](https://iristheme.rhee.life/third-portfolio/ui-shows/) | Interface archive index · UI 전시 목록 |
+| [`/third-portfolio/ui-shows/seoul-station-tids/`](https://iristheme.rhee.life/third-portfolio/ui-shows/seoul-station-tids/) | Seoul Station TIDS study · 서울역 열차 안내 전광판 재현 |
+
+Added by the isolated UI Shows task; 41 authored pages and two metadata endpoints in this source snapshot. The additional hostname is an alias, not another exported page. This is not a production verification.
