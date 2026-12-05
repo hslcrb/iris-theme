@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 4cd92ee16daaf437e3a37507aa04517f21ee7041 -->
+<!-- announcement:revision 6a0fee3d0364bac3dacdf0bedf4d3fccfdeac932 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6206,6 +6206,45 @@ PR 61의 main 커밋 35df47ad3c3ba178b1a2fad6a961238999536115에 대한 네이�
 수정은 커밋된 문서만 게시하는 정책과 Lemonade 스킬 패키지 전체를 명시적으로 제외하는 범위를 보존한다. SHA-256 기반 원문 자산 및 게시 범위도 변경하지 않는다. 시험 자료는 목록의 전체 커밋 SHA, 혼동을 일으킨 필드의 부재 및 새 커밋 이후 식별자의 변경을 추가 검사한다.
 
 수정된 생성기와 시험 파일을 로컬에서 복원했으며 Git 블롭 해시가 게시된 수정본과 일치했다. Node 22.16.0에서 node --test scripts/test-repository-documents.mjs를 실행한 결과 두 시험이 통과했고 실패는 0개였다. 수정 이후의 전체 네이티브 빌드 및 운영 배포는 별도 증거이며 이 항목은 아직 성공하지 않은 배포를 성공으로 기록하지 않는다.
+
+<!-- journal:end -->
+
+
+<a id="repository-docs-git-history"></a>
+<!-- announcement:entry {"anchor":"repository-docs-git-history","en":"Read document revision history from a static Git index without REST API requests.","ko":"REST API 요청 없이 Git 정적 목록으로 문서 리비전을 열람하도록 개선했습니다."} -->
+
+<!-- journal:en -->
+
+<!-- announcement:record {"en":"Independent document revision delivery from the Git object history","ko":"Git 객체 이력에 기반한 독립적인 문서 리비전 제공"} -->
+### 5 December 2026: Independent document revision delivery from the Git object history
+
+The owner asked whether the document revision feature could operate without the GitHub REST API. The preceding document archive and compiler correction were already merged in PRs 61 and 62. Cloudflare's native build 1087d21a-234b-42ed-83eb-7114f0e151c4 for main commit 066613ffe70178879b4d3a1949786d54186a06dc subsequently reported success and deployment version cbdd26ab-9030-4dfe-8f10-f7f34f140adc. This is the preceding release, not evidence that the new revision implementation has been deployed. Previously the reader requested GitHub's commit collection whenever the visitor opened or paginated a document's history, and the historical verification attempted a separate contents metadata request. Both operations depended on the public REST service and its request quota. The existing public Raw URL already provides the original bytes of a file at an exact commit, so the metadata and the document body can be obtained through separate mechanisms without REST requests.
+
+The first implementation commit 279501622cf16c97ece3d60726be1d3f411a7522 adds scripts/repository-document-history.mjs. After the document generator has selected eligible regular Git blobs at HEAD, the new module passes precisely those document paths to one NUL-delimited Git log traversal. It records the full commit SHA, committer date, subject and resulting Git blob SHA-1 for each revision. Full-history traversal retains reachable commits from merged branches, and merge diffs use the first parent without repeating the entire history for every document. Literal pathspecs preserve paths containing spaces, Korean characters and brackets. Deleted or non-regular file states are not offered as readable revisions; previous readable states of a restored path remain available. The directory exclusion for Lemonade applies before the history traversal, so nested skill documents cannot enter the revision index.
+
+The generator writes history-<commit>.json alongside the existing catalogue and content-addressed text assets, removes obsolete history indexes and logs the revision count and checkout coverage. The filename and embedded commit identify the same snapshot as the catalogue. This adds one metadata file to the export rather than one HTML page or a complete archived document body for every revision. For ordinary development the generator uses the available Git history without fetching. For a production build with a shallow checkout, the explicit complete-history option makes one filtered Git fetch for the pinned commit, requesting commit and tree history without historical media blobs and limiting the attempt to 45 seconds. If the checkout remains shallow, the resulting index explicitly reports incomplete coverage instead of pretending that all history is known. Full-checkout indexing does not issue that fetch. Its actual runtime and history size on the production repository have not yet been measured.
+
+The second implementation commit ee55b9d250dddcb14b2b2b9a55c6c5e44f0917d0 updates the TSX reader, type declarations and export validation. The visitor loads the site's static history index only when requesting the list or verifying a past revision; additional groups of fifty entries are revealed locally. A historical document still uses the commit-pinned public Raw URL, not the REST contents endpoint. The reader calculates SHA-256 from the exact response bytes and reconstructs the Git blob SHA-1 from those bytes and the Git object header. It compares the latter with the static index when a matching commit is present. A mismatch prevents rendering. A missing index or an unindexed manual commit is explicitly unverified, rather than falsely reported as verified. An explicitly selected revision equal to the deployed commit uses the local SHA-256-addressed asset and the existing snapshot verification. The GitHub web, Raw and optional API metadata links remain available as manual destinations. Raw host availability is still required for older bodies. SHA-256 and Git blob verification are integrity checks, not digital signatures or assertions of commit authorship.
+
+The history index is checked during static export for its version, matching snapshot commit, exact catalogue path set, valid unique revision identifiers, blob identifiers and field types. Current-commit history entries are compared with the exported document bytes. The previous snapshot integrity and Lemonade exclusion checks remain in place. The README now describes the independent delivery path and the limits. Paths renamed before their current filename are not automatically followed; deleted documents absent from the current catalogue are not published. No new dependency, GitHub Actions workflow, token or server-side application endpoint was introduced.
+
+The isolated local verification used Node 22.16.0 and Git 2.47.3. The first history fixture encountered a missing parent directory after Git removed the only file in that directory; restoring the fixture now recreates the directory before writing. The five reconstructed source files were verified against their published Git blob identifiers before executing node --test scripts/test-repository-documents.mjs scripts/test-repository-document-history.mjs. All four tests passed, with zero failures or skips. The cases exercise a real temporary Git repository with a merged branch, Unicode and literal path characters, exact historical blob identifiers, deletion and restoration, a shallow clone, tracked-only publication, excluded skills, deduplicated assets, and cleanup of obsolete snapshot indexes. Local GitHub DNS resolution prevented obtaining the complete production checkout, so the full Next build, lint, browser navigation, actual historical Raw request and production history-fetch attempt were not executed for this change. The earlier successful Cloudflare build is recorded separately; it must not be counted as a test of the new branch. Implementation, verification and journal writing were performed as separate passes in this session.
+
+<!-- journal:ko -->
+
+### 2026년 12월 5일: Git 객체 이력에 기반한 독립적인 문서 리비전 제공
+
+소유자는 GitHub REST API 없이도 문서 리비전 기능을 동작시킬 수 있는지 물었다. 앞선 문서 아카이브와 컴파일 오류 수정은 이미 PR 61 및 62에서 병합했다. 이후 main 커밋 066613ffe70178879b4d3a1949786d54186a06dc에 대한 Cloudflare 네이티브 빌드 1087d21a-234b-42ed-83eb-7114f0e151c4가 성공했고 배포 버전 cbdd26ab-9030-4dfe-8f10-f7f34f140adc를 보고했다. 이는 앞선 릴리스이며 새 리비전 구현이 배포됐다는 증거가 아니다. 기존 열람기는 방문자가 문서 이력을 펼치거나 다음 페이지를 요청할 때마다 GitHub의 커밋 목록을 요청하고 과거 원문 검증에서는 별도의 contents 메타데이터 요청을 시도했다. 두 과정 모두 공개 REST 서비스와 요청 한도에 의존했다. 기존 공개 Raw 주소는 정확한 커밋의 파일 원본 바이트를 제공하므로 메타데이터와 본문을 서로 다른 방식으로 확보하여 REST 요청 없이도 동작시킬 수 있다.
+
+첫 번째 구현 커밋 279501622cf16c97ece3d60726be1d3f411a7522는 scripts/repository-document-history.mjs를 추가했다. 문서 생성기가 HEAD의 적격 일반 Git 블롭을 선택한 뒤 새 모듈은 해당 문서 경로만 NUL 구분 방식의 Git log 순회 한 번에 전달한다. 각 리비전의 전체 커밋 SHA, 커미터 날짜, 제목 및 결과 Git 블롭 SHA-1을 기록한다. 전체 이력 순회는 병합된 브랜치에서 도달 가능한 커밋을 보존하고 병합 커밋의 차이는 첫 번째 부모 기준으로 계산하되 문서별로 전체 이력을 반복하지 않는다. 리터럴 경로 지정은 공백, 한국어 및 대괄호가 있는 경로를 보존한다. 삭제되거나 일반 파일이 아닌 상태는 읽을 수 있는 리비전으로 제공하지 않으며 복원된 경로의 앞선 읽을 수 있는 상태는 유지한다. Lemonade 디렉터리 제외는 이력 순회 전에 적용되므로 내부 스킬 문서는 리비전 목록에 들어가지 않는다.
+
+생성기는 기존 목록 및 콘텐츠 주소형 텍스트 자산과 함께 history-<commit>.json을 작성하고 오래된 이력 인덱스를 삭제하며 리비전 수와 체크아웃 범위를 로그에 기록한다. 파일명과 내장 커밋은 문서 목록과 같은 스냅숏을 가리킨다. 이 구조는 리비전마다 HTML 페이지나 전체 과거 문서 본문을 추가하는 대신 내보내기에 메타데이터 파일 하나만 추가한다. 일반 개발에서는 네트워크 요청 없이 확보된 Git 이력을 사용한다. 운영 빌드가 얕은 체크아웃인 경우 명시적 complete-history 옵션은 고정 커밋에 대해 필터링된 Git fetch를 한 번 수행하여 과거 미디어 블롭 없이 커밋과 트리 이력을 요청하고 시도를 45초로 제한한다. 체크아웃이 여전히 얕으면 모든 이력이 확보된 것처럼 표현하지 않고 인덱스의 범위가 불완전함을 명시한다. 완전한 체크아웃에서는 해당 fetch를 실행하지 않는다. 운영 저장소에서의 실제 수행 시간과 이력 크기는 아직 측정하지 않았다.
+
+두 번째 구현 커밋 ee55b9d250dddcb14b2b2b9a55c6c5e44f0917d0는 TSX 열람기, 타입 선언 및 내보내기 검증을 갱신했다. 방문자는 이력 목록을 요청하거나 과거 리비전을 검증할 때만 사이트 자체 정적 이력 인덱스를 불러오고 추가 항목은 로컬에서 50개씩 표시한다. 과거 문서 본문은 REST contents 엔드포인트가 아닌 커밋에 고정된 공개 Raw 주소를 계속 사용한다. 열람기는 정확한 응답 바이트에서 SHA-256을 계산하고 그 바이트에 Git 객체 헤더를 붙여 Git 블롭 SHA-1을 계산한다. 해당 커밋이 존재하면 후자를 정적 목록의 값과 비교한다. 불일치하면 렌더링을 차단한다. 목록이 없거나 직접 입력한 커밋이 목록에 포함되지 않으면 검증됐다고 오인시키지 않고 미검증으로 명시한다. 선택한 리비전이 배포 커밋과 동일하면 로컬 SHA-256 주소형 자산 및 기존 스냅숏 검증을 사용한다. GitHub 웹, Raw 및 선택적인 API 메타데이터 링크는 직접 이동 가능한 주소로 유지한다. 과거 본문에는 여전히 Raw 호스트 접근이 필요하다. SHA-256 및 Git 블롭 검증은 무결성 검사이며 전자서명이나 커밋 작성자에 대한 증명이 아니다.
+
+정적 내보내기 과정에서 이력 인덱스의 버전, 일치하는 스냅숏 커밋, 정확한 문서 목록 경로 집합, 유효하고 중복되지 않는 리비전 식별자, 블롭 식별자 및 필드 타입을 검사한다. 현재 커밋의 이력 항목은 내보낸 문서 바이트와 대조한다. 앞선 스냅숏 무결성 및 Lemonade 제외 검사는 유지했다. README에는 독립적인 제공 경로와 한계를 설명했다. 현재 파일명 이전에 변경된 경로는 자동으로 따라가지 않으며 현재 목록에 없는 삭제 문서는 게시하지 않는다. 새 의존성, GitHub Actions 워크플로, 토큰 또는 서버 측 응용 프로그램 엔드포인트를 추가하지 않았다.
+
+격리된 로컬 검증은 Node 22.16.0과 Git 2.47.3을 사용했다. 최초 이력 시험 자료에서 Git이 디렉터리의 마지막 파일을 삭제한 뒤 상위 디렉터리가 없어 오류가 발생했다. 복원 시험에서 파일을 작성하기 전에 디렉터리를 다시 생성하도록 수정했다. 로컬에서 복원한 다섯 소스 파일은 게시된 Git 블롭 식별자와 일치함을 확인한 뒤 node --test scripts/test-repository-documents.mjs scripts/test-repository-document-history.mjs를 실행했다. 네 시험이 모두 통과했으며 실패와 건너뛰기는 각각 0개였다. 실제 임시 Git 저장소에서 병합된 브랜치, 유니코드 및 리터럴 경로 문자, 정확한 과거 블롭 식별자, 삭제와 복원, 얕은 클론, 커밋된 파일만 게시하는 정책, 스킬 제외, 중복 자산 제거 및 오래된 스냅숏 인덱스 정리를 시험했다. 로컬 GitHub DNS 이름 확인 실패로 전체 운영 체크아웃을 확보하지 못해 이번 변경의 전체 Next 빌드, 린트, 브라우저 이동, 실제 과거 Raw 요청 및 운영 이력 fetch 시도는 실행하지 못했다. 앞선 Cloudflare 성공 빌드는 별도 기록으로 유지하며 새 브랜치의 시험 결과로 계산하지 않는다. 구현, 검증 및 개발기 작성은 같은 세션에서 분리된 단계로 수행했다.
 
 <!-- journal:end -->
 
