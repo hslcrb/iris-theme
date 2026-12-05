@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { assetRoot, commitPattern, digestPattern, documentHref, repository, sourceLinks, type DocumentCatalogue, type DocumentEntry } from "@/lib/repository-documents.mjs";
+import { assetRoot, commitPattern, digestPattern, documentHref, documentTitle, repository, sourceLinks, type DocumentCatalogue, type DocumentEntry } from "@/lib/repository-documents.mjs";
 import MarkdownView from "./MarkdownView";
 
 type Ready = { state: "ready"; catalogue: DocumentCatalogue; doc: DocumentEntry; ref: string; revision: string; source: string; sha256: string; integrity: "snapshot" | "git" | "unverified" | "binary" };
@@ -105,10 +105,10 @@ function ReadyReader({ data }: { data: Ready }) {
     return <>
         <section className="docs-reader-head">
             <p className="docs-kicker">{revision ? "HISTORICAL REVISION" : "DEPLOYED SNAPSHOT"}</p>
-            <h1>{doc.title}</h1><p className="docs-path">{doc.path}</p>
+            <h1>{revision && doc.format === "markdown" ? documentTitle(source, doc.path) : doc.title}</h1><p className="docs-path">{doc.path}</p>
             <div className="docs-actions">
                 {revision && <a href={documentHref(doc.path)}>배포 최신본</a>}
-                <a href={links.source}>GitHub 원본 ↗</a><a href={links.raw}>Raw 원문 ↗</a>
+                <a href={links.source}>GitHub 원본 ↗</a><a href={links.raw}>Raw 원문 ↗</a><a href={links.metadata}>GitHub API 메타데이터 ↗</a>
                 {doc.format !== "binary" && !revision && <a href={assetRoot + doc.sha256 + ".txt"} download={doc.path.split("/").at(-1)}>배포 원문 다운로드</a>}
             </div>
             <dl className="docs-integrity">
