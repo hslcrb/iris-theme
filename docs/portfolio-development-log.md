@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 38b16f510d104bc79e4383296e70d5e8be9d8dfe -->
+<!-- announcement:revision e67f41d4ffaba59e4a4961c80c28155804e37464 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4881,6 +4881,13 @@ The owner requested a Korean, English and Japanese history compiled from a singl
 
 The partial investigation used pinned files, recent commit metadata and two comparisons. The first attempt to construct a Git tree used an incorrect commit metadata shape and stopped before the tree write; the subsequent Git data endpoint supplied the correct tree. The source and generator were committed separately. In the connector JavaScript runtime the actual generator functions accepted five matched sections in each language and nine evidence links, rejected five malformed inputs and demonstrated Korean-source changes without changing the other two language editions. The separate Node test command and full Next.js build were not executed. A local git ls-remote command failed with exit 128 and the message Could not resolve host: github.com; the available Node v22.16.0 is also below the documented minimum. Full ancestry, visual inspection, typechecking, browser accessibility and export verification remain outstanding. No browser automation, production deployment, merge or independent subagent is claimed. The announcement revision is computed with Git blob SHA-1 over the normalized source, matching the existing registration algorithm; the npm registration command itself is not executed in this environment.
 
+
+### 5 December 2026: P09 review follow-up
+
+On Node v22.16.0, `node scripts/compile-integrated-history.mjs` generated the trilingual TSX (exit 0); `node --test scripts/test-integrated-history.mjs` passed 4 of 4 tests (exit 0). A scoped Python count confirmed zero U+2014 characters in the Markdown, compiler, test and generated TSX. The source had 16 occurrences and the compiler had one. Git blob hashes matched the fetched baseline and the tested replacements; the generated TSX blob hash is 595ff5a3db811b81947e4c6819ae2a7840cd44b3. The generator output remains ignored under the existing artifacts policy. The one-evidence-per-paragraph rationale is documented in each language.
+
+`git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main` exited 128: Could not resolve host: github.com. The full journal was read through the GitHub connector, but local download was blocked. `node scripts/verify-announcement-export.mjs` was actually invoked once using the unchanged verifier and library; it exited 1 with `ENOENT: no such file or directory, open 'docs/portfolio-development-log.md'` in the partial local checkout. No production export was available and no export PASS, full build or deployment is claimed. The announcement revision is recalculated from the full normalized journal using Git blob SHA-1; the existing announcement anchor and historical content are retained.
+
 <!-- journal:ko -->
 ## Part XLIV: 근거와 연결되는 통합 역사 리더
 
@@ -4890,10 +4897,17 @@ The partial investigation used pinned files, recent commit metadata and two comp
 
 부분 조사에는 고정 소스, 최근 커밋 메타데이터 및 두 비교 구간을 사용하였다. Git tree 구성의 첫 시도는 잘못된 커밋 메타데이터 형태를 사용하여 tree 쓰기 전에 중단되었고 이후 Git 데이터 엔드포인트에서 정확한 tree를 확보하였다. 원천과 생성기를 구분하여 커밋하였다. 커넥터 JavaScript 실행 환경에서 실제 생성기 함수는 세 언어마다 대응하는 다섯 절과 아홉 근거 링크를 받아들였고 잘못된 입력 다섯 건을 거부했으며 한국어 원천 변경이 다른 두 언어를 변경하지 않음을 확인하였다. 별도 Node 시험 명령과 전체 Next.js 빌드는 실행하지 못하였다. 로컬 git ls-remote 명령은 종료 코드 128과 Could not resolve host: github.com 메시지로 실패하였고 사용 가능한 Node v22.16.0 역시 문서의 최소 버전에 미달한다. 전체 조상 조사, 시각 검토, 타입 검사, 브라우저 접근성 및 export 검증은 남아 있다. 브라우저 자동화, 운영 배포, 병합 또는 독립 서브에이전트 실행을 주장하지 않는다. 공지 revision은 기존 등록 알고리즘과 동일하게 정규화 원천의 Git blob SHA-1으로 계산하며 npm 등록 명령 자체는 이 환경에서 실행하지 못하였다.
 
+
+### 2026년 12월 5일: P09 리뷰 보완
+
+Node v22.16.0에서 `node scripts/compile-integrated-history.mjs`로 삼언어 TSX를 생성하였다(종료 0). `node --test scripts/test-integrated-history.mjs`는 4개 시험 모두 통과하였다(종료 0). 범위를 제한한 Python 문자 계수에서 Markdown, 생성기, 시험 및 생성 TSX의 U+2014는 모두 0건이었다. 원천 16건과 생성기 1건을 정리하였다. Git blob 해시를 조회 원본 및 시험한 수정본과 대조했으며 생성 TSX의 blob 해시는 595ff5a3db811b81947e4c6819ae2a7840cd44b3이다. 기존 artifacts 제외 정책을 유지한다. 문단당 근거 한 개의 이유를 세 언어에 명시하였다.
+
+`git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main`은 종료 코드 128 및 Could not resolve host: github.com으로 실패하였다. 전체 개발기는 GitHub 커넥터로 읽었으나 로컬 다운로드는 차단되었다. 변경하지 않은 검증기와 라이브러리로 `node scripts/verify-announcement-export.mjs`를 실제 한 차례 실행하였으며 부분 로컬 작업본에서 `ENOENT: no such file or directory, open 'docs/portfolio-development-log.md'`로 종료 코드 1을 반환하였다. 실제 export 산출물을 확보하지 못하였으므로 export PASS, 전체 빌드 또는 배포 성공을 주장하지 않는다. 전체 정규화 개발기의 Git blob SHA-1로 공지 revision을 재계산하고 기존 공지 앵커와 앞선 기록을 보존한다.
+
 <!-- journal:end -->
 
 <a id="third-portfolio-sonic-studio-20261205"></a>
-<!-- announcement:entry {"anchor":"third-portfolio-sonic-studio-20261205","en":"New interactive Sonic Studio portfolio study with a replaceable 3D stage.","ko":"교체형 3D 스테이지와 스크롤 모션을 적용한 Sonic Studio 포트폴리오 연구 페이지 추가."} -->
+<!-- announcement:entry {"anchor":"third-portfolio-sonic-studio-20261205","en":"Sonic Studio: interactive 3D stage, scroll composition and expanded engineering record.","ko":"Sonic Studio의 교체형 3D 스테이지·스크롤 구성과 상세 개발 기록을 추가했습니다."} -->
 <!-- journal:en -->
 ## Part XLV: A tactile standalone portfolio study
 
@@ -4915,6 +4929,24 @@ The implementation was split into source commits for the replaceable stage and m
 
 The actual local command `node --test /tmp/sonic-check/stage-motion.test.mjs` returned three passes and zero failures. The two locally tested files were checked by `git hash-object`: stage-motion.mjs is 822b3f81e1d0c81af4bb7c4daf32a0de840719b4 and stage-motion.test.mjs is ccb8ec01096586d294512d5db14c291633e8bf41; both match the published GitHub blobs. The tests cover centered and bounded pointer input, zero-size input, non-overshooting damping, the long-frame cap and reveal boundaries. A full checkout could not be obtained: `git ls-remote` returned exit 128 and Could not resolve host: github.com. The local Node version is v22.16.0. Consequently the Next.js build, TypeScript and lint of the complete application, browser-based visual comparison and responsive or WebGL runtime verification have not been performed. Browser automation was not used, consistent with the repository rule. The journal registration is performed through the same normalized Git-blob SHA-1 calculation as the repository's registration command; running the npm registration command itself and the complete journal compiler remains pending. No independent subagent, perfect visual match, merge or production deployment is claimed. Concurrent journal edits must be reconciled and the combined journal registered again before any authorized integration.
 
+### 5 December 2026: Reconstruct the source-level interaction and asset boundaries
+
+The follow-up separates actual source behavior from the visual impression of the private reference. The hero uses the temporary box and its own WebGL lifecycle; the composition and project content do not depend on the future model. The camera uses a 34-degree field of view, the placeholder dimensions are 2.45 by 2.8 by 1.1 scene units, and the pointer range is normalized to minus one through one. The neutral pose and bounded position and rotation response belong to the stage component, rather than the image gallery. The damping function caps elapsed time at 0.05 seconds and the stage caps device pixel ratio at 1.5 and a nominal 1.5-million-pixel budget. These values describe the implemented approximation, not measurements of the reference model.
+
+The gallery progress is derived from its viewport position, with opposite horizontal offsets applied to the two rails. The reveal function maps the target's layout position from 94 percent to 67 percent of the viewport height to the zero-to-one interval. The stylesheet maps that value to opacity, a maximum 25-pixel translation and a maximum 5-pixel blur. The project cards use increasing stacking order and native sticky positioning; at a width of 600 pixels or less the cards return to document flow and the gallery becomes horizontally scrollable. Reduced motion bypasses the progressive reveal and sticky overlap. This separation is deliberate: replacing the temporary geometry should not require rewriting the narrative sequence or its styling.
+
+![Source-derived stage, gallery, reveal, services and project-card diagram](images/development/sonic-studio-interaction-20261205.svg)
+
+The diagram is newly authored from the implementation, not captured from either the private recording or a running browser. Its simplified panels communicate relationships and lifecycle boundaries; they are not pixel-accurate screenshots. The public project content uses existing assets from the repository, and no reference frames or filename are included.
+
+### 5 December 2026: Recheck the published branch and reconcile the concurrent journal
+
+After the previous response was interrupted, the GitHub API was queried again rather than repeating branch creation or relying on a local clone. [PR #52](https://github.com/hslcrb/iris-theme/pull/52) was open at head 108c7cb13d82fbb71e5581b3723dfa67733dd743. Its original nine changed files consist of eight files in the new route and the canonical journal. The current main had advanced to 2af1caa63f2248c4cb1ccf10954e9bac8931e5c5; the comparison from the original base found two intervening commits and four changed files, all associated with the integrated history and its review. GitHub returned mergeable false and mergeable state dirty for PR #52. The open coastal-gallery PR #51 shares only the canonical journal path, not the route files.
+
+The reconciliation uses the newer main tree as its base, retains the eight exact task blobs, and carries forward the task's anchored bilingual narrative without replacing the newer main's P09 review paragraphs. The previous normalized announcement hashes for both journal versions were independently recomputed by the GitHub blob API and matched. The combined source is resealed in the same way and the updated announcement describes the expanded study documentation. The merge ancestry is recorded on the isolated branch using the previous task head as first parent and the inspected main as second parent, with a non-forced expected-head ref update. No write to main, another contributor's branch, or generated artifact is required.
+
+For a fresh check, the two local motion test files were matched to the published blob hashes and `node --test stage-motion.test.mjs` was run again: three passes, zero failures. GitHub source inspection found 33 distinct CSS module references with no missing class selector, five static fragment destinations with corresponding IDs, exactly one BoxGeometry construction, and ten distinct image paths, all present in the latest main tree. The complete recursive tree response was not truncated and contains no existing sonic-studio route. These checks verify source consistency and input assets, not actual image decoding or rendered appearance. The local full Next.js build and visual/runtime verification remain unexecuted; no CI or production success is implied. PR #51 remains independent and may require another journal reconciliation if it merges first.
+
 <!-- journal:ko -->
 ## Part XLV: 촉각적인 독립 포트폴리오 연구
 
@@ -4935,6 +4967,24 @@ The actual local command `node --test /tmp/sonic-check/stage-motion.test.mjs` re
 교체형 스테이지와 모션 함수, 독립 페이지 구성 및 방어적 보정을 소스 커밋으로 분리하였다. 보정 단계에서는 이전 CSS 이동량이 다음 스크롤 표본에 다시 영향을 주지 않도록 등장 효과 측정을 레이아웃 오프셋으로 변경하였다. WebGL 컨텍스트 손실 플래그를 추가하여 복구 전에는 가시성 또는 미디어 쿼리 이벤트로 루프가 재시작하지 않게 하였으며, 모바일 갤러리는 수평 스크롤이 가능하도록 하였다. 이는 브라우저에서 실제 장애가 관찰되었다는 주장이 아니라 소스 검토에 따른 보정이다. 공용 전역 공지, 포트폴리오 글꼴 범위 및 기존 내비게이션은 보존하며 공용 경로는 다시 작성하지 않는다.
 
 실제 로컬 명령 `node --test /tmp/sonic-check/stage-motion.test.mjs`은 3건 통과, 0건 실패를 반환하였다. 로컬 시험 파일 두 개를 `git hash-object`로 확인하였다. stage-motion.mjs는 822b3f81e1d0c81af4bb7c4daf32a0de840719b4, stage-motion.test.mjs는 ccb8ec01096586d294512d5db14c291633e8bf41이며 모두 게시된 GitHub blob과 일치한다. 시험은 포인터 중앙 및 경계값, 크기 0 입력, 오버슈트 없는 감쇠, 긴 프레임 상한과 등장 경계를 다룬다. 전체 체크아웃을 얻지 못하였다. `git ls-remote`는 종료 코드 128 및 Could not resolve host: github.com을 반환하였다. 로컬 Node 버전은 v22.16.0이다. 따라서 Next.js 빌드, 전체 앱의 TypeScript 및 lint, 브라우저 시각 비교, 반응형 및 WebGL 런타임 검증은 실행하지 못하였다. 저장소 규칙에 따라 브라우저 자동화를 사용하지 않았다. 개발기 공지 등록은 저장소 등록 명령과 동일한 정규화 Git blob SHA-1 계산을 이용하며 npm 등록 명령 자체와 전체 개발기 컴파일러 실행은 남아 있다. 독립 서브에이전트, 완벽한 시각 일치, 병합 또는 운영 배포는 주장하지 않는다. 병렬 개발기 편집은 승인된 통합 전에 병합하고 합쳐진 개발기를 다시 등록해야 한다.
+
+### 2026년 12월 5일: 소스 수준의 인터랙션과 에셋 경계 재구성
+
+후속 기록은 실제 소스 동작과 비공개 레퍼런스의 시각적 인상을 구별한다. 히어로는 임시 박스와 자체 WebGL 수명주기를 사용하며 화면 구성과 프로젝트 콘텐츠는 추후 모델에 의존하지 않는다. 카메라 시야각은 34도이고 임시 물체의 치수는 장면 단위로 2.45×2.8×1.1이며 포인터 범위는 마이너스 1부터 1까지 정규화한다. 중립 자세 및 범위가 제한된 위치·회전 반응은 이미지 갤러리가 아닌 스테이지 컴포넌트에 속한다. 감쇠 함수는 경과 시간을 0.05초로 제한하고 스테이지는 기기 픽셀 비율을 최대 1.5 및 명목상 150만 픽셀 예산으로 제한한다. 이 값은 레퍼런스 모델의 측정값이 아닌 구현된 근사치를 설명한다.
+
+갤러리는 뷰포트 내 위치에서 진행도를 얻어 두 레일에 반대 방향의 수평 오프셋을 적용한다. 등장 함수는 대상의 레이아웃 위치가 뷰포트 높이의 94퍼센트에서 67퍼센트까지 이동하는 구간을 0부터 1까지 대응시킨다. 스타일시트는 이를 불투명도, 최대 25픽셀 이동 및 최대 5픽셀 블러에 연결한다. 프로젝트 카드는 증가하는 쌓임 순서와 기본 sticky 위치를 사용하며 너비 600픽셀 이하에서는 일반 문서 흐름으로 복귀하고 갤러리는 수평 스크롤을 허용한다. 동작 줄이기 설정에서는 점진적 등장과 sticky 겹침을 우회한다. 이러한 분리는 의도적인 것으로, 임시 형상을 교체하기 위해 서사 순서나 스타일을 다시 작성할 필요가 없도록 한다.
+
+![소스 기반 스테이지·갤러리·등장·서비스·프로젝트 카드 구조 도식](images/development/sonic-studio-interaction-20261205.svg)
+
+이 도식은 비공개 녹화물이나 실행 중인 브라우저에서 캡처한 것이 아니라 구현을 근거로 새로 작성하였다. 단순화한 패널은 구성 요소의 관계 및 수명주기 경계를 설명하며 픽셀 단위로 정확한 스크린샷이 아니다. 공개 프로젝트 콘텐츠는 저장소의 기존 에셋을 사용하며 레퍼런스 프레임과 파일명을 포함하지 않는다.
+
+### 2026년 12월 5일: 게시된 브랜치 재검증과 병렬 개발기 조정
+
+이전 응답이 중단된 후 브랜치를 다시 생성하거나 로컬 클론에 의존하지 않고 GitHub API를 재조회하였다. [PR #52](https://github.com/hslcrb/iris-theme/pull/52)는 헤드 108c7cb13d82fbb71e5581b3723dfa67733dd743에서 열려 있었다. 기존 변경 파일 아홉 개는 새로운 경로의 파일 여덟 개와 정본 개발기 하나이다. 현재 main은 2af1caa63f2248c4cb1ccf10954e9bac8931e5c5로 전진했으며 기존 기준점부터 비교하면 중간 커밋 두 개와 변경 파일 네 개가 나타났고 모두 통합 역사와 후속 검토에 관련되었다. GitHub는 PR #52에 대해 mergeable false 및 mergeable state dirty를 반환하였다. 열려 있는 해안 갤러리 PR #51은 정본 개발기 경로만 공유하며 화면 경로 파일은 겹치지 않는다.
+
+조정에는 최신 main 트리를 기준으로 사용하고 기존 작업 blob 여덟 개를 그대로 보존하며 최신 main의 P09 검토 문단을 대체하지 않고 작업의 앵커가 붙은 한영 서술을 이어 붙인다. 기존 두 개발기 버전의 정규화 공지 해시는 GitHub blob API로 각각 다시 산출하여 일치함을 확인하였다. 합쳐진 원본도 동일한 방식으로 다시 봉인하고 확장된 연구 기록을 반영하도록 공지를 수정한다. 격리 브랜치의 병합 계보에는 이전 작업 헤드를 첫 번째 부모로, 검사한 main을 두 번째 부모로 기록하고 강제 갱신 없이 예상 헤드 조건을 사용하는 ref 갱신을 수행한다. main, 다른 작업자 브랜치 또는 생성 산출물을 직접 변경할 필요가 없다.
+
+새 검증으로 로컬 모션 시험 파일 두 개를 게시된 blob 해시와 대조하고 `node --test stage-motion.test.mjs`를 다시 실행하여 3건 통과, 0건 실패를 얻었다. GitHub 소스 검사에서는 서로 다른 CSS 모듈 참조 33개와 누락된 클래스 선택자 0개, 대응 ID가 존재하는 정적 프래그먼트 목적지 다섯 개, BoxGeometry 생성 정확히 한 개 및 최신 main 트리에 모두 존재하는 서로 다른 이미지 경로 열 개를 확인하였다. 전체 재귀 트리 응답은 잘리지 않았으며 기존 sonic-studio 경로는 없다. 이 확인은 소스 일관성과 입력 에셋을 검증한 것이며 실제 이미지 디코딩이나 렌더링 외관을 검증한 것은 아니다. 전체 Next.js 로컬 빌드 및 시각·런타임 검증은 미실행 상태이고 CI나 운영 성공을 의미하지 않는다. PR #51은 독립 작업으로 남아 있으며 먼저 병합될 경우 개발기를 다시 조정해야 할 수 있다.
 
 <!-- journal:end -->
 

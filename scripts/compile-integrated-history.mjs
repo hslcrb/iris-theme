@@ -30,7 +30,7 @@ export function compileHistory(source) {
       if (seen.has(locale) || locales[seen.size] !== locale) fail("duplicate or out-of-order locale");
       seen.add(locale); section = null; continue;
     }
-    const heading = /^### (S\d{2}) — (.+)$/.exec(line);
+    const heading = /^### (S\d{2}) · (.+)$/.exec(line);
     if (heading) {
       if (!locale || editions[locale].some(s=>s.id===heading[1])) fail("missing locale or duplicate section");
       section = {id:heading[1],title:heading[2],paragraphs:[]};
