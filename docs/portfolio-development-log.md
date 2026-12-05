@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 50cad4c9e157cc7cf45e4d53c5ae4f5e3e9f253b -->
+<!-- announcement:revision fb8ab77d5f554fc4a2498c9342300a3fe1e60d72 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4903,6 +4903,390 @@ On Node v22.16.0, `node scripts/compile-integrated-history.mjs` generated the tr
 Node v22.16.0에서 `node scripts/compile-integrated-history.mjs`로 삼언어 TSX를 생성하였다(종료 0). `node --test scripts/test-integrated-history.mjs`는 4개 시험 모두 통과하였다(종료 0). 범위를 제한한 Python 문자 계수에서 Markdown, 생성기, 시험 및 생성 TSX의 U+2014는 모두 0건이었다. 원천 16건과 생성기 1건을 정리하였다. Git blob 해시를 조회 원본 및 시험한 수정본과 대조했으며 생성 TSX의 blob 해시는 595ff5a3db811b81947e4c6819ae2a7840cd44b3이다. 기존 artifacts 제외 정책을 유지한다. 문단당 근거 한 개의 이유를 세 언어에 명시하였다.
 
 `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main`은 종료 코드 128 및 Could not resolve host: github.com으로 실패하였다. 전체 개발기는 GitHub 커넥터로 읽었으나 로컬 다운로드는 차단되었다. 변경하지 않은 검증기와 라이브러리로 `node scripts/verify-announcement-export.mjs`를 실제 한 차례 실행하였으며 부분 로컬 작업본에서 `ENOENT: no such file or directory, open 'docs/portfolio-development-log.md'`로 종료 코드 1을 반환하였다. 실제 export 산출물을 확보하지 못하였으므로 export PASS, 전체 빌드 또는 배포 성공을 주장하지 않는다. 전체 정규화 개발기의 Git blob SHA-1로 공지 revision을 재계산하고 기존 공지 앵커와 앞선 기록을 보존한다.
+
+<!-- journal:end -->
+
+<a id="third-portfolio-coastal-gallery-20261205"></a>
+
+<!-- announcement:entry {"anchor":"third-portfolio-coastal-gallery-20261205","en":"Add an interactive cinematic coastal gallery to the Third Portfolio.","ko":"제3 포트폴리오에 인터랙티브 시네마틱 해안 갤러리를 추가했습니다."} -->
+
+<!-- journal:en -->
+## Part XLV: A cinematic coastal gallery as an independent Third Portfolio route
+
+### 5 December 2026: Establish the motion brief and preserve the private reference
+
+The owner supplied a private seven-second motion reference as the design specification for an independent Third Portfolio page. The assignment was not to embed the video, copy its filename or publish its frames. It was to rebuild the sequence in React with independently sourced photographic assets and actual web interactions. The existing portfolio, its shader arrival, the winter-first seasonal journey, the archived edition and the presentations are not replacement targets. The inspected main head was [44dafab](https://github.com/hslcrb/iris-theme/commit/44dafabe9afe83def5c00cd060af4329e3861e3e). The existing journal and the mandatory announcement and isolation rules were read before creating the task branch. The chosen route is [/third-portfolio/coastal-gallery/](/third-portfolio/coastal-gallery/). Its title and path describe this implementation rather than the identity of the private material.
+
+The reference stream measured 720 × 406 pixels, 30 frames per second, seven seconds and 210 video frames, with no audio stream. The frames were decoded locally and examined as seven numbered contact sheets: three sheets sampled at every third frame and four sheets covering the remaining frames. A separate numerical pass measured mean absolute RGB change between every adjacent pair on downsampled 180 × 102 images. These are motion-analysis measurements, not a similarity score for the implementation. The greatest single adjacent-frame difference was about 59.56 intensity units at frame 68, followed by 59.17 at frame 69. Frame 124 registered about 50.74 during the extraction. Both the source images and the contact sheets remained private. Only the derived timing and structural observations are published here.
+
+### 5 December 2026: Derive a continuous scene rather than a slideshow
+
+Frames 0 to approximately 42 establish the curved wall with large, skewed photographic cards entering from the left and progressively smaller cards receding to the right, surrounded by a near-black warm background. The card pattern advances continuously and the first right-side caption appears around frame 29 (0.97 seconds). A second caption emerges around frames 45 to 52. Between roughly 1.5 and 2.2 seconds the far wall opens and a warm light pool begins to appear under a distant visitor. Frames 66 to 73 (2.20 to 2.43 seconds) contain the largest adjacent-image differences as the camera moves from the extreme lateral perspective toward the open gallery. The camera continues into a high, overhead view around frames 80 to 85, then lowers again behind the visitor around frames 94 to 104. By approximately 3.5 seconds the wall and visitor are relatively stable.
+
+Frames 114 to 120 show the chosen card disappearing from the wall and leaving an empty slot. The close card begins to emerge around frames 121 to 122, and frame 123 shows a dark reverse face immediately before the larger image appears at frame 124 (4.13 seconds). The later close card retains its tilted silhouette on the left while the visitor and wall remain behind it. Frames 141 to 146, 156 to 163, 172 to 179 and 189 to 196 show narrow vertical divisions advancing over the card during the four image changes. The final photograph holds through frame 209. The destination cues are approximated as 4.03, 4.73, 5.27, 5.83 and 6.37 seconds, with the latter four switching the selected card and restarting ten staggered strips. These are authored cues informed by the observed frames, not values recovered from the original software.
+
+![Derived scene timing, projection, extraction and strip sequence](images/development/coastal-gallery-motion-20261205.svg)
+
+### 5 December 2026: Construct the React scene, projective geometry and photographic cards
+
+The first isolated commit [a96d878](https://github.com/hslcrb/iris-theme/commit/a96d878a989f97d5d19227ebd3196d74c9cb8a63) adds the route, scoped CSS, React component, photographic data and a separate motion model. In [gallery-motion.ts](../app/third-portfolio/coastal-gallery/gallery-motion.ts), the initial scene uses an exponential horizontal compression and a decreasing vertical envelope. The wall view uses a curved upper and lower boundary and a changing overhead factor. The two sets of coordinates are blended with a smooth interpolation rather than switching between two DOM layouts. Each of 27 columns and six rows has a 240 × 144 logical card; the gaps are defined before projection. The four target corners determine a homogeneous CSS matrix3d transform, including perspective coefficients, not merely a uniform translate and scale. The model hides cards whose bounds lie beyond the viewport and computes the destination card from the same slot geometry. A separate target quadrilateral adapts the extracted composition to portrait screens.
+
+[CoastalGallery.tsx](../app/third-portfolio/coastal-gallery/CoastalGallery.tsx) owns the playback clock, requestAnimationFrame lifecycle, resize observation, stage layers and keyboard and pointer actions. The cards use five variations of image crop and editorial paper composition. Five destination records in [gallery-data.ts](../app/third-portfolio/coastal-gallery/gallery-data.ts) provide the visible titles, countries, short original captions, photographers and source URLs. The scene uses real HTML text, CSS masks, a radial floor light, vignette, a procedurally authored SVG visitor and its projected shadow. The visitor is an illustrative silhouette rather than a captured person or an imported 3D character. No third-party animation dependency was introduced. The implementation uses screen-space projective geometry and CSS 3D transforms rather than claiming a reconstructed physical camera or a recovered WebGL scene. Existing site-wide announcements and the independent portfolio font scope are preserved; the cinematic viewport subtracts the announcement height.
+
+The chosen replacements are free photographs listed under the [Unsplash License](https://unsplash.com/license): [Amalfi, Michael Martinelli](https://unsplash.com/photos/amalfi-coast-on-the-water-ZzC2lAVatZE), [Hydra, Denisa](https://unsplash.com/photos/a-sailboat-in-the-water-near-a-rocky-shore-1d44vsIObh8), [Cassis, Antoine LE](https://unsplash.com/photos/rocky-shoreline-with-blue-ocean-and-green-hills-yx_TsMFn-rQ), [Porto, Sergei Gussev](https://unsplash.com/photos/a-large-body-of-water-next-to-a-city-Ugf4r01cDPQ), and [Kotor, Eline Vanstraelen](https://unsplash.com/photos/calm-bay-surrounded-by-rugged-mountains-and-a-small-town-G5d4U1k8Obo). The source pages identify their locations and license. The image URLs were obtained from the corresponding source pages; the Amalfi, Porto and Kotor image responses were visually inspected, while the Hydra and Cassis direct-image requests returned an access error in the research tool. The application requests the public image endpoints at runtime with existing local water or architecture images as CSS fallbacks. The private footage does not supply the postcard textures. The credited images illustrate the experience, not photographs or travels claimed by the owner.
+
+### 5 December 2026: Refine extraction and provide real interaction
+
+The second isolated commit [8fd9875](https://github.com/hslcrb/iris-theme/commit/8fd98756bda8e862b795739fa009c0f55196e6cc) responds to the closer frame review. The original extraction model started expanding at 3.78 seconds; the inspected frames show the vacant wall slot persisting first. The slot is now hidden at 3.78 seconds, the close card becomes visible at 3.98 seconds and the position eases to its target by 4.18 seconds. A nested CSS rotor exposes a dark reverse before returning to the paper face over 4.03 to 4.17 seconds. Each later strip has a front and back face, its own 12 millisecond offset and a 170 millisecond eased rotation; the seams become visible near mid-flip. The last of ten strips settles within 278 milliseconds. The title and source link follow the chosen destination rather than requiring a different page or video.
+
+The sequence plays once and holds the final state. The user can pause, play, replay, seek through the seven-second timeline, select a destination from the index, use the previous and next controls or choose the projected wall slot. The index pauses the clock and returns focus on selection or Escape. Invisible detail controls are hidden from interaction before their reveal. A reduced-motion preference selects a stable card view instead of automatically traversing the scene; resizing recomputes the matrices and the frame request, resize observer and listeners are cleaned up on unmount. The original reference had no audio stream, so no fictional sound switch or music was added. The destination index and transport controls are deliberate usability additions to an otherwise cinematic composition. The separate route does not change the existing portfolio entry flow.
+
+### 5 December 2026: Verify the numerical model and distinguish the remaining browser work
+
+The local Git network path was attempted first for dependency installation and full application verification; git ls-remote exited 128 with the literal error Could not resolve host: github.com. The connected GitHub API remained available, allowing the implementation, verification source and journal to be committed on the isolated branch. Node v22.16.0 and a local TypeScript compiler were available, but the repository checkout and locked dependency tree were not. The numerical model and tests were reproduced locally and their exact Git blob identities were checked against the branch: motion source 5382fac825cedad5e2f49531625326261b24ac2e and test source 583cd4b3ca6d7998ae0ba8fc617d3b383e78df72. The initial model was checked before the extraction revision and the revised model was independently rechecked afterward.
+
+The command node --experimental-strip-types --disable-warning=ExperimentalWarning --test gallery-motion.test.mjs passed four tests, with zero failures. Across all 210 source-clock samples the test checked 12,814 visible-wall or detail quadrilaterals, including detail targets at 720 × 406, 390 × 844 and 1920 × 1080. Every tested quadrilateral was convex and consistently wound; all matrix coefficients were finite and all tested homogeneous denominators were positive. The maximum projected corner error was 0.002918 pixels against the model's own target coordinates. The other tests verified the extraction's agreement with the original wall slot at launch, the stable target at 4.18 seconds, all five destination cues and ten strips, bounded scene values and the held final state. The command tsc --noEmit --strict --target ES2017 gallery-motion.ts exited successfully. [The committed regression test](../app/third-portfolio/coastal-gallery/gallery-motion.test.mjs) reproduces these checks.
+
+The measured corner error is not a pixel comparison to the supplied video. The photographs, visitor, typography, camera model, floor lighting and strip animation are approximations. The actual rendered page, image network requests, React application typechecking, browser frame rate, focus behavior, mobile touch operation, visual parity, full Next.js build, and static export have not been verified. No browser automation or independent subagent was used, and no screenshot of a page that has not been rendered is presented as evidence. The explanatory SVG is a diagram of the implementation timeline and not a frame capture. The announcement registration uses the same normalized Git blob SHA-1 algorithm as the repository's registration script through the GitHub API; the npm command itself and the full compiler/export validation are still pending. The new route, implementation, tests and journal are published only on the dedicated branch for review. Main, its production deployment and unrelated agents' work remain untouched; production publication requires the owner's explicit integration instruction.
+
+<!-- journal:ko -->
+## Part XLV: 제3 포트폴리오의 독립 시네마틱 해안 갤러리
+
+### 2026년 12월 5일: 모션 요구사항 확정 및 비공개 레퍼런스 보호
+
+소유자는 독립 제3 포트폴리오 페이지의 설계 요구서로 7초 길이의 비공개 모션 레퍼런스를 제공하였다. 영상 자체를 삽입하거나 그 파일명을 복제하거나 프레임을 공개하는 일이 아니라, 독립적으로 확보한 사진 자산과 실제 웹 인터랙션을 이용해 React에서 그 시퀀스를 재구현하는 작업이다. 기존 포트폴리오, 셰이더 진입부, 겨울에서 시작하는 사계절 여정, 구판과 발표는 교체 대상이 아니다. 확인한 main 헤드는 [44dafab](https://github.com/hslcrb/iris-theme/commit/44dafabe9afe83def5c00cd060af4329e3861e3e)이다. 작업 브랜치 생성에 앞서 기존 개발기와 공지 등록 및 격리 규약을 열람하였다. 선정한 경로는 [/third-portfolio/coastal-gallery/](/third-portfolio/coastal-gallery/)이다. 제목과 주소는 비공개 자료의 정체가 아니라 이번 구현을 나타낸다.
+
+레퍼런스 스트림은 720 × 406 픽셀, 초당 30프레임, 7초, 총 210개 영상 프레임이며 음성 스트림이 없었다. 프레임은 로컬에서 디코딩하여 번호가 표시된 일곱 장의 콘택트 시트로 확인하였다. 세 장은 매 세 번째 프레임을, 네 장은 나머지 프레임을 모두 담았다. 별도 수치 검사에서는 180 × 102로 축소한 영상에서 모든 인접 프레임 쌍의 RGB 절대 차이 평균을 계산하였다. 이는 움직임 분석 수치이지 구현 결과물의 영상 일치율이 아니다. 가장 큰 단일 인접 프레임 차이는 68번 프레임의 약 59.56 색상 강도 단위이며 69번의 59.17이 그 뒤를 이었다. 카드 추출 과정인 124번은 약 50.74를 기록하였다. 원천 영상 및 콘택트 시트는 모두 비공개 상태로 유지하였다. 여기에는 도출한 시간값과 구조적 관찰만 공개한다.
+
+### 2026년 12월 5일: 슬라이드쇼가 아닌 연속 장면 도출
+
+0번부터 약 42번 프레임까지는 왼쪽에서 들어오는 큰 사다리꼴 사진 카드와 오른쪽으로 작아지며 멀어지는 카드로 휘어진 벽을 구성하고 주변은 따뜻한 흑색에 가까운 배경으로 비워 둔다. 카드 배열은 연속 이동하며 약 29번 프레임(0.97초)에 오른쪽 첫 문구가 등장한다. 두 번째 문구는 45~52번 사이에 나타난다. 대략 1.5~2.2초 구간에서는 먼 벽면이 열리고 멀리 있는 관람객 아래로 따뜻한 조명 웅덩이가 드러나기 시작한다. 66~73번(2.20~2.43초)에서는 극단적인 측면 원근에서 열린 전시장으로 카메라가 움직이며 인접 이미지 차이가 가장 크게 나타난다. 카메라는 계속 높아져 80~85번 부근에서 탑뷰에 가까워진 뒤 94~104번 부근에서 관람객의 뒤쪽으로 낮아진다. 약 3.5초부터 벽면과 관람객의 상대적 위치가 안정된다.
+
+114~120번에서는 선택한 카드가 벽에서 사라져 빈 칸을 남긴다. 확대 카드는 약 121~122번에 등장하기 시작하며 123번에서는 검은 뒷면이 드러난 직후 124번(4.13초)에 큰 이미지가 나타난다. 이후 확대 카드는 왼쪽의 기울어진 실루엣을 유지하고 관람객과 벽은 뒤에 남는다. 141~146번, 156~163번, 172~179번 및 189~196번에서는 네 차례 이미지 교체 과정에서 카드 위를 좁은 세로 분할선이 이동한다. 마지막 사진은 209번까지 유지된다. 목적지 전환 시점은 4.03, 4.73, 5.27, 5.83, 6.37초로 근사하였고 뒤의 네 시점에서는 선택 카드와 열 개의 순차 슬라이스를 다시 작동시킨다. 이 값은 관찰 프레임을 바탕으로 저작한 시간값이지 원본 소프트웨어에서 복원한 설정값이 아니다.
+
+![도출한 장면 타이밍, 사영 변환, 카드 추출과 슬라이스 시퀀스](images/development/coastal-gallery-motion-20261205.svg)
+
+### 2026년 12월 5일: React 장면, 사영 기하 및 사진 카드 구현
+
+첫 격리 커밋 [a96d878](https://github.com/hslcrb/iris-theme/commit/a96d878a989f97d5d19227ebd3196d74c9cb8a63)은 라우트, 범위 제한 CSS, React 컴포넌트, 사진 데이터 및 독립 모션 모델을 추가한다. [gallery-motion.ts](../app/third-portfolio/coastal-gallery/gallery-motion.ts)에서 초기 장면은 지수형 가로 압축과 축소하는 세로 포락선을 사용한다. 전시장 벽은 휘어진 상하 경계와 변화하는 탑뷰 계수로 구성한다. 두 좌표 집합은 두 DOM 레이아웃 사이를 교체하는 대신 부드러운 보간으로 이어진다. 27개 열과 6개 행에 각각 논리 좌표계의 240 × 144 카드를 배치하며 틈새는 사영에 앞서 정의한다. 네 목표 모서리는 단순한 이동 및 일률적인 확대 대신 원근 계수를 포함하는 동차 CSS matrix3d 변환을 결정한다. 모델은 뷰포트 경계 밖의 카드를 숨기고 동일한 벽면 슬롯 좌표에서 확대 카드를 계산한다. 세로형 화면에서는 별도 목표 사각형이 확대 카드의 구성을 조정한다.
+
+[CoastalGallery.tsx](../app/third-portfolio/coastal-gallery/CoastalGallery.tsx)는 재생 시계, requestAnimationFrame 수명 주기, 크기 관찰, 장면 계층 및 키보드·포인터 동작을 관리한다. 카드에는 이미지 크롭과 편집 디자인의 다섯 가지 변형을 적용한다. [gallery-data.ts](../app/third-portfolio/coastal-gallery/gallery-data.ts)의 다섯 목적지 레코드는 표시 제목, 국가, 새로 작성한 짧은 문구, 사진작가 및 원본 링크를 제공한다. 장면은 실제 HTML 텍스트, CSS 마스크, 방사형 바닥 조명, 비네트, 자체 작성한 SVG 관람객과 투영 그림자를 사용한다. 관람객은 촬영된 사람 또는 외부 3D 캐릭터가 아닌 설명적 실루엣이다. 별도의 제3자 애니메이션 의존성을 추가하지 않았다. 구현은 화면 공간 사영과 CSS 3D 변환으로 이루어지며 실제 물리 카메라나 원본 WebGL 장면을 복원했다고 주장하지 않는다. 기존 사이트 전역 공지와 독립 포트폴리오 폰트 범위는 유지하며 시네마틱 뷰포트 높이에서 공지 높이를 뺀다.
+
+대체 사진은 [Unsplash 라이선스](https://unsplash.com/license) 아래의 무료 사진인 [Amalfi, Michael Martinelli](https://unsplash.com/photos/amalfi-coast-on-the-water-ZzC2lAVatZE), [Hydra, Denisa](https://unsplash.com/photos/a-sailboat-in-the-water-near-a-rocky-shore-1d44vsIObh8), [Cassis, Antoine LE](https://unsplash.com/photos/rocky-shoreline-with-blue-ocean-and-green-hills-yx_TsMFn-rQ), [Porto, Sergei Gussev](https://unsplash.com/photos/a-large-body-of-water-next-to-a-city-Ugf4r01cDPQ), [Kotor, Eline Vanstraelen](https://unsplash.com/photos/calm-bay-surrounded-by-rugged-mountains-and-a-small-town-G5d4U1k8Obo)이다. 원본 페이지에서 장소와 라이선스를 확인하였다. 대응 원본 페이지에서 이미지 URL을 확보하였으며 Amalfi, Porto, Kotor의 이미지 응답을 시각적으로 확인한 반면 Hydra와 Cassis의 직접 이미지 요청은 조사 도구에서 접근 오류를 반환하였다. 애플리케이션은 실행 시 공개 이미지 엔드포인트를 요청하며 CSS 폴백으로 기존 물 또는 건축 이미지가 사용된다. 비공개 영상에서는 엽서 텍스처를 가져오지 않았다. 크레딧을 표기한 사진은 경험을 위한 예시이며 소유자의 촬영 또는 여행 경력을 주장하지 않는다.
+
+### 2026년 12월 5일: 추출 과정 보완 및 실제 인터랙션 제공
+
+두 번째 격리 커밋 [8fd9875](https://github.com/hslcrb/iris-theme/commit/8fd98756bda8e862b795739fa009c0f55196e6cc)은 프레임 정밀 재검토를 반영한다. 최초 추출 모델은 3.78초부터 확대를 시작했으나 확인한 프레임에서는 먼저 빈 벽면 슬롯이 지속된다. 이제 슬롯은 3.78초에 숨겨지고, 확대 카드는 3.98초에 나타나 4.18초까지 목표 지점으로 감속 이동한다. 중첩 CSS 로터는 검은 뒷면을 노출한 뒤 4.03~4.17초에 종이 면으로 돌아온다. 이후 각 슬라이스는 앞뒷면과 12밀리초의 개별 지연, 170밀리초의 이징 회전을 가지며 중간 회전 지점에서 분할선이 나타난다. 열 번째 슬라이스는 278밀리초 안에 정착한다. 제목과 출처 링크는 별도 페이지나 영상 없이 선택한 목적지를 따른다.
+
+시퀀스는 한 번 재생한 뒤 최종 장면을 유지한다. 사용자는 일시정지, 재생, 다시 재생, 7초 타임라인 탐색, 인덱스에서 목적지 선택, 이전·다음 버튼 또는 투영된 벽면 슬롯 선택을 할 수 있다. 인덱스는 시계를 멈추고 선택이나 Escape에서 포커스를 돌려준다. 상세 제어 요소는 등장 전 상호작용에서 제외된다. 동작 줄이기 설정에서는 자동으로 장면을 통과하는 대신 안정된 카드 화면을 선택한다. 크기가 바뀌면 행렬을 다시 계산하며 언마운트에서 프레임 요청, 크기 관찰기와 리스너를 정리한다. 레퍼런스에 음성 스트림이 없었으므로 가상의 사운드 스위치나 음악을 추가하지 않았다. 목적지 인덱스와 재생 탐색기는 시네마틱 구성을 유지하면서 의도적으로 추가한 사용성 기능이다. 독립 경로는 기존 포트폴리오 진입 흐름을 변경하지 않는다.
+
+### 2026년 12월 5일: 수치 모델 검증 및 남은 브라우저 검증의 구분
+
+의존성 설치와 전체 애플리케이션 검증을 위해 먼저 로컬 Git 네트워크 경로를 시도하였으나 git ls-remote가 종료 코드 128과 Could not resolve host: github.com이라는 실제 오류를 반환하였다. 연결된 GitHub API는 동작하였으므로 격리 브랜치에 구현, 검증 원천 및 개발기를 커밋할 수 있었다. Node v22.16.0과 로컬 TypeScript 컴파일러는 있었지만 저장소 체크아웃 및 잠금된 의존성 트리는 확보하지 못했다. 수치 모델과 테스트를 로컬에 재현하고 실제 브랜치와 정확한 Git blob 식별자를 대조하였다. 모션 원천은 5382fac825cedad5e2f49531625326261b24ac2e이며 테스트 원천은 583cd4b3ca6d7998ae0ba8fc617d3b383e78df72이다. 추출 수정 전 최초 모델을 검사하고 이후 수정된 모델을 별도로 다시 확인하였다.
+
+node --experimental-strip-types --disable-warning=ExperimentalWarning --test gallery-motion.test.mjs 명령은 테스트 네 개 통과, 실패 0건을 기록하였다. 210개 원천 시계 표본 전체에서 보이는 벽면 및 상세 카드 사각형 총 12,814개를 검사하였으며 상세 카드 목표는 720 × 406, 390 × 844 및 1920 × 1080에서도 확인하였다. 검사한 사각형은 모두 볼록하고 감기는 방향이 일관되었으며 모든 행렬 계수가 유한하고 검사한 동차 분모는 양수였다. 모델 자체의 목표 좌표 대비 최대 모서리 투영 오차는 0.002918 픽셀이었다. 나머지 테스트는 시작 시 벽면 슬롯과 추출 카드의 일치, 4.18초의 안정된 목표 지점, 다섯 목적지 전환 및 열 개 슬라이스, 장면 상태의 범위 제한과 마지막 장면의 유지 여부를 검증하였다. tsc --noEmit --strict --target ES2017 gallery-motion.ts 명령도 정상 종료하였다. [커밋한 회귀 테스트](../app/third-portfolio/coastal-gallery/gallery-motion.test.mjs)에서 이 검사를 재현할 수 있다.
+
+측정한 모서리 오차는 제공 영상과의 픽셀 비교 결과가 아니다. 사진, 관람객, 타이포그래피, 카메라 모델, 바닥 조명 및 슬라이스 효과는 근사 구현이다. 실제 렌더링된 페이지, 이미지 네트워크 요청, React 애플리케이션 전체 타입 검사, 브라우저 프레임률, 포커스 동작, 모바일 터치 동작, 시각적 동일성, 전체 Next.js 빌드 및 정적 내보내기는 검증하지 못했다. 브라우저 자동화나 독립 서브에이전트를 사용하지 않았고 렌더링하지 않은 페이지의 스크린샷을 증거로 제시하지 않는다. 설명 SVG는 구현 시간축 도식이지 프레임 캡처가 아니다. 공지 등록은 GitHub API를 통해 저장소 등록 스크립트와 동일한 정규화 Git blob SHA-1 알고리즘을 사용하며 npm 명령 자체 및 전체 컴파일러·내보내기 검증은 남아 있다. 새 경로, 구현, 테스트 및 개발기는 전용 브랜치에만 검토용으로 공개한다. main, 운영 배포 및 다른 에이전트의 작업은 그대로 유지하며 운영 공개는 소유자의 명시적 통합 지시가 필요하다.
+
+<!-- journal:end -->
+
+<a id="coastal-gallery-api-delivery-and-pr-reconciliation"></a>
+
+<!-- announcement:entry {"anchor":"coastal-gallery-api-delivery-and-pr-reconciliation","en":"Document the gallery API delivery and reconcile its review branch.","ko":"해안 갤러리의 GitHub API 작업 과정과 PR 충돌 정리를 기록했습니다."} -->
+
+<!-- journal:en -->
+## Part XLVI: Delivering the coastal gallery through Git objects and preserving concurrent work
+
+### 5 December 2026: Local execution and remote source publication
+
+The owner requested a fuller development account and PR maintenance after [Part XLV](#third-portfolio-coastal-gallery-20261205). This continues [PR 51](https://github.com/hslcrb/iris-theme/pull/51), without authorizing integration into main. The local command `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main` was executed again and failed with exit 128 and `Could not resolve host: github.com`. Node v22.16.0 and the TypeScript executable were present. Independently, the authenticated GitHub API returned source files, commits, trees, comparisons and PR metadata. The limitation therefore concerns the local network path, not the ability to publish actual Git objects through the connected API.
+
+### 5 December 2026: The real Git data transaction history
+
+The original main was [44dafab](https://github.com/hslcrb/iris-theme/commit/44dafabe9afe83def5c00cd060af4329e3861e3e), tree 739227a2e162d78f073d88bdb6967b200b49b3d8. After reading the canonical journal and repository rules, the agent created `feat/third-portfolio-coastal-gallery-20261205` at that exact commit. The first tree used the inspected base tree and added five gallery source files. A commit referenced the new tree and its parent. Updating the task ref with the expected previous SHA and force=false published it. The second tree changed the motion model, interaction component and stylesheet together. The test file was added through the contents API on the same branch, and the journal and schematic were added through the Git data API. No successful command-line push is asserted.
+
+The PR commit collection was fetched again. [a96d878](https://github.com/hslcrb/iris-theme/commit/a96d878a989f97d5d19227ebd3196d74c9cb8a63) introduced the route and implementation, tree 68a05a1e0cd7e1f64e4b453b7a61e949442bbab4; [8fd9875](https://github.com/hslcrb/iris-theme/commit/8fd98756bda8e862b795739fa009c0f55196e6cc) refined extraction and controls, tree 6aee52b58c820d14cd35a1d5eea2f193df2583ab; [b96e358](https://github.com/hslcrb/iris-theme/commit/b96e3582e7d0004032ede19b0ad6b2a8b30f24f2) added frame-sampled tests, tree 86edb3e006eef3031118d2866173c531e5696298; [09cbf0c](https://github.com/hslcrb/iris-theme/commit/09cbf0c9b86d79af8776ba9749eea97aea057069) recorded the bilingual journal and schematic, tree 01a93a6303250597d933695c3c7d0601c3d21949. Each commit points to its predecessor. An earlier read of the encoded branch URL was rejected with HTTP 400; comparison and PR metadata calls then established the branch head and changed paths.
+
+The journal seal uses the rule defined in [journal-announcements.mjs](../lib/journal-announcements.mjs): normalize the revision marker to PENDING and obtain the Git blob SHA-1 of that UTF-8 content, including the object header. The connected API creates exactly that blob and returns its identifier, which becomes the revision of the sealed Markdown before tree creation. The normalized temporary blob is not referenced by the final tree. No generated TSX or validator was changed. The canonical local command `npm run register:announcement` was not executed on this connector-only publication path.
+
+### 5 December 2026: Three-way reconciliation without modifying main
+
+The main branch had advanced to [2af1caa](https://github.com/hslcrb/iris-theme/commit/2af1caa63f2248c4cb1ccf10954e9bac8931e5c5) through [PR 50](https://github.com/hslcrb/iris-theme/pull/50), whereas PR 51 was still at 09cbf0c. The initial comparison reported four commits ahead, two behind and a non-mergeable PR. Main changed four files and the gallery changed eight. The only shared path was the canonical development journal. The separate open [PR 52](https://github.com/hslcrb/iris-theme/pull/52) likewise shared only that journal path. No source, asset or branch from PR 52 was modified.
+
+The full base, original task and latest main journals were fetched at immutable commit references. Each existing seal matched the normalized Git blob identifier: ef9fbd65859e29be9d618341ec934474a2446e29, 09a4123df852a51991ea08065e3b08c02f3a6843 and 50cad4c9e157cc7cf45e4d53c5ae4f5e3e9f253b respectively. Removing the complete gallery entry and normalizing the seal reconstructed the original base byte-for-byte. The current main contained both P09 review paragraphs and lacked the gallery anchor. The reconciliation therefore retained current main in full, inserted the original gallery entry before the commit ledger, and resealed the result. Reversing just that insertion and restoring the old main seal reproduced current main exactly. No authored paragraphs from either side were discarded.
+
+The latest main tree aeec0a83f586ccede69ffa0671944326d38e1df5 was used as the base, with the seven original gallery and diagram blobs reused by SHA. No new gallery path collided with a main path. Tree e15ac97c59dafa1e74762e2f2a6112d153239d95 and the actual two-parent commit [e9a5c4e](https://github.com/hslcrb/iris-theme/commit/e9a5c4e4218721f1e8b137f46f51d1669a4aac89) were created. Its first parent is 09cbf0c and its second is 2af1caa. The task branch alone was advanced with an expected-head, non-forced ref update. Its intermediate journal revision was a2359a30b20659262820347b465e6b41565610e0. The subsequent comparison returned five commits ahead, zero behind, and the same eight gallery-side changed files. After GitHub completed its mergeability calculation, PR 51 was independently queried again and returned open, merged false and mergeable true.
+
+### 5 December 2026: Verification boundaries and a durable review checklist
+
+The model blob 5382fac825cedad5e2f49531625326261b24ac2e and test blob 583cd4b3ca6d7998ae0ba8fc617d3b383e78df72 still match the previously executed standalone copies. The four passing tests, 12,814 quadrilateral checks and maximum 0.002918 px corner error are historical model evidence, not a new application build. The reproduction commands are `node --experimental-strip-types --disable-warning=ExperimentalWarning --test app/third-portfolio/coastal-gallery/gallery-motion.test.mjs` and `tsc --noEmit --strict --target ES2017 app/third-portfolio/coastal-gallery/gallery-motion.ts`. Further review requires `npm ci`, `npm run register:announcement`, `npm run test:journal`, `npm run typecheck`, `npm run lint` and `npm run build` in a compatible environment. These are instructions for reproducing and extending checks, not commands claimed to have been run this time. The original PR head returned no combined status entries.
+
+The first proposed follow-up entry was stopped before commit by a bilingual shape and link-parity guard. The English and Korean paragraphs referenced the same material but ordered two links differently. The revised entry uses matched paragraph and heading pairs and the same link sequence; the independent structural guard checks it before publication. This is a source-level check, not the full site journal compiler. The PR remains the single review destination, with the route [/third-portfolio/coastal-gallery/](/third-portfolio/coastal-gallery/) awaiting explicit integration authorization. Original reference filename, footage and extracted frames remain excluded. No production deployment, auto-merge, new Actions workflow or browser verification is claimed. Because PR 52 still shares the journal path, its overlap must be considered again against the actual main at integration time.
+
+<!-- journal:ko -->
+## Part XLVI: Git 객체를 이용한 해안 갤러리 공개와 병렬 작업 보존
+
+### 2026년 12월 5일: 로컬 실행과 원격 소스 공개의 구분
+
+소유자는 [Part XLV](#third-portfolio-coastal-gallery-20261205) 이후 더 상세한 개발기와 PR 관리를 요청하였다. 이번 작업은 [PR 51](https://github.com/hslcrb/iris-theme/pull/51)의 연장이며 main 통합 승인이 아니다. 로컬 명령 `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main`을 다시 실행하였으며 종료 코드 128과 `Could not resolve host: github.com` 오류가 발생하였다. Node v22.16.0 및 TypeScript 실행 파일은 존재하였다. 이와 별도로 인증된 GitHub API는 원천 파일, 커밋, 트리, 비교 및 PR 메타데이터를 반환하였다. 따라서 제약의 대상은 로컬 네트워크 경로이며 연결된 API를 통한 실제 Git 객체 공개 기능은 정상적으로 사용하였다.
+
+### 2026년 12월 5일: 실제 Git 데이터 트랜잭션 이력
+
+최초 main은 [44dafab](https://github.com/hslcrb/iris-theme/commit/44dafabe9afe83def5c00cd060af4329e3861e3e), 트리 739227a2e162d78f073d88bdb6967b200b49b3d8이었다. 정본 개발기와 저장소 규약을 읽은 뒤 바로 그 커밋에서 `feat/third-portfolio-coastal-gallery-20261205`를 생성하였다. 첫 트리는 확인한 기준 트리에 갤러리 원천 파일 다섯 개를 추가하였다. 새로운 트리와 부모를 참조하는 커밋을 생성하고 이전 SHA를 기대값으로 지정하여 force=false로 작업 참조를 갱신해 공개하였다. 두 번째 트리는 모션 모델, 인터랙션 컴포넌트, 스타일시트를 함께 변경하였다. 시험 파일은 동일 브랜치에 Contents API로 추가하였고 개발기와 도식은 Git 데이터 API로 추가하였다. 명령줄 push가 성공했다고 주장하지 않는다.
+
+PR 커밋 목록을 다시 조회하였다. [a96d878](https://github.com/hslcrb/iris-theme/commit/a96d878a989f97d5d19227ebd3196d74c9cb8a63)은 라우트와 구현을 도입했으며 트리는 68a05a1e0cd7e1f64e4b453b7a61e949442bbab4이다. [8fd9875](https://github.com/hslcrb/iris-theme/commit/8fd98756bda8e862b795739fa009c0f55196e6cc)은 카드 추출 및 제어를 보완했으며 트리는 6aee52b58c820d14cd35a1d5eea2f193df2583ab이다. [b96e358](https://github.com/hslcrb/iris-theme/commit/b96e3582e7d0004032ede19b0ad6b2a8b30f24f2)은 프레임 표본 시험을 추가했으며 트리는 86edb3e006eef3031118d2866173c531e5696298이다. [09cbf0c](https://github.com/hslcrb/iris-theme/commit/09cbf0c9b86d79af8776ba9749eea97aea057069)은 한영 개발기와 도식을 기록했으며 트리는 01a93a6303250597d933695c3c7d0601c3d21949이다. 각 커밋은 바로 앞의 커밋을 부모로 참조한다. 앞서 인코딩된 브랜치 URL 조회가 HTTP 400으로 거부되었고, 후속 비교 및 PR 메타데이터 조회로 헤드와 변경 경로를 확인하였다.
+
+개발기 봉인은 [journal-announcements.mjs](../lib/journal-announcements.mjs)의 규칙을 따른다. revision 표기를 PENDING으로 정규화하고 객체 헤더를 포함한 해당 UTF-8 내용의 Git blob SHA-1을 구한다. 연결된 API가 동일한 blob을 생성해 식별자를 반환하면 이를 실제 Markdown의 revision으로 기입한 뒤 트리를 구성한다. 정규화된 임시 blob은 최종 트리에서 참조하지 않는다. 생성 TSX와 검증기는 수정하지 않았다. 정식 로컬 명령 `npm run register:announcement`는 커넥터만 이용한 공개 과정에서는 실행하지 않았다.
+
+### 2026년 12월 5일: main을 수정하지 않는 삼자 정리
+
+main은 [2af1caa](https://github.com/hslcrb/iris-theme/commit/2af1caa63f2248c4cb1ccf10954e9bac8931e5c5)까지 이동하였으며 이는 [PR 50](https://github.com/hslcrb/iris-theme/pull/50)의 통합 결과이다. PR 51은 여전히 09cbf0c에 있었다. 최초 비교 결과 4커밋 앞섬, 2커밋 뒤처짐 및 병합 불가 상태였다. main의 변경 파일은 네 개, 갤러리의 변경 파일은 여덟 개이며 양측에서 공통으로 변경한 경로는 정본 개발기뿐이었다. 별도의 열린 [PR 52](https://github.com/hslcrb/iris-theme/pull/52) 또한 동일 개발기 경로만 겹쳤다. PR 52의 원천, 자산 또는 브랜치는 수정하지 않았다.
+
+기준, 기존 작업 브랜치, 최신 main의 전체 개발기를 불변 커밋 참조로 조회하였다. 기존 봉인값은 각각 정규화 Git blob 식별자 ef9fbd65859e29be9d618341ec934474a2446e29, 09a4123df852a51991ea08065e3b08c02f3a6843 및 50cad4c9e157cc7cf45e4d53c5ae4f5e3e9f253b와 일치하였다. 갤러리 항목 전체를 제거하고 봉인값을 정규화하면 최초 기준 원문이 바이트 단위로 복원되었다. 최신 main에는 P09 리뷰의 한영 문단이 포함되었으며 갤러리 앵커는 없었다. 따라서 최신 main 전체를 유지하고 커밋 장부 앞에 기존 갤러리 항목을 삽입한 뒤 결과를 재봉인하였다. 삽입만 제거하고 기존 main 봉인값을 복원하면 최신 main 원문과 정확히 일치하였다. 양측에서 작성한 문단을 버리지 않았다.
+
+최신 main 트리 aeec0a83f586ccede69ffa0671944326d38e1df5를 기준으로 사용하고 기존 갤러리와 도식 blob 일곱 개를 SHA로 재사용하였다. 신규 갤러리 경로는 main의 기존 경로와 충돌하지 않았다. 트리 e15ac97c59dafa1e74762e2f2a6112d153239d95와 실제 두 부모 커밋 [e9a5c4e](https://github.com/hslcrb/iris-theme/commit/e9a5c4e4218721f1e8b137f46f51d1669a4aac89)을 생성하였다. 첫 부모는 09cbf0c이며 두 번째 부모는 2af1caa이다. 기대 헤드를 지정한 비강제 참조 갱신으로 작업 브랜치만 이동시켰다. 이 중간 개발기의 revision은 a2359a30b20659262820347b465e6b41565610e0이다. 후속 비교는 5커밋 앞섬, 뒤처짐 0개 및 기존과 동일한 갤러리 측 변경 파일 여덟 개를 반환하였다. GitHub의 병합 가능 여부 계산 이후 PR 51을 별도로 재조회하였고 open, merged false, mergeable true를 확인하였다.
+
+### 2026년 12월 5일: 검증 범위와 지속 가능한 리뷰 관문
+
+모델 blob 5382fac825cedad5e2f49531625326261b24ac2e 및 시험 blob 583cd4b3ca6d7998ae0ba8fc617d3b383e78df72는 앞서 독립 실행한 원천과 여전히 일치한다. 시험 네 개 통과, 사각형 12,814개 검사, 최대 모서리 오차 0.002918px는 역사적 모델 증거이며 신규 애플리케이션 빌드가 아니다. 재현 명령은 `node --experimental-strip-types --disable-warning=ExperimentalWarning --test app/third-portfolio/coastal-gallery/gallery-motion.test.mjs` 및 `tsc --noEmit --strict --target ES2017 app/third-portfolio/coastal-gallery/gallery-motion.ts`이다. 추가 검토는 호환 환경에서 `npm ci`, `npm run register:announcement`, `npm run test:journal`, `npm run typecheck`, `npm run lint` 및 `npm run build`를 요구한다. 이는 검사를 재현하고 확장하기 위한 명령이며 이번에 실행했다고 주장하는 것이 아니다. 최초 PR 헤드에 대한 통합 상태 조회에서 상태 항목은 없었다.
+
+최초 후속 항목 제안은 한영 구조 및 링크 대응 검사에서 커밋 전에 중단되었다. 양쪽 문단은 같은 자료를 참조했으나 링크 두 개의 순서가 달랐다. 수정 항목은 대응하는 문단과 제목을 쌍으로 구성하고 링크 순서를 일치시켰으며 공개 전 독립적인 구조 검사로 확인한다. 이는 원천 수준의 검사이며 전체 사이트 개발기 컴파일러를 실행한 것이 아니다. PR은 단일 리뷰 창구로 유지하고 [/third-portfolio/coastal-gallery/](/third-portfolio/coastal-gallery/) 경로의 공개는 명시적 통합 승인을 기다린다. 원본 자료 파일명, 영상, 추출 프레임은 공개 변경에서 제외한다. 운영 배포, 자동 병합, 신규 Actions 워크플로 또는 브라우저 검증을 주장하지 않는다. PR 52는 여전히 개발기 경로를 공유하므로 통합 시점의 실제 main을 기준으로 중복을 다시 검토해야 한다.
+
+<!-- journal:end -->
+
+<a id="third-portfolio-sonic-studio-20261205"></a>
+<!-- announcement:entry {"anchor":"third-portfolio-sonic-studio-20261205","en":"Sonic Studio: interactive 3D study and integration handoff.","ko":"Sonic Studio 인터랙티브 3D 연구와 통합 인수인계 기록을 추가했습니다."} -->
+<!-- journal:en -->
+## Part XLVII: A tactile standalone portfolio study
+
+### 5 December 2026: Establish the visual sequence and its isolation boundary
+
+The owner supplied a private moving reference as the design requirement and requested a separate route below the Third Portfolio, not a replacement of the current landing. Its filename, frames, audio and original asset are not published. Before changing source, the canonical journal, AGENTS.md, package configuration, static-export configuration, portfolio layout and existing project assets were inspected at main commit [44dafab](https://github.com/hslcrb/iris-theme/commit/44dafabe9afe83def5c00cd060af4329e3861e3e). An isolated branch named feat/third-portfolio-sonic-studio-20261205 was created from that exact commit. Another contributor's open P09 review PR was observed; no shared branch, existing landing, dependency manifest, global CSS or deployment configuration is changed by this study. The shared journal is the only intended pre-existing file change.
+
+The local decoder reported 720 by 406 pixels, 30 frames per second, seven seconds and 210 frames. All 209 adjacent grayscale frame differences were calculated, ranging from 0.003 to 50.513 intensity units. Forty-two visual samples at five-frame intervals were inspected as contact sheets. Frame ranges 0–40 show a dark full-screen hero, very large pale-gold lettering, a foreground object following the pointer and a small bottom contact control. Frames 40–65 show the hero moving out and two offset rows of cropped portfolio cards passing through the viewport. Frames 65–90 bring in the gold About heading, lines of body copy, decorative objects and the rounded upper edge of a white panel. Frames 90–140 progressively expose the five numbered service entries; frames 140–209 transition back to the dark project area, where a subsequent outlined card covers part of the preceding card. Mean adjacent differences for those five ranges are respectively 6.061, 41.997, 22.456, 17.713 and 30.061. These measurements distinguish motion phases, not scroll distance or original easing parameters. The recording is not an executable specification of its original camera, CSS or model; the sample times are observations of recorded navigation, not compulsory autoplay timestamps.
+
+### 5 December 2026: Construct the replaceable object and scroll composition
+
+The owner explicitly replaced the difficult headphone-model requirement with a temporary Three.js rectangular box because a proper asset will be supplied later. [PlaceholderStage.tsx](../app/third-portfolio/sonic-studio/PlaceholderStage.tsx) therefore contains one BoxGeometry, a yellow material, perspective camera, hemisphere and directional lights, and a replaceable subject group. No headphone geometry or model file is authored or included. Pointer coordinates are normalized against the hero and clamped to a stable range. Exponential damping, with a capped frame interval, converts input into position and rotation; reduced motion, offscreen visibility and hidden-document states suppress the animation loop. Device pixel ratio is bounded to limit render load. Geometry, material, observers and listeners are released on unmount. The CSS fallback is a static gold block, visible before WebGL becomes ready and when the context is unavailable.
+
+The independent route [sonic-studio](../app/third-portfolio/sonic-studio/page.tsx) uses React, the existing Next.js export and local CSS modules. Its English display headings retain the reference's short, heavy visual rhythm, while the author name and Korean body text describe this portfolio rather than presenting somebody else's studio identity or unverified client experience. The dark-gold stage is followed by two oppositely shifted gallery rails, a centered About block with decorative disc, note, radio and pointer silhouettes, a rounded white Services surface with five sequential numbers, and three dark outlined project cards. Two stacked small images and one larger image compose each project card. Desktop sticky positioning and increasing stacking order approximate the observed overlap; narrow screens use ordinary document flow and a horizontally scrollable gallery. The contact controls lead to the portfolio's public GitHub profile, not an invented contact or price. Image selection reuses existing repository assets and project links rather than introducing external stock downloads. All motion is driven by native scrolling and pointer input, not by a video background or timed navigation recording.
+
+### 5 December 2026: Correct state-dependent layout measurement and record verification limits
+
+The implementation was split into source commits for the replaceable stage and motion primitives, the standalone page composition, and defensive corrections. In the correction pass the scroll reveal measurement was changed to layout offsets so the preceding CSS translation cannot feed into the next scroll sample. A WebGL-context-loss flag prevents visibility or media-query events from restarting the loop until restoration, and the mobile gallery permits horizontal scrolling. These are source-review corrections rather than claims about an observed browser failure. The shared global announcement, portfolio font scope and existing navigation were preserved; no common route is rewritten.
+
+The actual local command `node --test /tmp/sonic-check/stage-motion.test.mjs` returned three passes and zero failures. The two locally tested files were checked by `git hash-object`: stage-motion.mjs is 822b3f81e1d0c81af4bb7c4daf32a0de840719b4 and stage-motion.test.mjs is ccb8ec01096586d294512d5db14c291633e8bf41; both match the published GitHub blobs. The tests cover centered and bounded pointer input, zero-size input, non-overshooting damping, the long-frame cap and reveal boundaries. A full checkout could not be obtained: `git ls-remote` returned exit 128 and Could not resolve host: github.com. The local Node version is v22.16.0. Consequently the Next.js build, TypeScript and lint of the complete application, browser-based visual comparison and responsive or WebGL runtime verification have not been performed. Browser automation was not used, consistent with the repository rule. The journal registration is performed through the same normalized Git-blob SHA-1 calculation as the repository's registration command; running the npm registration command itself and the complete journal compiler remains pending. No independent subagent, perfect visual match, merge or production deployment is claimed. Concurrent journal edits must be reconciled and the combined journal registered again before any authorized integration.
+
+### 5 December 2026: Reconstruct the source-level interaction and asset boundaries
+
+The follow-up separates actual source behavior from the visual impression of the private reference. The hero uses the temporary box and its own WebGL lifecycle; the composition and project content do not depend on the future model. The camera uses a 34-degree field of view, the placeholder dimensions are 2.45 by 2.8 by 1.1 scene units, and the pointer range is normalized to minus one through one. The neutral pose and bounded position and rotation response belong to the stage component, rather than the image gallery. The damping function caps elapsed time at 0.05 seconds and the stage caps device pixel ratio at 1.5 and a nominal 1.5-million-pixel budget. These values describe the implemented approximation, not measurements of the reference model.
+
+The gallery progress is derived from its viewport position, with opposite horizontal offsets applied to the two rails. The reveal function maps the target's layout position from 94 percent to 67 percent of the viewport height to the zero-to-one interval. The stylesheet maps that value to opacity, a maximum 25-pixel translation and a maximum 5-pixel blur. The project cards use increasing stacking order and native sticky positioning; at a width of 600 pixels or less the cards return to document flow and the gallery becomes horizontally scrollable. Reduced motion bypasses the progressive reveal and sticky overlap. This separation is deliberate: replacing the temporary geometry should not require rewriting the narrative sequence or its styling.
+
+![Source-derived stage, gallery, reveal, services and project-card diagram](images/development/sonic-studio-interaction-20261205.svg)
+
+The diagram is newly authored from the implementation, not captured from either the private recording or a running browser. Its simplified panels communicate relationships and lifecycle boundaries; they are not pixel-accurate screenshots. The public project content uses existing assets from the repository, and no reference frames or filename are included.
+
+### 5 December 2026: Recheck the published branch and reconcile the concurrent journal
+
+After the previous response was interrupted, the GitHub API was queried again rather than repeating branch creation or relying on a local clone. [PR #52](https://github.com/hslcrb/iris-theme/pull/52) was open at head 108c7cb13d82fbb71e5581b3723dfa67733dd743. Its original nine changed files consist of eight files in the new route and the canonical journal. The current main had advanced to 2af1caa63f2248c4cb1ccf10954e9bac8931e5c5; the comparison from the original base found two intervening commits and four changed files, all associated with the integrated history and its review. GitHub returned mergeable false and mergeable state dirty for PR #52. The open coastal-gallery PR #51 shares only the canonical journal path, not the route files.
+
+The reconciliation uses the newer main tree as its base, retains the eight exact task blobs, and carries forward the task's anchored bilingual narrative without replacing the newer main's P09 review paragraphs. The previous normalized announcement hashes for both journal versions were independently recomputed by the GitHub blob API and matched. The combined source is resealed in the same way and the updated announcement describes the expanded study documentation. The merge ancestry is recorded on the isolated branch using the previous task head as first parent and the inspected main as second parent, with a non-forced expected-head ref update. No write to main, another contributor's branch, or generated artifact is required.
+
+For a fresh check, the two local motion test files were matched to the published blob hashes and `node --test stage-motion.test.mjs` was run again: three passes, zero failures. GitHub source inspection found 33 distinct CSS module references with no missing class selector, five static fragment destinations with corresponding IDs, exactly one BoxGeometry construction, and ten distinct image paths, all present in the latest main tree. The complete recursive tree response was not truncated and contains no existing sonic-studio route. These checks verify source consistency and input assets, not actual image decoding or rendered appearance. The local full Next.js build and visual/runtime verification remain unexecuted; no CI or production success is implied. PR #51 remains independent and may require another journal reconciliation if it merges first.
+
+### 5 December 2026: Freeze the task boundary and prepare the integration handoff
+
+The owner assigned repository-wide integration to a separate responsible agent. This task therefore completes its own isolated branch and does not merge PRs, alter main, or change another contributor's source. The [integration handoff checklist](handoffs/sonic-studio-20261205.md) is an operational companion to this canonical account, not a second development narrative. It identifies the original and current bases, the actual commit ancestry, all eight route blob identifiers, the explanatory diagram, the unique journal anchor, the temporary model requirement, the behavior contracts and the outstanding release gates. It deliberately does not include the private reference filename, frames, audio or asset.
+
+At the start of this handoff, the GitHub API returned PR #52 as open and mergeable with clean merge state at 75e6d09456711c8e995ccda9739a0dc2cac85dc0, based on main 2af1caa63f2248c4cb1ccf10954e9bac8931e5c5. The earlier reconciliation commit has the original task head and that main commit as its two parents. This distinguishes the legitimate preservation of the newer P09 review from an overwrite of main. The other two observed open PRs, #51 and #53, overlap this task only in the canonical journal by changed-file comparison. #51 has two distinct coastal-gallery journal anchors and uses the same Part XLV number as this task. #53 has a separate performance anchor and adds an existing GOV font preload to the shared Third Portfolio layout without removing the font-scope wrapper. Consequently the absence of a route-file conflict does not establish behavioral compatibility. The integration agent must recheck those exact relationships against the latest heads, preserve the unique anchors and both language blocks, reconcile any duplicate chapter numbering without discarding content, and verify the shared layout and rendering.
+
+The handoff separates verification already observed from required future checks. A source review reconfirmed the placeholder lifecycle, native scroll-based reveal, two rows of four gallery cards, five service items and three project cards. The eight source blobs are unchanged in this documentation pass. Previous unit-test and source-inspection results remain historical evidence; no new full Next.js build, browser comparison, device or deployment check was executed for this follow-up. The previous journal revision was independently recomputed through the GitHub blob API and matched e67f41d4ffaba59e4a4961c80c28155804e37464. The expanded bilingual entry requires a new seal and updated notice. The checklist explains how to use the current main as the preservation base, compare each PR's distinct changes, register the combined journal, run the locked repository checks, inspect the static export, and verify the native Cloudflare release only when integration is authorized. GitHub mergeability alone is not evidence of lossless integration. The integrator receives an explicit acceptance checklist and may record any intentional code changes with their rationale instead of silently replacing work.
+
+<!-- journal:ko -->
+## Part XLVII: 촉각적인 독립 포트폴리오 연구
+
+### 2026년 12월 5일: 시각적 진행 순서와 격리 범위 확정
+
+소유자는 비공개 동영상 레퍼런스를 설계 요구서로 제공하고, 현재 랜딩을 교체하지 않는 제3 포트폴리오 하위의 별도 경로를 요청하였다. 해당 파일명, 영상 프레임, 음원과 원본 에셋을 공개하지 않는다. 소스를 변경하기 전 main 커밋 [44dafab](https://github.com/hslcrb/iris-theme/commit/44dafabe9afe83def5c00cd060af4329e3861e3e)에서 정본 개발기, AGENTS.md, 패키지 설정, 정적 내보내기 설정, 포트폴리오 레이아웃 및 기존 프로젝트 에셋을 검사하였다. 해당 커밋에서 feat/third-portfolio-sonic-studio-20261205라는 격리 브랜치를 생성하였다. 다른 작업자의 P09 검토 PR이 열려 있음을 확인하였으며 공용 브랜치, 기존 랜딩, 의존성 명세, 전역 CSS 및 배포 설정은 이번 연구로 변경하지 않는다. 정본 개발기가 의도적으로 변경하는 유일한 기존 파일이다.
+
+로컬 디코더는 720×406 픽셀, 초당 30프레임, 7초 및 총 210프레임을 보고하였다. 인접 프레임의 회색조 차이 209개를 모두 계산하였으며 범위는 밝기 단위 0.003부터 50.513까지였다. 5프레임 간격의 시각 표본 42개를 컨택트 시트로 확인하였다. 0–40 프레임은 어두운 전체 화면 히어로, 매우 큰 연한 금색 문구, 포인터를 따라가는 전경 물체와 하단의 작은 연락 버튼을 보여 준다. 40–65 프레임에는 히어로가 화면 밖으로 이동하고 잘린 포트폴리오 카드 두 줄이 서로 어긋난 상태로 뷰포트를 지난다. 65–90 프레임은 금색 About 제목, 본문 줄, 장식 오브젝트 및 흰 패널의 둥근 상단 경계를 드러낸다. 90–140 프레임은 번호가 붙은 서비스 다섯 항목을 순차적으로 보여 주며, 140–209 프레임에서는 어두운 프로젝트 영역으로 복귀하여 뒤따르는 테두리 카드가 이전 카드를 부분적으로 덮는다. 다섯 구간의 인접 프레임 평균 차이는 각각 6.061, 41.997, 22.456, 17.713 및 30.061이다. 이 수치는 움직임 구간을 구별하는 근거이지 스크롤 거리나 원본 이징의 측정값은 아니다. 녹화물은 원본 카메라, CSS나 모델을 실행 가능한 형태로 제공하지 않으며 표본의 시간은 녹화된 탐색의 관찰값이지 자동 재생을 강제하는 타임스탬프가 아니다.
+
+### 2026년 12월 5일: 교체 가능한 물체와 스크롤 화면 구성
+
+소유자는 추후 실제 에셋을 제공할 예정이므로 구현이 어려운 헤드폰 모델을 임시 Three.js 직육면체로 대체하도록 명시적으로 수정 지시하였다. 따라서 [PlaceholderStage.tsx](../app/third-portfolio/sonic-studio/PlaceholderStage.tsx)는 단일 BoxGeometry, 노란 재질, 원근 카메라, 반구광과 방향광 및 교체 가능한 대상 그룹을 사용한다. 헤드폰 형상이나 모델 파일을 별도로 제작하거나 포함하지 않는다. 포인터 좌표는 히어로를 기준으로 정규화하고 안정적인 범위로 제한한다. 프레임 시간 상한을 갖는 지수 감쇠를 통해 입력을 위치와 회전에 적용하며, 동작 줄이기 설정, 화면 밖 가시성 및 문서 숨김 상태에서는 애니메이션 루프를 억제한다. 렌더링 부담을 줄이기 위해 기기 픽셀 비율에도 상한을 둔다. 마운트 해제 시 형상, 재질, 관찰기 및 이벤트 리스너를 해제한다. CSS 대체 표시는 정적인 금색 블록이며 WebGL 준비 전과 컨텍스트를 사용할 수 없는 상태에 표시한다.
+
+독립 경로 [sonic-studio](../app/third-portfolio/sonic-studio/page.tsx)는 React, 기존 Next.js 정적 내보내기 및 지역 CSS 모듈을 이용한다. 영어 디스플레이 제목은 레퍼런스의 짧고 굵은 시각적 리듬을 유지하고 작성자 이름과 한국어 본문은 다른 스튜디오의 정체성이나 검증되지 않은 고객 경험 대신 이 포트폴리오를 설명한다. 어두운 금색 스테이지 뒤로 반대 방향으로 이동하는 갤러리 두 줄, 음반·음표·라디오·포인터 장식이 배치된 중앙 About 블록, 순차적인 번호 다섯 개가 있는 모서리 둥근 흰 Services 영역, 테두리가 있는 어두운 프로젝트 카드 세 개가 이어진다. 각 프로젝트 카드는 세로로 쌓인 작은 이미지 두 개와 큰 이미지 하나로 구성한다. 데스크톱에서는 sticky 위치와 증가하는 쌓임 순서를 통해 관찰된 겹침을 근사하고, 좁은 화면에서는 일반 문서 흐름 및 수평 스크롤 갤러리를 사용한다. 연락 버튼은 가상의 연락처나 가격 대신 공개 GitHub 프로필로 이어진다. 외부 스톡 사진을 새로 다운로드하지 않고 저장소의 기존 에셋과 프로젝트 링크를 재사용한다. 모든 움직임은 영상 배경이나 녹화된 탐색의 시간표가 아니라 기본 스크롤과 포인터 입력으로 구동한다.
+
+### 2026년 12월 5일: 상태 의존 레이아웃 측정 보정과 검증 한계 기록
+
+교체형 스테이지와 모션 함수, 독립 페이지 구성 및 방어적 보정을 소스 커밋으로 분리하였다. 보정 단계에서는 이전 CSS 이동량이 다음 스크롤 표본에 다시 영향을 주지 않도록 등장 효과 측정을 레이아웃 오프셋으로 변경하였다. WebGL 컨텍스트 손실 플래그를 추가하여 복구 전에는 가시성 또는 미디어 쿼리 이벤트로 루프가 재시작하지 않게 하였으며, 모바일 갤러리는 수평 스크롤이 가능하도록 하였다. 이는 브라우저에서 실제 장애가 관찰되었다는 주장이 아니라 소스 검토에 따른 보정이다. 공용 전역 공지, 포트폴리오 글꼴 범위 및 기존 내비게이션은 보존하며 공용 경로는 다시 작성하지 않는다.
+
+실제 로컬 명령 `node --test /tmp/sonic-check/stage-motion.test.mjs`은 3건 통과, 0건 실패를 반환하였다. 로컬 시험 파일 두 개를 `git hash-object`로 확인하였다. stage-motion.mjs는 822b3f81e1d0c81af4bb7c4daf32a0de840719b4, stage-motion.test.mjs는 ccb8ec01096586d294512d5db14c291633e8bf41이며 모두 게시된 GitHub blob과 일치한다. 시험은 포인터 중앙 및 경계값, 크기 0 입력, 오버슈트 없는 감쇠, 긴 프레임 상한과 등장 경계를 다룬다. 전체 체크아웃을 얻지 못하였다. `git ls-remote`는 종료 코드 128 및 Could not resolve host: github.com을 반환하였다. 로컬 Node 버전은 v22.16.0이다. 따라서 Next.js 빌드, 전체 앱의 TypeScript 및 lint, 브라우저 시각 비교, 반응형 및 WebGL 런타임 검증은 실행하지 못하였다. 저장소 규칙에 따라 브라우저 자동화를 사용하지 않았다. 개발기 공지 등록은 저장소 등록 명령과 동일한 정규화 Git blob SHA-1 계산을 이용하며 npm 등록 명령 자체와 전체 개발기 컴파일러 실행은 남아 있다. 독립 서브에이전트, 완벽한 시각 일치, 병합 또는 운영 배포는 주장하지 않는다. 병렬 개발기 편집은 승인된 통합 전에 병합하고 합쳐진 개발기를 다시 등록해야 한다.
+
+### 2026년 12월 5일: 소스 수준의 인터랙션과 에셋 경계 재구성
+
+후속 기록은 실제 소스 동작과 비공개 레퍼런스의 시각적 인상을 구별한다. 히어로는 임시 박스와 자체 WebGL 수명주기를 사용하며 화면 구성과 프로젝트 콘텐츠는 추후 모델에 의존하지 않는다. 카메라 시야각은 34도이고 임시 물체의 치수는 장면 단위로 2.45×2.8×1.1이며 포인터 범위는 마이너스 1부터 1까지 정규화한다. 중립 자세 및 범위가 제한된 위치·회전 반응은 이미지 갤러리가 아닌 스테이지 컴포넌트에 속한다. 감쇠 함수는 경과 시간을 0.05초로 제한하고 스테이지는 기기 픽셀 비율을 최대 1.5 및 명목상 150만 픽셀 예산으로 제한한다. 이 값은 레퍼런스 모델의 측정값이 아닌 구현된 근사치를 설명한다.
+
+갤러리는 뷰포트 내 위치에서 진행도를 얻어 두 레일에 반대 방향의 수평 오프셋을 적용한다. 등장 함수는 대상의 레이아웃 위치가 뷰포트 높이의 94퍼센트에서 67퍼센트까지 이동하는 구간을 0부터 1까지 대응시킨다. 스타일시트는 이를 불투명도, 최대 25픽셀 이동 및 최대 5픽셀 블러에 연결한다. 프로젝트 카드는 증가하는 쌓임 순서와 기본 sticky 위치를 사용하며 너비 600픽셀 이하에서는 일반 문서 흐름으로 복귀하고 갤러리는 수평 스크롤을 허용한다. 동작 줄이기 설정에서는 점진적 등장과 sticky 겹침을 우회한다. 이러한 분리는 의도적인 것으로, 임시 형상을 교체하기 위해 서사 순서나 스타일을 다시 작성할 필요가 없도록 한다.
+
+![소스 기반 스테이지·갤러리·등장·서비스·프로젝트 카드 구조 도식](images/development/sonic-studio-interaction-20261205.svg)
+
+이 도식은 비공개 녹화물이나 실행 중인 브라우저에서 캡처한 것이 아니라 구현을 근거로 새로 작성하였다. 단순화한 패널은 구성 요소의 관계 및 수명주기 경계를 설명하며 픽셀 단위로 정확한 스크린샷이 아니다. 공개 프로젝트 콘텐츠는 저장소의 기존 에셋을 사용하며 레퍼런스 프레임과 파일명을 포함하지 않는다.
+
+### 2026년 12월 5일: 게시된 브랜치 재검증과 병렬 개발기 조정
+
+이전 응답이 중단된 후 브랜치를 다시 생성하거나 로컬 클론에 의존하지 않고 GitHub API를 재조회하였다. [PR #52](https://github.com/hslcrb/iris-theme/pull/52)는 헤드 108c7cb13d82fbb71e5581b3723dfa67733dd743에서 열려 있었다. 기존 변경 파일 아홉 개는 새로운 경로의 파일 여덟 개와 정본 개발기 하나이다. 현재 main은 2af1caa63f2248c4cb1ccf10954e9bac8931e5c5로 전진했으며 기존 기준점부터 비교하면 중간 커밋 두 개와 변경 파일 네 개가 나타났고 모두 통합 역사와 후속 검토에 관련되었다. GitHub는 PR #52에 대해 mergeable false 및 mergeable state dirty를 반환하였다. 열려 있는 해안 갤러리 PR #51은 정본 개발기 경로만 공유하며 화면 경로 파일은 겹치지 않는다.
+
+조정에는 최신 main 트리를 기준으로 사용하고 기존 작업 blob 여덟 개를 그대로 보존하며 최신 main의 P09 검토 문단을 대체하지 않고 작업의 앵커가 붙은 한영 서술을 이어 붙인다. 기존 두 개발기 버전의 정규화 공지 해시는 GitHub blob API로 각각 다시 산출하여 일치함을 확인하였다. 합쳐진 원본도 동일한 방식으로 다시 봉인하고 확장된 연구 기록을 반영하도록 공지를 수정한다. 격리 브랜치의 병합 계보에는 이전 작업 헤드를 첫 번째 부모로, 검사한 main을 두 번째 부모로 기록하고 강제 갱신 없이 예상 헤드 조건을 사용하는 ref 갱신을 수행한다. main, 다른 작업자 브랜치 또는 생성 산출물을 직접 변경할 필요가 없다.
+
+새 검증으로 로컬 모션 시험 파일 두 개를 게시된 blob 해시와 대조하고 `node --test stage-motion.test.mjs`를 다시 실행하여 3건 통과, 0건 실패를 얻었다. GitHub 소스 검사에서는 서로 다른 CSS 모듈 참조 33개와 누락된 클래스 선택자 0개, 대응 ID가 존재하는 정적 프래그먼트 목적지 다섯 개, BoxGeometry 생성 정확히 한 개 및 최신 main 트리에 모두 존재하는 서로 다른 이미지 경로 열 개를 확인하였다. 전체 재귀 트리 응답은 잘리지 않았으며 기존 sonic-studio 경로는 없다. 이 확인은 소스 일관성과 입력 에셋을 검증한 것이며 실제 이미지 디코딩이나 렌더링 외관을 검증한 것은 아니다. 전체 Next.js 로컬 빌드 및 시각·런타임 검증은 미실행 상태이고 CI나 운영 성공을 의미하지 않는다. PR #51은 독립 작업으로 남아 있으며 먼저 병합될 경우 개발기를 다시 조정해야 할 수 있다.
+
+### 2026년 12월 5일: 작업 경계 확정과 통합 인수인계 준비
+
+소유자는 저장소 전체 통합을 별도의 전담 에이전트에게 맡겼다. 따라서 이 작업은 자체 격리 브랜치를 마무리하되 PR을 병합하거나 main 또는 다른 기여자의 소스를 수정하지 않는다. [통합 인수인계 체크리스트](handoffs/sonic-studio-20261205.md)는 이 정본 기록에 딸린 운영 문서이며 두 번째 개발 서술이 아니다. 최초 및 현재 기준점, 실제 커밋 계보, 경로 파일 여덟 개의 blob 식별자, 설명 도식, 개발기 고유 앵커, 임시 모델 요구, 동작 계약 및 남은 릴리스 게이트를 명시한다. 비공개 레퍼런스의 파일명, 프레임, 음원이나 원본은 의도적으로 넣지 않는다.
+
+인수인계 작업 시작 당시 GitHub API는 main 2af1caa63f2248c4cb1ccf10954e9bac8931e5c5를 기준으로 하는 PR #52가 헤드 75e6d09456711c8e995ccda9739a0dc2cac85dc0에서 열려 있고 병합 가능하며 상태가 clean이라고 반환하였다. 앞선 조정 커밋은 기존 작업 헤드와 해당 main 커밋을 두 부모로 갖는다. 이는 최신 P09 검토 내용을 정상 보존한 작업과 main을 덮어쓰는 행위를 구분한다. 조회한 다른 열린 PR #51과 #53은 변경 파일 비교에서 이 작업과 정본 개발기만 겹친다. #51은 해안 갤러리의 별도 개발기 앵커 두 개를 갖고 이 작업과 동일한 Part XLV 번호를 사용한다. #53은 별도의 성능 앵커를 가지며 공용 제3 포트폴리오 레이아웃에서 글꼴 범위 wrapper를 제거하지 않고 기존 GOV 글꼴 preload를 추가한다. 따라서 경로 파일 충돌이 없더라도 동작 호환성이 입증된 것은 아니다. 통합 에이전트는 최신 헤드를 기준으로 이러한 관계를 다시 확인하고 고유 앵커와 양 언어 블록을 보존하며 중복 장 번호를 내용 손실 없이 조정하고 공용 레이아웃과 렌더링을 검증해야 한다.
+
+인수 문서는 이미 관찰한 검증과 앞으로 필요한 검사를 구분한다. 소스 재검토에서 임시 물체의 수명주기, 기본 스크롤 기반 등장, 갤러리 카드 두 줄에 네 개씩, 서비스 다섯 개 및 프로젝트 카드 세 개를 재확인하였다. 이번 문서 작업에서는 소스 blob 여덟 개를 변경하지 않는다. 이전 단위 시험과 소스 검토 결과는 당시의 근거로 유지하며 이번 후속 작업에서 전체 Next.js 빌드, 브라우저 비교, 기기 또는 배포 검사를 새로 실행하지 않았다. 기존 개발기 revision은 GitHub blob API로 독립 재계산하여 e67f41d4ffaba59e4a4961c80c28155804e37464와 일치함을 확인하였다. 확장된 한영 기록에는 새 봉인과 공지 갱신이 필요하다. 체크리스트는 현행 main을 보존 기준으로 사용하고 각 PR의 고유 변경을 비교하며 통합 개발기를 등록하고 잠금된 저장소 검사를 실행하고 정적 내보내기를 확인하며 승인된 통합에 한해 Cloudflare 자체 릴리스를 검증하는 방법을 설명한다. GitHub의 병합 가능 여부만으로 무손실 통합을 입증할 수 없다. 인수자는 명시적인 완료 조건을 전달받으며 의도적인 코드 변경이 필요하면 작업을 조용히 대체하지 말고 그 근거를 기록할 수 있다.
+
+<!-- journal:end -->
+
+<a id="third-portfolio-runtime-performance-20261205"></a>
+<!-- announcement:entry {"anchor":"third-portfolio-runtime-performance-20261205","en":"Reduce portfolio rendering overhead and start font loading earlier","ko":"제3포트폴리오 렌더링 중복 연산과 폰트 로딩 지연 개선"} -->
+
+<!-- journal:en -->
+## Third Portfolio runtime performance without a redesign
+
+### 5 December 2026: Establish the performance-only boundary
+
+The owner asked for the current Third Portfolio and every subordinate page to become faster without changing the existing appearance, interaction or animation design. The inspected main commit was `2af1caa63f2248c4cb1ccf10954e9bac8931e5c5`. Work was isolated in `perf/third-portfolio-runtime-20261205`. The source tree includes the Korean and English landings, case studies, both presentations and the original component demonstrations; the landing also embeds an independent archived edition. The route layout is common to these pages. The seasonal landscape alone includes a 6,991,556-byte GLB, so competing downloads and repeated graphics work deserve attention. No asset quality, animation timings, section order, geometry, copy, stylesheets, external destination or rendering resolution policy was changed. Re-encoding assets, changing when scenes mount or reducing visual fidelity was deliberately not attempted without real visual and loading measurements.
+
+### 5 December 2026: Remove redundant graphics work and start the existing font earlier
+
+In [the seasonal scene](../app/third-portfolio/seasons-scene.ts), the previous selection pipeline constructed a temporary object for every tree, filtered it, sorted it and wrote every visible instance matrix to every mesh part whenever culling was evaluated. The replacement checks distance and the same frustum predicate before allocating a candidate, retains the stable distance ordering and the same responsive budgets, and remembers the ordered indices from the last selection. Since tree and part transforms are fixed, an identical selection does not require another matrix write or instance buffer update. A changed selection, including an empty selection after a nonempty one, still updates the count and buffer. The camera, fog, LOD limits and culling schedule are preserved. The first commit was `5abf15c76690eaeef1c41cfdde205b4b7811fd93`.
+
+In [the contribution skyline](../app/third-portfolio/ContributionSkyline.tsx), the painter depth of a cell depends only on the sine and cosine of yaw, not on color highlighting, canvas size or height animation. The existing stable sort now uses one Float64 depth value per cell and runs only when the yaw coefficients differ. This preserves the existing order for ties and avoids repeating depth computation inside the comparator. Month and weekday labels are derived once per scene using the same locale and UTC formatters, rather than constructing and formatting dates on every draw. The current copy and [embedded archived copy](../app/third-portfolio/archived-landing/ContributionSkyline.tsx) were byte-identical before the change and the same implementation was applied to both, in commits `980f43124defcc2f5c79b9339424b24163518c77` and `b048b4213e5d3146b23de135e71f187f7f6619b3`. The separate old-portfolio route was not edited.
+
+The [shared route layout](../app/third-portfolio/layout.tsx) now declares a font preload for the exact existing Pretendard GOV Variable WOFF2 URL with the anonymous CORS mode used for font requests. This lets resource discovery start earlier on all pages under the Third Portfolio, rather than waiting for the font-face stylesheet. The existing wrapper, font family, font-display mode and CSS remain unchanged. Commit `8c7902f5aad22df4314c391e2bcedab28e414d4c` contains this change. The actual preload request priority and its effect on competing downloads still require a production-style export and measurement.
+
+### 5 December 2026: Check equivalence and retain the remaining release gates
+
+The original and modified selection functions were fetched at their exact refs and executed in the connector JavaScript environment with mocked camera, frustum, matrices and mesh upload counters. Across 22 input states at widths 640 and 1200, including repeated selections, a transition to empty and recovery, ordered visible slots and reported tree counts matched. At width 640 matrix writes were 252 versus 140 and buffer update requests 11 versus 6; at width 1200 writes were 396 versus 220 and requests 11 versus 6. These are mock operation counts, not GPU timing or measured browser speed. The extracted original and modified skyline sorting statements matched across 14 yaw frames with 366 synthetic cells. Thirty localized month and weekday labels matched across Korean and English, and the two updated skyline files matched byte for byte. No implementation failure was observed in these targeted checks.
+
+The local `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main` command failed with `Could not resolve host: github.com`; local Node is v22.16.0 and npm 10.9.2. A complete locked checkout, installed Next.js documentation, full build, lint, typecheck, existing test suites and browser performance or pixel comparison were not available. No Lighthouse score, LCP improvement or deployment result is claimed. The announcement revision is calculated using the existing normalized Git blob SHA-1 registration algorithm through GitHub because the npm registration command cannot run on the full local source. The parallel PRs #51 and #52 share the canonical journal but did not overlap the four implementation paths when inspected. Journal entries must be reconciled and registered again before authorized integration. No main update or production deployment is authorized by this task. The implementation, journal and verification passes were performed separately in one agent; no independent subagent was invoked.
+
+<!-- journal:ko -->
+## 디자인 변경 없는 제3포트폴리오 실행 성능 개선
+
+### 2026년 12월 5일: 성능에 한정하는 작업 경계 설정
+
+소유자는 현행 제3포트폴리오와 모든 하위 페이지에서 기존 외관, 인터랙션과 애니메이션 설계를 변경하지 않고 속도만 높이도록 요청하였다. 조사한 main 커밋은 `2af1caa63f2248c4cb1ccf10954e9bac8931e5c5`이며 `perf/third-portfolio-runtime-20261205` 독립 브랜치에서 작업하였다. 원천 트리에는 한국어·영어 랜딩, 사례 상세, 두 발표 페이지와 원본 컴포넌트 데모가 있고 랜딩에는 독립 보존판도 내장되어 있다. 라우트 레이아웃은 해당 페이지가 공유한다. 사계절 풍경에만 6,991,556바이트 GLB가 있어 다운로드 경합과 반복 그래픽 연산을 검토할 이유가 있다. 자산 품질, 애니메이션 시간, 절 순서, 형상, 문구, 스타일시트, 외부 목적지 및 렌더링 해상도 정책은 변경하지 않았다. 실제 시각·로딩 계측 없이 자산 재인코딩, 장면 마운트 시점 변경 또는 시각 품질 저하는 시도하지 않았다.
+
+### 2026년 12월 5일: 중복 그래픽 연산 제거와 기존 폰트 로딩 선행
+
+[사계절 장면](../app/third-portfolio/seasons-scene.ts)의 기존 선택 과정은 컬링을 평가할 때마다 모든 나무에 대한 임시 객체를 만들고 필터링·정렬한 다음 각 메시 부품에 보이는 인스턴스 행렬을 모두 기록하였다. 변경한 방식은 거리 및 동일한 프러스텀 조건을 만족하는 경우에만 후보 객체를 만들고 기존의 안정 거리 정렬과 반응형 개수 제한을 유지하며 직전 선택 순서의 인덱스를 저장한다. 나무와 부품 변환 행렬이 고정되어 있으므로 동일한 선택에 행렬 기록과 인스턴스 버퍼 갱신을 반복하지 않는다. 비어 있지 않은 선택이 빈 선택으로 바뀌는 경우를 포함하여 선택이 달라지면 개수 및 버퍼를 갱신한다. 카메라, 안개, LOD 한도와 컬링 주기는 유지하였다. 첫 커밋은 `5abf15c76690eaeef1c41cfdde205b4b7811fd93`이다.
+
+[기여 스카이라인](../app/third-portfolio/ContributionSkyline.tsx)의 칸 깊이는 색 강조, 캔버스 크기나 높이 애니메이션이 아닌 요 각도의 사인·코사인에만 의존한다. 기존 안정 정렬은 칸마다 Float64 깊이 값 하나를 활용하며 요 계수가 달라질 때만 수행한다. 기존 동률 순서를 보존하며 비교 함수 안의 반복 깊이 계산을 피한다. 월·요일 라벨은 매 그리기마다 날짜를 만들고 포맷하지 않고 동일한 언어와 UTC 포매터로 장면마다 한 번 도출한다. 현행 원본과 [내장 보존판](../app/third-portfolio/archived-landing/ContributionSkyline.tsx)은 변경 전 바이트 단위로 동일하여 커밋 `980f43124defcc2f5c79b9339424b24163518c77` 및 `b048b4213e5d3146b23de135e71f187f7f6619b3`에서 두 파일에 같은 구현을 적용하였다. 별도의 구 포트폴리오 라우트는 수정하지 않았다.
+
+[공통 라우트 레이아웃](../app/third-portfolio/layout.tsx)은 기존 Pretendard GOV Variable WOFF2와 정확히 같은 URL을 폰트 요청에 쓰이는 익명 CORS 모드로 선행 로딩하도록 선언한다. 제3포트폴리오 아래 모든 페이지가 폰트 선언 스타일시트의 발견을 기다리지 않고 자원 탐색을 먼저 시작할 수 있다. 기존 래퍼, 글꼴 이름, font-display 방식과 CSS는 그대로 유지하였다. 해당 변경은 커밋 `8c7902f5aad22df4314c391e2bcedab28e414d4c`에 있다. 실제 preload 요청 우선순위와 경쟁 다운로드에 대한 영향은 운영 형태의 export와 계측이 필요하다.
+
+### 2026년 12월 5일: 동등성 검사와 남은 배포 게이트 기록
+
+원본 및 변경한 선택 함수를 정확한 ref로 조회하여 커넥터 JavaScript 실행 환경에서 모의 카메라·프러스텀·행렬·메시 업로드 계수로 실행하였다. 너비 640 및 1200의 22개 입력 상태에서 반복 선택과 빈 선택으로의 전환·복구를 포함하여 순서 있는 가시 슬롯 및 표시 나무 개수가 일치했다. 너비 640에서는 행렬 기록 252회 대비 140회, 버퍼 갱신 요청 11회 대비 6회였고 너비 1200에서는 기록 396회 대비 220회, 요청 11회 대비 6회였다. 이는 모의 연산 횟수이며 GPU 시간 또는 브라우저 속도 실측이 아니다. 추출한 원본·변경 스카이라인 정렬문은 합성 칸 366개에 대한 요 변화 14프레임에서 일치하였다. 한국어·영어 월 및 요일 라벨 30개가 일치했고 변경된 두 스카이라인 파일도 바이트 단위로 일치하였다. 해당 제한 시험에서 구현 오류는 관찰하지 않았다.
+
+로컬 `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main` 명령은 `Could not resolve host: github.com`으로 실패하였다. 로컬 Node는 v22.16.0, npm은 10.9.2이다. 잠금 의존성을 설치한 전체 체크아웃, Next.js 설치 문서, 전체 빌드·린트·타입 검사·기존 시험 모음 및 브라우저 성능·픽셀 대조는 수행할 수 없었다. Lighthouse 점수, LCP 개선 폭 또는 배포 결과를 주장하지 않는다. 전체 로컬 원천에서 npm 등록 명령을 실행할 수 없어 기존 정규화 Git blob SHA-1 등록 알고리즘을 GitHub로 적용하여 공지 revision을 계산한다. 조회 시 병렬 PR #51과 #52는 공통 개발기에만 겹쳤으며 네 구현 경로에는 겹침이 없었다. 승인된 통합 전에 각 개발기를 보존하여 조정하고 다시 등록해야 한다. 이번 작업에는 main 갱신이나 운영 배포 권한이 없다. 구현·개발기·검증을 한 에이전트에서 분리하여 수행했으며 독립 서브에이전트는 호출하지 않았다.
+
+<!-- journal:end -->
+
+<a id="third-portfolio-runtime-integration-handoff-20261205"></a>
+<!-- announcement:entry {"anchor":"third-portfolio-runtime-integration-handoff-20261205","en":"Add portfolio performance regression checks and integration handoff","ko":"제3포트폴리오 성능 회귀 시험 및 통합 인수인계 추가"} -->
+
+<!-- journal:en -->
+## Third Portfolio performance integration handoff
+
+### 5 December 2026: Convert isolated work into reproducible review material
+
+The owner assigned repository-wide integration to a separate coordinating agent and requested that each task agent finish its own branch and prepare a detailed handoff rather than merge independently. The current main was re-read at `2af1caa63f2248c4cb1ccf10954e9bac8931e5c5`. PR #53 was open as a draft. Its original five commits and the four production implementation files were preserved. No production design, dependency, asset, style or route was changed in this follow-up.
+
+The previous targeted equivalence checks were useful but existed only as connector execution evidence. To make the behavior reproducible for the integrator, [the standalone regression script](../scripts/test-third-portfolio-runtime-performance.mjs) was committed in `d28f37e6de6fda2e8f0b246ee31e1b29fcc28a13`. It reads the actual source, extracts the bounded tree-selection function and skyline sorting statements, and compares them with independently expressed pre-optimization behavior. The tree harness covers both responsive budgets, broadleaf and pine batches, two mesh parts per batch, the selection throttle, repeated selections, an empty transition and recovery. It checks the ordered instance slots and reported counts after every step, then checks that the number of matrix writes and buffer update requests is smaller. The skyline harness retains the original stable sorting behavior across 14 yaw values and verifies zero depth recomputations for repeated coefficients. Separate checks compare thirty Korean and English UTC date labels and verify that the common layout preloads the same WOFF2 URL and anonymous CORS mode used by the existing font. The test intentionally remains a standalone Node entry point instead of editing a shared package script during parallel work.
+
+### 5 December 2026: Recheck the evidence and identify integration risks
+
+The five committed test bodies were executed against the exact branch files fetched through GitHub, using a JavaScript harness that substitutes the filesystem reader, assertions and test runner. All five passed: the two tree cases at widths 640 and 1200, skyline ordering and depth caching, localized labels, and the font declaration correspondence. This confirms targeted source-level behavior with deterministic substitutes; it does not execute Three.js, React hydration, Next.js compilation or a browser. The standard reproduction command is `node --test scripts/test-third-portfolio-runtime-performance.mjs`. That exact command on a full local checkout remains outstanding.
+
+The local environment was checked again: Node v22.16.0 and npm 10.9.2 were present, but `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main` returned `fatal: unable to access 'https://github.com/hslcrb/iris-theme.git/': Could not resolve host: github.com`. The previous full-build limitation therefore remains. A separate source inspection found that the existing portfolio-editions test expects ShaderArrival immediately before SeasonsJourney, while the unchanged baseline PortfolioExperience wraps ShaderArrival in FullpagePrelude. This is a potential existing test mismatch, not a newly observed full-suite failure; the integrator must reproduce it before correcting the assertion, and must not remove the intended prelude merely to satisfy a stale regular expression. The PR discussion also explicitly reported that automatic CodeRabbit review was skipped because the PR is a draft. That notice is not a review approval.
+
+### 5 December 2026: Prepare the lossless integration checklist
+
+[The operational handoff for PR #53](./handoffs/pr-53-runtime-performance.md) was committed in `69a34a2b4680db93cfc8daa06a5540700cf569dc`. It maps each implementation commit to its invariant, separates mock operation counts from actual page-load or GPU measurements, provides the reproduction and locked-build commands, specifies the route and interaction regression matrix, and explains when the cached tree and skyline state must be invalidated if other work changes their inputs. It also identifies the font preload as a hypothesis to verify against competing downloads, not a guaranteed LCP improvement.
+
+The open PR file lists were re-read. At that checkpoint PR #51 and PR #52 overlapped PR #53 only in the canonical journal. This is not a promise that later heads remain conflict-free. The coordinating agent must snapshot every latest head, review the actual diffs, preserve the full bilingual blocks and unique announcement anchors, and register the combined source again before the build. In particular, it must retain both `third-portfolio-runtime-performance-20261205` and `third-portfolio-runtime-integration-handoff-20261205`, as well as the other agents' entries. A branch-specific announcement revision cannot be reused for a combined journal. Neither a GitHub mergeable flag nor a deterministic mock test substitutes for independent review, the full export and production verification. This task agent leaves main, other branches, and deployment unchanged, and retains the draft state to make the remaining gates explicit.
+
+<!-- journal:ko -->
+## 제3포트폴리오 성능 작업의 통합 인수인계
+
+### 2026년 12월 5일: 격리 작업을 재현 가능한 검토 자료로 전환
+
+소유자는 저장소 전체의 통합을 별도의 전담 에이전트에게 맡기고 각 작업 에이전트가 독립적으로 병합하지 말고 자기 브랜치를 마무리하여 상세한 인수인계 자료를 준비하도록 요청하였다. main은 `2af1caa63f2248c4cb1ccf10954e9bac8931e5c5`에서 다시 조회했다. PR #53은 열린 Draft 상태였다. 앞선 다섯 커밋과 네 운영 구현 파일을 보존하였다. 이번 후속 작업에서는 운영 디자인, 의존성, 자산, 스타일 또는 라우트를 변경하지 않았다.
+
+앞선 제한 동등성 검사는 유용하였으나 커넥터 실행 증거로만 존재했다. 통합 담당자가 동작을 재현할 수 있도록 [독립 회귀 시험 스크립트](../scripts/test-third-portfolio-runtime-performance.mjs)를 커밋 `d28f37e6de6fda2e8f0b246ee31e1b29fcc28a13`에 저장했다. 실제 원천을 읽고 범위가 지정된 나무 선택 함수와 스카이라인 정렬문을 추출하여 독립적으로 표현한 최적화 이전 동작과 비교한다. 나무 시험은 두 반응형 개수 한도, 활엽수와 소나무 배치, 배치별 두 메시 부품, 선택 간격 제한, 반복 선택, 빈 선택 전환과 복구를 포함한다. 모든 단계에서 순서가 있는 인스턴스 슬롯과 표시 개수를 검사하고 행렬 기록 및 버퍼 갱신 요청이 감소하였는지 확인한다. 스카이라인 시험은 14개 요 각도 값에서 기존 안정 정렬을 유지하며 계수가 반복될 때 깊이 재계산이 0회인지 확인한다. 별도 시험은 한·영 UTC 날짜 라벨 30개와 공통 레이아웃의 기존 WOFF2 URL 및 익명 CORS 모드 일치를 검사한다. 병렬 작업 중 공유 패키지 스크립트 충돌을 피하기 위해 독립 Node 진입점으로 유지하였다.
+
+### 2026년 12월 5일: 증거 재확인과 통합 위험 식별
+
+GitHub로 조회한 정확한 브랜치 파일에 대해 파일 읽기, 단언 및 시험 실행기를 대체하는 JavaScript 하네스로 커밋된 다섯 시험 본문을 실행하였다. 너비 640과 1200의 나무 시험 두 개, 스카이라인 순서와 깊이 캐싱, 현지화 라벨, 폰트 선언 대응까지 다섯 개가 모두 통과했다. 이는 결정적인 대체 객체를 사용한 제한 원천 수준 동작을 확인한 것이며 Three.js, React 하이드레이션, Next.js 컴파일 또는 브라우저를 실행한 결과가 아니다. 표준 재현 명령은 `node --test scripts/test-third-portfolio-runtime-performance.mjs`이다. 전체 로컬 체크아웃에서 그 명령 자체를 실행하는 일은 남아 있다.
+
+로컬 환경을 재검사했다. Node v22.16.0과 npm 10.9.2는 사용 가능하였으나 `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main`은 `fatal: unable to access 'https://github.com/hslcrb/iris-theme.git/': Could not resolve host: github.com`을 반환하였다. 따라서 기존 전체 빌드 제한은 해소되지 않았다. 별도 원천 검사에서 기존 portfolio-editions 시험은 ShaderArrival 바로 뒤에 SeasonsJourney가 등장하기를 기대하지만 변경하지 않은 기준 PortfolioExperience는 ShaderArrival을 FullpagePrelude로 감싼다는 점을 발견했다. 이는 잠재적인 기존 시험 불일치이지 새로 관찰한 전체 시험 실패가 아니다. 통합 담당자가 직접 재현한 뒤 단언을 보정해야 하며 오래된 정규식을 만족시키기 위해 의도한 프렐류드를 제거하면 안 된다. PR 토론에는 Draft 상태로 인해 CodeRabbit 자동 리뷰가 생략되었다는 안내도 확인했다. 해당 안내는 리뷰 승인이 아니다.
+
+### 2026년 12월 5일: 무손실 통합 체크리스트 준비
+
+[PR #53의 실무 인수인계 문서](./handoffs/pr-53-runtime-performance.md)를 커밋 `69a34a2b4680db93cfc8daa06a5540700cf569dc`에 저장하였다. 각 구현 커밋에 보존할 불변 조건을 연결하고 모의 연산 횟수와 실제 페이지 로딩 또는 GPU 계측을 구분하며 재현 및 잠금 빌드 명령과 라우트·인터랙션 회귀 시험 범위를 명시하였다. 다른 작업이 입력을 변경할 때 나무와 스카이라인의 캐시 상태를 언제 무효화해야 하는지도 설명한다. 폰트 선행 로딩은 경쟁 다운로드를 비교해 검증해야 할 가설이지 보장된 LCP 개선이라고 주장하지 않는다.
+
+열린 PR의 변경 파일 목록을 다시 조회했다. 이 시점의 PR #51 및 PR #52는 PR #53과 공통 개발기에서만 겹쳤다. 이는 이후 head에도 충돌이 없으리라는 약속이 아니다. 전담 통합 에이전트는 각 최신 head를 기록하고 실제 diff를 검토하며 완전한 한·영 블록과 고유 공지 앵커를 보존하고 빌드 전에 통합 원천을 다시 등록해야 한다. 특히 `third-portfolio-runtime-performance-20261205`와 `third-portfolio-runtime-integration-handoff-20261205` 및 다른 작업자의 항목을 모두 유지해야 한다. 개별 브랜치 공지 revision은 합쳐진 개발기에 재사용할 수 없다. GitHub 병합 가능 표시와 결정적 모의 시험은 독립 리뷰, 전체 export 및 운영 검증을 대체하지 않는다. 이 작업자는 main, 다른 브랜치 및 배포를 그대로 두며 남은 게이트를 명확히 표시하기 위해 Draft 상태를 유지한다.
+
+<!-- journal:end -->
+
+<a id="third-portfolio-coordinated-integration-20261205"></a>
+<!-- announcement:entry {"anchor":"third-portfolio-coordinated-integration-20261205","en":"Reconcile three parallel portfolio changes with their complete journals.","ko":"제3 포트폴리오 병렬 작업 세 건과 전체 개발기를 통합 정리했습니다."} -->
+<!-- journal:en -->
+
+## Part XLVIII: Coordinating three parallel Third Portfolio changes
+
+### 5 December 2026: Establish the integration boundary
+
+The owner appointed a dedicated integrator after independent agents finished their work. The original delivery request was to preserve every implementation and handoff rather than merely close pull requests. The repository's AGENTS.md requires an isolated branch, preservation of bilingual journal entries, announcement registration and explicit separation of source publication from production verification. The owner explicitly authorized integration. The coordinator inspected main at [2af1caa](https://github.com/hslcrb/iris-theme/commit/2af1caa63f2248c4cb1ccf10954e9bac8931e5c5), including merged PRs 49 and 50, and established an independent integration branch and a backup branch at that exact commit. No force push or deletion of another agent's branch was used.
+
+### 5 December 2026: Preserve the three independent changes
+
+[PR 51](https://github.com/hslcrb/iris-theme/pull/51) provides the standalone coastal gallery, its motion and data modules, a regression test and a journal diagram. The inspected head was 0212cbe77f80d8a8f874e45f0aade2bf4d0a0b59. [PR 52](https://github.com/hslcrb/iris-theme/pull/52) provides the Sonic Studio route, placeholder Three.js stage, interaction and content modules, test, diagram and handoff at 9aa945adf9471bd2c3310a8d4d86575c76a88278. [PR 53](https://github.com/hslcrb/iris-theme/pull/53), a draft at a51f8955bfd3dd7367dd83ab3a5cb89b44527241, improves seasonal instance uploads, both contribution skylines and font preload, and adds a performance regression test and handoff. Each head was ahead of the same main by six, six and eight commits respectively. The changed-file lists had eight, eleven and seven entries. Only the canonical journal overlapped; its three variants each added text immediately before the original commit ledger and changed the announcement revision. The other 23 paths are disjoint.
+
+The integration constructs a tree from the inspected main tree with the exact original nonjournal blobs from the three branches. It retains all three source heads as parents of the candidate commit, in addition to main, so the historical commits are not squashed away. The complete five new bilingual entries are inserted in PR order before the unchanged ledger. The duplicate Part XLV title in the Sonic Studio entry is renumbered to Part XLVII in both languages; the anchor, announcement, narrative and links remain unchanged. The original journal prefix and ledger suffix are checked against each source after normalizing its revision line. The combined announcement revision is calculated from the Git blob of the complete source with the revision set to PENDING, using the same Git blob SHA-1 convention as lib/journal-announcements.mjs.
+
+### 5 December 2026: Review boundaries and verification limits
+
+The PR discussions show that automated Codex reviews for PRs 51 and 52 failed because the account reached its code-review usage limit; CodeRabbit skipped automatic review for the repository or draft. The three submitted-review lists were empty. Those results are not approvals. The earlier agent tests are historical evidence, not fresh full-application tests. A local git ls-remote attempt returned exit 128 because github.com could not be resolved. The GitHub API is available for preserving source and inspecting the proposed tree. The canonical npm registration command, full dependency installation, typecheck, lint, production export, browser regression and active Cloudflare deployment have not been verified by the coordinator at this stage. A connector-side structural check and Git blob identity check do not substitute for those gates.
+
+The branch inventory also identifies the open retrospective-announcement issue 41 and reference-audit issue 28. The retrospective-announcement branch is four commits ahead and 32 behind the inspected main and has no open PR. Its four changed files include shared journal logic, so it is not silently included in the three-PR candidate or declared finished. Existing closed and merged PR records remain intact. The coordinator does not close these issues or claim missing acceptance evidence. The integration branch is the candidate for further verification; the backup preserves the pre-integration main.
+
+<!-- journal:ko -->
+
+## Part XLVIII: 제3 포트폴리오 병렬 작업 세 건의 전담 통합
+
+### 2026년 12월 5일: 통합 경계 확정
+
+소유자는 독립 에이전트들의 작업 이후 전담 통합 담당자를 지정했다. 원래 요청은 단순히 PR을 닫는 것이 아니라 각 구현과 인수인계 내용을 빠짐없이 보존하는 것이었다. 저장소의 AGENTS.md는 격리 브랜치, 한·영 개발기 보존, 공지 등록, 소스 공개와 운영 검증의 명시적 구분을 요구한다. 소유자는 통합을 명시적으로 승인했다. 통합 담당자는 병합된 PR 49와 50을 포함한 main의 [2af1caa](https://github.com/hslcrb/iris-theme/commit/2af1caa63f2248c4cb1ccf10954e9bac8931e5c5)를 확인하고 정확히 해당 커밋에서 독립 통합 브랜치와 백업 브랜치를 확보했다. 강제 푸시나 다른 에이전트의 브랜치 삭제는 사용하지 않았다.
+
+### 2026년 12월 5일: 독립 작업 세 건 보존
+
+[PR 51](https://github.com/hslcrb/iris-theme/pull/51)은 독립 해안 갤러리, 모션·데이터 모듈, 회귀 시험 및 개발기 도식을 제공한다. 확인한 head는 0212cbe77f80d8a8f874e45f0aade2bf4d0a0b59이다. [PR 52](https://github.com/hslcrb/iris-theme/pull/52)는 9aa945adf9471bd2c3310a8d4d86575c76a88278에서 Sonic Studio 경로, 임시 Three.js 스테이지, 인터랙션·콘텐츠 모듈, 시험, 도식 및 인수인계문을 제공한다. a51f8955bfd3dd7367dd83ab3a5cb89b44527241의 Draft [PR 53](https://github.com/hslcrb/iris-theme/pull/53)은 사계절 인스턴스 업로드, 두 기여도 스카이라인 및 폰트 사전 로딩을 개선하고 성능 회귀 시험과 인수인계문을 추가한다. 각 head는 동일한 main보다 각각 6개, 6개, 8개 커밋 앞섰다. 변경 파일 목록은 각각 8개, 11개, 7개였다. 공통 경로는 정식 개발기 하나뿐이며 세 변형은 기존 커밋 원장 직전에 내용을 추가하고 공지 리비전을 변경했다. 나머지 23개 경로는 서로 겹치지 않는다.
+
+통합은 확인한 main의 트리를 기반으로 세 브랜치의 개발기 외 원본 blob을 그대로 사용해 트리를 구성한다. main에 더하여 세 원본 head를 후보 커밋의 부모로 보존하므로 역사적 커밋을 스쿼시하여 없애지 않는다. 다섯 개의 새 한·영 개발기 항목 전체를 PR 순서대로 변경하지 않은 원장 앞에 삽입한다. Sonic Studio의 중복 Part XLV 제목만 양 언어에서 Part XLVII로 조정하고 앵커, 공지, 서술 및 링크는 그대로 유지한다. 리비전 행을 정규화한 후 기존 개발기의 접두부와 원장 접미부를 각 원본과 대조한다. 합쳐진 공지 리비전은 lib/journal-announcements.mjs와 동일한 Git blob SHA-1 규약을 적용해 리비전을 PENDING으로 둔 전체 원천의 Git blob으로 계산한다.
+
+### 2026년 12월 5일: 리뷰 경계와 검증 한계
+
+PR 토론에서 PR 51과 52의 Codex 자동 리뷰는 계정의 코드 리뷰 사용량 한도로 실패했고, CodeRabbit은 저장소 또는 Draft에 대한 자동 리뷰를 건너뛰었다. 세 PR의 제출 리뷰 목록은 비어 있었다. 이는 승인이 아니다. 앞선 에이전트의 시험은 역사적 근거이며 새 전체 애플리케이션 시험이 아니다. 로컬 git ls-remote는 github.com DNS 해석 실패로 종료 코드 128을 반환했다. GitHub API로 소스를 보존하고 후보 트리를 검사할 수 있다. 이 단계에서 통합 담당자가 정식 npm 등록 명령, 전체 의존성 설치, 타입 검사, 린트, 운영 export, 브라우저 회귀 및 활성 Cloudflare 배포를 검증하지 못했다. 커넥터의 구조 검사와 Git blob 동일성 검사는 해당 게이트를 대체하지 않는다.
+
+브랜치 목록에서 미해결 소급 공지 이슈 41과 레퍼런스 감사 이슈 28도 확인했다. 소급 공지 브랜치는 확인한 main보다 4개 커밋 앞서고 32개 뒤처져 있으며 열린 PR이 없다. 변경 파일 네 개에 공통 개발기 로직이 포함되므로 세 PR 후보에 조용히 포함하거나 완료했다고 선언하지 않는다. 기존 종료 및 병합 PR 기록도 보존한다. 해당 이슈를 닫거나 부족한 수용 근거를 확보했다고 주장하지 않는다. 통합 브랜치는 후속 검증을 위한 후보이며 백업은 통합 전 main을 보존한다.
 
 <!-- journal:end -->
 
