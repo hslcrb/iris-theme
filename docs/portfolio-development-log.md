@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision a506ef39a0b2b615941904d9efc273d96e51c751 -->
+<!-- announcement:revision 21f24faa4326b59bdfb3b9b682b74496ccd45668 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6694,6 +6694,10 @@ The first model test run passed clock formatting and the fifteen-minute threshol
 
 Cloudflare API inspection showed the existing iris-theme Worker connected to iristheme.rhee.life and an active rhee.life zone. No existing DNS record or Worker domain for the requested nested hostname was found, and the URL rewrite phase had no entrypoint ruleset (404 / 10003). The deployment design keeps one native main build and the canonical portfolio path, declares the requested hostname on the existing Worker, and uses a host-scoped URL rewrite for exhibition paths only; shared Next assets, fonts and global journal links must pass through unchanged. The independent branch and review remain the source publication boundary. A domain declaration or control-plane mutation is not evidence that the new exhibit is live. Main integration requires explicit authorization according to AGENTS.md; actual build, HTTPS and routing verification must be recorded separately, and the earlier production route inventory remains historical.
 
+The source checkpoint was committed as 3dc19ce4c72d68d80ab702d8bb6ce34bbabe2776, pushed to the isolated branch, and published for review in [PR #79](https://github.com/hslcrb/iris-theme/pull/79). Announcement registration observed 40 managed entries and 507 chapter/task records. The source route-inventory verifier found 43 unique links in nine groups, and the diff whitespace check passed. The existing production main still has no UI Shows export; an ordinary HTTPS request to its root returned 200 while the new canonical index returned 404.
+
+On 6 December (KST) the requested Cloudflare configuration was created through the management API. The existing iris-theme Worker retains its original hostname and gained the exact custom domain ui.shows.rhee.life, domain ID 0af278ba8abb5c4ca47d5efe5f97c33ec991fb9e. Cloudflare created the proxied AAAA record automatically. A new URL Rewrite ruleset d8006b42651344e99634d681f2834295 contains enabled rule 39209d70a01d42329856e858a4f039ea, with a host-specific filter and a dynamic path prefix. The rule leaves shared Next assets, fonts, images, document routes, canonical portfolio paths and file-extension requests unmodified. Independent API readback confirmed both domains, the DNS record and the enabled rule. The certificate pack 617ee3c5-5d25-4da0-9973-61d68cf0a1d8 was in pending_validation and covers the requested nested hostname. The first HTTPS requests to the dedicated root, exhibit and Korean journal failed at TLS negotiation. This is not successful production deployment. No unintegrated source was deployed, no existing domain was replaced, and the native main build trigger was not altered. Explicit integration and a successful native build, certificate activation and HTTP checks are outstanding.
+
 <!-- journal:ko -->
 ### 2026년 12월 6일: UI Shows를 개설하고 서울역 열차 출발 안내 전광판 재현
 
@@ -6708,6 +6712,10 @@ Cloudflare API inspection showed the existing iris-theme Worker connected to iri
 첫 모델 테스트에서 시간 포맷과 15분 경계 검사는 통과했으나 실제 결함이 발견됐다. 시뮬레이션 후반의 남은 열차가 일곱 편뿐이어서 여덟 카드가 유지되지 않았다. 기존 예시 구간보다 뒤의 가상 출발 한 편을 추가했고 Node 24.14.0에서 동일한 세 테스트를 재실행하여 모두 통과했다. 20분 루프의 매 분, 역순 입력, 정확한 탑승 경계, 출발 이후 제거, 자정 시각 포맷을 검증했다. app/third-portfolio/ui-shows에 대한 범위 제한 ESLint는 종료 코드 0으로 끝났다. 이는 소스 검사이지 브라우저 측정이나 픽셀 단위 일치 검증은 아니다. 실제로 촬영하지 않은 화면을 만들지 않았다. 현재 저장소의 브라우저 자동화 금지 규칙으로 인해 실제 화면 비교와 화면 폭별 수용 검증은 남아 있다.
 
 Cloudflare API에서 iristheme.rhee.life에 연결된 기존 iris-theme Worker와 활성 rhee.life 영역을 확인했다. 요청한 다단계 서브도메인의 기존 DNS 레코드나 Worker 도메인은 없었으며 URL 재작성 단계에는 진입점 규칙 집합이 없었다(404 / 10003). 배포 설계는 단일 native main 빌드와 정식 포트폴리오 경로를 유지하고 기존 Worker에 해당 호스트를 선언한 후 전시 경로에 한정된 호스트 조건 URL 재작성을 적용하는 것이다. 공용 Next 자산, 폰트와 전역 개발기 링크는 그대로 통과해야 한다. 격리 브랜치와 리뷰는 원천 공개의 경계로 유지한다. 도메인 선언이나 관리 설정 변경만으로 새 전시가 운영 중이라고 할 수 없다. AGENTS.md에 따라 main 통합은 명시적 허가가 필요하며 실제 빌드, HTTPS, 경로 검증을 별도로 기록해야 한다. 앞선 운영 경로 목록은 역사적 기록으로 보존한다.
+
+원천 체크포인트를 3dc19ce4c72d68d80ab702d8bb6ce34bbabe2776으로 커밋하고 격리 브랜치에 푸시하여 [PR #79](https://github.com/hslcrb/iris-theme/pull/79)로 리뷰에 공개했다. 공지 등록은 관리 대상 항목 40개와 장·작업 기록 507개를 확인했다. 전체 경로 원천 검증기는 아홉 그룹의 고유 링크 43개를 확인했고 diff 공백 검사도 통과했다. 기존 운영 main에는 아직 UI Shows 정적 내보내기가 없다. 일반 HTTPS 요청에서 기존 운영 루트는 200, 새로운 정식 목록 경로는 404를 반환했다.
+
+한국 시각 12월 6일 요청한 Cloudflare 설정을 관리 API로 생성했다. 기존 iris-theme Worker는 원래 도메인을 유지하면서 정확한 사용자 지정 도메인 ui.shows.rhee.life를 추가했다. 도메인 ID는 0af278ba8abb5c4ca47d5efe5f97c33ec991fb9e이다. Cloudflare가 프록시 AAAA 레코드를 자동 생성했다. 새 URL Rewrite 규칙 집합 d8006b42651344e99634d681f2834295에는 활성 규칙 39209d70a01d42329856e858a4f039ea가 들어 있으며, 해당 호스트에만 적용하는 조건과 동적 경로 접두사를 사용한다. 공유 Next 자산·폰트·이미지·문서 경로·정식 포트폴리오 경로·확장자가 있는 파일 요청은 그대로 통과시킨다. 별도 API 재조회로 두 도메인, DNS 레코드 및 활성 규칙을 확인했다. 인증서 팩 617ee3c5-5d25-4da0-9973-61d68cf0a1d8은 pending_validation 상태였고 요청한 다단계 호스트를 포함한다. 전용 루트·전시·한국어 개발기에 대한 최초 HTTPS 요청은 TLS 협상에서 실패했다. 이는 운영 배포 성공이 아니다. 미통합 소스는 배포하지 않았고 기존 도메인을 교체하거나 native main 빌드 트리거를 변경하지도 않았다. 명시적 통합과 native 빌드 성공, 인증서 활성화 및 HTTP 검증은 남아 있다.
 
 <!-- journal:end -->
 
