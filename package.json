@@ -16,7 +16,7 @@
         "register:announcement": "node scripts/register-journal-announcement.mjs",
         "test:journal": "npm run prepare:journal && node --test scripts/test-development-journal.mjs scripts/test-journal-announcements.mjs",
         "test:hero": "node --test scripts/test-ai-native-hero.mjs scripts/test-stationary-dots.mjs scripts/test-world-introduction.mjs scripts/test-seasons-journey.mjs",
-        "test:portfolio": "node --test scripts/test-portfolio-editions.mjs scripts/test-portfolio-locale.mjs app/third-portfolio/contribution-skyline-model.test.mjs scripts/test-contribution-skyline-scene.mjs",
+        "test:portfolio": "node --test scripts/test-portfolio-editions.mjs scripts/test-portfolio-locale.mjs app/third-portfolio/contribution-skyline-model.test.mjs scripts/test-contribution-skyline-scene.mjs scripts/test-iris-portfolio.mjs scripts/test-narrative-showcase.mjs scripts/test-coastal-finale.mjs",
         "notes:presentation": "node scripts/export-presentation-notes.mjs",
         "prepare:21st": "node scripts/build-21st-runtime.mjs",
         "verify:21st": "npm run prepare:21st && node scripts/check-21st-runtime.mjs",

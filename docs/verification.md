@@ -1,5 +1,23 @@
 # Verification
 
+## Final reference-audit and evidence-recovery verification - 5 December 2026
+
+PR 57 and PR 58 both passed their native Cloudflare builds. The latest checkpoint below was reread from the native build log during final gate preparation. The following figures apply to the identified commits only.
+
+| Gate | 27196016 | 920652e |
+| --- | --- | --- |
+| Node tests | 107/107 | 107/107 |
+| Lint | 0 errors, 2 existing warnings | 0 errors, 2 existing warnings |
+| TypeScript | pass | pass |
+| Static pages | 38/38 | 38/38 |
+| Headings per language | 476 | 485 |
+| Korean untranslated fragments | 0 | 0 |
+| Chapter/task notices per reader | 474 | 483 |
+| Global announcement pages | 37 | 37 |
+| Deployment | success, 100% traffic at readback | success, 100% traffic at readback |
+
+The PR 58 compiler reported canonical journal SHA-256 `0dc103185c0d345d60aec344ec5f2c4752629fe184de8fbf93d1647ae51616c2`. The two original demo lint warnings remain intentionally unsuppressed; the supplied source is retained. The [reference audit evidence](evidence/reference-audit-reverification-2026-12-05.json) separates Toss navigation success, POSCO localized destination access with unverified menu activation, and JAKOMO swatch selection and drag delivery with inconclusive rendered change. Issue 28 was closed with these limitations explicitly recorded. See [deployment](deployment.md) for exact build and version identities. The eleven previously unwired regression tests and expanded required-route checks are a separate candidate; this table does not claim their execution.
+
 ## Integrated Third Portfolio native verification - 5 December 2026
 
 Source f18d0a57aa74277813ff661c66cc8c57f56573a8; native Cloudflare build 104812ee-040f-42c0-88d1-300cbd479273; outcome success.

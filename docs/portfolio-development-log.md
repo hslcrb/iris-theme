@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision e656931b7ddd583479f9069e6c10662ee865b01e -->
+<!-- announcement:revision 1053e763c0aa8c75ac76641bb2ced50b3b721846 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6006,6 +6006,71 @@ The owner asked to finish issue 28. The reference audit now has a recorded outco
 ### 2026년 12월 5일: 실제 근거와 미확정 시각 검증 범위를 명시해 조사 마감
 
 소유자는 이슈 28을 마무리하라고 요청했다. 참고 사이트 조사는 이제 앞서 확인되지 않은 각 조작에 대한 기록된 결과를 갖췄다. Toss 메뉴 및 목적지는 검증했고 POSCO의 언어판 목적지는 검증했지만 조사한 화면에서 실제 메뉴 활성화는 차단됐으며 JAKOMO의 색상 선택 상태와 포인터 드래그 전달은 확인했지만 렌더링된 색상과 회전은 독립적으로 확정하지 못했다. 수용 조건은 관찰한 동작과 명시적인 접근 한계를 요구한다. 조사 마감은 이러한 발견을 보존하는 것이지 모든 외부 컨트롤이 성공했다고 선언하는 것이 아니다. [구조화된 관찰 기록](evidence/reference-audit-reverification-2026-12-05.json)은 정확한 URL, 화면 조건, 측정된 경계 상자, 해시 및 반환된 오류 메시지를 포함한다. 새로운 물리 기기·화면 캡처·GPU 프레임률 또는 신규 포트폴리오 전체 상호작용 수용을 주장하지 않는다. 통합 담당자는 소스 조사·브라우저 관찰·문서화·배포 확인 단계를 나누어 작업했으며 별도로 실행 가능한 서브에이전트는 없었다. 이번 장은 애플리케이션 원천이나 배포 트리거를 변경하지 않는다.
+
+<!-- journal:end -->
+
+<a id="final-portfolio-regression-gate-20261205"></a>
+<!-- announcement:entry {"anchor":"final-portfolio-regression-gate-20261205","en":"Complete portfolio regression coverage and consolidate deployment receipts","ko":"포트폴리오 회귀 검증 관문과 배포 기록을 마무리했습니다."} -->
+<!-- journal:en -->
+
+<!-- announcement:record {"en":"Final integration gates and release records","ko":"최종 통합 검증 관문과 배포 기록"} -->
+## Part LIV: Final integration gates and release records
+
+<!-- announcement:record {"en":"Reopen the source inventory without reopening finished features","ko":"완료된 기능을 되돌리지 않고 원천 목록 재점검"} -->
+### 5 December 2026: Reopen the source inventory without reopening finished features
+
+The owner requested the final development closeout and explicitly emphasized preservation of the full development journal. The inspected main was 920652e03694bb66a16c6b6c6b31625ed6677c7e, tree adbff78dffc1aecae18d494da491f3b8ace4fdc5. At this checkpoint the canonical Markdown contained 6045 lines. The repository API returned no open pull requests and no open issues; PR 58 and issue 28 had already been closed after the reference audit. This does not mean that every third-party visual interaction was demonstrated. Part LIII and its evidence record retain the inaccessible POSCO language control and inconclusive JAKOMO rendered rotation and material observations. The final closeout does not change those conclusions.
+
+The coordinator first reread the journal, repository rules, package scripts, the current and archived portfolio entry points, the standalone gallery and studio route inventory, and the remaining verification scripts. Cloudflare independently confirmed that build 3dffeedf-fc8c-458a-8814-6b03e2542763 succeeded for the exact starting main at 2026-12-05T05:05:49.277Z and that version eff162a2-5b91-4625-bfdb-d15e268b273a was receiving 100 percent of production traffic. The compiler reported 485 headings in each edition and no untranslated Korean fragments. The registration command recorded 20 managed entries and 483 chapter/task notices, verified in all three journal exports. The 107 executed tests and two existing lint warnings belong to that specific release, not to the new candidate.
+
+<!-- announcement:record {"en":"Connect the existing regression suites to the native build","ko":"기존 회귀 시험을 네이티브 빌드에 연결"} -->
+### 5 December 2026: Connect the existing regression suites to the native build
+
+The package inventory revealed a genuine integration gap. The native build already ran the existing portfolio suite, but three committed test files were absent from its command: scripts/test-iris-portfolio.mjs, scripts/test-narrative-showcase.mjs and scripts/test-coastal-finale.mjs. Their combined eleven tests cover locale selection and the retained ASCII scene clock, the bilingual eight-project index and keyboard movement, and the authored coastal finale including finite particles, asset digests, reduced motion and owned graphics cleanup. Keeping the files in the repository did not ensure that the native deployment executed them.
+
+The coordinator extended the existing test:portfolio command in package.json with these three paths, leaving the earlier four test files and every other prebuild command intact. This is an explicit execution-coverage correction rather than a rewrite of the gallery, seasonal scene, studio or archived composition. The existing npm ci and Next static export remain unchanged, and no dependency or lockfile update is necessary for this script-only change. The old standalone scripts remain individually runnable. The expected new count is eleven additional tests; the native build must establish the actual result.
+
+<!-- announcement:record {"en":"Require the independent portfolio and presentation exports","ko":"독립 포트폴리오 및 발표 내보내기 검증 의무화"} -->
+### 5 December 2026: Require the independent portfolio and presentation exports
+
+The existing announcement export verifier walked all produced Next HTML and enforced a single current notice, but it only required six particular paths to exist. An accidentally omitted standalone route could therefore escape the explicit route-presence gate. The coordinator checked the actual application tree and expanded the required path list to sixteen: the root, the three journal readers, neutral and both localized current and archived portfolio entries, both current and archived presentation pairs, the independent coastal gallery and Sonic Studio. The verifier still tests the global announcement on each generated Next page, all chapter/task notice IDs in each journal edition and the existing link to the current announcement. The new explicit presence gate is additive; no existing validation is removed.
+
+This check is intentionally an export contract, not a visual regression measurement or a claim about every browser animation. It prevents a successful static build from silently omitting these entry pages while preserving the existing route architecture. The exact source paths were checked against the Git tree before the commit. No new browser capture was acquired in this closeout and no screenshot is invented.
+
+<!-- announcement:record {"en":"Preserve the supplied demo and consolidate earlier release receipts","ko":"제공 원형 데모 보존 및 앞선 배포 영수증 정리"} -->
+### 5 December 2026: Preserve the supplied demo and consolidate earlier release receipts
+
+The remaining lint warnings point to the remote image element and component-local Google Fonts link in components/ui/diagonal-review-drift.tsx. Earlier journal entries explicitly record the owner's instruction to retain the supplied implementation as it stands, including the original sample images, Instrument Serif and Figtree typography, and its sample-review label. The coordinator therefore did not replace those image or font semantics, suppress the warnings, or claim that the existing two warnings were repaired. The sample is not represented as customer endorsement. This is a deliberate fidelity decision; the full lint gate still fails on actual lint errors.
+
+The earlier native release receipts for the historical-evidence recovery and the reference-audit follow-up were present in the journal and pull-request conversations but not yet consolidated in the top of the dedicated deployment and verification documents. The coordinator prepended those observed results to [deployment](deployment.md) and [verification](verification.md), preserving the older sections and their dates. This does not mark the new gate change as deployed prematurely. Its native build and active-version readback must be checked separately, and the final receipt can be attached to the PR without adding a self-referential release identifier to the rendered journal. The work is confined to the existing repository and the established main-only native deployment trigger.
+
+<!-- journal:ko -->
+
+## Part LIV: 최종 통합 검증 관문과 배포 기록
+
+### 2026년 12월 5일: 완료된 기능을 되돌리지 않고 원천 목록 재점검
+
+소유자는 최종 개발 마감을 요청하면서 전체 개발기 보존을 특히 강조했다. 점검한 main은 920652e03694bb66a16c6b6c6b31625ed6677c7e이고 트리는 adbff78dffc1aecae18d494da491f3b8ace4fdc5였다. 이 시점의 정식 Markdown은 6045행이었다. 저장소 API는 열린 PR과 열린 이슈가 모두 없음을 반환했으며 PR 58과 이슈 28은 참고 사이트 조사 후 이미 종료됐다. 다만 이것이 모든 외부 사이트 시각적 상호작용이 증명됐다는 의미는 아니다. Part LIII와 근거 기록에는 접근할 수 없던 POSCO 언어 컨트롤과 확정하지 못한 JAKOMO 렌더링 회전 및 재질 관찰 결과가 남아 있다. 최종 마감에서도 그 결론을 바꾸지 않는다.
+
+통합 담당자는 개발기, 저장소 규칙, 패키지 스크립트, 현재 및 보관 포트폴리오의 진입점, 독립 갤러리와 스튜디오 경로 목록, 남은 검증 스크립트를 먼저 다시 읽었다. Cloudflare는 정확한 시작 main의 빌드 3dffeedf-fc8c-458a-8814-6b03e2542763이 2026-12-05T05:05:49.277Z에 성공했고 버전 eff162a2-5b91-4625-bfdb-d15e268b273a가 운영 트래픽 100퍼센트를 받고 있음을 독립적으로 확인했다. 컴파일러는 각 언어판 제목 485개와 미번역 한국어 조각 0개를 보고했다. 등록 명령은 관리 항목 20개와 장·작업 공지 483개를 기록했고 세 개발기 내보내기에서 이를 검증했다. 실행된 시험 107개와 기존 린트 경고 두 개는 해당 배포의 결과이며 새 후보의 검증 결과가 아니다.
+
+### 2026년 12월 5일: 기존 회귀 시험을 네이티브 빌드에 연결
+
+패키지 목록에서 실제 통합 공백을 발견했다. 네이티브 빌드는 이미 기존 포트폴리오 시험 모음을 실행했지만 커밋된 시험 파일 세 개, scripts/test-iris-portfolio.mjs, scripts/test-narrative-showcase.mjs, scripts/test-coastal-finale.mjs가 명령에 포함되지 않았다. 이 파일의 총 열한 시험은 언어 선택과 보존된 ASCII 장면 시간축, 한·영 여덟 프로젝트 인덱스 및 키보드 이동, 유한 입자와 자산 해시 및 동작 줄이기와 그래픽 자원 정리를 포함한 자체 제작 해안 피날레를 검증한다. 저장소에 파일이 있다고 네이티브 배포가 실행한다는 보장은 없었다.
+
+통합 담당자는 package.json의 기존 test:portfolio 명령에 이 세 경로를 추가했고 이전 시험 파일 네 개와 나머지 사전 빌드 명령을 그대로 유지했다. 갤러리, 사계절 장면, 스튜디오 또는 보관 구성의 재작성 대신 실제 실행 범위를 교정한 것이다. 기존 npm ci와 Next 정적 내보내기는 변경되지 않으며 이 스크립트 수정에는 의존성과 잠금 파일의 갱신이 필요하지 않다. 기존 시험 파일은 개별 실행도 가능하다. 예상 추가 시험은 열한 개지만 실제 결과는 네이티브 빌드로 확인해야 한다.
+
+### 2026년 12월 5일: 독립 포트폴리오 및 발표 내보내기 검증 의무화
+
+기존 공지 내보내기 검증기는 생성된 모든 Next HTML을 순회하며 현재 공지 하나를 강제했지만 존재해야 할 경로는 여섯 개만 명시했다. 독립 페이지가 실수로 누락돼도 명시적 경로 존재 관문에서 잡히지 않을 수 있었다. 통합 담당자는 실제 애플리케이션 트리를 검사해 필수 경로 목록을 열여섯 개로 확장했다. 루트, 세 개발기 열람 경로, 현재 및 보관 포트폴리오의 중립과 두 언어판 진입점, 현재 및 보관 발표 경로 두 쌍, 독립 해안 갤러리와 Sonic Studio가 대상이다. 검증기는 계속해서 생성된 각 Next 페이지의 전역 공지, 각 개발기 언어판의 모든 장·작업 공지 식별자 및 현재 공지에 대한 기존 링크를 검사한다. 명시적 존재 검사는 추가된 관문이며 기존 검증을 제거하지 않았다.
+
+이 검사는 의도적으로 내보내기 계약을 확인하며 시각적 회귀 측정이나 모든 브라우저 애니메이션의 증명을 뜻하지 않는다. 기존 경로 구조를 유지하면서 성공적인 정적 빌드가 이런 진입 페이지를 조용히 누락하는 것을 방지한다. 커밋 전에 실제 Git 트리와 원천 경로를 대조했다. 이번 마감에서 새 브라우저 캡처를 확보하지 않았으며 화면 캡처를 꾸며내지 않는다.
+
+### 2026년 12월 5일: 제공 원형 데모 보존 및 앞선 배포 영수증 정리
+
+남아 있는 린트 경고는 components/ui/diagonal-review-drift.tsx의 원격 이미지 요소와 컴포넌트 내부 Google Fonts 링크에서 발생한다. 앞선 개발기는 원본 샘플 이미지, Instrument Serif 및 Figtree 서체, 샘플 리뷰 표기를 포함해 제공 구현을 있는 그대로 유지하라는 소유자 지시를 명시적으로 기록한다. 따라서 통합 담당자는 이미지나 폰트의 동작을 바꾸거나 경고를 억제하거나 기존 두 경고를 고쳤다고 주장하지 않았다. 샘플을 고객 추천사로 표현하지도 않는다. 이는 의도적인 원형 보존 판단이며 전체 린트 관문은 실제 오류에 대해서 계속 실패한다.
+
+과거 근거 복원 및 참고 사이트 조사 후속 작업의 네이티브 배포 영수증은 개발기와 PR 대화에 있었지만 별도 배포 및 검증 문서의 최신 부분에 통합되지 않았다. 통합 담당자는 관찰한 결과를 [배포 기록](deployment.md)과 [검증 기록](verification.md) 앞에 추가하고 예전 절과 날짜는 보존했다. 새 관문 변경을 미리 배포 완료로 표시하지 않는다. 해당 네이티브 빌드와 활성 버전 재조회는 별도로 확인해야 하며, 최종 영수증은 렌더링된 개발기에 자기 자신의 배포 식별자를 넣지 않고 PR에 첨부할 수 있다. 작업은 기존 저장소와 확립된 main 전용 네이티브 배포 트리거 범위에서만 수행한다.
 
 <!-- journal:end -->
 

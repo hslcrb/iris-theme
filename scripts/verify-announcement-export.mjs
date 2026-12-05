@@ -24,7 +24,26 @@ function walk(dir) {
     }
 }
 walk(root);
-for (const page of ["index.html","development/index.html","development/en/index.html","development/ko/index.html","third-portfolio/ko/index.html","old-third-portfolio/ko/index.html"]) assert.ok(published.has(page),"Expected exported page missing: "+page);
+const requiredPages = [
+    "index.html",
+    "development/index.html",
+    "development/en/index.html",
+    "development/ko/index.html",
+    "third-portfolio/index.html",
+    "third-portfolio/en/index.html",
+    "third-portfolio/ko/index.html",
+    "third-portfolio/coastal-gallery/index.html",
+    "third-portfolio/sonic-studio/index.html",
+    "third-portfolio/pres/index.html",
+    "third-portfolio/pres-2/index.html",
+    "old-third-portfolio/index.html",
+    "old-third-portfolio/en/index.html",
+    "old-third-portfolio/ko/index.html",
+    "old-third-portfolio/pres/index.html",
+    "old-third-portfolio/pres-2/index.html",
+];
+for (const page of requiredPages) assert.ok(published.has(page),"Expected exported page missing: "+page);
+console.log("Verified all "+requiredPages.length+" required portfolio, presentation and journal entry routes.");
 console.log("Verified a single global announcement on "+published.size+" exported Next pages.");
 
 for (const page of ["development/index.html", "development/en/index.html", "development/ko/index.html"]) {
