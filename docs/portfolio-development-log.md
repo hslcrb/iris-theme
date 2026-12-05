@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 2afb005afb931601b3cc43b762a88ac7665e46c5 -->
+<!-- announcement:revision e656931b7ddd583479f9069e6c10662ee865b01e -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -5893,6 +5893,119 @@ PR 1은 달랐다. 최종 head fc533f864f4b475f596b4ee1125405fed05c44e5와 main 
 세 번째 네이티브 빌드 104812ee-040f-42c0-88d1-300cbd479273은 앞선 단언 및 린트 실패를 교정한 뒤 main f18d0a57aa74277813ff661c66cc8c57f56573a8에서 성공했다. 여섯 Node 시험 모음의 107개 테스트가 다시 모두 통과했다. 린트 오류는 0개였고 기존 경고 두 개가 남았으며, TypeScript 검사가 성공하고 정적 페이지 38개를 생성했다. 후속 빌드 검사에서 개발기 전체 본문과 작업 링크 및 로컬 이미지를 세 열람용 내보내기에서 검증했고, 각 열람용 페이지의 장·작업 공지 471개 및 Next 내보내기 페이지 37개의 최신 전역 공지 한 개를 확인했다. 네이티브 배포에서 버전 4bdd9fc4-7816-4fa8-8905-3cf7514ccb91 및 배포 4b7ab169-522c-4f9c-bb54-f620a83d95ec가 생성됐으며 Cloudflare 재조회에서 트래픽 100퍼센트와 운영 커스텀 도메인 활성 상태를 확인했다. 성공 빌드는 2026-12-05T04:07:21.974Z에 종료됐다. [배포 영수증](deployment.md)과 [검증 영수증](verification.md)은 정확한 결과와 근거 범위를 유지한다. 이번 역사 자료 복원 및 개발기 추가도 자체적으로 새 네이티브 빌드를 통과해야 한다.
 
 운영 재조회 후 이슈 41을 완료 처리했다. 이슈 28의 기존 참고 사이트 여덟 곳에 대한 연구 및 선정 사례 여덟 건의 기록은 보존하되, 외부 상호작용 관찰에서 앞서 명시한 미확인 항목인 소이정 소파 회전 및 재질 변경, 포스코플로우 언어 전환, 토스 Business 이동은 여전히 해결되지 않았다. 현재 저장소 규칙은 소유자가 명시적으로 지시를 바꾸지 않는 한 새로운 브라우저 조작을 금지한다. 따라서 이슈에 근거 링크를 추가하고 열어 두었으며 애플리케이션 빌드 성공을 외부 조작의 증명으로 대체하지 않는다. GitHub DNS 해석 실패와 원격 장치 오프라인 상태로 로컬 체크아웃도 이용할 수 없었다. 통합 담당자는 구현·소스 조정·개발기·배포 검증을 분리해 진행했으며, 이번 세션에서 독립 실행 서브에이전트나 새로운 브라우저 캡처는 확보하지 못했다.
+
+<!-- journal:end -->
+
+<a id="reference-audit-reverification-20261205"></a>
+<!-- announcement:entry {"anchor":"reference-audit-reverification-20261205","en":"Complete the reference audit with observed interaction results and explicit limits","ko":"참고 사이트 실제 조작 결과와 검증 한계를 기록해 조사 마감"} -->
+<!-- journal:en -->
+
+<!-- announcement:record {"en":"Reference audit and independent browser verification","ko":"참고 사이트 조사와 독립 브라우저 검증"} -->
+## Part LIII: Reference audit and independent browser verification
+
+<!-- announcement:record {"en":"Resume from the verified integration rather than replace its evidence","ko":"검증된 통합에서 이어가고 기존 근거 보존"} -->
+### 5 December 2026: Resume from the verified integration rather than replace its evidence
+
+The owner asked the integration coordinator to continue until the remaining issue was addressed and to preserve the entire work context in the development journal. The starting main and the dedicated documentation branch were both 27196016e483269f2f0edaf4d9f93106222a723a, with tree f311339506231f881f0b7ca35f943366a990b668. The journal already contained 5932 lines at this checkpoint. The source and runtime work of the three parallel agents had been merged through PR 54, the stale regression expectation repaired in PR 55, the lint failures addressed in PR 56, and the historical release evidence restored in PR 57. The earlier Parts XLVIII through LII are retained, including the unsuccessful attempts and the distinction between a merged source tree and a deployed version. None of those historical observations is replaced by a newly invented successful result.
+
+The exact native build of the restored journal and evidence, ca2c94ea-8e3a-42f1-8e4e-4957ac6de4a0, stopped successfully on 5 December at 04:13:00.457 UTC. All 107 Node tests passed, lint reported zero errors and two existing warnings, TypeScript succeeded, and all 38 static pages were generated. Both journal editions had 476 headings, no untranslated Korean fragments and 474 chapter/task notices, and the latest global notice was verified on 37 exported Next pages. Cloudflare independently reported deployment f259b80b-124b-4f35-aeec-2bdcf81080a4 with version b30786bb-bef2-46b1-813a-e4d79645dc17 at 100 percent traffic. At the earlier readback, all 49 pull requests had been accounted for: 47 marked merged, PR 1 closed but now represented in main ancestry and by its recovered blobs, PR 22 closed and superseded by PR 23, and zero open pull requests. Issue 41 was completed after its actual deployment verification. [Issue 28](https://github.com/hslcrb/iris-theme/issues/28) remained the reference research audit, not a defect preventing that release from building.
+
+<!-- announcement:record {"en":"Find an independent browser after the remote desktops are unavailable","ko":"원격 PC 연결 불가 후 독립 브라우저 확보"} -->
+### 5 December 2026: Find an independent browser after the remote desktops are unavailable
+
+The owner requested completion and invoked the remote desktop connection in the preceding task. The device inventory reported all three registered machines offline, so no remote physical desktop interaction was claimed. The coordinator moved to Cloudflare Browser Rendering for public-page inspection within the requested verification scope. A first script returned HTTP 422 with SyntaxError: Unexpected token 'const'. A second attempt wrapping the script as a function but closing the browser within it returned HTTP 422 with Script execution failed. The next narrow async function accepted the provided page, left session cleanup to the service, and returned HTTP 200 for the Korean Third Portfolio with title 제3 포트폴리오 | 이호세. This was a fresh public navigation result, not a claim of full playback or responsive visual acceptance.
+
+An immediate next Browser Rendering request returned HTTP 429 and asked for a 20-second retry interval; the coordinator did not interpret the rate limit as a page defect. Subsequent successful desktop sessions used a 1360 by 900 viewport, with a separate 390 by 844 mobile attempt for POSCO FLOW and a 1024 by 768 attempt for the sofa demo. The verification was divided into short scripts because a combined attempt later returned HTTP 408 with Script timed out after 45000ms. Partial actions from that timed-out response were not counted as results. Public controls and their hit-tested coordinates were used rather than overriding styles, forcing hidden elements, bypassing access controls, uploading a private room image or submitting a form.
+
+<!-- announcement:record {"en":"Reconcile all eight references with the earlier observed research","ko":"기존 관찰 근거와 여덟 참고 사이트 대조"} -->
+### 5 December 2026: Reconcile all eight references with the earlier observed research
+
+The original research remains in [Part XXXII](#after-the-winter-projects-and-coast). Its eight references were [Soijeong AI Tech Lab](https://aitech.soijeong.com/), the [Soijeong portfolio](https://www.soijeong.com/project/portfolio), [SOI.LAB 3D](https://3d.soijeong.com/), [POSCO FLOW](https://www.poscoflow.com/kr/), the [CSS Design Awards Snowflake entry](https://www.cssdesignawards.com/sites/snowflake/50211/), [Framer designer templates](https://www.framer.com/marketplace/templates/categories/designers/), [Toss](https://toss.im/en-us) and [Toss Impact](https://toss.im/impact). The original record distinguishes site navigation, the 3D portfolio filter, the Framer Recent catalog, and the Toss Impact milestone change from the actions that could not then be reproduced. Those five other sites were not presented as newly reoperated in this follow-up. The fresh pass focused on the three gaps identified in that record. Each of the three returned HTTP 200; the 3D LAB embedded the public JAKOMO demonstration, POSCO FLOW exposed a language button in the document, and Toss exposed a Business button. The subsequent interaction results are recorded below rather than being inferred from the presence of those controls.
+
+<!-- announcement:record {"en":"Open the Toss Business menu and follow a real destination","ko":"토스 Business 메뉴 조작 및 실제 목적지 이동"} -->
+### 5 December 2026: Open the Toss Business menu and follow a real destination
+
+In the first fresh desktop session, the coordinator located the single visible Business button by its accessible name and clicked it. The address remained on the English home page, but the menu appeared with Get customers, Take payments, Get funding and Partner with Toss groups. Visible destinations included Business loans at /en-us/business/loan and Online payments (PG). This established that the top-level control is a menu opener rather than a direct navigation link. In a later fresh session, the coordinator clicked Business, located the single link whose href was /en-us/business/loan, and clicked that link. The resulting address was [the Business loans page](https://toss.im/en-us/business/loan), the title remained Toss, and the heading contained Compare business loans and find the right one for you. No financial application or inquiry was submitted. The earlier navigation gap is therefore resolved by an actual menu action and a confirmed destination, not a guessed URL.
+
+<!-- announcement:record {"en":"Separate an accessible language destination from the unusable menu control","ko":"접근 가능한 영문 목적지와 조작 불가 메뉴 구분"} -->
+### 5 December 2026: Separate an accessible language destination from the unusable menu control
+
+On the Korean POSCO FLOW page the first click against the accessible name 언어 전환 timed out after 2000 ms; Playwright explicitly reported that the element was outside the viewport even after scrolling it into view. The next session found two matching document controls with 34 by 34 bounds and top positions -53.421875 and -21.59375 at a 1360 by 900 viewport. Focusing a button and sending Enter did not expose usable English or Korean options, and the address remained on the Korean page. A later attempt allowed the opening animation to settle, scrolled down 650 pixels and back up by the same amount, and measured the same two positions. At 390 by 844 both language buttons had zero-size bounds; the visible button inventory included the back-to-top control but not a usable language button. The coordinator did not inject a click into a hidden element.
+
+A final isolated script performed actual hit-testing at the visible viewport edge near the two controls; neither was the target. The inspected language menu did contain an EN anchor with href /en/. Following that observed destination through ordinary navigation returned HTTP 200 from [the English edition](https://www.poscoflow.com/en/), with document language en and title POSCO FLOW | Global Integrated Logistics Company. The initial Korean page had document language ko. The two localized destinations are therefore confirmed, while successful language-menu interaction is not. This distinction matters to IRIS: a locale control must be reachable, must not depend on an off-screen animation, and needs an actual destination in addition to a visual label. No POSCO source or palette was copied.
+
+<!-- announcement:record {"en":"Exercise sofa color selection and rotation without overstating canvas evidence","ko":"소파 색상과 회전 조작 및 캔버스 근거의 한계"} -->
+### 5 December 2026: Exercise sofa color selection and rotation without overstating canvas evidence
+
+The 3D LAB home page returned HTTP 200 and contained an iframe whose public address was [the JAKOMO demo](https://jakomo3d.soijeong.com/3d.php). The frame showed the product selector, finish and color swatches, the detailed dimensions button, white and black backgrounds, and the room-image upload option. The coordinator inspected the public demo itself without uploading anything. At a 1360 by 900 viewport the visible canvas was 1034 by 798 with its upper-left corner at 0,102, and the default blue swatch had the active class. The visible palette included gray, green, rust, mustard, dolphin blue, raspberry, blush pink, oatmeal beige and yellow, as well as the additional upper row. This confirms the actual interactive control structure and the intended separation between product view and customization panel.
+
+The first attempted canvas JPEG capture failed with locator.screenshot: Timeout 37ms exceeded, so no screenshot was manufactured or included as evidence. At 1024 by 768 a second script recorded a stable canvas readback with dimensions 778 by 691, encoded length 17650 and FNV-style hash 2af84611 before and after a short idle interval. Its attempt to click the exact gray label timed out after 2500 ms. A larger combined script exceeded the 45000 ms service deadline, and its unreturned results were discarded. These errors are verification-environment limitations, not proof that the third-party site is universally broken.
+
+A separate short desktop script succeeded using hit-testing rather than a locator action. The center of the gray swatch was at x 1141.03125 and y 362.21875, and the browser confirmed that the hit target belonged to that swatch. A normal mouse click changed the publicly visible active selection from 블루 to 그레이; the canvas remained 1034 by 798. The subsequent locator bounding-box request timed out after 1500 ms, so no rotation was inferred from that run. This is positive evidence for the color-selection interface; it does not alone establish a changed shader material in rendered pixels.
+
+The final rotation-only script opened a fresh desktop session, derived the canvas rectangle from the DOM and verified that a point at x 465.3 and y 501 actually hit the canvas. The browser sent a pointer move, down, a 180-pixel horizontal and 25-pixel upward drag in five steps, and up. The result explicitly recorded dragSent true. The before, idle and after canvas readbacks were all 1034 by 798 with encoded length 25854 and hash 542ecc5e. The unchanged hash is not evidence of successful rotation: WebGL readback behavior and rendering timing can limit this measurement, and no decoded screenshot comparison was available. The input delivery is verified, the visual rotation outcome is not. The independent follow-up does not retract the older Work observation, but it does not promote that historical observation into a newly reproduced visual success either.
+
+<!-- announcement:record {"en":"Preserve the design rationale and eight project evidence boundaries","ko":"디자인 판단과 여덟 프로젝트 근거 범위 보존"} -->
+### 5 December 2026: Preserve the design rationale and eight project evidence boundaries
+
+The new findings reinforce the earlier design choices rather than require a new visual redesign: a concise index should open the actual case, a menu opener should be distinguished from a navigation destination, locale links should remain reachable without a hidden transition, and a visible selection state should not be confused with GPU output. The existing Third Portfolio remains a separately authored composition with a native scroll path, independent evidence views, stable selected cases, optional pointer previews, and explicit accessible links. The reference research supplies interaction principles, not borrowed brand assets or proof of business outcomes.
+
+The current [component and portfolio evidence manifest](references/2026-12-04-21st-narrative/manifest.json) was reread from the exact main tree. Its eight case identifiers are sejong, hetras, gyeongju, hanbom, school-data, document, file-tools and ascii. The Sejong and Hetras cases use existing authored captures or static product-page artwork with pinned repository revisions. The terrain, school-data and file-conversion cases point to pinned source revisions and use explicitly illustrative diagrams. The ASCII case points to its pinned source and labels its art as illustration rather than a film excerpt. Hanbom and the document workspace are private stages: no private source or source link was copied. The manifest records the original component-inspection method and the original implementation distinction, not a new license determination. The eight case records and the source identities already retained in the previous implementation were not replaced or claimed to have been freshly audited in their own repositories during this follow-up.
+
+<!-- announcement:record {"en":"Close the bounded research audit with evidence and unresolved visual limits","ko":"실제 근거와 미확정 시각 검증 범위를 명시해 조사 마감"} -->
+### 5 December 2026: Close the bounded research audit with evidence and unresolved visual limits
+
+The owner asked to finish issue 28. The reference audit now has a recorded outcome for each previously identified interaction gap: Toss menu and destination verified; POSCO language destinations verified while its actual menu activation remains blocked in the tested viewports; JAKOMO color-selection state and pointer-drag delivery verified while the rendered color and rotation are not independently established. The acceptance text requires observed actions and explicit access limits. Completing the research audit means preserving these findings, not declaring that all third-party controls succeeded. The [structured observation record](evidence/reference-audit-reverification-2026-12-05.json) contains the exact URLs, viewport conditions, measured rectangles, hashes and returned error messages. There is no claimed fresh physical-device, screenshot, GPU frame-rate or full new-portfolio interaction acceptance. The coordinator performed the work in distinct source inspection, browser observation, documentation and release-verification passes; no separate executable subagent was available. No application source or deployment trigger is changed by this chapter.
+
+<!-- journal:ko -->
+
+## Part LIII: 참고 사이트 조사와 독립 브라우저 검증
+
+### 2026년 12월 5일: 검증된 통합에서 이어가고 기존 근거 보존
+
+소유자는 통합 담당자에게 남아 있는 이슈까지 처리하고 작업 맥락 전체를 개발기에 보존하라고 요청했다. 시작 시점의 main과 전용 문서 브랜치는 모두 27196016e483269f2f0edaf4d9f93106222a723a였으며 트리는 f311339506231f881f0b7ca35f943366a990b668이었다. 이 시점 개발기 원천은 이미 5932행이었다. 세 병렬 에이전트의 원천 및 런타임 작업은 PR 54에서 병합했고, 오래된 회귀 시험의 기대값은 PR 55에서 바로잡았으며, 린트 오류는 PR 56에서 교정하고 과거 배포 근거는 PR 57에서 복원했다. 앞선 Part XLVIII부터 LII까지의 기록은 실패한 시도와 병합 원천 트리 및 실제 배포 버전의 구별을 포함하여 그대로 보존한다. 역사적 관찰을 새로 꾸며낸 성공 결과로 대체하지 않는다.
+
+복원한 개발기와 근거의 정확한 네이티브 빌드 ca2c94ea-8e3a-42f1-8e4e-4957ac6de4a0은 12월 5일 UTC 04:13:00.457에 성공 종료됐다. Node 시험 107개가 모두 통과했고 린트 오류는 0개, 기존 경고는 2개였으며 TypeScript 검사와 정적 페이지 38개 생성도 성공했다. 양 언어 개발기는 각각 제목 476개, 미번역 한국어 조각 0개, 장·작업 공지 474개를 갖추었고 Next 내보내기 페이지 37개에서 최신 전역 공지를 검증했다. Cloudflare는 독립적으로 배포 f259b80b-124b-4f35-aeec-2bdcf81080a4의 버전 b30786bb-bef2-46b1-813a-e4d79645dc17에 트래픽 100퍼센트가 배정됐음을 보고했다. 앞선 재조회 시 전체 PR 49건의 처리를 확인했다. 병합 표시 47건, main 계보와 복원 블롭에 포함된 종료 PR 1, PR 23으로 대체된 종료 PR 22, 열린 PR 0건이었다. 이슈 41은 실제 운영 배포 검증 후 완료 처리했다. [이슈 28](https://github.com/hslcrb/iris-theme/issues/28)은 해당 배포의 빌드를 막는 결함이 아니라 남은 참고 사이트 조사였다.
+
+### 2026년 12월 5일: 원격 PC 연결 불가 후 독립 브라우저 확보
+
+소유자는 앞선 작업에서 원격 데스크톱 연결을 호출하며 완료를 요청했다. 장치 목록상 등록된 기기 세 대가 모두 오프라인이어서 물리적 원격 데스크톱 조작을 수행했다고 주장하지 않는다. 통합 담당자는 요청된 검증 범위에서 공개 페이지를 살피기 위해 Cloudflare Browser Rendering으로 전환했다. 첫 스크립트는 HTTP 422와 SyntaxError: Unexpected token 'const'를 반환했다. 함수를 감싸되 내부에서 브라우저를 닫는 두 번째 시도는 HTTP 422 및 Script execution failed를 반환했다. 이후 제공된 page를 받아 세션 정리를 서비스에 맡긴 좁은 비동기 함수는 한국어 제3 포트폴리오에서 HTTP 200과 제목 제3 포트폴리오 | 이호세를 반환했다. 이는 새 공개 페이지 이동 결과이지 전체 재생이나 반응형 시각 검증의 완료를 뜻하지 않는다.
+
+바로 이어진 Browser Rendering 요청은 HTTP 429와 20초 재시도 간격을 안내했다. 이를 사이트 결함으로 해석하지 않았다. 이후 성공한 데스크톱 세션은 1360×900 화면을 사용했고 POSCO FLOW에는 별도의 390×844 모바일 시도, 소파 예시에는 1024×768 시도를 수행했다. 이후 복합 시도가 HTTP 408과 Script timed out after 45000ms를 반환했기 때문에 검증을 짧은 스크립트로 분리했다. 제한 시간 초과 응답에서 반환되지 않은 중간 조작을 결과에 포함하지 않았다. 스타일을 덮어쓰거나 숨겨진 요소에 강제 조작하거나 접근 통제를 우회하거나 사적 공간 사진을 업로드하거나 양식을 제출하는 대신 공개 컨트롤과 실제 히트 테스트 좌표를 사용했다.
+
+### 2026년 12월 5일: 기존 관찰 근거와 여덟 참고 사이트 대조
+
+원래 연구는 [Part XXXII](#after-the-winter-projects-and-coast)에 보존돼 있다. 여덟 참고 사이트는 [소이정 AI테크랩](https://aitech.soijeong.com/), [소이정 포트폴리오](https://www.soijeong.com/project/portfolio), [SOI.LAB 3D](https://3d.soijeong.com/), [포스코플로우](https://www.poscoflow.com/kr/), [CSS Design Awards의 Snowflake](https://www.cssdesignawards.com/sites/snowflake/50211/), [Framer 디자이너 템플릿](https://www.framer.com/marketplace/templates/categories/designers/), [토스](https://toss.im/en-us), [토스임팩트](https://toss.im/impact)였다. 원래 기록은 사이트 이동, 3D 포트폴리오 필터, Framer의 Recent 목록, 토스임팩트 연혁 변경과 당시 재현하지 못한 동작을 구분한다. 이번 후속 작업에서 다른 다섯 사이트를 새로 재조작했다고 주장하지 않는다. 새 검증은 당시 기록에 명시된 세 가지 공백에 집중했다. 세 사이트 모두 HTTP 200을 반환했고 3D LAB에는 공개 JAKOMO 예시가 삽입되어 있었으며 POSCO FLOW 문서에는 언어 버튼, Toss에는 Business 버튼이 존재했다. 컨트롤의 존재만으로 실제 조작 성공을 추론하지 않고 이후 결과를 아래에 각각 기록한다.
+
+### 2026년 12월 5일: 토스 Business 메뉴 조작 및 실제 목적지 이동
+
+첫 새 데스크톱 세션에서 접근 가능한 이름 Business로 표시된 단일 버튼을 찾아 클릭했다. 주소는 영문 홈에 그대로 머물렀지만 Get customers, Take payments, Get funding, Partner with Toss 그룹의 메뉴가 나타났다. 표시된 목적지에는 /en-us/business/loan의 Business loans와 Online payments (PG)가 있었다. 따라서 상위 컨트롤 자체는 바로 이동하는 링크가 아니라 메뉴를 여는 버튼임을 확인했다. 이후 새 세션에서 Business를 클릭하고 href가 /en-us/business/loan인 단일 링크를 찾아 클릭했다. 결과 주소는 [Business loans 페이지](https://toss.im/en-us/business/loan)였고 제목은 Toss였으며 제목 요소에는 Compare business loans and find the right one for you가 포함됐다. 금융 신청이나 문의는 제출하지 않았다. 따라서 이전 이동 검증 공백은 추측한 URL이 아니라 실제 메뉴 조작과 확인한 목적지로 해소됐다.
+
+### 2026년 12월 5일: 접근 가능한 영문 목적지와 조작 불가 메뉴 구분
+
+포스코플로우 한국어 페이지의 첫 언어 전환 접근성 이름 기반 클릭은 2000ms 후 제한 시간에 도달했다. Playwright는 화면 안으로 스크롤한 뒤에도 요소가 뷰포트 밖에 있다고 명시했다. 다음 세션에서 1360×900 화면 기준 34×34 크기에 상단 위치가 각각 -53.421875, -21.59375인 두 문서 컨트롤을 확인했다. 버튼에 초점을 주고 Enter를 입력했으나 조작 가능한 영어나 한국어 선택지가 나타나지 않았으며 주소도 한국어 페이지에 머물렀다. 이후 시도에서 오프닝 애니메이션이 안정될 시간을 주고 650픽셀 아래로 스크롤한 뒤 같은 만큼 위로 돌아와도 두 위치는 동일했다. 390×844에서는 두 언어 버튼의 크기가 모두 0이었고 보이는 버튼 목록에는 맨 위로 이동하는 컨트롤은 있었지만 사용할 수 있는 언어 버튼은 없었다. 숨겨진 요소에 클릭을 강제 주입하지 않았다.
+
+최종 분리 스크립트에서는 두 컨트롤 부근 뷰포트 가장자리에서 실제 히트 테스트를 수행했고 둘 다 조작 대상이 아니었다. 그러나 조사한 언어 메뉴에는 href가 /en/인 EN 앵커가 존재했다. 확인한 목적지를 일반 페이지 이동으로 열자 [영문판](https://www.poscoflow.com/en/)에서 HTTP 200, 문서 언어 en 및 제목 POSCO FLOW | Global Integrated Logistics Company가 확인됐다. 처음 한국어 페이지의 문서 언어는 ko였다. 두 언어판 목적지는 검증했지만 언어 메뉴 자체를 성공적으로 조작한 것은 아니다. 이는 IRIS에서도 중요한 차이다. 언어 컨트롤은 접근 가능해야 하고 화면 밖 애니메이션에 의존하지 않아야 하며 시각적 레이블 외에 실제 목적지도 가져야 한다. 포스코의 소스나 색상 팔레트는 복제하지 않았다.
+
+### 2026년 12월 5일: 소파 색상과 회전 조작 및 캔버스 근거의 한계
+
+3D LAB 홈은 HTTP 200을 반환했고 공개 주소가 [JAKOMO 예시](https://jakomo3d.soijeong.com/3d.php)인 iframe을 포함했다. 프레임에는 제품 선택, 마감재 및 컬러 스와치, 상세 규격보기 버튼, 흰색·검은색 배경과 공간 이미지 업로드 선택지가 표시됐다. 통합 담당자는 아무것도 업로드하지 않고 공개 예시를 조사했다. 1360×900 화면에서 보이는 캔버스는 1034×798이고 좌측 상단은 0,102였으며 초기 파란색 스와치에는 active 클래스가 있었다. 표시된 팔레트에는 상단 추가 행과 함께 그레이, 그린, 러스트, 머스타드, 돌핀블루, 라즈베리, 블러쉬핑크, 오트밀베이지, 옐로우가 포함됐다. 실제 인터랙션 컨트롤의 구조 및 제품 화면과 맞춤 설정 패널의 분리를 확인했다.
+
+최초 캔버스 JPEG 캡처 시도는 locator.screenshot: Timeout 37ms exceeded로 실패하여 캡처를 조작하거나 근거로 넣지 않았다. 1024×768에서 수행한 두 번째 스크립트는 778×691 크기, 인코딩 길이 17650, FNV 방식 해시 2af84611인 안정된 캔버스 읽기 결과를 짧은 유휴 구간 전후에 기록했다. 그레이 레이블을 정확히 클릭하려는 시도는 2500ms 후 제한 시간에 도달했다. 더 큰 복합 스크립트는 서비스의 45000ms 한도를 넘겼고 반환되지 않은 결과를 버렸다. 이는 검증 환경의 한계이며 외부 사이트가 모든 환경에서 고장 났다는 증명은 아니다.
+
+별도 짧은 데스크톱 스크립트에서는 로케이터 동작 대신 히트 테스트를 이용해 성공했다. 회색 스와치의 중심은 x 1141.03125, y 362.21875였으며 브라우저에서 실제 조작 대상이 해당 스와치에 속함을 확인했다. 정상 마우스 클릭으로 공개 화면의 활성 선택 상태가 블루에서 그레이로 바뀌었고 캔버스는 1034×798을 유지했다. 이어진 로케이터 경계 상자 요청은 1500ms 후 제한 시간에 도달했으므로 그 실행에서 회전 여부를 추론하지 않았다. 색상 선택 인터페이스에는 긍정적인 근거지만 렌더링된 픽셀의 셰이더 재질 변경까지 단독으로 증명하는 것은 아니다.
+
+최종 회전 전용 스크립트는 새 데스크톱 세션을 열어 DOM에서 캔버스 경계를 구하고 x 465.3, y 501의 지점이 실제 캔버스를 맞히는지 확인했다. 브라우저에서 포인터 이동 및 누름, 다섯 단계에 걸친 가로 180픽셀 및 위쪽 25픽셀 드래그, 버튼 놓음을 전송했다. 결과에는 dragSent true가 명시됐다. 드래그 전, 유휴, 드래그 후 캔버스 읽기는 모두 1034×798 크기, 인코딩 길이 25854, 해시 542ecc5e였다. 동일한 해시는 성공적 회전의 근거가 아니다. WebGL 읽기 방식 및 렌더링 타이밍이 측정을 제한할 수 있으며 디코딩된 캡처 비교 자료도 확보하지 못했다. 입력 전달은 검증했으나 시각적 회전 결과는 확인하지 못했다. 독립 후속 조사는 과거 Work의 관찰을 취소하지는 않지만 그 역사적 관찰을 새로 재현한 시각적 성공으로 승격하지도 않는다.
+
+### 2026년 12월 5일: 디자인 판단과 여덟 프로젝트 근거 범위 보존
+
+새 조사 결과는 시각적 재설계를 요구하기보다 이전 설계 판단을 뒷받침한다. 간결한 인덱스는 실제 사례로 연결해야 하고 메뉴를 여는 동작과 이동 목적지를 구별해야 하며 숨겨진 전환 없이 언어 링크에 접근할 수 있어야 하고 화면의 선택 상태를 GPU 출력과 혼동하지 않아야 한다. 기존 제3 포트폴리오는 기본 스크롤, 독립적인 근거 열람, 안정적인 선택 사례, 선택적인 포인터 미리보기 및 명시적 접근 가능 링크로 구성한 별도 저작물로 유지한다. 참고 사이트 연구는 상호작용 원리를 제공하는 것이지 브랜드 자산 차용이나 사업 성과의 증명이 아니다.
+
+현재 [컴포넌트 및 포트폴리오 근거 목록](references/2026-12-04-21st-narrative/manifest.json)을 정확한 main 트리에서 다시 읽었다. 여덟 사례 식별자는 sejong, hetras, gyeongju, hanbom, school-data, document, file-tools, ascii다. 세종과 헤트라스 사례는 고정한 저장소 리비전과 기존 직접 제작 화면 캡처 또는 정적 상품 페이지 이미지를 사용한다. 지형·학교 데이터·파일 변환 사례는 고정한 원천 리비전을 가리키며 명시적으로 설명용 도식을 사용한다. ASCII 사례는 고정한 원천을 가리키며 실제 영상 발췌가 아닌 삽화임을 표시한다. 한봄과 문서 작업 공간은 비공개 단계로서 사적 원천이나 원천 링크를 복제하지 않았다. 근거 목록은 최초 컴포넌트 조사 방식과 직접 구현의 구별을 기록한 것이지 새로운 라이선스 판정이 아니다. 이전 구현에서 보존한 여덟 사례와 원천 식별자를 대체하지 않았으며 이번 후속 작업에서 각각의 저장소를 새로 감사했다고 주장하지 않는다.
+
+### 2026년 12월 5일: 실제 근거와 미확정 시각 검증 범위를 명시해 조사 마감
+
+소유자는 이슈 28을 마무리하라고 요청했다. 참고 사이트 조사는 이제 앞서 확인되지 않은 각 조작에 대한 기록된 결과를 갖췄다. Toss 메뉴 및 목적지는 검증했고 POSCO의 언어판 목적지는 검증했지만 조사한 화면에서 실제 메뉴 활성화는 차단됐으며 JAKOMO의 색상 선택 상태와 포인터 드래그 전달은 확인했지만 렌더링된 색상과 회전은 독립적으로 확정하지 못했다. 수용 조건은 관찰한 동작과 명시적인 접근 한계를 요구한다. 조사 마감은 이러한 발견을 보존하는 것이지 모든 외부 컨트롤이 성공했다고 선언하는 것이 아니다. [구조화된 관찰 기록](evidence/reference-audit-reverification-2026-12-05.json)은 정확한 URL, 화면 조건, 측정된 경계 상자, 해시 및 반환된 오류 메시지를 포함한다. 새로운 물리 기기·화면 캡처·GPU 프레임률 또는 신규 포트폴리오 전체 상호작용 수용을 주장하지 않는다. 통합 담당자는 소스 조사·브라우저 관찰·문서화·배포 확인 단계를 나누어 작업했으며 별도로 실행 가능한 서브에이전트는 없었다. 이번 장은 애플리케이션 원천이나 배포 트리거를 변경하지 않는다.
 
 <!-- journal:end -->
 
