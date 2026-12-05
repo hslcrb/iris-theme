@@ -24,11 +24,11 @@ export default function ShorelineExperience(){
   let current=0,target=0,raf=0,last=0,disposed=false,dirty=true,active=true;
   let cloud:ReturnType<typeof createCloudPass>=null;
   const draw=(p:number)=>{
-   const q=sample(p);
+   const q=sample(p), width=v.clientWidth, height=v.clientHeight;
    cards.forEach((el,i)=>{
     const pose=q.cards[i];
-    el.style.left=pose.x+'%';el.style.top=pose.y+'%';
-    el.style.transform='translate3d(-50%,-50%,'+pose.z+'px) rotateZ('+pose.angle+'deg) rotateY('+(-pose.angle*.32)+'deg) scale('+pose.scale+')';
+    el.style.left='0';el.style.top='0';
+    el.style.transform='translate3d('+(pose.x*width/100)+'px,'+(pose.y*height/100)+'px,'+pose.z+'px) translate(-50%,-50%) rotateZ('+pose.angle+'deg) rotateY('+(-pose.angle*.32)+'deg) scale('+pose.scale+')';
     el.style.opacity=String(pose.opacity);
     (el.children[1] as HTMLElement).style.opacity=String(q.reorder);
    });
@@ -42,7 +42,7 @@ export default function ShorelineExperience(){
    });
    pitch.style.opacity=String(q.pitch);pitch.style.filter='blur('+((1-q.pitch)*7)+'px)';pitch.style.visibility=q.pitch>.06?'visible':'hidden';
    pitch.style.transform='translate(-50%,-50%) translateY('+((1-q.pitch)*14)+'px)';
-   panel.style.visibility=q.panel>.005?'visible':'hidden';panel.style.width=(20+80*q.panel)+'%';panel.style.height=(20+80*q.panel)+'%';panel.style.opacity=String(Math.min(1,q.panel*6));
+   panel.style.visibility=q.panel>.005?'visible':'hidden';panel.style.transform='translate(-50%,-50%) scale('+(.2+.8*q.panel)+')';panel.style.opacity=String(Math.min(1,q.panel*6));
    panel.style.borderRadius=(1-q.panel)*9+'px';
    camera.style.transform='translate(-50%,-50%) scale('+q.lens+') rotate('+(-3+q.panel*1.5)+'deg)';
    camera.style.opacity=String(1-q.dark);
@@ -52,8 +52,7 @@ export default function ShorelineExperience(){
    marquee.style.transform='translate3d('+(100-205*q.travel)+'vw,-50%,0)';
    v.dataset.dark=q.dark>.6?'true':'false';
    if(q.panel>.015&&q.dark<1&&cloud){
-    const w=v.clientWidth*(.2+.8*q.panel),h=v.clientHeight*(.2+.8*q.panel);
-    c.style.opacity=cloud.draw(q.f/209,w,h)?'1':'0';
+    c.style.opacity=cloud.draw(q.f/209,width,height)?'1':'0';
    }else c.style.opacity='0';
   };
   const tick=(now:number)=>{
@@ -70,7 +69,15 @@ export default function ShorelineExperience(){
    const length=Math.max(1,t.offsetHeight-v.offsetHeight);
    target=Math.max(0,Math.min(1,(offset-rect.top)/length));dirty=true;schedule();
   }
-  const preference=()=>{if(mq.matches){if(raf)cancelAnimationFrame(raf);raf=0;v.dataset.motion='static';}else{measure();current=target;draw(current);}};
+  const preference=()=>{
+   if(mq.matches){
+    if(raf)cancelAnimationFrame(raf);raf=0;last=0;v.dataset.motion='static';
+    cards.forEach((el,i)=>{const d=i-2.5;el.style.left=(50+d*16.7)+'%';el.style.top=(91+Math.abs(d)**2*3.4)+'%';el.style.transform='translate(-50%,-50%) rotate('+(d*10.8)+'deg)';el.style.opacity='1';(el.children[1] as HTMLElement).style.opacity='0';});
+   }else{
+    if(!cloud)cloud=createCloudPass(c,imageUrl(photos[6],1600),()=>{dirty=true;schedule();});
+    measure();current=target;draw(current);
+   }
+  };
   const observer=new IntersectionObserver(entries=>{active=entries[0]?.isIntersecting??true;if(active){measure();if(dirty||current!==target)schedule();}else if(raf){cancelAnimationFrame(raf);raf=0;last=0;}});
   observer.observe(t);
   const resize=new ResizeObserver(measure);resize.observe(v);
@@ -99,7 +106,7 @@ export default function ShorelineExperience(){
      </div>)}
     </div>
     <div className={s.pitch} data-pitch><h2>From shore <span className={s.inlinePhoto} style={{backgroundImage:'url('+imageUrl(photos[0],160)+')'}} aria-hidden="true"/> to product<br/>built through real process</h2><p>Turning moments into meaningful digital experiences.</p><button className={s.cta} onClick={()=>jump(140)}>View the collection <span aria-hidden="true">↗</span></button></div>
-    <div className={s.panel} data-panel style={{backgroundImage:'url('+imageUrl(photos[6],1600)+')'}}>
+    <div className={s.panel} data-panel style={{backgroundImage:'url('+imageUrl(photos[6],1600)+'),radial-gradient(ellipse at 80% 85%,#f8ceae,transparent 58%),linear-gradient(140deg,#aab9d6,#f2d3cc)'}}>
      <canvas ref={canvas} className={s.cloud} aria-hidden="true"/>
      <div className={s.camera} data-camera><Camera/></div>
      <div className={s.topCopy} data-top-copy>Not just <strong>visuals</strong></div>
