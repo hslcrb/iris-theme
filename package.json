@@ -6,7 +6,7 @@
     "scripts": {
         "predev": "npm run prepare:docs && npm run prepare:integrated-history && node scripts/prepare-development-journal.mjs && npm run prepare:21st",
         "dev": "next dev --hostname 0.0.0.0",
-        "prebuild": "npm run test:integrated-history && node scripts/vendor-fullpage.mjs && npm run test:journal && npm run register:announcement && npm run prepare:21st && npm run test:portfolio && npm run test:hero && npm run test:presentation && npm run test:third-portfolio-integration && npm run test:docs && npm run prepare:docs && npm run lint",
+        "prebuild": "npm run test:integrated-history && node scripts/vendor-fullpage.mjs && npm run test:journal && npm run register:announcement && npm run prepare:21st && npm run test:portfolio && npm run test:hero && npm run test:presentation && npm run test:third-portfolio-integration && npm run test:docs && npm run prepare:docs -- --complete-history && npm run lint",
         "build": "next build",
         "postbuild": "node scripts/normalize-static-segments.mjs && node scripts/verify-development-journal-export.mjs && node scripts/verify-announcement-export.mjs && node scripts/verify-repository-documents-export.mjs",
         "start": "node scripts/preview.mjs",
@@ -26,7 +26,7 @@
         "prepare:journal": "node scripts/prepare-development-journal.mjs && node scripts/compile-development-journal.mjs",
         "test:third-portfolio-integration": "node --test app/third-portfolio/coastal-gallery/gallery-motion.test.mjs app/third-portfolio/sonic-studio/stage-motion.test.mjs scripts/test-third-portfolio-runtime-performance.mjs",
         "prepare:docs": "node scripts/prepare-repository-documents.mjs",
-        "test:docs": "node --test scripts/test-repository-documents.mjs"
+        "test:docs": "node --test scripts/test-repository-documents.mjs scripts/test-repository-document-history.mjs"
     },
     "dependencies": {
         "class-variance-authority": "0.7.1",
