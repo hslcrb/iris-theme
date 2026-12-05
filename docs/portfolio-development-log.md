@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 9dae9315501f5a2a5978c60011c1f2ad5286ee29 -->
+<!-- announcement:revision 1fb18067ad7dff66c48dd981db499309df026de0 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6427,6 +6427,35 @@ The first failed build never reached Next compilation or deployment; independent
 실제로 관찰한 실패는 eslint에서 발생했다. app/third-portfolio/wildflower-field/field-motion.test.mjs의 시험 모듈 로더가 module이라는 지역변수에 객체를 할당했고 Next의 no-assign-module-variable 규칙이 이를 금지했다(13행). components/ui/diagonal-review-drift.tsx의 기존 경고 두 개는 이번 오류와 무관하다. 린트 전 시험이 모두 통과했으므로 빌드에서 시험을 빼거나 규칙을 해제하면 실제 통합 결함을 숨기게 된다. 대신 6fba1c7에서 격리된 교정 브랜치를 만들고 [9a98e71](https://github.com/hslcrb/iris-theme/commit/9a98e7142e7b4249d19b65c24df7426e6447dafd)에서 해당 지역 객체와 참조만 compiledModule로 바꿨다. 동적 함수에 전달하는 CommonJS 인자명 module은 유지하여 인터페이스 및 트랜스파일·require 동작을 보존한다. 셰이더, 기하, 인터랙션, 의존성 그래프 및 시험 단언은 변경하지 않는다.
 
 첫 실패 빌드는 Next 컴파일 또는 배포에 도달하지 않았다. 실패 전 독립 활성 배포 조회에서 이전 해안 갤러리 버전 92db600e-96e8-46c1-842b-6a066cfce408이 트래픽 100%를 받고 있었다. 수정 원천에 대한 전체 네이티브 빌드와 활성 버전 조회가 성공하기 전에는 운영 성공을 기록하지 않는다. 교정 원천은 별도로 검토했으며 로컬 GitHub DNS는 여전히 사용할 수 없으므로 실행하지 않은 로컬 린트 성공이 아니라 네이티브 재실행으로 결과를 판단한다.
+
+<!-- journal:end -->
+
+<a id="shoreline-native-type-recovery-20261205"></a>
+
+<!-- announcement:entry {"anchor":"shoreline-native-type-recovery-20261205","en":"Retain guarded DOM references in the Shoreline scroll callback to pass strict type checking.","ko":"Shoreline 스크롤 콜백에서 DOM 참조의 검사 결과를 유지하도록 타입 오류를 교정했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Recover the strict TypeScript gate after successful lint and compilation","ko":"린트와 컴파일 통과 이후 엄격한 타입 검사 복구"} -->
+### 5 December 2026: Recover the strict TypeScript gate after successful lint and compilation
+
+The owner-authorized integration continued with [PR #69](https://github.com/hslcrb/iris-theme/pull/69), merged as main [9eb5214](https://github.com/hslcrb/iris-theme/commit/9eb521469ae78f6294426f2ce2e2fb8804900b2b). GitHub again returned no open pull requests. The native build ddd532c1-82f3-4a5c-9904-9394b83ce6d8 reran all 128 Node tests successfully, registered 31 managed entries and 498 record notices, and rendered 500 headings per language without untranslated Korean fragments. The document index was generated from the complete Git checkout with 567 revisions, 98 documents and 71 unique text assets. The lint correction worked: zero errors, two pre-existing warnings. Next.js 16.4.6 compiled successfully in 10.8 seconds.
+
+The build nevertheless stopped at 2026-12-05T08:43:20.542Z with strict TypeScript errors in app/third-portfolio/shoreline-motion/ShorelineExperience.tsx, lines 67 through 70. The earlier effect checks the track, stage and canvas DOM references before constructing the scene; however, TypeScript does not retain that narrowed nullable state inside the hoisted function declaration measure. The six diagnostics identify t and v as possibly null, including the getComputedStyle argument. This is a type-flow failure, not an observed shader or interaction failure. It was not corrected by weakening tsconfig, adding unchecked non-null assertions or removing the type gate.
+
+A reduced reproduction preserving the actual guard, measurement expression and scroll-listener callback was checked with the available local TypeScript 5.8.3 using tsc --noEmit --strict --lib es2022,dom. The guarded arrow-function form exited successfully. This isolated type check is not the repository's full locked TypeScript 6 compilation. From main 9eb5214 a dedicated repair branch was created; [a397840](https://github.com/hslcrb/iris-theme/commit/a397840214bae56a2b4b9837956062f8eea67815) replaces function measure() with const measure = () => and terminates its declaration, leaving the complete body, native scroll mapping, listener identity and cleanup unchanged. The declaration precedes the observer and listener registrations and the first explicit measurement, so there is no new initialization-order dependency in the current source. A new native build must establish the full TypeScript result and static export.
+
+The integration pass also reread the earlier closed-PR evidence rather than assuming a closed item was irrelevant. The seven archived Git blobs from #1 exactly match their manifest in current main, and all ten changed paths from #22 are covered by its merged successor #23. All eight ordinary issues remained closed, including #28 whose closure explicitly retains external visual-observation limits. The repair does not replace that historical evidence. Actual browser, GPU and remote asset verification remain separate from the native build and no fresh result is claimed.
+
+<!-- journal:ko -->
+### 2026년 12월 5일: 린트와 컴파일 통과 이후 엄격한 타입 검사 복구
+
+소유자가 허가한 통합을 [PR #69](https://github.com/hslcrb/iris-theme/pull/69)에서 이어 진행하여 main [9eb5214](https://github.com/hslcrb/iris-theme/commit/9eb521469ae78f6294426f2ce2e2fb8804900b2b)에 병합했다. GitHub는 다시 열린 PR 0건을 반환했다. 네이티브 빌드 ddd532c1-82f3-4a5c-9904-9394b83ce6d8은 Node 시험 128개를 모두 재통과하고 관리 항목 31개와 기록 공지 498개를 등록했으며 언어별 헤딩 500개 및 미번역 한국어 조각 0개를 생성했다. 완전한 Git 체크아웃에서 리비전 567개, 문서 98개 및 고유 텍스트 자산 71개를 생성했다. 린트 교정은 성공하여 오류 0개와 기존 경고 2개를 기록했다. Next.js 16.4.6 컴파일은 10.8초에 성공했다.
+
+그러나 빌드는 2026-12-05T08:43:20.542Z에 app/third-portfolio/shoreline-motion/ShorelineExperience.tsx 67~70행의 엄격한 TypeScript 오류로 종료했다. 기존 effect는 장면 구성 전에 track, stage 및 canvas DOM 참조를 검사하지만 TypeScript는 호이스팅되는 measure 함수 선언 내부에 좁혀진 nullable 상태를 유지하지 않는다. 여섯 진단은 t와 v가 null일 수 있음을 지적하며 getComputedStyle 인자도 포함한다. 이는 타입 흐름 실패이지 관찰된 셰이더 또는 인터랙션 실패는 아니다. tsconfig 약화, 검사되지 않은 non-null 단언 추가 또는 타입 관문 제거로 해결하지 않는다.
+
+실제 가드, 측정식과 스크롤 리스너 콜백을 유지한 축소 재현을 로컬의 TypeScript 5.8.3에서 tsc --noEmit --strict --lib es2022,dom으로 검사했다. 가드 뒤 화살표 함수 형태는 정상 종료했다. 이 독립 타입 검사는 저장소 잠금 TypeScript 6의 전체 컴파일이 아니다. main 9eb5214에서 전용 교정 브랜치를 만들고 [a397840](https://github.com/hslcrb/iris-theme/commit/a397840214bae56a2b4b9837956062f8eea67815)에서 function measure()를 const measure = () =>로 바꾸고 선언을 종결했다. 전체 본문, 네이티브 스크롤 매핑, 리스너 식별자와 정리는 그대로 유지한다. 선언은 옵저버·리스너 등록 및 첫 명시적 측정보다 앞서므로 현재 원천에서 새로운 초기화 순서 의존성은 생기지 않는다. 전체 TypeScript 결과와 정적 내보내기는 신규 네이티브 빌드로 확인해야 한다.
+
+통합 과정에서는 이전에 종료된 PR을 무관하다고 가정하지 않고 증빙을 다시 읽었다. #1의 보존 Git 블롭 일곱 개는 현재 main의 매니페스트와 정확히 일치했고 #22의 변경 경로 열 개는 병합된 후속 #23에 모두 포함된다. 외부 시각 관찰 한계를 명시해 종료한 #28을 포함하여 일반 이슈 여덟 개가 모두 종료 상태를 유지했다. 이번 교정은 과거 증거를 대체하지 않는다. 실제 브라우저와 GPU, 원격 자산 검증은 네이티브 빌드와 별개이며 새로운 결과를 주장하지 않는다.
 
 <!-- journal:end -->
 
