@@ -13,6 +13,7 @@ const copy = {
         home: "IRIS, return home",
         navigation: "Journal navigation",
         shows: "Portfolio Shows",
+        docs: "All documents",
         contents: "Contents",
         contentsLabel: "Journal contents",
         eyebrow: "2026 development record",
@@ -30,6 +31,7 @@ const copy = {
         home: "아이리스 첫 화면으로",
         navigation: "개발기 메뉴",
         shows: "포트폴리오 발표",
+        docs: "전체 문서",
         contents: "목차",
         contentsLabel: "개발기 목차",
         eyebrow: "2026 개발 기록",
@@ -78,6 +80,7 @@ export default function JournalDocument({ locale, automatic = false }: { locale:
                 </Link>
                 <nav aria-label={text.navigation}>
                     <Link href="/portfolio-shows/">{text.shows}</Link>
+                    <Link href="/docs/" prefetch={false}>{text.docs}</Link>
                     <a href="#journal-contents">{text.contents}</a>
                 </nav>
                 <JournalLanguage locale={locale} automatic={automatic} />

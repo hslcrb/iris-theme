@@ -338,6 +338,9 @@ export function IrisExperience() {
                         <Link className="index-journal" href="/old-third-portfolio/ko/" onNavigate={closeMenu}>
                             Archived Third Portfolio <ArrowUpRight aria-hidden="true" />
                         </Link>
+                        <Link className="index-journal" href="/docs/" onNavigate={closeMenu} prefetch={false}>
+                            Repository documents <ArrowUpRight aria-hidden="true" />
+                        </Link>
                         <Link className="index-journal" href="/development/" onNavigate={closeMenu}>
                             Development journal <ArrowUpRight aria-hidden="true" />
                         </Link>
@@ -793,6 +796,7 @@ export function IrisExperience() {
                                     Development journal <ArrowUpRight size={22} aria-hidden="true" />
                                 </Link>
                                 <p>The decisions, experiments and checks behind IRIS.</p>
+                                <Link className="text-link development-link" href="/docs/" prefetch={false}>Repository documents <ArrowUpRight size={22} aria-hidden="true" /></Link>
                             </div>
                             <a
                                 className="text-link"

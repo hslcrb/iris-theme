@@ -60,6 +60,17 @@ Next 정적 내보내기 설정에 따라 말미 슬래시를 사용한다. App 
 | [`/development/en/`](https://iristheme.rhee.life/development/en/) | English reader · 영어 |
 | [`/development/integrated-history/`](https://iristheme.rhee.life/development/integrated-history/) | Integrated history · 통합 개발 역사 |
 
+## Repository documents · 저장소 문서 (2 additional pages)
+
+| URL | Purpose · 용도 |
+| --- | --- |
+| [`/docs/`](https://iristheme.rhee.life/docs/) | Searchable public document catalogue · 공개 문서 목록 |
+| [`/docs/read/`](https://iristheme.rhee.life/docs/read/) | Shared document reader · 공용 문서 열람기 (`?doc=path&rev=commit`, optional `#heading`) |
+
+Added on 5 December 2026 after the original 34-page inventory. The directory is indexed; the query-based reader is not indexed. Lemonade is a skill distribution and excluded. Each eligible document has its own query URL, not an additional Next export route. The original snapshot counts above remain historical.
+
+기존 34개 페이지 조사 이후 2026년 12월 5일 추가. 목록만 색인하며 쿼리 기반 열람기는 색인하지 않는다. Lemonade는 스킬 배포본으로 제외한다. 문서별 쿼리 주소는 별도 Next 정적 경로로 세지 않는다. 위의 기존 수치는 당시 조사 결과로 보존한다.
+
 ## Metadata · 메타데이터 (2)
 
 | URL | Purpose · 용도 |

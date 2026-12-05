@@ -12,3 +12,4 @@ artifacts/
 .npmrc
 public/images/development/
 components/twentyfirst/generated/
+public/repository-documents/
