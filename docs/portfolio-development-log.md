@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 09a4123df852a51991ea08065e3b08c02f3a6843 -->
+<!-- announcement:revision a2359a30b20659262820347b465e6b41565610e0 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4881,6 +4881,13 @@ The owner requested a Korean, English and Japanese history compiled from a singl
 
 The partial investigation used pinned files, recent commit metadata and two comparisons. The first attempt to construct a Git tree used an incorrect commit metadata shape and stopped before the tree write; the subsequent Git data endpoint supplied the correct tree. The source and generator were committed separately. In the connector JavaScript runtime the actual generator functions accepted five matched sections in each language and nine evidence links, rejected five malformed inputs and demonstrated Korean-source changes without changing the other two language editions. The separate Node test command and full Next.js build were not executed. A local git ls-remote command failed with exit 128 and the message Could not resolve host: github.com; the available Node v22.16.0 is also below the documented minimum. Full ancestry, visual inspection, typechecking, browser accessibility and export verification remain outstanding. No browser automation, production deployment, merge or independent subagent is claimed. The announcement revision is computed with Git blob SHA-1 over the normalized source, matching the existing registration algorithm; the npm registration command itself is not executed in this environment.
 
+
+### 5 December 2026: P09 review follow-up
+
+On Node v22.16.0, `node scripts/compile-integrated-history.mjs` generated the trilingual TSX (exit 0); `node --test scripts/test-integrated-history.mjs` passed 4 of 4 tests (exit 0). A scoped Python count confirmed zero U+2014 characters in the Markdown, compiler, test and generated TSX. The source had 16 occurrences and the compiler had one. Git blob hashes matched the fetched baseline and the tested replacements; the generated TSX blob hash is 595ff5a3db811b81947e4c6819ae2a7840cd44b3. The generator output remains ignored under the existing artifacts policy. The one-evidence-per-paragraph rationale is documented in each language.
+
+`git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main` exited 128: Could not resolve host: github.com. The full journal was read through the GitHub connector, but local download was blocked. `node scripts/verify-announcement-export.mjs` was actually invoked once using the unchanged verifier and library; it exited 1 with `ENOENT: no such file or directory, open 'docs/portfolio-development-log.md'` in the partial local checkout. No production export was available and no export PASS, full build or deployment is claimed. The announcement revision is recalculated from the full normalized journal using Git blob SHA-1; the existing announcement anchor and historical content are retained.
+
 <!-- journal:ko -->
 ## Part XLIV: 근거와 연결되는 통합 역사 리더
 
@@ -4889,6 +4896,13 @@ The partial investigation used pinned files, recent commit metadata and two comp
 소유자는 기존 포트폴리오 카피를 다시 쓰거나 앞선 개발기를 교체하지 않고, 단일 Markdown 원천에서 한국어·영어·일본어 역사를 컴파일하도록 요청하였다. 현행 main f114145ef58a05c7f10bbcd93c6a9d4c46617588을 확인하였다. 기존 한영 개발기 컴파일러와 공지 규칙을 보존하였다. 새 보충 [통합 역사 원천](./integrated-development-history.md)은 세 언어에서 대응하는 절 및 근거 식별자를 사용하며 이번 작업 기록은 역사를 중복 서술하지 않고 구현을 기록한다. 새 리더는 기존 개발기 스타일시트와 전역 외관 토큰을 재사용한다. 생성기는 제한된 Markdown 문법을 받아 원천과 근거 대응 관계를 검사하고 텍스트를 실행 가능한 마크업이 아닌 React 데이터로 직렬화하여 Git 추적에서 제외된 artifacts 디렉터리에 TSX를 생성한다. 패키지 스크립트는 개발·타입 검사·기존 prebuild 순서에 앞서 생성을 요청하며 별도 development/integrated-history 경로에서 읽도록 설계하였다. 기존 포트폴리오와 보존판 카드 파일은 변경하지 않았다.
 
 부분 조사에는 고정 소스, 최근 커밋 메타데이터 및 두 비교 구간을 사용하였다. Git tree 구성의 첫 시도는 잘못된 커밋 메타데이터 형태를 사용하여 tree 쓰기 전에 중단되었고 이후 Git 데이터 엔드포인트에서 정확한 tree를 확보하였다. 원천과 생성기를 구분하여 커밋하였다. 커넥터 JavaScript 실행 환경에서 실제 생성기 함수는 세 언어마다 대응하는 다섯 절과 아홉 근거 링크를 받아들였고 잘못된 입력 다섯 건을 거부했으며 한국어 원천 변경이 다른 두 언어를 변경하지 않음을 확인하였다. 별도 Node 시험 명령과 전체 Next.js 빌드는 실행하지 못하였다. 로컬 git ls-remote 명령은 종료 코드 128과 Could not resolve host: github.com 메시지로 실패하였고 사용 가능한 Node v22.16.0 역시 문서의 최소 버전에 미달한다. 전체 조상 조사, 시각 검토, 타입 검사, 브라우저 접근성 및 export 검증은 남아 있다. 브라우저 자동화, 운영 배포, 병합 또는 독립 서브에이전트 실행을 주장하지 않는다. 공지 revision은 기존 등록 알고리즘과 동일하게 정규화 원천의 Git blob SHA-1으로 계산하며 npm 등록 명령 자체는 이 환경에서 실행하지 못하였다.
+
+
+### 2026년 12월 5일: P09 리뷰 보완
+
+Node v22.16.0에서 `node scripts/compile-integrated-history.mjs`로 삼언어 TSX를 생성하였다(종료 0). `node --test scripts/test-integrated-history.mjs`는 4개 시험 모두 통과하였다(종료 0). 범위를 제한한 Python 문자 계수에서 Markdown, 생성기, 시험 및 생성 TSX의 U+2014는 모두 0건이었다. 원천 16건과 생성기 1건을 정리하였다. Git blob 해시를 조회 원본 및 시험한 수정본과 대조했으며 생성 TSX의 blob 해시는 595ff5a3db811b81947e4c6819ae2a7840cd44b3이다. 기존 artifacts 제외 정책을 유지한다. 문단당 근거 한 개의 이유를 세 언어에 명시하였다.
+
+`git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main`은 종료 코드 128 및 Could not resolve host: github.com으로 실패하였다. 전체 개발기는 GitHub 커넥터로 읽었으나 로컬 다운로드는 차단되었다. 변경하지 않은 검증기와 라이브러리로 `node scripts/verify-announcement-export.mjs`를 실제 한 차례 실행하였으며 부분 로컬 작업본에서 `ENOENT: no such file or directory, open 'docs/portfolio-development-log.md'`로 종료 코드 1을 반환하였다. 실제 export 산출물을 확보하지 못하였으므로 export PASS, 전체 빌드 또는 배포 성공을 주장하지 않는다. 전체 정규화 개발기의 Git blob SHA-1로 공지 revision을 재계산하고 기존 공지 앵커와 앞선 기록을 보존한다.
 
 <!-- journal:end -->
 
