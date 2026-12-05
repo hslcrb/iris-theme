@@ -63,13 +63,13 @@ export default function ShorelineExperience(){
    if(current!==target)schedule();else last=0;
   };
   function schedule(){if(!raf&&!disposed&&active&&!mq.matches)raf=requestAnimationFrame(tick);}
-  function measure(){
+  const measure=()=>{
    if(mq.matches){v.dataset.motion='static';return;}
    v.dataset.motion='live';
    const rect=t.getBoundingClientRect(),offset=parseFloat(getComputedStyle(v).top)||0;
    const length=Math.max(1,t.offsetHeight-v.offsetHeight);
    target=Math.max(0,Math.min(1,(offset-rect.top)/length));dirty=true;schedule();
-  }
+  };
   const preference=()=>{
    if(mq.matches){
     if(raf)cancelAnimationFrame(raf);raf=0;last=0;v.dataset.motion='static';
