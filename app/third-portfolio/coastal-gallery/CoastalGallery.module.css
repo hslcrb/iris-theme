@@ -18,7 +18,7 @@
 .canvas { display: block; opacity: 0; cursor: crosshair; touch-action: pan-y pinch-zoom; }
 .track[data-mode="webgl"] .canvas { opacity: 1; }
 .poster { background-position: center; background-size: cover; opacity: .68; }
-.track[data-mode="webgl"] .poster { visibility: hidden; }
+.track[data-mode="webgl"] .poster { display: none; }
 .shade { pointer-events: none; background: linear-gradient(0deg,#100906eb 0%,#10090669 22%,transparent 55%),linear-gradient(180deg,#100906a8,transparent 23%); }
 .header { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: clamp(15px,3vw,42px); gap: 16px; text-shadow: 0 2px 12px #100906; }
 .header a { font: 400 clamp(23px,3vw,42px)/1 var(--iris-archive-font-serif,Georgia,serif); letter-spacing: -.045em; }
@@ -58,6 +58,13 @@
     .scrollHint { bottom: 16px; font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
+    .track { height: auto; }
+    .stage { position: relative; top: 0; height: min(65svh,600px); }
+    .staticGallery { display: grid; }
+    .canvas,.navigation,.scrollHint { display: none; }
+}
+
+@media (scripting: none) {
     .track { height: auto; }
     .stage { position: relative; top: 0; height: min(65svh,600px); }
     .staticGallery { display: grid; }

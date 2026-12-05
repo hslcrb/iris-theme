@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 4cd92ee16daaf437e3a37507aa04517f21ee7041 -->
+<!-- announcement:revision 2dec7000b6fc41c12142fa7d8b6c41797bce3873 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6209,6 +6209,40 @@ PR 61의 main 커밋 35df47ad3c3ba178b1a2fad6a961238999536115에 대한 네이�
 
 <!-- journal:end -->
 
+
+
+<a id="coastal-gallery-native-scroll-webgl-20261205"></a>
+
+<!-- announcement:entry {"anchor":"coastal-gallery-native-scroll-webgl-20261205","en":"Replace Coastal Gallery autoplay with an interactive scroll-driven 3D WebGL exhibition.","ko":"해안 갤러리를 자동재생 대신 스크롤 기반 인터랙티브 3D WebGL 전시장으로 교체했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Replace the coastal gallery playback model with a spatial WebGL scene","ko":"해안 갤러리 재생 모델을 공간형 WebGL 장면으로 교체"} -->
+### 5 December 2026: Replace the coastal gallery playback model with a spatial WebGL scene
+
+The owner corrected the interpretation of the independent [Coastal Gallery](/third-portfolio/coastal-gallery/): it must be a three-dimensional shader WebGL website driven by scroll, not a reproduction that behaves like a video, and the unwanted illustrated person must disappear. This is a correction to the previous implementation recorded in Part XLV, not a claim that the older page embedded a video. Its seven-second requestAnimationFrame clock automatically advanced a CSS projective wall; its visitor SVG and shadow were separate layers. Its play, pause, replay and seek controls still expressed a video transport. We inspected the canonical journal, AGENTS.md, the route, motion tests, photographic records and existing dependencies at main [066613f](https://github.com/hslcrb/iris-theme/commit/066613ffe70178879b4d3a1949786d54186a06dc), then created a dedicated isolated branch. The scope is this route only: the home portfolio, its seasonal and coastal finale scenes, the original edition and Sonic Studio remain untouched.
+
+In the [implementation commit 6e7e882](https://github.com/hslcrb/iris-theme/commit/6e7e8823089b6ca178152fe77ec595be081f48b7), [gallery-motion.ts](../app/third-portfolio/coastal-gallery/gallery-motion.ts) replaces elapsed seconds with a clamped native scroll fraction. The track occupies six viewport heights, with a sticky stage positioned below the existing announcement. The camera travels continuously around an interior ring and approaches each of the five destination stations; the path is computed from scroll position and viewport aspect, not a time source. Reversing the scroll returns the same mathematical camera pose. Direct destination buttons jump to the corresponding scroll position, while the pointer adds a bounded lateral and vertical parallax on a mouse. No wheel interception or autoplay is required. Portrait viewports use a smaller approach radius to preserve framing. The geometry, camera position and shader inputs remain reproducible at an arbitrary scroll position, including a stopped scroll.
+
+The new [gallery-webgl.ts](../app/third-portfolio/coastal-gallery/gallery-webgl.ts) uses the existing Three.js dependency, a perspective camera and a WebGL renderer. Twenty angular columns and three rows form sixty real plane meshes inside a cylindrical shell, with a floor and ceiling. The five existing photographs and their attributions are retained, using one texture and shader material per destination; a failed remote image load retries its existing local fallback and a procedural sea and sky color field remains available before texture arrival. Custom GLSL vertex displacement changes the panel curvature, and the photograph fragment shader controls its crop, warm tint, lighting and depth fade. A separate GLSL floor uses world position, a scroll-dependent light pool and seams. The selected photograph is physically approached instead of projected into a CSS matrix, and a raycaster makes the panels selectable. The visitor SVG, shadow, playback controls, timer and strip-flip simulation are removed. This spatial interpretation is a new design, not an exact reconstruction of the earlier private reference.
+
+[CoastalGallery.tsx](../app/third-portfolio/coastal-gallery/CoastalGallery.tsx) keeps semantic headings, credits and buttons in the DOM above the canvas. The Three.js module is loaded dynamically; scroll, resize, pointer and texture events coalesce into a single pending animation frame, without an idle animation loop. The device pixel ratio is capped at 1.25 for narrow viewports and 1.75 otherwise. Cleanup cancels pending callbacks, removes listeners and disposes geometries, materials, textures and the renderer; stale asynchronous texture loads are disposed. WebGL loss and reduced-motion preferences switch to the static photographic catalogue. A small CSS follow-up hides the unused poster after WebGL activation and exposes the catalogue without scripting. The existing English route and the global announcement are preserved; no dependency or lockfile changes are needed.
+
+Verification was performed in distinct implementation and source-review passes; independent subagents were not available. The four committed regression test bodies were executed against the exact GitHub file contents in a JavaScript harness with TypeScript number annotations removed and equivalent assertions and file reads supplied. All four passed: bounded and reversible scroll mapping, all five physical station alignments, 5,005 finite and deterministic camera samples across five viewport aspect ratios, and the source contract requiring a WebGL renderer, perspective camera, custom shader materials and raycasting while excluding the former playback and visitor. The full Node test invocation is still required in the native build and was not represented as executed locally. The attempted local Git connection failed with exit 128 and Could not resolve host: github.com, and the connected remote desktop devices were offline. Consequently the locked Next.js dependencies, installed framework guide, full lint/type/build, browser shader compilation, actual mobile interaction, visual capture and performance on hardware could not be checked here. No screenshot or live-deployment success is invented. The unchanged native build includes the regression file through test:third-portfolio-integration. The owner explicitly authorized PR review and integration; actual merge, build and active production status must be read from the release evidence rather than inferred from this entry.
+
+<!-- journal:ko -->
+### 2026년 12월 5일 · 해안 갤러리 재생 모델을 공간형 WebGL 장면으로 교체
+
+소유자는 독립 경로인 [해안 갤러리](/third-portfolio/coastal-gallery/)의 해석을 바로잡았다. 영상처럼 동작하는 재현이 아니라 스크롤로 구동되는 3차원 셰이더 WebGL 웹이어야 하며 불필요한 사람 그림도 제거해야 한다. 이는 제 XLV부에 기록된 기존 구현을 교정하는 것으로, 이전 페이지에 실제 영상을 삽입했다는 주장은 아니다. 당시에는 7초 동안 requestAnimationFrame 시계가 CSS 사영 벽을 자동 진행시켰으며 방문자 SVG와 그림자가 별도 레이어였다. 재생, 일시정지, 다시 재생, 탐색 기능도 동영상 재생기의 조작 방식을 따랐다. main [066613f](https://github.com/hslcrb/iris-theme/commit/066613ffe70178879b4d3a1949786d54186a06dc)에서 정본 개발기와 AGENTS.md, 라우트, 모션 시험, 사진 기록, 의존성을 확인하고 전용 격리 브랜치를 만들었다. 이번 범위는 해당 라우트에 한정하며 메인 포트폴리오, 사계절과 해안 피날레, 구판 및 소닉 스튜디오는 변경하지 않는다.
+
+[구현 커밋 6e7e882](https://github.com/hslcrb/iris-theme/commit/6e7e8823089b6ca178152fe77ec595be081f48b7)의 [gallery-motion.ts](../app/third-portfolio/coastal-gallery/gallery-motion.ts)는 경과 시간을 범위가 제한된 네이티브 스크롤 비율로 교체한다. 트랙은 화면 여섯 개 높이를 사용하며 스테이지는 기존 공지 아래에 고정된다. 카메라가 실내 원형 벽을 따라 연속 이동하면서 다섯 장소에 접근한다. 경로는 시간값이 아닌 스크롤 위치와 화면 비율로 계산한다. 역방향 스크롤은 동일한 수학적 카메라 위치로 돌아간다. 장소 선택 버튼은 대응 스크롤 위치로 이동하고 마우스는 범위가 제한된 가로·세로 시차를 더한다. 휠 이벤트 가로채기나 자동재생은 필요 없다. 세로 화면에서는 구도가 유지되도록 접근 반경을 줄인다. 정지한 위치를 포함한 임의의 스크롤 위치에서 기하, 카메라 위치 및 셰이더 입력을 재현할 수 있다.
+
+새 [gallery-webgl.ts](../app/third-portfolio/coastal-gallery/gallery-webgl.ts)는 기존 Three.js 의존성과 원근 카메라, WebGL 렌더러를 사용한다. 원통형 벽 안에서 20개 각도 열과 3개 행에 실제 평면 메시 60개를 배치하고 바닥과 천장을 구성한다. 기존 사진 다섯 장과 저작자 표기를 유지하며 장소당 텍스처와 셰이더 재질 하나를 공유한다. 원격 사진 로드가 실패하면 기존 로컬 대체 자산으로 재시도하며 텍스처 도착 전에는 절차적으로 계산한 바다와 하늘의 색상장이 남는다. 사용자 정의 GLSL 버텍스 변위가 카드의 곡률을 바꾸고 사진 프래그먼트 셰이더는 크롭, 따뜻한 색조, 조명 및 거리 감쇠를 담당한다. 별도 GLSL 바닥은 월드 좌표와 스크롤에 따른 빛의 웅덩이 및 이음선을 사용한다. 선택 사진은 CSS 행렬로 확대 투영하는 대신 실제 카메라로 접근하며 레이캐스터로 카드 선택이 가능하다. 방문자 SVG와 그림자, 재생 제어기, 타이머, 슬라이스 뒤집기 모사는 제거했다. 공간적 해석은 새 설계이며 이전 비공개 레퍼런스를 정확히 복원했다고 주장하지 않는다.
+
+[CoastalGallery.tsx](../app/third-portfolio/coastal-gallery/CoastalGallery.tsx)는 시맨틱 제목, 저작자 표기 및 버튼을 캔버스 위 DOM에 유지한다. Three.js 모듈은 동적으로 불러오고 스크롤, 크기 변경, 포인터, 텍스처 이벤트는 한 개의 예약된 애니메이션 프레임으로 합쳐지며 유휴 상태에서 반복하는 애니메이션 루프는 없다. 기기 픽셀 비율은 좁은 화면에서 1.25, 나머지에서 1.75로 제한했다. 정리 과정에서 예약 콜백을 취소하고 리스너를 제거하며 기하, 재질, 텍스처 및 렌더러를 해제하고 늦게 도착한 텍스처도 해제한다. WebGL 컨텍스트 손실과 모션 감소 환경은 정적 사진 목록으로 전환한다. 작은 CSS 후속 수정은 WebGL 활성화 후 사용하지 않는 포스터를 숨기고 스크립트가 없는 환경에서도 사진 목록을 공개한다. 기존 영어 경로와 전역 공지는 유지하며 의존성과 잠금 파일 변경은 필요 없다.
+
+구현과 소스 검토를 구분하여 검증했으며 독립 서브에이전트는 사용할 수 없었다. 커밋된 회귀 시험 네 개의 본문을 정확한 GitHub 파일 내용에 대해 TypeScript 숫자 타입 표기를 제거하고 동등한 단언 및 파일 읽기를 제공하는 JavaScript 시험 환경에서 실행했다. 스크롤 매핑의 범위 및 역방향 복귀, 다섯 실제 장소 정렬, 화면 비율 다섯 가지에서 유한하고 결정론적인 카메라 표본 5,005개, WebGL 렌더러·원근 카메라·사용자 정의 셰이더 재질·레이캐스팅 존재 및 이전 재생기·방문자 제거에 대한 소스 계약까지 네 시험 모두 통과했다. 전체 Node 시험 명령은 네이티브 빌드에서 여전히 확인해야 하며 로컬에서 실행했다고 주장하지 않는다. 로컬 Git 연결 시도는 종료 코드 128 및 Could not resolve host: github.com 오류로 실패했고 연결된 원격 데스크톱 기기도 오프라인이었다. 따라서 잠금된 Next.js 의존성, 설치된 프레임워크 가이드, 전체 린트·타입·빌드, 브라우저 셰이더 컴파일, 실제 모바일 조작, 화면 캡처 및 하드웨어 성능은 여기서 확인하지 못했다. 가짜 스크린샷이나 운영 배포 성공을 기록하지 않는다. 기존 네이티브 빌드는 test:third-portfolio-integration을 통해 회귀 시험 파일을 포함한다. 소유자가 PR 리뷰 및 통합을 명시적으로 허가했으며 실제 병합, 빌드 및 운영 활성 상태는 이번 항목에서 추론하지 않고 릴리스 증거로 확인해야 한다.
+
+<!-- journal:end -->
 
 ## Recorded commit sequence
 
