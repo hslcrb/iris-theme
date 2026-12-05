@@ -1,5 +1,9 @@
 # IRIS public route inventory · 전체 페이지 주소
 
+> Historical source inventory and label reference. The [current automatically generated directory](https://iristheme.rhee.life/docs/routes/) and its [Markdown download](https://iristheme.rhee.life/route-inventory.md) are generated during each build. Historical Git revisions remain unchanged. The historical tables below supply display labels only, not route membership.
+>
+> 이 파일은 역사적 원천 목록과 기존 표시명 자료로 보존합니다. 현재 전체 주소는 [자동 생성 문서](https://iristheme.rhee.life/docs/routes/) 및 [Markdown 다운로드](https://iristheme.rhee.life/route-inventory.md)에서 확인합니다. 아래 표는 표시명에만 재사용하며 실제 경로 집합은 매 빌드에서 App Router로부터 생성합니다. 기존 리비전은 보존합니다.
+
 Source snapshot · 원천 기준: [a6f4051e0414de3236240475ee71b7a4ab6b4ca1](https://github.com/hslcrb/iris-theme/commit/a6f4051e0414de3236240475ee71b7a4ab6b4ca1), 2026-12-05 (Asia/Seoul).
 
 Production origin · 운영 도메인: https://iristheme.rhee.life. Next static export uses trailing slashes. This inventory includes every concrete authored page route obtained by expanding the App Router tree and its static parameters: 34 pages and two metadata endpoints. It is a source inventory, not a fresh production HTTP or browser test.

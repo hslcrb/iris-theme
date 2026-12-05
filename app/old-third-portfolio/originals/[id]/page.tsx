@@ -1,7 +1,8 @@
+import { routeParams } from "./route-params.mjs";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import OriginalPreviewDocument from "@/components/twentyfirst/OriginalPreviewDocument";
-import { isolatedOriginalIds, isIsolatedOriginal } from "@/components/twentyfirst/isolation";
+import { isIsolatedOriginal } from "@/components/twentyfirst/isolation";
 
 export const dynamicParams = false;
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export function generateStaticParams() {
-    return isolatedOriginalIds.map((id) => ({ id }));
+    return routeParams();
 }
 
 export default async function OriginalPreviewPage({ params }: { params: Promise<{ id: string }> }) {
