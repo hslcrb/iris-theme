@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision a2359a30b20659262820347b465e6b41565610e0 -->
+<!-- announcement:revision 226810ed08d5c0a5e99e6f628f74d43b81422384 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4987,6 +4987,70 @@ The measured corner error is not a pixel comparison to the supplied video. The p
 node --experimental-strip-types --disable-warning=ExperimentalWarning --test gallery-motion.test.mjs 명령은 테스트 네 개 통과, 실패 0건을 기록하였다. 210개 원천 시계 표본 전체에서 보이는 벽면 및 상세 카드 사각형 총 12,814개를 검사하였으며 상세 카드 목표는 720 × 406, 390 × 844 및 1920 × 1080에서도 확인하였다. 검사한 사각형은 모두 볼록하고 감기는 방향이 일관되었으며 모든 행렬 계수가 유한하고 검사한 동차 분모는 양수였다. 모델 자체의 목표 좌표 대비 최대 모서리 투영 오차는 0.002918 픽셀이었다. 나머지 테스트는 시작 시 벽면 슬롯과 추출 카드의 일치, 4.18초의 안정된 목표 지점, 다섯 목적지 전환 및 열 개 슬라이스, 장면 상태의 범위 제한과 마지막 장면의 유지 여부를 검증하였다. tsc --noEmit --strict --target ES2017 gallery-motion.ts 명령도 정상 종료하였다. [커밋한 회귀 테스트](../app/third-portfolio/coastal-gallery/gallery-motion.test.mjs)에서 이 검사를 재현할 수 있다.
 
 측정한 모서리 오차는 제공 영상과의 픽셀 비교 결과가 아니다. 사진, 관람객, 타이포그래피, 카메라 모델, 바닥 조명 및 슬라이스 효과는 근사 구현이다. 실제 렌더링된 페이지, 이미지 네트워크 요청, React 애플리케이션 전체 타입 검사, 브라우저 프레임률, 포커스 동작, 모바일 터치 동작, 시각적 동일성, 전체 Next.js 빌드 및 정적 내보내기는 검증하지 못했다. 브라우저 자동화나 독립 서브에이전트를 사용하지 않았고 렌더링하지 않은 페이지의 스크린샷을 증거로 제시하지 않는다. 설명 SVG는 구현 시간축 도식이지 프레임 캡처가 아니다. 공지 등록은 GitHub API를 통해 저장소 등록 스크립트와 동일한 정규화 Git blob SHA-1 알고리즘을 사용하며 npm 명령 자체 및 전체 컴파일러·내보내기 검증은 남아 있다. 새 경로, 구현, 테스트 및 개발기는 전용 브랜치에만 검토용으로 공개한다. main, 운영 배포 및 다른 에이전트의 작업은 그대로 유지하며 운영 공개는 소유자의 명시적 통합 지시가 필요하다.
+
+<!-- journal:end -->
+
+<a id="coastal-gallery-api-delivery-and-pr-reconciliation"></a>
+
+<!-- announcement:entry {"anchor":"coastal-gallery-api-delivery-and-pr-reconciliation","en":"Document the gallery API delivery and reconcile its review branch.","ko":"해안 갤러리의 GitHub API 작업 과정과 PR 충돌 정리를 기록했습니다."} -->
+
+<!-- journal:en -->
+## Part XLVI: Delivering the coastal gallery through Git objects and preserving concurrent work
+
+### 5 December 2026: Local execution and remote source publication
+
+The owner requested a fuller development account and PR maintenance after [Part XLV](#third-portfolio-coastal-gallery-20261205). This continues [PR 51](https://github.com/hslcrb/iris-theme/pull/51), without authorizing integration into main. The local command `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main` was executed again and failed with exit 128 and `Could not resolve host: github.com`. Node v22.16.0 and the TypeScript executable were present. Independently, the authenticated GitHub API returned source files, commits, trees, comparisons and PR metadata. The limitation therefore concerns the local network path, not the ability to publish actual Git objects through the connected API.
+
+### 5 December 2026: The real Git data transaction history
+
+The original main was [44dafab](https://github.com/hslcrb/iris-theme/commit/44dafabe9afe83def5c00cd060af4329e3861e3e), tree 739227a2e162d78f073d88bdb6967b200b49b3d8. After reading the canonical journal and repository rules, the agent created `feat/third-portfolio-coastal-gallery-20261205` at that exact commit. The first tree used the inspected base tree and added five gallery source files. A commit referenced the new tree and its parent. Updating the task ref with the expected previous SHA and force=false published it. The second tree changed the motion model, interaction component and stylesheet together. The test file was added through the contents API on the same branch, and the journal and schematic were added through the Git data API. No successful command-line push is asserted.
+
+The PR commit collection was fetched again. [a96d878](https://github.com/hslcrb/iris-theme/commit/a96d878a989f97d5d19227ebd3196d74c9cb8a63) introduced the route and implementation, tree 68a05a1e0cd7e1f64e4b453b7a61e949442bbab4; [8fd9875](https://github.com/hslcrb/iris-theme/commit/8fd98756bda8e862b795739fa009c0f55196e6cc) refined extraction and controls, tree 6aee52b58c820d14cd35a1d5eea2f193df2583ab; [b96e358](https://github.com/hslcrb/iris-theme/commit/b96e3582e7d0004032ede19b0ad6b2a8b30f24f2) added frame-sampled tests, tree 86edb3e006eef3031118d2866173c531e5696298; [09cbf0c](https://github.com/hslcrb/iris-theme/commit/09cbf0c9b86d79af8776ba9749eea97aea057069) recorded the bilingual journal and schematic, tree 01a93a6303250597d933695c3c7d0601c3d21949. Each commit points to its predecessor. An earlier read of the encoded branch URL was rejected with HTTP 400; comparison and PR metadata calls then established the branch head and changed paths.
+
+The journal seal uses the rule defined in [journal-announcements.mjs](../lib/journal-announcements.mjs): normalize the revision marker to PENDING and obtain the Git blob SHA-1 of that UTF-8 content, including the object header. The connected API creates exactly that blob and returns its identifier, which becomes the revision of the sealed Markdown before tree creation. The normalized temporary blob is not referenced by the final tree. No generated TSX or validator was changed. The canonical local command `npm run register:announcement` was not executed on this connector-only publication path.
+
+### 5 December 2026: Three-way reconciliation without modifying main
+
+The main branch had advanced to [2af1caa](https://github.com/hslcrb/iris-theme/commit/2af1caa63f2248c4cb1ccf10954e9bac8931e5c5) through [PR 50](https://github.com/hslcrb/iris-theme/pull/50), whereas PR 51 was still at 09cbf0c. The initial comparison reported four commits ahead, two behind and a non-mergeable PR. Main changed four files and the gallery changed eight. The only shared path was the canonical development journal. The separate open [PR 52](https://github.com/hslcrb/iris-theme/pull/52) likewise shared only that journal path. No source, asset or branch from PR 52 was modified.
+
+The full base, original task and latest main journals were fetched at immutable commit references. Each existing seal matched the normalized Git blob identifier: ef9fbd65859e29be9d618341ec934474a2446e29, 09a4123df852a51991ea08065e3b08c02f3a6843 and 50cad4c9e157cc7cf45e4d53c5ae4f5e3e9f253b respectively. Removing the complete gallery entry and normalizing the seal reconstructed the original base byte-for-byte. The current main contained both P09 review paragraphs and lacked the gallery anchor. The reconciliation therefore retained current main in full, inserted the original gallery entry before the commit ledger, and resealed the result. Reversing just that insertion and restoring the old main seal reproduced current main exactly. No authored paragraphs from either side were discarded.
+
+The latest main tree aeec0a83f586ccede69ffa0671944326d38e1df5 was used as the base, with the seven original gallery and diagram blobs reused by SHA. No new gallery path collided with a main path. Tree e15ac97c59dafa1e74762e2f2a6112d153239d95 and the actual two-parent commit [e9a5c4e](https://github.com/hslcrb/iris-theme/commit/e9a5c4e4218721f1e8b137f46f51d1669a4aac89) were created. Its first parent is 09cbf0c and its second is 2af1caa. The task branch alone was advanced with an expected-head, non-forced ref update. Its intermediate journal revision was a2359a30b20659262820347b465e6b41565610e0. The subsequent comparison returned five commits ahead, zero behind, and the same eight gallery-side changed files. After GitHub completed its mergeability calculation, PR 51 was independently queried again and returned open, merged false and mergeable true.
+
+### 5 December 2026: Verification boundaries and a durable review checklist
+
+The model blob 5382fac825cedad5e2f49531625326261b24ac2e and test blob 583cd4b3ca6d7998ae0ba8fc617d3b383e78df72 still match the previously executed standalone copies. The four passing tests, 12,814 quadrilateral checks and maximum 0.002918 px corner error are historical model evidence, not a new application build. The reproduction commands are `node --experimental-strip-types --disable-warning=ExperimentalWarning --test app/third-portfolio/coastal-gallery/gallery-motion.test.mjs` and `tsc --noEmit --strict --target ES2017 app/third-portfolio/coastal-gallery/gallery-motion.ts`. Further review requires `npm ci`, `npm run register:announcement`, `npm run test:journal`, `npm run typecheck`, `npm run lint` and `npm run build` in a compatible environment. These are instructions for reproducing and extending checks, not commands claimed to have been run this time. The original PR head returned no combined status entries.
+
+The first proposed follow-up entry was stopped before commit by a bilingual shape and link-parity guard. The English and Korean paragraphs referenced the same material but ordered two links differently. The revised entry uses matched paragraph and heading pairs and the same link sequence; the independent structural guard checks it before publication. This is a source-level check, not the full site journal compiler. The PR remains the single review destination, with the route [/third-portfolio/coastal-gallery/](/third-portfolio/coastal-gallery/) awaiting explicit integration authorization. Original reference filename, footage and extracted frames remain excluded. No production deployment, auto-merge, new Actions workflow or browser verification is claimed. Because PR 52 still shares the journal path, its overlap must be considered again against the actual main at integration time.
+
+<!-- journal:ko -->
+## Part XLVI: Git 객체를 이용한 해안 갤러리 공개와 병렬 작업 보존
+
+### 2026년 12월 5일: 로컬 실행과 원격 소스 공개의 구분
+
+소유자는 [Part XLV](#third-portfolio-coastal-gallery-20261205) 이후 더 상세한 개발기와 PR 관리를 요청하였다. 이번 작업은 [PR 51](https://github.com/hslcrb/iris-theme/pull/51)의 연장이며 main 통합 승인이 아니다. 로컬 명령 `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main`을 다시 실행하였으며 종료 코드 128과 `Could not resolve host: github.com` 오류가 발생하였다. Node v22.16.0 및 TypeScript 실행 파일은 존재하였다. 이와 별도로 인증된 GitHub API는 원천 파일, 커밋, 트리, 비교 및 PR 메타데이터를 반환하였다. 따라서 제약의 대상은 로컬 네트워크 경로이며 연결된 API를 통한 실제 Git 객체 공개 기능은 정상적으로 사용하였다.
+
+### 2026년 12월 5일: 실제 Git 데이터 트랜잭션 이력
+
+최초 main은 [44dafab](https://github.com/hslcrb/iris-theme/commit/44dafabe9afe83def5c00cd060af4329e3861e3e), 트리 739227a2e162d78f073d88bdb6967b200b49b3d8이었다. 정본 개발기와 저장소 규약을 읽은 뒤 바로 그 커밋에서 `feat/third-portfolio-coastal-gallery-20261205`를 생성하였다. 첫 트리는 확인한 기준 트리에 갤러리 원천 파일 다섯 개를 추가하였다. 새로운 트리와 부모를 참조하는 커밋을 생성하고 이전 SHA를 기대값으로 지정하여 force=false로 작업 참조를 갱신해 공개하였다. 두 번째 트리는 모션 모델, 인터랙션 컴포넌트, 스타일시트를 함께 변경하였다. 시험 파일은 동일 브랜치에 Contents API로 추가하였고 개발기와 도식은 Git 데이터 API로 추가하였다. 명령줄 push가 성공했다고 주장하지 않는다.
+
+PR 커밋 목록을 다시 조회하였다. [a96d878](https://github.com/hslcrb/iris-theme/commit/a96d878a989f97d5d19227ebd3196d74c9cb8a63)은 라우트와 구현을 도입했으며 트리는 68a05a1e0cd7e1f64e4b453b7a61e949442bbab4이다. [8fd9875](https://github.com/hslcrb/iris-theme/commit/8fd98756bda8e862b795739fa009c0f55196e6cc)은 카드 추출 및 제어를 보완했으며 트리는 6aee52b58c820d14cd35a1d5eea2f193df2583ab이다. [b96e358](https://github.com/hslcrb/iris-theme/commit/b96e3582e7d0004032ede19b0ad6b2a8b30f24f2)은 프레임 표본 시험을 추가했으며 트리는 86edb3e006eef3031118d2866173c531e5696298이다. [09cbf0c](https://github.com/hslcrb/iris-theme/commit/09cbf0c9b86d79af8776ba9749eea97aea057069)은 한영 개발기와 도식을 기록했으며 트리는 01a93a6303250597d933695c3c7d0601c3d21949이다. 각 커밋은 바로 앞의 커밋을 부모로 참조한다. 앞서 인코딩된 브랜치 URL 조회가 HTTP 400으로 거부되었고, 후속 비교 및 PR 메타데이터 조회로 헤드와 변경 경로를 확인하였다.
+
+개발기 봉인은 [journal-announcements.mjs](../lib/journal-announcements.mjs)의 규칙을 따른다. revision 표기를 PENDING으로 정규화하고 객체 헤더를 포함한 해당 UTF-8 내용의 Git blob SHA-1을 구한다. 연결된 API가 동일한 blob을 생성해 식별자를 반환하면 이를 실제 Markdown의 revision으로 기입한 뒤 트리를 구성한다. 정규화된 임시 blob은 최종 트리에서 참조하지 않는다. 생성 TSX와 검증기는 수정하지 않았다. 정식 로컬 명령 `npm run register:announcement`는 커넥터만 이용한 공개 과정에서는 실행하지 않았다.
+
+### 2026년 12월 5일: main을 수정하지 않는 삼자 정리
+
+main은 [2af1caa](https://github.com/hslcrb/iris-theme/commit/2af1caa63f2248c4cb1ccf10954e9bac8931e5c5)까지 이동하였으며 이는 [PR 50](https://github.com/hslcrb/iris-theme/pull/50)의 통합 결과이다. PR 51은 여전히 09cbf0c에 있었다. 최초 비교 결과 4커밋 앞섬, 2커밋 뒤처짐 및 병합 불가 상태였다. main의 변경 파일은 네 개, 갤러리의 변경 파일은 여덟 개이며 양측에서 공통으로 변경한 경로는 정본 개발기뿐이었다. 별도의 열린 [PR 52](https://github.com/hslcrb/iris-theme/pull/52) 또한 동일 개발기 경로만 겹쳤다. PR 52의 원천, 자산 또는 브랜치는 수정하지 않았다.
+
+기준, 기존 작업 브랜치, 최신 main의 전체 개발기를 불변 커밋 참조로 조회하였다. 기존 봉인값은 각각 정규화 Git blob 식별자 ef9fbd65859e29be9d618341ec934474a2446e29, 09a4123df852a51991ea08065e3b08c02f3a6843 및 50cad4c9e157cc7cf45e4d53c5ae4f5e3e9f253b와 일치하였다. 갤러리 항목 전체를 제거하고 봉인값을 정규화하면 최초 기준 원문이 바이트 단위로 복원되었다. 최신 main에는 P09 리뷰의 한영 문단이 포함되었으며 갤러리 앵커는 없었다. 따라서 최신 main 전체를 유지하고 커밋 장부 앞에 기존 갤러리 항목을 삽입한 뒤 결과를 재봉인하였다. 삽입만 제거하고 기존 main 봉인값을 복원하면 최신 main 원문과 정확히 일치하였다. 양측에서 작성한 문단을 버리지 않았다.
+
+최신 main 트리 aeec0a83f586ccede69ffa0671944326d38e1df5를 기준으로 사용하고 기존 갤러리와 도식 blob 일곱 개를 SHA로 재사용하였다. 신규 갤러리 경로는 main의 기존 경로와 충돌하지 않았다. 트리 e15ac97c59dafa1e74762e2f2a6112d153239d95와 실제 두 부모 커밋 [e9a5c4e](https://github.com/hslcrb/iris-theme/commit/e9a5c4e4218721f1e8b137f46f51d1669a4aac89)을 생성하였다. 첫 부모는 09cbf0c이며 두 번째 부모는 2af1caa이다. 기대 헤드를 지정한 비강제 참조 갱신으로 작업 브랜치만 이동시켰다. 이 중간 개발기의 revision은 a2359a30b20659262820347b465e6b41565610e0이다. 후속 비교는 5커밋 앞섬, 뒤처짐 0개 및 기존과 동일한 갤러리 측 변경 파일 여덟 개를 반환하였다. GitHub의 병합 가능 여부 계산 이후 PR 51을 별도로 재조회하였고 open, merged false, mergeable true를 확인하였다.
+
+### 2026년 12월 5일: 검증 범위와 지속 가능한 리뷰 관문
+
+모델 blob 5382fac825cedad5e2f49531625326261b24ac2e 및 시험 blob 583cd4b3ca6d7998ae0ba8fc617d3b383e78df72는 앞서 독립 실행한 원천과 여전히 일치한다. 시험 네 개 통과, 사각형 12,814개 검사, 최대 모서리 오차 0.002918px는 역사적 모델 증거이며 신규 애플리케이션 빌드가 아니다. 재현 명령은 `node --experimental-strip-types --disable-warning=ExperimentalWarning --test app/third-portfolio/coastal-gallery/gallery-motion.test.mjs` 및 `tsc --noEmit --strict --target ES2017 app/third-portfolio/coastal-gallery/gallery-motion.ts`이다. 추가 검토는 호환 환경에서 `npm ci`, `npm run register:announcement`, `npm run test:journal`, `npm run typecheck`, `npm run lint` 및 `npm run build`를 요구한다. 이는 검사를 재현하고 확장하기 위한 명령이며 이번에 실행했다고 주장하는 것이 아니다. 최초 PR 헤드에 대한 통합 상태 조회에서 상태 항목은 없었다.
+
+최초 후속 항목 제안은 한영 구조 및 링크 대응 검사에서 커밋 전에 중단되었다. 양쪽 문단은 같은 자료를 참조했으나 링크 두 개의 순서가 달랐다. 수정 항목은 대응하는 문단과 제목을 쌍으로 구성하고 링크 순서를 일치시켰으며 공개 전 독립적인 구조 검사로 확인한다. 이는 원천 수준의 검사이며 전체 사이트 개발기 컴파일러를 실행한 것이 아니다. PR은 단일 리뷰 창구로 유지하고 [/third-portfolio/coastal-gallery/](/third-portfolio/coastal-gallery/) 경로의 공개는 명시적 통합 승인을 기다린다. 원본 자료 파일명, 영상, 추출 프레임은 공개 변경에서 제외한다. 운영 배포, 자동 병합, 신규 Actions 워크플로 또는 브라우저 검증을 주장하지 않는다. PR 52는 여전히 개발기 경로를 공유하므로 통합 시점의 실제 main을 기준으로 중복을 다시 검토해야 한다.
 
 <!-- journal:end -->
 
