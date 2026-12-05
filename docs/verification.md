@@ -1,5 +1,33 @@
 # Verification
 
+## Integrated Third Portfolio native verification - 5 December 2026
+
+Source f18d0a57aa74277813ff661c66cc8c57f56573a8; native Cloudflare build 104812ee-040f-42c0-88d1-300cbd479273; outcome success.
+
+| Observed gate | Result |
+| --- | --- |
+| Integrated history | 4/4 |
+| Canonical journal | 20/20 |
+| Portfolio | 28/28 |
+| Hero | 26/26 |
+| Presentation | 17/17 |
+| Integration | 12/12 |
+| Total real Node tests | 107/107 |
+| Lint | 0 errors, 2 existing warnings |
+| TypeScript | Successful |
+| Static generation | 38/38 |
+| Canonical journal images | 125 |
+| English and Korean headings | 473 each |
+| Korean untranslated fragments | 0 |
+| Latest managed entries | 18 |
+| Chapter/task announcements | 471 per journal export |
+| Global announcement | One per 37 exported Next pages |
+| Journal SHA-256 reported by compiler | `c95d4ec049fc921561b7ac65fee1d2d629310d2fc3e184f1095cf6cbaa240746` |
+| Journal export | Default, English and Korean: complete article, task links and local images verified |
+| Native deployment | Success; version 4bdd9fc4-7816-4fa8-8905-3cf7514ccb91 active at 100% |
+
+The six suites executed in the actual native environment, not merely by connector-side model execution. Initial build 26f340d3-63c1-40d6-8467-d76a8b347426 failed on a stale assertion; second build f18f18b4-873f-4761-8523-7eb1d05054a0 passed all 107 tests but failed lint. Corrective PRs 55 and 56 preserve the accepted prelude navigation and renderer lifetime. The two remaining pre-existing lint warnings are not suppressed. Production custom-domain association was checked via API; no fresh external browser interaction, responsive screenshot or byte-for-byte public HTTP comparison is claimed. Issue 41 was closed after the successful deployment readback. Issue 28 remains open for explicitly identified external interaction gaps; the current browser restriction prevents fresh verification. The archived PR 1 evidence is historical, not fresh acceptance. See [deployment](deployment.md) and [recovery manifest](evidence/third-portfolio-release-2026-12-01/README.md).
+
 ## AI-native reveal visual evidence verification - 4 December 2026
 
 ### Source inspection and visual-evidence integrity

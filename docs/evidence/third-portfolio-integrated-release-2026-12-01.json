@@ -1,0 +1,814 @@
+{
+  "recordKind": "integrated_third_portfolio_release",
+  "recordedAt": "2026-12-01T10:22:55.702233+00:00",
+  "reviewStatus": "accepted_with_scoped_native_browser_and_export_evidence",
+  "repository": "https://github.com/hslcrb/iris-theme",
+  "officialOrigin": "https://iristheme.rhee.life",
+  "application": {
+    "source": "294e27b4a76285245831c358bfd221902b638d3b",
+    "tree": "117bf4a63e9b87b221a41ecc1f0bebdf086d8502",
+    "parent": "72b6d0c08de0c1ea0787f55539561cdeca2392aa",
+    "sourceUrl": "https://github.com/hslcrb/iris-theme/commit/294e27b4a76285245831c358bfd221902b638d3b",
+    "composition": "PortfolioExperience from merged main, with shared-clock HTML identity and Suwon hero",
+    "finalAppChange": "Remove the optional decorative home-wordmark arrow and its unused wrapper styles; preserve navigation, localized accessible name and Deep-mode marker.",
+    "arrowRemovalIsProvenOmissionRepair": false,
+    "experimentalHeaderLayerHintsPresent": false,
+    "experimentalHeaderMotionPresent": false,
+    "canvasHeadlineOrCutoutPresent": false,
+    "publicDiagnosticHelperPresent": false,
+    "identity": {
+      "rendering": "normal semantic HTML motion.h1",
+      "liveYAmplitudeCssPixels": 2,
+      "cycleMs": 6000,
+      "clock": "existing shared hero elapsed clock",
+      "pauseHonored": true,
+      "reducedMotionHonored": true,
+      "offscreenSuspensionHonored": true
+    },
+    "hero": {
+      "narrativeDurationMs": 13200,
+      "priorRoleCycleMs": 4200,
+      "roleCycleMs": 2800,
+      "authoredCadenceMultiplier": 1.5,
+      "handoffMs": 480,
+      "detachedGlowBuffers": 2,
+      "maximumPixelsPerGlowBuffer": 400000,
+      "maximumCirclePathBatch": 8,
+      "browserFpsCertified": false
+    }
+  },
+  "pullRequests": {
+    "current": {
+      "number": 1,
+      "url": "https://github.com/hslcrb/iris-theme/pull/1",
+      "head": "feat/suwon-narrative-interactions",
+      "base": "main",
+      "merged": false,
+      "reviewDisposition": "ready_for_review",
+      "draft": false,
+      "state": "open",
+      "mergeableAtReadback": true,
+      "readbackAt": "2026-12-01T10:19:52Z",
+      "title": "Integrate the completed portfolio and verify the Suwon hero"
+    },
+    "preservedMain": {
+      "number": 2,
+      "url": "https://github.com/hslcrb/iris-theme/pull/2",
+      "mergedAt": "2026-12-01T08:44:31Z",
+      "mergeCommit": "054e24307864dd23b484d5c06a138fdae6bf5342",
+      "reviewedSource": "d488ee7a7306a04a8a1fddfc8c9b261085207a91",
+      "reviewedTree": "e989fea8feb56e664601ff73c046342f112f90f1",
+      "subsequentMain": "8436c48ca7e6ee791a56216cf5fadeef2779d6a0"
+    },
+    "integration": {
+      "source": "6b3e30927be807324cadcd4c45e0aad86d2389ac",
+      "tree": "75728a566d7bbc79cc665882127579d67e93a5be",
+      "parents": [
+        "3e2354dda830b1a73e7845132286664428583e64",
+        "8436c48ca7e6ee791a56216cf5fadeef2779d6a0"
+      ],
+      "originalJournalBlocksRetained": {
+        "feature": 775,
+        "main": 839
+      },
+      "originalContentsLinksRetained": true,
+      "originalPublicFragmentsRetained": true
+    }
+  },
+  "publication": {
+    "worker": "iris-theme",
+    "version": "ea6f5f7a-855f-450d-9dde-568196ec2290",
+    "versionCreatedAt": "2026-12-01T10:15:40.899094Z",
+    "deployment": "1388827a-846c-405c-adbb-89bf46611ccd",
+    "deploymentCreatedAt": "2026-12-01T10:15:51.566501Z",
+    "trafficPercent": 100,
+    "readbackConfirmed": true,
+    "sourceAnnotation": "294e27b4a76285245831c358bfd221902b638d3b",
+    "pullRequestAnnotation": 1,
+    "expectedPreviousDeployment": "2bbde50f-a898-4c92-871b-541a58657e06",
+    "conditionalActivationPassed": true,
+    "staticFiles": 213,
+    "staticBytes": 22981385,
+    "shortLivedCredentialFilesRemoved": true,
+    "githubActionsDeploymentUsed": false
+  },
+  "verification": {
+    "sourceChecks": [
+      {
+        "command": "npm run lint",
+        "result": "passed",
+        "scope": "Final application, before the last prose-only evidence correction"
+      },
+      {
+        "command": "npm run test:hero",
+        "result": "passed",
+        "tests": 12,
+        "scope": "Final application"
+      },
+      {
+        "command": "npm run test:portfolio",
+        "result": "passed",
+        "tests": 4,
+        "scope": "Final application"
+      },
+      {
+        "command": "npm run test:presentation",
+        "result": "passed",
+        "tests": 6,
+        "scope": "Final application"
+      },
+      {
+        "command": "npm run test:journal",
+        "result": "passed",
+        "tests": 5,
+        "scope": "Repeated after the final evidence-text correction"
+      },
+      {
+        "command": "npm run build",
+        "result": "passed",
+        "staticRoutes": 15,
+        "includesTypeScript": true,
+        "scope": "Frozen final source, after the evidence-text correction"
+      }
+    ],
+    "uniqueTestCasesPassed": 27,
+    "localExport": {
+      "checkedAt": "2026-12-01T10:15:24.386Z",
+      "source": "294e27b4a76285245831c358bfd221902b638d3b",
+      "sourceBytes": 413565,
+      "renderedCharacters": 450978,
+      "headings": 184,
+      "images": 47,
+      "completeCanonicalExport": true,
+      "localFragmentLinks": 13,
+      "localizedLandmarkPages": 6,
+      "canonicalPath": "docs/portfolio-development-log.md",
+      "canonicalSha256": "1572c948a359342e3e739d940f4e098d88c31de3ae50f279a7519927dd78e360",
+      "renderedCharactersMetric": "length of complete rendered HTML string, not normalized browser text",
+      "indexedTasks": 170,
+      "taskGroups": [
+        {
+          "date": "29 November 2026",
+          "tasks": 6
+        },
+        {
+          "date": "30 November 2026",
+          "tasks": 33
+        },
+        {
+          "date": "1 December 2026",
+          "tasks": 131
+        }
+      ],
+      "imageCountMetric": "image elements, including repeated files",
+      "freshHydratedReaderNavigationClaimed": false
+    },
+    "finalPublicHttp": {
+      "status": "passed",
+      "checkedAt": "2026-12-01T10:16:49.014Z",
+      "source": "294e27b4a76285245831c358bfd221902b638d3b",
+      "responses": [
+        {
+          "path": "/",
+          "status": 200,
+          "bytes": 37881,
+          "sha256": "dd000cf8d440466d8f9911308eadbe75d172f687fe4034717ef77a79162f29b0",
+          "exactExportMatch": true
+        },
+        {
+          "path": "/third-portfolio/",
+          "status": 200,
+          "bytes": 63242,
+          "sha256": "0b1ab1b04e6f554ad1d900ac59fcdbbfae4e63a1cf4d4e548b6fe3d58a8dda6d",
+          "exactExportMatch": true
+        },
+        {
+          "path": "/third-portfolio/en/",
+          "status": 200,
+          "bytes": 63169,
+          "sha256": "145be216f56db1d010fc69b6b7b73ce45173c3e965291199ec1df293090606a6",
+          "exactExportMatch": true
+        },
+        {
+          "path": "/third-portfolio/ko/",
+          "status": 200,
+          "bytes": 65222,
+          "sha256": "9e5ad784254ebcaa6aff308ccc9648a6c53dba1bdbb5302ca67e2f043e5c4481",
+          "exactExportMatch": true
+        },
+        {
+          "path": "/third-portfolio/en/work/sejong/",
+          "status": 200,
+          "bytes": 36153,
+          "sha256": "57a8b7b68313371ea1cb852dfb9b668dcea9cbcc03e67a0b1ab384b43d1044b6",
+          "exactExportMatch": true
+        },
+        {
+          "path": "/third-portfolio/en/work/hetras/",
+          "status": 200,
+          "bytes": 34389,
+          "sha256": "f31d4d04ed67ea1f6c4cd1d18b417f7f64c72d8471c3409ca526bc5d5169e9e6",
+          "exactExportMatch": true
+        },
+        {
+          "path": "/third-portfolio/ko/work/sejong/",
+          "status": 200,
+          "bytes": 37552,
+          "sha256": "3238a3912dd66bfcc6159d7a0e3e0a713d0929f02303599ec9d3f8aa942638a4",
+          "exactExportMatch": true
+        },
+        {
+          "path": "/third-portfolio/ko/work/hetras/",
+          "status": 200,
+          "bytes": 35980,
+          "sha256": "cabfa2ad84b21b2e0786f8cbe7f2d0960edb5ea3a582a44cf0eeb0f4d76aa37a",
+          "exactExportMatch": true
+        },
+        {
+          "path": "/development/",
+          "status": 200,
+          "bytes": 1047298,
+          "sha256": "2d1bdf8428e3e1fbf7f718c2382bd5bcf630adb1a16ee8eadda59cbd2fcd9ffc",
+          "exactExportMatch": true
+        },
+        {
+          "path": "/images/development/third-portfolio-restored-hero-en-2026-12-01.jpg",
+          "status": 200,
+          "bytes": 255283,
+          "sha256": "1545a4afe4c9a5613e6de7b260f5a3dee2403fd7133c4fc8bb730453c6d83916",
+          "exactExportMatch": true
+        },
+        {
+          "path": "/images/development/third-portfolio-restored-hero-ko-2026-12-01.jpg",
+          "status": 200,
+          "bytes": 264812,
+          "sha256": "dbab071d92bf31934fdb0d4f57fe6e40fe90154c0235e3f21095388a07c9315a",
+          "exactExportMatch": true
+        },
+        {
+          "path": "/images/development/third-portfolio-restored-work-2026-12-01.jpg",
+          "status": 200,
+          "bytes": 92214,
+          "sha256": "dbe7e29edae0d50bd10d846dc1943bedf8d245e6db13930f191a2c534da1caf0",
+          "exactExportMatch": true
+        }
+      ],
+      "responseCount": 12,
+      "htmlCount": 9,
+      "imageCount": 3,
+      "completeCanonicalArticlePresentVerbatim": true,
+      "renderedArticleCharacters": 450978,
+      "initialActivationObservation": {
+        "firstRootResponseMatchedFrozenExport": false,
+        "deploymentReadbackUnchanged": true,
+        "subsequentRootEnglishJournalSampleMatched": true,
+        "laterFullSamplePassed": true,
+        "causeProven": false
+      },
+      "imageSampleScope": "The three restored-source journal JPEGs included in the frozen 294e27b4 export, not the later final-native receipt captures.",
+      "allExportedAssetsRefetched": false
+    },
+    "finalNativeBrowser": {
+      "status": "passed_with_recorded_scope",
+      "source": "294e27b4a76285245831c358bfd221902b638d3b",
+      "version": "ea6f5f7a-855f-450d-9dde-568196ec2290",
+      "deployment": "1388827a-846c-405c-adbb-89bf46611ccd",
+      "environment": "cloud Chrome",
+      "innerViewport": [
+        1363,
+        936
+      ],
+      "documentWidth": 1359,
+      "savedSurface": [
+        1359,
+        933
+      ],
+      "headerComputedTransform": "none",
+      "publicDiagnosticDomHelperUsed": false,
+      "editions": [
+        {
+          "language": "en",
+          "route": "/third-portfolio/en/",
+          "nativeSkip": true,
+          "nativeFieldClicks": [
+            [
+              286,
+              218
+            ],
+            [
+              702,
+              341
+            ],
+            [
+              1111,
+              423
+            ],
+            [
+              1136,
+              678
+            ]
+          ],
+          "laterSeparateCapture": true,
+          "identityLinesRetained": true,
+          "fullRoleObserved": "A-HumanResource",
+          "captureId": "en"
+        },
+        {
+          "language": "ko",
+          "route": "/third-portfolio/ko/",
+          "nativeSkip": true,
+          "nativeFieldClicks": [
+            [
+              286,
+              218
+            ],
+            [
+              702,
+              341
+            ],
+            [
+              1111,
+              423
+            ],
+            [
+              1136,
+              678
+            ]
+          ],
+          "laterSeparateCapture": true,
+          "identityLinesRetained": true,
+          "roleObserved": "Publisher (Korean edition)",
+          "captureId": "ko"
+        }
+      ],
+      "localeNavigation": {
+        "englishToKoreanPreservedHash": "#work",
+        "koreanToEnglishPreservedHash": "#work"
+      },
+      "workCapture": {
+        "language": "en",
+        "scrollY": 816,
+        "captureId": "work"
+      },
+      "finalTextRegionComparisons": 12,
+      "allFinalTextRegionsMatchCompleteReferences": true,
+      "decorativeArrowAbsentByDesign": true,
+      "freshNarrowViewportTest": false,
+      "siteConsoleAuditClaimedForFinalPass": false,
+      "figures": [
+        {
+          "id": "en",
+          "path": "docs/evidence/third-portfolio-release-2026-12-01/third-portfolio-release-en-294e27b.jpg",
+          "format": "JPEG",
+          "width": 1359,
+          "height": 933,
+          "bytes": 268465,
+          "sha256": "b4969c15a161fa6be9357fa5815f845653dad73ad9c60a145789f6ad1f7b8ac0",
+          "applicationSource": "294e27b4a76285245831c358bfd221902b638d3b",
+          "capturedAfterApplicationFreeze": true,
+          "includedInFrozenWebsiteExport": false,
+          "publishedWithReceipts": true,
+          "headerPixelVerification": {
+            "referenceSource": "72b6d0c08de0c1ea0787f55539561cdeca2392aa",
+            "referenceImage": "docs/images/development/third-portfolio-restored-hero-en-2026-12-01.jpg",
+            "regions": [
+              {
+                "name": "wordmark",
+                "box": [
+                  45,
+                  20,
+                  95,
+                  56
+                ],
+                "decodedRgbSha256": "7bbffda1ea73834fabbec9e402fb4760c66cd4e676dff3493a845849c8767b70",
+                "matchesReferenceExactly": true
+              },
+              {
+                "name": "nav_left",
+                "box": [
+                  580,
+                  25,
+                  650,
+                  50
+                ],
+                "decodedRgbSha256": "dc765e58d4dc646a75be711b3f3cbb3b9de07a943de83decbc45caaa65bfe92b",
+                "matchesReferenceExactly": true
+              },
+              {
+                "name": "nav_mid",
+                "box": [
+                  651,
+                  25,
+                  707,
+                  50
+                ],
+                "decodedRgbSha256": "5f6270260795134d98f0bc2fef37260a51da24abb336c5e209cfa3e60d37b854",
+                "matchesReferenceExactly": true
+              },
+              {
+                "name": "nav_right",
+                "box": [
+                  710,
+                  25,
+                  775,
+                  50
+                ],
+                "decodedRgbSha256": "24f2e5fdfd983b18d1b3e34c6018e73eaca5787b8c27827f0613ec367bcef180",
+                "matchesReferenceExactly": true
+              },
+              {
+                "name": "EN",
+                "box": [
+                  1208,
+                  25,
+                  1240,
+                  50
+                ],
+                "decodedRgbSha256": "ae3f37ab1affe0e52e9a7f6c2817945bce2d01bd1d6f2a48e9c4d246a42028d3",
+                "matchesReferenceExactly": true
+              },
+              {
+                "name": "KO",
+                "box": [
+                  1252,
+                  25,
+                  1304,
+                  50
+                ],
+                "decodedRgbSha256": "2372f213b29a20ed74460f8c53fa8356d7c413eed209e6765d10361ec5230fe2",
+                "matchesReferenceExactly": true
+              }
+            ],
+            "decorationRegion": {
+              "box": [
+                97,
+                26,
+                120,
+                50
+              ],
+              "pixelsWithAnyChannelOver80": 0,
+              "removedByDesign": true
+            }
+          }
+        },
+        {
+          "id": "ko",
+          "path": "docs/evidence/third-portfolio-release-2026-12-01/third-portfolio-release-ko-294e27b.jpg",
+          "format": "JPEG",
+          "width": 1359,
+          "height": 933,
+          "bytes": 251511,
+          "sha256": "c3dce0e4676e2298026670f157353ad8efea0e1981c0a368c7cda64b1e6f3acb",
+          "applicationSource": "294e27b4a76285245831c358bfd221902b638d3b",
+          "capturedAfterApplicationFreeze": true,
+          "includedInFrozenWebsiteExport": false,
+          "publishedWithReceipts": true,
+          "headerPixelVerification": {
+            "referenceSource": "72b6d0c08de0c1ea0787f55539561cdeca2392aa",
+            "referenceImage": "docs/images/development/third-portfolio-restored-hero-ko-2026-12-01.jpg",
+            "regions": [
+              {
+                "name": "wordmark",
+                "box": [
+                  45,
+                  20,
+                  95,
+                  56
+                ],
+                "decodedRgbSha256": "7bbffda1ea73834fabbec9e402fb4760c66cd4e676dff3493a845849c8767b70",
+                "matchesReferenceExactly": true
+              },
+              {
+                "name": "nav_left",
+                "box": [
+                  580,
+                  25,
+                  650,
+                  50
+                ],
+                "decodedRgbSha256": "2446863ee97037078c4fa720793d4ef191a44921cec28303cb4714b19cc9ce9e",
+                "matchesReferenceExactly": true
+              },
+              {
+                "name": "nav_mid",
+                "box": [
+                  651,
+                  25,
+                  707,
+                  50
+                ],
+                "decodedRgbSha256": "59cc814f6d24ddc0415c3577451cd933857798adac1ef7d7291c0120797fe82d",
+                "matchesReferenceExactly": true
+              },
+              {
+                "name": "nav_right",
+                "box": [
+                  710,
+                  25,
+                  775,
+                  50
+                ],
+                "decodedRgbSha256": "ccf93b059c2fced7b5b9740adbf9a1b3b9785812960770d0bcc3400e0cf47a2c",
+                "matchesReferenceExactly": true
+              },
+              {
+                "name": "EN",
+                "box": [
+                  1208,
+                  25,
+                  1240,
+                  50
+                ],
+                "decodedRgbSha256": "b1527bc61c05962c28ef7bcdc68509c9abb38bef56d84d8dbb82f1cec5398c40",
+                "matchesReferenceExactly": true
+              },
+              {
+                "name": "KO",
+                "box": [
+                  1252,
+                  25,
+                  1304,
+                  50
+                ],
+                "decodedRgbSha256": "54894fe8bedd2499b6a63510b6fa270c9752d2ace956ad84d4bc3fa221c14570",
+                "matchesReferenceExactly": true
+              }
+            ],
+            "decorationRegion": {
+              "box": [
+                97,
+                26,
+                120,
+                50
+              ],
+              "pixelsWithAnyChannelOver80": 0,
+              "removedByDesign": true
+            }
+          }
+        },
+        {
+          "id": "work",
+          "path": "docs/evidence/third-portfolio-release-2026-12-01/third-portfolio-release-work-294e27b.jpg",
+          "format": "JPEG",
+          "width": 1359,
+          "height": 933,
+          "bytes": 102858,
+          "sha256": "1e8159838a7bfa503213abbffbd838e2089a3d72b9cc2728e2bfe9a0a9cd5fae",
+          "applicationSource": "294e27b4a76285245831c358bfd221902b638d3b",
+          "capturedAfterApplicationFreeze": true,
+          "includedInFrozenWebsiteExport": false,
+          "publishedWithReceipts": true
+        }
+      ]
+    }
+  },
+  "versionBoundBrowserEvidence": [
+    {
+      "source": "6b3e30927be807324cadcd4c45e0aad86d2389ac",
+      "version": "74ccf6e5-3079-4999-bd60-84a9dbdc1177",
+      "environment": "cloud Chrome",
+      "innerViewport": [
+        1363,
+        936
+      ],
+      "documentWidth": 1359,
+      "savedSurface": [
+        1359,
+        933
+      ],
+      "nativeActions": [
+        "Reload the actual integrated route and Skip the intro",
+        "Four-click field sequence, separate two-click continuation and later captures with persistent identity and Partner / A-HumanResource",
+        "Pause, further field input and Resume",
+        "Next projects",
+        "Open actual Sejong preview, activate Programs inside the remote site and explicitly Close",
+        "Switch English to Korean from #work; return to hero and use native input"
+      ],
+      "results": {
+        "identityRetainedInReviewedFrames": true,
+        "pauseTransform": "matrix(1, 0, 0, 1, 0, 1.43858)",
+        "pauseTransformUnchangedAfterInput": true,
+        "resumeChangedTransform": true,
+        "railScrollBefore": 56,
+        "railScrollAfter": 431,
+        "railAutoplayPausedAfterNext": true,
+        "embeddedProgramsNavigationWorked": true,
+        "dialogsAfterExplicitClose": 0,
+        "iframesAfterExplicitClose": 0,
+        "focusReturnedToTrigger": true,
+        "localePreservedHash": "#work",
+        "documentLanguageAfterSwitch": "ko"
+      },
+      "freshNarrowViewportTest": false
+    },
+    {
+      "source": "72b6d0c08de0c1ea0787f55539561cdeca2392aa",
+      "version": "79777288-98bd-46b9-99b9-dc4b50168926",
+      "environment": "cloud Chrome",
+      "innerViewport": [
+        1363,
+        936
+      ],
+      "savedSurface": [
+        1359,
+        933
+      ],
+      "observations": [
+        "Native rail Pause changed to Play",
+        "English identity and Publisher after four native field inputs",
+        "English to Korean action retained #work",
+        "Korean identity and Partner after four native field inputs"
+      ],
+      "headerInterpretation": "Complete saved header regions established by exact decoded-pixel comparison; earlier inconsistent visual omission readings retracted",
+      "captures": [
+        "docs/images/development/third-portfolio-restored-work-2026-12-01.jpg",
+        "docs/images/development/third-portfolio-restored-hero-en-2026-12-01.jpg",
+        "docs/images/development/third-portfolio-restored-hero-ko-2026-12-01.jpg"
+      ]
+    },
+    {
+      "source": "8bcc6a228830c13e4aa219f59fe15991fb2465be",
+      "version": "f3cba4e1-53ba-415b-bf60-409e9781dfb0",
+      "scope": "Historical Part X HTML identity review, before main integration",
+      "innerViewports": [
+        [
+          1920,
+          863
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "compactDocumentWidth": 386,
+      "savedSurfaces": [
+        [
+          1916,
+          861
+        ],
+        [
+          386,
+          835
+        ]
+      ],
+      "pauseTransform": "matrix(1, 0, 0, 1, 0, 0.889083)",
+      "pauseTransformUnchangedAfterInput": true,
+      "resumeChangedTransform": true,
+      "freshIntegratedWholePageMobileClaim": false,
+      "captures": [
+        "docs/images/development/third-portfolio-headline-desktop-2026-12-01.jpg",
+        "docs/images/development/third-portfolio-headline-mobile-2026-12-01.jpg"
+      ]
+    },
+    {
+      "source": "dceddec5f06b5638d39db8d016fc1bad378d1b09",
+      "localEquivalentSource": "5cd0dee4e7bee424fb28041bfa6cac7a2e58a018",
+      "tree": "fc1f5017031333aae4fb1ff4495905a43bce41cd",
+      "version": "941ec406-8d64-4d7f-b524-5b6758247b64",
+      "scope": "Historical fixed-candidate Part XI main-body and preview review",
+      "viewports": [
+        [
+          360,
+          640
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          1024,
+          768
+        ]
+      ],
+      "observations": [
+        "360-pixel preview with on-screen explicit Close",
+        "390-pixel English/Korean route and work-fragment preservation",
+        "1024-pixel Hetras comparison inspection"
+      ],
+      "freshFinalMobileClaim": false,
+      "crossOriginEscapeLimitation": "Escape from inside the remote iframe did not reliably reach the parent; explicit parent Close worked and restored focus."
+    }
+  ],
+  "headerEvidenceCorrection": {
+    "artifact": "docs/evidence/third-portfolio-header-capture-audit-2026-12-01.json",
+    "artifactSha256": "eec7ad1dcb3b589e570be3c28ebf279c1f33fd20c792b691eb599bf46025780b",
+    "originalImageFiles": 9,
+    "fixedRgbRegions": 63,
+    "exactComparisons": 10,
+    "independentRecomputationPassed": true,
+    "method": "Original JPEG files decoded to RGB; exact crop.tobytes SHA-256 and bright-pixel counts recomputed; no output images created or edited.",
+    "conclusion": "The inspected post-SVG saved frames do not support the previously alleged navigation or arrow omissions. Their wordmark, arrow and locale-specific navigation regions match complete reference frames exactly. Earlier inline and direct visual interpretations are retracted where contradicted by these bytes.",
+    "retractedClaims": [
+      "Post-SVG navigation omission in the saved 6cd0158 frame",
+      "Wordmark/arrow/navigation omission in the saved 732f732 frame",
+      "Text or arrow-only omission in the saved d06fc51 frame",
+      "Arrow omission in either restored 72b6 English or Korean frame"
+    ],
+    "arrowEqualityBox": [
+      97,
+      26,
+      120,
+      50
+    ],
+    "arrowEqualitySha256": "07f3f329032329e145da0d2bb6202b2feafb653fc758d67729f2bb9328690df0",
+    "pixelsWithAnyChannelOver80": 66,
+    "browserOrCaptureSystemCauseProven": false,
+    "misleadingHistoricalFilenamesRenamed": false,
+    "currentOpenHeaderOmissionFinding": false
+  },
+  "historicalPublications": [
+    {
+      "scope": "Part X separate source, before discovering newer main",
+      "source": "3e2354dda830b1a73e7845132286664428583e64",
+      "tree": "b03b041ddc9ec8a589ee4f3e838c9e02d8428c2e",
+      "version": "810428a1-f544-4d07-b983-608cbd932a34",
+      "versionCreatedAt": "2026-12-01T08:54:55.231702Z",
+      "deployment": "4cfa011b-a867-4e39-b475-05a79aa58700",
+      "staticFiles": 182,
+      "staticBytes": 18822425,
+      "httpCheckedAt": "2026-12-01T08:55:55.972Z",
+      "exactResponses": 11,
+      "containsNewerMain": false
+    },
+    {
+      "scope": "Restored main while integration was prepared",
+      "version": "510a6ff9-8273-411e-81c5-7760b5682ad0",
+      "deployment": "cf40dc17-eeac-4951-8355-370b147a18ef",
+      "trafficPercent": 100,
+      "conditionalOnPreviousSessionDeployment": true
+    },
+    {
+      "scope": "First real integrated source",
+      "source": "6b3e30927be807324cadcd4c45e0aad86d2389ac",
+      "tree": "75728a566d7bbc79cc665882127579d67e93a5be",
+      "version": "74ccf6e5-3079-4999-bd60-84a9dbdc1177",
+      "versionCreatedAt": "2026-12-01T09:11:06.232028Z",
+      "deployment": "08a70fb5-259f-42a1-930e-b11b2a69706c",
+      "staticFiles": 204,
+      "staticBytes": 20680153
+    },
+    {
+      "scope": "Restored opaque header before evidence correction and wordmark simplification",
+      "source": "72b6d0c08de0c1ea0787f55539561cdeca2392aa",
+      "tree": "f8cd181bdb2060c8448780142b17b03ff28c6dd5",
+      "version": "79777288-98bd-46b9-99b9-dc4b50168926",
+      "versionCreatedAt": "2026-12-01T09:59:54.873971Z",
+      "deployment": "2bbde50f-a898-4c92-871b-541a58657e06",
+      "deploymentCreatedAt": "2026-12-01T10:00:05.105607Z",
+      "staticFiles": 210,
+      "staticBytes": 22319783,
+      "httpCheckedAt": "2026-12-01T10:00:06.088Z",
+      "exactResponses": 11,
+      "recordedOpenHeaderInterpretationLaterRetracted": true
+    }
+  ],
+  "historicalHeaderTrials": [
+    {
+      "source": "6cd01586729cc9b08d2ededb3fd190373859ad55",
+      "version": "da5d07f5-9d94-4d0d-b8c9-6318cd6ccb96",
+      "deployment": "a10a3df7-b424-4ba3-a072-99ac817ab2f7",
+      "change": "Opaque static header and SVG wordmark arrow",
+      "savedOmissionClaimSupported": false
+    },
+    {
+      "source": "732f732f237d209a2b9ee9dc4afbca3c0b784f25",
+      "version": "ae055e4f-5eec-470f-a1b4-73181653b6f3",
+      "deployment": "34476d82-67ff-45ac-8a23-2f0fc7b01f9b",
+      "change": "translateZ(0) and will-change header trial; removed",
+      "savedOmissionClaimSupported": false
+    },
+    {
+      "source": "d06fc51204acee3cbb852b655d037eefca5cfdf2",
+      "version": "8f6e0759-0875-408d-8f4b-a64d11089a18",
+      "deployment": "61366dde-863d-4d7f-8fa5-a6a4ee34bcae",
+      "change": "Opaque link-background trial; removed",
+      "savedOmissionClaimSupported": false
+    },
+    {
+      "source": "7285beb2fed64a138b0582d76621861e2aaf90f9",
+      "version": "e01ca0bd-f287-49a2-be43-fc9dbe77975f",
+      "deployment": "0f361bac-fe17-45a9-906a-43cc5f31cf27",
+      "change": "Half-pixel shared-clock header motion trial; removed",
+      "savedFrame": "complete; cannot establish the content of an unsaved earlier frame"
+    }
+  ],
+  "limits": [
+    "A selected-response HTTP sample is not a refetch of every exported asset.",
+    "Fresh final hydrated journal date/task navigation and decoding of every image are not claimed.",
+    "Historical narrow-width evidence remains bound to its source; no fresh final whole-page mobile pass is inferred.",
+    "No physical mobile/touch, Safari, OS-level reduced-motion toggle, JavaScript-disabled session, assistive-technology session or text-zoom certification.",
+    "Software canvas timings and unreliable paused browser RAF baselines do not establish device FPS, energy use or hardware-memory results.",
+    "Cross-origin iframe Escape propagation is limited; the recorded reliable close path is the explicit parent control.",
+    "The underlying earlier headline disappearance cause and the inconsistent header-image interpretations are not assigned a proven browser-engine cause.",
+    "Earlier published .png names can contain JPEG bytes; names and bytes remain stable, while new captures use .jpg."
+  ],
+  "historicalRecordPreservation": {
+    "suwonRecord": "docs/evidence/suwon-narrative-hero-2026-12-01.json",
+    "suwonRecordModified": false,
+    "canonicalJournal": "docs/portfolio-development-log.md",
+    "partsXAndXIRetainedInFull": true,
+    "receiptOnlyChangesRequireSiteRebuild": false,
+    "postFreezeCaptureReceiptOnlyPublication": true
+  },
+  "acceptanceScope": "Final-source bilingual desktop native input, original-file header pixel comparisons, existing version-bound integrated functionality, complete canonical export and twelve matching public responses. No blanket mobile, cross-browser or performance certification."
+}
