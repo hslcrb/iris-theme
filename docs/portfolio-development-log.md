@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 1fb18067ad7dff66c48dd981db499309df026de0 -->
+<!-- announcement:revision 4e7cf10954e6e7a460179286486fc27f48671c06 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6456,6 +6456,31 @@ The integration pass also reread the earlier closed-PR evidence rather than assu
 실제 가드, 측정식과 스크롤 리스너 콜백을 유지한 축소 재현을 로컬의 TypeScript 5.8.3에서 tsc --noEmit --strict --lib es2022,dom으로 검사했다. 가드 뒤 화살표 함수 형태는 정상 종료했다. 이 독립 타입 검사는 저장소 잠금 TypeScript 6의 전체 컴파일이 아니다. main 9eb5214에서 전용 교정 브랜치를 만들고 [a397840](https://github.com/hslcrb/iris-theme/commit/a397840214bae56a2b4b9837956062f8eea67815)에서 function measure()를 const measure = () =>로 바꾸고 선언을 종결했다. 전체 본문, 네이티브 스크롤 매핑, 리스너 식별자와 정리는 그대로 유지한다. 선언은 옵저버·리스너 등록 및 첫 명시적 측정보다 앞서므로 현재 원천에서 새로운 초기화 순서 의존성은 생기지 않는다. 전체 TypeScript 결과와 정적 내보내기는 신규 네이티브 빌드로 확인해야 한다.
 
 통합 과정에서는 이전에 종료된 PR을 무관하다고 가정하지 않고 증빙을 다시 읽었다. #1의 보존 Git 블롭 일곱 개는 현재 main의 매니페스트와 정확히 일치했고 #22의 변경 경로 열 개는 병합된 후속 #23에 모두 포함된다. 외부 시각 관찰 한계를 명시해 종료한 #28을 포함하여 일반 이슈 여덟 개가 모두 종료 상태를 유지했다. 이번 교정은 과거 증거를 대체하지 않는다. 실제 브라우저와 GPU, 원격 자산 검증은 네이티브 빌드와 별개이며 새로운 결과를 주장하지 않는다.
+
+<!-- journal:end -->
+
+<a id="superseded-journal-ancestry-20261205"></a>
+
+<!-- announcement:entry {"anchor":"superseded-journal-ancestry-20261205","en":"Preserved the superseded journal repair ancestry without restoring old files.","ko":"대체된 개발기 복구의 원본 커밋 이력을 보존하고 기존 파일을 유지했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Preserved superseded journal repair ancestry and verified the integrated release.","ko":"대체된 개발기 복구 이력을 보존하고 통합 배포를 검증했습니다."} -->
+### 5 December 2026: Superseded journal ancestry and the integrated release
+
+The third native build of the parallel integration finally passed at 17:47:58.153 KST. The exact source was [2feae950](https://github.com/hslcrb/iris-theme/commit/2feae9509afa37c451d7540f2f0b9bd4cb4cdfa6), after the two narrow corrections in PRs [69](https://github.com/hslcrb/iris-theme/pull/69) and [70](https://github.com/hslcrb/iris-theme/pull/70). Build 4fce1df9-cbe2-4156-a08d-2ebae910cb26 reported 128 passing Node tests, zero lint errors with two existing warnings, a completed TypeScript phase, 42 of 42 generated static pages, and successful verification of all three complete journal exports, 499 record notices per reader and a single global notice across 41 Next pages. The full Git checkout generated 569 document revisions for 98 paths and 71 distinct text assets. The deployed version 1dcbb5c8-74f7-44b6-9a68-8980a92583a1 was independently read back at 100 percent of traffic under deployment bdf12b74-3416-4a55-9955-bdf2d6f725ec. The existing production domain remained attached. These are observations of that release, not a claim that this subsequent journal change is already deployed.
+
+The final ancestry audit enumerated all four pages of the main commit history, collecting 342 unique reachable commits, and compared the exact head SHA of every one of the 62 PRs. Sixty had merged, and 61 heads were reachable, including the recovered historical PR 1. The only missing original head was [PR 22](https://github.com/hslcrb/iris-theme/pull/22), which was closed without a merge and superseded by [PR 23](https://github.com/hslcrb/iris-theme/pull/23). Its original head 4b5c5ab106ca249f587653eb00a01bb005d7a044 is two commits beyond the shared ancestor and 201 commits behind the inspected main. Its ten changed paths are covered by the successor PR; the original PR describes its old implementation and screenshots as retained by that successor, and its review recorded no blocking findings. Earlier integration already recovered the seven historical evidence blobs from PR 1, whose exact current Git object IDs were rechecked. All eight ordinary issues were closed, with the bounded external reference findings in issue 28 still subject to their documented observation limits.
+
+Rather than applying an obsolete patch over the current journal, this integration adds the original PR 22 head as a second Git parent of a new isolated history-preservation commit. The first parent is the inspected, successfully deployed main; its tree is retained byte-for-byte outside this appended bilingual journal entry. This explicitly preserves the two original commits without rolling back the successor code or changing any application file, evidence asset, existing narrative, or ledger entry. GitHub may recognize the historical PR as merged by ancestry; that status would denote preservation of its commits, not a fresh application of its superseded implementation. The original review and closure chronology remain historical evidence. The unique entry and record notices are sealed using the same normalized Git blob rule, with native registration and the full build still required for the new main. The deployment and verification receipts will separately record the final observed release. No fresh browser, GPU, device, or independent reviewer acceptance is asserted.
+
+<!-- journal:ko -->
+### 2026년 12월 5일: 대체된 개발기 이력 및 통합 배포
+
+병렬 통합의 세 번째 네이티브 빌드가 한국 시각 17:47:58.153에 최종 성공했다. PR [69](https://github.com/hslcrb/iris-theme/pull/69)와 [70](https://github.com/hslcrb/iris-theme/pull/70)의 두 가지 최소 교정을 거친 정확한 소스는 [2feae950](https://github.com/hslcrb/iris-theme/commit/2feae9509afa37c451d7540f2f0b9bd4cb4cdfa6)이다. 빌드 4fce1df9-cbe2-4156-a08d-2ebae910cb26에서 Node 시험 128개 통과, 기존 경고 두 개 외 린트 오류 없음, TypeScript 완료, 정적 페이지 42개 중 42개 생성, 개발기 세 가지 전체 내보내기 검증, 각 열람기별 기록 공지 499개 및 Next 페이지 41개의 단일 전역 공지 검증이 확인됐다. 전체 Git 체크아웃에서는 문서 경로 98개와 고유 텍스트 자산 71개의 리비전 569개를 생성했다. 배포 bdf12b74-3416-4a55-9955-bdf2d6f725ec의 버전 1dcbb5c8-74f7-44b6-9a68-8980a92583a1이 트래픽 100%를 담당한다는 점을 별도 조회로 확인했다. 기존 운영 도메인도 유지됐다. 이는 해당 배포의 관측 결과이며 이후 개발기 변경이 이미 배포됐다는 의미는 아니다.
+
+최종 조상 이력 검사에서는 main 커밋 목록 네 페이지를 전부 열거해 도달 가능한 고유 커밋 342개를 수집하고 PR 62건의 정확한 헤드 SHA를 대조했다. 병합된 PR은 60건이며 과거 복구된 PR 1을 포함해 헤드 61개가 도달 가능했다. 유일한 누락 헤드는 병합 없이 종료되어 [PR 23](https://github.com/hslcrb/iris-theme/pull/23)으로 대체된 [PR 22](https://github.com/hslcrb/iris-theme/pull/22)였다. 원본 헤드 4b5c5ab106ca249f587653eb00a01bb005d7a044는 공통 조상보다 두 커밋 앞서며 조사한 main보다 201커밋 뒤처져 있다. 변경 경로 열 개는 후속 PR에 포함됐고, 원본 PR은 기존 구현과 스크린샷을 후속 PR에서 보존했다고 명시했으며 리뷰에도 차단 문제가 없다고 기록됐다. 이전 통합에서 PR 1의 역사적 증빙 블롭 일곱 개를 이미 복원했으며 현재 Git 객체 ID가 정확히 일치함을 재확인했다. 일반 이슈 여덟 건은 모두 종료 상태이며 이슈 28의 외부 레퍼런스 조사 결과에는 기존에 기록한 관측 한계가 여전히 적용된다.
+
+낡은 패치를 현 개발기에 덮어쓰는 대신 원본 PR 22 헤드를 신규 격리 이력 보존 커밋의 두 번째 Git 부모로 추가한다. 첫 부모는 조사와 배포 검증을 마친 main이며 이 한·영 개발기 추가 항목 외에는 트리를 바이트 단위로 동일하게 유지한다. 이를 통해 후속 구현을 되돌리거나 애플리케이션 파일, 증빙 자산, 기존 서술 및 커밋 원장을 변경하지 않고 원본 두 커밋을 명시적으로 보존한다. GitHub가 조상 이력에 따라 과거 PR을 병합 상태로 인식할 수 있지만 이는 대체된 구현을 새로 적용한 것이 아니라 커밋을 보존한 결과다. 원본 리뷰와 종료 시점은 역사적 증빙으로 남는다. 고유 항목 및 기록 공지는 동일한 정규화 Git 블롭 규칙에 따라 봉인하며 신규 main에 대한 네이티브 등록 및 전체 빌드가 별도로 필요하다. 최종 관측 배포는 배포 및 검증 증빙에 따로 기록한다. 신규 브라우저, GPU, 기기 실측 또는 독립 리뷰어의 승인을 주장하지 않는다.
 
 <!-- journal:end -->
 
