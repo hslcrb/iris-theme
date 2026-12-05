@@ -1,0 +1,78 @@
+# IRIS public route inventory · 전체 페이지 주소
+
+Source snapshot · 원천 기준: [a6f4051e0414de3236240475ee71b7a4ab6b4ca1](https://github.com/hslcrb/iris-theme/commit/a6f4051e0414de3236240475ee71b7a4ab6b4ca1), 2026-12-05 (Asia/Seoul).
+
+Production origin · 운영 도메인: https://iristheme.rhee.life. Next static export uses trailing slashes. This inventory includes every concrete authored page route obtained by expanding the App Router tree and its static parameters: 34 pages and two metadata endpoints. It is a source inventory, not a fresh production HTTP or browser test.
+
+Next 정적 내보내기 설정에 따라 말미 슬래시를 사용한다. App Router 트리와 정적 매개변수를 펼친 실제 페이지 주소 34개와 메타데이터 주소 2개를 기록한다. 운영 HTTP 응답이나 브라우저 동작을 새로 검증한 결과는 아니다.
+
+## Portal and original presentation · 포털 및 기존 발표 (4)
+
+| URL | Purpose · 용도 |
+| --- | --- |
+| [`/`](https://iristheme.rhee.life/) | Main portal · 메인 |
+| [`/portfolio-shows/`](https://iristheme.rhee.life/portfolio-shows/) | Portfolio Shows |
+| [`/portfolio-shows/transcript/`](https://iristheme.rhee.life/portfolio-shows/transcript/) | Transcript · 대본 |
+| [`/pres-2/`](https://iristheme.rhee.life/pres-2/) | Compatibility alias for current presentation 2 · 현행 발표 2 호환 주소 |
+
+## Current Third Portfolio · 현행 제3 포트폴리오 (14)
+
+| URL | Purpose · 용도 |
+| --- | --- |
+| [`/third-portfolio/`](https://iristheme.rhee.life/third-portfolio/) | Neutral entry · 기본 진입 |
+| [`/third-portfolio/ko/`](https://iristheme.rhee.life/third-portfolio/ko/) | Korean edition · 한국어 |
+| [`/third-portfolio/en/`](https://iristheme.rhee.life/third-portfolio/en/) | English edition · 영어 |
+| [`/third-portfolio/pres/`](https://iristheme.rhee.life/third-portfolio/pres/) | Presentation 1 · 발표 1 |
+| [`/third-portfolio/pres-2/`](https://iristheme.rhee.life/third-portfolio/pres-2/) | Presentation 2 · 발표 2 |
+| [`/third-portfolio/coastal-gallery/`](https://iristheme.rhee.life/third-portfolio/coastal-gallery/) | Coastal Gallery |
+| [`/third-portfolio/sonic-studio/`](https://iristheme.rhee.life/third-portfolio/sonic-studio/) | Sonic Studio |
+| [`/third-portfolio/ko/work/sejong/`](https://iristheme.rhee.life/third-portfolio/ko/work/sejong/) | Sejong · 세종문화회관 (ko) |
+| [`/third-portfolio/en/work/sejong/`](https://iristheme.rhee.life/third-portfolio/en/work/sejong/) | Sejong · 세종문화회관 (en) |
+| [`/third-portfolio/ko/work/hetras/`](https://iristheme.rhee.life/third-portfolio/ko/work/hetras/) | Hetras (ko) |
+| [`/third-portfolio/en/work/hetras/`](https://iristheme.rhee.life/third-portfolio/en/work/hetras/) | Hetras (en) |
+| [`/third-portfolio/originals/jatin-yadav05-skills-showcase/`](https://iristheme.rhee.life/third-portfolio/originals/jatin-yadav05-skills-showcase/) | Isolated original preview · 독립 원형 미리보기 (noindex) |
+| [`/third-portfolio/originals/olovajs-orbiting-skills/`](https://iristheme.rhee.life/third-portfolio/originals/olovajs-orbiting-skills/) | Isolated original preview · 독립 원형 미리보기 (noindex) |
+| [`/third-portfolio/originals/jatin-yadav05-project-showcase/`](https://iristheme.rhee.life/third-portfolio/originals/jatin-yadav05-project-showcase/) | Isolated original preview · 독립 원형 미리보기 (noindex) |
+
+## Archived Third Portfolio · 구 제3 포트폴리오 (12)
+
+| URL | Purpose · 용도 |
+| --- | --- |
+| [`/old-third-portfolio/`](https://iristheme.rhee.life/old-third-portfolio/) | Neutral entry · 기본 진입 |
+| [`/old-third-portfolio/ko/`](https://iristheme.rhee.life/old-third-portfolio/ko/) | Korean edition · 한국어 |
+| [`/old-third-portfolio/en/`](https://iristheme.rhee.life/old-third-portfolio/en/) | English edition · 영어 |
+| [`/old-third-portfolio/pres/`](https://iristheme.rhee.life/old-third-portfolio/pres/) | Presentation 1 · 발표 1 |
+| [`/old-third-portfolio/pres-2/`](https://iristheme.rhee.life/old-third-portfolio/pres-2/) | Presentation 2 · 발표 2 |
+| [`/old-third-portfolio/ko/work/sejong/`](https://iristheme.rhee.life/old-third-portfolio/ko/work/sejong/) | Sejong · 세종문화회관 (ko) |
+| [`/old-third-portfolio/en/work/sejong/`](https://iristheme.rhee.life/old-third-portfolio/en/work/sejong/) | Sejong · 세종문화회관 (en) |
+| [`/old-third-portfolio/ko/work/hetras/`](https://iristheme.rhee.life/old-third-portfolio/ko/work/hetras/) | Hetras (ko) |
+| [`/old-third-portfolio/en/work/hetras/`](https://iristheme.rhee.life/old-third-portfolio/en/work/hetras/) | Hetras (en) |
+| [`/old-third-portfolio/originals/jatin-yadav05-skills-showcase/`](https://iristheme.rhee.life/old-third-portfolio/originals/jatin-yadav05-skills-showcase/) | Isolated original preview · 독립 원형 미리보기 (noindex) |
+| [`/old-third-portfolio/originals/olovajs-orbiting-skills/`](https://iristheme.rhee.life/old-third-portfolio/originals/olovajs-orbiting-skills/) | Isolated original preview · 독립 원형 미리보기 (noindex) |
+| [`/old-third-portfolio/originals/jatin-yadav05-project-showcase/`](https://iristheme.rhee.life/old-third-portfolio/originals/jatin-yadav05-project-showcase/) | Isolated original preview · 독립 원형 미리보기 (noindex) |
+
+## Development journal · 개발기 (4)
+
+| URL | Purpose · 용도 |
+| --- | --- |
+| [`/development/`](https://iristheme.rhee.life/development/) | Default reader · 기본 열람 |
+| [`/development/ko/`](https://iristheme.rhee.life/development/ko/) | Korean reader · 한국어 |
+| [`/development/en/`](https://iristheme.rhee.life/development/en/) | English reader · 영어 |
+| [`/development/integrated-history/`](https://iristheme.rhee.life/development/integrated-history/) | Integrated history · 통합 개발 역사 |
+
+## Metadata · 메타데이터 (2)
+
+| URL | Purpose · 용도 |
+| --- | --- |
+| [`/sitemap.xml`](https://iristheme.rhee.life/sitemap.xml) | Search-engine discovery · 검색엔진 사이트맵 |
+| [`/robots.txt`](https://iristheme.rhee.life/robots.txt) | Crawler instructions · 크롤러 안내 |
+
+## Scope, evidence and maintenance · 범위, 근거 및 유지보수
+
+- [App Router tree](../app), [Next configuration](../next.config.ts), [sitemap source](../app/sitemap.ts), [robots source](../app/robots.ts).
+- Locale expansion: [current](../app/third-portfolio/locale.ts), [archive](../app/old-third-portfolio/locale.ts), [journal](../app/development/%5Blocale%5D/page.tsx). Project expansion: [current](../app/third-portfolio/%5Blocale%5D/work/%5Bslug%5D/page.tsx), [archive](../app/old-third-portfolio/%5Blocale%5D/work/%5Bslug%5D/page.tsx); valid project IDs are sejong and hetras. The three isolated IDs come from [isolation.ts](../components/twentyfirst/isolation.ts), shared by both preview routes.
+- The existing sitemap deliberately differs from a complete route directory: the inspected source lists 16 URLs and does not enumerate all 34 pages. Isolated original previews explicitly use noindex/nofollow; do not change indexing policy merely to make the directory complete. The root presentation alias is a re-export, not a separate implementation.
+- Excluded: page fragments, external destinations, images, fonts, audio and other assets under public, generated framework error documents and hashed build resources. These are not independent authored pages. No new route or navigation change is implied by this document.
+- When adding or removing a route or static parameter, update this inventory and check it against the exported paths after `npm run build`. Keep archived and nonindexed pages distinct from public search discovery. Production HTTP and interactive checks require separate release evidence.
+
+사이트맵은 검색엔진용 목록이며 전체 경로 안내와 동일하지 않다. 점검 시 사이트맵 원천에는 16개 주소만 포함됐고 원형 미리보기는 명시적으로 noindex/nofollow이다. 이 문서를 위해 검색 정책이나 기존 경로를 변경하지 않는다. 페이지 내부 앵커, 외부 주소, 이미지·폰트·오디오 등 자산, 프레임워크 오류 문서와 해시 자원은 제외한다. 이후 경로나 정적 매개변수가 변하면 본 목록도 갱신하고 빌드 내보내기 및 운영 응답은 별도로 검증한다.
