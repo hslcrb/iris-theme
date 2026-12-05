@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 573430309b7ddeed4b66c33c773f6b562f61269c -->
+<!-- announcement:revision 9b243c7628573f4f1ae948966b09f9109cba2dad -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6100,6 +6100,35 @@ main을 a6f4051e0414de3236240475ee71b7a4ab6b4ca1로 고정하고 잘리지 않�
 결과인 [전체 공개 경로 목록](public-route-inventory.md)은 포털 및 기존 발표 네 개, 현행 제3 포트폴리오 열네 개, 보관 제3 포트폴리오 열두 개, 개발기 네 개와 메타데이터 주소 두 개를 구분한다. GitHub에 커밋된 문서를 다시 읽어 절대 URL 링크 서른여섯 개를 계수했으며 모든 경로가 서로 달랐다. 루트 pres-2는 독립 발표 구현이 아니라 호환 재내보내기다. 독립 원형 미리보기는 명시적으로 색인 대상에서 제외되므로 이를 문서화하는 것이 검색 사이트맵에 노출하라는 지시는 아니다. 페이지 내부 조각, 외부 목적지, 공개 미디어 및 폰트 파일, 프레임워크 오류 문서, 해시가 포함된 빌드 자원은 자체 작성 페이지 디렉터리에서 제외한다.
 
 경로 목록은 docs/route-inventory-20261205-1453의 900b77f8a0d579938e1d356e4d10c9b49ab017a5로 독립 커밋했다. UI, 경로 구현, 의존성, 사이트맵 정책, 운영 배포 설정은 변경하지 않았다. 앞으로 실제 정적 경로가 추가되거나 제거되면 문서를 함께 유지보수할 수 있다. 공지 등록 스크립트는 전체 Markdown의 리비전 값을 PENDING으로 정규화한 Git 블롭 SHA-1을 사용한다. 로컬 실행 환경에서는 체크아웃을 위한 github.com 이름 확인에 실패했고 승인된 원격 터미널도 온라인 장치가 없다고 응답했으므로 npm 등록 명령, 전체 Next 빌드, 브라우저 시험 및 새로운 운영 HTTP 검증은 실행하지 못했다. 같은 Git 블롭 해시 규칙으로 Git 데이터 API를 통해 리비전을 봉인하되 이는 통합 전 저장소 등록 검증기 및 컴파일러 실행을 대체하지 않는다. 앞서 기록한 빌드 결과는 과거 결과로 남는다. 이번 작업은 격리된 문서 작업이며 병합·배포 허가가 아니다.
+
+<!-- journal:end -->
+
+<a id="public-route-inventory-integration-20261205"></a>
+<!-- announcement:entry {"anchor":"public-route-inventory-integration-20261205","en":"Integrate the complete route directory into main and record the native deployment handoff","ko":"전체 경로 목록을 main에 통합하고 자동 배포 이력을 기록했습니다."} -->
+<!-- journal:en -->
+
+<!-- announcement:record {"en":"Integrate the route directory without losing the earlier journal","ko":"앞선 개발기를 보존하며 전체 경로 목록 통합"} -->
+### 5 December 2026: Integrate the route directory without losing the earlier journal
+
+The owner explicitly requested merging PR 60 and writing the follow-up directly on main. The integration pass reread the route-inventory journal entry and the main branch reference. Before changing the draft status, GitHub reported that PR 60 was the only open pull request, its head was abcf2aebb846e64f26840f533ee8d0f1d95275ee, its base was a6f4051e0414de3236240475ee71b7a4ab6b4ca1, and the comparison was two commits ahead and zero behind. Only docs/public-route-inventory.md and docs/portfolio-development-log.md were changed. The earlier journal had thirty inserted lines and one replaced revision line; the directory had seventy-eight inserted lines.
+
+The draft was marked ready for review. GitHub then accepted an expected-head merge, preserving the two original commits rather than squashing their provenance. The resulting [merge commit](https://github.com/hslcrb/iris-theme/commit/ec0773afadb7bf30784f30ce18d6ecf134bc3396) was independently read back as main. The [pull request](https://github.com/hslcrb/iris-theme/pull/60) contains the scope and verification limits, and the [route directory](public-route-inventory.md) is now part of main. No competing pull request, merge conflict, forced reference update, route implementation change, indexing change, or manual deployment was involved. The follow-up journal entry is written directly to main under the owner's specific authorization, not as a general exception to the isolated-branch policy.
+
+The local checkout attempt returned a DNS resolution error for github.com, so the local npm registration command and full build could not be executed. The previous entry and its registration are retained without rewriting them. The new revision is sealed by applying the same normalized Git blob SHA-1 rule to the full Markdown through GitHub's data API. This preserves the existing narrative and the mandatory bilingual announcement format but is not a substitute for executing the native validator and compiler. Browser interaction and fresh per-route HTTP verification were not performed.
+
+Cloudflare reported that the previous main commit a6f4051e0414de3236240475ee71b7a4ab6b4ca1 had completed native build 9227caac-764b-40df-96ed-511258904d95 successfully at 2026-12-05T05:36:05.920Z. The new merge triggered native build 2a2e23e5-ce71-4af4-86c3-34b3a89e9595, whose trigger metadata named ec0773afadb7bf30784f30ce18d6ecf134bc3396 on main and whose status was running when inspected. The trigger still targets main, includes all paths, runs npm ci followed by npm run build, and deploys the existing static out directory. This demonstrates automatic triggering, not successful completion of the new build or activation of its Worker version. The present journal update itself is another build input. Exact final release status must be read independently from the native build and active deployment APIs; the dedicated deployment and verification documents retain those release receipts. The earlier successful build must not be attributed to this new source.
+
+<!-- journal:ko -->
+
+### 2026년 12월 5일: 앞선 개발기를 보존하며 전체 경로 목록 통합
+
+소유자는 PR 60 병합과 후속 개발기의 main 직접 작성을 명시적으로 요청했다. 통합 작업은 경로 목록 개발기 항목과 main 브랜치 참조를 다시 읽었다. 초안 상태를 변경하기 전 GitHub는 PR 60만 열려 있고 헤드는 abcf2aebb846e64f26840f533ee8d0f1d95275ee, 베이스는 a6f4051e0414de3236240475ee71b7a4ab6b4ca1이며 비교 결과 두 커밋 앞서고 뒤처진 커밋은 없다고 응답했다. 변경은 docs/public-route-inventory.md와 docs/portfolio-development-log.md뿐이다. 앞선 개발기에는 서른 행이 삽입되고 리비전 한 행이 교체됐으며 목록에는 일흔여덟 행이 삽입됐다.
+
+초안을 검토 가능 상태로 전환했다. 이후 GitHub는 예상 헤드를 지정한 병합을 수락했으며 두 원본 커밋의 출처를 보존하기 위해 스쿼시하지 않았다. 결과인 [병합 커밋](https://github.com/hslcrb/iris-theme/commit/ec0773afadb7bf30784f30ce18d6ecf134bc3396)을 main으로 독립 재조회했다. [PR](https://github.com/hslcrb/iris-theme/pull/60)에 범위와 검증 한계가 남아 있으며 [전체 경로 목록](public-route-inventory.md)은 이제 main에 포함된다. 경쟁 PR, 병합 충돌, 강제 참조 갱신, 경로 구현 변경, 색인 변경 또는 수동 배포는 없었다. 후속 개발기는 소유자의 이번 명시적 허가에 따라 main에 직접 작성하며 격리 브랜치 정책의 일반적 예외를 만들지는 않는다.
+
+로컬 체크아웃은 github.com DNS 이름 확인 오류를 반환했으므로 로컬 npm 등록 명령과 전체 빌드를 실행하지 못했다. 앞선 항목과 공지 등록은 재작성하지 않고 보존한다. 새 리비전은 전체 Markdown에 동일한 정규화 Git 블롭 SHA-1 규칙을 적용해 GitHub 데이터 API로 봉인한다. 기존 서사와 의무 한·영 공지 형식은 보존하지만 네이티브 검증기와 컴파일러 실행을 대체하지는 않는다. 브라우저 상호작용과 개별 경로의 새로운 HTTP 검증도 수행하지 않았다.
+
+Cloudflare는 이전 main 커밋 a6f4051e0414de3236240475ee71b7a4ab6b4ca1의 네이티브 빌드 9227caac-764b-40df-96ed-511258904d95가 2026-12-05T05:36:05.920Z에 성공 완료됐다고 응답했다. 새 병합은 네이티브 빌드 2a2e23e5-ce71-4af4-86c3-34b3a89e9595를 유발했고 트리거 메타데이터는 main의 ec0773afadb7bf30784f30ce18d6ecf134bc3396을 지목했으며 점검 시 실행 중이었다. 트리거는 여전히 main과 전체 경로를 대상으로 npm ci와 npm run build를 수행하고 기존 정적 out 디렉터리를 배포한다. 이는 자동 트리거의 증거이지 새 빌드의 성공 완료 또는 Worker 버전 활성화의 증거가 아니다. 현재 개발기 갱신 자체도 새로운 빌드 입력이다. 최종 배포 상태는 네이티브 빌드와 활성 배포 API에서 독립적으로 읽어야 하며 별도 배포 및 검증 문서는 그 영수증을 보존한다. 앞선 성공 빌드를 새 원천의 결과로 귀속하지 않는다.
 
 <!-- journal:end -->
 
