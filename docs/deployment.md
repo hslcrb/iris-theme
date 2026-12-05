@@ -1,5 +1,21 @@
 # Deployment
 
+## Final reference-audit and evidence-recovery production checkpoints - 5 December 2026
+
+These are observed historical releases, not a forecast of the next validation-gate build. PR 57 recovered the original historical evidence and preserved its commit ancestry. PR 58 added the reference audit and its explicit access limits; issue 28 was then closed as a bounded research audit, not as universal visual acceptance.
+
+| Release field | PR 57 recovery | PR 58 reference audit |
+| --- | --- | --- |
+| Published source | `27196016e483269f2f0edaf4d9f93106222a723a` | `920652e03694bb66a16c6b6c6b31625ed6677c7e` |
+| Native build | `ca2c94ea-8e3a-42f1-8e4e-4957ac6de4a0` | `3dffeedf-fc8c-458a-8814-6b03e2542763` |
+| Outcome | success | success |
+| Completion (UTC) | 2026-12-05T04:13:00.457Z | 2026-12-05T05:05:49.277Z |
+| Deployment | `f259b80b-124b-4f35-aeec-2bdcf81080a4` | `d94821b3-6444-409a-bcfe-b4852951d220` |
+| Worker version | `b30786bb-bef2-46b1-813a-e4d79645dc17` | `eff162a2-5b91-4625-bfdb-d15e268b273a` |
+| Traffic at corresponding readback | 100% | 100% |
+
+The latest checkpoint was independently reread during final gate preparation. The existing Worker iris-theme and https://iristheme.rhee.life/ domain remain unchanged. [PR 57 receipt](https://github.com/hslcrb/iris-theme/pull/57#issuecomment-7431675059) and [PR 58 receipt](https://github.com/hslcrb/iris-theme/pull/58#issuecomment-7432380034) preserve the exact API observations.
+
 ## Integrated Third Portfolio production release - 5 December 2026
 
 The owner explicitly authorized integration. PRs 51–54 combined the independently authored coastal gallery, Sonic Studio and performance work and the retrospective announcement implementation. PRs 55 and 56 corrected a stale navigation assertion and real lint errors exposed by the native build. The existing main-only Cloudflare trigger was retained.
