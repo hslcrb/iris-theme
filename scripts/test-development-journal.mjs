@@ -249,3 +249,15 @@ test("one Markdown source compiles distinct complete English and Korean editions
     assert.throws(() => splitBilingualJournal(pair.replace("- 두 번째 항목\n", "")), /structures differ/);
     assert.throws(() => renderDevelopmentJournal(markdown + "\n\nMissing new translation.", "ko", catalog), /Missing Korean/);
 });
+
+test("registered record announcements render once per chapter and task in both editions", () => {
+    const en = getDevelopmentJournal("en"), ko = getDevelopmentJournal("ko");
+    const expected = en.headings.slice(0, en.headings.findIndex(h => h.text === "Recorded commit sequence")).filter(h => h.depth === 2 || h.depth === 3).map(h => h.id);
+    assert.ok(expected.length > 0);
+    for (const edition of [en, ko]) {
+        const ids = [...edition.html.matchAll(/data-journal-announcement="([^"]+)"/g)].map(match => match[1]);
+        assert.deepEqual(ids, expected);
+        assert.equal(ids.length, new Set(ids).size);
+        assert.ok(!edition.html.includes("<!-- announcement:record"));
+    }
+});

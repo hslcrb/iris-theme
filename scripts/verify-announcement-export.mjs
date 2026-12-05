@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { readJournalAnnouncements } from "../lib/journal-announcements.mjs";
 
-const { latest } = readJournalAnnouncements(readFileSync("docs/portfolio-development-log.md","utf8"));
+const { latest, records } = readJournalAnnouncements(readFileSync("docs/portfolio-development-log.md","utf8"));
 const root = "out";
 const published = new Set();
 function walk(dir) {
@@ -26,3 +26,11 @@ function walk(dir) {
 walk(root);
 for (const page of ["index.html","development/index.html","development/en/index.html","development/ko/index.html","third-portfolio/ko/index.html","old-third-portfolio/ko/index.html"]) assert.ok(published.has(page),"Expected exported page missing: "+page);
 console.log("Verified a single global announcement on "+published.size+" exported Next pages.");
+
+for (const page of ["development/index.html", "development/en/index.html", "development/ko/index.html"]) {
+    const html = readFileSync(join(root,page),"utf8");
+    const ids = [...html.matchAll(/data-journal-announcement="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(ids.length,records.length,"Missing record announcements: "+page);
+    assert.equal(new Set(ids).size,records.length,"Duplicate record announcements: "+page);
+    console.log("Verified "+records.length+" chapter/task announcements on "+page+".");
+}

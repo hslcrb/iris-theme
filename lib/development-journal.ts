@@ -5,6 +5,7 @@ import { journalSourceHash, splitBilingualJournal, translateJournalTokens } from
 import { readJournalAnnouncements } from "./journal-announcements.mjs";
 
 type JournalLocale = "en" | "ko";
+type RecordAnnouncement = { heading: string; depth: number; en: string; ko: string };
 type JournalCatalog = { schemaVersion: number; locale: string; sourceSha256: string; entries: Record<string, string> };
 type JournalImageMetadata = { schemaVersion: number; images: Record<string, { width: number; height: number }> };
 
@@ -62,7 +63,7 @@ function groupJournalTasks(headings: JournalHeading[], sourceHeadings = headings
     return [...groups.values()];
 }
 
-export function renderDevelopmentJournal(markdown: string, locale: JournalLocale = "en", catalog?: JournalCatalog, options: { allowSourceFallback?: boolean } = {}): DevelopmentJournal {
+export function renderDevelopmentJournal(markdown: string, locale: JournalLocale = "en", catalog?: JournalCatalog, options: { allowSourceFallback?: boolean; announcements?: RecordAnnouncement[] } = {}): DevelopmentJournal {
     const sourceHeadings: JournalHeading[] | null = locale === "ko" ? renderDevelopmentJournal(markdown).headings : null;
     if (locale === "ko" && !catalog) throw new Error("The Korean journal requires its complete translation catalog");
     const headings: JournalHeading[] = [];
@@ -71,6 +72,8 @@ export function renderDevelopmentJournal(markdown: string, locale: JournalLocale
     const fallbackRenderer = new Renderer();
     const marked = new Marked({ gfm: true });
     let imageMetadata: JournalImageMetadata | undefined;
+    let noticeIndex = 0;
+    let pastLedger = false;
 
     marked.use({
         renderer: {
@@ -82,7 +85,15 @@ export function renderDevelopmentJournal(markdown: string, locale: JournalLocale
                 if (!sourceHeadings) while (ids.has(id)) id = `${base}-${suffix++}`;
                 ids.add(id);
                 headings.push({ id, text, depth });
-                return `<h${depth} id="${id}" tabindex="-1">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+                const sourceTitle = sourceHeadings?.[headings.length - 1]?.text ?? text;
+                if (sourceTitle === "Recorded commit sequence") pastLedger = true;
+                let announcement = "";
+                if (options.announcements && !pastLedger && (depth === 2 || depth === 3)) {
+                    const record = options.announcements[noticeIndex++];
+                    if (!record || record.depth !== depth || record.heading.replaceAll("\u2014", "-") !== sourceTitle.replaceAll("\u2014", "-")) throw new Error("[ANNOUNCEMENT REQUIRED] Record heading mismatch: " + sourceTitle);
+                    announcement = `<p class="journal-record-announcement" data-journal-announcement="${escapeAttribute(id)}"><span aria-hidden="true">[[ </span>“${escapeAttribute(record[locale])}”<span aria-hidden="true"> ]]</span></p>\n`;
+                }
+                return `<h${depth} id="${id}" tabindex="-1">${this.parser.parseInline(tokens)}</h${depth}>\n${announcement}`;
             },
             html({ text }) {
                 // The checked-in source only needs its published fragment anchors.
@@ -117,39 +128,40 @@ export function renderDevelopmentJournal(markdown: string, locale: JournalLocale
         if (token.type === "link" || token.type === "image") token.href = journalDestination(token.href, token.type === "image");
     });
     const html = marked.parser(tokens);
+    if (options.announcements && noticeIndex !== options.announcements.length) throw new Error("[ANNOUNCEMENT REQUIRED] Unmatched record notices");
     return { html, headings, taskGroups: groupJournalTasks(headings, sourceHeadings ?? headings, locale), sourceLanguageFragments: sourceLanguageFragments.size };
 }
 
 function readJournalInputs() {
     const rawSource = readFileSync(join(process.cwd(), "docs", "portfolio-development-log.md"), "utf8");
-    readJournalAnnouncements(rawSource);
+    const { records } = readJournalAnnouncements(rawSource);
     const { markdown, entries } = splitBilingualJournal(rawSource);
     const catalogSource = readFileSync(join(process.cwd(), "docs", "translations", "development-journal.ko.json"), "utf8");
     const catalog: JournalCatalog = JSON.parse(catalogSource);
     if (catalog.schemaVersion !== 1 || catalog.locale !== "ko" || typeof catalog.entries !== "object" || catalog.entries === null) {
         throw new Error("Invalid historical Korean journal translation catalog");
     }
-    return { rawSource, markdown, catalog: { ...catalog, entries: { ...catalog.entries, ...entries } }, catalogSource };
+    return { rawSource, markdown, records, catalog: { ...catalog, entries: { ...catalog.entries, ...entries } }, catalogSource };
 }
 
 // Historical translations and the authored Korean blocks share exact source-fragment keys.
 // The Markdown owns new bilingual content; the historical catalog remains untouched.
 export function getDevelopmentJournal(locale: JournalLocale = "en") {
-    const { markdown, catalog } = readJournalInputs();
+    const { markdown, catalog, records } = readJournalInputs();
     return locale === "en"
-        ? renderDevelopmentJournal(markdown)
-        : renderDevelopmentJournal(markdown, "ko", catalog);
+        ? renderDevelopmentJournal(markdown, "en", undefined, { announcements: records })
+        : renderDevelopmentJournal(markdown, "ko", catalog, { announcements: records });
 }
 
 export function compileDevelopmentJournal(): CompiledDevelopmentJournal {
-    const { rawSource, markdown, catalog, catalogSource } = readJournalInputs();
+    const { rawSource, markdown, catalog, catalogSource, records } = readJournalInputs();
     return {
         schemaVersion: 1,
         sourceSha256: journalSourceHash(rawSource),
         catalogSha256: journalSourceHash(catalogSource),
         editions: {
-            en: renderDevelopmentJournal(markdown),
-            ko: renderDevelopmentJournal(markdown, "ko", catalog),
+            en: renderDevelopmentJournal(markdown, "en", undefined, { announcements: records }),
+            ko: renderDevelopmentJournal(markdown, "ko", catalog, { announcements: records }),
         },
     };
 }

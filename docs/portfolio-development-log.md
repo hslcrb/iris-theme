@@ -52,8 +52,10 @@ The 1 December additions continue the record through the Third Portfolio replace
 
 <a id="original-portal"></a>
 
+<!-- announcement:record {"en":"the original portal","ko":"오리지널 포털"} -->
 ## Part I - the original portal
 
+<!-- announcement:record {"en":"defining the portal before drawing the page","ko":"페이지를 그리기 전 포털 정의하기"} -->
 ### 29 November 2026 - defining the portal before drawing the page
 
 IRIS began with a specific request: make a long, expressive entrance to Rhee's work, using Next.js, English copy, a black-and-white interface, strong scroll transitions, occasional color photography, and an iris as the central image. The owner described a practice that includes thought, art, philosophy, and making. The page had to introduce that connection and lead to existing projects and writing. It was one entrance into an existing personal web presence, rather than a replacement for every project site.
@@ -66,6 +68,7 @@ The first implementation used a long document with GSAP ScrollTrigger. A later r
 
 The original title, “The world of Rhee,” and the short role line, “Thinker. Artist. Maker.” came from the owner's stated direction. They were editorial positioning. They were not presented as an academic appointment, an award, a client list, or a quotation from a published essay. This distinction affected the content throughout the build: a personal introduction could be expressive, while descriptions of projects still needed identifiable evidence.
 
+<!-- announcement:record {"en":"checking the person, the work, and the destinations","ko":"인물, 작업, 그리고 목적지 검증"} -->
 ### 29 November 2026 - checking the person, the work, and the destinations
 
 The first content pass used the public personal website and repository READMEs. The personal site connected the names Rheehose, Rhee Creative, and the owner's Korean name. Its About page described earlier Scratch, line-following RC-car, and 3D-printing experiences, followed by a return to coding and a period of learning and recording projects. IRIS did not copy the site's self-reported project counts or maintainability percentage into a set of promotional metrics. Those numbers were unnecessary to explain the portal and had not been independently audited.
@@ -78,6 +81,7 @@ The writing section required a different decision. The public journal and reader
 
 The result was a portal whose links were real even where the introduction was poetic. About, projects, writing, archive, contact, and GitHub led to existing destinations. The chapter index led to actual page fragments. This mattered because an expressive site can easily accumulate controls that only resemble links. Every outward invitation here needed somewhere to go.
 
+<!-- announcement:record {"en":"applying Lemonade to this brief","ko":"이 브리프에 Lemonade 적용하기"} -->
 ### 29 November 2026 - applying Lemonade to this brief
 
 The supplied Lemonade package was already present locally in a nested archive directory. Its active entry point was `lemonade-skills-main/lemonade-skills-main/SKILL.md`. The package combines an active guide, reference material, command-line inspection tools, preserved source bundles, and their notices. Those parts have different purposes. A historical source document inside the archive is not a second instruction to install another skill or reconnect a private repository.
@@ -90,6 +94,7 @@ Lemonade's source library contains inherited research and example measurements. 
 
 At this stage, the package was kept out of the public repository. It informed the build but was not part of the website runtime. That was a publication choice, not a technical requirement. The owner later explicitly requested that Lemonade be included in the public source; the final entry in this journal records that change and the checks needed to preserve the supplied files.
 
+<!-- announcement:record {"en":"making the iris and the photographic sequence","ko":"아이리스와 사진 시퀀스 제작"} -->
 ### 29 November 2026 - making the iris and the photographic sequence
 
 The main flower was generated through Magnific for this project. The source record identifies the connected Free-plan generation, model selection, creation link, and original size of 864 × 1152. The requested image was a single sculptural white iris, with folding petals and a slender stem, isolated against black. It had no vase, surrounding scenery, lettering, or frame. That composition gave the page a flower that could sit between very large letters without becoming a separate illustration panel.
@@ -102,6 +107,7 @@ The purple iris became the color interruption. At the start of its scroll interv
 
 Actual screenshots of HANBOM DATA, the Lions concept, and pka2xml were also investigated. They contained Korean interface text. Under the initial all-English landing-page direction, those captures remained outside the published main-page assets, and the project entries used English typography. This decision later changed for Portfolio Shows, where the owner specifically required genuine screenshots as evidence. Original Korean interface text could then remain visible within the evidence, while newly written captions and narration stayed English. The two decisions belong to different briefs and are recorded separately.
 
+<!-- announcement:record {"en":"building the document and the scroll behavior","ko":"문서 구축 및 스크롤 동작"} -->
 ### 29 November 2026 - building the document and the scroll behavior
 
 The application was built with the Next.js App Router, React, TypeScript, GSAP, and CSS. It used a static export served by Cloudflare Workers Static Assets. The page's interactions ran in the browser. There was no public editorial requirement for a database, so the initial portal did not add one simply because a database connector was available.
@@ -118,6 +124,7 @@ This distinction exposed a navigation detail. A chapter link to the visual essay
 
 The layout review included the fixed navigation and short viewports. A gallery can be horizontally correct while its heading and controls are obscured by a fixed header. The retained verification record reports the correction and checks at 1280 × 600, as well as desktop, tablet, and mobile widths. It does not retain every pre-fix screenshot, so this journal does not invent a more precise visual failure history than the record supports.
 
+<!-- announcement:record {"en":"verification and the first publication","ko":"검증과 첫 공개"} -->
 ### 29 November 2026 - verification and the first publication
 
 The first production verification ran the build, TypeScript, and ESLint checks. TypeScript 6 was used because the installed ESLint integration did not support the attempted TypeScript 7 setup. That compatibility decision was recorded with the build rather than hidden behind a generic statement that dependencies were current.
@@ -138,8 +145,10 @@ The retained opening capture shows the original white edition: the oversized nam
 
 <a id="themes-and-gestures"></a>
 
+<!-- announcement:record {"en":"automatic appearance, Deep mode, and mobile gestures","ko":"제2부 - 자동 외관, 딥 모드 및 모바일 제스처"} -->
 ## Part II - automatic appearance, Deep mode, and mobile gestures
 
+<!-- announcement:record {"en":"13–00:15 - Giving the original page an automatic inverse edition","ko":"13–00:15 - 원문 페이지에 자동 반전 버전 제공"} -->
 ### 30 November 2026, 00:13–00:15 - Giving the original page an automatic inverse edition
 
 The first theme change kept the original white edition as the default and added a black counterpart through CSS. [360c844](https://github.com/hslcrb/iris-theme/commit/360c84433d0812dac209464210ef83461438dd49), committed at 00:13:55 Asia/Seoul, introduced `prefers-color-scheme: dark`; [fd59c7a](https://github.com/hslcrb/iris-theme/commit/fd59c7a73f5c92e7ed3c53d66f16f69159d873e9) recorded its deployment. There was no theme button, saved setting, or JavaScript decision required for the automatic appearance. The implementation responded to the effective preference exposed by the browser. It did not independently inspect the operating system and browser settings as two separate conditions.
@@ -152,6 +161,7 @@ The scroll-driven typography also exposed a naming collision. `--ink` already re
 
 The retained `theme-verification.json` records opposite foreground/background pairs, unchanged photo filters, no theme controls, empty browser storage, and no page errors. The accompanying script checked desktop 1440 × 1000 and mobile 390 × 844, wipes at 0%, 50%, and 100%, dialog focus, gallery movement, live preference changes without a scroll jump, and initial dark rendering with JavaScript disabled. These were browser checks against an exported build, not a certification of every operating system's appearance settings.
 
+<!-- announcement:record {"en":"21–00:22 - A temporary edition with dark backgrounds everywhere","ko":"21–00:22 - 모든 곳에 어두운 배경이 적용된 임시 버전"} -->
 ### 30 November 2026, 00:21–00:22 - A temporary edition with dark backgrounds everywhere
 
 The next request changed what “dark” should mean: all backgrounds should remain black or charcoal. [698100a](https://github.com/hslcrb/iris-theme/commit/698100a1fa396dac1f9c564b45b3ecd10478dc88), at 00:21:00, replaced the inverted white panels with dark ones. [97e3693](https://github.com/hslcrb/iris-theme/commit/97e36934a79ba794291c8c89c76622f0180b195f) recorded the release. This was an intermediate behavior; it is not the final automatic theme.
@@ -162,6 +172,7 @@ The wipe treatment changed materially during this interval. A charcoal fill move
 
 The saved surface report enumerates the body, chapter dialog, main sections, four project-art panels, and About image. Every resolved background was black or `rgb(8, 8, 8)`. The verification record also covers dark focus and wipe fills at three progress points, readable light text, mobile gallery movement, no horizontal overflow, live appearance changes without losing position, and CSS-only dark rendering. Build, lint, and type checks passed. The later work retained the useful token separation while revising which appearance should activate automatically.
 
+<!-- announcement:record {"en":"36–00:39 - Restoring automatic inversion and hiding a second black mode","ko":"36–00:39 - 자동 반전 복구 및 두 번째 블랙 모드 숨기기"} -->
 ### 30 November 2026, 00:36–00:39 - Restoring automatic inversion and hiding a second black mode
 
 [05245e6](https://github.com/hslcrb/iris-theme/commit/05245e6bdda4df924acbb684167b0b31c9a64ed0), at 00:36:29, restored the automatic inverse edition and moved the uniform dark treatment into a separate, hidden Deep mode. [51859ed](https://github.com/hslcrb/iris-theme/commit/51859ed16ef63482a48fa46aa99f13290e194936) recorded deployment. Holding Alt while typing D, E, E, P toggled a root attribute. Repeating the sequence removed that attribute and returned to whichever automatic preference was current. This first release kept the override only in memory; reloading cleared it.
@@ -174,6 +185,7 @@ The explicit Deep body selector also ensured the built-in 404 inherited the over
 
 The keyboard suite exercised activation inside the chapter dialog as well as on the page, false activations, focus contrast, wipe progress, mobile overflow, and gallery navigation. Korean-layout characters were tested with synthetic keyboard events carrying the expected physical codes; that is narrower than native IME certification. Blur and visibility guards likewise included dispatched events. The contemporaneous verification describes the nonpersistent release; the retained Deep script was later updated to assert persistence, so its current contents should not be mistaken for an untouched copy of this first test run.
 
+<!-- announcement:record {"en":"20–01:22 - Remembering Deep mode before the first page paint","ko":"20–01:22 - 첫 페이지 페인트 전 Deep 모드 기억하기"} -->
 ### 30 November 2026, 01:20–01:22 - Remembering Deep mode before the first page paint
 
 [756247d](https://github.com/hslcrb/iris-theme/commit/756247df5a9c11e921b501620a0621c62f7e1091), at 01:20:19, made the override persistent. [e4cc565](https://github.com/hslcrb/iris-theme/commit/e4cc5656cc5af0c78f15fc509ff4cb21981dcd87) recorded deployment. The shared color-mode module defined the `iris-color-mode` storage key, stable automatic metadata colors, and one function for applying or clearing Deep. Enabling stored `deep`; disabling removed the entry instead of saving a forced light preference. Returning to automatic therefore followed subsequent browser preference changes correctly.
@@ -186,6 +198,7 @@ Cross-tab behavior used the browser storage event. Changes to the relevant key, 
 
 For the early-paint check, the script blocked every Next.js JavaScript chunk, observed the body as it appeared, and inspected its first animation frame. The stored Deep attribute was already present and the background was black. This is specifically evidence for the inline bootstrap without the application bundles. It is not evidence that a stored override can run when all JavaScript, including that inline script, is disabled. Automatic CSS themes continued to work in the separate JavaScript-disabled test.
 
+<!-- announcement:record {"en":"20–01:22 - Making native scrollbars part of the monochrome layout","ko":"20–01:22 - 기본 스크롤바를 흑백 레이아웃에 통합"} -->
 ### 30 November 2026, 01:20–01:22 - Making native scrollbars part of the monochrome layout
 
 The same persistence release restyled the actual scrollbars throughout the page, chapter dialog, and native gallery. The standards fallback requested thin scrollbars with transparent tracks. In engines supporting the WebKit scrollbar selectors, it used a 4px width and height, a 112px minimum vertical thumb, a 64px minimum horizontal thumb, and a foreground tint at 28% opacity. Buttons and corners did not introduce visible blocks. Forced-colors mode substituted a system text color for the translucent thumb.
@@ -196,6 +209,7 @@ The root also reserved a stable scrollbar gutter. When the chapter dialog opened
 
 The retained report contains computed styles for the page, dialog, and gallery under light, Deep, and automatic dark palettes. Screenshots were taken with Chromium's default scrollbar-hiding launch flag disabled. The mobile gallery still advanced by one full panel, and the page had no horizontal overflow. These checks support the requested styling in the tested engine. Native overlay visibility and minimum-thumb interpretation remain browser-dependent; the implementation did not replace scrolling with a simulated scrollbar.
 
+<!-- announcement:record {"en":"39–01:41 - Adding five touch taps to the existing wordmark","ko":"39–01:41 - 기존 워드마크에 5번의 터치 탭 추가"} -->
 ### 30 November 2026, 01:39–01:41 - Adding five touch taps to the existing wordmark
 
 [52808f1](https://github.com/hslcrb/iris-theme/commit/52808f1f18002a8d0ad1cd9042ca71eb5701c353), at 01:39:23, gave mobile visitors a way to reach the same stored mode. [7b636ee](https://github.com/hslcrb/iris-theme/commit/7b636ee366a9f0a38a51cfbdf2fbc8dd9f847a50) recorded the release. The existing iris anchor became the trigger; no new button or explanatory copy appeared. Touch and keyboard inputs called the same toggle function, so either could reverse the other's change.
@@ -206,6 +220,7 @@ This implementation deliberately retained the anchor's native back-to-beginning 
 
 Playwright touchscreen input and CDP touch streams checked four versus five taps, reload persistence, the child dot as a valid target, slow gaps, long presses, drag-away-and-back, cancellation, and multitouch. Mouse and keyboard link activation did not count as touch taps. Blocked storage still allowed toggling in the current page. These were emulated mobile tests in headless Edge, not physical-device Safari tests. The next change addressed the navigation behavior explicitly rather than rewriting this release as though it had always stayed in place.
 
+<!-- announcement:record {"en":"52–01:53 - Separating ordinary navigation from a touch burst","ko":"52–01:53 - 일반 탐색과 터치 버스트의 분리"} -->
 ### 30 November 2026, 01:52–01:53 - Separating ordinary navigation from a touch burst
 
 [e18731b](https://github.com/hslcrb/iris-theme/commit/e18731bbb72083c8a1bd48cfe6333c15a4c67460), at 01:52:28, changed the contract: one isolated touch should navigate, while a rapid five-tap gesture should preserve the current scroll position and URL. [e261fc7](https://github.com/hslcrb/iris-theme/commit/e261fc752ffc3bceb39b2f4aa4170e8bf9dd692b) recorded deployment. Distinguishing those outcomes required waiting briefly before honoring the first touch click.
@@ -216,6 +231,7 @@ A capturing click handler suppressed touch-generated anchor clicks. This was sep
 
 The navigation suite placed the page at a scrolled position with an existing fragment, then compared horizontal position, vertical position, and the entire URL after every tap and after a quiet interval longer than the timer. It exercised enable and disable under both automatic palettes, repeated the checks with animations active, and tested incomplete bursts, an extra sixth tap, continuous ten taps, and a held contact crossing the timer boundary. It also verified ordinary mouse and keyboard navigation. That made “in place” a measured invariant throughout the sequence, rather than only a check of the final theme attribute.
 
+<!-- announcement:record {"en":"56–02:04 - Fixing delayed clicks and reducing the single-tap wait","ko":"56–02:04 - 지연된 클릭 수정 및 단일 탭 대기 시간 단축"} -->
 ### 30 November 2026, 01:56–02:04 - Fixing delayed clicks and reducing the single-tap wait
 
 One navigation path remained after the first correction. A synthetic batch of delayed legacy mouse compatibility clicks reproduced a leak: suppressing the first click cleared the recent-touch marker, allowing a later queued click to navigate. [e6a7be7](https://github.com/hslcrb/iris-theme/commit/e6a7be71189fb25795bcecf47d3c17b1d0c0df10), at 01:56:57, retained that marker until expiry. [952aba1](https://github.com/hslcrb/iris-theme/commit/952aba1b722c8eb7676486e734af53fabbce2ec6) recorded deployment. The reproduction was synthetic; it demonstrated a vulnerable event sequence without claiming every physical browser produced it.
@@ -224,6 +240,7 @@ One navigation path remained after the first correction. A synthetic batch of de
 
 Compatibility clicks received their own 1000ms grace period, independent of the new gesture window. The guard began on contact and refreshed on release. It did not add another delay to normal navigation. The legacy regression dispatched two mouse clicks 400ms and 550ms after the touch sequence and verified that both were canceled, the fragment and position stayed unchanged, and a subsequent real mouse click still navigated. The release record measured approximately 301.5ms from touch release to the replayed single-click action. [fb01213](https://github.com/hslcrb/iris-theme/commit/fb012135ffd12ca3659b03187b770f5736d0d305) recorded publication. Later tests overwrite the shared navigation JSON, so that historical measurement belongs to its dated verification entry.
 
+<!-- announcement:record {"en":"21–02:23 - Allowing a slower continuation after the initial double tap","ko":"21–02:23 - 초기 더블 탭 이후 더 느린 연속 동작 허용"} -->
 ### 30 November 2026, 02:21–02:23 - Allowing a slower continuation after the initial double tap
 
 [ca165d9](https://github.com/hslcrb/iris-theme/commit/ca165d9728375a31bfa90164312964522d1026a9), at 02:21:38, made the gesture more forgiving without restoring the slow single-tap response. The first two taps had to begin a quick burst within the initial 300ms window. Once the second completed, subsequent contacts could continue within 700ms. [a3f41df](https://github.com/hslcrb/iris-theme/commit/a3f41df5381b450a070d1ecd3fed4bf22d117cf1) recorded deployment.
@@ -232,6 +249,7 @@ The state already tracked whether single-tap navigation remained eligible. That 
 
 The expanded run recorded later gaps around 632–650ms while enabling and disabling Deep in place under light and dark preferences. An 850ms interruption expired an incomplete burst; later contacts did not inherit stale counts. Tests also held a new finger contact across the initial and continuation deadlines. The latest retained navigation report records a 301.9ms isolated-tap delay and no page errors. Its script was subsequently adjusted to request a shorter artificial wait while still asserting measured continuation gaps above 300ms and below 700ms. The recorded samples and the current script are related evidence, not interchangeable snapshots of one run.
 
+<!-- announcement:record {"en":"33–02:34 - Acknowledging the second tap without moving the target","ko":"33–02:34 - 대상 이동 없이 두 번째 탭 인식"} -->
 ### 30 November 2026, 02:33–02:34 - Acknowledging the second tap without moving the target
 
 [4551946](https://github.com/hslcrb/iris-theme/commit/455194619add70dbdf8c15749708f633f63ca1c2), at 02:33:10, added a small acknowledgment when the initial double tap armed the longer sequence. The iris lettering scaled from 1 to 0.9 and back over 240ms. A new inner glyph wrapper carried the animation; the anchor itself retained its size and position. There was no hover effect, outline, shadow, new button, or added instruction. The fifth tap still controlled the theme change.
@@ -244,8 +262,10 @@ The feedback script captured state inside pointerup rather than relying on a lat
 
 <a id="portfolio-shows"></a>
 
+<!-- announcement:record {"en":"Portfolio Shows, evidence, and deployment","ko":"제3부 - 포트폴리오 쇼, 증거 및 배포"} -->
 ## Part III - Portfolio Shows, evidence, and deployment
 
+<!-- announcement:record {"en":"Turning the portal into a presentation","ko":"포털을 프레젠테이션으로 전환하기"} -->
 ### 30 November 2026 - Turning the portal into a presentation
 
 The next substantial extension of IRIS was `/portfolio-shows/`: a presentation inside the existing Next.js site, with a three-minute core and a detailed reading edition. The brief required the current Sejong Center renovation, three WHY arguments, three HOW arguments and three WHAT arguments for every selected project, and an English script. IRIS was also introduced as Rhee's additional stage name. The task was therefore both editorial and technical. A striking screen alone would not establish what the projects actually solved, and a collection of repository descriptions would not produce a usable presentation.
@@ -254,6 +274,7 @@ The existing portal already supplied the visual and behavioral baseline: large t
 
 The user had delegated project selection and implementation decisions. Work proceeded directly, with a written specification and implementation plan serving as reviewable records rather than another permission gate. Before final copy was written, research was divided into repository evidence, personal and PDF sources, and Figma and live-screen evidence. Those streams had different access limits and could not be treated as interchangeable proof.
 
+<!-- announcement:record {"en":"Clarifying the exact research scope","ko":"정확한 조사 범위 명확화"} -->
 ### Clarifying the exact research scope
 
 An early ambiguity changed the research plan. “채용연계 2026” referred to a specific GitHub Star List, not a general hiring theme. The authenticated account inventory contained 776 repositories, but counting accessible repositories did not mean understanding all of them. The exact list was enumerated, including pagination, and contained five entries: `firstclass`, `frontend-lecture_hslcrb`, `himedia-73days-academy-web`, `hifive-himedia-sangse`, and `resejongnewpac-himedia`. Their HEAD hashes were recorded so the eventual claims referred to a reproducible source snapshot.
@@ -262,6 +283,7 @@ The GitHub connector was used first; `gh` and repository clones supplied complet
 
 Every tracked path in the five repositories was inventoried. Source extraction then separated authored text, repeated files, generated output, vectors, binaries and vendor material. Exact Git-blob duplicates were mapped before semantic review. This mattered particularly in `firstclass`, where many classroom variations share the same HTML. Treating every pathname as an independent original product would have inflated the body of work. Raw clones and working ledgers stayed in ignored research storage; the public record was the sanitized `docs/portfolio-repository-research.md`.
 
+<!-- announcement:record {"en":"Recovering rationale without inventing a biography","ko":"전기를 지어내지 않고 근거를 복구하기"} -->
 ### Recovering rationale without inventing a biography
 
 The personal-source investigation found the strongest Sejong rationale in the original 62-page analysis PDF. Its complete extracted text was read, and the journey, IA and wireframe diagrams on pages 43, 44, 49 and 50 were visually checked. A separate ten-page Studio Kyle analysis supplied earlier evidence of the same working habit: following a site's identity and work examples toward a concrete enquiry. Studio Kyle was a reference analyzed by the author, not a client or an authored website.
@@ -270,6 +292,7 @@ The Sejong analysis separated a visitor choosing a performance from an organizer
 
 Other access produced narrower evidence. Relevant ChatGPT and Codex work records helped locate presentation scripts and prior editing preferences, but those histories were selectively reviewed. Prior assistant summaries were leads to primary artifacts. Gmail confirmed the IA artifact and an older résumé attachment; the unsupported attachment was not read. Google Drive search found no matching Sejong document. The private blog editor required reauthentication, and the public reader returned no published posts at that time. Notion also contained an unrelated designer template, whose credentials were excluded. These limits are recorded in `docs/portfolio-personal-research.md`; none became an excuse to manufacture a philosophical biography or completed career achievement.
 
+<!-- announcement:record {"en":"Selecting two projects and correcting the claims","ko":"두 개의 프로젝트를 선정하고 주장 수정하기"} -->
 ### Selecting two projects and correcting the claims
 
 The existing presentation flow in `hifive-himedia-sangse/docs/presentation-flow.md` already paired Sejong and Hetras. That pairing gave the three-minute show two different but related decisions: finding a performance and choosing a scent without a physical sample. The final structure used two major projects rather than crowding the core with every course exercise. Supporting repositories informed the research record, while the main presentation gave each selected case room for nine arguments.
@@ -280,6 +303,7 @@ Hetras required similarly careful corrections. Mango Seed Butter is the product 
 
 Several tempting technical claims were left out. The Hetras implementation uses native HTML, CSS and JavaScript; presenting it inside a Next.js portfolio does not make that original project a Next.js application. Sejong's preserved AI component and optional service configuration did not prove that an external model was active in the current site. Its CMS architecture included actual editing and publishing contracts, but integration status text and a constructed comparison URL did not prove an end-to-end GitHub publishing service. The show therefore stayed with visible, sourced behavior. This restraint made the eighteen claims more defensible than a longer technology list would have been.
 
+<!-- announcement:record {"en":"Separating current screens from historical design evidence","ko":"현재 화면과 과거 디자인 증거 분리하기"} -->
 ### Separating current screens from historical design evidence
 
 The verified Figma URL unlocked read-only inspection after general connector browsing and native Figma access proved insufficient. The existing presentation contained thirteen slides, but its Sejong closing link still pointed to `/v5/`. Those embedded screenshots were useful historical evidence and were retained only in the working research area. They were not labeled as the current application. The current Sejong repository had consolidated the renovation into a root application on 26 November, so new screen evidence came from `https://renewsejongpac.rhee.life/` and its current program and visit pages.
@@ -288,6 +312,7 @@ Hetras Figma exports documented the product-first hero, the expanded Fig notes, 
 
 The native Computer Use and Chrome connection attempts timed out, so local headless Chrome captured the actual public sites. The Sejong hero was selected through its real carousel to show Ilmu. Hetras was captured at desktop and mobile sizes. Original Korean interface text remained in the evidence images while captions, narration and controls stayed English. Repeated auditorium imagery in the program capture was documented as the live result, not described as individually designed posters. Generated artwork was not substituted for project evidence, and no paid image-generation job was started for this presentation.
 
+<!-- announcement:record {"en":"Building a schedule that actually totals three minutes","ko":"실제로 총 3분이 되는 일정 구축하기"} -->
 ### Building a schedule that actually totals three minutes
 
 The presentation became eight scenes: a 12-second introduction; three 30-second Sejong scenes; three 22-second Hetras scenes; and a 12-second closing. The arithmetic is 12 + 90 + 66 + 12 = 180 seconds. The final narration contains 384 words, approximately 128 words per minute. That is a rehearsal allocation, not a claim that a recorded human delivery has already been timed to the millisecond.
@@ -298,6 +323,7 @@ The timing model lives separately in `lib/presentation-timeline.ts`. It validate
 
 The controller's clock uses a saved playback origin rather than adding a nominal frame duration. Pausing captures the elapsed time; resuming reconstructs the origin from that value. The countdown rounds remaining time upward so it does not display 0:00 before the model reaches the end. Scene state can update on the animation frame while the React-facing time display is published less frequently. A fresh timed run after completion returns to the first scene. These small details connect the same source schedule to three different activities: automatic playback, manual rehearsal and the static transcript. They avoid maintaining three subtly different versions of the presentation.
 
+<!-- announcement:record {"en":"Integrating fullPage.js without losing the application lifecycle","ko":"애플리케이션 라이프사이클을 유지하며 fullPage.js 통합하기"} -->
 ### Integrating fullPage.js without losing the application lifecycle
 
 The project installed fullPage.js 4.0.41 and used the actual library rather than describing CSS snapping as fullPage behavior. Its pinned, unmodified browser distribution is copied into `public/vendor/fullpage/` by `scripts/vendor-fullpage.mjs`. `lib/load-fullpage.ts` loads that script only on the client, reuses an existing global constructor, shares an in-flight promise and clears a failed load so a later attempt can retry. The browser bundle is not evaluated during server rendering.
@@ -306,6 +332,7 @@ The distribution choice also preserved upstream license comments. The repository
 
 `components/use-portfolio-show.ts` owns the live instance. fullPage receives the section anchors and movement settings, but its automatic wheel and keyboard handling are disabled so the presentation controller can decide whether an input reveals a claim or changes a section. Controls remain outside the moving wrapper. Cleanup cancels the animation frame, removes keyboard, wheel, touch, visibility and motion-preference listeners, reverts the scoped GSAP context and calls `destroy("all")`. This was essential in an App Router site: leaving the show must restore normal document scrolling, and returning must create one working instance rather than retain stale listeners or wrappers.
 
+<!-- announcement:record {"en":"Making each input advance one argument","ko":"각 입력을 인자 하나씩 진행하도록 만들기"} -->
 ### Making each input advance one argument
 
 The controller treats section position and cue position as explicit state. A forward input reveals the next argument before moving to the next fullPage section. Reverse input removes one reveal and eventually returns to the previous section's final cue. GSAP animates opacity, a small vertical offset and a clipping reveal; screenshot scaling is restrained. Reduced motion keeps the same sequence but applies immediate states and zero-duration section travel.
@@ -314,6 +341,7 @@ Keyboard handling respects composition and modifier keys and leaves editable fie
 
 Wheel handling needed a gesture model rather than a simple event counter. Trackpads emit many events after one movement. The controller normalizes delta units, accumulates a threshold of 35 pixels and consumes a burst only once until a 200-millisecond quiet gap. Direction changes reset the accumulation. Touch uses one completed gesture with a 45-pixel threshold and rejects touches starting on native controls. These choices were tested as interaction rules, not merely inspected as code. Manual navigation also pauses timed playback, so a presenter can intervene without the clock continuing to move the argument underneath them.
 
+<!-- announcement:record {"en":"Fixing restart races and short-screen reading","ko":"재시작 레이스 컨디션 및 작은 화면 읽기 문제 수정"} -->
 ### Fixing restart races and short-screen reading
 
 A section transition exposed a race between logical state and the physical fullPage position. Restarting immediately during the 760-millisecond End transition could allow the older movement to finish after the logical state had returned to the beginning. The controller now records `restartPending` while movement is active. `afterLoad` clears the movement flag and performs the pending restart. The regression requested restart roughly 100 milliseconds into the transition, then checked that both the scene state and fullPage's active section returned to index zero.
@@ -322,6 +350,7 @@ Small screens revealed a different problem: locking the outer viewport does not 
 
 The existing hidden theme gesture also had to coexist with the show. Its header wordmark reuses the established `data-deep-mode-trigger="logo"` hook. Native touch verification confirmed that five taps still toggle persistent deep mode in place, without accidental presentation navigation. This was an integration check of existing behavior, not a new theme implementation. Route exit, transcript navigation and remount were exercised together because any one of these could reveal a cleanup defect that a fresh page load would miss.
 
+<!-- announcement:record {"en":"Discovering the Windows static-export request failure","ko":"Windows 정적 내보내기 요청 실패 발견"} -->
 ### Discovering the Windows static-export request failure
 
 The first broad UI checks could render the show, but network inspection found failed RSC segment requests during client navigation. The browser requested `/portfolio-shows/transcript/__next.portfolio-shows.transcript.__PAGE__.txt`; the Windows export had placed the payload under `out/portfolio-shows/transcript/__next.portfolio-shows/transcript/__PAGE__.txt`. The initial HTML working did not make that discrepancy harmless: client routing was requesting a different filename.
@@ -330,6 +359,7 @@ The upstream report [Next.js issue 92339](https://github.com/vercel/next.js/issu
 
 `scripts/normalize-static-segments.mjs` became a postbuild correction. It recursively locates text payload paths containing a `__next.` segment, joins the remainder with dots and adds the expected flat filename. It preserves the original payload rather than editing its content or patching `node_modules`. If the target already exists with different bytes, the build step fails instead of overwriting it. `scripts/test-static-segments.mjs` covers the nested fixture, an already-correct tree file, repeat execution and a conflicting destination. After rebuilding, an actual client route round-trip returned without failed requests. The remedy addressed the exported artifact, so it worked with static hosting without a custom request rewrite.
 
+<!-- announcement:record {"en":"Testing the timing model and the real browser clock","ko":"타이밍 모델 및 실제 브라우저 시계 테스트"} -->
 ### Testing the timing model and the real browser clock
 
 Five timeline tests and the static-segment regression made six `test:presentation` cases. They cover exact boundaries, symmetrical reverse navigation, invalid definitions, countdown formatting, eight scenes, 180,000 milliseconds and nine sourced claims per project. These are targeted checks of invariants whose failure would change the presentation's meaning or navigation. Lint, TypeScript checking and the production build also passed.
@@ -338,6 +368,7 @@ The pure model was then supplemented with a real uninterrupted browser run. `.le
 
 Preflight checks also verified pause/resume and manual-input pause. The hidden-tab experiment had a narrower result. A real second tab and `bringToFront` did not make headless Chrome report `document.visibilityState` as hidden. The implementation listens for visibility changes and pauses when `document.hidden` is true, but that native test remained inconclusive. The record deliberately did not replace it with a synthetic property override and call the behavior verified. The exact evidence and limitation remain in `.lemonade/portfolio-timer-verification.json`.
 
+<!-- announcement:record {"en":"Verifying the complete experience before publication","ko":"발행 전 전체 경험 검증"} -->
 ### Verifying the complete experience before publication
 
 The local Chrome suite covered the eight scenes and eighteen arguments at desktop and mobile sizes. It traversed forward and backward, used focused controls, tested wheel momentum, sent native touch input, restarted during movement, exited to the transcript, returned to the show and checked reduced motion. A no-JavaScript pass confirmed that the source content remained readable rather than disappearing behind an initialization requirement. The final run had no page errors, failed requests or missing images.
@@ -346,6 +377,7 @@ A separate return-to-portal regression checked that leaving the presentation res
 
 These checks belong to the Iris application. The research team read source tests in Sejong and the other projects but did not execute those applications' full suites. This distinction mattered because Sejong retained tests from different historical stages, including conflicting drawer behavior and older local booking assumptions. Reading those files explained the evolution of the project; it did not establish that all historical tests would pass simultaneously against the current deployment.
 
+<!-- announcement:record {"en":"Publishing the frozen application and checking both origins","ko":"고정된 애플리케이션 발행 및 양쪽 오리진 확인"} -->
 ### Publishing the frozen application and checking both origins
 
 The completed application was committed as `e4b5b8ffa1ce52927e292ab0786bcc409f31d2c7` and pushed to the public `hslcrb/iris-theme` repository. The verified `out/` directory was frozen before deployment; the upload did not rebuild a potentially different tree. The established authenticated Cloudflare connector and direct assets API published the `iris-theme` Worker as deployment `3df2b26dcc8c407788388b2d1c331bcb`.
@@ -354,6 +386,7 @@ The release contained 84 files totaling 4,698,212 bytes. Both `https://iristheme
 
 An independent browser pass then repeated the full interaction suite against the custom domain. Its report records empty page-error and failed-request arrays, and final desktop and mobile screenshots were recaptured from production. `b87dd9b` recorded deployment details in `docs/deployment.md`; `2777486` later recorded completed research coverage and live verification. These documentation commits did not change the deployed application. Keeping those identities separate makes it possible to answer both which source produced the running site and which later commit contains the final evidence record.
 
+<!-- announcement:record {"en":"Closing the source review with explicit coverage methods","ko":"명시적인 검증 방법을 통해 원문 검토를 마무리하며"} -->
 ### Closing the source review with explicit coverage methods
 
 Research continued while the application was already built and verified. The exact five repositories contained 11,581 tracked paths. Their 1,187 classified current text/code paths reduced to 690 distinct blobs. The final ledger accounted for every one under a named method: 609 complete source-text reads, five normalized HTML reads, 71 complete delta reviews against covered bases, one complete template factorization, one deduplicated Figma node-text review and three generated-record analyses. Another 497 identical paths inherited their blob's coverage.
@@ -366,8 +399,10 @@ History also resolved misleading intermediate states. `firstclass` had attempted
 
 <a id="lemonade-publication"></a>
 
+<!-- announcement:record {"en":"publishing Lemonade and expanding this journal","ko":"제4부 - Lemonade 발행 및 이 개발기 확장"} -->
 ## Part IV - publishing Lemonade and expanding this journal
 
+<!-- announcement:record {"en":"replacing the short development record","ko":"짧은 개발 기록 교체"} -->
 ### 30 November 2026 - replacing the short development record
 
 After the show had been published and its research closed, the owner made two further requirements explicit: include Lemonade in the public repository, and write the development record at full length from the beginning. The previous Portfolio Shows file was a short account of the brief, structure, verification, and publication. It did not explain the earlier portal or the succession of theme and touch changes in enough detail to serve as the requested development journal.
@@ -378,6 +413,7 @@ That method kept the temporary behavior visible. The automatic theme really did 
 
 The rewrite also preserves the differences between source review and execution. Reading a project's test file explains its expected contract. A recorded passing test explains what ran at that time. A fresh deployment comparison identifies the files served by a particular release. Those are useful but different kinds of evidence. The journal uses each for the question it can answer, rather than turning every source comment or historical commit message into a newly verified result.
 
+<!-- announcement:record {"en":"including the supplied Lemonade package intact","ko":"제공된 Lemonade 패키지를 온전하게 포함함"} -->
 ### 30 November 2026 - including the supplied Lemonade package intact
 
 The owner’s instruction superseded the earlier decision to keep Lemonade local. The publication target was the supplied `lemonade-skills-main/` package. The similarly named `.lemonade/` working directory contains browser evidence, temporary drafts, raw repository extracts, and other research. It is a separate directory with a separate role. Publishing the skill did not require publishing that raw research area.
@@ -390,6 +426,7 @@ The source tree was checked before it entered Git. No symbolic links or nested G
 
 License records stayed with their sources. The core retains the Leonxlnx MIT notice. The imported bundles retain their own MIT notices, nested UI styling material retains Apache 2.0, and the wordmark font retains its OFL notice. The supplied limsflex material has no separate license file; the package's existing notice states that limitation. The application's GPL declaration was not applied over the archive as if all of these materials had one author and one license. [The provenance record](lemonade-provenance.md) links the individual notices and records the exact inventories.
 
+<!-- announcement:record {"en":"checking the actual Git contents","ko":"실제 Git 내용 확인"} -->
 ### 30 November 2026 - checking the actual Git contents
 
 Removing the directory from `.gitignore` was only the first publication step. The archive includes byte-level manifests, so automatic line-ending conversion would have changed preserved files even if their rendered text looked the same. A root `.gitattributes` rule, `lemonade-skills-main/** -text`, now preserves original line endings and bytes. The package's existing `sources/.gitattributes` and `imports/.gitattributes` use the same policy.
@@ -406,8 +443,10 @@ The final publication change consists of documentation, its two evidence images,
 
 <a id="journal-reader"></a>
 
+<!-- announcement:record {"en":"bringing the journal onto the site","ko":"제5부 - 개발기를 사이트에 가져오기"} -->
 ## Part V - bringing the journal onto the site
 
+<!-- announcement:record {"en":"keeping the entire record within reach","ko":"전체 기록을 손쉽게 확인할 수 있도록 유지하기"} -->
 ### 30 November 2026 - keeping the entire record within reach
 
 After the long journal and supplied Lemonade archive had been pushed, the owner asked for the journal to be readable directly on the IRIS website. The request was specific: put the full text on a page, connect it from the main portal, carry over automatic appearance and the second black mode, and deploy it. A short release announcement or a set of excerpts would not meet that request. The repository document already held the account; the new work was to give that account a place in the website.
@@ -416,6 +455,7 @@ The route became `/development/`. It has its own metadata and canonical URL and 
 
 There was no reason to force the long account into the presentation's slide system. The earlier fullPage requirement applies to Portfolio Shows, where each arrow advances an argument and eventually a scene. A reader needs to follow paragraphs, select text, use browser search, and return to a source. The journal therefore uses ordinary document scrolling. The original landing page retains its GSAP composition, the presentation retains fullPage.js, and the journal has a continuous reading column.
 
+<!-- announcement:record {"en":"one source for the repository and the reader","ko":"저장소와 열람 페이지를 위한 단일 원문"} -->
 ### 30 November 2026 - one source for the repository and the reader
 
 The page reads [this Markdown file](portfolio-development-log.md) during the Next.js build. It does not hold a second edited version in a React string or a separately maintained content array. A future paragraph added to the source therefore becomes part of the next exported reader. The server component emits the complete article in HTML, which also makes it available when JavaScript is disabled. The browser receives the document and the shared site behavior; it does not receive a Markdown parser to reconstruct the article after loading.
@@ -428,6 +468,7 @@ Repository-relative links required their own treatment. Inside a Markdown file u
 
 The two screenshots also needed published asset URLs. Their canonical files remain in `docs/images/development/`. Preparation before development and production builds copies those files into a generated public image directory, which is ignored by Git because it can be reproduced from the tracked sources. The exported article points to `/images/development/initial-portal.png` and `/images/development/portfolio-introduction.png`. The images keep their original alternative text and aspect ratios. They are the same evidence images already included in the journal, not new illustrations of past results.
 
+<!-- announcement:record {"en":"arranging a long document for reading","ko":"읽기 편하도록 긴 문서 배치하기"} -->
 ### 30 November 2026 - arranging a long document for reading
 
 The desktop layout gives the text a bounded column and puts the contents beside it. The serif title and part headings keep a connection to the main portal's typography, while the body uses the existing sans-serif face. Paragraph spacing and line height carry the reading rhythm. The design does not add card borders, decorative shadows, or text-hover movement. Source links have persistent underlines so their purpose remains visible without a hover effect.
@@ -438,6 +479,7 @@ The commit sequence remains a table. On a small screen it may be wider than the 
 
 The same Lemonade code and markup contract used elsewhere informed this implementation: scoped styles within the existing foundation, native controls, stable fragments, meaningful headings, visible keyboard focus, and checks against actual rendered content. The supplied package remains in the repository as a reference archive. None of its archived installer instructions or agent configurations became part of the deployed reader.
 
+<!-- announcement:record {"en":"sharing appearance and the hidden gesture","ko":"공유되는 외관과 숨겨진 제스처"} -->
 ### 30 November 2026 - sharing appearance and the hidden gesture
 
 The reader uses the root layout's existing color-mode bootstrap and `DeepModeEasterEgg` component. No second storage key, page-specific preference, or visible theme switch was introduced. In automatic light appearance the reading surface is white with black text. In automatic dark appearance it is black with white text, while the footer follows the existing opposite-surface treatment. In Deep mode the reading surface stays black and the footer uses the shared near-black panel color. The source screenshots retain their own captured content in every mode.
@@ -446,6 +488,7 @@ The wordmark is connected to the same delegated logo gesture as the main page. A
 
 Text selection also comes from the existing tokens. Ordinary article text uses the global selection pair, while the footer uses the panel selection pair. The shared thin scrollbar rules apply to the document, the contents area when it needs to scroll, and the table wrapper. These choices keep the new page attached to the behavior already developed and corrected in Part II, rather than creating another mode with a similar name and different rules.
 
+<!-- announcement:record {"en":"checking the source before release","ko":"출시 전 원문 검증"} -->
 ### 30 November 2026 - checking the source before release
 
 The first complete reader build passed linting and TypeScript checks and exported the new route with the existing portal, presentation and transcript. The postbuild step normalized four Windows static-segment filenames, including the new route's payload. The three new journal tests checked the actual canonical file's headings, anchors, image references and table rows; checked source-relative URL resolution and rejected unsupported URL schemes; and exercised duplicate headings beside an existing fragment and rejection of unsupported raw HTML. The six existing presentation and static-segment tests also passed.
@@ -458,6 +501,7 @@ The same run checked automatic light and dark appearance, stored Deep mode, cont
 
 The browser verification and release evidence for this page are recorded in [the verification notes](verification.md) and [the deployment record](deployment.md). Those records distinguish local interaction checks from the subsequent production upload and HTTP checks. The repository document and the live reader continue to share this source; recording a new implementation should extend the account rather than replace the preceding decisions with a shorter retrospective.
 
+<!-- announcement:record {"en":"making the journal and publication part of every task","ko":"개발기와 출판을 모든 작업의 일부로 만들기"} -->
 ### 30 November 2026 - making the journal and publication part of every task
 
 After the reading edition was live, the owner asked for the working agreement to be written into `AGENTS.md`: every future change must receive a detailed development account, and that work must finish with a site deployment and GitHub push. The four required subjects were the reason for the change, the implementation process, problems and their solutions, and verification results. The owner also explicitly rejected summaries. A short final chat reply can report completion, but it cannot substitute for the development account that remains available on the site.
@@ -480,8 +524,10 @@ This instruction update follows its own delivery rule. The existing Next.js bloc
 
 <a id="date-index-and-third-portfolio"></a>
 
+<!-- announcement:record {"en":"date index and the third portfolio","ko":"날짜 인덱스 및 세 번째 포트폴리오"} -->
 ## Part VI - date index and the third portfolio
 
+<!-- announcement:record {"en":"Indexing the complete journal by date and task","ko":"날짜 및 작업별 개발기 인덱싱"} -->
 ### 1 December 2026 - Indexing the complete journal by date and task
 
 The original reader exposed part titles in its sidebar. This was enough to reach one of the large parts, but it still left the reader to scroll through several related tasks to find a specific gesture, bug, or release. Showing every heading by default would exchange that problem for a long block of navigation before the article on narrow screens. The reader now offers one native disclosure per date, followed by a direct link to the recorded commit sequence. Each disclosure has a task count and contains its titles in reading order. Where a heading includes a time or range, that time appears above its task title without changing the fragment address.
@@ -490,6 +536,7 @@ The Markdown renderer remains the authority for heading identifiers and body HTM
 
 The two grouping tests first failed because the old renderer returned no task index. The implementation then passed them alongside the source fidelity, image, and fragment checks. An initial dependency install failed because the default npm cache was not writable; using a writable cache allowed the locked dependencies to install. The release evidence and limitations are recorded separately in [Verification](verification.md) and [Deployment](deployment.md).
 
+<!-- announcement:record {"en":"Moving the interactive portfolio work into IRIS","ko":"인터랙티브 포트폴리오 작업을 IRIS로 이동"} -->
 ### 1 December 2026 - Moving the interactive portfolio work into IRIS
 
 The interactive work belongs in the public IRIS repository rather than the separate portfolio site. The IRIS home, presentation, and journal remain intact. The new Third Portfolio reader brings the ASCII timeline, two language editions, and the artwork viewer into a separate static route referenced from the existing portal. The artwork uses only files already published by IRIS: the opening composition, the scent guide, and the usage reference. No portrait, private coursework, credentials, or landing assets from the other site were transferred. The illustrations keep their color against monochrome controls.
@@ -500,20 +547,24 @@ The first lint pass flagged raw links to Next.js pages. Those links now use the 
 
 <a id="ai-native-third-portfolio"></a>
 
+<!-- announcement:record {"en":"rebuilding the Third Portfolio as an AI-native hero","ko":"AI-native hero로서 Third Portfolio 재구축"} -->
 ## Part VII - rebuilding the Third Portfolio as an AI-native hero
 
+<!-- announcement:record {"en":"replacing the previous portfolio composition","ko":"이전 포트폴리오 구성 교체"} -->
 ### 1 December 2026 - replacing the previous portfolio composition
 
 The next request changed the Third Portfolio's direction substantially. At the starting revision, [0bedb777](https://github.com/hslcrb/iris-theme/commit/0bedb777), its separate route contained an inset Big Bang ASCII player, artwork gallery, image inspector, and localized editions. The owner now wanted an English-only entrance at `/third-portfolio/en/`, with the hero occupying the experience. The brief described a city being built in ASCII, blue AI infrastructure coming alive, a collapse, and an interactive colored-dot composition surrounding continuously changing introductory text. The earlier gallery and language controls therefore left the rendered Third Portfolio. The previous account remains above because it describes a real, earlier implementation.
 
 The scope stayed inside `hslcrb/iris-theme`. The main portal, presentation, and journal remain separate experiences. The neutral Third Portfolio route and its existing Korean path now render the same English hero, with canonical metadata identifying the English address. This preserves existing entrances without offering a language selector that contradicts the new brief. The route wiring lives in [the shared edition](../app/third-portfolio/edition.tsx) and [the localized route](../app/third-portfolio/[locale]/page.tsx).
 
+<!-- announcement:record {"en":"Establishing the visual target and the motion sequence","ko":"시각적 목표 및 모션 시퀀스 설정"} -->
 ### Establishing the visual target and the motion sequence
 
 The supplied screenshot established the composition: a narrow black header, a dense and regular lattice of colored dots extending to the edges, an irregular black center, and white typography within that quiet space. Blue and cyan dominate the upper field; lime, yellow, cyan, and orange become stronger below. The owner's accompanying [Framer design-template reference](https://www.framer.com/marketplace/templates/categories/design/) provided context, but the attachment was the selected visual target. The screenshot was not republished as a website asset.
 
 The relevant supplied Lemonade guidance and Product Design image-to-code instructions were read before implementation. Their role was to support the chosen composition, native semantics, and verification process. They did not justify adding another collection of sections or selecting a different visual direction. [The design record](superpowers/specs/2026-12-01-ai-native-hero-design.md) captures these decisions. The tall hero uses the existing Manrope typeface and permits ordinary document overflow on short screens instead of manufacturing length through empty sections.
 
+<!-- announcement:record {"en":"Building the city, the dot field, and the identity","ko":"도시, 도트 필드 및 아이덴티티 구축"} -->
 ### Building the city, the dot field, and the identity
 
 [AiNativeHero](../app/third-portfolio/AiNativeHero.tsx) coordinates the HTML, controls, and Canvas 2D artwork. Meaningful copy remains selectable HTML; the canvas is decorative. [The scene renderer](../app/third-portfolio/hero-scene.ts) constructs a perspective ground plane, overlapping layers of towers, windows, rooflines, antennas, connected data paths, and server racks from characters. Blue and cyan highlights distinguish the AI infrastructure from the earlier construction. The city then contracts toward the center before the dot composition expands into place.
@@ -524,18 +575,21 @@ The dots occupy a regular grid rather than an unconstrained particle cloud. Cach
 
 The [scoped styles](../app/third-portfolio/AiNativeHero.module.css) reserve space during typing, keep the clay icon at the right of its role, and size its height at `0.7em`, following the requested proportion. Four separately generated transparent illustrations represent publishing, development, partnership, and talent. The normal asset pipeline trims empty padding, preserves aspect ratio and alpha, and encodes compact WebP files within a 290-by-160-pixel box. [The asset-source record](../public/images/third-portfolio/SOURCES.md) documents the subjects and conversion. Their empty alternatives avoid repeating the adjacent role names.
 
+<!-- announcement:record {"en":"Correcting intermediate defects and checking fallback behavior","ko":"중간 결함 수정 및 폴백 동작 검증"} -->
 ### Correcting intermediate defects and checking fallback behavior
 
 The initial city renderer was too dim. Its architecture and infrastructure needed clearer separation from black, so the palette, illuminated windows, and rack details were strengthened in blue and cyan. This was a correction to the generated scene, not evidence of a completed browser review. An independent source review also found that the keyboard skip link could focus the introductory heading while its parent still had zero opacity. Its activation now calls the same `skipIntro` function as the visible control, advancing to the readable introduction before fragment focus.
 
 Pause and resume share the timeline clock; replay resets it, and skip advances it. Hidden-tab handling suspends animation and clears the previous timestamp so returning cannot fast-forward through unseen scenes. Reduced-motion preference selects the completed still and a stable Publisher role. The initial HTML supplies the complete identity and real destinations before scripting. These behaviors were implemented explicitly; browser confirmation is distinguished below from model tests and source inspection.
 
+<!-- announcement:record {"en":"Verification before release","ko":"배포 전 검증"} -->
 ### Verification before release
 
 The release preparation passed `npm run lint`, `npm run typecheck`, four `npm run test:hero` tests, five `npm run test:journal` tests, and `npm run build`. [The hero tests](../scripts/test-ai-native-hero.mjs) check phase boundaries, all four role cycles, reduced-motion output, and clock behavior around pausing and delayed frames. The journal checks cover the existing reader contract. The successful build establishes that the static export compiles; it does not establish visual fidelity or working browser interactions.
 
 Local browser inspection encountered two concrete environment blockers. The connected Chrome attempt to open `terminal.local:4173` returned `ERR_BLOCKED_BY_CLIENT`. The cloud preview attempt returned “Site Unavailable” with HTTP 403. Neither attempt produced a rendered local hero suitable for visual approval. Consequently, this entry makes no local browser verification claim. The existing Cloudflare target is the next release-verification surface, with observed outcomes to be recorded in [Verification](verification.md) and [Deployment](deployment.md).
 
+<!-- announcement:record {"en":"Release verification","ko":"배포 검증"} -->
 ### Release verification
 
 The release candidate was inspected on the real production origin in connected Chrome. The desktop review observed the ASCII skyline and blue infrastructure, the subsequent dot field, and all four fully typed roles with their matching decoded clay images. Native replay, pause, resume, and skip controls were exercised. Activating the keyboard skip link brought the page to the live phase with the heading at full opacity. The Publisher icon measured approximately 51.8 pixels high beside 74-pixel role text, consistent with the authored `0.7em` ratio. The desktop page had no horizontal overflow and its recorded console contained no warnings or errors.
@@ -554,8 +608,10 @@ The final verification run also passed the six existing presentation and static-
 
 <a id="ai-native-hero-complete-account"></a>
 
+<!-- announcement:record {"en":"the complete AI-native hero implementation and release account","ko":"제8부 - 완전한 AI-native hero 구현 및 출시 기록"} -->
 ## Part VIII - the complete AI-native hero implementation and release account
 
+<!-- announcement:record {"en":"expanding the account into a record another contributor can follow","ko":"다른 기여자가 따라올 수 있도록 기록으로 확장하기"} -->
 ### 1 December 2026 - expanding the account into a record another contributor can follow
 
 After the hero was published, the owner explicitly asked for the common repository journal and the on-site Development Journal to explain the work in much greater detail. The request covered the procedure, intermediate implementation, corrections, screenshots, publication, and commits, so another agent could understand how the result had been reached. Part VII had recorded 1,365 words and three inline screenshots. It established the direction and principal outcomes, but omitted several integration steps, the renderer's own inspection failures, the exact asset preparation, and much of the browser and publication sequence. This part supplies that missing account while preserving Part VII and the older parts as dated history.
@@ -564,6 +620,7 @@ The reconstruction used the actual application, its Git diff, the working-sessio
 
 The dates in this account use Asia/Seoul. A retained commit or deployment timestamp is an exact event in the publication history; it is not a reconstructed start time for an earlier coding session. The account does not manufacture individual timestamps for image captures or an exact duration for every experiment. Where an intermediate file was overwritten, that loss is stated. The [companion evidence inventory](evidence/ai-native-hero-2026-12-01.json) preserves image dimensions, byte counts, SHA-256 fingerprints, the original release identifiers, and the unsuccessful HTTP probe totals in a form another contributor can inspect alongside this prose.
 
+<!-- announcement:record {"en":"Establishing the repository boundary and the starting implementation","ko":"저장소 경계 및 시작 구현 설정"} -->
 ### Establishing the repository boundary and the starting implementation
 
 The repository at the start was [0bedb777c8ad324e86bf48a832e6606c8e7b9f9e](https://github.com/hslcrb/iris-theme/commit/0bedb777c8ad324e86bf48a832e6606c8e7b9f9e), the previous production-release and stylesheet-recovery receipt. The explicit working boundary was `hslcrb/iris-theme`, and the principal public address was `/third-portfolio/en/`. This mattered because a separate portfolio repository and other personal sites existed in the wider project context. No application code, asset library, database, or deployment from those other repositories was substituted for the requested IRIS change.
@@ -574,6 +631,7 @@ The root `AGENTS.md` required a full canonical journal, publication to the exist
 
 The locked dependencies were installed with `npm ci --no-audit --no-fund`. The actual installed versions included Next.js 16.4.6, React 19.3.1, and TypeScript 6.0.3. The installed Next.js material for server/client boundaries, route layout, and static export was read before the route change. The project already had Manrope, Lucide icons, and GSAP, but the new hero did not need a second animation library or a new database. Its procedural scene could be expressed with the browser's Canvas 2D API and the existing React application.
 
+<!-- announcement:record {"en":"Reading the visual brief and assigning independent file ownership","ko":"시각적 브리프를 읽고 독립적인 파일 소유권 할당하기"} -->
 ### Reading the visual brief and assigning independent file ownership
 
 The attached 1024 by 663 image was the primary visual source. It showed a narrow black header, a regular field of colored dots touching the viewport edges, a large irregular black pocket, and white text in that pocket. Blue, cyan, and violet were prominent above; brighter lime, yellow, and warmer patches appeared below. The requested result was an IRIS introduction in this visual relationship. The source site's logo, navigation labels, and investment-related paragraph were not copied into the portfolio.
@@ -584,18 +642,21 @@ The implementation was divided into file ownership that allowed parallel work wi
 
 The renderer interface was agreed before integration: `drawHeroScene(context, width, height, elapsedMs, pointer, reducedMotion)`. That kept canvas drawing independent of DOM access and allowed the renderer author to produce deterministic frames while the component was still being built. It also made the first missing-module typecheck understandable: the integration referenced the agreed file before the parallel renderer task had created it. The later successful typecheck tested the assembled implementation. The original diagnostic text was not retained, so this account records the observed missing dependency without inventing a compiler quotation.
 
+<!-- announcement:record {"en":"Replacing the route without erasing its earlier history","ko":"이전 기록을 지우지 않고 라우트 교체하기"} -->
 ### Replacing the route without erasing its earlier history
 
 The request replaced the previous localized portfolio composition with one English hero. In the preceding implementation, the shared edition imported the Big Bang player, artwork inspector, bilingual copy, language links, and three artwork references. The [edition change](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fddf92dca9b4a526cc47b234/app/third-portfolio/edition.tsx) removed that composition and returns only `AiNativeHero`. This removed those elements from the rendered route; it did not delete their historical modules or the journal account of their development.
 
 The [neutral entrance](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fddf92dca9b4a526cc47b234/app/third-portfolio/page.tsx) stopped mounting `ChooseBrowserLanguage`. The [locale route](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fddf92dca9b4a526cc47b234/app/third-portfolio/%5Blocale%5D/page.tsx) still statically generates `en` and `ko`, rejects other locale values, and renders the same edition for both. Consequently, the old Korean address remains usable but displays English; it is not an HTTP redirect. Both entry definitions point canonical metadata to `/third-portfolio/en/`. The sitemap drops the Korean duplicate, and localized Open Graph metadata becomes English. No browser-language decision remains in the active route.
 
+<!-- announcement:record {"en":"Dividing the implementation into three responsibilities","ko":"구현을 세 가지 책임으로 나누기"} -->
 ### Dividing the implementation into three responsibilities
 
 The [design specification](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fddf92dca9b4a526cc47b234/docs/superpowers/specs/2026-12-01-ai-native-hero-design.md) records the choice of Canvas 2D for the procedural artwork while retaining actual HTML for identity, descriptions, navigation, and controls. The timeline produces values from elapsed time; the renderer draws a reproducible scene; the React component owns the browser lifecycle. This division lets the text and drawing share one clock without placing readable copy inside a bitmap.
 
 The [component](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fddf92dca9b4a526cc47b234/app/third-portfolio/AiNativeHero.tsx) keeps elapsed time, pause state, reduced-motion state, and a refresh function in a ref. React state carries the visible frame and button state. Pointer coordinates have their own ref. Four image requests are started when the canvas effect initializes, before their corresponding roles necessarily appear. Image loading is not awaited, so the entrance is not blocked by a decorative asset.
 
+<!-- announcement:record {"en":"One timeline, with deliberately overlapping reveals","ko":"의도적으로 중첩된 공개 연출이 포함된 하나의 타임라인"} -->
 ### One timeline, with deliberately overlapping reveals
 
 The [timeline](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fddf92dca9b4a526cc47b234/app/third-portfolio/hero-timeline.ts) defines `INTRO_DURATION = 6500`, `ROLE_START = 5650`, and `ROLE_DURATION = 4200`, all in milliseconds. Its phase labels are construction below 2600, connection from 2600 to 4100, collapse from 4100 to 4800, reveal from 4800 to 6500, and live thereafter. Negative elapsed values clamp to zero, and a nonfinite value becomes zero in this model.
@@ -606,6 +667,7 @@ Each role occupies 4200 milliseconds. Its entrance finishes after 420 millisecon
 
 Descriptions fade in for 350 milliseconds after typing completes and follow the exit opacity. The caret toggles every 460 milliseconds until erasure finishes. Publisher and Developer each finish typing at local time 736; `(your) Partner` finishes at 956, and `A-HumanResource` at 1000. Reduced motion selects a complete Publisher role directly, independent of elapsed time.
 
+<!-- announcement:record {"en":"Constructing a city from characters","ko":"문자들로 도시 구축하기"} -->
 ### Constructing a city from characters
 
 The [renderer](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fddf92dca9b4a526cc47b234/app/third-portfolio/hero-scene.ts) first builds reusable glyph records containing coordinates, character, palette index, appearance time, deterministic seed, and an infrastructure flag. The ground uses 19 perspective rays and eight horizontal bands. A horizon at 72% of the stage height anchors two overlapping building layers. Widths below 650 use a nominal count of 18 foreground towers; wider scenes use 26, with four additional towers in the background layer. Offscreen glyphs are rejected.
@@ -614,6 +676,7 @@ Seeded hashes vary tower dimensions and build delays; index-based rules define r
 
 Each glyph builds over 260 milliseconds with a small upward settling movement. Infrastructure pulses, selected windows activate during the connection phase, and a narrow construction highlight climbs the skyline. Collapse uses a smoothstep between 4100 and 4800: coordinates contract toward the center, a small swirl offsets them, glyph size shrinks, and opacity disappears near the end. This is a procedural sequence, not playback of a city video.
 
+<!-- announcement:record {"en":"Preserving a regular dot lattice and a readable center","ko":"규칙적인 도트 격자와 가독성 있는 중심 유지하기"} -->
 ### Preserving a regular dot lattice and a readable center
 
 The scene cache belongs to the canvas context through a `WeakMap` and is rebuilt when CSS width or height changes. Its pitch is the greater of 7.5 pixels below 650px or 8.5 pixels otherwise, and `sqrt(width × height / 17500)`. Extra boundary rows and columns mean 17,500 is a sampling target rather than an exact hard maximum; the code describes approximately 18,000 samples for ordinary layouts.
@@ -624,6 +687,7 @@ The central void is an irregular ellipse centered at 50.5% width and 46% height.
 
 Pointer influence reaches 19% of the smaller stage dimension. Nearby dots move outward by at most a factor based on `pitch × 1.7`, become slightly larger, and shift color; HTML stays fixed. Touch pointer events are ignored, and reduced motion ignores pointer influence. Dots are grouped by palette index and filled in batches, without allocating a particle object per frame. These choices explain the intended rendering budget; they do not establish a measured frame rate or battery result.
 
+<!-- announcement:record {"en":"Owning animation, resize, and teardown","ko":"애니메이션, 리사이즈 및 해제(teardown) 관리"} -->
 ### Owning animation, resize, and teardown
 
 The component obtains an opaque 2D context and listens to a `ResizeObserver` on the stage. The canvas backing store uses CSS dimensions multiplied by device pixel ratio, capped at 1.5 below 600px and 1.75 otherwise. The context transform restores CSS-pixel drawing coordinates after resizing. Dimensions and elapsed time remain separate, so resizing rebuilds geometry without restarting the story.
@@ -632,6 +696,7 @@ Animation uses `requestAnimationFrame`, with paint intervals of `1000 / 24` belo
 
 Refresh cancels the pending animation callback, clears the previous timestamp, paints the current state, and schedules work only when motion is allowed. Visibility changes cancel work and clear that timestamp; returning starts from the retained elapsed value. Cleanup cancels both the regular and initial callbacks, disconnects the observer, removes media-query, visibility, and pointer listeners, and replaces the exposed refresh callback with a no-op. The weakly held cache needs no global manual deletion.
 
+<!-- announcement:record {"en":"Controls, semantic copy, and fallback boundaries","ko":"컨트롤, 의미론적 복사 및 폴백 경계"} -->
 ### Controls, semantic copy, and fallback boundaries
 
 Pause updates the shared playback ref and the button’s `aria-pressed` state; resume reuses the same elapsed value. Replay sets elapsed time to zero and clears pause. Skip assigns `ROLE_START + 1400`, or 7050 milliseconds, giving a live frame with the full Publisher role. Skip preserves an existing paused state. Repeated control actions operate on this shared state and cancel the previously scheduled frame, rather than creating independent animation timers.
@@ -642,6 +707,7 @@ Initial state is `heroFrame(0, true)`, deliberately exposing the complete introd
 
 An initial reduced-motion preference immediately draws the final still and keeps complete Publisher text. A runtime change to reduced motion sets elapsed time to 6500, cancels ongoing work, and draws the still; switching back resumes from the stored value. The CSS also disables transitions and animations under that preference. The still renderer fixes its wave time to zero and ignores pointer changes, so elapsed-time changes cannot animate its output.
 
+<!-- announcement:record {"en":"Reserving text width and fitting the clay assets","ko":"텍스트 너비 예약 및 클레이 에셋 맞춤"} -->
 ### Reserving text width and fitting the clay assets
 
 The [CSS module](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fddf92dca9b4a526cc47b234/app/third-portfolio/AiNativeHero.module.css) places hidden full strings behind typed text to reserve their width. This prevents the current role and icon from shifting sideways character by character, though total width can change between roles. The role uses inline flex alignment, a `0.22em` gap, and a nonshrinking image at `height: 0.7em; width: auto`. The image’s aspect ratio remains intact instead of forcing every subject into a square.
@@ -650,12 +716,14 @@ The [asset record](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fdd
 
 At 320px the stage has 18px side padding, leaving 284px. Ordinary role text bottoms out at 29px, while the longer talent role uses 24px. Mobile hides the edition label and process navigation, retains contact navigation, and reduces the role window to 68px. The stage minimum is 640px on mobile, 680px through tablet, 720px ordinarily, and 860px on very wide displays. These are minimum heights, so short screens scroll naturally instead of clipping the entire hero into a fixed viewport.
 
+<!-- announcement:record {"en":"Why separate clay illustrations were needed","ko":"별도의 클레이 일러스트레이션이 필요했던 이유"} -->
 ### Why separate clay illustrations were needed
 
 The brief asked for a transparent claymorphism icon immediately to the right of each rotating identity: Publisher, Developer, (your) Partner, and A-HumanResource. The generation prompt targeted a recognizable silhouette around 48 pixels tall. The final responsive styling also needed it to work much smaller: 16.8 CSS pixels for Talent and 20.3 for the other roles at a 320-pixel width, up to 51.8 pixels on desktop. Their role was decorative reinforcement of words already present in the page. They were not replacements for accessible text, photographs of portfolio work, or evidence of physical objects. Four individual assets were generated rather than a combined sheet, so each could retain its own natural proportions and be selected with its corresponding role.
 
 The Imagegen skill was read before generation. The built-in image-generation tool was used directly; no external image API, API key, CLI fallback, stock library, downloaded icon pack, or manually authored 3D model was involved. There was no source photograph or reference image supplied to these four calls. Coherence came from the common written art direction. Calling the results “hand-sculpted” would be inaccurate: they are generated raster illustrations with the appearance of soft sculpted material.
 
+<!-- announcement:record {"en":"The prompts and actual generation","ko":"프롬프트와 실제 생성"} -->
 ### The prompts and actual generation
 
 Each request used `transparent_background: true`. Four independent tool calls were started together through `Promise.allSettled`, with one subject per call. The shared prompt was:
@@ -668,6 +736,7 @@ The upper-left lighting, rounded volume, simplified details, and pastel palette 
 
 The tool wrote four PNGs into the workspace's `generated_images/` directory. Their original filenames were `exec-2f9c1ef8-07c2-450b-bc75-1ba40826120c.png` for publisher, `exec-ed75eee8-be8a-40a0-8a55-5950d7719a4b.png` for developer, `exec-9d2f6e40-4284-475f-a392-73eb24d4d5b4.png` for partner, and `exec-0f41bac7-4ea5-49cf-8cc4-ad8e1defb5b6.png` for talent. They were copied into the project's asset directory under meaningful role names, leaving the generated originals in place.
 
+<!-- announcement:record {"en":"Transparency and the padding issue","ko":"투명도 및 패딩 문제"} -->
 ### Transparency and the padding issue
 
 Every generated PNG was 1254 × 1254 pixels in RGBA mode. Pillow was used to read metadata and inspect the alpha channel; it was not used to edit the artwork. All four alpha channels contained values from 0 to 255. Fully transparent pixel counts were 751,449 for publisher, 1,157,339 for developer, 983,871 for partner, and 952,566 for talent. These checks established real transparency rather than a painted checkerboard or black backdrop. They did not establish that every interior pixel was fully opaque; many nonzero alpha values were intermediate values.
@@ -676,6 +745,7 @@ The first important integration finding was that square PNG dimensions did not m
 
 A second alpha inspection compared thresholds 4, 16, 32, and 64. Very faint nonzero pixels extended beyond the substantial object area. At threshold 4, the bounds already closely matched the recognizable forms: publisher `(183,99,1047,1167)`, developer `(53,341,1194,1006)`, partner `(23,291,1224,1025)`, and talent `(105,155,1132,1151)`. This supported normalizing transparent margins before the files were integrated. The observation was a sizing and delivery issue, not a failed generation or a claim that the original artwork needed creative correction.
 
+<!-- announcement:record {"en":"Preparing the actual website files","ko":"실제 웹사이트 파일 준비"} -->
 ### Preparing the actual website files
 
 The primary agent explicitly requested normal web asset preparation. The installed Sharp package was available through the project dependency tree; its version was subsequently confirmed as 0.35.6. A short Node script processed publisher, developer, partner, and talent in sequence. For each PNG it applied `.trim({ background: '#00000000', threshold: 4 })`, then `.resize({ width: 290, height: 160, fit: 'inside', withoutEnlargement: true })`, then `.webp({ quality: 88, alphaQuality: 100, effort: 6 })`.
@@ -691,6 +761,7 @@ These settings removed surrounding transparent padding, kept the original aspect
 
 The final four files total 37,860 bytes, compared with 3,734,632 bytes for the original PNGs. This is a file-size observation, not a measured page-load benchmark. The production filenames are `publisher.webp`, `developer.webp`, `partner.webp`, and `talent.webp` beneath `public/images/third-portfolio/`. The project PNG copies were moved into ignored `.lemonade/hero/source-icons/`; they are retained as local working sources and are not public deployment assets. There was no source sheet to crop: the sources remain four separate generated images.
 
+<!-- announcement:record {"en":"Integration meaning and verification limits","ko":"통합의 의미 및 검증 한계"} -->
 ### Integration meaning and verification limits
 
 The final metadata check confirmed RGBA output and an alpha range of 0–255 for every WebP. The optimized developer and partner files were reopened immediately after processing to check their silhouettes, edges, and color separation. During this journal reconstruction, all four WebPs were reopened and their dimensions, byte counts, and alpha metadata were checked again against the retained sources. No visual generation defect requiring another call was observed. These were direct asset inspections, not browser tests, colorimeter measurements, assistive-technology tests, or perceptual compression scores.
@@ -699,6 +770,7 @@ The committed [hero stylesheet](https://github.com/hslcrb/iris-theme/blob/0c40a4
 
 The committed [hero component](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fddf92dca9b4a526cc47b234/app/third-portfolio/AiNativeHero.tsx) supplies each role's native image width, height 160, and an empty alternative because the written role supplies the meaning. The precise generation subjects and processing settings are retained in the immutable [SOURCES.md](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fddf92dca9b4a526cc47b234/public/images/third-portfolio/SOURCES.md). Actual desktop/mobile rendering, longest-role fit, animation timing, network loading, and deployment verification belong to the primary agent's integration record and should be described only from that separately observed evidence.
 
+<!-- announcement:record {"en":"Building and correcting the renderer's own inspection setup","ko":"렌더러 자체의 검증 설정 구축 및 수정"} -->
 ### Building and correcting the renderer's own inspection setup
 
 The renderer contributor first tried to inspect the scene through Node's experimental TypeScript stripping and an ESM import of `@napi-rs/canvas`. That attempt returned `ERR_MODULE_NOT_FOUND`, even though a CommonJS `require.resolve` had already found the installed package in the primary runtime. The working command used CommonJS `require('@napi-rs/canvas')` and dynamically imported the TypeScript renderer. This changed the inspection helper; it did not add a server-side canvas dependency to the website.
@@ -717,6 +789,7 @@ The renderer contributor also ran an ephemeral pixel-output assertion command on
 
 A standalone TypeScript command initially returned `TS5112` because explicit input files were combined with the project configuration. Adding `--ignoreConfig` and explicit module settings produced a successful renderer check, and ESLint also passed for that file. Node's module-type warning was left as an environment/tooling observation; the repository's package type was not changed just to suppress it. These small failures belong in the development history because they explain how the inspection evidence was produced and why it is distinct from the later browser review.
 
+<!-- announcement:record {"en":"Recorded integration failures and corrections","ko":"기록된 통합 실패 및 수정 사항"} -->
 ### Recorded integration failures and corrections
 
 The working-session record states that the first typecheck ran before the separately developed `hero-scene.ts` module existed. It failed on that temporary missing integration dependency, then passed after the renderer arrived. The literal original diagnostic was not retained in the available record; no error number or reconstructed quotation belongs in the journal.
@@ -725,6 +798,7 @@ The recorded intermediate city was too dim. Its blue/cyan palette, illuminated w
 
 Independent review found that the original keyboard skip link could focus the heading while its parent remained at opacity zero during the intro. Adding `onClick={skipIntro}` preserved native fragment behavior while advancing the displayed state. The later browser record observed the live phase and heading-parent opacity one. Review also identified unrelated generated vendor line-ending changes; the release record says they were restored before publication.
 
+<!-- announcement:record {"en":"What the automated tests actually establish","ko":"자동화된 테스트가 실제로 입증하는 것"} -->
 ### What the automated tests actually establish
 
 The [hero suite](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fddf92dca9b4a526cc47b234/scripts/test-ai-native-hero.mjs), invoked by `npm run test:hero`, contains four tests. The phase test samples 0, 2599, 2600, 4099, 4100, 4799, 4800, 6499, and 6500 milliseconds; it also checks completed progress, an initially empty title, and the complete title at 6000. The role test checks the exact four strings, empty text at each start, complete text and opacity above 0.99 at local 1700, erased text at 4000, and the next index at 4200.
@@ -733,6 +807,7 @@ The reduced-motion test samples 0, 3300, and 18000, expecting live phase, Publis
 
 Recorded release checks passed lint, type checking, these four tests, five journal tests, six presentation/static-segment tests, production build, and whitespace checking. The export check found the complete canonical journal rendering, 56 headings, five image files, English content in three entrances, and no temporary helper. Those are historical results for this release, not fresh results for the later journal expansion.
 
+<!-- announcement:record {"en":"Trying local preview and identifying what had actually failed","ko":"로컬 미리보기를 시도하며 실제로 무엇이 실패했는지 식별하기"} -->
 ### Trying local preview and identifying what had actually failed
 
 The application compiled before visual approval. An ignored preview wrapper was prepared under `.lemonade/hero/preview/`, and the development process reported readiness on port 4173. The local preview relay also reported its own listening address. Those messages established that startup had been attempted; they did not establish that the connected browser could reach the process. A server saying “ready” and a page being visibly rendered are separate observations.
@@ -743,6 +818,7 @@ No screenshot from either failed preview was used as proof of the implemented pa
 
 The first candidate contained 114 files and 6,002,339 bytes. It was created as Worker version `f9a99c3b-98c3-4af0-987d-834c1f578606` and deployed under `95ae3f97-fc61-4dd5-b3a2-fac2fb995548`. That candidate already had the corrected city, optimized role assets, and keyboard skip correction. The later detailed journal and its screenshots were still being completed. Consequently, the candidate was sufficient for visual review of the hero but was not the final journal-bearing release.
 
+<!-- announcement:record {"en":"Inspecting the city and complete roles in the actual browser","ko":"실제 브라우저에서 도시와 완성된 역할들을 검사하기"} -->
 ### Inspecting the city and complete roles in the actual browser
 
 The connected browser reloaded the real `/third-portfolio/en/` route and exposed the new English navigation and introduction. The old player/gallery was no longer the rendered page. Browser DOM inspection found the semantic heading and real link destinations, while screenshots showed the regular colored-dot field extending below the header. The initial desktop CSS viewport measured 1920 by 919; saved screenshots were 1916 by 917. That small output difference is retained in the evidence record rather than silently treating those files as a perfect 1920-pixel comparison source.
@@ -763,6 +839,7 @@ The Developer capture shows the complete full-width composition, the real header
 
 The desktop console check recorded no warnings or errors, and the measured page did not overflow horizontally. These results apply to the inspected desktop session. The tests for all four role strings, the still photographs of complete states, and the control operations support different claims: model correctness, visible composition, and interaction behavior respectively. None of them is presented as a frame-by-frame screen recording or a physical-device performance benchmark.
 
+<!-- announcement:record {"en":"Replacing an ineffective viewport override with measured responsive frames","ko":"효과 없는 뷰포트 오버라이드를 측정된 반응형 프레임으로 교체하기"} -->
 ### Replacing an ineffective viewport override with measured responsive frames
 
 The browser's advertised viewport override was tried for mobile inspection. It accepted the requested size, but the subsequent DOM measurement still reported a width of 1920. The override was checked on the explicitly selected browser handle and in a newly opened preview tab; the requested narrow size still was not reflected in the actual document. A desktop screenshot produced after those calls could not be counted as a mobile result. The ineffective override was reset when the test ended.
@@ -787,6 +864,7 @@ A screenshot and its following DOM query are separate moments in a running anima
 
 The iframe session also logged duplicate declarations of `pickerOverlay` from a `chrome-extension://` script. That provenance was retained. The desktop site's empty warning/error log and the iframe session's extension messages are different observations. No site-origin error was reported in the iframe review, but the whole session was not described as an empty console.
 
+<!-- announcement:record {"en":"Comparing the implementation with the supplied visual target","ko":"구현 내용을 제공된 시각적 목표와 비교"} -->
 ### Comparing the implementation with the supplied visual target
 
 The exact 1024 by 663 implementation capture shows Publisher fully typed with its page icon. The reference and this capture were placed together in one 2048 by 703 image: two unchanged 1024 by 663 content regions beneath a 40-pixel caption band. The design reviewer opened this combined input, then inspected the original reference and all eight browser images. Separate memories of two images were not treated as a side-by-side comparison.
@@ -801,6 +879,7 @@ The first normalized comparison found no actionable P0, P1, or P2 finding, so no
 
 At the time of the first hero release, the supplied reference and paired comparison were stored under `docs/design/` for repository review. They were not the hero's runtime background. This documentation follow-up copies the paired comparison's exact bytes into the reader's canonical image directory so the public development account can show the comparison inline. That is a new publication of development evidence; it does not change the live canvas artwork or erase the earlier account of how the original release used the reference.
 
+<!-- announcement:record {"en":"Freezing the export and excluding unrelated generated changes","ko":"내보내기 고정 및 관련 없는 생성된 변경 사항 제외"} -->
 ### Freezing the export and excluding unrelated generated changes
 
 The completed implementation passed ESLint, TypeScript, the four hero tests, the five journal tests, the six existing presentation/static-segment tests, and the production export. The successful build logs identify Next.js 16.4.6 and generation of all 11 reported static outputs, including the original portal, reader, presentation, transcript, neutral Third Portfolio, and English/Korean compatibility routes. Both retained hero builds reported zero static-segment filename normalizations. The four-filename correction described in an earlier Windows release is historical and was not borrowed as a result for this build.
@@ -811,6 +890,7 @@ An independent export check called the actual journal renderer and looked for it
 
 The resulting frozen export contained 122 files and 8,504,041 bytes. These figures describe that historical hero release. The later journal expansion adds text and development figures and therefore needs a new export with new measurements. An agent reproducing this process should never copy the old hash or file count into a newer receipt simply because the application code has not changed.
 
+<!-- announcement:record {"en":"Publishing the source through GitHub's object APIs","ko":"GitHub의 object API를 통한 소스 게시"} -->
 ### Publishing the source through GitHub's object APIs
 
 Public repository cloning was available, but the local `gh` environment had no authenticated account. The already connected GitHub interface could create Git objects and update the existing branch. Publication therefore used that interface rather than requesting a new credential, enabling Actions, or creating a different repository. The implementation stayed in the same public `hslcrb/iris-theme` source history.
@@ -823,6 +903,7 @@ For each binary object, the returned Git blob identifier was compared with the l
 
 The commit was created with the old main commit as its parent and the message “Rebuild Third Portfolio as an English AI-native hero.” It became [0c40a472a7bfb303fddf92dca9b4a526cc47b234](https://github.com/hslcrb/iris-theme/commit/0c40a472a7bfb303fddf92dca9b4a526cc47b234), recorded at 11:56:57 KST. The branch update used `expected_sha` for the observed old head and `force: false`. A changed head would have required inspection rather than an overwrite. After success, `git fetch origin main` retrieved the actual published commit and a soft reset aligned the local working branch with it while preserving the verified files. The working tree was clean.
 
+<!-- announcement:record {"en":"Uploading the static assets and activating the final Worker version","ko":"정적 자산 업로드 및 최종 Worker 버전 활성화"} -->
 ### Uploading the static assets and activating the final Worker version
 
 The deployment helper recursively walked `out/` and built a full manifest of public asset paths, sizes, and content identifiers. Each identifier used SHA-256 over the Base64 file bytes followed by the extension, truncated to 32 hexadecimal characters for the asset API. The upload session returned only the missing hash buckets. A full manifest still described the intended release, while deduplication avoided resending content already stored by previous candidates.
@@ -839,6 +920,7 @@ The Worker version was created as an assets-only version with compatibility date
 
 The final deployment was created at 11:58:15.866571 KST on 1 December 2026, corresponding to `2026-12-01T02:58:15.866571Z`. The source annotation points to `0c40a472a7bfb303fddf92dca9b4a526cc47b234`. These are the actual identifiers for the hero release; the documentation follow-up will have its own later source and release records.
 
+<!-- announcement:record {"en":"Recording the failed HTTP verification without disguising its result","ko":"결과를 숨기지 않고 실패한 HTTP 검증 기록하기"} -->
 ### Recording the failed HTTP verification without disguising its result
 
 A bulk public-origin verification script was prepared after deployment. It mapped exported `index.html` files to their public directory URLs, fetched the 122 files with a limited thread pool, compared response SHA-256 values with the frozen files, and also requested the temporary helper and an unknown route. The first attempt stopped immediately because the current Python executable did not have the `requests` package. The helper was changed to Python's standard-library `urllib.request` and `urllib.error`, avoiding an unnecessary dependency installation.
@@ -849,6 +931,7 @@ The `robots.txt` response contained 2,676 bytes and differed from the local stat
 
 No access-control or WAF setting was weakened to force a passing bulk fetch. The final receipt distinguishes the frozen export's file count, the API-confirmed deployment, and the actual browser outcome. It expressly does not describe 122 successful live checks or a byte-for-byte origin certification. The failed totals are preserved in the [evidence inventory](evidence/ai-native-hero-2026-12-01.json), including the mismatched `robots.txt` hashes and the separate negative-route results.
 
+<!-- announcement:record {"en":"Verifying the final public page, journal, and lazy images","ko":"최종 공개 페이지, 개발기, 그리고 지연 로딩되는 이미지 검증"} -->
 ### Verifying the final public page, journal, and lazy images
 
 The original public hero was reloaded after the final deployment. The browser observed the live phase with playback running, a decoded Developer image, the expected English copy, and no horizontal overflow. Its recorded warning/error log was empty. This was a fresh final-origin observation after the candidate review; the earlier candidate's responsive captures were still valid visual evidence for the unchanged hero implementation, but they were not relabeled as newly captured after the final release.
@@ -859,6 +942,7 @@ Native scrolling brought the evidence area into loading range. The city and desk
 
 The browser also opened the former helper URL and displayed the actual 404 page. The useful public hero tab was retained for review, while the temporary preview service was stopped. Upload credential files were removed, unrelated vendor changes were absent, and the local source was aligned with the published branch. Browser publication success and the deployment record were the production evidence; the unsuccessful HTTP path remained explicitly unsuccessful.
 
+<!-- announcement:record {"en":"Making the commit trail readable and separating receipts from rendered history","ko":"커밋 트레일을 읽기 쉽게 만들고 수령 기록을 렌더링된 히스토리와 분리하기"} -->
 ### Making the commit trail readable and separating receipts from rendered history
 
 The original commit ledger at the end of this journal is explicitly a record of the earlier development period. It is preserved in that scope. The following chain identifies the later hero work, including which commit actually supplied the application and which only recorded release outcomes. This makes the history inspectable without assuming that the latest documentation-only commit is the version named in the Worker annotation.
@@ -873,6 +957,7 @@ The application diff can be inspected directly through the [starting-revision-to
 
 A new chapter in `docs/portfolio-development-log.md` is different: it changes the website's source content and must be built and deployed. Completing this follow-up requires source publication and a new website release. Its source commit, Worker version, deployment identifier, and fresh reader-verification results will be recorded after verification in the current sections of [Deployment](deployment.md) and [Verification](verification.md). Keeping those identifiers outside the rendered narrative prevents a release from repeatedly changing its own source merely to include its own final commit hash.
 
+<!-- announcement:record {"en":"Preparing this expanded chapter for the shared repository and reader","ko":"공유 저장소 및 열람 페이지를 위해 확장된 이 장을 준비함"} -->
 ### Preparing this expanded chapter for the shared repository and reader
 
 This follow-up began with a clean working tree at `1bcd078ff3ab00130904b1bbb6c5342c2e2e3ca2` and a fresh read of the remote main ref. The existing narrative and public fragments were saved for comparison. The renderer author reconstructed its actual inspection history; the asset author checked the originals and optimized images; the code reviewer audited the fixed application revision; and the design reviewer reopened the reference, comparison, and all browser captures and checked the publication/HTTP records. Their working notes were integrated into this canonical chapter rather than committed as competing development journals.
@@ -887,6 +972,7 @@ The website continues to read the complete Markdown source through `getDevelopme
 
 The publication workflow for this chapter requires fresh checks of the earlier parts' preservation, local source/image links, unique fragment IDs, exact equality between the rendered canonical body and exported article, and the bytes of the referenced figures. It also requires the journal tests and a production export of the expanded source. After publication, the live reader needs inspection for the new anchor, full expanded text, task-index destinations, and loaded evidence images. Those checks must be recorded from their actual results, separately from the earlier hero-release tests. Their detailed outcome belongs to this documentation release's own receipt, while this chapter preserves the implementation and publication history that prompted it.
 
+<!-- announcement:record {"en":"A practical reading path for the next agent","ko":"다음 에이전트를 위한 실질적인 읽기 경로"} -->
 ### A practical reading path for the next agent
 
 An agent continuing the hero should first read the fixed [design specification](https://github.com/hslcrb/iris-theme/blob/0c40a472a7bfb303fddf92dca9b4a526cc47b234/docs/superpowers/specs/2026-12-01-ai-native-hero-design.md), then follow the code links in this chapter. `hero-timeline.ts` owns the identity/phase clock; `hero-scene.ts` owns the procedural visual response; `AiNativeHero.tsx` owns browser lifecycle and native controls; `AiNativeHero.module.css` owns responsive composition and role/icon geometry. The route files determine the English compatibility behavior. These responsibilities should be checked together when a timing or layout change crosses a boundary.
@@ -897,14 +983,17 @@ For a documentation change, edit this canonical journal and keep older accounts 
 
 <a id="suwon-narrative-hero"></a>
 
+<!-- announcement:record {"en":"Suwon, from restoration to a living field","ko":"제9부 - 수원, 복원에서 살아있는 현장으로"} -->
 ## Part IX - Suwon, from restoration to a living field
 
+<!-- announcement:record {"en":"continuing the existing hero with a local narrative","ko":"지역적 기록을 담아 기존 히어로를 이어가기"} -->
 ### 1 December 2026 - continuing the existing hero with a local narrative
 
 This task began at `99aa1670b614722d2617df6442df5e73b87a713f`, after the previous hero and its expanded implementation account had been published. The owner asked to strengthen the existing interactions: the dense dots should breathe in luminance, come into and out of focus, carry a more visible color flow, and respond more richly to the pointer. The four roles should transition smoothly at approximately one and a half times their original speed. The opening should gain a specific sequence: an existing small town, cranes restoring Hwaseong, new buildings and Suwon Station, Flying Suwon rising with a following camera, and celebratory sparks becoming the final dots. The personal significance was part of the artistic brief; no claim about local pride was added to the interface.
 
 Before editing, the repository agreement, chronological journal, current release records, active hero components and the supplied nested Lemonade entry point were inspected. The exact initial remote main ref and tree were recorded. A shallow public clone succeeded and the work moved to `feat/suwon-narrative-interactions` inside the same repository. The locked dependencies installed successfully with `npm ci`; the command printed an npm proxy-configuration warning and an ESLint deprecation warning, neither of which was treated as an application build failure. The installed Next.js client-boundary documentation was consulted. An initial attempt used a `.mdx` documentation suffix; the installed guide is `.md`, which was then read successfully.
 
+<!-- announcement:record {"en":"Finding the discontinuities before changing the speed","ko":"속도를 변경하기 전 불연속 지점 찾기"} -->
 ### Finding the discontinuities before changing the speed
 
 The current browser showed the established full-width dot lattice, irregular dark center, white introductory hierarchy, clay illustrations, native controls and English navigation. The supplied Framer design-template tab was also inspected as context. It was not downloaded, purchased or used to replace the selected layout. Product Design's existing-target guidance and Lemonade's animation, markup and narrative resources informed this scoped extension. Magnific's operating guidance was read, but the requested artwork is a live procedural character scene; no paid media generation was needed.
@@ -913,12 +1002,14 @@ Source inspection established two concrete causes of stepping. The component gat
 
 The visual target stays the existing hero. A video sequence was considered but would separate the opening from live interaction and require a different playback surface. A new WebGL renderer would add an unnecessary runtime and fallback. Extending Canvas 2D lets landmarks, fireworks, pointer response and the dot field share the existing clock. The recorded [design specification](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/docs/superpowers/specs/2026-12-01-suwon-narrative-design.md) and [implementation plan](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/docs/superpowers/plans/2026-12-01-suwon-narrative.md) make those implementer choices explicit.
 
+<!-- announcement:record {"en":"Assigning ownership and preserving the surrounding application","ko":"소유권 할당 및 주변 애플리케이션 보존"} -->
 ### Assigning ownership and preserving the surrounding application
 
 The work was divided by file responsibility before implementation. One contributor created `suwon-scene.ts` for landmark geometry, construction, camera and sparks. Another owned the role timeline, component, scoped stylesheet and timeline tests. The integration contributor retained `hero-scene.ts` for the final field and coordinated evidence, the canonical journal, publication and deployment. A separate contributor read the complete history and verified the established release path through read-only Cloudflare calls. The latter initially described a deployment helper as new after looking at its clone-time timestamp, then corrected the observation: `scripts/cloudflare-assets.mjs` was already tracked and byte-identical to the initial commit.
 
 The shared scene interface uses elapsed milliseconds and CSS-pixel dimensions. `drawSuwonScene` draws transparent artwork into the caller's canvas; `getSuwonSpark` supplies deterministic ember coordinates for the last scene and the first dot-transition frame. The original page routes, main portal, presentation, transcript, appearance/Deep-mode behavior, role assets and native journal renderer remain outside the implementation scope. All public interface text remains English. The brief's geographical sequence is an artistic construction narrative, not a claim that the landmarks were literally built together in that order.
 
+<!-- announcement:record {"en":"Giving each part of the story enough time to be understood","ko":"이야기의 각 부분이 이해될 수 있도록 충분한 시간을 부여함"} -->
 ### Giving each part of the story enough time to be understood
 
 The previous 6.5-second opening had four main visual actions: generic construction, connection, contraction, and reveal. The new brief had several more specific subjects whose order mattered. Compressing a damaged wall, restoration cranes, a station, new towers, a balloon ascent, and fireworks into that same interval would make their presence difficult to distinguish. The implementer chose a 13.2-second introduction, with the existing skip control available throughout. This is a pacing decision for the requested narrative, not a requirement to make every later visitor watch a long animation before reaching readable content.
@@ -937,6 +1028,7 @@ The [updated timeline](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narr
 
 The headline's opacity uses a smoothstep from 11,000 to 11,850 milliseconds. “A new-generation” types from 11,100 over 530 milliseconds; “AI native.” types from 11,500 over 550 milliseconds. The first role starts at 12,200, while the field is still settling. These overlapping times are deliberate. There is no second page load or separate introductory player between the city and the identity. The same elapsed value determines what the canvas draws, which phase caption appears, and how much of the semantic HTML introduction is visible.
 
+<!-- announcement:record {"en":"Starting with an inhabited place and restoring the fortress in layers","ko":"거주지가 있는 장소에서 시작하여 성곽을 층층이 복원함"} -->
 ### Starting with an inhabited place and restoring the fortress in layers
 
 The new [Suwon renderer](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/suwon-scene.ts) stores character records rather than drawing a pre-rendered movie. Each glyph has CSS-pixel coordinates, its text, a shade, an appearance time, a completion duration, and a flag distinguishing existing material from new work. Rooflines, small windows, a street plane and a low ridge are already present in the first frame. Their darker blue makes the later cyan construction legible without suggesting that the city begins as an empty black site.
@@ -945,6 +1037,7 @@ The fortress silhouette combines staggered masonry, an arched opening, explicit 
 
 Scaffolding is drawn in front of the restoration and retires after its work is complete. The cranes have more than a vertical line and a horizontal boom: their braced masts, counterweights, moving trolleys, suspended hooks and small character cargo units establish how the pictured work is happening. The restoration crane and the later tower/station cranes have separate activity intervals. Because their positions derive from elapsed time, pause stops the work at the displayed instant, and replay reconstructs it without leaving an old crane animation running behind the new one.
 
+<!-- announcement:record {"en":"Building the later skyline and station without losing the earlier town","ko":"이전 마을을 잃지 않으면서 이후의 스카이라인과 스테이션 구축하기"} -->
 ### Building the later skyline and station without losing the earlier town
 
 Modern towers begin their schedules from 4,300 milliseconds. They do not all scale upward together. Their floors follow one another, with return faces, roof details and antennas arriving as the physical forms complete. Fine aerial data connections finish after the structures, keeping the technological character of the earlier hero while making its construction order easier to read. The existing town remains a separate layer beneath this development.
@@ -953,6 +1046,7 @@ Suwon Station is expressed through a long glass facade, repeated roof spans, an 
 
 The narrow composition was authored separately where necessary. On a wide canvas, the station is to the fortress's right. On a compact canvas it moves below the fortress, allowing both to remain readable instead of treating a phone as a crop of the desktop skyline. A later narrow-frame inspection also found that the balloon's initial position overlapped the gate's right roof. Its compact horizontal position moved to 78% of scene width; the wide composition retained 57%. This is a concrete responsive correction within the scene geometry, separate from the responsive CSS of the HTML heading and controls.
 
+<!-- announcement:record {"en":"Following the balloon with the same camera clock","ko":"동일한 카메라 클록을 사용하여 풍선 추적하기"} -->
 ### Following the balloon with the same camera clock
 
 Inflation begins before ascent, so the balloon is visibly part of the completed city before it becomes the camera's subject. Its perimeter, internal ribs, equator, suspension lines, basket and tether are characters. The tether remains an identifiable connection to the city rather than letting the object appear abruptly as an unrelated circle in the sky.
@@ -961,6 +1055,7 @@ The ascent uses one smoothstep from 7,000 to 9,320 milliseconds. That value move
 
 Camera values are recomputed from the requested elapsed time. No independent camera timer or accumulated transform is retained between frames. This matters for replay, direct inspection at a later time, and resizing during the sequence. The renderer saves and restores the caller's canvas state around its transforms; screen-space fireworks can then remain in their intended positions without inheriting the city zoom.
 
+<!-- announcement:record {"en":"Making the celebration and the final dots share positions","ko":"celebration과 마지막 점들이 위치를 공유하도록 만들기"} -->
 ### Making the celebration and the final dots share positions
 
 Three fireworks begin at 9,220, 9,580 and 9,930 milliseconds. A short rising spark precedes each burst. Cyan, gold and lavender give the celebration variation while anticipating colors already used in the final field. Their offsets and expansion are deterministic, so successive development captures can inspect the same state rather than compare unrelated random arrangements.
@@ -971,6 +1066,7 @@ The first burst design filled a radial disc. In the offline image it read more l
 
 From 10,800 to 13,200 milliseconds, the field uses an eased expansion from those origins toward its regular positions. Firework opacity decreases over 10,800–11,300, the remaining city and balloon fade through their own overlapping intervals, and `drawSuwonScene` stops drawing from 11,600. The parent releases its construction cache when the overall intro reaches 13,200 or reduced motion selects the final still. Describing these separate intervals avoids the misleading impression that the entire city disappears at one exact phase boundary.
 
+<!-- announcement:record {"en":"Correcting transparent wireframes and preserving real intermediate evidence","ko":"투명한 와이어프레임 수정 및 실제 중간 증거 보존"} -->
 ### Correcting transparent wireframes and preserving real intermediate evidence
 
 The first offline city captures established that the masonry and roof geometry existed, but also exposed a readability problem: background house roofs and tower windows remained visible through the fortress, station and balloon. The image resembled several transparent wireframes placed over one another. The primary contributor independently identified the same issue in a narrow capture. This was a visual integration defect in the scene, not evidence that the underlying landmark records were missing.
@@ -979,6 +1075,7 @@ The correction separated skyline, town, fortress and station layers, added black
 
 The renderer contributor retained early captures under their original names. Later files use `-v3` and `-final` suffixes, including the revised narrow balloon position. Unlike the overwritten early dim studies described in Part VIII, these files retain actual intermediate states. They can support a real before/after discussion if published with those distinctions. A final filename alone does not turn an offline canvas image into a browser screenshot, and this account keeps the two evidence types separate.
 
+<!-- announcement:record {"en":"Caching completed characters and then bounding their surfaces","ko":"완료된 캐릭터 캐싱 및 표면 경계 지정"} -->
 ### Caching completed characters and then bounding their surfaces
 
 Directly drawing every finished character on every frame exposed a software-rendering cost. A 45-frame Node Canvas sample around late construction at 1440 by 850 measured approximately 72.78 milliseconds at the median and 85.48 at its sampled 95th percentile. Thousands of already completed glyphs were being shaped and painted repeatedly. This was an offline diagnostic of the renderer under `@napi-rs/canvas`; it was not a browser frame-rate measurement.
@@ -991,6 +1088,7 @@ Independent review then identified a resource risk in four unrestricted full-siz
 
 `releaseSuwonScene(context)` sets both dimensions of each allocated surface to zero, clears the layer map, and removes the weakly keyed scene entry. Resizing invokes release before replacing geometry. Repeated release is harmless. Without `OffscreenCanvas`, the glyph renderer retains its direct-drawing fallback. The allocation budget describes each authored surface, not the complete browser or GPU memory footprint, and the direct fallback has no measured device-performance certification in this work.
 
+<!-- announcement:record {"en":"Adding living light without losing the recognizable lattice","ko":"인식 가능한 격자 구조를 유지하면서 생동감 있는 빛 추가하기"} -->
 ### Adding living light without losing the recognizable lattice
 
 The integration remained in [hero-scene.ts](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/hero-scene.ts). Cached positions, multiscale noise, the existing irregular center mask and a 64-color palette continue to establish the field's composition. The pitch is at least 7.5 pixels on compact scenes or 8.5 on wider ones and grows with viewport area. Its sampling formula targets roughly 17,500 cells, with boundary rows and columns making the actual count somewhat larger. It is therefore not described as an exact hard maximum of 17,500 particles.
@@ -999,6 +1097,7 @@ Three related variations make the field less static. Traveling waves shift color
 
 The center remains a protected reading area. The existing irregular elliptical mask is applied before pointer and ripple effects. Nearly empty mask values are omitted instead of being repopulated whenever the user presses near the heading. The headline stays in HTML and is not displaced with the canvas. The interaction can move and brighten light around the identity without making the words chase the pointer or placing a new interface layer over them.
 
+<!-- announcement:record {"en":"Replacing a costly per-dot glow path with one bounded composite","ko":"비용이 많이 드는 점별(per-dot) 글로우 경로를 경계가 지정된 합성(composite) 방식으로 교체하기"} -->
 ### Replacing a costly per-dot glow path with one bounded composite
 
 The first new focus treatment used a small sprite atlas and copied a soft image for individual dots. It was intended to avoid creating a blur filter for every particle, but the software inspection path exposed a substantial cost. Some rendering attempts ended with process exit 137. A separate three-frame probe recorded approximately 2,047, 1,700 and 133 milliseconds, with reported resident memory around 2.16 GB. Exit 137 records how those processes ended; it is not, by itself, proof of a browser out-of-memory diagnosis or a complete explanation of the operating system's decision.
@@ -1009,6 +1108,7 @@ The glow surface uses a maximum scale of one half and a 400,000-pixel budget. It
 
 Repeating the same three-frame software probe after the change produced approximately 84, 68 and 65 milliseconds, with reported resident memory about 92.7 MB. These values describe the same diagnostic method, not an achieved browser refresh rate. A separate retained 1440-by-850 integrated-renderer sample recorded its own minimum, mean and maximum times of about 90.90, 101.91 and 133.23 milliseconds. It was a different sample and is kept separate rather than selecting only the fastest number as a general performance claim. The concrete conclusion is that the revised inspection no longer showed the earlier per-dot copying cost and memory growth; actual device smoothness still required browser observation.
 
+<!-- announcement:record {"en":"Smoothing pointer response and letting a press leave a wave","ko":"포인터 반응을 부드럽게 하고 누를 때 파동이 남도록 하기"} -->
 ### Smoothing pointer response and letting a press leave a wave
 
 The existing outward distortion was retained and expanded. The pointer lens reaches 23% of the smaller scene dimension. Within that region, dots receive radial displacement, a small tangential component and a bounded contribution from recent movement. They also sharpen and brighten, and their palette position shifts. This couples motion and light so the interaction is visible even where a particular displacement is small.
@@ -1019,6 +1119,7 @@ A primary left-button press on the non-control portion of the stage records a ri
 
 Touch input is more selective. A touch becomes a ripple only after release within 500 milliseconds and within 12 CSS pixels of its starting point. Movement beyond that distance, cancellation, departure or an additional non-primary contact clears eligibility. Touch movement does not operate the hover lens, and the handlers do not prevent native scrolling. Links and buttons are excluded from starting a ripple. These rules implement the requested interaction without turning an ordinary scroll or control activation into an unintended burst.
 
+<!-- announcement:record {"en":"Making the role cadence exactly one and a half times faster","ko":"역할의 리듬을 정확히 1.5배 빠르게 조정함"} -->
 ### Making the role cadence exactly one and a half times faster
 
 The role period changes from 4,200 to exactly 2,800 milliseconds. Its complete four-role loop therefore changes from 16,800 to 11,200 milliseconds. The four strings remain Publisher, Developer, (your) Partner and A-HumanResource, with the same descriptions and clay assets. The implementation does not substitute shorter wording merely to fit the faster motion.
@@ -1027,6 +1128,7 @@ Typing retains the preceding length-dependent completion formula, `(340 + 44 × 
 
 The model returns four stable `roleLayers`, with one entering and the preceding one leaving during a 480-millisecond smoothstep. After the first entrance, their opacity weights sum to one. The previous role begins its exit from its complete resting state at the exact cycle boundary. The fourth-to-first handoff uses the same rule as every other boundary. There is no special reset frame after Talent that would briefly empty the role area.
 
+<!-- announcement:record {"en":"Keeping role images, width and descriptions continuous in the DOM","ko":"DOM 내에서 역할 이미지, 너비 및 설명을 연속적으로 유지함"} -->
 ### Keeping role images, width and descriptions continuous in the DOM
 
 The [component](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/AiNativeHero.tsx) now mounts each role line with a stable key and its own image. All four occupy the same CSS grid area. Invisible full strings continue to reserve typing width, and the shared slot accommodates the widest line. Each role retains its own centered relationship between word and illustration. The existing `0.7em` image height, natural image proportions and smaller responsive Talent type remain in the [scoped stylesheet](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/AiNativeHero.module.css).
@@ -1035,6 +1137,7 @@ The four small WebP images are eager-loaded rather than repeatedly changing the 
 
 Animated role and caption layers are hidden from accessibility APIs. A single complete semantic identity and a stable sentence containing the role descriptions remain available in ordinary HTML. This avoids turning each typed letter and overlapping caption into repeated announcements. The server-rendered initial state and the reduced-motion state both expose complete Publisher wording, its image and a stable description. Canvas availability remains irrelevant to whether the main introduction can be read.
 
+<!-- announcement:record {"en":"Correcting overlapping lines after the first continuity test passed","ko":"첫 번째 연속성 테스트 통과 후 겹치는 라인 수정"} -->
 ### Correcting overlapping lines after the first continuity test passed
 
 The first role implementation solved the empty interval but did not yet provide enough physical separation during the overlap. Its 22-pixel cubic entrance and exit placed the two role baselines only 5.5 pixels apart at the midpoint, when each line had opacity 0.5. Caption offsets were reduced by another factor of 0.3, leaving only 1.65 pixels between their baselines. Independent review correctly identified that constant summed opacity establishes coverage, not legibility. Two partially visible sentences can still sit almost on top of one another.
@@ -1043,6 +1146,7 @@ A fixed 52-pixel travel was considered. The actual type ranges from a 24-pixel T
 
 The numeric `y` values returned by the model are consequently percentages consumed by `translateY(...%)`, not pixel distances. That unit change is part of the interface between the model and component. The new eighth test checks the resulting boxes at 8-millisecond intervals while both layers have opacity above 0.2. It exercises the current regular/Talent line-height pairs for desktop and narrow/wider mobile layouts, requiring the incoming top edge to remain below the outgoing bottom edge. Caption boxes receive a separate check. This supplements the earlier continuity test instead of rewriting it as though it had always checked geometric separation.
 
+<!-- announcement:record {"en":"Separating HTML motion from the canvas paint budget","ko":"HTML 모션을 캔버스 페인트 예산에서 분리하기"} -->
 ### Separating HTML motion from the canvas paint budget
 
 The old animation callback advanced elapsed time but evaluated the entire visible frame only when the canvas's 24/30-rate gate admitted a paint. The updated component evaluates the UI model at `requestAnimationFrame` cadence. A `sameUiFrame` comparison avoids scheduling a React update during unchanged holds, while allowing typing, opacity and transforms to advance on each relevant callback. This separates the smoothness of the real text from the artwork's drawing budget.
@@ -1051,6 +1155,7 @@ The canvas now targets a 60-frame schedule at widths of at least 600 pixels and 
 
 There is still one animation owner. Refresh cancels the pending callback before painting and scheduling another. The elapsed-time helper caps a delayed accepted increment to 100 milliseconds and rejects negative or nonfinite deltas. The updated helper also normalizes an invalid accumulated time safely. Visibility changes clear the prior timestamp and pending touch gesture; returning resumes from retained elapsed time instead of interpreting time spent in another tab as unseen narrative progress.
 
+<!-- announcement:record {"en":"Recording a pointer target during pause without moving the paused frame","ko":"일시 중지된 프레임을 이동시키지 않고 일시 중지 중에 포인터 타겟 기록하기"} -->
 ### Recording a pointer target during pause without moving the paused frame
 
 Review found a specific stale-target sequence: pause with the keyboard, move the pointer within the stage, then resume with the keyboard without moving it again. The first component revision discarded coordinates while paused. On resume, the renderer could still follow an obsolete target because no new pointer event arrived to correct it.
@@ -1059,6 +1164,7 @@ The correction records the latest non-touch coordinates while paused but does no
 
 This distinction between recording input and animating its response is intentional. It also avoids treating a pointer departure as permission to animate a paused field. Resize remains a legitimate reason to redraw the current state at new geometry. The review established the stale-target issue through source behavior and a reproducible input sequence; actual keyboard/pointer execution in the connected browser remains a separate integration check.
 
+<!-- announcement:record {"en":"Preserving skip, replay, reduced motion and cleanup through the new sequence","ko":"새로운 시퀀스를 통해 건너뛰기, 다시 재생, 동작 줄이기 및 정리 유지하기"} -->
 ### Preserving skip, replay, reduced motion and cleanup through the new sequence
 
 Replay resets elapsed time, clears pointer/ripple state and resumes playback. Skip clears that interaction state and sets the clock to `max(INTRO_DURATION, ROLE_START + 1000)`, which is 13,200 milliseconds in this version. That gives a live frame with a complete Publisher line. Skip continues to preserve an existing pause, and the keyboard skip link still invokes the same function before native fragment focus reaches the heading.
@@ -1067,6 +1173,7 @@ A reduced-motion preference selects the completed still immediately and stops sc
 
 Cleanup removes the new pointerdown, pointerup and pointercancel handlers as well as the existing movement, departure, visibility, media-query and resize observers. Both regular and initial animation callbacks are canceled, and the exposed refresh function becomes a no-op. These ownership rules preserve route exit and remount behavior without adding a global timer, a second animation library or a page-specific appearance preference.
 
+<!-- announcement:record {"en":"Recording implementation failures without turning them into product defects","ko":"구현 실패를 제품 결함으로 만들지 않고 기록하기"} -->
 ### Recording implementation failures without turning them into product defects
 
 The role contributor's first attempt to replace the timeline submitted delete and add operations for the same path in one patch. The patch tool rejected that request before modifying the file. An ordinary update patch then succeeded. This was an editing-tool correction, not a runtime failure of the website.
@@ -1075,6 +1182,7 @@ The first fresh seven-test role run passed six cases and failed an exact numeric
 
 One integrated typecheck ran before the concurrently edited `HeroPointer` type contained the agreed optional `ripple` property. The component did not add an unsafe cast to conceal the mismatch. After the shared renderer type arrived, the complete typecheck passed. The dependency tools also printed their existing npm proxy and Node module-type warnings; those messages were not labeled as compiler failures. A whole-tree whitespace check separately caught the build preparation's generated FullPage license/CSS line-ending changes. Those files are unrelated to the new scene and require exclusion or restoration before source publication, rather than inclusion as an accidental part of the visual work.
 
+<!-- announcement:record {"en":"Inspecting actual renderer output and stating what those studies prove","ko":"실제 renderer 출력을 검사하고 해당 연구가 증명하는 바를 기술함"} -->
 ### Inspecting actual renderer output and stating what those studies prove
 
 The scene contributor rendered wide and narrow states through `@napi-rs/canvas`, registering DejaVu Sans Mono under the renderer's Consolas fallback for the inspection process. The first montage, desktop construction and narrow construction images were opened. Revised city, ascent and fireworks images were then rendered and inspected after the silhouette, brightness, radial-ray and mobile-position corrections. The tool-side font registration did not add a downloadable font to the application.
@@ -1085,6 +1193,7 @@ The integration contributor also rendered the combined narrative-to-field path a
 
 An independent reviewer exercised seventeen phase-boundary states at each of five sizes: 320 by 640, 390 by 778, 834 by 680, 1440 by 850, and 3840 by 2160, for 85 instrumented renderer frames. Coordinates and alpha values remained finite, reduced-motion command sequences were identical, and the four narrative layers released and were recreated on replay. After the narrative, only the glow surface within its 400,000-pixel budget remained. Instrumented canvas calls can detect invalid geometry and allocation/lifecycle errors without proving a particular browser's visual quality or refresh rate. The scene-only and integrated-canvas images likewise contain no browser header, HTML identity, native controls or role layout. Their captions and eventual evidence links must preserve that scope.
 
+<!-- announcement:record {"en":"Running the assembled source checks before browser publication","ko":"브라우저 공개 전 조립된 소스 체크 실행"} -->
 ### Running the assembled source checks before browser publication
 
 After the role separation and paused-pointer corrections, the assembled application passed `npm run lint`, `npm run typecheck`, all eight hero tests, all five journal tests, all six presentation/static-segment tests, and `npm run build`. These are fresh checks of the application work at this checkpoint. The hero tests cover narrative boundaries, exact cadence, reading holds, opacity/text coverage through repeated handoffs, boundary continuity, responsive line separation, reduced-motion equality, skip output and paused/delayed/invalid clock inputs. The presentation suite protects the unaffected timing and export-normalization contracts.
@@ -1093,6 +1202,7 @@ The pure tests do not establish browser screenshots, measured frame rate, native
 
 The connected local preview attempt at `terminal.local` was blocked. It did not produce a rendered local page suitable for claiming completion of browser QA. The previously inspected production page was useful as a baseline, but it still showed the preceding implementation. The established public origin therefore became the surface for a candidate deployment and actual integrated inspection of the changed code. Candidate observations are recorded separately below; they do not establish that the later final source and reader have already been released.
 
+<!-- announcement:record {"en":"Checking the established uploader without changing the release machinery","ko":"릴리스 메커니즘을 변경하지 않고 확립된 업로더 확인하기"} -->
 ### Checking the established uploader without changing the release machinery
 
 The release reconnaissance initially inferred that `scripts/cloudflare-assets.mjs` was a new helper from its filesystem timestamp. Git corrected that inference: the file was already tracked and its bytes matched the starting HEAD. The timestamp came from the clone. The helper was retained unchanged rather than extending infrastructure scope during a motion task.
@@ -1101,6 +1211,7 @@ An isolated copy was exercised against small local fixtures with networking expl
 
 The established sequence remains: freeze the verified export, prepare a complete manifest, create an upload session through the authenticated connector, upload only the requested missing buckets, create an assets-only Worker version with the completion token and source annotation, then activate that version separately. Read-only checks at the start still showed the preceding journal release at 100% traffic. The later candidate publication was a distinct action; it is not inferred from those earlier reads or from the offline fixture checks.
 
+<!-- announcement:record {"en":"Inspecting the first browser candidate and retaining its unresolved timing concern","ko":"첫 번째 브라우저 후보를 검사하고 해결되지 않은 타이밍 문제를 유지하기"} -->
 ### Inspecting the first browser candidate and retaining its unresolved timing concern
 
 The primary contributor published a candidate on the existing Worker and inspected the actual route in connected Chrome. Unscaled same-origin frames supplied measured 1440-by-900 and 390-by-844 CSS viewports. The inspected layouts had no horizontal overflow, and the role images loaded. These observations establish that the composed page rendered in those tested sizes; they are stronger evidence for integrated layout than the earlier canvas-only studies.
@@ -1109,6 +1220,7 @@ The same inspection raised a separate concern. Sampled animation-frame intervals
 
 The candidate precedes the final illustrated journal and final release freeze. Its public version and deployment identifiers belong with the release receipts, and its intermediate measurements must remain distinguishable from any subsequent corrected run. Screenshot selection was also deferred until the next inspection, so this chapter does not refer to invented final filenames or relabel an intermediate capture as the completed release.
 
+<!-- announcement:record {"en":"Completing browser evidence, the full reader and the detailed pull request","ko":"브라우저 증거, 전체 열람 페이지 및 상세 풀 리퀘스트 완료하기"} -->
 ### Completing browser evidence, the full reader and the detailed pull request
 
 At this writing checkpoint, the implementation, offline checks and first candidate observations above are recorded; the browser timing investigation and final publication remain in progress. The remaining browser review includes the recognizable restoration and station states, camera-following ascent, distinct fireworks, the shared-position field transition, all four full roles, their overlapping line separation, hover and press response, pause/resume, replay and both skip entrances. The paused-keyboard-pointer sequence identified in review needs an actual interaction check. Narrow views must show the complete longest role and reachable controls, with measured viewport dimensions rather than an assumed emulation result.
@@ -1117,6 +1229,7 @@ Final evidence should distinguish a canvas study from an integrated browser capt
 
 The feature branch is `feat/suwon-narrative-interactions`. Its pull request should explain the original motion limitations, the Suwon scene sequence, exact role-speed change, cache and interaction decisions, real corrections and check results, with direct paths to the evidence. The source commit, Worker version, deployment identifier and actual post-release observations belong in [Deployment](deployment.md) and [Verification](verification.md). Those receipt files can be published after release without repeatedly changing the rendered journal. Any later change to this chapter or its deployed figures requires another export and deployment; the final live reader must not lag behind the canonical account.
 
+<!-- announcement:record {"en":"Establishing a paused baseline for the browser timing investigation","ko":"브라우저 타이밍 조사를 위한 일시 정지된 기준점 설정"} -->
 ### Establishing a paused baseline for the browser timing investigation
 
 The investigation continued after the checkpoint above by pausing the hero and sampling the connected browser's own animation-frame delivery. In that condition, the measurement collected nine intervals across 5,422 milliseconds: the average interval was 602.4 milliseconds and the 95th percentile was 1,001.1 milliseconds. The document reported `visibilityState: "visible"`, document focus was true, and the measured iframe was visible. Pausing stopped the hero's advancing render loop; it did not remove the timing irregularity from the inspection environment.
@@ -1125,6 +1238,7 @@ This comparison changes what can reasonably be concluded from the preceding 315-
 
 The next step therefore separated two questions. Integrated Chrome review could still establish recognizable scenes, DOM layout, loaded assets and actual control behavior. A controlled software drawing comparison could locate a specific expensive operation and check whether changing that operation preserved the intended output. Neither kind of evidence was promoted into an unmeasured device frame-rate claim.
 
+<!-- announcement:record {"en":"Finding the cost inside large compound circle paths","ko":"대규모 복합 원형 경로 내부의 비용 찾기"} -->
 ### Finding the cost inside large compound circle paths
 
 The independent renderer review reproduced the live field through `@napi-rs/canvas` at a 1440-by-850 CSS viewport and device-pixel ratio 1.75. The field already grouped dots into the established color and light buckets. Each bucket, however, placed many spatially scattered circles into a single compound path before filling it. Reducing the number of JavaScript `fill()` calls had not guaranteed a cheap path for the software rasterizer to process. Isolating that operation identified the large compound paths as the dominant cost in this particular reproduction.
@@ -1145,6 +1259,7 @@ Six frames were measured before and after that one path-submission change in the
 
 The final-four-frame mean fell by about 47.8% in this controlled software comparison. Process RSS was approximately 237.7 MB before and 238.1 MB after. That pair does not support a memory-reduction claim, and the code change was not presented as one. These values also belong to a different reproduction from the earlier three-frame glow investigation. Combining their fastest numbers would lose the conditions that make each result interpretable.
 
+<!-- announcement:record {"en":"Checking the small visual difference introduced by bounded paths","ko":"경로 제한으로 인해 발생하는 미세한 시각적 차이 확인"} -->
 ### Checking the small visual difference introduced by bounded paths
 
 Submitting the same circles in separate fills can change rasterization where shapes overlap. The review therefore compared both the drawing inputs and their rendered pixels. At 390 by 778 and 1440 by 850, across six reveal/live times, the recorded per-circle coordinates, colors and alpha values matched the preceding implementation. The largest observed paths, previously 169 circles in one tested configuration and 469 in the other, were bounded to eight. This check directly addressed the risk that the optimization might accidentally change the wave math, bucket membership or reveal positions.
@@ -1153,6 +1268,7 @@ The resulting bitmap was close but not byte-identical. Mean absolute RGB differe
 
 The input, replay, pause and reduced-motion hash checks also passed after the change. The reduced still remained independent of elapsed time and pointer/ripple input. Repeating a paused elapsed value retained the frozen result, and replay continued to reconstruct the earlier scene instead of reusing later narrative state incorrectly. These are renderer checks. They supplement the component tests and actual browser controls below, but do not imply that an operating-system motion preference or a physical touchscreen was exercised.
 
+<!-- announcement:record {"en":"Retaining the offline scene study beside the browser evidence","ko":"브라우저 증거와 함께 오프라인 장면 연구를 유지함"} -->
 ### Retaining the offline scene study beside the browser evidence
 
 The earlier scene work is retained in one canonical montage so that the construction, restoration, ascent and celebration decisions can be reviewed together. The 1862-by-1630 image combines six 1440-by-850 scene studies and two 390-by-778 scene studies. It was rendered offline through the canvas adapter and arranged for inspection. Its panels are scaled within the montage; the montage's overall dimensions are not another browser viewport.
@@ -1163,6 +1279,7 @@ The earlier scene work is retained in one canonical montage so that the construc
 
 Keeping this figure distinct from the following Chrome captures makes the development sequence inspectable. The scene studies helped adjust silhouettes and framing before the composed page could be reviewed. The browser captures then checked whether the same artwork remained legible inside the actual header, stage and controls. Both kinds of evidence are useful, provided their different scope remains visible in the account.
 
+<!-- announcement:record {"en":"Inspecting the connected city, ascent and fireworks in Chrome","ko":"Chrome에서 연결된 도시, 상승 및 불꽃놀이 검사"} -->
 ### Inspecting the connected city, ascent and fireworks in Chrome
 
 The candidate review returned to the actual Chrome page and paused the animation at distinct narrative states. The connected-city state showed the restored fortress pavilion and arch, construction crane, taller buildings, the station's roof and label, and the balloon within the same scene. This established the intended coexistence of the older place and later construction in the browser, beyond the offline glyph study. It also gave the station and restoration enough visible identity to inspect rather than treating the scene as a generic skyline.
@@ -1183,6 +1300,7 @@ The celebration state was also paused and captured. The visible radial bursts co
 
 *Actual Chrome candidate at a paused celebration state, 1440 by 834, cropped from the measured 1440-by-900 iframe with the footer excluded. Colors and burst structure are browser output. The still does not by itself establish motion smoothness or the complete handoff into the live field.*
 
+<!-- announcement:record {"en":"Exercising the controls and checking the narrow role layout","ko":"컨트롤을 조작하고 좁은 역할 레이아웃 검증"} -->
 ### Exercising the controls and checking the narrow role layout
 
 Actual candidate interaction covered pause, resume, replay and skip. In the pause-to-skip sequence, skipping reached the live field while preserving the paused state, matching the intended component contract. Resume then continued motion, and replay restarted the narrative. The review separately observed Publisher, Developer, Partner and Talent in the real DOM, and all four role images decoded. These checks establish that the retained images and role states were available in the integrated page; a static canvas study could not establish either result.
@@ -1211,6 +1329,7 @@ At the narrowest reviewed width, Partner was captured with the full page frame a
 
 The review tab log contained no errors or warnings during these checks. That observation is limited to the inspected tab and review period. No operating-system reduced-motion emulation, physical-touch session, general device-performance certification or achieved-FPS pass is claimed. At this intermediate checkpoint, the earlier paused-pointer issue was supported by its source correction and frozen-input checks. Native pointer and keyboard follow-through was the next targeted check, recorded below.
 
+<!-- announcement:record {"en":"Reviewing the patched living field and executing the pointer sequence","ko":"패치된 라이브 필드 검토 및 포인터 시퀀스 실행"} -->
 ### Reviewing the patched living field and executing the pointer sequence
 
 After the bounded-path correction reached a new candidate, the primary contributor inspected the live page in the actual Chrome tab at 1916 by 917. The canvas measured 1916 by 860, and the document width was 1916. The live Publisher state was readable above the field, with the populated lattice, softer regions and shifting color present in the integrated composition. This wider capture extends the viewport evidence rather than replacing the earlier measured desktop, tablet and narrow inspections.
@@ -1229,6 +1348,7 @@ The targeted stale-pointer sequence then used the native controls. Resume was vi
 
 These final interactions close the specific candidate checks that were still pending in the earlier checkpoint. They provide direct browser evidence for the live field, a click-induced response and the native paused-pointer/resume sequence. Reduced-motion behavior remains supported by the model and renderer checks, and physical touch remains outside the performed review. The paused-baseline scheduling limitation also remains in force: successful native controls and visible deformation are not a measured smoothness certificate.
 
+<!-- announcement:record {"en":"Freezing the illustrated narrative before the final release checks","ko":"최종 릴리스 검증 전의 삽화가 포함된 기록 동결"} -->
 ### Freezing the illustrated narrative before the final release checks
 
 This continuation resolves the candidate investigation into distinct recorded outcomes: the connected-browser RAF samples cannot attribute their delays to hero painting, the bounded-path software comparison demonstrates a specific drawing-cost improvement under stated conditions, and the actual browser review establishes the listed visual, layout, asset and control behavior. The software result does not certify device frame rate, and the browser captures do not certify the later source commit or its export.
@@ -1239,6 +1359,7 @@ After the path-batching change, the assembled source again passed lint, typechec
 
 The final source commit, pull-request result, Worker version, traffic deployment and post-release checks remain reserved for the release receipts. This chapter is ready to hand off for that canonical freeze, without asserting the outcome of a later release step. Keeping those exact identifiers in [Deployment](deployment.md) and [Verification](verification.md) allows the final candidate, source and deployed reader to be compared without repeatedly changing the narrative merely to insert its own new release identifier.
 
+<!-- announcement:record {"en":"Reopening the freeze when screenshot review found an absent headline","ko":"스크린샷 검토에서 헤드라인 누락이 발견되어 동결을 다시 여는 경우"} -->
 ### Reopening the freeze when screenshot review found an absent headline
 
 The preceding freeze checkpoint was reopened after independent visual review noticed that the main headline was missing from the earlier Partner pointer/ripple capture and the narrow Partner capture. The animated role remained visible, which had made those images useful for their original interaction and width checks, but it did not establish that the complete identity was present. Both images are retained above, with captions identifying the failure. Replacing them silently with later captures would obscure the reason for this additional investigation.
@@ -1247,6 +1368,7 @@ Browser inspection found the expected full headline strings in the DOM. The head
 
 Pausing and taking a fresh capture restored the headline with Partner. During other observed running frames, the continuously changing canvas remained visible while the static heading disappeared. The evidence therefore demanded a paint-sensitive integration check beyond the existing model and DOM assertions. It did not prove a particular browser-engine defect, compositing bug or universal canvas interaction. The account records what changed the observed result without assigning an unverified internal cause.
 
+<!-- announcement:record {"en":"Testing paint and stacking changes without mistaking an experiment for a fix","ko":"실험을 수정 사항으로 착각하지 않고 페인트 및 스태킹 변경 사항 테스트하기"} -->
 ### Testing paint and stacking changes without mistaking an experiment for a fix
 
 The first attempt gave the heading its own transform with `translateZ(0)`. That change alone did not prevent the missing headline and was reverted. The next attempt made the canvas and HTML order explicit with canvas `z-index: 0` and identity `z-index: 1`, removed the center's permanent `will-change`, and stopped retaining the headline's inline entrance opacity/transform after its reveal reached one. Those changes clarified the final stacking and removed an unnecessary continuing entrance style, but they also failed to solve the observed disappearance by themselves. The explicit stacking and completed-entrance cleanup were retained for their clearer ownership, without being credited as a demonstrated standalone fix.
@@ -1255,6 +1377,7 @@ A native review button in an ignored temporary harness, labeled “Outline headl
 
 These failed attempts matter because each was plausible from the initial screenshots. Keeping their actual outcomes avoids turning a collection of CSS changes into an unsupported causal story. The temporary colored diagnostic treatment also remained distinct from the intended black landing design. The final candidate retained explicit stacking and the text-sized black backing, but its remaining correction needed a more specific test.
 
+<!-- announcement:record {"en":"Isolating the completed headline's hidden reserve copies","ko":"완료된 헤드라인의 숨겨진 예약 복사본 격리하기"} -->
 ### Isolating the completed headline's hidden reserve copies
 
 On a fresh candidate, another native harness button, “Plain headline,” removed only the hidden `text-reserve` spans inside the `h1`. At that point the visible typed strings were already complete. The button did not apply the yellow outline or red background; the black heading treatment remained. After this isolated DOM change, the headline persisted through pointer movement and a click/ripple, an observed Developer state, and a complete role cycle returning to Publisher. Three screenshots recorded that diagnostic sequence.
@@ -1263,6 +1386,7 @@ The distinction between the heading's reserves and the role reserves is essentia
 
 This experiment identifies a reproducible trigger/workaround within the observed candidate. It does not prove why hidden overlapping grid text affected paint in this browser session, and it does not justify a broad claim that hidden reserve spans are generally defective. The intervention was narrow enough to guide a corresponding source correction, while the unmodified production candidate still needed its own browser inspection.
 
+<!-- announcement:record {"en":"Moving the reserve workaround into the completed-heading lifecycle","ko":"예약 우회 방법을 완료된 헤드라인 라이프사이클로 이동하기"} -->
 ### Moving the reserve workaround into the completed-heading lifecycle
 
 The source correction in [the hero component](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/AiNativeHero.tsx) makes each heading reserve conditional on its own visible string. The pretitle keeps its reserve until `frame.pretitle` equals `"A new-generation"`; the title keeps its reserve until `frame.title` equals `"AI native."`. Completing a line removes that line's exact hidden duplicate. During typing, the reserve still holds the final dimensions. After completion, the visible text supplies those same dimensions itself. Replay can therefore restore the reserves for the incomplete lines through the ordinary render model, without introducing another timer or a one-way DOM mutation.
@@ -1271,12 +1395,14 @@ The semantic identity sentence and role reserves are unchanged. The existing bla
 
 At this writing checkpoint, the conditional-reserve change had been inspected in source and the unmodified candidate was building. The successful temporary-harness sequence above is not relabeled as verification of that new export. Fresh browser captures of the candidate, its full check results and the final release freeze remain to be recorded after they occur. The eight preceding figures remain available, including the two explicitly identified failure captures, so the later result can be assessed against the actual observation that reopened review.
 
+<!-- announcement:record {"en":"Recording that the reserve-only candidate still failed","ko":"예약 공간 전용 후보군이 여전히 실패했음을 기록함"} -->
 ### Recording that the reserve-only candidate still failed
 
 The unmodified candidate with conditional heading reserves did not reproduce the apparent stability of the temporary DOM experiment. After an observed Developer state, the live headline disappeared again. Inspection confirmed that the completed heading contained zero reserve spans and that its full text was still present. The source change had applied; the observed symptom nevertheless remained.
 
 This result limits the conclusion from the three earlier diagnostic screenshots. Removing the spans through the review button had appeared stable over that short sequence, but it was not sufficient to establish the conditional-reserve change as a complete production fix. A transient invalidation or repaint caused by the manual DOM change was one possible explanation, not a demonstrated mechanism. The completed-heading lifecycle remained a reasonable way to retire redundant layout copies, but it could not be credited with resolving the browser observation on its own.
 
+<!-- announcement:record {"en":"Keeping blur on detached surfaces and measuring that change separately","ko":"분리된 표면에서 blur를 유지하고 해당 변경 사항을 별도로 측정함"} -->
 ### Keeping blur on detached surfaces and measuring that change separately
 
 The next isolation step examined a different change from the preceding hero: the live canvas had been using the 2D context's blur filter for its glow composite. The renderer was revised so that blur work stays on detached, bounded canvases. One surface draws the glow circles; a second surface receives their blurred image. The visible DOM canvas then draws that prepared image without a blur filter. The sharp cores retain their existing drawing pass and eight-circle path limit.
@@ -1287,6 +1413,7 @@ This filter isolation also had an independently measured software benefit. In th
 
 Moving the blur was not immediately sufficient to make the headline persist in every observed frame. The first check of that candidate still showed missing text while the older review iframe continued running the preceding renderer in another review tab. That failure is retained here because attributing the eventual visual result solely to filter isolation would omit a material change in the inspection conditions.
 
+<!-- announcement:record {"en":"Repeating the review with one active candidate and ordinary controls","ko":"하나의 활성 후보군과 일반 컨트롤을 사용하여 검토를 반복함"} -->
 ### Repeating the review with one active candidate and ordinary controls
 
 The primary contributor closed the older review tab, then paused and resumed the remaining active hero. Under those conditions, the headline persisted through Publisher, the Developer/Partner handoff, and Talent while native pointer clicks continued. This was followed by a fresh reload with a single active hero. Native Skip, pointer movement and clicks at 360, 700 and 1250, 700 again left the headline visible through Publisher and the Developer handoff. No diagnostic outline, colored background button or DOM-removal button was used in this final review.
@@ -1305,6 +1432,7 @@ For the narrow check, the desktop hero was paused and a fresh review iframe load
 
 The final visual review therefore passed in the conditions actually inspected: the revised renderer and heading lifecycle, ordinary native controls, and one actively running hero at a time. Because the code and the presence of the older concurrent candidate both changed during the investigation, the result cannot be attributed conclusively to one alteration. The evidence supports the final observed behavior and the independent filter-cost improvement; it does not prove which change, or combination of changes, resolved the headline symptom. That distinction remains part of the release record.
 
+<!-- announcement:record {"en":"Retaining the final timing limitation and handing off the canonical source","ko":"최종 타이밍 제한을 유지하며 원문 전달"} -->
 ### Retaining the final timing limitation and handing off the canonical source
 
 A final paired timing sample in the 320-pixel review frame again showed why this environment cannot provide a reliable FPS certification. With the desktop hero paused, the running narrow hero produced 77 measured RAF intervals across 5,038.4 milliseconds, with a mean of 65.43 milliseconds and a 95th percentile of 233.6 milliseconds. The paused narrow baseline produced seven intervals across 5,105 milliseconds, with a mean of 729.29 milliseconds and a 95th percentile of 1,001.1 milliseconds. Both samples reported visible, focused documents. The markedly slower paused baseline remains inconsistent with treating these raw callback intervals as an isolated measure of hero rendering cost.
@@ -1315,6 +1443,7 @@ The [structured evidence record](https://github.com/hslcrb/iris-theme/blob/feat/
 
 The canonical narrative is frozen at this point for the final source checks, export and detailed pull request. The exact source commit, Worker version, active traffic deployment and post-release reader checks belong in [Deployment](deployment.md) and [Verification](verification.md). The final candidate behavior above has been observed; those subsequent publication results remain separate receipts rather than promises embedded in the history.
 
+<!-- announcement:record {"en":"40 Asia/Seoul - revoking acceptance after the published-page reproduction","ko":"40 Asia/Seoul 이후 - 게시된 페이지 재현 후 승인 철회"} -->
 ### 1 December 2026, after 14:40 Asia/Seoul - revoking acceptance after the published-page reproduction
 
 The previous freeze and visual acceptance were reopened after a concrete reproduction on the published page. The source was [0e37a735](https://github.com/hslcrb/iris-theme/commit/0e37a735), associated with Worker version prefix `19909fd3` and deployment prefix `f6c8ff8e`, published at 14:40:14 Asia/Seoul on 1 December 2026. These identifiers distinguish this observation from the earlier candidate checks; the complete publication identifiers belong in the release receipts. The newly observed failure occurred after publication, rather than being inferred from the retained intermediate screenshots.
@@ -1329,6 +1458,7 @@ The successful source checks, deterministic renderer checks and bounded-renderin
 
 The primary contributor and reviewers resumed investigation of the final implementation. The earlier PR draft and release-acceptance wording must be updated after an actual correction and fresh observed results; they must not be used as evidence that this defect is closed. At this checkpoint, no further fix, final browser pass or replacement release is claimed. The preceding account and figures remain intact so the later resolution can be assessed against this explicit reopening.
 
+<!-- announcement:record {"en":"Separating the completed headline from the changing role subtree","ko":"완료된 헤드라인을 변경 중인 역할 서브트리로부터 분리하기"} -->
 ### Separating the completed headline from the changing role subtree
 
 The next structural trial made the heading's update ownership explicit. A memoized `HeroHeadline` receives only the pretitle and title strings. Once both strings are complete, it renders ordinary block text instead of retaining the nested typing grids. The `h1` and its identity/focus target remain stable. During the entrance, the typing markup still reserves the complete line widths; after completion, the headline has no dependency on the continuously changing role-layer values.
@@ -1337,12 +1467,14 @@ The heading and a new `role-sequence` wrapper also received separate `contain: l
 
 Fresh lint, typecheck and all eight hero tests passed for this trial. Those results justified building and inspecting the candidate, but did not establish a browser-paint result. The trial was published around 14:51 Asia/Seoul as Worker version prefix `d8e74714`, deployment prefix `4704b801`. The version identifies the structural experiment and must not be confused with an accepted correction.
 
+<!-- announcement:record {"en":"Rejecting the structural trial after another native-input reproduction","ko":"또 다른 브라우저의 기본 입력 재현 이후 구조적 시도 거부"} -->
 ### Rejecting the structural trial after another native-input reproduction
 
 On the fresh primary page, Skip and the first pointer interaction produced a Developer screenshot with the headline visible. The next pointer movement and click at 1590, 410 was followed by a screenshot in which the headline was absent. A later read-only capture still showed it missing during Talent while the page reported `paused: false`. The initial successful Developer frame therefore did not hold through the subsequent observed running states.
 
 This result rejected the structural trial as a complete solution to the visual defect. The memoized component, ordinary completed text and separate containment boundaries had been implemented, yet the symptom remained. The trial could still clarify ownership in the source, but that architectural clarity was not treated as proof of visual correctness. Acceptance remained revoked, and the investigation continued from this concrete failed run.
 
+<!-- announcement:record {"en":"Testing canvas visibility in a measured review frame","ko":"측정된 검토 프레임 내에서 캔버스 가시성 테스트"} -->
 ### Testing canvas visibility in a measured review frame
 
 The primary page was paused before opening a 1440-by-900 review iframe. A native “Toggle canvas” control in the temporary review helper changed the canvas's CSS visibility to hidden while role animation continued. Screenshots taken at the start and after approximately 24 seconds of wall time showed the headline. The control then restored the canvas's visibility; after pointer interaction and another approximately 12-second wait, the headline was still visible in that 1440-pixel frame.
@@ -1353,6 +1485,7 @@ The waits are recorded as wall time only. The shared animation clock caps delaye
 
 A subsequent whole-browser viewport request for 320 pixels returned, but the readback still reported `innerWidth` of 1920. The override was reset. That ineffective request was not counted as a narrow-viewport test, and further narrow inspection was assigned to a measured iframe. The next implementation trial would request a fresh 2D context with `alpha: true` instead of `alpha: false`. At this checkpoint that change was a new hypothesis under preparation, with no browser outcome claimed. The headline defect and release acceptance remained open.
 
+<!-- announcement:record {"en":"Rejecting the alpha-enabled context after a separately captured failure","ko":"별도로 캡처된 실패 이후 alpha-enabled 컨텍스트를 거부함"} -->
 ### Rejecting the alpha-enabled context after a separately captured failure
 
 The `alpha: true` trial was published at 15:00:49 Asia/Seoul on 1 December 2026 as Worker version `adaf83e9-da46-4345-b0ff-5539c86ab4de`, deployment `d11c6a23-c225-4918-a60e-9ce874525b87`. A fresh page reload and Skip were followed by a later read-only screenshot showing the complete Developer role and headline. The new context option therefore produced a normal visible state at that checkpoint, but that first capture was not accepted as a sustained correction.
@@ -1361,12 +1494,14 @@ The primary contributor then performed native pointer movement and clicks at 150
 
 This result rejected the alpha-enabled context as a solution by itself. The complete strings had appeared after the fresh reload, then the static headline disappeared again during the observed live interaction. Acceptance remained revoked. No previously successful still, passing model test or context-option change overrode this latest browser result.
 
+<!-- announcement:record {"en":"Preparing separate paint and role controls at the failing width","ko":"실패하는 너비에서 별도의 페인트 및 역할 컨트롤 준비"} -->
 ### Preparing separate paint and role controls at the failing width
 
 The next diagnostic preparation moved to a temporary 1920-by-919 review helper, matching the wide case more closely than the earlier 1440-by-900 frame. It added a native “Freeze canvas paint” control intended to suppress the main context's `fillRect`, `fill` and `drawImage` operations while the animation clock and role updates continued. A complementary “Toggle roles” control would hide the role content while retaining its layout space. These controls were designed to distinguish ongoing canvas drawing from the animated HTML subtree without relying only on CSS visibility of the canvas.
 
 At this writing checkpoint, the controls were diagnostic preparation rather than an observed solution. No result from them is claimed here, and they are not part of the intended production interface. The review team was also examining whether drawing cost justified a scheduling correction, but any such change still required its own evidence and browser checks. The issue remained open, and the next account must distinguish what these controlled interventions actually showed from what they were intended to test.
 
+<!-- announcement:record {"en":"Stopping the additional public diagnostic upload after automatic review","ko":"자동 검토 후 추가적인 공개 진단 업로드 중단"} -->
 ### Stopping the additional public diagnostic upload after automatic review
 
 Automatic approval review rejected the attempted upload of the new temporary review helper containing “Freeze canvas paint” and “Toggle roles.” The stated reason was that it would create an unrequested public test surface. The primary contributor informed the owner of the rejected action and its reason. The upload was not retried or routed through another mechanism.
@@ -1375,18 +1510,21 @@ The new 1920-by-919 helper had only been prepared. There are no browser results 
 
 Work continued through a safer path within the existing task: remove the diagnostic helper from the public export, discard the blocked upload's temporary credentials, and use the actual hero candidate's native browser controls alongside internal checks. The continuation did not depend on asking for permission to publish the rejected helper. It preserved the ability to investigate and improve the requested page without introducing another public diagnostic interface. No temporary credential values belong in this account or the repository.
 
+<!-- announcement:record {"en":"Addressing measured drawing cost without claiming a headline cause","ko":"주요 원인이라고 주장하지 않으면서 측정된 드로잉 비용 문제 해결하기"} -->
 ### Addressing measured drawing cost without claiming a headline cause
 
 The reviewer next began implementing scheduling based on measured drawing cost. The intended policy retains the existing 60 Hz wide-screen and 30 Hz compact-screen canvas budgets when drawing is inexpensive, while yielding additional frames to the DOM when canvas work is costly. This responds to a concrete resource concern identified in the software and browser investigation: the changing artwork and HTML must share the rendering opportunity. It is a scheduling correction to be checked on its own terms, not a demonstrated explanation of the missing headline.
 
 The unsuccessful `alpha: true` trial was also assigned to return to the original `alpha: false` context option. Its failed live check supplied no reason to retain that option as a presumed fix. At this checkpoint, scheduling work and the reversion were the next implementation direction; their final code, tests and native-browser results had not yet been recorded. Acceptance remained revoked, and no outcome from the unpublished diagnostic helper was used to justify a closure.
 
+<!-- announcement:record {"en":"Removing the public helper before the next candidate","ko":"다음 후보가 나오기 전에 공개 헬퍼 제거하기"} -->
 ### Removing the public helper before the next candidate
 
 The public review helper was removed in Worker version prefix `5c5b5600`, deployment prefix `b677418b`, at 15:08:10 Asia/Seoul on 1 December 2026. Subsequent prepared manifests contained no review helper. This completed the safer continuation after the blocked diagnostic upload: later candidates could be inspected through the actual page and ordinary native controls, without publishing the proposed additional control surface.
 
 The removal does not create a result for the unpublished “Freeze canvas paint” or “Toggle roles” experiment. Those controls remained preparation only. Keeping the removal and the absence of experimental results explicit prevents the later rendering decision from appearing to rest on a diagnostic that never ran.
 
+<!-- announcement:record {"en":"Retaining the drawing budget while rejecting it as a headline fix","ko":"주요 해결책으로는 거부하면서 드로잉 예산은 유지하기"} -->
 ### Retaining the drawing budget while rejecting it as a headline fix
 
 The cost-aware drawing policy reached the next candidate at 15:12:18 Asia/Seoul, Worker version `4b72359a-a4f5-429b-a841-27d367ee3e76`, deployment `aaff84c7-ce1c-4f92-92c8-6cef3fc03c82`. The implementation measures each synchronous draw. If its cost exceeds half the selected frame interval, it adds a recovery window equal to that cost and yields at least one canvas-free animation callback. The clock and HTML model update before this decision. Inexpensive work retains the 60 Hz wide-screen or 30 Hz compact-screen schedule, and forced control/resize paints can bypass recovery.
@@ -1397,6 +1535,7 @@ The actual primary-page check again began with a complete Publisher role and vis
 
 The drawing budget was retained as a verified resource correction: expensive canvas work should leave opportunities for HTML updates rather than immediately demand another costly draw. It was not retained under a claim that it solved the headline defect. The latest observed failure remained controlling evidence, and acceptance stayed revoked.
 
+<!-- announcement:record {"en":"Choosing one drawing owner for the artwork and decorative headline","ko":"아트워크와 장식용 헤드라인을 위한 하나의 드로잉 소유자 선택하기"} -->
 ### Choosing one drawing owner for the artwork and decorative headline
 
 After the repeated failure with normal DOM content and styles, the next architectural decision moved the two visible decorative headline lines into the main canvas's own final drawing pass. The intended order is artwork first, then headline ink. This assigns the visible text and its surrounding animated field to the same frame owner instead of depending on the separately painted static text over that field. It is a deliberate rendering boundary change, not proof of the browser mechanism behind the earlier disappearance.
@@ -1407,12 +1546,14 @@ The planned canvas text uses font and layout metrics read from the DOM and cache
 
 At this checkpoint the role contributor was implementing that ownership change. Exact source details, text-metric checks, fallback behavior and browser evidence still needed to follow. Drawing the headline last states the intended ordering inside an artwork frame; it is not yet a claim that the new candidate has passed native-input review. The canonical journal remains open for those results, with the budget failure and all prior acceptance reversals intact.
 
+<!-- announcement:record {"en":"Recording the private narrow-wrapper limitation","ko":"프라이빗 좁은 래퍼(narrow-wrapper)의 제한 사항 기록"} -->
 ### Recording the private narrow-wrapper limitation
 
 A private, script-free `data:` HTML wrapper was prepared in the browser with only a 320-by-740 iframe of the real public hero. It required no public upload. The browser's security policy rejected the navigation because only HTTP and HTTPS protocols were allowed. The attempt was not retried through another URL, protocol or surface, and the policy was not weakened. It produced no responsive result.
 
 This is a limitation of the attempted review method, not an application failure. Native inspection of the actual HTTPS hero continued. The earlier measured 320- and 390-pixel browser captures remain historical evidence for their earlier candidates; they do not establish narrow-layout acceptance of the new canvas-headline architecture. A supported fresh narrow inspection is still required before making that later responsive claim.
 
+<!-- announcement:record {"en":"Implementing and checking the canvas headline's measurement contract","ko":"캔버스 헤드라인의 측정 계약 구현 및 검증"} -->
 ### Implementing and checking the canvas headline's measurement contract
 
 The implementation added [a dedicated headline measurement and drawing module](https://github.com/hslcrb/iris-theme/blob/feat/suwon-narrative-interactions/app/third-portfolio/hero-headline.ts). Measurement runs during the existing resize work and a guarded `document.fonts.ready` callback. It reads the full-label spans' DOM rectangles and computed font style, weight, size, family, kerning, letter spacing, color and line height. It subtracts the center's actual `DOMMatrix` translation from those rectangles so the cached coordinates preserve fractional CSS positions without applying the entrance displacement twice.
@@ -1423,6 +1564,7 @@ The headline is drawn after the artwork and before the cost-aware scheduling mea
 
 The first typecheck exposed a compatibility-branch issue: TypeScript's canvas declarations treated `letterSpacing` as mandatory, so an `in` check narrowed the older-context branch to `never` and produced TS2339. Runtime detection was changed to `Reflect.has`. The subsequent lint, typecheck, twelve hero tests and whitespace check passed, and an independent recording-context review passed the measurement/drawing contracts. These were internal checks, not browser acceptance. The implementation also has a stated interaction tradeoff: the hidden decorative spans no longer show a native selection highlight, although their semantic content remains in HTML. The initial server-rendered and no-context fallback behavior is supported by the source, without claiming a new JavaScript-disabled browser session.
 
+<!-- announcement:record {"en":"Rejecting the canvas-ink candidate after the second pointer pass","ko":"두 번째 포인터 패스 이후 캔버스-잉크 후보를 거부함"} -->
 ### Rejecting the canvas-ink candidate after the second pointer pass
 
 The canvas-ink candidate was published at 15:26:03 Asia/Seoul on 1 December 2026 as Worker version `9c751047-118a-45db-9522-cbdc23de782d`, deployment `df7af037-27dc-43d4-b73f-f213c7830328`. DOM inspection confirmed the active canvas-headline class, decorative-span opacity zero, a transparent heading background and complete semantic text. The inspected page had entered the intended canvas-text path rather than merely retaining its visible HTML fallback.
@@ -1433,12 +1575,14 @@ The second pointer pass clicked at 650, 730 and then 1690, 550. A separate subse
 
 Native Pause, Replay, Pause and Skip were then exercised; the resulting state still reported `paused: true` and phase `live`. That confirms the observed control/state sequence. It is not evidence that the missing headline had been corrected, and it does not expand the internal rendering contracts into a successful browser result. Acceptance and the canonical freeze remained revoked.
 
+<!-- announcement:record {"en":"Preparing complete-frame presentation after the canvas-text recurrence","ko":"canvas-text 재발생 이후 전체 프레임 프레젠테이션 준비"} -->
 ### Preparing complete-frame presentation after the canvas-text recurrence
 
 The next trial changes how a finished artwork frame reaches the visible canvas. Its intended design draws the entire artwork and the final headline into a detached canvas with the same dimensions as the visible canvas, then presents the completed result with one image copy. The visible canvas would no longer be cleared before the separate scene and text operations are performed. This moves the presentation boundary from a sequence of visible-canvas operations to one completed-frame blit.
 
 The decision addresses rendering ownership and presentation order. It does not establish that a partially presented frame caused the preceding screenshot, nor does it identify a browser-engine mechanism. The new backing surface, resize handling, complete-frame draw and final copy still require source review and actual native-input inspection. At this checkpoint they were the next implementation trial, with no corrected browser outcome claimed. The initial good canvas-ink frames and the later failed Developer frame remain part of the same observed candidate history.
 
+<!-- announcement:record {"en":"Stopping at the owner's request and preserving an honest review boundary","ko":"소유자의 요청에 따른 중단 및 정직한 검토 경계 유지"} -->
 ### 1 December 2026 - Stopping at the owner's request and preserving an honest review boundary
 
 The owner explicitly asked to stop and finish the session. Further development, browser experiments and production deployments were therefore stopped. The work is being preserved as a draft pull request rather than described as a fully accepted release. The implemented Suwon narrative, living-dot interactions, faster role cadence, measured drawing schedule and semantic/canvas headline architecture remain available for review; the intermittent missing-headline capture is still unresolved.
@@ -1451,8 +1595,10 @@ The feature branch remains separate from `main`. The final checkpoint includes t
 
 <a id="complete-bilingual-portfolio"></a>
 
+<!-- announcement:record {"en":"a complete, bilingual portfolio around the work","ko":"파트 X - 작업물을 중심으로 한 완전한 이중 언어 포트폴리오"} -->
 ## Part X - a complete, bilingual portfolio around the work
 
+<!-- announcement:record {"en":"resuming with a new brief below the landing","ko":"랜딩 페이지 아래의 새로운 브리프와 함께 재개"} -->
 ### 1 December 2026 - resuming with a new brief below the landing
 
 The owner reopened the work after the explicit stop recorded in Part IX. The new request was larger than another adjustment to the Suwon sequence: complete the Third Portfolio below it, make the 2026 employment-linked work the first substantive content, and provide enough evidence to understand both the result and the decisions that produced it. The requested page needed school and department, the author's own portrait, qualifications, tools and AI practice, project detail pages, original presentations and Figma destinations. It also needed English as the default and a usable Korean edition. The owner rejected a light overall design, unnecessary small labels and mechanically punctuated headings, and asked for active use of Framer Motion and continued improvements to Lemonade.
@@ -1461,6 +1607,7 @@ This was a new authorization to continue. It did not retroactively cancel the ea
 
 The information order follows the hiring task. Sejong Center and Hetras lead because the prior source investigation identified them as the two substantial visual projects in the requested 2026 collection. Other code and public-data work follows, then the person, qualifications and contact. The wider GitHub collection supplies context without crowding the main projects out of the page. Each featured project needs a working destination, an explanation of the author's contribution and a real detail route; an attractive card alone would not complete that requirement.
 
+<!-- announcement:record {"en":"Reading the references as interactions and separating their useful decisions","ko":"상호작용으로서 레퍼런스를 읽고 유용한 결정 사항들을 분리하기"} -->
 ### Reading the references as interactions and separating their useful decisions
 
 The supplied Framer images showed two useful patterns: large project imagery moving through a broad horizontal composition, and quiet cards that reveal more material through interaction. The live marketplace was also opened and actual preview buttons were used for KORVEX, Soren and Agentic. KORVEX's dramatic stock hero was not adopted; Soren's light canvas was outside the brief; Agentic's large project panels demonstrated a clear relationship between project identity and the work image. The resulting direction uses large authentic work, restrained dark framing and deliberate transitions into a project. It does not import template agency claims, invented client lists or metrics. The Toss page was inspected for the sequencing of information and cards, while its bright palette was excluded.
@@ -1471,6 +1618,7 @@ The Figma connector could read the Sejong FigJam board, but operations on the re
 
 That text also makes the AI practice more specific. AI was used to examine a proposed menu structure against the intentions of the references and find omissions; the author still chose the structure. The portfolio should show this kind of decision, not substitute a generic claim of AI proficiency. At node `2330:66`, the teacher's example sequence was also read: cover, overview, research and planning, reference analysis, section plan and wireframe, before/after, and final design. It is a magnesium product example, not the owner's Hetras work. Its explanatory order is useful; its product facts and artwork do not belong in this portfolio.
 
+<!-- announcement:record {"en":"Establishing authentic evidence before composing the case studies","ko":"케이스 스터디를 구성하기 전에 실제적인 근거 확립하기"} -->
 ### Establishing authentic evidence before composing the case studies
 
 The source pass downloaded and verified the supplied portrait against its Git blob. It remains the original 413 by 531 image. The supplied school record established Hanbom High School and the Big Data Information Department; the English department name is a descriptive translation. No extra personal record fields were carried into public assets. The qualification list preserves the owner's four entries, including the B, C and A grades rather than replacing them with implied proficiency scores.
@@ -1479,6 +1627,7 @@ The original Sejong analysis presentation and its matching PDF were read across 
 
 The Hetras detail images were copied in their existing order into a dedicated project folder, with source records. Their cream and brown product identity remains visible inside the dark portfolio framing. Changing the artwork to pretend the original project was dark would undermine the evidence. The portrait and ordered project files together occupy approximately 2.04 MB. Full private presentation downloads and the raw school record were kept out of public assets. The detailed extraction decisions and integrity checks are recorded in [the source evidence report](https://github.com/hslcrb/iris-theme/blob/793e152b6c3497c25766cdb4eedac788d1e4141b/docs/research/2026-12-01-portfolio-source-evidence.md).
 
+<!-- announcement:record {"en":"Building the language and motion foundations","ko":"언어 및 모션 기반 구축"} -->
 ### Building the language and motion foundations
 
 The new content module separates translated text from stable project identities and source URLs. English remains the neutral-route default; Korean is an explicit language choice. The language switch preserves the project suffix and section hash so changing language does not send a reader away from the work they were inspecting. Localized metadata provides self-canonical and alternate language destinations. A language wrapper also gives Korean content the correct semantics before client-side code runs.
@@ -1489,6 +1638,7 @@ The official Motion documentation was consulted before installing the current `m
 
 Lemonade gained focused project-evidence guidance and evaluation scenarios. The additions cover mixed Figma boards, honest distinctions between live embeds and reconstructed excerpts, keyboard and touch equivalents for hover, preview lifetimes, locale continuity, Hangul-only typography and faithful qualification data. The preserved source archive was checked again: 2,078 original files and 54 source guides remained byte-identical. The scenarios are specifications until actual interaction checks execute them. They do not change approval rules or authorize unrelated work.
 
+<!-- announcement:record {"en":"Connecting the work, the person and the original interfaces","ko":"작업, 인물, 그리고 원본 인터페이스의 연결"} -->
 ### Connecting the work, the person and the original interfaces
 
 The first source checkpoint published the bilingual content, verified assets, font, research notes and Lemonade additions as `793e152`. The ordinary Git push path had no usable username credential in the shell and stopped with terminal prompts disabled. The already connected GitHub API provided the authorized publication path. Each new blob was checked against the staged Git digest, the created tree matched the local index exactly, and the branch was advanced with an expected-head lease. Fetching that commit back and moving the local HEAD preserved the implementation files still being edited. This was a publication-path correction, not a reason to ask for deployment permission again or introduce another repository.
@@ -1505,6 +1655,7 @@ The hero now sits inside the longer page as a section. Work, About, Contact, pro
 
 At this integration checkpoint, TypeScript passed and the existing 12 hero, five journal and six presentation/static-segment tests passed. The first lint pass reported an effect-cleanup ref warning in the preview; capturing the trigger element at effect entry removed it. A subsequent pass encountered an unused constant while the case page was still being assembled. Browser appearance, native dialog interaction and responsive rendering are separate from these source checks and are recorded only after they are actually inspected.
 
+<!-- announcement:record {"en":"Giving each flagship its own complete case page","ko":"각 주요 프로젝트에 고유하고 완전한 케이스 페이지를 부여하기"} -->
 ### Giving each flagship its own complete case page
 
 The two projects now have English and Korean detail routes under `/third-portfolio/{locale}/work/{project}/`. Their static parameters and metadata are generated from the same stable project identities as the home cards. The case shell stays black even when the operating system requests light appearance. Its navigation returns to the work section in the same language, and the next-project link keeps the reader within the selected edition.
@@ -1517,6 +1668,7 @@ Each case keeps live, code, design and presentation resources together. Sejong's
 
 The first integrated production build generated both locale home pages and all four case pages successfully. The case-specific lint and full type checks also passed after removing the unused constant. An independent check resolved all 67 referenced case CSS classes and all 11 literal local asset paths. The final Third Portfolio layout adds a dark browser color-scheme and theme-color declaration as well as the dark page surface; this prevents an inherited automatic light browser chrome from contradicting the requested appearance. The candidate must be rebuilt after that layout addition before it is the artifact used for browser review.
 
+<!-- announcement:record {"en":"Reviewing the integrated page in the connected browser","ko":"연결된 브라우저에서 통합된 페이지 검토 중"} -->
 ### Reviewing the integrated page in the connected browser
 
 The complete application checkpoint was published as `fc68280`, and its verified 175-file export was deployed to the existing Worker for integrated review. This candidate contained 17,537,087 bytes, including the full previous journal and the new case-study assets. No additional diagnostic route or separate public test site was introduced. The ordinary English portfolio route, its Korean alternative and the four project routes were the surfaces used for review.
@@ -1539,6 +1691,7 @@ The browser reported a dark color preference during this pass. The 390- and 1024
 
 ![The actual Hetras scent-notes comparison after the native selection at a 1024-pixel viewport](images/development/third-portfolio-hetras-comparison-2026-12-01.png)
 
+<!-- announcement:record {"en":"Returning to complete-frame presentation for the remaining landing defect","ko":"남은 랜딩 결함을 해결하기 위해 전체 프레임 프레젠테이션 방식으로 복귀"} -->
 ### Returning to complete-frame presentation for the remaining landing defect
 
 The new page could be inspected successfully while the older headline defect still prevented a confident statement about the landing. A narrowly scoped follow-up therefore revisited the complete-frame presentation approach that had been stopped in Part IX after a TypeScript narrowing error. This time the two canvas contexts are explicitly captured as non-null after their guards. The artwork and decorative headline draw into a detached opaque canvas; the visible opaque canvas receives one full `drawImage` only after those drawing operations are complete. The approach tests whether presenting a completed image avoids the observed intermediate disappearance. It does not establish that the browser's underlying presentation behavior was the original cause.
@@ -1548,6 +1701,7 @@ Both surfaces use the same backing dimensions. DPR scaling applies to the drawin
 The corrected implementation passed TypeScript, scoped lint and all 12 hero tests. A temporary simulation of the actual effect also checked scene-to-headline-to-presentation ordering, matching wide and compact DPR dimensions, recovery when both contexts are lost, explicit Pause, offscreen state and cleanup. Those checks mock drawing and cannot resolve the visual acceptance question. The next live candidate includes this targeted change together with the compact dialog title, image-focus correction, original browser captures and the complete current journal. The newly authored main and preview files were also formatted consistently for review; this formatting did not change their behavior.
 
 
+<!-- announcement:record {"en":"Rejecting the complete-frame candidate and accepting the dialog correction","ko":"전체 프레임 후보를 거부하고 다이얼로그 수정을 수용함"} -->
 ### Rejecting the complete-frame candidate and accepting the dialog correction
 
 The complete-frame candidate was published from `f51a4f5` as Worker version `b422b85d-d8f5-4a5d-912f-ce85e00b34e8`. At the browser's ordinary 1920-by-863 viewport, a fresh page load showed the construction sequence. Activating Skip scrolled its button into view, so the reviewer then scrolled back to the top before judging the complete composition. Both headline lines and the Developer role were visible in that top-of-page capture.
@@ -1562,6 +1716,7 @@ The independent preview correction could be accepted. Opening Sejong's actual em
 
 *Actual later browser capture of the rejected complete-frame candidate. The dot field and role remain visible; the missing identity lines are a failure, not a deliberately sparse composition.*
 
+<!-- announcement:record {"en":"Giving the visible identity an independent vector representation","ko":"보이는 identity에 독립적인 벡터 표현 부여"} -->
 ### Giving the visible identity an independent vector representation
 
 A second source review checked the pointer handlers, live timeline values, canvas state restoration, headline drawing order and geometry invalidation. It found no supported code path that deliberately removes the two title strings after input. The live timeline retains full text and opacity one, while pointer events update only field coordinates and ripple data. The canvas-headline readiness flag has a weaker contract: it knows that valid metrics existed and drawing calls were made, not that the identity remains visible. Consequently it keeps the HTML decoration transparent during the observed failure. That explains why the fallback does not rescue this state; it does not identify the browser's internal cause.
@@ -1570,6 +1725,7 @@ The next correction therefore changes the visible identity's representation inst
 
 The now-unnecessary canvas headline helper, decorative-span hiding and extra full-size presentation buffer are to be removed. The Suwon artwork, focus and color modulation, pointer lens and ripple, shared clock, explicit controls and offscreen suspension remain part of the landing. Fresh native input must still establish whether the new representation holds in the actual browser. The previous passing stills and mock-renderer assertions are not reused as that acceptance evidence.
 
+<!-- announcement:record {"en":"Rejecting a representation-only fix and separating the painted regions","ko":"표현 방식만 수정하는 방식을 거부하고 그려진 영역을 분리하기"} -->
 ### Rejecting a representation-only fix and separating the painted regions
 
 The outline implementation replaced the canvas headline helper with two normal SVG images, retained the full semantic heading and added an image-error text fallback. Its pinned Manrope source, original license and reproducible FontTools/HarfBuzz generator are kept outside the public export. Both paths passed XML and local rendered inspection. Typecheck, scoped lint, all twelve hero tests, all five journal tests and the fifteen-route production build passed. The authored-file whitespace check excludes one trailing space in the untouched upstream font license; the license was preserved byte for byte.
@@ -1582,6 +1738,7 @@ The next correction separates the artwork's painted region from the identity's r
 
 *The second representation also failed. This later independent Publisher capture belongs to the outlined-heading candidate, not to the preceding complete-frame candidate.*
 
+<!-- announcement:record {"en":"Confirming the failure in a second browser and simplifying the next correction","ko":"두 번째 브라우저에서 실패를 확인하고 다음 수정 사항을 단순화하기"} -->
 ### Confirming the failure in a second browser and simplifying the next correction
 
 The clipped-canvas candidate was published from `8ab7456` as Worker version `9cb56b26-b05e-43b0-b474-358a89443692`. Its initial Developer capture showed the complete identity, and computed style confirmed the intended even-odd clipping polygon. The same native pointer sequence was followed by another Publisher capture without the two lines. The cutout could not be accepted as a fix.
@@ -1592,6 +1749,7 @@ The unsuccessful cutout and vector path are now withdrawn from the active implem
 
 This is a rendering workaround under inspection, not a claim that motion is inherently required for visible text or that the source review has proved a browser bug. The actual headline must survive the same later native-input captures before the implementation is accepted. The broader portfolio, its two live previews and the bilingual case studies retain their separately recorded passing results.
 
+<!-- announcement:record {"en":"accepting the shared-clock identity and freezing the complete portfolio","ko":"공유 시계 identity를 수용하고 전체 포트폴리오를 고정함"} -->
 ### 1 December 2026 - accepting the shared-clock identity and freezing the complete portfolio
 
 The simplified application was published as `8bcc6a2` and deployed as Worker version `f3cba4e1-53ba-415b-bf60-409e9781dfb0` at 17:39:46 Asia/Seoul. This is the first candidate in this follow-up to pass the repeated native-input sequence that rejected the completed-frame, outlined-heading and clipped-canvas alternatives. The observation is bounded to the conditions actually exercised. It accepts the current behavior without assigning an unproved cause to the earlier disappearance.
@@ -1622,8 +1780,10 @@ This entry and the two passing captures form the final rendered-journal checkpoi
 
 <a id="employment-portfolio-completion"></a>
 
+<!-- announcement:record {"en":"completing the employment portfolio in two languages","ko":"파트 XI - 두 가지 언어로 취업 포트폴리오 완성하기"} -->
 ## Part XI - completing the employment portfolio in two languages
 
+<!-- announcement:record {"en":"resuming from the actual source and the revoked acceptance","ko":"실제 원문과 철회된 승인으로부터 재개"} -->
 ### 1 December 2026 - resuming from the actual source and the revoked acceptance
 
 The owner returned with a comprehensive brief to finish the Third Portfolio. The requirement was specific: the 2026 employment-linked projects must lead, the page must remain dark, and real work should be inspectable through moving project cards, purposeful hover interactions, live previews or adapted UI. The owner supplied Framer captures and live tabs, the Sejong analysis deck and wireframe board, a profile photograph, four credential records and two Figma nodes carrying teacher guidance. English remained the default, while this request explicitly added a Korean edition. It also asked for a Hangul-only font choice, clear design reasoning, continual Lemonade improvements and frequent source commits with a PR.
@@ -1632,6 +1792,7 @@ The work began by reading the repository agreement and the canonical development
 
 An isolated `feat/third-portfolio-2026` worktree was created from the preserved checkpoint. This retains the earlier narrative and scene work without changing the stopped session's checkout. The implementation scope is the Third Portfolio and the shared records needed to publish it. The existing root portal, presentation and complete development reader remain part of the application. The proposed composition and implementation sequence are recorded in the [completion design](superpowers/specs/2026-12-01-third-portfolio-completion-design.md) and [implementation plan](superpowers/plans/2026-12-01-third-portfolio-completion.md).
 
+<!-- announcement:record {"en":"Reading interaction references and recovering the original project evidence","ko":"상호작용 참조 읽기 및 원래의 프로젝트 증거 복구"} -->
 ### Reading interaction references and recovering the original project evidence
 
 The connected Chrome browser exposed the exact Framer and Framer Stories tabs supplied by the owner. The reference review inspected the rotating image component, dragged across its displayed artwork, scrolled to the alternating showcase rows and the large story cards, and followed the Perplexity story link into its detail page. The visible reference establishes large visual evidence, restrained surrounding text and a path from overview to explanation. It does not establish a particular implementation library, animation duration or measured performance. Those values must be chosen and tested for this portfolio.
@@ -1644,6 +1805,7 @@ The new design combines locally hosted evidence with deliberately activated live
 
 This is the first writing checkpoint of the completion task. The source investigation, implementation, checks and release observations continue below as they occur. No completed interface, fixed headline or new deployment is claimed at this checkpoint.
 
+<!-- announcement:record {"en":"reading the two Figma references without editing them","ko":"편집 없이 두 개의 Figma 참조 읽기"} -->
 ### 1 December 2026 - reading the two Figma references without editing them
 
 The edit-access error from the Figma connector was not the end of the research. The connected browser could open the supplied design file as a viewer. The first requested node selected the frame named for Hose and Sejong Center. At a readable zoom, the teacher's text explained the existing site's four equally prominent performances, the competing needs of audiences and venue-hire users, and the distinction between excessive content and a missing order. It described the reference studies by purpose: one for grouping information by intention, one for giving a single subject the first screen, and one for making each section's next action explicit. That is more useful evidence than treating a reference as a collection of colors to copy.
@@ -1654,6 +1816,7 @@ The second requested node was a presentation template rather than another finish
 
 Two same-named Figma copies made the source boundary important. The teacher nodes are in `i1fKtaHkoXQwtaNsCxhgBm`; the previously exported Hetras artwork is in `01BomXur70DtiulVWCT0mE`. An initial source-document draft accidentally used the artwork file key for the teacher links. A targeted review found and corrected both links, then checked for remaining occurrences. The [source account](third-portfolio-sources.md) now records file keys together with node IDs, so a reader can distinguish an actual export from a teaching example.
 
+<!-- announcement:record {"en":"selecting original evidence and preserving its meaning","ko":"원본 증거 선택 및 의미 보존"} -->
 ### 1 December 2026 - selecting original evidence and preserving its meaning
 
 The source researcher read the native text and visually inspected every one of the Sejong analysis deck's 62 slides. The PPTX, its companion PDF, two original diagrams and the portrait were retrieved read-only, and their bytes were compared with the original Git blob hashes. Speaker-note bodies contained no substantive extra account. The selected website evidence is deliberately smaller than that research set. The portfolio includes the two user journeys and the five-group information architecture, together with links to the original presentation and the already public presentation route. The complete private source deck and PDF are not copied into the public application.
@@ -1668,6 +1831,7 @@ The requested portrait was already present in the preserved project and was veri
 
 The four credential records were transcribed from the owner's supplied image, preserving July 2026, the two August 2024 entries, June 2024, the issuing organizations, and the separate B, C and A grades. Their English names are explanatory translations of the Korean records, not invented official English certification titles. The profile's school was substantiated by the source materials. A proposed department label appeared only in an agent-authored specification and could not be independently substantiated. An attempt to inspect the linked resume origin was rejected by automatic browser approval review because it could expose private resume data. That rejection was respected. The unsupported department label was removed and replaced with the verified 2026 Web Content Production program; confirmation of the school department remains a content question, not a reason to fabricate it or bypass the restriction.
 
+<!-- announcement:record {"en":"choosing a Korean typeface and improving Lemonade","ko":"한국어 서체 선택 및 Lemonade 개선"} -->
 ### 1 December 2026 - choosing a Korean typeface and improving Lemonade
 
 The owner explicitly wanted English as the default and Korean as a real second edition. The former Korean route still rendered the English-only hero, while an older unused helper could redirect visitors based on their browser language. The new route composition passes a validated locale into the complete portfolio and uses a deliberate language switch. Each language has its own canonical URL and description, with language alternatives in the metadata. The neutral route remains English. Navigation between editions retains the current fragment, so choosing Korean while reading a case study keeps the visitor at the same subject.
@@ -1680,6 +1844,7 @@ Lemonade was improved in the repository at the same time. Its short router now p
 
 Six new evaluation scenarios describe these portfolio contracts. They are specifications for future evaluation, not six executed browser tests. The skill validator passed, the original archive verifier found 2,078 preserved files and all 54 original guides byte-identical, the changed Markdown's 50 local links and three evaluation references resolved, and the JSON parsed with six unique scenarios. The untouched original sources and imports remain distinguishable from the maintained guidance. The dated addition to [Lemonade provenance](lemonade-provenance.md) preserves the earlier snapshot counts instead of rewriting history to fit the new files.
 
+<!-- announcement:record {"en":"building the first complete portfolio candidate","ko":"첫 번째 완전한 포트폴리오 후보 구축"} -->
 ### 1 December 2026 - building the first complete portfolio candidate
 
 The first implementation adds a complete `PortfolioExperience` around the retained hero. Its composition follows the owner's priority: introduction, selected 2026 coursework, Sejong's reasoning and working result, Hetras's ordered design, profile and capabilities, four qualifications, then additional projects. The root portal and the existing full presentation and development reader stay in place. The portfolio owns one `main`, while the hero becomes a section inside it. A compact sticky header gives direct Work and About links, the journal, and an explicit language choice. The shared logo gesture remains attached, while the portfolio's own surfaces stay dark regardless of automatic appearance.
@@ -1698,6 +1863,7 @@ The first integrated lint pass found an internal root link implemented with an o
 
 Reference inspection continued after implementation began. A fresh Toss tab made its section navigation, oversized visual panels and asset-section controls accessible despite the originally claimed tab's ownership conflict. The requested `www.iris.rhee.life` address failed DNS resolution in the browser; the portfolio's route back to the existing IRIS portal uses the working local root instead of sending visitors to that unresolved host. The source push through local Git failed because this environment had no GitHub credentials. A subsequent read through the authenticated GitHub connector succeeded for the authorized repository, so source publication can use that existing connection without asking for or exposing a token. At this writing checkpoint, the complete candidate builds locally; production visual acceptance and the new release are still pending.
 
+<!-- announcement:record {"en":"preserving the parallel case-study work","ko":"병렬 케이스 스터디 작업 보존"} -->
 ### 1 December 2026 - preserving the parallel case-study work
 
 Before publishing this candidate, a fresh repository and deployment read revealed that another session had continued the earlier Suwon branch. That branch now contained `fc68280`, four localized project-detail routes and an independently published Cloudflare candidate. These were concurrent changes, not edits made by this session. The active production version was `ab37ed25-7593-4451-825e-6e55f99042d6`, created from the other branch. The current session had not deployed its new landing. Recording that distinction avoids attributing a different screen or its verification to the work described here.
@@ -1712,6 +1878,7 @@ Both complete development accounts were preserved. The concurrent account remain
 
 Focused language tests were added because integrating deep case routes creates a real regression boundary: a language change must not unexpectedly discard the project or fragment. The merged candidate still needs a fresh lint, type check, complete static build, journal validation and actual browser inspection. The next release should be based on this integrated source and its own evidence, not whichever concurrent deployment happened to be live during the source merge.
 
+<!-- announcement:record {"en":"the integrated build and first production interaction checks","ko":"통합 빌드 및 첫 번째 프로덕션 상호작용 검사"} -->
 ### 1 December 2026 - the integrated build and first production interaction checks
 
 The merged source passed lint and TypeScript, four focused language-navigation tests, five journal tests, twelve hero timeline tests and six presentation/static-segment tests. The production build generated fifteen routes, including the four full English/Korean case studies. A separate export check found the entire rendered canonical journal HTML inside `out/development/index.html`: 362,912 JavaScript string characters and 161 headings at this checkpoint. That figure describes the rendered HTML, not the Markdown file's byte count. Each case export had its intended canonical URL and referenced existing local images. No check result from either parent branch was substituted for these new runs.
@@ -1738,6 +1905,7 @@ The local journey explorer changed from the three-stage visitor route to the fiv
 
 Responsive inspection used the browser's documented viewport override and then read the real dimensions back from the page. The observed mobile viewport was 390 by 844, with a 386-pixel document width after the reserved scrollbar. The profile reflowed into a compact portrait-and-identity row followed by readable text; its screenshot is retained with the evidence receipts. The override was reset after the inspection. A scroll command reported a browser-command timeout during this pass, but the following screenshot showed that the scroll had taken effect. This is recorded as a control-tool interruption, not an invented layout failure.
 
+<!-- announcement:record {"en":"separating a concurrent release from a language defect","ko":"동시에 이루어진 배포와 언어 오류를 구분"} -->
 ### 1 December 2026 - separating a concurrent release from a language defect
 
 The first attempt to continue the mobile pass into Korean exposed a different problem. The English tab had the integrated landing, but the Korean destination showed the alternative `PortfolioBody` composition and the older dotted logo. Reloading that page still showed the other implementation. The source export on disk contained the integrated Korean copy, so the observation could not be accepted as successful verification of this build. The changed UI was captured before investigating its cause.
@@ -1746,12 +1914,14 @@ A new Cloudflare read established that another session had deployed version `b42
 
 During the source review, the preserved contributor's education ledger was checked more closely. Unlike the earlier unsupported specification, it explicitly transcribes the school and Big Data Information department, names the original record and supplies its Git blob, while excluding graduation or enrollment assumptions. The integrated profile now uses that documented department as an inherited research finding. This does not claim a new private-source read by the integrating session; the earlier rejected resume-origin action remains rejected and was not retried. The source ledger records this distinction and the English label's status as a translation.
 
+<!-- announcement:record {"en":"retaining the follow-up dialog corrections","ko":"후속 대화상자 수정 보존"} -->
 ### 1 December 2026 - retaining the follow-up dialog corrections
 
 The second concurrent source checkpoint was reviewed independently before integration. Most of its large line-count change came from formatting the alternative landing and preview components. Two small visible corrections were relevant to the integrated case pages: a more specific preview-title rule prevents large section-heading styling from leaking into the dialog, and an inset image-control outline remains visible inside the clipped image stage. Both were retained, together with the complete new journal passages and original captures.
 
 Its hero experiment remained a separate implementation. That branch still routes the decorative title through a detached canvas and a canvas-owned headline flag. Importing that file would undo the visible HTML-heading path already exercised in this session. The merge therefore preserves the current hero file while retaining the other branch in Git history and its full account in Part X. No historical verification is rewritten to imply that both renderers were active at once.
 
+<!-- announcement:record {"en":"completing the bilingual review on one fixed candidate","ko":"하나의 고정된 후보에서 두 언어 검토 완료"} -->
 ### 1 December 2026 - completing the bilingual review on one fixed candidate
 
 The next browser pass needed a surface whose source would stay constant while the reviewer moved between languages and projects. The existing Worker's version-preview setting was disabled. Although individual version metadata reported preview capability, the attempted version address returned Cloudflare's unavailable-preview response. Enabling previews globally would also have made earlier versions addressable, including historical diagnostic material that had already been removed. That setting was left unchanged. Instead, an assets-only temporary review Worker was created for this task after checking that its name did not already exist. It had no application bindings or custom domains and contained the same static export as the integrated source. Its purpose was a stable review boundary; it is scheduled for removal after the final release is verified on the existing production Worker.
@@ -1772,6 +1942,7 @@ Returning to the Korean landing confirmed the supplied portrait and the attribut
 
 The Korean hero's pause button changed to its resume state, and resuming returned it to the running state. Replay intentionally returned to the earlier Suwon sequence, where the final identity heading is not yet visible. The stage was scrolled out of view and then revisited; its introduction continued rather than being treated as a failed final frame. Activating the visible intro-skip button reached the completed identity state, with the HTML heading's computed opacity at one and the replay control available again. The existing English repeated-pointer observations remain the evidence for that earlier input sequence. This mobile pass does not pretend to measure frame rate, physical touch hardware, Safari or every reduced-motion preference. The final production receipt will distinguish source/model checks from the specific rendered interactions observed here.
 
+<!-- announcement:record {"en":"making the preview controls easier to use","ko":"미리보기 조작부 사용성 개선"} -->
 ### 1 December 2026 - making the preview controls easier to use
 
 The short mobile capture showed room for one final correction to the preview's hierarchy. The case header repeated a small “Live project · original interface” subtitle even though its title, open-site action and actual application already established the context. That subtitle and its unused styling were removed. The case's close and width controls now occupy 44-pixel squares, and the original-site link and fallback instruction use 14-pixel text on narrow screens. The case title keeps the more specific rule imported from the concurrent review, so the page's large heading styles cannot enlarge it inside the dialog.
@@ -1782,6 +1953,7 @@ The Lemonade follow-up was updated with the lessons actually encountered: associ
 
 The fixed candidate had already passed lint, TypeScript, the five journal tests and a production export. The toolbar refinement changes deployed source, so those checks and the relevant final browser inspection are repeated for the frozen release rather than borrowing the old candidate's result. The release-specific results, publication tree, Worker version and temporary-review cleanup are recorded in [Verification](verification.md) and [Deployment](deployment.md). Keeping those receipts outside the rendered journal allows the final identifiers to be published without rewriting the built article after its export has been verified.
 
+<!-- announcement:record {"en":"preserving the last parallel experiment at the release boundary","ko":"릴리스 경계에서 마지막 병행 실험 보존"} -->
 ### 1 December 2026 - preserving the last parallel experiment at the release boundary
 
 A fresh publication check found one more concurrent checkpoint, `2ae7c761a6e45c25f8e3fc5e4048fb23b2ff1985`, and production version `2174cbe3-eba2-42e8-94cf-804cdbed2445`, deployed at 17:19:09 Asia/Seoul. The new account explicitly rejected the earlier complete-frame candidate after later pointer input and introduced another identity representation using outlined SVGs. It did not include a fresh acceptance result for that representation or final release receipts. Its full account, failure capture, reproducible font assets, generator and additional evidence guidance were preserved in the integration. The unused canvas-headline helper was removed with that checkpoint.
@@ -1789,6 +1961,7 @@ A fresh publication check found one more concurrent checkpoint, `2ae7c761a6e45c2
 The active landing retains the visible HTML identity used during this session's fixed-candidate checks. Importing the other renderer would have replaced that reviewed path with a new path whose acceptance was still pending in the published record. The outlined SVGs remain traceable experimental assets, not the visible heading used by this release. The merged history and Parts X and XI make the two implementations and their observations distinct. No claim is made that a later screenshot from one implementation verifies the other, and the other worktree and pull request were not reset or rewritten.
 
 
+<!-- announcement:record {"en":"final integration, release handoff and address correction","ko":"최종 통합, 릴리스 인계와 주소 정정"} -->
 ### 1 December 2026 - final integration, release handoff and address correction
 
 The owner clarified that the official IRIS address is https://iristheme.rhee.life/ and that www.iris.rhee.life was supplied by mistake. The earlier DNS failure was an observation of the mistaken address, not a production outage. The existing Worker and correct custom domain remain the release target.
@@ -1801,10 +1974,12 @@ At the owner's renewed instruction, this closing entry is inserted before the ex
 
 <a id="merged-portfolio-and-headline-integration"></a>
 
+<!-- announcement:record {"en":"integrating the merged portfolio and the accepted headline","ko":"제XII부 - 병합된 포트폴리오와 승인된 제목 통합"} -->
 ## Part XII - integrating the merged portfolio and the accepted headline
 
 *Evidence correction added after the restored-source review: some header-omission descriptions in this chapter were inferred from inconsistent visual interpretations of browser images. The later section, “Auditing the original captures and removing an unnecessary decoration”, records independent decoded-pixel comparisons of the saved JPEG files. Those exact comparisons contradict the alleged post-SVG omissions and supersede both the initial inline interpretations and some later visual reads. The trial chronology is retained; an early interpretation is not a final acceptance result.*
 
+<!-- announcement:record {"en":"discovering the newer main release after the Part X candidate","ko":"Part X 후보 이후의 새로운 메인 릴리스 발견"} -->
 ### 1 December 2026 - discovering the newer main release after the Part X candidate
 
 The final publication check uncovered a source integration boundary that the preceding candidate did not contain. The other completion branch had already been merged through [PR 2](https://github.com/hslcrb/iris-theme/pull/2) at 17:44:31 Asia/Seoul, or 08:44:31 UTC, as merge commit `054e24307864dd23b484d5c06a138fdae6bf5342`. Its reviewed feature source was `d488ee7a7306a04a8a1fddfc8c9b261085207a91`. The later `main` receipt and journal amendment, `8436c48ca7e6ee791a56216cf5fadeef2779d6a0`, was recorded at 17:53:27 Asia/Seoul. This was additional published work, with its own complete implementation account, rather than an uncommitted draft that could be replaced by the current feature branch.
@@ -1813,6 +1988,7 @@ The deployment records also showed that production had been switched to Worker v
 
 The source histories make the difference concrete. The branches share the outlined-heading checkpoint `2ae7c761a6e45c25f8e3fc5e4048fb23b2ff1985`. After that point, Part X records the vector and cutout failures, the independent-browser reproduction, the simplified shared-clock HTML identity and its later repeated-input acceptance on `8bcc6a2`. Part XI records the integrated `PortfolioExperience`, full case-route adoption, localized navigation checks, preview refinements, its own version-bound browser review and the PR 2 merge. The two desktop and mobile JPG captures accompanying the shared-clock acceptance belong to the Part X implementation. The other contributor's responsive, case-study and preview captures belong to their recorded candidates. Their separate evidence remains useful without being combined into a claim that either earlier browser pass exercised the new integration.
 
+<!-- announcement:record {"en":"preserving both accounts while resolving the application boundary","ko":"적용 경계를 해결하면서 두 기록 모두 보존하기"} -->
 ### 1 December 2026 - preserving both accounts while resolving the application boundary
 
 A real non-fast-forward merge of `origin/main` at `8436c48` was started from the current feature source, with commit creation deferred until conflict resolution and verification. Git reported three conflicted files: the hero component, its stylesheet and this canonical journal. Journal ownership was separated from the hero resolution so that the long-form record could be preserved independently of the implementation choices. The two index stages were read directly. The journal conflict was at the tail of Part X: our continuation contained the later failure and acceptance account, while the other side introduced the complete Part XI. The resolution retains the entire Part X continuation followed by the entire Part XI, including every original paragraph, caption, link and image reference. It does not replace either account with a summary or rewrite a previously rejected experiment as accepted.
@@ -1829,6 +2005,7 @@ The journal resolution was checked against both Git index stages before handoff.
 
 The implementation checks also progressed independently: an offline dependency installation completed with 359 packages, the resolved hero passed scoped lint and full TypeScript, its twelve existing model tests passed, and the four locale-navigation and six presentation/static-segment tests passed. The subsequent full ESLint run also passed. The integrated production build was still pending at this writing checkpoint. No integrated native browser pass, new merged-source Worker activation or PR 1 merge is claimed here. The final source, version and deployment identifiers belong in the release receipts once the corresponding integrated results exist; neither parent branch's earlier browser pass substitutes for that acceptance.
 
+<!-- announcement:record {"en":"reviewing the actual integrated page and simplifying its header","ko":"실제 통합된 페이지를 검토하고 헤더를 단순화함"} -->
 ### 1 December 2026 - reviewing the actual integrated page and simplifying its header
 
 The resolved integration was published as the real two-parent commit `6b3e30927be807324cadcd4c45e0aad86d2389ac`, retaining both `3e2354d` and the fetched `8436c48` main history. The created Git tree matched the local staged tree `75728a566d7bbc79cc665882127579d67e93a5be`. A fresh main fetch still returned `8436c48` before publication. The feature ref was advanced with an expected-head lease, and fetching the new commit back confirmed that the current main commit is its ancestor. The merge was completed on the feature branch; PR 1 was not merged into main.
@@ -1855,6 +2032,7 @@ The new pass showed a decorative wordmark glyph rendered as a box in an English 
 
 The bounded correction preserves the header's grid, height, navigation destinations, language controls and Deep-mode trigger. Its surface becomes fully opaque `#050505`, and the backdrop filter is removed. The wordmark keeps its decorative wrapper but uses the existing Lucide ArrowUpRight vector instead of depending on the Unicode arrow glyph. Its one-em size retains the established 23-pixel desktop and 19-pixel compact sizing, with inline-flex alignment to avoid an extra text baseline gap. No header motion, second clock or new public control is added. Scoped ESLint and the two-file whitespace check passed. This simplified header still needs its own later native-input capture before it can be recorded as visibly accepted.
 
+<!-- announcement:record {"en":"separating header visibility from identity acceptance","ko":"헤더 가시성과 식별자 승인의 분리"} -->
 ### 1 December 2026 - separating header visibility from identity acceptance
 
 The opaque-header correction was published as `6cd01586729cc9b08d2ededb3fd190373859ad55`, tree `b156ef52fa6e7b2fc6cfcef3deb012efc7108215`. Its build exported fifteen routes and the full 427,114-character rendered journal, with 179 headings and forty image elements. The source article contained 391,454 bytes. The five journal tests and scoped lint passed. Worker version `da5d07f5-9d94-4d0d-b8c9-6318cd6ccb96`, created at 18:30:26.276 Asia/Seoul, was activated through deployment `a10a3df7-b424-4ba3-a072-99ac817ab2f7`. These identities establish the actual header trial; the earlier integrated version is not silently used as its evidence.
@@ -1867,6 +2045,7 @@ The native review returned to the top of the English page before repeating the f
 
 The next correction is limited to two CSS declarations on the existing sticky header: `transform: translateZ(0)` and `will-change: transform`. Together they request a persistent transform layer for that small static surface. The header already establishes a stacking context through sticky positioning and its z-index, so another isolation declaration would not describe the intended change. The candidate adds no visible displacement, animation, timer, paint containment or transformed child. Its links remain in the same grid, with the same opaque background, vector, dimensions and focus outlines. There are no fixed-position children whose containing block would move. The scoped whitespace check passed. This is a bounded rendering candidate prompted by the observed omission, not a proven diagnosis of the browser engine. Its later native captures will determine acceptance.
 
+<!-- announcement:record {"en":"rejecting the header layer trial and narrowing the paint difference","ko":"헤더 레이어 테스트를 거부하고 페인트 차이를 좁힘"} -->
 ### 1 December 2026 - rejecting the header layer trial and narrowing the paint difference
 
 The two-declaration layer trial became source `732f732f237d209a2b9ee9dc4afbca3c0b784f25`, tree `8ce24baf8c79414c6e941cf424c10055da94a7cb`. Its fifteen-route build retained the entire 430,312-character rendered journal and all forty-one referenced images. The 207-file export contained 21,499,828 bytes. Worker version `ae055e4f-5eec-470f-a1b4-73181653b6f3`, created at 18:38:46.971 Asia/Seoul, was activated through deployment `34476d82-67ff-45ac-8a23-2f0fc7b01f9b`, conditional on the previous trial still being active.
@@ -1877,6 +2056,7 @@ Reloading the Korean introduction established the actual new CSS: the header had
 
 The source trace found no event handler that hides these links and no hero canvas ancestor around the header. The canvas is confined to the isolated, clipped stage inside the sibling main element. One concrete style difference remained: the active language link has its own opaque background, while the navigation and inactive-language links have transparent backgrounds. Based on the then-current image interpretation, the next small candidate gave those links the same `#050505` background as the header, retaining the selected-language override, and removed the transform-layer hints. No layout, text, destination, clock or motion was added. This records why that experiment was attempted; the later pixel correction means its original visual premise was unsupported.
 
+<!-- announcement:record {"en":"retaining the failed box trial and using the existing motion clock","ko":"실패한 박스 시도를 유지하며 기존의 motion clock 사용"} -->
 ### 1 December 2026 - retaining the failed box trial and using the existing motion clock
 
 The opaque-link trial was published as `d06fc51204acee3cbb852b655d037eefca5cfdf2`, tree `1b892511cffb72bf20581677722e63621ba7654a`. Its complete article export contained 433,006 rendered characters, 181 headings and forty-two images. The fifteen-route build and five journal tests passed. The 208-file, 21,769,003-byte export became Worker version `8f6e0759-0875-408d-8f4b-a64d11089a18`, created at 18:44:48.000 Asia/Seoul, and deployment `61366dde-863d-4d7f-8fa5-a6a4ee34bcae`. Activation checked the preceding layer-trial deployment before changing traffic.
@@ -1889,6 +2069,7 @@ An independent read-only review of the shared theme, global styles, locale helpe
 
 The next implementation uses the same bounded motion mechanism already accepted for the identity instead of retaining the unsuccessful CSS hints. PortfolioExperience owns one Motion value for the header and passes it to the hero. The hero's existing elapsed clock updates it with a six-second movement bounded to half a pixel, including during the introduction. The header remains a semantic header with its existing links and receives that transform through Framer Motion. The initial value is zero; reduced motion uses zero, Pause holds the same elapsed state, and leaving the stage returns the header to zero. There is no independent interval, second requestAnimationFrame loop or React render on every frame. This intentionally small movement must still be checked in real subsequent captures; the prior headline pass is a reason to test it, not proof of the header outcome.
 
+<!-- announcement:record {"en":"closing the integration with an explicit remaining visual finding","ko":"명시적인 잔여 시각적 발견 사항과 함께 통합 종료"} -->
 ### 1 December 2026 - closing the integration with an explicit remaining visual finding
 
 The shared-clock header trial was published as `7285beb2fed64a138b0582d76621861e2aaf90f9`, tree `6e9e455bd37937858b7723d454cfb6d5bb8ae46d`. Scoped ESLint, TypeScript, the twelve hero tests and five journal tests passed, and the production build exported fifteen routes. The complete rendered article contained 436,266 characters, 182 headings and forty-three images. Its 209-file, 22,047,969-byte export was activated as Worker version `e01ca0bd-f287-49a2-be43-fc9dbe77975f`, created at 18:52:23.199 Asia/Seoul, through deployment `0f361bac-fe17-45a9-906a-43cc5f31cf27`. The activation again checked the preceding deployment identity first.
@@ -1905,6 +2086,7 @@ At this checkpoint, the delivery was recorded with an open header-text finding a
 
 The final handoff freezes this complete canonical article and exports it to the reader. Source and live export comparisons, final asset totals, Worker and deployment identifiers, verification results and the remaining finding belong in the separate deployment, verification, QA and structured-evidence records. Those receipt-only updates do not change the application or require a recursive rebuild of the journal. The official review destination remains `https://iristheme.rhee.life/third-portfolio/`, with explicit English and Korean routes. No automatic merge or GitHub Actions run is part of this handoff.
 
+<!-- announcement:record {"en":"auditing the original captures and removing an unnecessary decoration","ko":"원본 캡처를 감사하고 불필요한 장식을 제거함"} -->
 ### 1 December 2026 - auditing the original captures and removing an unnecessary decoration
 
 The restored application and the preceding closing account were published as `72b6d0c08de0c1ea0787f55539561cdeca2392aa`, tree `f8cd181bdb2060c8448780142b17b03ff28c6dd5`. The full ESLint run, all 27 tests and the fifteen-route production build passed on that source. Its 210-file export contained 22,319,783 bytes. Worker version `79777288-98bd-46b9-99b9-dc4b50168926` was created at 18:59:54.873 Asia/Seoul and activated through deployment `2bbde50f-a898-4c92-871b-541a58657e06` at 19:00:05.105. At 19:00:06.088, eleven public responses returned HTTP 200 and matched their local export bytes exactly. The live reader contained the complete 441,412-character rendered article, including 183 headings, 169 indexed tasks, thirteen local contents links and all forty-four referenced images. Those checks establish the restored source and its published record, including the record's then-unresolved visual interpretation.
@@ -1936,8 +2118,10 @@ The source is now frozen for a final build and release check. The separate verif
 
 <a id="stationary-dots-and-supplied-review-drift"></a>
 
+<!-- announcement:record {"en":"immediate dots and the supplied diagonal review","ko":"제XIII부 - 즉각적인 점들과 제공된 대각선 검토"} -->
 ## Part XIII - immediate dots and the supplied diagonal review
 
+<!-- announcement:record {"en":"establishing the current source and the precise replacement boundary","ko":"현재 원문 설정 및 정확한 교체 경계 설정"} -->
 ### 1 December 2026 - establishing the current source and the precise replacement boundary
 
 The owner requested a narrower Third Portfolio: retain the upper landing, remove its existing lower main-page sections, remove the opening ASCII sequence, show the dots immediately, and restore only the older contact-responsive dots from history. The supplied text was to be implemented directly below the retained landing without a design reinterpretation. This task is confined to `hslcrb/iris-theme`; the separate portfolio repositories are not the target.
@@ -1948,6 +2132,7 @@ The later commit and its ancestry were inspected before editing the active compo
 
 The repository was installed from its committed dependency lockfile. The installed Next.js guidance on static export and client components was read before implementation. The existing Cloudflare build-trigger query returned an empty list, so publishing a Git commit alone is not proof of a deployed change. The same established assets-only Worker and `https://iristheme.rhee.life/` remain the publication target.
 
+<!-- announcement:record {"en":"tracing and extracting the original pointer response","ko":"원본 포인터 응답 추적 및 추출"} -->
 ### 1 December 2026 - tracing and extracting the original pointer response
 
 The dots investigation compared the actual source history. `hero-scene.ts` has an initial implementation at `0c40a472a7bfb303fddf92dca9b4a526cc47b234` and the later living-field revision at `0e37a735a8152d643ea2f61d083ac1192dbc5f1e`. The preceding `AsciiBigBang` implementation was a monochrome ASCII explosion, not the colored contact-responsive field. Part IX's account also distinguishes the original direct response from the later traveling palette, breathing, focus, positional drift, velocity and click-ripple additions. This established a specific source boundary for the requested restoration.
@@ -1960,6 +2145,7 @@ The renderer no longer imports the ASCII or Suwon scene. Its public drawing sign
 
 Canvas updates are invalidated by pointer changes and forced lifecycle redraws such as resize, visibility return and context restoration. The role clock can continue without repainting an unchanged dot field. Pointer movement and departure still update the dots while the role animation is paused. Touch movement retains native scrolling and does not introduce a replacement ripple gesture.
 
+<!-- announcement:record {"en":"splitting the supplied TSX and replacing the lower composition","ko":"제공된 TSX를 분할하고 하단 구성을 교체함"} -->
 ### 1 December 2026 - splitting the supplied TSX and replacing the lower composition
 
 The uploaded text contains two module boundaries: the complete `DiagonalReviewDrift` implementation and a short `Demo` module that imports it. They are not two separate visual sections. The component is copied into `components/ui/diagonal-review-drift.tsx`; the wrapper is copied into `app/third-portfolio/ReviewDriftDemo.tsx` and mounted once immediately after the retained hero. The wrapper keeps its own main landmark, so the former outer main is removed rather than nesting two main elements.
@@ -1972,6 +2158,7 @@ The original code uses Tailwind-style utilities, including container-query varia
 
 At this implementation checkpoint, the copied modules and restored renderer are present and the landing has been rewired. Scoped checks and historical command comparisons are being collected; production browser acceptance and the final source/release receipts are separate steps. Historical tests and screenshots in earlier chapters are not claimed as verification of this replacement.
 
+<!-- announcement:record {"en":"checking the first complete replacement build","ko":"첫 번째 완전 교체 빌드 검증"} -->
 ### 1 December 2026 - checking the first complete replacement build
 
 The first complete source pass finished with no ESLint errors and a successful full TypeScript check. ESLint reported two warnings in the unchanged supplied component: its ordinary image element and its in-component Google Fonts stylesheet. Both correspond to the original implementation and are recorded rather than silently suppressed or described as a warning-free run. The production Next.js build succeeded and exported all fifteen existing routes.
@@ -1984,6 +2171,7 @@ The build's existing vendor-copy step changed line endings in the checked-out fu
 
 The connected browser could not reach the container's local preview URL and returned a connection-refused response. Its documented browser controls were used, and the unavailable preview tab was closed. This is a preview-host connectivity limit, not an observed portfolio-rendering defect. The next visual pass will use the existing authorized public Worker with a source-bound candidate. The candidate's browser results and any resulting corrections will be added to this account before the final illustrated journal export; no local screenshot or responsive-browser result is invented here.
 
+<!-- announcement:record {"en":"observing the immediate field and the diagonal review in production","ko":"프로덕션에서의 즉각적인 필드 및 대각선 검토 관찰"} -->
 ### 1 December 2026 - observing the immediate field and the diagonal review in production
 
 The first complete replacement was published as `d0961d3e60d92eb3abd8e70e84a1265264cf346f`. Its GitHub tree matched the staged local tree exactly. Updating main was a normal forward-only update from the previously observed branch head; the later production ancestry and its complete journal were preserved. The frozen candidate contained 213 asset paths and 22,944,899 bytes. Cloudflare requested 57 missing assets in three groups. The existing helper verified and uploaded those groups before the metadata-only assets version `c00a2085-d75a-4d1f-86a8-aa2ea7004b56` was created. A fresh production read still found the previously observed deployment, so this candidate was activated through `d09603f7-46ab-4fb6-b054-a79799613fa5`. The same Worker, compatibility date, trailing-slash behavior and static 404 handling were retained.
@@ -2010,6 +2198,7 @@ The responsive pass used the browser's documented viewport capability and read t
 
 ![The original photo card stacks vertically within the measured mobile viewport.](images/development/stationary-dots/reviews-mobile.jpg)
 
+<!-- announcement:record {"en":"correcting the short landscape header overlap and freezing the release","ko":"짧은 가로형 헤더 중첩 수정 및 배포 확정"} -->
 ### 1 December 2026 - correcting the short landscape header overlap and freezing the release
 
 A separate 900-by-400 viewport check confirmed the integration edge case identified in review. With the stage pinned at y0, the first card began at y40 and its quote began at y62, while the existing sticky header ended at y74. The first twelve pixels of that quote therefore sat beneath the header. This was an observed layout defect in the combination of the retained shell and the supplied full-height stage, not a failure of the component's diagonal calculation.
@@ -2024,8 +2213,10 @@ This account and the short-screen correction are now frozen for the final produc
 
 <a id="glass-tiles-and-figma-icons"></a>
 
+<!-- announcement:record {"en":"glass tiles carrying Figma icons","ko":"제14부 - Figma 아이콘이 포함된 글래스 타일"} -->
 ## Part XIV - glass tiles carrying Figma icons
 
+<!-- announcement:record {"en":"extending the accepted composition with the supplied glass wall","ko":"제공된 글래스 월을 사용하여 승인된 구성을 확장함"} -->
 ### 2 December 2026 - extending the accepted composition with the supplied glass wall
 
 The next request supplied another complete component and demonstration module. The owner asked for this Glass Tiles wall directly below the diagonal review already installed, with every tile carrying the Figma icon for now. The mention of other icons describes a later extension; it does not authorize filling the wall with an invented technology collection or replacing the supplied demonstration copy. The immediate task therefore keeps the violet palette and the words “Vitrine · Glassworks” and “Light, caught in the glass.” while repeating the same recognizable five-color mark throughout the tiles.
@@ -2036,6 +2227,7 @@ The supplied wall uses WebGL to draw rounded square glass blocks. Its fragment s
 
 The referenced `glass-tiles-utils/glass-tiles.css` was not included in the message, and this repository has no Tailwind pipeline. The integration therefore needs the missing host/canvas/content rules and equivalents of the demo's existing utility classes, confined to this component. That is necessary supporting code for the supplied modules, not a replacement design. The existing Next.js documentation on browser-only client behavior and static exports was read before making changes; the shader remains inside a client effect and the result remains an ordinary static-export route.
 
+<!-- announcement:record {"en":"aligning real tile positions and keeping a single content landmark","ko":"실제 타일 위치를 정렬하고 단일 콘텐츠 랜드마크 유지"} -->
 ### 2 December 2026 - aligning real tile positions and keeping a single content landmark
 
 The Figma marks must follow the cells the shader actually draws. A generic top-aligned background pattern would drift because WebGL's fragment coordinates begin at the bottom, and the viewport usually ends in a partial row. The planned icon layer is therefore anchored to the bottom of the canvas and uses the same effective column count and rounded drawing-buffer dimensions. It contains one decorative mark per actual cell, including the partial row at the top. A per-tile render hook leaves a precise place for later icon choices without adding controls or inventing that future content now. The overlay does not intercept pointer movement, so the original lamp still follows the pointer over an icon.
@@ -2044,6 +2236,7 @@ The page now places one main landmark around the retained hero, review and new g
 
 At this checkpoint the integration boundary is recorded while the component and stylesheet are being completed. Shader compilation, real viewport alignment, actual screenshots and production release results remain to be established. The previous task's passing checks are not treated as evidence for this new WebGL scene.
 
+<!-- announcement:record {"en":"completing the glass component and obtaining the real Figma mark","ko":"glass 컴포넌트 완성 및 실제 Figma 마크 획득"} -->
 ### 2 December 2026 - completing the glass component and obtaining the real Figma mark
 
 The completed `GlassTiles` keeps both shader strings byte for byte. An independent comparison measured the vertex string at 65 bytes, SHA-256 `a0dbb0608a659e05e24f1b2cb823b4ce726e84813e01726710e727d54f103db2`, and the fragment string at 2,408 bytes, SHA-256 `d688033231e6c889d693310d675294747be0d9a8f0de89f1b107793ad05713ed`. The moving beams, soft pools, squircle exponent, bevel refraction, face contribution, initial time of twelve and original pointer interpolation therefore remain the supplied effect. The demo also retains the ice and ember palette options without adding a visible variant selector; the mounted default remains violet.
@@ -2056,6 +2249,7 @@ The added lifecycle work is separate from the shader. Compilation and link failu
 
 The first complete check passed TypeScript, all 32 existing journal/hero/locale/presentation checks and the production build. ESLint reported no errors and the same two warnings in the unchanged review component; neither new glass file added a warning. The export contained fifteen routes and 221 asset paths. All three portfolio entrances contained exactly one main, one h1, the original glass heading and sixty-four server-rendered SVG instances before the browser measured its actual row count. The entire then-current journal rendering was present verbatim in the export, with 477,164 JavaScript-string characters and 194 headings. The existing vendor-copy step again produced unrelated line-ending differences, which were restored before publication. These counts describe that candidate checkpoint and precede the additional account below.
 
+<!-- announcement:record {"en":"seeing the wall, measuring its cells and finding a navigation defect","ko":"벽을 확인하고, 셀을 측정하며, 내비게이션 결함을 발견하다"} -->
 ### 2 December 2026 - seeing the wall, measuring its cells and finding a navigation defect
 
 The initial glass implementation was published as `e4998a1bf2e69e64bf51be3e3cf2031379e77c6b`; the created GitHub tree exactly matched the staged tree. Its frozen export contained 24,037,187 bytes. Cloudflare requested 52 missing assets in groups of eighteen, seventeen and seventeen. After those uploads, the established metadata-only Worker version `46eb6c0f-4368-45af-8f09-f3d22cdb70aa` was created and activated by deployment `c98e9e80-73d1-46cd-b6db-a41bb4c2e83f` at 100 percent. The existing deployment was checked immediately before activation. The same domain, assets-only architecture, compatibility date and route handling were retained, and the temporary upload credentials were removed.
@@ -2076,6 +2270,7 @@ At the actual 390-by-844 viewport, the wall used four columns and nine rows, wit
 
 The actual navigation pass exposed a separate integration defect. Opening the new `#glass-tiles` URL initially left the section about 1,547 pixels below the viewport. Switching to Korean preserved the correct fragment and English sample language, but the wall still began about 770 pixels below the mobile viewport. The browser had followed the fragment before the preceding review changed from its server-rendered 520svh track height to its measured scroll length. The hash and icon layout were correct; the destination moved after the browser's initial scroll. This required a correction at the new section's navigation boundary, without changing the supplied review component or its scroll geometry.
 
+<!-- announcement:record {"en":"correcting fragment arrival and preparing the complete illustrated release","ko":"프래그먼트 도착 지점 수정 및 완전한 삽화가 포함된 배포 준비"} -->
 ### 2 December 2026 - correcting fragment arrival and preparing the complete illustrated release
 
 The correction is confined to the Glass Tiles demonstration wrapper. It observes the current pathname and the requested hash. When that destination is exactly `#glass-tiles`, an initial animation-frame callback aligns the section, and a ResizeObserver watching the preceding `#work` container repeats that alignment only when the review's layout changes. The callback uses the native element scroll operation with an instant behavior so it corrects the arrival position without creating a second ornamental scrolling animation. Hash and history navigation can start a new arrival, while a localized pathname change re-arms the same logic for the new route.
@@ -2090,8 +2285,10 @@ This illustrated account is now frozen with the corrected application for the fi
 
 <a id="portfolio-page-outline-composition"></a>
 
+<!-- announcement:record {"en":"arranging the portfolio from the supplied page outline","ko":"제공된 페이지 개요에 따른 포트폴리오 배치"} -->
 ## Part XV - arranging the portfolio from the supplied page outline
 
+<!-- announcement:record {"en":"reading the new structure against the accepted release","ko":"승인된 배포본과 대조하여 새로운 구조 읽기"} -->
 ### 2 December 2026 - reading the new structure against the accepted release
 
 The next request identified `/third-portfolio/` explicitly and supplied a page outline from the owner's public presentation archive. It changed the task from adding one glass demonstration to arranging the whole main page. The owner asked to keep the current content, put the sections in a useful order, inspect the large 21st.dev component catalog, and bring in complete original component files before changing their demonstration content. The current hero, diagonal review and Figma-filled glass wall therefore remained accepted material. Their source was not a license to substitute new copy, restart the hero animation, or bring back all the sections removed in Part XIII.
@@ -2102,6 +2299,7 @@ The [supplied outline](https://github.com/hslcrb/himedia_hifive_writes_museum_ar
 
 This order gives the retained demonstrations clear positions. The dots hero stays first. The introduction and project destinations follow it; the presentation link sits before certificates. The supplied review remains the PR demonstration with its original English sample text. The named tools then introduce Glass Tiles with its repeated Figma marks, and the requested portrait follows the tools area. The review's existing `#work` anchor must stay intact because the hero invitation and case-study return links already use it. New projects receive their own `#projects` anchor instead of silently changing what those established links mean.
 
+<!-- announcement:record {"en":"reaching an actual source-copy restriction","ko":"실제 소스 복사 제한에 도달함"} -->
 ### 2 December 2026 - reaching an actual source-copy restriction
 
 The owner explicitly supplied an open 21st.dev browser tab. Before the later instruction to stop browser work, that exact browser instance and tab were matched by the connected browser's current metadata. The community catalog and its Profiles category were inspected. A candidate named Profile-Card by waiz was opened at `https://21st.dev/@waleedkibhen/components/profile-card`. Its visible preview contained the original John Doe profile demonstration, and the page exposed Usage.tsx and Component.tsx tabs. This was a candidate inspection, not an imported or accepted component.
@@ -2112,6 +2310,7 @@ The blocked operation was kept separate from the useful work that could continue
 
 The owner then instructed, “브라우저 작업금지.” Browser work stopped. That instruction also applies to deployment acceptance: this task will use repository checks, static-export inspection and supported release APIs, and will not create a new browser session, take a screenshot or request a browser handoff. The earlier copy restriction remains an observed event; the later application changes must not borrow the previous task's browser evidence as if it tested the new layout.
 
+<!-- announcement:record {"en":"recovering the supplied portrait and preserving the content boundary","ko":"제공된 인물 사진을 복구하고 콘텐츠 경계를 보존함"} -->
 ### 2 December 2026 - recovering the supplied portrait and preserving the content boundary
 
 The outline explicitly requested downloading and mounting the linked public identification portrait. The generic GitHub fetch rejects binary files because it expects UTF-8, so the supported file operation was used with base64 encoding. The resulting PNG was decoded and checked against the repository blob. It is 413 by 531 pixels, 326,016 bytes, with SHA-256 `188cfd301b26452ca178dbc02fdbc992dcfc6722450906b7d23ce2ea0a6ad83d`. Its Git blob is `5e519445b5ed1c0eb6573238b7d3861f2b7a3804`. The new local public asset preserves those bytes, dimensions and colors; it was not cropped, recolored or regenerated.
@@ -2120,6 +2319,7 @@ The existing image-source record was extended without rewriting the earlier Figm
 
 The scope of this pass is composition. Owned section labels, the school and department named by the owner, the three original project links, the certificate source link and the stated software names can be placed without writing new promotional claims. The imported review's Northbook copy and the glass wall's “Vitrine · Glassworks” and “Light, caught in the glass.” remain sample content. The exact presentation destination, `https://iristheme.rhee.life/third-portfolio/pres`, is connected by one link as requested. There is no existing route at that address in this export; the outline specifically asks for a link only, so a new presentation, a redirect to the unrelated Portfolio Shows page, or a claim that the presentation is complete would exceed this step.
 
+<!-- announcement:record {"en":"inserting the outline without replacing the accepted demonstrations","ko":"수락된 데모들을 교체하지 않고 개요를 삽입함"} -->
 ### 2 December 2026 - inserting the outline without replacing the accepted demonstrations
 
 The implementation adds `PortfolioOutline.tsx` and a colocated CSS module. Its six small sections represent introduction, project links, the presentation button, the certificate source, named programs and the portrait. These are owned composition scaffolding, not copied 21st components. They use ordinary headings, a definition list for the school facts, lists of genuine project destinations, native links and an image with a descriptive alternative. The Korean project names remain the names supplied in the outline, including in the English shell. Shell labels are available in both existing languages. No new biography, project metrics, testimonial, qualification claim or personalized slogan was written.
@@ -2132,6 +2332,7 @@ The navigation gains a project destination while retaining introduction, review 
 
 The glass arrival code needed one composition adjustment. Before this task it watched only the review's `#work` wrapper for a post-hydration height change. New sections now precede that wrapper, so a change in their height could move the wall without changing the review's dimensions. A `#portfolio-before-glass` container now encloses the entire preceding sequence. GlassTilesDemo observes that container, with the old review element retained as a fallback. The initial frame alignment, exact hash condition, end alignment and cancellation on wheel, touch, pointer or scroll keys are unchanged. This expands the measured predecessor; it does not add a continuous scrolling loop. The review's native scroll track and `#work` destination are preserved.
 
+<!-- announcement:record {"en":"checking the permitted work and recording what remains open","ko":"허용된 작업을 확인하고 남은 사항을 기록함"} -->
 ### 2 December 2026 - checking the permitted work and recording what remains open
 
 The new outline module passed scoped ESLint and the complete TypeScript check during construction. After integration, the full `npm run lint` command completed with zero errors and the same two warnings in the unchanged review component: its native image and custom font link. `npm run typecheck` passed again. The existing journal, hero, locale and presentation commands passed all 32 checks: five journal checks, seventeen hero checks, four locale checks and six presentation/static-segment checks. The hero suite includes the five stationary-dots checks that exercise immediate geometry, time-independent idle drawing, local pointer response and restoration, reduced motion, resizing and unusable dimensions. The older narrative-timeline tests still run as historical regression checks; passing them does not mean the removed ASCII sequence has returned to this page.
@@ -2144,26 +2345,32 @@ The outstanding work is specific: this release cannot include newly selected 21s
 
 <a id="remove-outline-sections"></a>
 
+<!-- announcement:record {"en":"removing the specified outline sections","ko":"지정된 개요 섹션 제거"} -->
 ## Part XVI - removing the specified outline sections
 
+<!-- announcement:record {"en":"stopping the redesign and narrowing the work","ko":"재설계 중단 및 작업 범위 축소"} -->
 ### 2 December 2026 - stopping the redesign and narrowing the work
 
 After Part XV, the owner asked for an original interactive composition without reference browsing, then explicitly stopped that redesign and requested its development record instead. The subsequent instruction supersedes the redesign: remove the displayed self-introduction facts, website and detail-page project links, presentation link, qualifications link, and public portrait with its original-image link. The remote main ref was read at the beginning of this removal and still pointed to `ef24a1b9030fedcee969145ee8c02398d00705d5`, the Part XV receipt. No completed redesign commit or release was established by that read. The interrupted redesign is not included in this change; its local experiments and verification status cannot be established from the available repository source.
 
+<!-- announcement:record {"en":"removing the actual rendered sections","ko":"실제 렌더링된 섹션 제거"} -->
 ### 2 December 2026 - removing the actual rendered sections
 
 The shared PortfolioExperience composition was read at the fixed parent commit. Its five outline components corresponded exactly to the requested removals. The implementation removes their imports and JSX invocations rather than concealing them with CSS. The IntroductionOutline, ProjectsOutline, PresentationOutline, CredentialsOutline and PortraitOutline definitions and their associated local copy and outbound links are removed from PortfolioOutline. SkillsOutline remains as the only exported outline component because the tools and AI section was not included in the removal request. The existing hero, review demonstration, skills list and Glass Tiles remain in their prior order. The hero and review components, underlying glass shader, Figma marks, language switch and historical case-study routes are not changed.
 
 The header project link would have become a dead fragment after removal, so it is removed with its destination. The keyboard skip link now targets the existing introduction hero instead of the removed about section. The existing predecessor container remains in place for the glass arrival observer; only its child composition changes. The removal applies to the common composition used by the neutral, Korean and English entrances. The portrait is no longer rendered and its source-image hyperlink is removed from the active outline. Historical assets and development records are deliberately retained; no source file in a separate repository is deleted. This is a page-content removal, not a request to erase historical Git objects or remove the photograph from every public location.
 
+<!-- announcement:record {"en":"verification and publication boundary","ko":"검증 및 발행 경계"} -->
 ### 2 December 2026 - verification and publication boundary
 
 The implementation was prepared against the exact remote parent using the GitHub connector. A source-level check confirms that the five removed outline component names and the obsolete about and projects navigation fragments are absent from the shared composition, and the retained skills section is present. The previous journal is preserved apart from the new contents entry and this chapter inserted before the recorded commit sequence. The current execution environment has no existing project checkout, and a direct Git remote probe failed to resolve github.com. No fresh build, TypeScript, journal test, browser rendering, screenshot or Cloudflare deployment is established by those source checks. The earlier release's tests are historical and do not certify this removal. Browser work remains prohibited. Any subsequent successful build or deployment must be recorded as an observed result rather than inferred from the source commit.
 
 <a id="main-automatic-deployment"></a>
 
+<!-- announcement:record {"en":"making main the automatic production source","ko":"main을 자동 프로덕션 소스로 설정"} -->
 ## Part XVII - making main the automatic production source
 
+<!-- announcement:record {"en":"replacing the manual release workflow","ko":"수동 배포 워크플로우 교체"} -->
 ### 2 December 2026 - replacing the manual release workflow
 
 The owner reiterated that deployment must happen automatically from the GitHub main branch. Part XVI had removed the requested page sections and advanced main, but its execution environment could not build the export, so the old release remained active. That separation is the reason to remove the recurring dependency on an agent's local checkout and manual asset session. The new standing rule is native Cloudflare Workers Builds on the existing Worker, with main as the production branch, including changes to the canonical journal. GitHub Actions and browser work remain prohibited. No site design change is part of this task.
@@ -2176,6 +2383,7 @@ The intended build configuration is repository root, production branch main, all
 
 AGENTS.md and the deployment instructions now make automatic deployment the standing requirement rather than manual asset uploads. The historical release notes remain unchanged. This documentation is committed to main, but its on-site reader cannot be described as updated until a successful build activates the new source. The blocker is a specific authorization issue, not a reason to report an incomplete connection as a working automatic deployment.
 
+<!-- announcement:record {"en":"closing the authorization attempts and checking the actual production state","ko":"권한 부여 시도를 종료하고 실제 프로덕션 상태를 확인함"} -->
 ### 2 December 2026 - closing the authorization attempts and checking the actual production state
 
 After the repository connection and standing main-branch rule were published in [5d8d79f](https://github.com/hslcrb/iris-theme/commit/5d8d79f34628611d0335dc165a96a203fe66a9fb), the owner repeatedly requested that the remaining setup be performed directly. A fresh account-token permission-group request again returned HTTP 403, error 9109, explicitly identifying the unavailable account-api-tokens.write scope. The native build-token list still had no dedicated iris-theme token and the trigger list was still empty. The available plugin discovery did not identify another authorized Cloudflare account-management capability. Repeating the same rejected operation cannot activate a trigger, and no unrelated build token was borrowed.
@@ -2186,6 +2394,7 @@ The owner subsequently requested that the development account be completed despi
 
 The current task is a documentation-only closure of the failed activation attempt. No new application change, build, test, browser screenshot, manual asset upload, or production activation was performed. The confirmed state is source publication pending a working native deployment pipeline. The necessary remaining operation is to authorize a dedicated Workers Builds deployment token, attach a main-only production trigger to the already connected repository and existing Worker, and check the first successful build against its actual source commit. The existing requirement to deploy journal changes as well as application changes remains intact. Until that operation succeeds, the journal on GitHub is newer than the public reader, and that difference must be reported explicitly rather than hidden by a successful commit.
 
+<!-- announcement:record {"en":"recovering the executor and separating the release from the stopped draft","ko":"실행기를 복구하고 중단된 초안으로부터 배포를 분리함"} -->
 ### 2 December 2026 - recovering the executor and separating the release from the stopped draft
 
 The owner again instructed that the deployment be performed directly and selected the Cloudflare connection. The available execution capabilities were checked afresh instead of treating the preceding session's read-only limitation as a permanent property of the project. This session provided a working shell, the existing Git checkout, authenticated repository access and a browser control surface. The complete current remote journal and standing repository instructions were read before resuming. The previous failure account remains above because it describes the capabilities and results of that earlier attempt; the restored executor changes what can now be completed, not what happened then.
@@ -2194,6 +2403,7 @@ The local checkout still held uncommitted work from the original interactive red
 
 The repository's package and Cloudflare configuration files were compared against the current source. Its architecture remains a Next.js static export, with the existing `cloudflare.config.ts` naming the existing Worker and custom domain. No dependency update, Wrangler migration, GitHub Actions workflow, new project, UI component, or route change was introduced in this recovery. The execution environment runs Node 24.22.3 and npm 11.19.1. A fresh `npm ci --no-audit --no-fund` installed 359 packages from the committed lockfile in the isolated worktree. Its npm configuration warning and existing ESLint package deprecation were retained in the execution log; they did not prevent installation and were not used as a reason to alter the project's dependencies during deployment work.
 
+<!-- announcement:record {"en":"replacing source-only confidence with a fresh complete export","ko":"소스 기반의 확신을 신규 완전 내보내기로 교체함"} -->
 ### 2 December 2026 - replacing source-only confidence with a fresh complete export
 
 The earlier removal account expressly lacked a build, so the current main source received its own verification before any production submission. The existing journal suite passed all five tests, the hero suite passed all seventeen, the locale suite passed all four, and the presentation and static-segment suite passed all six. These are thirty-two distinct existing checks. The stationary-dots checks include time-independent idle drawing, local pointer response and restoration, reduced motion and resize behavior. The older story tests remain historical regression coverage; their presence in the command does not reintroduce the removed ASCII opening. No permanent test was added just to repeat the names of the removed sections.
@@ -2204,6 +2414,7 @@ The export review used the actual canonical `renderDevelopmentJournal` function.
 
 The neutral, English and Korean portfolio exports were inspected independently. Each had one main landmark, one h1 and unique element IDs. The accepted introduction hero, review, skills and glass destinations remained present. The removed `about`, `projects`, `presentation`, `credentials` and `portrait` sections were absent, as were the obsolete about/projects navigation fragments and the rendered portrait image. This establishes that the removal is present in the actual generated pages, beyond the previous source-only check. It does not certify responsive appearance, animation timing in a real browser, keyboard interaction or a deployed page. The preparation scripts again changed the fullPage license and stylesheet line endings; only those two incidental vendor changes were restored. The release worktree was clean before this new account was added, and the actual command logs and structured export observations were retained separately from the repository.
 
+<!-- announcement:record {"en":"checking the deploy command and correcting the token assumption","ko":"배포 명령 확인 및 토큰 가정 수정"} -->
 ### 2 December 2026 - checking the deploy command and correcting the token assumption
 
 The native build's commands were established from the existing configuration and current primary documentation rather than copying the dashboard's default Wrangler command. The npm registry metadata for `cf@1.0.0-rc.6` requires Node `^22.23.0 || ^24.22.0 || ^26.12.0`; the available Node 24.22.3 satisfies it. Cloudflare's [static-directory deployment documentation](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory) confirms that `cf deploy ./out` skips a framework build and uploads those already generated files as an assets-only Worker, using the existing `cloudflare.config.ts`. A directory cannot be combined with `--prebuilt`, so that flag was not added. Running bare `cf deploy` would have selected framework build behavior, which is unnecessary after this project's existing npm prebuild, build and postbuild sequence.
@@ -2212,6 +2423,7 @@ The prepared native configuration therefore uses `npm ci && npm run build`, foll
 
 The authorization interpretation also needed an explicit correction. The earlier account-token request did fail with the recorded missing `account-api-tokens.write` permission, but that permission is not by itself the solution for this pipeline. The current [Workers Builds API-token documentation](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token) states that Builds supports user tokens and that account-owned token support is still pending. The recovery consequently uses the supported user-token path. The earlier 403 results remain factual evidence of rejected operations; they should not be read as proof that granting an account-token scope would activate native Builds. No repeated request to the same rejected permission endpoint or reuse of an unrelated project's build token was performed in this recovery.
 
+<!-- announcement:record {"en":"preparing the authorized dashboard setup and the narrower credential","ko":"권한이 부여된 대시보드 설정 및 더 좁은 범위의 자격 증명 준비"} -->
 ### 2 December 2026 - preparing the authorized dashboard setup and the narrower credential
 
 The owner had specifically supplied the Cloudflare account-dashboard tab to finish deployment after the broader browser prohibition. The matching authorized tab was selected directly for this limited task. The browser session now exposed the required controls, and the expected Cloudflare GitHub sign-in was completed. The existing `iris-theme` Worker's native build form was prepared with `hslcrb/iris-theme`, branch `main`, the root directory, locked build command, pinned static deploy command and environment settings described above. This was deployment configuration work; reference browsing and the stopped portfolio redesign were not resumed. A visible prepared form does not constitute an activated Git trigger, and no build result is inferred from reaching that screen.
@@ -2222,6 +2434,7 @@ The custom credential reached its review screen. Creating that credential is a s
 
 The production identity remains the earlier Part XV version `9344d362-316c-422a-8fce-94fe03264406` in deployment `cc19ca6f-1e42-4dff-ae94-ee617b90398b`, carrying the recorded `03c614a92623f265a534fbfc36669e4308899326` source. The fresh local validation establishes that the newer removal and published journal can build; it does not make them live. The remaining sequence is to complete the reviewed user-token authorization, save the main-only native build setup, and verify the actual build source and active version. This account and the [deployment](deployment.md) and [verification](verification.md) receipts preserve the prepared state without a success claim. Because the account itself changes the reader input, its final journal test, production rebuild and complete-render comparison belong to the next verification checkpoint; no screenshot, visual acceptance, Git publication or new production activation is claimed by these paragraphs.
 
+<!-- announcement:record {"en":"authorizing the credential and starting the native pipeline","ko":"자격 증명 승인 및 네이티브 파이프라인 시작"} -->
 ### 2 December 2026 - authorizing the credential and starting the native pipeline
 
 The owner then approved the concrete token creation and deployment at the action-time confirmation. The reviewed custom user token was created at 04:15:06 Asia/Seoul on 2 December (`2026-12-01T19:15:06Z`). Its four approved permissions remained unchanged. A subsequent verification reported the token active, with expiration `2027-12-02T14:59:59Z`, or 23:59:59 Asia/Seoul on 2 December 2027. The account-level Workers Scripts permission is described at its actual scope. The custom-domain configuration still needs that account-level capability: the [current Workers permission limitations](https://developers.cloudflare.com/workers/authorization/workers/#limitations) say Custom Domains do not yet support per-Worker roles. The unchanged configuration retains that domain. No claim is made that the token can affect only the `iris-theme` script, and no additional permission was added after approval.
@@ -2232,6 +2445,7 @@ The supported Builds token-registration endpoint then accepted the dedicated use
 
 An initial native Workers Builds job was started through the trigger API against the current `b3e360b00a0f5bc4d8c4cbc620fc4493f3b0e061` source. Build `43007ccd-4207-4d09-a7bb-c2ec3839d76b` entered the queue at 04:20:04.903 Asia/Seoul (`2026-12-01T19:20:04.903Z`). Its commands run in Cloudflare's native build environment against the connected repository. Starting this first job establishes that the configured trigger can accept a build request, but a queued job is not a successful compilation or deployment. It also does not yet prove push-event automation: that requires observing a subsequent GitHub main update start its own build. The pending recovery-journal commit is intended to exercise that event path once its source is finalized. At this checkpoint no new production version or live-reader equality is claimed; the first build's actual result must be recorded next.
 
+<!-- announcement:record {"en":"diagnosing the first native clone failure and repairing the repository entry","ko":"첫 번째 네이티브 클론 실패 진단 및 저장소 항목 복구"} -->
 ### 2 December 2026 - diagnosing the first native clone failure and repairing the repository entry
 
 The initial native build did not reach dependency installation or Next.js. Its log showed successful environment initialization, followed by repository cloning, then a failure while updating repository submodules at 04:20:15 Asia/Seoul (`2026-12-01T19:20:15Z`). Build `43007ccd-4207-4d09-a7bb-c2ec3839d76b` therefore failed before either configured command ran. This is a different failure from the earlier permission rejection and the clipboard-header mistake: the native job existed and started, but the repository could not pass the platform's recursive submodule checkout. The local production build remains valid for its checked files; it had not exercised that fresh remote clone path.
@@ -2244,12 +2458,14 @@ The correction removes only that invalid index entry with `git update-index --fo
 
 The account is frozen at that observed boundary: a supported dedicated user token and main-only native trigger are saved, the first native run failed during cloning, and the dangling-submodule repair passes the local recursive-submodule commands. The updated journal is tested and exported again before source publication. The planned main update will carry the repair together with the complete recovery narrative and is the next opportunity to observe automatic push-triggered execution. A subsequent native build must establish successful checkout, locked installation, static build and activation of its actual source. The [deployment receipt](deployment.md) and [verification receipt](verification.md) will record those measured results without changing this frozen narrative or implying that the failed first build deployed anything. No successful native release is claimed at this checkpoint.
 
+<!-- announcement:record {"en":"publishing the repaired tree through the authenticated repository connection","ko":"인증된 저장소 연결을 통해 수정된 트리를 배포함"} -->
 ### 2 December 2026 - publishing the repaired tree through the authenticated repository connection
 
 The frozen repair and complete recovery account were prepared as four files: the three documentation records and the single dangling-gitlink deletion. Their reviewed Git tree is `5b2aea389862964b77151f6fed9cc31c228556c4`. A local commit, `1a7e09b6fd32f9c670c56b472103aaac046d74d9`, contained that exact tree, but the ordinary shell push could not obtain the required GitHub username credentials. That transport failure did not alter the prepared source or justify a force push. The authenticated repository connector was available for the already authorized publication, so it was used to create the same tree and advance main with the observed `b3e360b` parent as the expected ref.
 
 The published commit is [5aec6b7ba6ee7963e3d1afbd900fcd83c5384154](https://github.com/hslcrb/iris-theme/commit/5aec6b7ba6ee7963e3d1afbd900fcd83c5384154). Its tree exactly matches the locally built candidate. The local and remote commit IDs differ because they are separately created commit objects; the application, journal and metadata repair are the same reviewed bytes. After publication, the isolated release worktree fetched main and switched its detached HEAD to the actual remote commit. Its tree was checked again, and the worktree was clean. The original stopped-design checkout remained untouched. No unrelated source, generated export, installed dependencies or credential was included in the four-file publication.
 
+<!-- announcement:record {"en":"observing the real push event and the repaired native checkout","ko":"실제 push 이벤트와 수정된 native checkout 관찰"} -->
 ### 2 December 2026 - observing the real push event and the repaired native checkout
 
 The new main commit produced native build `4b0c6fdc-3e0a-49d8-8ba0-540cc763f279`, created at 04:26:54.562 Asia/Seoul on 2 December (`2026-12-01T19:26:54.562Z`). Its source is `5aec6b7ba6ee7963e3d1afbd900fcd83c5384154`, and its recorded trigger source is `push_event`. This is the first observed Git-event execution in the recovery, distinct from the manually seeded initial native job. It establishes that publishing the connected main branch automatically starts the configured Workers Builds pipeline, including a commit whose substantive content is the journal and the checkout repair.
@@ -2258,6 +2474,7 @@ The native clone stage completed at `2026-12-01T19:27:20.493Z`, and tool/depende
 
 The native job completed the existing Next.js 16.4.6 production build. Its log records compilation in 7.7 seconds, TypeScript in 7.1 seconds and all fifteen static routes generated. The project's existing prebuild and postbuild commands ran, including canonical journal preparation and static-segment normalization. The pinned `cf@1.0.0-rc.6` deploy command then read 265 files from its staging asset directory, uploaded 201 new or modified assets and reported twenty-five already uploaded. These are the remote CLI's recorded scan and upload counters. The earlier 226-file local export measurement remains attached to that local export; the remote counters alone do not establish a byte-for-byte comparison between the two build environments.
 
+<!-- announcement:record {"en":"confirming the active native release and its exact evidence boundary","ko":"활성화된 네이티브 배포 및 그 정확한 증거 경계 확인"} -->
 ### 2 December 2026 - confirming the active native release and its exact evidence boundary
 
 The deploy log identified `iristheme.rhee.life` as the Worker's custom domain and reported version `59dd0fb7-79eb-4729-9f23-742bdb1cb4ca`. The independent deployment read established deployment `50f17a81-2ce3-4e8f-854e-5d2e76ee551e`, created at 04:28:20.669467 Asia/Seoul (`2026-12-01T19:28:20.669467Z`), with that version carrying 100 percent of traffic. The native build finished with outcome `success` at 04:28:27.485 Asia/Seoul. This is the first successful native main-branch release established in this recovery, replacing the old Part XV production version with the published removal and complete account through the clone repair.
@@ -2272,8 +2489,10 @@ The successful activation now resolves the earlier separation between a publishe
 
 <a id="complete-community-component-imports"></a>
 
+<!-- announcement:record {"en":"composing the portfolio with complete original component bundles","ko":"완전한 원본 컴포넌트 번들을 포함한 포트폴리오 구성"} -->
 ## Part XVIII - composing the portfolio with complete original component bundles
 
+<!-- announcement:record {"en":"reopening the supplied composition with an explicit original-source requirement","ko":"명시적인 원문 요구 사항과 함께 제공된 구성을 다시 여는 작업"} -->
 ### 2 December 2026 - reopening the supplied composition with an explicit original-source requirement
 
 The owner returned to the [supplied page outline](https://github.com/hslcrb/himedia_hifive_writes_museum_archives/blob/main/26.12.02.%EB%B0%9C%ED%91%9C/%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B5%AC%EC%84%B1/page.md) and again identified `/third-portfolio/` as the target. This request explicitly authorizes inspecting many components in the connected 21st.dev catalog, using its complete-source copy operation, and saving every component actually used through the site's own collection control. The supplied demonstrations are to arrive with their content unchanged. The existing portfolio should remain while its sequence is arranged around the document. This is a new implementation instruction following the stopped redesign and the completed deployment recovery, not a retrospective claim that either earlier attempt had imported the requested bundles.
@@ -2282,6 +2501,7 @@ The repository instructions and the complete relevant journal chapters were read
 
 The new GitHub read returned the same outline blob, `1d3652101dbfb186f551dd0532323234b107dea5`, preserved in the existing [reference record](reference/third-portfolio-page-2026-12-02.md). Its order is self-introduction, school and personal projects, one presentation link, certificates and brief PR, software and AI skills, then the public portrait. The linked project destinations and personal-source documents give that structure a concrete meaning, while the author's demonstration copy remains a separate source. In particular, using a profile or project component does not authorize changing its sample person, metrics, photographs or labels into unsupported claims about the owner. Reading the linked materials and choosing complete original components are distinct operations in this pass.
 
+<!-- announcement:record {"en":"defining what constitutes a complete import before counting it","ko":"카운트하기 전에 무엇이 완전한 가져오기를 구성하는지 정의하기"} -->
 ### 2 December 2026 - defining what constitutes a complete import before counting it
 
 Part XV records an actual earlier copy attempt that opened a paid-plan dialog and left the clipboard empty. It also records why a visible preview or partial usage snippet could not substitute for a complete bundle. The current request supplies the connected catalog again and explicitly permits the relevant browser actions. Present access and results must therefore be observed afresh. A candidate merely seen in search will be recorded as reviewed; a component becomes an import only after its full copied payload and every included file have been retained. A saved state will be recorded only when the site's control visibly confirms it. These separate states prevent a large browsing count from being presented as a large completed implementation.
@@ -2290,6 +2510,7 @@ The [component import record](third-portfolio-component-imports.md) will connect
 
 The owner also requested frequent small commits and pull requests, with a detailed account written throughout the work. The intended checkpoints separate source acquisition, dependency support, ordered integration and observed verification so each change remains reviewable. At this opening checkpoint, the source and history review is complete, but no new component-copy count, saved-component count, runtime result, screenshot, test or deployment is claimed. Later dated entries will record those concrete outcomes, including failed attempts and their resolution, before the complete journal and application pass through the established native production pipeline.
 
+<!-- announcement:record {"en":"obtaining and saving the first complete catalog payload","ko":"첫 번째 완전한 카탈로그 페이로드 획득 및 저장"} -->
 ### 2 December 2026 - obtaining and saving the first complete catalog payload
 
 The connected Chrome instance and the exact catalog tab supplied by the owner were matched before inspection. Its profile category displayed a count of 270 and rendered many candidate links. That number describes the catalog label, not the number of components inspected or copied in this task. The first selected candidate was [GitHub Graph by unlumen](https://21st.dev/@unlumen/components/github-graph). Its preview exposed the requested Copy all files control. The control was clicked once. An immediate clipboard read returned an empty string, but the next read returned the complete 24,601-character payload with Component and Demo boundaries. There was no repeated copy click or alternate extraction path. This observed timing difference is recorded instead of misclassifying the first empty read as another paid-copy failure.
@@ -2300,6 +2521,7 @@ The raw payload and observed metadata were preserved in [`capture-batch-01.json`
 
 The explicitly linked registry returned HTTP 200 and was retained separately. It contains one component TSX file and declares `motion`; it does not provide a demo, stylesheet or `cn` utility file. Comparison found that the successful clipboard Component adds `export default GithubGraph;` after the registry component. The intended executable source therefore follows the requested clipboard version, with that export preserved, rather than silently replacing it with a slightly different registry file. The registry remains useful corroborating source evidence and a dependency declaration. The full file inventory, exact extraction hashes and host support will be recorded as those steps complete. At this checkpoint, acquisition and the on-site save are established; integration, browser rendering and a new release are not yet claimed.
 
+<!-- announcement:record {"en":"expanding the saved set and separating a copy payload from its dependency closure","ko":"저장된 세트 확장 및 복사 페이로드를 의존성 클로저로부터 분리"} -->
 ### 2 December 2026 - expanding the saved set and separating a copy payload from its dependency closure
 
 The first intake checkpoint was published in [c6b55bf3cac11210421765f59a36be060fc4137d](https://github.com/hslcrb/iris-theme/commit/c6b55bf3cac11210421765f59a36be060fc4137d), with reviewed tree `4df241b52c57df0696ad6ff9bd67fe6da6a821dc`, and opened as [pull request #3](https://github.com/hslcrb/iris-theme/pull/3) on the `third-portfolio-original-source-intake` branch. This is a small source-acquisition and documentation checkpoint. Opening the pull request does not establish that the new composition is merged, executable or deployed. It preserves the first real copied source and the reason for keeping the original payload distinct from later host support.
@@ -2312,6 +2534,7 @@ Reading the copied imports revealed a necessary qualification to the site's Copy
 
 The copied demonstrations retain Henrie Ekemezie and Sophie Bennett respectively. Their biographies, imagery, metrics and interaction props remain sample material rather than personalized portfolio claims. The original payloads stay intact while supporting-file discovery proceeds, and the import ledger records that unresolved boundary explicitly. At this checkpoint the source-intake pull request exists and three catalog items are saved, but no new profile-card runtime, typecheck, production build or browser acceptance is asserted. Those results belong to the later integration checkpoint after all required files have been reconciled.
 
+<!-- announcement:record {"en":"extracting the original modules and finding their real compiler boundary","ko":"원본 모듈을 추출하고 실제 컴파일러 경계 찾기"} -->
 ### 2 December 2026 - extracting the original modules and finding their real compiler boundary
 
 The first three copied payloads were split at their explicit Component and Demo markers, producing six preserved modules under `reference/21st/packages/`. The packaging markers and their separator newlines are distinguished from the module text; the full unsplit captures remain beside the extraction. The [file manifest](../reference/21st/manifest.json) records every original target, retained path, UTF-8 size and SHA-256. Independent reads confirmed all six files against those recorded hashes and found each module as an exact substring of its original payload. This establishes the extraction boundary without claiming that the generated application already renders those files.
@@ -2322,6 +2545,7 @@ The selected integration direction keeps the original TSX as immutable evidence 
 
 The hover card's actual supporting source was also obtained from its author-linked [registry](https://ui.isaiahbjork.com/profile-hover-card.json), which returned HTTP 200. The retained registry contains the author's component, a `cn` utility and the real button module, plus CSS rules, light and dark token definitions and its declared package dependencies. These include `web-haptics` as well as the animation, icon and class-composition packages. The registry's helper and style definitions provide concrete source material beyond the two clipboard modules; no guessed button is needed to fill that gap. The copied main component remains the authoritative version for this import, and the registry's original helper files will be mapped to its existing import paths outside that source. Supporting-file extraction, the Freelancer dependency acquisition and executable verification remain open at this checkpoint.
 
+<!-- announcement:record {"en":"copying both project-card tabs and checking the acquisition tool's actual result","ko":"프로젝트 카드 탭 모두를 복사하고 획득 도구의 실제 결과 확인"} -->
 ### 2 December 2026 - copying both project-card tabs and checking the acquisition tool's actual result
 
 The next acquired source was [Notched Project Card by maudbenaddi](https://21st.dev/@maudbenaddi/components/notched-project-card). This page exposed a different copy workflow. Its Change copy action menu was used to select Copy code, which copied the Component tab only. The Usage.tsx tab was then selected and copied separately. Those two clipboard values were retained individually in [`capture-batch-03.json`](../reference/21st/originals/capture-batch-03.json), alongside a combined marker-delimited representation for the common extraction process. This was not a Copy all files operation, and the combined representation is not misidentified as one indivisible clipboard capture.
@@ -2332,12 +2556,14 @@ The project-card catalog pass visually reviewed eight thumbnails, including the 
 
 A separate attempt to obtain Freelancer's missing source used the official `@21st-dev/cli` package, resolved to version 1.18.1 and downloaded into a scratch directory without installation scripts. Both its print mode and actual add invocation produced a shadcn command targeting the site's registry with an `API_KEY_21ST` placeholder. The actual add invocation then requested a token and exited zero without making the registry request or retrieving any supporting file. Inspection of the CLI's token check explained that result. The successful process exit is therefore not reported as successful source acquisition, and the missing local credential is not called a server denial. Freelancer's Avatar and Button closure remains unresolved at this checkpoint.
 
+<!-- announcement:record {"en":"validating the first generated foundation without rewriting the originals","ko":"원본을 다시 작성하지 않고 첫 번째로 생성된 foundation 검증"} -->
 ### 2 December 2026 - validating the first generated foundation without rewriting the originals
 
 The first foundation pass retained four acquired payloads and ten exact source files: eight copied Component/Demo files plus the hover card's actual registry button and utility. The generated entry points for GitHub Graph, Profile Hover Card and Notched Project Card became available; Freelancer remained explicitly blocked by its absent supporting modules. `npm run verify:21st` passed for eleven generated files and 362 scoped selectors, and the application's strict `npm run typecheck` passed without changing its TypeScript configuration. These results belong to that four-package checkpoint, not to later captures that had not yet passed through the generator. A full production build and actual browser rendering were still outstanding.
 
 The compiler removes TypeScript syntax and binds package-local imports in generated output while the archived originals remain unchanged. The hover card's real button and utility are retained byte for byte, and its registry CSS and tokens are generated inside its component-specific data attribute scope. The registry's main card is not interchangeable with the copied main card: they differ in corner radius, border and shadow treatment, the mirrored image URL, import paths and export details. Only the required supporting source and styles are taken from that registry. A subsequent full lint pass exposed diagnostics in copied Graph code and the lowered JavaScript; the generated-output path was excluded specifically, while maintained host rules remained intact. No blanket rule disable or passing seven-package lint result is claimed by that adjustment.
 
+<!-- announcement:record {"en":"acquiring the original button and state-icon demonstrations","ko":"원본 button 및 state-icon 데모 획득"} -->
 ### 2 December 2026 - acquiring the original button and state-icon demonstrations
 
 The next saved batch contains [FlowButton](https://21st.dev/@xubohuah/components/flow-button), [Interactive Hover Button](https://21st.dev/@dillionverma/components/interactive-hover-button), and [Animated State Icons](https://21st.dev/@dev.yadhakim/components/animated-state-icons). Each was obtained through Copy all files and each reached the observed saved state with its bookmark notification. Their complete raw payloads are preserved in [`capture-batch-04.json`](../reference/21st/originals/capture-batch-04.json). The running total is seven acquired packages and seven observed saves. The state-icon preview contains twelve named states within one package; those examples are not inflated into twelve separate source acquisitions.
@@ -2346,12 +2572,14 @@ The first button-catalog viewport and first icon-catalog viewport each supplied 
 
 The FlowButton payload contains 2,042 characters, Interactive Hover Button 1,750, and Animated State Icons 15,785. The icon source occupies 15,967 UTF-8 bytes because its text includes non-ASCII characters; the byte count is recorded independently from the character count. Reading the demos also established two export conventions that the host must respect: FlowButton's default export is an object containing `FlowButtonDemo`, while Interactive Hover Button exposes a named demo export. The intended adapter selects those existing functions outside the copied files rather than rewriting their exports. At this checkpoint the seven saved sources are retained, but the new three-package generation pass, full application build and visual acceptance remain pending. The earlier successful foundation check is not reused as proof of those later steps.
 
+<!-- announcement:record {"en":"completing the seven-package generation checkpoint","ko":"7개 패키지 생성 체크포인트 완료"} -->
 ### 2 December 2026 - completing the seven-package generation checkpoint
 
 The next generation pass incorporated the button and icon captures while preserving their original export forms. The source inventory now contains seven acquired packages and sixteen exact source files, including the two independently obtained hover-card helpers. Six demo entry points are generated successfully. The FlowButton adapter selects the existing function from its default-exported object, and the Interactive Hover Button adapter selects its named export; those decisions live in generated loaders, with no change to either copied demo. Freelancer remains the one package blocked by its still-missing Avatar and Button sources.
 
 `npm run verify:21st` passed for seventeen generated files and 431 scoped selectors. The generated stylesheet measured 76,777 bytes. The strict host TypeScript check passed, and the complete configured lint command passed with only the two pre-existing warnings in the retained review demo. The generated-output exclusion described above remains explicit; these results are not presented as a fresh lint certification of every unchanged third-party source. The authored diff also passed its whitespace check. This establishes the expanded source-extraction and host-compilation foundation, but does not yet establish a production export, rendered portfolio sequence, actual browser interaction or deployment. Those checks remain attached to the subsequent integrated candidate.
 
+<!-- announcement:record {"en":"publishing the expanded source intake and preserving the skill demonstrations","ko":"확장된 원문 수집 및 기술 시연 유지"} -->
 ### 2 December 2026 - publishing the expanded source intake and preserving the skill demonstrations
 
 The second source-intake checkpoint was published as [765eb304e11c2a2f8da439e8bbb297c2dc3cabb9](https://github.com/hslcrb/iris-theme/commit/765eb304e11c2a2f8da439e8bbb297c2dc3cabb9) on the existing [PR #3](https://github.com/hslcrb/iris-theme/pull/3). Its tree, `9262cfedcd658a0e487e6a7e99f76d3d3e047c7e`, matches local commit `56b7dd4cbe5d8718124e6cfc0ca360cc8ce9189a`. That checkpoint includes the raw captures through batch 04, sixteen original source files, manifests and the detailed documentation. The five existing journal tests passed before publication. It is still a source-intake branch result: the local runtime foundation and the future integrated page are not represented as an already merged or deployed portfolio.
@@ -2362,6 +2590,7 @@ Expandable Skill Tags retains the original larger skills array and the separate 
 
 The copied skill sources also exposed a host-integration constraint before rendering. Skills Showcase's Usage module contains its own main landmark, and Orbiting Skills contains one inside its component. Direct placement beneath the existing portfolio main would introduce nested or repeated main semantics. That is a concrete source-inspection finding, not a browser defect claimed from an unrun preview. The original modules remain intact while document isolation or another explicit external hosting decision is considered. Ordinary wrapper styling cannot be described as removing those landmarks, and no silent source rewrite is used to make the constraint disappear.
 
+<!-- announcement:record {"en":"acquiring public official support independently of the unavailable site token","ko":"사용 불가능한 사이트 토큰과 독립적으로 공개 공식 지원 획득"} -->
 ### 2 December 2026 - acquiring public official support independently of the unavailable site token
 
 The missing Freelancer support was investigated separately from the token-dependent 21st registry path. The official shadcn CLI package, version 4.23.1, and its `@shadcn/registry` 0.2.2 resolver identify the public registry template and the `new-york-v4` fallback style. Actual requests to that official source returned HTTP 200 for Avatar, Button, Badge, Utils and Index. Their JSON responses and extracted TSX or TypeScript files were retained with exact byte counts, hashes and import inventories. This obtains real published library support without making an authenticated 21st registry request. It does not establish which unpublished helper revision the original 21st author used.
@@ -2370,6 +2599,7 @@ The distinction matters to the unchanged-source requirement. The copied demonstr
 
 The official neutral theme definition and the shadcn package's actual Tailwind stylesheet were also acquired. Their token values and base-style definitions provide source-backed material for scoped host support. Applying a scoped subset of that base styling is an integration adaptation, not a claim that a full global stylesheet has been imported unchanged. At this checkpoint, the source acquisition is established; package installation, generated integration, the main-landmark decision and the complete production build still require their own observed results. The earlier missing-token attempt remains in the record with its actual zero-file outcome rather than being rewritten as though this independent public source had completed it.
 
+<!-- announcement:record {"en":"closing the generated dependency graph for the ten acquired packages","ko":"확보된 10개 패키지에 대한 생성된 의존성 그래프 닫기"} -->
 ### 2 December 2026 - closing the generated dependency graph for the ten acquired packages
 
 The next runtime pass incorporated the three skills packages and the independently obtained official library support. All ten captured packages now have generated entry points, with no unresolved package left in the generator's blocked list. The source manifest contains twenty-eight exact files, including the attributed support copies under the affected package directories. The official registry JSON responses and neutral-theme evidence remain alongside those files, so the resolved helper imports can be traced to their actual source instead of being credited to an unobserved 21st author revision. The installed lockfile records `cn` 0.5.2 and `radix-ui` 1.8.1; the existing `class-variance-authority` support remains at 0.7.1.
@@ -2378,6 +2608,7 @@ The next runtime pass incorporated the three skills packages and the independent
 
 This checkpoint establishes dependency resolution and generated compilation for all ten then-acquired packages. It does not resolve the skill demos' main-landmark placement by itself, and it does not replace a full production build or browser pass. The last recorded lint result still belongs to its preceding seven-package checkpoint until a fresh full check is run. The remaining composition and document-boundary decisions stay explicit while additional requested candidates are being acquired.
 
+<!-- announcement:record {"en":"completing thirteen saved sources with projects, testimonials and a flip card","ko":"프로젝트, 추천사, 플립 카드를 포함한 13개의 저장된 소스 완료"} -->
 ### 2 December 2026 - completing thirteen saved sources with projects, testimonials and a flip card
 
 The final acquisition batch adds [Project Showcase](https://21st.dev/@jatin-yadav05/components/project-showcase), [Profile Card Testimonial Carousel](https://21st.dev/@arunachalam/components/profile-card-testimonial-carousel), and [Flip Card](https://21st.dev/@skyleen77/components/flip-card). Each was copied from its separate Component and Usage tabs and saved through the site's bookmark control, with the resulting notification observed. Their individual source strings and combined extraction representations are retained in [`capture-batch-06.json`](../reference/21st/originals/capture-batch-06.json). An independent inventory across all six capture batches found thirteen unique package IDs and thirteen confirmed saved states: six Copy all files acquisitions and seven separate-tab acquisitions. The acquisition phase now stops at that concrete set so integration and verification can finish.
@@ -2386,6 +2617,7 @@ Project Showcase retains Lumina, Flux, Prism and Vertex and its original pointer
 
 The first examined profile, project-card, button, icon and tag catalog viewports each contained eight thumbnails. Those observations describe actual visual review coverage, but possible overlap has not been audited into a unique-candidate total. The journal therefore does not promote forty viewport observations into forty distinct component imports. The thirteen copied packages, their individual copy methods and their observed saves are the verified acquisition count. The mountain-routes scroll-stacking preview remains a reviewed-only candidate outside that count.
 
+<!-- announcement:record {"en":"choosing separate documents for original main landmarks and preparing fragment arrival","ko":"원본 메인 랜드마크를 위한 별도 문서를 선택하고 프래그먼트 도착 준비"} -->
 ### 2 December 2026 - choosing separate documents for original main landmarks and preparing fragment arrival
 
 The final project demo adds a third original main landmark alongside Skills Showcase and Orbiting Skills. The selected hosting arrangement puts those three full-document demonstrations in same-origin iframe routes under `/third-portfolio/originals/[id]/`. Each can retain its own original main element and full-stage behavior inside its own document, while the parent portfolio keeps its single main landmark. This is an explicit host architecture decision, not a transformation of the copied TSX. The other original demonstrations use the ordinary scoped host. At this checkpoint the isolated routes are being implemented; successful static export, document semantics and actual iframe rendering still need verification.
@@ -2394,6 +2626,7 @@ The longer composition also needs fragment arrival to remain stable while preced
 
 Wheel, touch-start, pointer-down and navigation-key input cancel the pending arrival immediately, disconnecting the observer and load listener. That cancellation prevents a delayed component load from pulling the reader back after they start navigating away. The helper passed scoped ESLint. Its real direct-link and language-navigation behavior remains a browser check for the integrated release. The existing `GlassTilesDemo` file stays unchanged and keeps its separate `#glass-tiles` end-alignment observer; the new helper does not compete for that destination. No successful browser arrival is inferred merely from the prepared source.
 
+<!-- announcement:record {"en":"mounting the thirteen original demonstrations in the supplied sequence","ko":"제공된 순서대로 13개의 원본 데모 마운트하기"} -->
 ### 2 December 2026 - mounting the thirteen original demonstrations in the supplied sequence
 
 The integrated composition now follows the supplied document while retaining the accepted opening and interactive sections. The dots hero comes first, followed by the introduction with the Freelancer and Hover profile demonstrations. The projects section contains Notched Project Card, GitHub Graph and Project Showcase. A single presentation-link section follows, then the credentials section with the original testimonial carousel and the existing full-width review section at `#work`. The unchanged skills outline precedes the skill-tag and Skills Showcase pair, the full-width Orbiting Skills demonstration, the two button demonstrations and Animated State Icons. The existing Glass Tiles section follows those skills-related demonstrations. The public portrait section closes the composition with the verified original portrait and Flip Card.
@@ -2404,6 +2637,7 @@ The facts and destinations are grounded in the supplied outline and its linked s
 
 The header now provides five navigation links with the journal last. At widths at or below 740 pixels, the brand and languages occupy the first row and the four visible navigation links the second; the journal follows the existing mobile-hidden rule. A one-off TypeScript syntax-tree and PostCSS inspection found thirteen mounted IDs, thirteen unique IDs, a matching retained capture for every ID, thirteen source captions, one parent main and one mounted outline-arrival helper. Fresh scoped lint passed for the composition and gallery. These are source and structural checks; viewport appearance, direct fragment arrival and the imported interactions still require the integrated browser pass.
 
+<!-- announcement:record {"en":"freezing the complete generated runtime for production verification","ko":"프로덕션 검증을 위한 전체 생성 런타임 동결"} -->
 ### 2 December 2026 - freezing the complete generated runtime for production verification
 
 The final runtime preparation now resolves all thirteen captured demonstrations with no blocked entries. Its immutable source inventory contains thirty-five exact files, including separately attributed helper modules, while its generated runtime contains thirty-eight files. The scoped stylesheet contains 664 selectors and measures 119,059 bytes. Source and generated integrity checks, strict TypeScript, scoped lint and whitespace checks passed. The composition's fresh `npm run typecheck -- --incremental false` also passed after its pretypecheck step reverified all thirteen copied payloads and thirty-five source files. These results replace the earlier ten-package compilation checkpoint for this candidate; they do not imply a production build has already run.
@@ -2416,6 +2650,7 @@ The fresh complete lint command then passed with zero errors and the same two pr
 
 The documentation and runtime are now frozen for the full production checks. At this boundary, deployed main remains `b456ccc43d093bcae5f23363ec1e2ca7b546eff5`, and the published source PR remains at `765eb304e11c2a2f8da439e8bbb297c2dc3cabb9`. A fresh Cloudflare configuration read still identifies native Git-based builds from main, `npm ci` followed by the project build, static deployment, automatic triggering and no preview build. That configuration is a delivery prerequisite, not a new release result. Full build, full journal rendering, publication and actual public browser evidence will be recorded only after those operations produce their own results.
 
+<!-- announcement:record {"en":"finding incompatible icon exports in the first full production build","ko":"첫 번째 전체 프로덕션 빌드에서 호환되지 않는 아이콘 내보내기 발견"} -->
 ### 2 December 2026 - finding incompatible icon exports in the first full production build
 
 The first complete production build reached the source-preparation step successfully: all thirteen copied payloads and thirty-five exact source files passed before bundling began. Turbopack then failed with fourteen errors. The original testimonial and flip-card sources import the named brand icons `Github`, `Linkedin`, `Twitter` and `Youtube` from `lucide-react`, but the application's installed `lucide-react` 1.83 does not export those names. The failure is recorded in the actual component build log. No current production export was accepted and no application change was published; main remains at the earlier deployed baseline.
@@ -2424,6 +2659,7 @@ This result exposes a boundary that the preceding strict TypeScript pass did not
 
 The correction being prepared is a compatible published legacy Lucide dependency behind an explicit package alias limited to the two affected demonstrations. This keeps the captured imports and component files unchanged and avoids changing the icon dependency used throughout the rest of the application. The installed compatible version, alias resolution and successful compilation still require their own evidence; the intended approach is not recorded as a completed fix. The attempted export verifier also could not obtain a current successful build output. That is a consequence of this failed build, not a second independently established application defect. Documentation is frozen again before the next build attempt so that its results can be attached to an identifiable source checkpoint.
 
+<!-- announcement:record {"en":"completing the original-component release and simplifying visible captions","ko":"원본 컴포넌트 배포 완료 및 가시적인 캡션 단순화"} -->
 ### 2 December 2026 - completing the original-component release and simplifying visible captions
 
 The preceding account stopped at the first unsuccessful production build. The correction was completed with the official Lucide 0.468.0 npm alias, bound only to the two imported demos that need the removed brand exports. The installed module was inspected for the actual named exports rather than assuming that successful TypeScript checking implied bundler compatibility. The application-wide icon dependency was not downgraded, and none of the archived component or usage source files was edited. The final generator verified thirteen copied packages, thirty-five exact source files, thirty-eight generated files, 664 scoped CSS selectors, and fifteen named icon exports. The generated scoped stylesheet measured 119,059 bytes. The original compilation failure was resolved and the integrated production build passed. Local export checks recorded eighteen routes, 268 files and 26,000,960 bytes, with thirteen unique demo hosts in each of the three portfolio entrances. The rendered journal at that build checkpoint was 594,187 bytes with 55 existing images and no unresolved article fragments. The journal, hero, locale and presentation test suites passed at that checkpoint; these are historical results for that integrated candidate, not tests of the subsequent caption change.
@@ -2441,14 +2677,17 @@ This final change is confined to the gallery wrapper, its stylesheet and the det
 
 <a id="focused-portfolio-composition"></a>
 
+<!-- announcement:record {"en":"turning the component collection into a focused employment portfolio","ko":"제XIX부 - 컴포넌트 컬렉션을 집중된 채용 포트폴리오로 전환하기"} -->
 ## Part XIX - turning the component collection into a focused employment portfolio
 
+<!-- announcement:record {"en":"establishing hierarchy before adding more motion","ko":"더 많은 동작을 추가하기 전에 계층 구조 확립하기"} -->
 ### 2 December 2026 - establishing hierarchy before adding more motion
 
 At 08:24 KST the owner rejected the visual arrangement of the preceding composition and asked for a genuinely portfolio-like page with the 21st.dev components placed appropriately. The previous release had fulfilled the mechanical requirement to bring in thirteen complete original demos, but giving each demo a permanently visible stage meant that the owner's actual projects, qualifications and tools competed with example profiles, sample work and unrelated demonstration data. The source review showed that several demo hosts reserve an entire viewport and that some preserve a minimum height of 480 pixels even when the original component is small. This is an explanation grounded in the existing composition and runtime, not a claimed new screenshot or measured browser defect.
 
 The prior caption-removal release was checked before editing. Cloudflare build e6bb2c91-4321-4101-91ce-934c044fddcc for main cf973d18e32a0633c2440b22b30dc0626c813ff7 had completed successfully at 05:52:33 KST. Deployment 593fbded-6d11-4611-a447-8aabfc9ffdc7 activated version b3951411-de14-4db7-b15f-76150427a440 at 100 percent at 05:52:27 KST. The native main-branch delivery mechanism was therefore operational. The full previous journal and AGENTS.md were retrieved, followed by the actual experience, outline, gallery, host implementation, the retained source outline, previously documented portfolio datasets and the two upstream component interfaces. The task stays inside iris-theme and does not modify the linked project repositories.
 
+<!-- announcement:record {"en":"Composition and real data integration","ko":"구성 및 실제 데이터 통합"} -->
 ### Composition and real data integration
 
 Rather than adding a new stand-alone component catalogue, the new body establishes six numbered editorial sections with a common left-hand heading column and a substantive right-hand content column. The introduction leads with the existing bilingual name, personal statement and factual school, department and location. The two recruitment-linked projects are given visual priority in a two-column project composition using the existing verified Sejong and Hetras project assets, case-study routes, summaries and actual external links. The supplied Rhee Main, Rhee Life and detail-page destinations follow as a restrained link index. The single presentation button keeps the exact requested URL; its destination is not newly implemented or verified. Qualifications use the existing four-record data set rather than demonstration testimonials or fabricated scores. The tool section connects the real tool names to an expandable interface and places the previously authored AI review and documentation practice alongside it. The public portrait and genuine GitHub/journal links finish the six-section personal narrative.
@@ -2459,6 +2698,7 @@ The shared OriginalDemoShelf provides the remaining sample material in context r
 
 The accepted dots hero remains the opening. Its existing scroll action and the header introduction link now target the actual introduction rather than skipping ahead to the retained review stage. The header qualifications link leads to the factual qualifications section. The six-section narrative precedes the retained review and Glass Tiles experiences, which are now closing interactive scenes rather than interruptions between factual sections. The existing work fragment remains available for the retained review. The pre-glass observer wrapper remains intact so the existing Glass Tiles arrival logic can continue to observe preceding content. The main body stays dark with restrained typography, image-led project cards, compact evidence rows, consistent spacing and no added gradients or unnecessary animation. The CSS changes apply to the third portfolio outline and gallery only. At 900 pixels the heading and body stack; at 620 pixels the featured project and tool grids become single-column. These breakpoints are implementation choices, not measured mobile acceptance results.
 
+<!-- announcement:record {"en":"Publication and verification boundary","ko":"출판 및 검증 경계"} -->
 ### Publication and verification boundary
 
 The source review checked the public component prop signatures and the generator's target-path transformation before using the two generated modules. The existing Sejong and Hetras image paths were confirmed in the repository tree. A source-level inventory comparison established that the old thirteen IDs and the new thirteen IDs match with no duplicates; it also checked that the supplied three project destinations, presentation address and qualification link are retained, and that the hero, reviews, Glass Tiles and predecessor wrapper remain present. The previous live deployment was independently confirmed through the Cloudflare API. No GitHub Actions, browser operation, or new manual asset upload was performed for this task. The execution environment has no accessible checkout and direct GitHub DNS resolution failed, so a local npm installation, standalone journal test, lint, typecheck, screenshot and full local build could not be performed here. The native Cloudflare build is the available production compilation path. Its outcome must be read independently for this revision. The previous full build and browser observations are not treated as tests of the new composition.
@@ -2468,8 +2708,10 @@ The application change was published on the focused-composition branch as [71204
 
 <a id="tool-glass-and-presentation-wireframe"></a>
 
+<!-- announcement:record {"en":"giving the glass wall a real toolkit and building the presentation wireframe","ko":"유리 벽에 실제 툴킷을 제공하고 프레젠테이션 와이어프레임 구축하기"} -->
 ## Part XX - giving the glass wall a real toolkit and building the presentation wireframe
 
+<!-- announcement:record {"en":"recovering the current composition and applying Lemonade","ko":"현재 구성을 복구하고 Lemonade 적용하기"} -->
 ### 2 December 2026 - recovering the current composition and applying Lemonade
 
 The owner asked for two concrete additions to the Third Portfolio. Each glass tile should carry one of the tools actually used in the owner's work, including Claude, Codex and Blender, with the glass responding to that mark's colors. The existing presentation destination, `/third-portfolio/pres`, should become a working page. Its structure should follow the supplied Figma wireframe, but its visual design should be reworked with 21st.dev references, rounded surfaces and slide interactions. Every visible piece of example copy on that wireframe must begin with `Ex:`. The repository boundary remains `hslcrb/iris-theme`; none of the other linked projects is part of this task.
@@ -2480,6 +2722,7 @@ The initial preparation announced the general frontend, Figma, browser and Cloud
 
 The checkout and locked installation succeeded in this environment. This differs from the unavailable local execution described in Part XIX and is not retroactive evidence for that earlier task. The installed Next.js routing and static-export documentation was read before creating the new route. The native Cloudflare configuration was independently checked: the existing `iris-theme` Worker tracks `hslcrb/iris-theme` main, all paths including Markdown are watched, automatic builds are enabled, and the production command still exports the locked Next.js application to `out/`. The previous main source had a successful native push build and an independently matching active Worker version. The new work must obtain its own build and release receipts.
 
+<!-- announcement:record {"en":"reading the seven-slide source and the live interface references","ko":"7개 슬라이드 소스 및 라이브 화면 참조 읽기"} -->
 ### 2 December 2026 - reading the seven-slide source and the live interface references
 
 The supplied [Figma section](https://www.figma.com/design/90QrsoSCW2J9PLhK66lyQy/?node-id=2328-57) was read through the connected Figma service. Its section screenshot and high fidelity design contexts establish seven 1920-by-1080 frames: cover, project overview, research and planning, reference analysis, section plan and wireframe, before and after, and final design. The example subject is a Godiva holiday chocolate roll cake detail-page redesign. It is an example presentation, not a new client claim or an assertion about the owner's completed work.
@@ -2491,6 +2734,7 @@ The owner's explicitly selected Chrome tab was matched by browser instance, tab 
 The wireframe translates those relationships into the existing dark portfolio. Its chosen foundations are graphite surfaces, warm-white text, a muted blue interaction accent, the existing sans-serif family and distinct corner radii for the main stage, supporting panels and controls. The Figma sequence remains the presentation's content architecture, while the pale source palette, fictional identity and product photography are not carried into the new page. A single selected chapter owns the slide transition; navigation remains explicit, with no automatic advance. Detailed implementation and verification continue below as the work is completed.
 
 
+<!-- announcement:record {"en":"mapping real tool marks into the glass renderer","ko":"실제 도구의 흔적을 글래스 렌더러에 매핑하기"} -->
 ### 2 December 2026 - mapping real tool marks into the glass renderer
 
 The shared `tool-catalog.ts` contains twenty-eight named entries. Claude, Codex and Blender lead the catalogue, followed by the existing design, web, native-code, AI, delivery and document tools. The declared capabilities supply Figma, FigJam, Illustrator, VS Code, Cursor, ChatGPT, Magnific, HTML, CSS, JavaScript, TypeScript, React, Next.js, Framer Motion, Python, C++, WebAssembly, MCP, Git, GitHub, Cloudflare, PowerPoint, Excel, the Hancom Office family and Markdown. The Hancom mark represents the explicitly named Hangul, HanShow and HanCell suite; a generic REST API capability is not assigned an invented proprietary logo. The Programs list now reads the same catalogue, avoiding a second manually maintained list with different spellings or missing tools.
@@ -2505,6 +2749,7 @@ Before replacement, connected Chrome showed the existing glass wall at a measure
 
 ![Previous glass wall with a repeated Figma mark before the toolkit replacement](images/development/tool-glass-presentation/before-glass-desktop.jpg)
 
+<!-- announcement:record {"en":"building a working seven-chapter presentation","ko":"작동하는 7개 챕터 프레젠테이션 구축하기"} -->
 ### 2 December 2026 - building a working seven-chapter presentation
 
 The new static route lives in `app/third-portfolio/pres/`. Its server page declares a canonical presentation URL and example-prefixed metadata, while the client deck owns the selected chapter and interactions. The page is marked `noindex` because the owner requested a working wireframe, not a completed published case study. The existing portfolio presentation button now points to the actual local route in the same tab. The neutral and localized portfolio descriptions no longer claim that the closing wall contains only Figma icons.
@@ -2520,6 +2765,7 @@ The first complete production build passed compilation, TypeScript and nineteen 
 The preview server started successfully in the execution workspace, but the connected browser could not reach that workspace's localhost address. The cloud-browser preview attempt likewise could not connect. No local browser screenshot is claimed from those attempts, and no network or browser-policy workaround was used. Rendered interaction and responsive verification is therefore performed against the source-bound native deployment; local checks establish compilation and export contents only. The existing journal, hero, locale and older-presentation suites had already passed thirty-two tests in this checkout. The completed journal and final application receive fresh checks and an independent native build receipt before delivery.
 
 
+<!-- announcement:record {"en":"freezing the local source and checking the complete export","ko":"로컬 소스를 고정하고 전체 내보내기 확인"} -->
 ### 2 December 2026 - freezing the local source and checking the complete export
 
 The final local application checks passed `npm run lint` and `npm run typecheck`. Lint reported no errors; its two warnings belong to the unchanged review component's image and font handling. The fresh journal suite passed all five tests, and the production build exported nineteen routes with the new presentation present. The separate export audit examined the actual generated HTML: all forty-four initial text nodes inside the presentation's main content begin with `Ex:`, and all fifteen HTML asset references plus their CSS dependencies resolve locally. Those numbers describe the initial exported chapter; subsequent interactive chapters still require browser inspection.
@@ -2528,6 +2774,7 @@ The canonical journal was checked as a whole. Removing only this task's new Part
 
 The build's existing vendor preparation rewrote two unchanged fullPage files with CRLF endings. They were restored from the original checkout so the task would not publish unrelated whitespace churn. A normal Git push dry run then failed because the shell had no GitHub username credential. This does not invalidate the working checkout or the connected GitHub authorization. Source publication therefore uses the connected GitHub Git-object APIs, with the freshly observed main commit as the parent and an expected-head lease when updating the ref. The native Cloudflare main integration remains the only production deployment path. No release is inferred from preparing those objects; the following browser and release record must refer to the successful native build.
 
+<!-- announcement:record {"en":"checking the native release in the connected browser","ko":"연결된 브라우저에서 네이티브 배포 확인"} -->
 ### 2 December 2026 - checking the native release in the connected browser
 
 The first coherent application and journal checkpoint was published as [1f21d392cc5610d6e6d08266a0a33d8166d0ad79](https://github.com/hslcrb/iris-theme/commit/1f21d392cc5610d6e6d08266a0a33d8166d0ad79). Its GitHub tree matched the locally staged tree exactly. Main advanced through an expected-head update, and the local checkout was fetched and aligned without a force push. Native Workers Builds received a real `push_event` for this exact source. Build `63bab079-ee11-49d2-8a84-afb457c2d358` finished successfully at 09:03:38 Asia/Seoul. The logged Worker version, `91cd1959-b929-417e-a666-08c6eb6886da`, independently matched deployment `96532e4e-cbf7-42d4-a112-3c4b89240a49` at one hundred percent traffic. The native log explicitly includes the new presentation route and its uploaded index. This establishes the source-bound first release, before the Illustrator correction described below.
@@ -2546,6 +2793,7 @@ The first combined responsive-viewport and capture request did not finish and wa
 
 The real Open presentation link was also exercised from the portfolio. It reached the exact `/third-portfolio/pres/` route and rendered its cover. One browser-extension-origin `pickerOverlay` redeclaration error appeared in the captured console, separate from application code; no application-origin error appeared in those samples. The preview connection interruption, the pre-activation 404 and that extension error are not described as application defects. Physical touchscreen swipes, an operating-system reduced-motion toggle and a forced WebGL-loss cycle were not exercised in this browser pass; their code paths remain source-reviewed behavior rather than measured device claims.
 
+<!-- announcement:record {"en":"finding and correcting a real logo contrast problem","ko":"실제 로고 대비 문제 발견 및 수정"} -->
 ### 2 December 2026 - finding and correcting a real logo contrast problem
 
 The first published glass wall ran its WebGL renderer at the ordinary desktop viewport and retained the fragment alignment, with the section's top within a fraction of a pixel of the viewport origin. The catalogue selector contained all twenty-eight options. Every inspected image had loaded with a nonzero natural size. The screenshot showed the intended separate tool silhouettes and brand-colored glass, but the Illustrator tile was effectively blank against its dark face. Claude was also absent in the first immediate capture; a later desktop capture and the mobile view showed its orange asterisk without any source change. That observation did not justify altering an already valid Claude SVG, and no persistent Claude asset defect was established.
@@ -2562,8 +2810,10 @@ The existing hero, locale and presentation suites were rerun after application p
 
 <a id="korean-hetras-presentation"></a>
 
+<!-- announcement:record {"en":"making the presentation a Korean Hetras case study","ko":"제XXI부 - 발표를 한국어 헤트라스 사례 연구로 구성"} -->
 ## Part XXI - making the presentation a Korean Hetras case study
 
+<!-- announcement:record {"en":"correcting the scope before replacing the example","ko":"예시를 교체하기에 앞서 범위 바로잡기"} -->
 ### 2 December 2026 - correcting the scope before replacing the example
 
 The owner rejected the example content and the presentation's colored dark treatment. The next version of `/third-portfolio/pres/` needed to show the actual work, use Korean throughout the authored interface, and sit on a genuinely black and neutral-charcoal presentation surface. The initial task had explicitly required example prefixes while the wireframe was being assembled. That requirement was now superseded: retaining the cake project, the `Ex:` prefixes or the instructional placeholder copy would no longer meet the brief. The previously published wireframe and its browser evidence remain documented in Part XX as historical work, rather than being rewritten to imply that it had always been a Hetras presentation.
@@ -2572,6 +2822,7 @@ One scope mistake occurred before the new content was finalized. The first inter
 
 The repository agreement, the latest chronological account, the previous release receipt and the supplied Lemonade skill were read before the replacement was implemented. Lemonade's code-and-markup, project-evidence and implementation-review guidance was applied to the separation between actual source material, historical planning and current claims. The installed Next.js route documentation was also checked. The checkout and the freshly fetched GitHub main ref matched `cc3c99b7dc74763e1571173d8d005b29e154baa2`. A preceding interrupted exchange had reported an unavailable connection, but the fresh GitHub connector read succeeded. That earlier interruption was not treated as evidence that the current connector was unusable. A separate Cloudflare API read established that the preceding source was live through the existing native main build, with its logged Worker version matching the active one at one hundred percent traffic. No new deployment configuration or authentication mechanism was introduced.
 
+<!-- announcement:record {"en":"recovering the owner's actual argument and design evidence","ko":"소유자의 실제 논지와 디자인 근거 복원"} -->
 ### 2 December 2026 - recovering the owner's actual argument and design evidence
 
 The content was grounded in the owner's [Hetras presentation script](https://github.com/hslcrb/hifive-himedia-sangse/blob/main/docs/presentation-script.md), read from the source repository, together with its original Figma references. The script identifies the project as the Mango Seed Butter Perfume Hand Cream redesign, selects No. 17 Fig for the opening, and describes the fifty-millilitre tube. The product name does not mean that the chosen fragrance is mango. This distinction was preserved in Korean instead of introducing a generic product story. The related presentation-flow document was also read, but its Sejong material did not enter the new deck. The related repository was used as read-only evidence; all changes remained in `hslcrb/iris-theme`.
@@ -2586,6 +2837,7 @@ The original application wireframe at node `2464:388` was also retrieved as an u
 
 The source repository's current README supplied a separate navigation correction. The final Hetras detail page had been promoted to [the root address](https://first.sangse.rhee.life/) on 1 December. Older `/detail` addresses permanently redirect there, and the previous public project-book and archive entrances also lead to the root. New presentation links therefore use the current root and appropriate section fragments. The earlier provenance text was retained as an account of the previously reviewed structure, with an explicit dated update explaining the current destination.
 
+<!-- announcement:record {"en":"implementing Korean reading on a neutral black stage","ko":"중립적인 검은색 스테이지에서 한국어 읽기 구현"} -->
 ### 2 December 2026 - implementing Korean reading on a neutral black stage
 
 The presentation remains a dedicated route rather than a replacement for the portfolio home. Its chapter data now holds the Hetras-specific headings, supporting copy, presenter notes and source destinations. The component keeps direct chapter selection, previous and next controls, keyboard navigation, a native comparison range and a notes disclosure. The reference and planning interactions reveal the corresponding actual design reasoning. The exact eleven-row plan is available in a native disclosure so that its detail can be reviewed without forcing a dense planning table into the main visual composition. The application chapter can switch between the real historical wireframe and final artwork.
@@ -2596,6 +2848,7 @@ The existing Wanted Hangul font resource is reused through `portfolio-font.css` 
 
 The page metadata now identifies the Hetras redesign and its author in Korean. The example title and description have been removed, the canonical address is preserved, and the real case-study page is indexable. Its Open Graph locale is Korean and its route-specific viewport declares a black browser theme and dark color scheme. This avoids inheriting the portfolio's slightly colored theme token at this route. The implementation is still the existing Next.js static export; no new server, remote image dependency, tracking service or deployment path is introduced.
 
+<!-- announcement:record {"en":"checking the integrated replacement","ko":"통합 교체 사항 검증"} -->
 ### 2 December 2026 - checking the integrated replacement
 
 The completed content audit found seven chapters, seven real artwork paths and seventy-five component-to-CSS references, all resolving to existing assets or selectors. No example prefix, cake-project name or Sejong content remained in the authored deck and content module. One actual disclosure issue was corrected during this review: the tall scent catalogue is displayed as a cropped preview, so its caption now explicitly says that it shows the beginning and that selecting the image opens the complete original. The older image's crop in the comparison is likewise stated, with a link to its full source. These descriptions make the limits of the visible evidence clear without replacing the original artwork.
@@ -2606,6 +2859,7 @@ The canonical record was also compared with its starting version. Removing only 
 
 The integrated production build passed and exported nineteen routes, including `/third-portfolio/pres/`. Its generated page contained the Korean absolute title, a Korean language context and the black theme-color metadata. A parser inspected sixty-seven initial text nodes and nine accessible names inside the presentation and found no Latin-letter strings in those authored values. This check does not translate letters already embedded in the original product artwork. All twenty-one initial local asset references resolved in the export. The complete canonical journal render, then 647,590 characters from a 594,774-byte source, appeared intact inside `/development/`; its sixty-four image occurrences resolved to sixty-one existing image files. The build preparation also rewrote the two pre-existing fullPage distribution files with different line endings. Those generated changes were restored before publication because they were unrelated to the presentation.
 
+<!-- announcement:record {"en":"publishing the real case study and inspecting its behavior","ko":"실제 케이스 스터디 게시 및 동작 검증"} -->
 ### 2 December 2026 - publishing the real case study and inspecting its behavior
 
 The first complete replacement was published as [15b0f003413faaee9619bac51cfea06936568716](https://github.com/hslcrb/iris-theme/commit/15b0f003413faaee9619bac51cfea06936568716), with the plain English message “Build the Korean Hetras presentation on a neutral black stage.” The remotely created tree exactly matched the locally staged tree `3cad5696deb39201bf1d1ef01a21861b31c2ef69`. Main advanced through an expected-parent, non-force update, and the local checkout was fetched and aligned to that same source. This publication includes the code, content, original wireframe export, provenance update and the detailed journal checkpoint. No other repository was modified.
@@ -2638,8 +2892,10 @@ This illustrated account adds the actual build, publication, transient stale-pag
 
 <a id="current-script-and-connected-presentations"></a>
 
+<!-- announcement:record {"en":"rebuilding the two presentations from the current script","ko":"제XXII부 - 현재 스크립트를 기반으로 두 개의 프레젠테이션 재구축"} -->
 ## Part XXII - rebuilding the two presentations from the current script
 
+<!-- announcement:record {"en":"correcting the source and extending the presentation sequence","ko":"소스 수정 및 프레젠테이션 시퀀스 확장"} -->
 ### 2 December 2026 - correcting the source and extending the presentation sequence
 
 The next instruction corrected a consequential mistake in Part XXI. The owner had supplied the current presentation manuscript at the root of the Hetras repository, [hslcrb/hifive-himedia-sangse/script.md](https://github.com/hslcrb/hifive-himedia-sangse/blob/main/script.md). The preceding replacement had instead been organized around the older document under `docs/presentation-script.md`. Its Korean interface and actual artwork did not cure that source mismatch. This task therefore rebuilt the narrative from the explicitly identified root file. The earlier account remains intact as a record of what was implemented and checked at that time; it is not rewritten to imply that the correct manuscript had already been used.
@@ -2650,6 +2906,7 @@ The owner also explicitly expanded the previously Hetras-only presentation scope
 
 Before editing, the current repository guidance and complete latest journal chapter were read. The supplied Lemonade package was applied again, including its motion, interaction and review guidance. The task was split into source investigation and content, real Sejong design evidence, main landing composition, and a shared presentation engine. The division kept the source checks independent from the engine implementation. The main checkout began at `797dea80af0b2c4e7cd3fb97279b38c9114f156e`, with a clean tree and the preceding 603,241-byte journal. Publication for this task follows the owner's new instruction to use focused commits and reviewed pull requests before merging to main.
 
+<!-- announcement:record {"en":"preserving the actual Hetras argument and its evidence","ko":"실제 헤트라스 논거 및 증거 보존"} -->
 ### 2 December 2026 - preserving the actual Hetras argument and its evidence
 
 The manuscript starts from three questions an online hand-cream buyer cannot answer by handling the product: what it smells like, how it applies, and what arrives in the package. The new cover states those questions in Korean. Its notes preserve the comparison between the official shop and marketplace information, and the distinction between confirmed product facts and the designer's proposals. The manuscript's judgment about brand familiarity is not converted into an invented awareness percentage or conversion statistic.
@@ -2662,6 +2919,7 @@ The receiving-and-gifting argument uses the actual size diagram and all four ver
 
 The imported originals and fresh Figma captures retain their source dimensions and bytes. Their URLs, node identifiers and hashes are recorded in [the Hetras presentation source record](../public/third-portfolio/projects/hetras/presentation/SOURCES.md). An independent review compared the completed data against the full current manuscript and the current project HTML. It found all nine linked live-section fragments in that HTML and corroborated the fragrance grouping, use sequence, dimensions and gift-card labels. The authored interface remains Korean; original words already embedded in authentic product artwork remain part of that evidence.
 
+<!-- announcement:record {"en":"bringing real Sejong planning material into the second deck","ko":"두 번째 덱에 실제 세종 기획 자료 도입"} -->
 ### 2 December 2026 - bringing real Sejong planning material into the second deck
 
 The Sejong manuscript diagnoses an information-order problem: four equally weighted opening images do not identify a primary performance, and audiences and rental users do not immediately see their different paths. The new sequence starts there, then describes the separate criteria drawn from Modu Art Theater, Seoul Performing Arts Market and Gangjin's cultural foundation. It preserves the five global-navigation groups and the three purpose-based entrances from the actual script. The manuscript calls the navigation GNB. No `.glb` three-dimensional model was established by the inspected evidence, so the presentation uses the verified information-architecture diagrams without relabelling them as a 3D asset.
@@ -2674,6 +2932,7 @@ The live Sejong project's code was checked for the relationship between the diag
 
 The available Figma tools did not provide a general account-wide file listing or search. A separate known Design file, `i1fKtaHkoXQwtaNsCxhgBm`, could not be read at node `2697:724` because the connection reported insufficient editing access. A delegated attempt to use the connected browser also lacked the originating browser context. These limits mean the research covers the identified real project boards and source repositories, not every file in the owner's account. This boundary is recorded in [the Sejong source record](../public/third-portfolio/projects/sejong/presentation/SOURCES.md), alongside the exact exports. The task continues with the verified material instead of claiming unseen account coverage.
 
+<!-- announcement:record {"en":"one black stage with interactions that explain the work","ko":"작업 내용을 설명하는 상호작용이 포함된 하나의 검은색 스테이지"} -->
 ### 2 December 2026 - one black stage with interactions that explain the work
 
 Both decks now use one shared presentation engine and stylesheet. The primary surface is pure black, with neutral charcoal controls, thin gray boundaries, generous rounded artwork frames and the existing Korean portfolio typeface. The real images provide their own original colors. A project switch, chapter rail, chapter counter, previous/next controls and optional speaker notes stay consistent between the two narratives. Changing the project remounts its deck so Hetras's final chapter index cannot carry into the shorter Sejong sequence.
@@ -2684,6 +2943,7 @@ Image inspection uses a native modal dialog, with the browser's Escape handling 
 
 Independent source review found two interaction defects before publication. Global dark-mode focus variables would have made focused dark controls render black text and made the next-project action nearly white on white. Local focus tokens now keep white foregrounds on charcoal across the presentation and main gateway. Review also identified that the 1012-by-46 menu artifact would shrink to an unusably thin image button. Very wide originals now receive a padded frame with a 164-pixel minimum height, retaining the original image while separating it from the enlargement badge. A further keyboard review found that fresh page loads left focus on the document body, outside the advertised shortcut handler. The deck now focuses its main region after mounting only when focus is still on the body, without scrolling or taking focus from a control the visitor has already used. These were source-review findings; rendered verification is recorded separately when performed.
 
+<!-- announcement:record {"en":"using the new component references and supplied school identity","ko":"새로운 컴포넌트 참조 및 제공된 학교 아이덴티티 사용"} -->
 ### 2 December 2026 - using the new component references and supplied school identity
 
 The connected 21st.dev service returned eighteen candidates across the main-landing searches. Three actual component-and-demo bundles were inspected in detail: [Portfolio Projects Showcase](https://21st.dev/@wrapcoders/components/portfolio-projects-showcase), [Shared layout animation](https://21st.dev/@motiondotdev/components/motion-shared-layout-animation), and [Scroll Stacking Cards](https://21st.dev/@aakashmehra/components/scroll-stacking-cards). They informed the relationship between a selected project and its preview, continuous selection movement, restrained visual depth and reduced-motion alternatives. Their demo branding, images and source code were not copied into this new composition. The registry responses did not establish an explicit license field for these three bundles, and the implementation records the reference URLs rather than claiming a new licensed source import. The preceding thirteen archived component bundles remain unchanged.
@@ -2694,6 +2954,7 @@ The supplied `hb.svg` replaces the school identity in the main introduction. Its
 
 The first integrated checkpoint includes the corrected two-part content, shared interactions, supplied logo and main gateway. Publication, exact-source build checks and the subsequent browser observations will be added below as they occur. The task's final deployment and verification identifiers belong in the linked release receipts, while this journal retains the implementation reasoning and chronology.
 
+<!-- announcement:record {"en":"finding the current Design file through the account browser","ko":"기록 브라우저를 통해 현재 디자인 파일 찾기"} -->
 ### 2 December 2026 - finding the current Design file through the account browser
 
 The main agent's originating browser connection was available even though the delegated browser attempt had failed. The permitted fallback opened the signed-in Figma Recents view and located the actual file named “세종문화회관 본격 사이트 디자인.” Its key is `iCWttXYRyKdNfveOn1iuNw`, a different file from the earlier inaccessible Design key. The visible page list included the full desktop and mobile layouts, components and states, historical versions, source imagery and prototype pages. Page 1 visibly contained the wireframe, UI design and UI-result groups. This resolved the missing current Design-file location without changing any account permission.
@@ -2702,6 +2963,7 @@ The newly identified file was then read through the official Figma connector. It
 
 Two actual booking-state exports were added to the calendar-and-programs chapter: `81:91748` before program selection and `81:97126` after selection. Both returned 1321-by-1124 PNGs, totalling 157,181 bytes. They show the disabled session, attendee and booking controls becoming available after a program is selected. The chapter now switches between these two originals and the real program-catalog screen. The dates, performance names and session values belong to the historical source artwork; they are not newly invented current availability. Their hashes and exact source URLs are recorded with the Sejong assets. This additional discovery still does not establish that every account file was opened.
 
+<!-- announcement:record {"en":"reviewing and publishing the source foundation","ko":"소스 기반 검토 및 게시"} -->
 ### 2 December 2026 - reviewing and publishing the source foundation
 
 The first focused publication is [pull request 7](https://github.com/hslcrb/iris-theme/pull/7), based on commit `946154bd39048d624a6929565088f4afc87dcacb`. It contains the current-script narratives, schema, initial real artwork, provenance, supplied school SVG and this task's first journal checkpoint. It deliberately leaves activation of the shared renderer to the next pull request. An assisted review was posted against that exact head after independent content and asset checks; it is a review comment, not an approval impersonating a separate GitHub account. The remote tree exactly matched the staged tree `a8675409aacdb5cf1db46d8641e5384d872d9425`, and GitHub reported the request cleanly mergeable. It was merged as `3641a468a3206e19dd0574942e4f06e3304e9564`. The local checkout was fetched and aligned without discarding the remaining UI changes.
@@ -2710,6 +2972,7 @@ The integrated application passed the first production build, generating twenty-
 
 A separate selector audit found one unused `finish` class reference in the new engine; it was removed instead of introducing a redundant style. The same check then verifies the two new interactive modules against their CSS modules. The generated fullPage license and stylesheet line-ending rewrites are excluded from publication. Subsequent export checks and production interactions below identify the exact candidate they exercise, rather than treating this first integration build as the final release.
 
+<!-- announcement:record {"en":"activating the shared engine through a reviewed pull request","ko":"검토된 pull request를 통한 공유 엔진 활성화"} -->
 ### 2 December 2026 - activating the shared engine through a reviewed pull request
 
 The UI integration was published in two focused commits. `d86c0ea02c496922e72c10067922c66f3cfaace0` replaces the old renderer with the shared evidence-driven presentation engine and connects the routes. `aa82a5b8f1b13fd4311f29288405fbb7b45b87ef` adds the main gateway and supplied school identity. [Pull request 8](https://github.com/hslcrb/iris-theme/pull/8) presents those scopes together because the gateway must launch real, already-defined destinations. Its remote tree matched the staged local tree `5e0a5f3137c84fd3a34f8aebca4a0ceb3088094d`. The independent reviews and the three corrected interaction findings were recorded against the exact head before GitHub reported the request cleanly mergeable. The merge produced `be61a98888cd9a91654caf2ec7560cd6377e46db`.
@@ -2718,6 +2981,7 @@ The native main-branch build for that exact merge was `362ca2f8-41a2-4d8c-a3a6-a
 
 The application candidate's complete canonical journal had grown to 622,498 UTF-8 bytes, with SHA-256 `df166c2d7424350be931b82be07e6ff218cd5ca08a971685beec0e530272ee35`. Its exact 677,539-character rendered article appeared inside the exported development page. All sixty-eight image occurrences resolved to sixty-five unique files. The full export contained 353 files totalling 30,268,417 bytes. Removing only Part XXII and its contents row again reproduced the preceding 603,241 bytes exactly, including every previous public fragment and release account.
 
+<!-- announcement:record {"en":"exercising the real Hetras interactions in production","ko":"프로덕션에서 실제 헤트라스 상호작용 수행"} -->
 ### 2 December 2026 - exercising the real Hetras interactions in production
 
 The first connected-browser navigation occurred during the release boundary and still displayed the older seven-chapter deck. Reloading it then exposed a `ChunkLoadError` for an earlier generated JavaScript URL. A navigation with a temporary source-version query loaded the new ten-chapter page. Later in the same session, the ordinary canonical URL was opened without that query and loaded the correct new deck. This is recorded as the observed transition between releases, not as proof of a particular cache configuration defect. The successful canonical navigation did not require a cache-rule change or a different production address.
@@ -2730,6 +2994,7 @@ The ingredient table was also opened and enlarged. Its scroll region measured 11
 
 Speaker notes opened with the expanded state correctly exposed. End on the presentation moved to chapter ten and disabled Next. The optional embedded live view loaded the actual Hetras site: its accessible headings included the product, fig notes, three application steps, fragrance families, size, gift cards and product information. The final continuation link was then clicked. The same browser tab, `1950269639`, reached the literal canonical `/pres-2/` address and started Sejong at chapter one of nine, with Previous disabled and the Hetras notes state reset.
 
+<!-- announcement:record {"en":"checking Sejong's real diagrams and responsive presentation","ko":"Sejong의 실제 다이어그램 및 반응형 발표 확인"} -->
 ### 2 December 2026 - checking Sejong's real diagrams and responsive presentation
 
 The Sejong cover uses the same black stage, heading scale, navigation, artwork frame and footer controls. Its actual homepage capture introduces the single-performance hierarchy described by the current manuscript. The following screenshot was taken after navigating through the Hetras continuation, rather than opening a disconnected mock-up.
@@ -2744,6 +3009,7 @@ At 768 by 1024, the document width was 764 pixels. The unusually wide five-menu 
 
 The Hetras presentation was also inspected at 390 pixels through its ordinary canonical address. Its title, three buyer questions and actual artwork stacked within the narrow layout. End and Home on the native comparison range reached one hundred and zero respectively while the active chapter remained two. A keyboard-activated fragrance button retained white text and a visible white focus outline against its dark selection surface. These checks confirm the earlier focus-color correction in a rendered state. Physical touch swipes and an operating-system reduced-motion change were not exercised; their branches remain source-reviewed behavior, not claimed device observations.
 
+<!-- announcement:record {"en":"verifying the main gateway and removing the remaining live examples","ko":"메인 게이트웨이를 검증하고 남은 라이브 예시들을 제거함"} -->
 ### 2 December 2026 - verifying the main gateway and removing the remaining live examples
 
 The production main page displayed the supplied complete school wordmark at a measured 200-by-54.47-pixel image size in the 390-pixel viewport. Its SVG loaded successfully and retained the original magenta lettering. The compact light backing makes the supplied identity readable while the surrounding introduction remains black.
@@ -2768,8 +3034,10 @@ The final cleanup is kept in a separate reviewed publication together with this 
 
 <a id="monochrome-github-and-contained-presentations"></a>
 
+<!-- announcement:record {"en":"monochrome identity, real GitHub activity and a contained presentation","ko":"단색 아이덴티티, 실제 GitHub 활동 및 독립된 발표"} -->
 ## Part XXIII - monochrome identity, real GitHub activity and a contained presentation
 
+<!-- announcement:record {"en":"applying the new identity and presentation requirements","ko":"새로운 아이덴티티 및 발표 요구 사항 적용"} -->
 ### 2 December 2026 - applying the new identity and presentation requirements
 
 The next instruction changed several visible decisions from Part XXII. The owner rejected the light plate behind the full school wordmark and supplied a crest-only Hanbom SVG, a Suwon emblem, a different Codex mark and the Rhee signature. The new identity treatment uses white vector marks directly on the dark page, beside the existing school and city names and the actual profile photograph. GitHub, Codex, LinkedIn and Rhee also receive recognizable monochrome marks in the profile. The repository remained `hslcrb/iris-theme`; the clean main branch and its remote reference both identified `8c5e71ec05d7abab4983261616cec8e9b78a3759` at the start of this task.
@@ -2780,6 +3048,7 @@ The latest presentation address requirement supersedes the root-route requiremen
 
 The current repository guidance, the complete preceding chapter and the Lemonade entrypoint were read before implementation. The required code and implementation-review contracts informed the division into disjoint work on the repository ring, the real activity graph, the presentation engine and the profile integration. The first 21st logo-search calls returned a temporary service error for both GitHub and LinkedIn; this was not treated as evidence that either logo was unavailable. The existing GitHub vector was available locally, and the LinkedIn SVG was obtained from the same public SVG library's source repository. The owner's published contact page identified `https://linkedin.com/in/rheehose`, avoiding a guessed profile link.
 
+<!-- announcement:record {"en":"preserving the supplied shapes while removing their colored backing","ko":"색상이 있는 배경을 제거하면서 제공된 모양 유지"} -->
 ### 2 December 2026 - preserving the supplied shapes while removing their colored backing
 
 The four new attachments were parsed as SVG before use. They contain no script, foreign object or embedded raster-image element. The Hanbom crest retains its original 442.64-by-539.14 view box and path geometry; only the magenta fill becomes white. The Suwon emblem contains a white rectangle behind two blue shape groups. Removing that backing and changing both shape groups to white keeps the tower and water-shaped negative spaces visible on black. The Rhee asset similarly contains a blue rounded rectangle behind two white signature paths. The rectangle is removed, leaving the actual signature rather than flattening the entire square into a white tile. The supplied Codex outline replaces the earlier gradient-backed Codex image in the tool catalog as well as appearing in the profile.
@@ -2788,6 +3057,7 @@ All six final vectors were rendered together on black and visually inspected. Th
 
 The common section wrapper no longer accepts or renders an ordinal index. Its project section now spans the available content width instead of placing a two-card grid beside a numbered label. The gateway also loses its selected-project ordinal and artwork counter. Its headings name the actual hand-cream detail redesign and Sejong website renewal, and its description identifies the work shown. The hero's secondary role captions now describe responsive implementation, application and tool development, collaboration, and AI-assisted drafting and review. The accepted headline animation and stationary dotted scene are otherwise preserved. Metadata no longer describes the completed presentations as a wireframe. The skill-tag collection shows all actual tools, avoiding the original demonstration's unlocalized expansion button while leaving its archived source intact.
 
+<!-- announcement:record {"en":"replacing a hidden example with verified contribution data","ko":"숨겨진 예시를 검증된 기여 데이터로 교체"} -->
 ### 2 December 2026 - replacing a hidden example with verified contribution data
 
 The original archived `unlumen-github-graph` component uses the public `github-contributions-api.jogruber.de` service. The connected GitHub tools do not expose a contribution GraphQL operation, and the repository's static export cannot safely ship a private authentication token to the browser. An unauthenticated official REST activity endpoint was also checked, but its finite recent-event window cannot stand in for a complete contribution year. The implemented calendar therefore uses the original component's public contribution-data service, with an explicit source link, and does not describe that proxy as an official GitHub GraphQL endpoint.
@@ -2796,6 +3066,7 @@ The response was independently compared with the official public page at `github
 
 The visible calendar refreshes when the profile enters the viewport. A short green filling sequence reveals the real cells, while reduced motion displays the completed calendar directly. If the public service is unavailable, the verified saved record remains visible with its acquisition date and an explicit connection state. Padding cells before or after the actual data are blank rather than fabricated zero-contribution days. A single keyboard tab stop enters the calendar; arrows, Home and End move to meaningful dates, and the selected date and count remain readable below the grid. Narrow screens scroll this calendar within its own boundary. Its animated fill and real-data loading states still require integrated browser observation, recorded later rather than inferred from the source review.
 
+<!-- announcement:record {"en":"adapting the exact twenty-four-card reference to the owner's repositories","ko":"정확한 24개 카드 참조를 소유자의 저장소에 맞게 조정"} -->
 ### 2 December 2026 - adapting the exact twenty-four-card reference to the owner's repositories
 
 The requested 21st.dev component was retrieved through its connected service: kedhareswer's `halo-ring-hero`, demo 47133. Both the complete component and its actual usage example were inspected. The default source creates twenty-four cards with portrait proportions in a continuously moving ring. The portfolio keeps that count and visual relationship in an independently authored DOM implementation. It does not import the source's introductory camera animation, demo copy, stock artwork or a new Three.js dependency. [The gallery source record](../public/third-portfolio/projects/github/SOURCES.md) distinguishes the inspected reference from the code implemented here.
@@ -2804,6 +3075,7 @@ The authorized GitHub repository listing and the owner's public profile README i
 
 One animation clock moves the complete ring. Hovering or focusing a card changes the shared target velocity to zero, so the entire collection decelerates together instead of freezing one card while its neighbors continue. Only the inspected image loses its blur; the repository name remains a separate readable layer. Native card buttons and a project selector provide equivalent selection on touch and keyboard. A pinned selection is brought to the center, and an explicit motion action resumes the collection. The clock stops while offscreen or while the document is hidden. Reduced motion changes the collection to a stationary grid with clear images rather than keeping inaccessible rotating cards. All twenty-four cards remain reachable through the selector and keyboard.
 
+<!-- announcement:record {"en":"containing both presentations and assigning each input its own job","ko":"프레젠테이션을 모두 포함하고 각 입력에 고유한 작업을 할당함"} -->
 ### 2 December 2026 - containing both presentations and assigning each input its own job
 
 The shared engine now places the slide inside six-percent viewport padding on every side, with an additional 1680-by-940-pixel maximum. A 1920-by-1080 display therefore does not receive a slide that fills or exceeds the whole screen. The former project header, chapter rail, speaker-note disclosure, decorative counts and footer have been removed. Desktop uses a text-and-evidence composition; narrow screens stack those two roles within the same bounded stage. Text keeps its readable font size rather than scaling an entire desktop slide into illegibility. Exceptionally short or enlarged-text conditions allow local explanation scrolling while preserving the slide's outer boundary.
@@ -2814,12 +3086,14 @@ All four direction keys can move between slides. Wheel input requires a vertical
 
 Independent review found two concrete boundary issues. The profile logo's hover selector was more specific than its reduced-motion reset, so the reset was extended to the hovered state. The presentation's original focus-return condition covered the slide but not its assistive navigation; moving to the last or first slide could disable the focused control and leave subsequent arrows on the document body. The navigation group is now included in that condition, returning focus to the main stage before the state change. An unused comparison CSS reference was removed as cleanup. These findings and corrections are source-review evidence; the subsequent browser checks separately exercise the real rendered interactions.
 
+<!-- announcement:record {"en":"publishing the reviewed foundation and checking the integrated source","ko":"검토된 기반을 배포하고 통합된 원문을 확인함"} -->
 ### 2 December 2026 - publishing the reviewed foundation and checking the integrated source
 
 [Pull request 11](https://github.com/hslcrb/iris-theme/pull/11) contains the isolated identity assets, actual activity-calendar implementation, source records and first journal checkpoint. Its commit `37ea2097d3a7f6f26cb1c500ea91931cedb947e4` reproduced the staged tree `6afded2d8ead8d57350ca38c2e7446cabe4dc498` exactly. The review was posted as a comment against that head from the connected owner account; it is not described as approval from another person. GitHub reported the request cleanly mergeable, and the merge produced `88c7dd3532322d8586b840a9e6bb856f840aed18`. The working checkout was aligned with that merge without discarding the pending main and presentation changes.
 
 The integrated lint run completed with zero errors and the same two warnings in the untouched archived review component. TypeScript completed successfully. The existing journal, hero, localization, and older presentation/export suites passed all thirty-two tests. These suites cover their existing contracts and are not claimed as automated coverage of the new wheel gesture or halo interaction. The gallery's separate data checks verified twenty-four unique card identities and existing local SVG assets, twenty-two public destinations, two private entries without destinations, valid SVG structure and no external image or script references. The original thirteen packages and thirty-five exact source files remain unchanged. The complete export and production checks follow after the current source is frozen.
 
+<!-- announcement:record {"en":"freezing the complete export and merging the application","ko":"전체 내보내기를 고정하고 애플리케이션을 병합함"} -->
 ### 2 December 2026 - freezing the complete export and merging the application
 
 The complete local production build succeeded with twenty-one exported routes. The frozen output contained 376 files totalling 30,922,216 bytes. Direct HTML inspection checked the Korean and English main pages, both nested presentation pages and the older root Sejong alias. Every referenced local image existed, the main page had no decorative zero-padded ordinal labels, and the presentation documents had no header or footer elements. Both Sejong documents declared the exact nested canonical `https://iristheme.rhee.life/third-portfolio/pres-2/`. The checks did not mistake the historical source archives or the journal's quoted old requirements for current visible interface text.
@@ -2828,18 +3102,21 @@ At this checkpoint the canonical journal contained 649,438 UTF-8 bytes with SHA-
 
 [Pull request 12](https://github.com/hslcrb/iris-theme/pull/12) groups three focused commits: the main-page composition and gallery, the contained presentation engine and route correction, and the full implementation narrative. They are `df998f617ce12bffad4517c0ec229c8a7f5548ca`, `f4faf58ff2e2590802a525fa6c1b6de9f3cfd339` and `b2081f90d712192699969a29203d5c5cdb6e14d2`. Their exact final tree, `4dd36fab44d0c7d97e5cae419b20962f87c5d539`, matched the frozen staged source. The independent findings, fixes and actual validation limits were recorded in a review comment on that head. GitHub reported the request cleanly mergeable; merging produced `8e4a2f8e2b6937b8a6ed0b25abcb8b5a4bef6716`. The local main branch was aligned without a force push or discarded changes.
 
+<!-- announcement:record {"en":"diagnosing a missing native build without replacing the pipeline","ko":"파이프라인을 교체하지 않고 누락된 네이티브 빌드 진단하기"} -->
 ### 2 December 2026 - diagnosing a missing native build without replacing the pipeline
 
 Source publication did not immediately produce a new production version. Cloudflare's build-list request returned HTTP 500 with internal error code 12001. A bounded retry, a one-item page, the latest-build lookup, the build-availability endpoint and even a direct lookup of a previously successful build returned the same error. Worker deployment and trigger reads continued to work. Their active version still mapped to the earlier `8c5e71ec05d7abab4983261616cec8e9b78a3759` source. A canonical browser visit independently showed the old two-card section and numbered headings, confirming that this was not a completed visual release. Empty GitHub check records were not treated as success.
 
 The existing native trigger still referenced the original repository, main branch, all paths, `npm ci && npm run build` and the configured static-output deployment command. One bounded recovery request started that existing native pipeline at the exact merged application commit. It did not upload local assets, add GitHub Actions, change Worker configuration or create another deployment project. The returned job explicitly identified its source as a manual API trigger; it is not described as evidence that the push-event integration had recovered. Build reads subsequently became available, and the configuration again confirmed `auto_build_enabled: true` and `previews_enabled: false`. The next ordinary main-branch publication is reserved as a separate check of automatic delivery. Actual job completion, active-version correlation and browser results are recorded after observation rather than inferred from the successful recovery request.
 
+<!-- announcement:record {"en":"recovering the existing build and proving the active version","ko":"기존 빌드 복구 및 활성 버전 증명"} -->
 ### 2 December 2026 - recovering the existing build and proving the active version
 
 The first recovery job, `c877a5f3-dcdb-4dd4-a4bf-8d8708c0acd7`, entered initialization but never entered the build-running phase. It terminated at 02:32:40 UTC with Cloudflare's internal-error message asking for a retry. The account had not reached its build-minute limit, and this failure produced no compilation or application-test evidence. A single bounded retry used that known job's retry operation. The replacement job, `583cf367-86bb-48b1-ad8c-0643fb5b8802`, entered the build at 02:34:28 UTC and succeeded at 02:35:26 UTC, or 11:35:26 in Korea. It compiled the application, checked types and generated all twenty-one routes through the existing native commands.
 
 The successful job still identified `8e4a2f8e2b6937b8a6ed0b25abcb8b5a4bef6716` as its source. Its deployment log recorded Worker version `f38e74af-a985-4b72-bc27-fa52a43f9d9d`; the independent deployment read showed exactly that version at one hundred percent in deployment `f69cea08-4b24-440a-9abe-4fc07ee954d4`, activated at 02:35:19 UTC. It uploaded 114 files and reused 262 existing files. This correlation established that the reviewed application was serving production. The event was `retry`, not `push_event`, so automatic webhook recovery remained an open delivery check. The evidence concerns these particular account requests and initialization failure; it does not establish a Cloudflare-wide outage.
 
+<!-- announcement:record {"en":"observing the real repository ring, profile and contribution calendar","ko":"실제 레포지토리 링, 프로필 및 기여도 캘린더 관찰"} -->
 ### 2 December 2026 - observing the real repository ring, profile and contribution calendar
 
 The canonical Korean portfolio was reloaded after the active version changed. It contained twenty-four real repository cards and the unnumbered section headings, with no old interaction-study section. At a 1920-pixel desktop width, hovering the front card first reduced the complete ring's movement and then stopped it. Three separate card transforms were sampled after the deceleration; all three remained unchanged on the later observation. The inspected image reached `blur(0px)` and full brightness while the neighboring temporary artwork remained blurred. The selected repository's readable name and description changed with the inspected card. This was a live browser observation, separate from the single-clock implementation review.
@@ -2854,6 +3131,7 @@ The profile displayed the actual photograph in grayscale with the four supplied 
 
 ![The same profile and contribution calendar at a 390-by-844 viewport](images/development/monochrome-github-and-contained-presentations/profile-contributions-mobile.jpg)
 
+<!-- announcement:record {"en":"measuring both presentations and following the actual continuation","ko":"두 프레젠테이션 측정 및 실제 연속 동작 추적"} -->
 ### 2 December 2026 - measuring both presentations and following the actual continuation
 
 The Hetras route opened with focus on the main presentation, so the first right-arrow input changed the announced state from the first to the second slide without an initial mouse click. At a verified 1920-by-1080 viewport, the slide rectangle measured 1680 by 940 pixels, positioned 118 pixels from the left document edge and 70 pixels from the top. No header or footer element existed. The surrounding black margin and unnumbered presentation were visible in the captured screen. The first measurement immediately after creating a new browser tab had a different viewport height; the explicit size was reapplied before recording this 1920-by-1080 result.
@@ -2870,6 +3148,7 @@ At 390 by 844, the Sejong cover occupied a 339.22-by-742.75-pixel stage with app
 
 The final color inspection found one concrete discrepancy: although the selected background was the requested translucent light gray, `color: inherit` on the highlight pseudo-element resolved to black in the tested browser instead of the originating paragraph's gray or heading's white. That result did not meet the owner's foreground-preservation requirement. It was isolated for correction alongside the project selector's accessible name; the successful gallery, API and presentation checks above remain tied to the pre-correction application source.
 
+<!-- announcement:record {"en":"correcting the two findings without changing the reviewed interactions","ko":"검토된 상호작용을 변경하지 않고 두 가지 발견 사항을 수정함"} -->
 ### 2 December 2026 - correcting the two findings without changing the reviewed interactions
 
 The color correction changes the five scoped selection declarations from `inherit` to `currentColor` while retaining the gray background. The distinction is deliberate: the [CSS highlight specification](https://drafts.csswg.org/css-pseudo/#highlight-text) defines the foreground use of `currentColor` in relation to the underlying highlight or original text, whereas ordinary inheritance can receive a parent highlight's black foreground. [Chrome's selection-inheritance explanation](https://developer.chrome.com/blog/selection-styling) confirms the behavior relevant to the observed browser. The main page, hero, case-study surfaces and shared presentation stylesheet all receive the same correction. A localized explicit `aria-label` gives the native project selector the short accessible name “프로젝트 선택” or “Select project,” without changing its options, selection state or ring animation.
@@ -2878,8 +3157,10 @@ These six application-file changes are each one line. A separate source review c
 
 <a id="focused-content-and-stepped-presentations"></a>
 
+<!-- announcement:record {"en":"removing interface clutter and advancing presentations by meaningful steps","ko":"제XXIV부 - 인터페이스 군더더기를 제거하고 의미 있는 단계로 프레젠테이션 발전시키기"} -->
 ## Part XXIV - removing interface clutter and advancing presentations by meaningful steps
 
+<!-- announcement:record {"en":"reading the previous delivery against the new corrections","ko":"새로운 수정 사항과 이전 전달 사항을 대조하여 읽기"} -->
 ### 2 December 2026 - reading the previous delivery against the new corrections
 
 The next instruction explicitly rejected the remaining ornamental copy and interface chrome. The owner named the tool-wall slogan, tool-selection toolbar, source-image and certificate links, presentation sequence explanations, role descriptions, scroll prompt, pause control and header wordmark. These were not requests for another set of promotional phrases. The intended change was to remove those elements and give the actual content more visual weight. The marked reference image identified the school, department and city values as too small, and placed their desired size on the same level as the existing introductory statement. The year-and-portfolio label should instead match the smaller supporting paragraph and type into view.
@@ -2888,6 +3169,7 @@ The task started from a clean checkout of `353c3167130922b843d1febe476e048a7ebb5
 
 The supplied text contains an entire GSAP Arc Card Carousel component and its embedded-image demonstration. Its visual model differs from the previous halo: the wheel's center sits outside the left edge, landscape cards follow its visible rim, and a caption sits next to the card that has reached the equator. The owner accepted the existing project candidates but rejected the previous ring's arrangement. Consequently the attachment is the implementation reference, rather than another loosely related carousel. The 21st.dev connector searches returned related fan-card components but did not establish an exact catalog match for this attachment; no unrelated result is attributed as its original source. The long portfolio also needs to remain escapable, so the supplied component's existing loop option can be disabled instead of trapping the document indefinitely at the end of the project section.
 
+<!-- announcement:record {"en":"removing copy at its source and resizing the actual identity","ko":"원본 카피를 제거하고 실제 아이덴티티 크기 조정"} -->
 ### 2 December 2026 - removing copy at its source and resizing the actual identity
 
 The main navigation now omits the `iris` wordmark, and its grid was adjusted for the remaining navigation and language controls. The sticky header, main page and document backing share the same black rather than leaving a near-black patch behind the new carousel. The requested removal of the wordmark also removes that particular logo trigger on this page; an invisible replacement logo or another unsolicited control was not inserted. Stable section fragments and the ordinary navigation destinations remain available.
@@ -2898,12 +3180,14 @@ The introduction's values share the same responsive size variable as the main in
 
 The certificate source link, portrait source caption and extra profile journal shortcut were removed from the visible composition; their provenance still exists in the repository records. The certificate cards also omit their ornamental arrow and letter badges, retaining the actual date, credential, issuer and grade. The AI-workflow label now uses the same fifteen-pixel size and line height as its explanatory paragraphs, and the redundant large intermediate headline is gone. The presentation gateway opens directly with the two genuine project choices. Its promotional introduction, artwork micro-label, upward arrow ornaments, horizontal sequence marker and explanation of current-tab navigation are removed. The actual launch link and the same-tab connection between the two decks remain real behaviors rather than text describing those behaviors.
 
+<!-- announcement:record {"en":"distinguishing the retrieved manuscript from an unobserved revision","ko":"검색된 원고와 관찰되지 않은 수정본의 구분"} -->
 ### 2 December 2026 - distinguishing the retrieved manuscript from an unobserved revision
 
 The current manuscript was fetched again through the connected GitHub service from `hslcrb/hifive-himedia-sangse/script.md`. The returned main commit was `4b328abd728b908f929ac222d278a63036595beb`, file blob `29749fad1f37d8e7096c01cdfa11115c200cbe6e`, and the retrieved text's SHA-256 was `18a23f2fa2f1b8ca24e44cdbca547ad17e01466366717b0e5930ee2ce25f3488`. This is the same manuscript blob already identified in Part XXII. The user's statement that the text changed is therefore not presented as proof that a new body was retrieved. A non-blocking clarification requested a separate updated file or address if one exists, while the useful implementation proceeded against the verifiable current manuscript.
 
 The current text still supports a more faithful on-screen sequence. The earlier Hetras deck introduced the fig-hooking decision before completing the reference analysis, and the Sejong deck compressed the audience-versus-rental problem into the cover. The revision follows the manuscript's argument through explicit stages and lets those stages own the presenter input. A direction key should reveal the next emphasis or select the next actual option before advancing to another page; backward navigation should reverse that same sequence. Option clicks must update the same state as keyboard and wheel input, preventing a later keypress from jumping to an unrelated option. The actual implementation, independent review findings and observed verification are recorded below as the work proceeds.
 
+<!-- announcement:record {"en":"receiving the replacement manuscript and matching both presentations","ko":"교체된 원고 수신 및 두 프레젠테이션 일치 확인"} -->
 ### 2 December 2026 - receiving the replacement manuscript and matching both presentations
 
 The owner answered the clarification with [26.12.02.발표/Note.md](https://github.com/hslcrb/himedia_hifive_writes_museum_archives/blob/main/26.12.02.%EB%B0%9C%ED%91%9C/Note.md). This is the authoritative replacement for the previously checked root script, not a second interpretation of the old text. The connected GitHub read identified main commit `cc8ea67501f989be60f1d6a5d31945de938fac61` and file blob `3f1699c21c1fe996a0f4248bdd77f6e9e4d90f16`. The retrieved UTF-8 body contains 4,989 bytes and 2,117 characters, with SHA-256 `de13fa6c6495124d4a8f29c8eeda12c5a291c4fb220a3d889240d0c75c2b5ee2`. Recomputing the Git blob from those bytes produced the same identifier. The source repository was read only; all implementation and documentation edits remained in iris-theme.
@@ -2912,6 +3196,7 @@ Both deck objects now point to this file. Hetras follows purchase context, the o
 
 Each deck has eleven slides and thirty-two meaningful steps. A separate comparison joined each deck's speaking notes and compared them with the entire corresponding spoken block in the new source. After normalizing formatting whitespace and excluding parenthesized stage directions and the Hetras wrapper quotes, both strings matched exactly. [The manuscript record](presentation-manuscript.md) contains the source identifiers, passage-to-slide map, state contract and verification limits. This check establishes synchronization with this exact file version; it does not imply that future edits to the external manuscript will appear automatically.
 
+<!-- announcement:record {"en":"preserving the supplied Arc composition with the actual repository candidates","ko":"실제 저장소 후보들과 함께 제공된 Arc 구성을 보존함"} -->
 ### 2 December 2026 - preserving the supplied Arc composition with the actual repository candidates
 
 The old halo renderer was replaced with `ArcCardCarousel.tsx`, a small pure geometry module and its scoped styles. The attachment's original component is preserved in `docs/references/arc-card-carousel.component.txt`; its SHA-256 is `a8ca02b0fbffcf8eed0e784fc9b86c0b019b810e86107aa8f4cba4f069fbcdae`, while the complete supplied attachment hashes to `86420600ef210fc1bb0ccffb1f9ed8e43fa5e769f652dbd13de72a7cd274ff83`. Ten embedded demonstration images were extracted without re-encoding into local 560-by-340 WebP files. They are the provided demonstration photographs, not claimed screenshots of the repositories. Their provenance is documented in the asset source record, without restoring the rejected visible placeholder label.
@@ -2920,6 +3205,7 @@ The original component's card proportions, off-screen wheel center, fourteen-deg
 
 ScrollTrigger maps the finite section to all twenty-four cards, while the GSAP ticker eases the displayed angle toward the requested position. Snapping uses the attachment's existing duration range and curve. The original loop option is disabled so the visitor can leave this long section and continue through the portfolio. Native card buttons retain keyboard focus and directional selection, and reduced motion exposes a static list of all candidates and their available links. The animation removes its ticker and trigger when unmounted. The independent review identified that the inherited caption pointer rule would also prevent ordinary selection of the title and description; those text children now explicitly accept pointer events. This keeps the owner's text-selection requirement compatible with the supplied composition.
 
+<!-- announcement:record {"en":"moving the glass rows and animating the genuine contribution total","ko":"유리 행 이동 및 실제 기여 총계 애니메이션화"} -->
 ### 2 December 2026 - moving the glass rows and animating the genuine contribution total
 
 The tool section no longer renders a visible slogan, tool count, selected-tool label, category, description or playback toolbar. The twenty-eight existing SVG logos are divided into four rows. Each row has its own wrapped offset and a signed speed of 22, -26, 20 or -24 pixels per second, producing alternating travel directions. Four copies of each seven-logo sequence provide continuous coverage. The existing glass shader remains one canvas: four row-offset uniforms move the glass positions in the same frame as the DOM logo tracks, avoiding four separate WebGL contexts or independently drifting overlays.
@@ -2928,6 +3214,7 @@ A horizontal pointer gesture captures its own row only after direction is establ
 
 The contribution total is now a small separate animated component. It counts from zero to the sum of the actual displayed contribution records when it enters view, restarts on a later entry, and interpolates to a new value when a successful API response changes the total. Updating text through its own ref avoids re-rendering the entire calendar on every animation frame. Reduced motion displays the value directly. The existing validated API response, stored fallback, cancellation, actual per-day cells, date navigation and green intensity scale remain intact. The visible connection-status and source footer are removed; an accurately updated screen-reader status remains. The counter does not manufacture extra contributions or replace the API data with a decorative target.
 
+<!-- announcement:record {"en":"making each presentation input advance a meaningful state","ko":"각 프레젠테이션 입력을 의미 있는 상태로 진행시키기"} -->
 ### 2 December 2026 - making each presentation input advance a meaningful state
 
 `steps.ts` defines one `{ slide, beat }` position for both presentations. The renderer, wheel accumulator, direction keys, touch gestures and focus-only navigation controls all request transitions through that position. Explicit explanatory beats take priority; otherwise the actual choices, verified gift-card reverse, comparison positions or factual groups define the next unit. A backward step reverses the same sequence and enters the preceding slide at its final beat. Home and End select the endpoints, and attempts to move beyond either endpoint remain bounded. Clicking an option selects its corresponding beat rather than maintaining a separate selection that the next keypress could overwrite.
@@ -2940,6 +3227,7 @@ The contained stage is capped at 1760 by 980 pixels and retains approximately fi
 
 Source review found a focus boundary beyond the earlier slide-only correction: a transition within one slide can also disable the next control, make the front of a gift card inert or remove a focused choice's content. The transition now restores focus before those changes. A same-slide option selection keeps focus on the corresponding option, while other departing presentation controls return focus to the main stage. An exiting slide's stale option click cannot update the new slide. These are reviewed implementation decisions, not claims of fresh browser interaction testing.
 
+<!-- announcement:record {"en":"checking the integrated revision before publication","ko":"발행 전 통합 수정 사항 확인"} -->
 ### 2 December 2026 - checking the integrated revision before publication
 
 The integrated ESLint command completed with no errors and the same two warnings in the untouched archived review component. The journal, hero, stationary-dot, locale, older presentation/export and new step-contract suites passed all thirty-seven tests. The five new tests exercise introduction-before-comparison, the verified gift reverse before the next card, direct option synchronization, manuscript order, complete forward/backward traversal and bounded endpoints. The older hero timeline tests still describe the retained timeline module; they are not evidence that its now-removed role captions remain on screen. Scoped Arc geometry, source-image, CSS and whitespace checks also passed.
@@ -2954,8 +3242,10 @@ The repository's current instructions explicitly prohibit browser operation unle
 
 <a id="semantic-references-and-localized-journal"></a>
 
+<!-- announcement:record {"en":"semantic reference analysis, shared emphasis and the localized journal","ko":"의미를 갖춘 참조 분석, 공통 강조 효과와 다국어 개발기"} -->
 ## Part XXV: semantic reference analysis, shared emphasis and the localized journal
 
+<!-- announcement:record {"en":"checking the next corrections against the published source","ko":"공개된 소스와 다음 수정 요구 대조"} -->
 ### 2 December 2026: checking the next corrections against the published source
 
 The next task began from the clean published main commit `e12d0c0eebcc686ff9d9dd975240b0bc7f726059`. The complete preceding development chapter and current repository instructions were read again before editing, and a fresh remote fetch confirmed the baseline. The owner asked to rename the main presentation section to the Korean label for employment-linked projects, make presentation text transitions fade without vertical movement, reconstruct the supplied Deeperence analysis as real HTML, follow the teacher's documented instructions, and apply Limsflex to the markup that reaches the client. The journal itself should remove em dashes and support Korean with automatic browser-language selection. Source review, small commits, PR review, merging and the existing native deployment remain part of the delivery.
@@ -2966,6 +3256,7 @@ The relevant teacher guidance was reviewed in the retained source-reading record
 
 The named Limsflex entrypoint, full code contract and applicable acceptance scenarios are present in the supplied Lemonade archive. They were read from the local source paths, alongside the integrated markup contract and existing global foundation. The rules require native semantics, valid nesting, stable group IDs, working labels, keyboard access, restrained selector scope and readable four-space authored code. They distinguish these conventions from framework-generated class names and production minification. The existing app foundation is reused; a new global reset is not introduced as a side effect. Validation must inspect exported markup as well as TypeScript source because a successful build alone does not establish correct HTML content models.
 
+<!-- announcement:record {"en":"incorporating the hero, identity and shared-marker follow-ups","ko":"히어로, 정체성 자산과 공통 마커 후속 요구 반영"} -->
 ### 2 December 2026: incorporating the hero, identity and shared-marker follow-ups
 
 During implementation the owner reported that the hero headline had become static. Inspection found that `AiNativeHero` initialized its playback at `LIVE_START`, after the existing headline's typing and opacity interval had already finished. The stationary dot renderer itself is independent of elapsed time and remains the requested pointer-responsive background. The correction is scoped to the title's entrance; it does not bring back the removed role captions, playback controls or city-building introduction.
@@ -2974,6 +3265,7 @@ The owner also supplied the CyberGuardians emblem and asked for its white backgr
 
 The journal localization requires the whole record, rather than a Korean heading above an English article or a shortened translation. The implementation plan keeps the English Markdown as the canonical narrative and derives a complete Korean translation with source-block correspondence. Links, images, code, identifiers, chronology and public fragments must survive localization. Language selection should respect an explicit saved choice and otherwise follow the browser's supported-language preference while retaining the current fragment. Changes to the punctuation must not invalidate previously published heading destinations.
 
+<!-- announcement:record {"en":"preserving fragments and testing the complete translation path","ko":"문서 조각 보존과 전체 번역 경로 시험"} -->
 ### 2 December 2026: preserving fragments and testing the complete translation path
 
 The new journal architecture retains `/development/` as the automatic-language entry point and adds complete static English and Korean routes. English Markdown remains the canonical narrative. The derived Korean catalog associates each translated text fragment with a SHA-256 of its source and structural role, while the original parsed document owns ordering, headings, explicit anchors, tables, images, literal code and destinations. A missing or changed source fragment must fail the Korean build instead of silently displaying an English paragraph beneath a Korean language label. An explicit saved language choice takes precedence over supported browser-language preferences; switching languages preserves the current fragment.
@@ -2986,6 +3278,7 @@ The resulting catalog is a derived machine translation with recorded model, prom
 
 The main presentation heading and navigation entry now say “채용연계 프로젝트,” with “Employment-linked projects” in English and the existing `#presentation` fragment unchanged. The hero correction starts active playback at the headline's existing 11000-millisecond boundary instead of 13200 milliseconds, which was after its 11000-12050 typing interval. Its server-rendered frame still supplies complete text for disabled JavaScript and canvas fallback, and reduced motion retains the completed frame. The pointer-responsive stationary-dot renderer remains unchanged. The shared marker component is also used by the Arc caption, keyed by the selected repository identity so the same emphasis responds to scroll, card and keyboard selection.
 
+<!-- announcement:record {"en":"rejecting malformed translation batches and retaining real browser evidence","ko":"잘못된 번역 묶음 거부와 실제 브라우저 근거 보존"} -->
 ### 2 December 2026: rejecting malformed translation batches and retaining real browser evidence
 
 The larger translation trial exposed a different failure from the earlier date problem. One response returned forty-seven items for thirty requested fragments, repeating several source IDs and omitting another. Another appended objects without an ID. These responses were not accepted as a complete translation merely because their JSON parsed. The source correspondence check rejected those batches. Explicit journal anchors were also identified as structural input and removed from the translation queue, so a model never needs to rewrite their HTML. The language catalog cannot substitute a partial English fallback for a missing Korean fragment.
@@ -2996,6 +3289,7 @@ The owner subsequently granted an explicit exception allowing browser validation
 
 The supplied CyberGuardians emblem was prepared as a transparent, entirely white foreground PNG for the department identity. An image-generation attempt introduced unwanted speckles and was not used. An ImageMagick conversion also failed because its required delegate was unavailable; no system delegate configuration was changed. The final asset follows the supplied silhouette through four SVG paths and is rasterized by Sharp to a 512-pixel PNG. Its provenance and concrete image checks are retained in the profile source record. The actual displayed result is verified separately from the file's preparation.
 
+<!-- announcement:record {"en":"preparing the interface release while complete localization continues","ko":"전체 번역을 계속하면서 화면 변경 배포 준비"} -->
 ### 2 December 2026: preparing the interface release while complete localization continues
 
 The presentation revision now fades its text instead of moving it vertically. Actual heading alternatives occupy the same grid area; invisible, non-interactive measuring text reserves the tallest required heading space. The explanatory paragraphs and choice descriptions use the same shared-grid principle, with inactive alternatives made inert and hidden from accessibility APIs. Their opacity changes without a vertical translation or a new center position being calculated from the shorter active sentence. This avoids mistaking a centered block's height change for an intended text entrance. Reduced motion selects the current content without decorative fading. The yellow emphasis is shared through `MarkerHighlight`, using `#ece954` and dark marked text in both the presentation and the selected Arc repository caption.
@@ -3004,6 +3298,7 @@ The Deeperence analysis is now native content: eighteen numbered table rows, thr
 
 Delivery is being separated into two reviewable source groups. The completed interface changes and the current English journal snapshot are prepared for the first PR and native build so that their live behavior can be checked while the large translation job continues. The complete Korean catalog and locale interface remain work in progress at this checkpoint and are reserved for a subsequent PR. No current Korean route, full-coverage assertion or fresh localized browser result is implied by the first source group. The second group must pass complete source correspondence, static export and actual release verification before localization is reported as delivered. New evidence is added chronologically, while existing accepted translation fragments are reused by source hash rather than regenerating the whole record after each added paragraph.
 
+<!-- announcement:record {"en":"finding the repeated-row palette boundary in the actual browser","ko":"실제 브라우저에서 반복 행의 팔레트 경계 발견"} -->
 ### 2 December 2026: finding the repeated-row palette boundary in the actual browser
 
 The first source checkpoint was published through [PR 17](https://github.com/hslcrb/iris-theme/pull/17), with four small commits and an independent review. Its local production build generated twenty-one routes; the thirty-seven existing behavior and journal checks passed. The exported document audit retained the entire 697,616-byte canonical journal, all earlier heading fragments and paragraphs apart from the requested punctuation change, and its seventy-eight image occurrences. The actual main, presentation and journal HTML had no duplicated IDs, broken fragment or ARIA targets, unnamed buttons, missing image alternatives or invalid nested controls in the checked contract. Review also found that a horizontal touch gesture inside the new reference table could advance the deck. Recording real horizontal overflow at touch start now lets that gesture remain native table scrolling. The existing automatic Cloudflare pipeline built the exact merged source and activated its logged Worker version at one hundred percent; the separate deployment receipt retains those release identities.
@@ -3014,6 +3309,7 @@ The authorized production browser then showed that the two-dimensional palette w
 
 The pattern is consistent with a floating-point remainder at an exact multiple of seven returning the upper boundary in this browser's shader execution. It explains both observed versions: the earlier flat palette would select the first color of the next row, making React use Git's orange; the two-dimensional texture clamps an out-of-range column to the current row's final color, making React use MCP's white. This is an inference from the controlled visual result, not a claim that the browser's internal GPU instructions were inspected. The correction computes the quotient at the middle of the integer cell, then subtracts the complete row width, using `id.x - floor((id.x + 0.5) / uRowLength) * uRowLength`. It leaves half a cell of room around the problematic integer division boundary without changing the visible tile geometry, animation clock, drag behavior or generic non-sliding palette. The next native release and browser comparison determine whether that correction resolves the observed display.
 
+<!-- announcement:record {"en":"checking the corrected glass, restored headline and native references in production","ko":"프로덕션 환경에서 수정된 글래스, 복구된 헤드라인 및 원본 참조 확인"} -->
 ### 2 December 2026: checking the corrected glass, restored headline and native references in production
 
 The palette boundary correction was published through [PR 18](https://github.com/hslcrb/iris-theme/pull/18). Its source build generated twenty-one routes, and the five journal checks and scoped lint passed. A Float32 numerical model reproduced the earlier remainder reaching seven at the seven, fourteen and twenty-one boundaries; the new middle-of-cell expression returned zero, and the integer sweep from minus seventy through seventy passed all 141 cases. That numerical evidence supports the implementation, while the next production browser check supplies the visible result. With the React row focused and its offset reset by Home, the first copy at x=0 and its repeated copy at x=1676.5 both displayed cyan glass. The inspected Claude, Cursor and Git tiles also used their intended orange, white and red respectively. The screenshot below is an actual authorized browser capture, not an illustration of an assumed shader result.
@@ -3042,6 +3338,7 @@ On Sejong at 1280 by 720, switching the audience question from “관람객” t
 
 The same session found a remaining input defect: one long upward wheel action over Sejong moved from beat two to beat zero. A fixed transition delay alone did not consume the complete inertial wheel burst. That observation was handed back for a narrowly scoped gesture-lifetime correction and an independent review; this paragraph does not claim that the later correction has already passed a browser test. The sampled console contained two duplicate `pickerOverlay` declarations from a Chrome-extension content script and no observed application error. All seven images added in this section are actual browser JPEG captures taken under the owner's explicit permission for this task. Earlier screenshot records remain attached to their earlier source versions.
 
+<!-- announcement:record {"en":"checking intermediate navigation and correcting the complete wheel gesture","ko":"중간 네비게이션 확인 및 전체 휠 제스처 수정"} -->
 ### 2 December 2026: checking intermediate navigation and correcting the complete wheel gesture
 
 The subsequent English-main check used a measured 760-by-900 viewport with a 756-pixel document width. The navigation began at x=32, ended at x=593.78 and had a 562-pixel client width around 657 pixels of content. The language controls began at x=617.78 and ended at x=724, so the two regions did not overlap. A horizontal wheel action moved navigation scrollLeft to 95 and brought the final Journal link within view, ending at x=594.47. The white department mark remained visible. This actual intermediate-width check completes the previously unobserved navigation case; the temporary tab was closed and the viewport override reset afterward.
@@ -3052,6 +3349,7 @@ The correction stores a gesture latch in a React ref and ends that gesture only 
 
 Independent review found one integration discrepancy before publication: the helper prevented presentation movement after a native-origin burst left its region, but the component still called `preventDefault` because it checked only the current event's region. The early return now reads the persistent native latch, preserving default scrolling as well as preventing deck navigation. Six new tests cover a long burst, a genuine quiet interval, reverse jitter versus a clear reversal, native-region exit, transition readiness and opposite travel before the initial threshold. All six and the five existing presentation-state tests passed. The standard `npm run test:presentation` command was then extended with a single package-script change to include the six wheel tests alongside the six existing presentation checks and five state checks. Its isolated source-checkout run passed all seventeen checks, and the direct eleven-test state-and-wheel run and scoped ESLint were independently repeated successfully. A separate comparison fed the old and new handlers the same synthetic stream of minus sixty, minus eight, minus eight, minus sixty, minus eight and minus six pixels at 240-millisecond intervals. That stream totals minus 150: the old logic advanced at zero and 720 milliseconds, while the new latch advanced only once. Scoped ESLint, TypeScript without emitting or incremental output, and whitespace checks passed. These are source and synthetic-input results. A fresh repetition of the original browser scroll against the matching deployed version remains necessary before the live issue is reported resolved.
 
+<!-- announcement:record {"en":"checking translation meaning beyond valid JSON","ko":"유효한 JSON을 넘어선 번역 의미 확인"} -->
 ### 2 December 2026: checking translation meaning beyond valid JSON
 
 The first structural successes did not settle translation quality. A separate reviewer compared twenty-two risk-focused passages from the earlier accepted draft against their complete English source and found eight concrete corrections. A partial date had become a year and month; the UI word wipe had become deletion; enabling the hidden mode had been described as enabling an already stored value rather than storing it; and a threshold strictly greater than 700ms had become an inclusive threshold. Other passages confused a narrative account with a user account, a Cloudflare plan with a work plan, and the actual Hetras scent or plant names with different names. These findings demonstrate why identical numeric characters and intact URLs are insufficient evidence of faithful meaning.
@@ -3066,6 +3364,7 @@ Translation requests remain bounded by the authorized estimated one-dollar cap. 
 
 The current chapter also received a direct source comparison and complete Korean translation for thirty fragments from the exact earlier source snapshot. Those accepted blocks can be reused while subsequent browser observations are added, because coverage is keyed to unchanged source text rather than to a single all-or-nothing generation run. Catalog assembly retains the reviewed correction provenance and the contributing prompt variants. The new tests exercise browser-language precedence, manual choice, native fragment links, punctuation-stable heading IDs, canonical task dates and the preservation of full dates, partial dates, literal code, sources and image destinations. The complete-catalog test additionally compares both languages' heading IDs, task membership, paragraph and table structure, image order and all destinations. That final test remains a required gate before publishing the Korean routes; a successful partial batch never substitutes for complete current-source coverage.
 
+<!-- announcement:record {"en":"separating the deployed wheel change from its unsuccessful live recheck","ko":"배포된 wheel 변경 사항을 실패한 라이브 재검증과 분리하기"} -->
 ### 2 December 2026: separating the deployed wheel change from its unsuccessful live recheck
 
 The first gesture-latch correction and its illustrated record were published through [PR 19](https://github.com/hslcrb/iris-theme/pull/19), merged as `2b6c7fca53f1f711b6bf852e86b736377218a133`. The isolated build produced twenty-one routes and 406 exported files totaling 33,078,499 bytes. Seventeen presentation tests and five journal tests passed. The English snapshot contained 710,034 bytes, and its complete rendered article contained 772,665 characters, 299 headings and eighty-six image occurrences representing eighty-three unique assets. The source and exported markup checks passed. These checks establish the tested source and build; they do not turn the gesture hypothesis into a successful live behavior result.
@@ -3074,6 +3373,7 @@ After that source was deployed, a fresh Sejong browser check still moved the aud
 
 The next step is an explicitly bounded diagnostic of the real input sequence, rather than another unmeasured increase to the timeout. Only a page opened with `?inspect-input=1` will record the recent native wheel, key and touch events into a data attribute on the presentation's main element. The planned trace retains at most thirty-two entries with timing, input values, native-region decisions, proposed movement and before/after presentation positions. It adds no visible control, console output, network transmission or injected event. The trace is intended to distinguish the actual event intervals from any input conversion performed by browser automation. It is temporary investigation code, with removal reserved for the final source after the observed sequence has led to a verified correction. No successful repeat of the original scroll is claimed at this checkpoint.
 
+<!-- announcement:record {"en":"reading the actual input sequence and correcting the earlier diagnosis","ko":"실제 입력 순서를 읽고 앞선 진단을 바로잡다"} -->
 ### 2 December 2026: reading the actual input sequence and correcting the earlier diagnosis
 
 The temporary observer was published through [PR 20](https://github.com/hslcrb/iris-theme/pull/20), merged as `5a7b5bf3d7fc51583b89824fd3f77ad1901a121b`. It recorded input only when the explicit inspection query was present. At the subsequently measured 1280-by-720 viewport, one CUA scroll command requesting minus 150 produced two actual browser wheel events: minus 59 and minus 91, separated by 1002.2 milliseconds. The gesture helper's own recorded wheel gap was 1001.8 milliseconds. Each event moved the audience question by one beat, first from two to one and then from one to zero. A separate DOM_CUA command requesting the same total produced minus 68 and minus 82, separated by 1002.6 milliseconds, again moving once per event. The [retained input record](references/presentation-input-trace.json) contains all eleven observed events: seven right-arrow key events and four wheel events. It contains no added touch event or substituted navigation-key event for those wheel actions.
@@ -3082,6 +3382,7 @@ This evidence changes the earlier diagnosis. Treating one automation command as 
 
 The quiet period remains 400 milliseconds and the movement threshold remains 56 pixels. Neither was enlarged merely to force one tool command to count as one gesture. After observation, the temporary query switch, trace buffer, event wrappers and data attribute were removed. `CasePresentation.tsx` was restored byte-for-byte to the PR 19 implementation. The seventeen presentation checks and scoped lint passed after that removal. The final interface therefore retains the reviewed gesture behavior without exposing or retaining the temporary observer. The JSON evidence is an archived test artifact, not a runtime collection feature.
 
+<!-- announcement:record {"en":"completing source comparisons within the existing translation allowance","ko":"기존 번역 사용 범위 안에서 원문 대조를 마무리하다"} -->
 ### 2 December 2026: completing source comparisons within the existing translation allowance
 
 A further review compared ten long passages whose Korean-to-English length ratios were unusually low. One had omitted the complete sentence about pausing outside the viewport and resuming on return through IntersectionObserver. Two others described the CyberGuardians department emblem as a school crest or weakened the warning against replacing a judgment process with an AI-proficiency claim. All three complete paragraphs were corrected against the source; the other seven did not reveal an omission or reversal in that review. This is a concrete limit of the structural checks: matching paragraphs, hashes and destinations does not establish that every sentence has been translated. Separate full-source comparisons also completed twenty and eighteen previously rejected fragments, preserving their deployment identifiers, image syntax, exact destinations, timing values and stated verification limits. The reviewed replacements retain their own provenance instead of being attributed to unmodified inference output.
@@ -3090,6 +3391,7 @@ The connected inference service then returned HTTP 429 with error code 4006, exp
 
 With the complete catalog in place, the integrated frozen checkout passed all forty-eight automated checks. An independent React server-rendering review confirmed the full English and Korean articles, the same 303 canonical headings and eighty-six image occurrences, valid native nesting, and resolved fragment and ARIA references; seven language-selection effect scenarios also passed. The first full ESLint gate nevertheless rejected the native `/development/` anchor in `PortfolioExperience.tsx` under `no-html-link-for-pages`. After reading the installed Next.js 16.4.6 Link documentation, the integration changed that element to `Link` with `prefetch={false}` and added its import. This preserves an ordinary anchor in the generated HTML while preventing the long journal from being fetched ahead of a deliberate visit. The repeated full lint finished with zero errors and the same two pre-existing warnings in the untouched `diagonal-review-drift` code. The authored whitespace check also passed. The production export remained a separate release gate after these source and rendering checks.
 
+<!-- announcement:record {"en":"checking the live localized reader and reserving image space","ko":"운영 중인 다국어 개발기를 확인하고 이미지 공간을 미리 확보하다"} -->
 ### 2 December 2026: checking the live localized reader and reserving image space
 
 The complete localization was published through [PR 21](https://github.com/hslcrb/iris-theme/pull/21), merged as `5ae86723352141c290742acc2b14c0aac2c35032`. The reviewed export generated twenty-three routes and passed forty-eight automated checks and the seven-page native-markup audit before the configured Cloudflare pipeline activated it. In the actual browser, the automatic `/development/` entry selected Korean. The English and Korean language links retained the current fragment in both their href and destination URL, and a later visit through the automatic entry honored the saved English choice. The observed automatic dark appearance remained RGB 0, 0, 0. The wordmark retained its Deep-mode trigger, but no supported physical Alt-key gesture test was performed, so this observation does not claim that separate gesture was freshly verified.
@@ -3106,6 +3408,7 @@ The correction extends journal preparation to read real image metadata through S
 
 The focused journal suite passed all eleven tests, including comparison of emitted dimensions against the real local assets in both languages and rejection of an unlisted image. Independent Pillow inspection found no dimension differences across the existing eighty-three unique referenced images and eighty-six occurrences; those files comprised eighty JPEGs and three PNGs with normal orientation and a single frame. The generated manifest covered ninety-one actual assets without a hard-coded count. Adding the two captures above brings the narrative to eighty-eight occurrences and eighty-five unique images. Scoped lint, CSS parsing and whitespace checks passed, and the repeated full lint reported zero errors with the same two unrelated pre-existing warnings. The subsequent frozen export and the fresh production check of fragment positioning belong in the [deployment receipt](deployment.md) and [verification record](verification.md). This entry records the observed defect, the implemented correction and the completed local checks; it does not pre-empt that later live result.
 
+<!-- announcement:record {"en":"completing the interrupted journal release","ko":"중단된 개발기 배포를 마무리하다"} -->
 ### 2 December 2026: completing the interrupted journal release
 
 The owner supplied the saved conversation and asked for every unfinished request to be identified and continued. The handoff was checked against both the actual repository and the preceding complete chapter. Remote main still pointed to `5ae86723352141c290742acc2b14c0aac2c35032`. The latest conversation ended while the image-space correction and its development account were being prepared for publication; it did not contain a subsequent pull-request merge or deployment receipt. A separate review found no additional feature request hidden after that checkpoint. The existing React palette correction, white CyberGuardians department mark, shared project and presentation marker, native Deeperence analysis, presentation fades and complete Korean routes already existed on main. Reimplementing those accepted changes would not address the interrupted delivery.
@@ -3126,8 +3429,10 @@ The corrected source and detailed English and Korean record are published as foc
 
 <a id="contribution-skyline"></a>
 
+<!-- announcement:record {"en":"turning real contribution records into an interactive skyline","ko":"실제 기여 기록을 인터랙티브 스카이라인으로 바꾸기"} -->
 ## Part XXVI: turning real contribution records into an interactive skyline
 
+<!-- announcement:record {"en":"comparing the supplied interaction with the real calendar","ko":"제공된 인터랙션과 실제 기여도 달력 비교하기"} -->
 ### 3 December 2026: comparing the supplied interaction with the real calendar
 
 The owner supplied a screenshot of the existing GitHub contribution grid and the complete Contribution Skyline component, asking for a stronger design, working hover behavior and a detailed development account. The screenshot's 25,675 contributions is an observed value in that image, not a new constant for the application. Work began by checking remote main at `b8696b7d86db8e26c4496c1957ae85490a65f4b6`, reading the latest complete journal chapter and the earlier real-data and animated-total decisions, and reviewing the repository instructions. The available older checkout contained unrelated unfinished edits, so a separate worktree was created from the confirmed main commit. Its inherited sparse checkout initially omitted the preserved reference files; the reference directory was materialized before running the existing preparation pipeline. No older working changes were discarded.
@@ -3138,6 +3443,7 @@ The requested 21st.dev connector found Contribution Skyline by `support_596fe4b8
 
 The attached model cannot be pasted into the existing widget unchanged. It creates a rolling year, supplies zero-count days for absent dates and recomputes the four green levels against the ninety-fifth percentile. That would silently change the meaning of the validated GitHub records. The adaptation therefore requires the existing contribution array, keeps every returned date, count and official intensity, and leaves unknown leading and trailing positions blank. The total remains the sum of those same records. It is not a public-commit count, a repository count or generated activity. The existing once-visible refresh, fifteen-second timeout, cancellation and saved-data state remain outside the rendering engine.
 
+<!-- announcement:record {"en":"defining the hover, focus and touch contract before styling","ko":"스타일을 입히기 전에 호버·포커스·터치의 동작 계약 정하기"} -->
 ### 3 December 2026: defining the hover, focus and touch contract before styling
 
 The design keeps the portfolio's black surface, existing Wanted Hangul and sans typography, off-white text and the real GitHub greens. Its compact palette assigns black `#000000` to the scene, `#f5f5f5` to primary text, `#a2a2a2` to secondary text, `#0e4429` to low activity, `#26a641` to stronger activity and `#39d353` to the busiest level. The existing intermediate level remains part of the data palette. The frontend-design guidance and the repository's Lemonade code and interaction contracts informed the composition. The memorable element is the real year becoming a skyline; extra decorative cards, unrelated gradients, new fonts and a second set of invented statistics do not help that interaction.
@@ -3148,12 +3454,14 @@ The flat and skyline controls have distinct preview and committed states. Hoveri
 
 Two source-level defects were reproduced before integration. Pressing Home before any selection chose the final day, because the first/last handling sat inside an already-selected condition. Separately, focusing a legend swatch set its level and the following click immediately toggled that same value off. The adaptation gives Home and End unconditional boundary behavior and separates transient emphasis from persistent selection. The source also formats dates with a locale while leaving most controls, tooltips and hints in English. Every owned label therefore receives complete Korean and English wording. Tooltip association, keyboard feedback, reduced-motion completion and a native daily-data alternative are part of the implementation contract, not assumptions that follow merely from having a canvas.
 
+<!-- announcement:record {"en":"confirming the selected author and adapting the palette","ko":"선택한 원작자를 확인하고 팔레트 조정하기"} -->
 ### 3 December 2026: confirming the selected author and adapting the palette
 
 The owner then supplied the exact 21st.dev preview for `kedhareswer/contribution-skyline` and asked to adapt that component with a modest color adjustment. The selected browser tab was matched by its actual tab identity, title and complete URL before being opened. Its dark preview showed the same 2017 sample range, 1,720 sample contributions, flat/skyline controls and diagonal bars as the attached source. A copy action returned no clipboard text, so no source was inferred from that empty result. Searching the catalog by the displayed name, GitHub Contribution Graph 3D Heatmap, identified demo 33926 and component 19180. The full connector retrieval matched both the attached component and its demo after normalizing line endings and boundary whitespace. This resolves the earlier same-name ambiguity: `kedhareswer` is the selected source author, while the previously inspected `support_596fe4b8` result remains a separate historical lookup.
 
 The production palette now uses charcoal `#171c1a` for genuine zero-activity days, then `#193d30`, `#2c6d50`, `#58aa7b` and pale mint `#a6e3bd` for the four supplied intensity levels. The scene, fallback SVG and legend derive their color values from the same list. This reduces the reference's fluorescent saturation against the portfolio's black background without recalculating the intensity assigned by GitHub. The Korean view control explicitly says “스카이라인,” matching the interaction described to the owner. The camera projection, wave function and height curve remain traceable to the now-confirmed source; the visual adaptation does not manufacture a busier year to make the skyline taller.
 
+<!-- announcement:record {"en":"integrating the real records and correcting refresh boundaries","ko":"실제 기록을 통합하고 새로 고침의 경계 문제 수정하기"} -->
 ### 3 December 2026: integrating the real records and correcting refresh boundaries
 
 The implementation separates the resource-owning `GitHubActivity` wrapper, the `ContributionSkyline` canvas and localized controls, and a pure `contribution-skyline-model` module. Only actual records become cells. The model calculates Sunday-first coordinates from UTC dates, so leading and trailing space does not become invented activity. Its full native table contains every supplied date and count. A server-rendered SVG provides the same real heatmap before the canvas is available, while the canvas supplies the shared rotating scene once initialized. The stage scales to the available profile column, caps its drawing density at two device pixels per CSS pixel, pauses outside the viewport or in a hidden document, and stops requesting frames after the current interaction settles.
@@ -3164,6 +3472,7 @@ Verification also exposed an environment issue rather than an application defect
 
 The first focused portfolio run passed fourteen tests: ten new contribution checks and the four existing locale checks. These compare every saved record and official level, blank calendar positions, UTC leap-day coordinates, malformed-response rejection, actual totals and streak boundaries, first-use Home/End, bounded day/week navigation and polygon hit testing. Geometry is compared with the archived supplied source rather than treating a copy of the new formulas as its own answer key. Scoped ESLint and the authored whitespace check passed. A separate exercise executed the actual extracted drawing engine with simulated canvas, pointer, keyboard and frame surfaces to check hover exit, pinning, morph completion, idle stopping, reduced motion and listener cleanup. That simulation is useful behavior evidence, but it is not described as an observed browser animation or a physical touch-device test. Production export and the integrated visual review remain separate gates.
 
+<!-- announcement:record {"en":"completing the integrated export and source release","ko":"통합 내보내기와 소스 배포 완료하기"} -->
 ### 3 December 2026: completing the integrated export and source release
 
 The extracted-engine exercise became eight repeatable checks in the portfolio suite. It executes the actual production scene and model helpers while substituting the canvas, event, observer and animation-frame surfaces. The first run passed seven checks. The remaining orbit-reset assertion compared face-painting order too strictly: faces at equal depth could retain a different valid order after returning to the same geometry. Comparing the canonical set of painted polygons preserved the useful requirements, that a horizontal drag changes the geometry and that reset restores it, without mistaking a harmless tie order for a visual defect. No application change was needed for that assertion. The repeated portfolio run passed all twenty-two checks, including the ten model checks and four existing locale checks.
@@ -3172,6 +3481,7 @@ The integrated gate then passed sixty-seven checks: twenty-two portfolio, sevent
 
 The checked implementation, original-source provenance, tests and complete bilingual record were published through [PR 25](https://github.com/hslcrb/iris-theme/pull/25). The Git data API publication compared every uploaded blob and the final tree with the local reviewed bytes. The review was an assisted comment on the exact head, not an approval attributed to a separate person. Main merged as `5a441ad82855a600613069923d51c49569571c41`. Its existing native Cloudflare build completed successfully at 10:11:09 on 3 December in Asia/Seoul. The Worker version printed by that build independently matched the deployment receiving all traffic. The [deployment receipt](deployment.md) preserves the exact build, version, deployment and source identities. No manual asset deployment, new workflow or replacement Worker was involved.
 
+<!-- announcement:record {"en":"observing hover, selection and responsive behavior in production","ko":"실제 서비스에서 호버·선택·반응형 동작 관찰하기"} -->
 ### 3 December 2026: observing hover, selection and responsive behavior in production
 
 The actual production review began on the Korean portrait section after that source release. Reloading replaced the earlier flat widget with the adapted scene. The first saved-data state showed 25,455; the subsequent validated response showed 25,675 across 369 dates, ending on 3 December 2026. The measured desktop viewport was 1920 by 855, with a document width of 1916 and a scene width of 852.734375 CSS pixels. The initial flat grid used the new muted greens. Its substantial reserved stage space belongs to the shared flat-to-skyline scene: the view buttons stay in position while the bars and camera change, rather than moving the hover target during the transition.
@@ -3200,8 +3510,10 @@ No application correction was required by this focused production pass. The rema
 
 <a id="third-portfolio-edition-split"></a>
 
+<!-- announcement:record {"en":"preserving the original edition and opening the enhanced Third Portfolio","ko":"기존 제3포트폴리오 보존과 강화판 개설"} -->
 ## Part XXVII: preserving the original edition and opening the enhanced Third Portfolio
 
+<!-- announcement:record {"en":"separating the editions without breaking the presentation addresses","ko":"발표 주소를 유지하며 두 버전 분리하기"} -->
 ### 3 December 2026: separating the editions without breaking the presentation addresses
 
 The owner requested that the existing Third Portfolio be preserved as the old Third Portfolio, that the portfolio be duplicated and enhanced as the current edition, and that the main IRIS navigation receive a direct text link to it. The work was confined to this repository. The baseline is main at `f1e29e3cccdbe333ff935cd0ddab3b1a52d8e2e7`, after the illustrated contribution skyline publication. The established hero, dark visual language, real GitHub data, case studies and connected presentations were treated as existing work to preserve rather than discard.
@@ -3210,6 +3522,7 @@ The first preservation step created [archive/third-portfolio-2026-12-03](https:/
 
 The archived copy adjusts localized URL construction and the associated regular expression, the browser language storage key, metadata, case-study return links, presentation navigation and asset paths. A dated archive identification line and a same-language link back to the current edition were added to its landing page. These are intentional navigation changes to the copy; the branch checkpoint preserves the unmodified baseline. The archive is not a claim that dynamic external data is permanently frozen. GitHub activity retains its existing refresh behavior, and repository-wide shared infrastructure remains shared.
 
+<!-- announcement:record {"en":"making the current edition easier to explore","ko":"현행판의 탐색 구조 개선"} -->
 ### 3 December 2026: making the current edition easier to explore
 
 The current edition adds `PortfolioEntry.tsx` and `PortfolioEntry.module.css` immediately after the AI-native hero and before the existing introduction. It provides an editorial entry to the two employment-linked projects, Hetras and Sejong Center, with separate direct links to each localized case study and the corresponding established presentation. The earlier presentation gateway remains in its original position. A reviewer can therefore choose between the detailed work and the presentation before scrolling through the longer portfolio. The new labels do not assert unverified performance, employment or commercial outcomes.
@@ -3218,6 +3531,7 @@ The entry also points to other projects, the profile and GitHub activity, the de
 
 The main IRIS desktop header and compact chapter index now expose a Third Portfolio text link. The selected-work introduction and existing later portfolio destination also link directly to `/third-portfolio/ko/`. Portfolio Shows remains available. The sitemap gives the current language variants higher priority than the separately listed archive variants. The existing current presentation addresses remain intact, and the archive receives its own presentation addresses. A source-level regression script, `scripts/test-portfolio-editions.mjs`, is registered in `test:portfolio` so future changes can check the edition boundary.
 
+<!-- announcement:record {"en":"source verification and release boundary","ko":"소스 검증과 배포 확인의 경계"} -->
 ### 3 December 2026: source verification and release boundary
 
 The staged Git tree was read back recursively. It contained 74 archived source files and 76 current source files, including the two new entry files. No baseline source path was missing from the archive. The inspected archived crest and portrait asset hashes matched their original counterparts. Direct source assertions passed for the desktop and compact navigation links, current entry insertion and destinations, archive language route and independent storage key, connected presentation links and archive identification. These were checks of actual staged Git objects, not assumptions about a local checkout.
@@ -3227,12 +3541,15 @@ The work used GitHub REST operations because the available execution environment
 <a id="markdown-journal-pipeline"></a>
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"one Markdown source, automatic journal compilation and publication","ko":"단일 Markdown 원본과 개발기 자동 컴파일·공개"} -->
 ## Part XXVIII: one Markdown source, automatic journal compilation and publication
 
+<!-- announcement:record {"en":"removing the separate publication obligation from writing","ko":"기록 작성과 별도 공개 작업의 분리"} -->
 ### 4 December 2026: removing the separate publication obligation from writing
 
 The owner asked for the development journal to be driven by a single Markdown file, with the site generated during the build rather than requiring a separately edited TSX page. Screenshots, diagrams and other supporting evidence should remain natural parts of the journal. The immediately preceding source checkpoint is [the edition separation commit](https://github.com/hslcrb/iris-theme/commit/9d6c66e0832cef80b654c2b75944686740c4f71e). The prior journal records how that release needed both the canonical English Markdown and a separately maintained Korean JSON catalog. The reader already parsed Markdown in a server component at static generation, so rewriting it as a second hand-maintained TSX document would not solve the real problem. The operational bottleneck was the translation catalog's requirement for the entire source hash to match, even if the owner had added only a new paragraph. That coupling is removed; the historical translation work is retained rather than discarded.
 
+<!-- announcement:record {"en":"compiling the complete source before Next.js renders the pages","ko":"Next.js 페이지 렌더링 전 전체 소스 컴파일"} -->
 ### 4 December 2026: compiling the complete source before Next.js renders the pages
 
 The single authored narrative remains `docs/portfolio-development-log.md`. The image preparation script already copies the evidence directory into the public tree and measures image dimensions. The new `scripts/compile-development-journal.mjs` runs after image preparation and reads the canonical source once for the compilation. It uses the existing controlled Markdown renderer to produce the full article, the generated headings and the dated task groups for both editions. It writes `artifacts/development-journal.json`, which is an ignored build product, not a document that an agent or the owner should edit or commit. Both source and historical-catalog hashes identify its exact inputs.
@@ -3243,16 +3560,19 @@ The existing `JournalDocument.tsx` remains the reusable editorial reader. In the
 
 This is an explanatory architecture diagram of the implemented source flow, not a screenshot of a running browser. The diagram itself exercises the ordinary Markdown image workflow. Additional screenshots should be captured from actual observed screens where permitted, stored in the evidence directory and linked by Markdown, rather than painted or described as real captures without observation.
 
+<!-- announcement:record {"en":"keeping previous translations without blocking publication","ko":"기존 번역을 보존하면서 공개를 막지 않는 구조"} -->
 ### 4 December 2026: keeping previous translations without blocking publication
 
 The Korean catalog remains a historical translation cache. Its entries already have identifiers derived from the exact normalized source fragment and its token kind. A fragment can therefore safely reuse its existing translation independently of whether the entire journal has changed. The previous whole-document hash gate is replaced with exact-fragment matching. When a paragraph, heading, table cell or image caption has no corresponding cached translation, the reader preserves the current source rather than inserting an old translation, dropping the text, or calling an unconfigured external AI service. Existing translations still undergo the literal-evidence comparison, which rejects a translation that changes links, image destinations or code. The low-level strict renderer is retained for dedicated localization work and tests. The normal publication path explicitly permits source-language fragments, and the Korean reader discloses this in a visible note. Translation coverage of future English prose is therefore not promised, but publishing complete new records no longer depends on translation availability. No credentials, metered translation service or network dependency are introduced by this change.
 
+<!-- announcement:record {"en":"treating verification as part of the build rather than an optional afterthought","ko":"선택적 사후 작업이 아닌 빌드의 일부로서의 검증"} -->
 ### 4 December 2026: treating verification as part of the build rather than an optional afterthought
 
 The package scripts connect image preparation, compilation and the journal test suite to the production prebuild. The existing tests remain responsible for the full source structure, native fragments, image dimensions, localization evidence and raw HTML restrictions. Additional tests exercise a newly appended heading, linked paragraph and image against an unchanged historical catalog, check that modified prose does not reuse a stale translation, and compare the compiled artifact with the current-source renderer. A new postbuild verifier reads the three exported HTML documents and checks that each contains the complete compiled article, that each generated task link and target is present, and that every referenced local evidence image exists in the export. An incomplete artifact or export stops the build rather than silently publishing a shortened journal.
 
 The automatic Cloudflare main-branch pipeline is not replaced. Its normal build invokes the new prebuild and postbuild steps before the native deployment command runs. The owner therefore edits the one Markdown file, adds evidence files only when needed, and commits the source to main. The source-level implementation and source assertions are not themselves proof of a successful build or deployment. The independently observed release identities and actual test results are recorded in [deployment receipts](deployment.md) and [verification records](verification.md). Browser screenshots of this new reader have not been captured in this task; the explanatory diagram above is the supplementary visual record.
 
+<!-- announcement:record {"en":"correcting the callback type exposed by the production gate","ko":"프로덕션 검증에서 드러난 콜백 타입 수정"} -->
 ### 4 December 2026: correcting the callback type exposed by the production gate
 
 The first native build of [the compiler change](https://github.com/hslcrb/iris-theme/commit/1f4055b775a59868ccc317210a5a2d68339b685b) completed the journal compiler and all thirteen journal tests successfully. It prepared one hundred evidence images, produced 321 headings in each locale, and reported fourteen distinct uncached source fragments in the Korean edition. Next.js compiled the application, but TypeScript then rejected the source-fallback callback in `lib/development-journal.ts` with TS2322: the untyped, zero-parameter default callback in the JavaScript translation module was inferred as `() => void`, while its consumer receives a fragment identifier. This was a type-contract defect, not a missing narrative, image or failed localization assertion. The native build stopped before deployment, leaving the preceding production version active. The correction gives the optional default callback an explicit JSDoc signature accepting a string identifier, matching the actual invocation and the TypeScript consumer without weakening the runtime evidence checks. The correction is subject to a fresh automatic production build and export gate; the earlier successful tests do not constitute a deployment result.
@@ -3291,22 +3611,27 @@ Cloudflare의 main 브랜치 자동 파이프라인은 교체하지 않는다. �
 <a id="bilingual-journal-source"></a>
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"complete bilingual journal authoring in one source","ko":"하나의 원본에서 완전한 한·영 개발기 작성"} -->
 ## Part XXIX: complete bilingual journal authoring in one source
 
+<!-- announcement:record {"en":"making language completeness a release requirement","ko":"언어별 완전성을 배포 조건으로 설정"} -->
 ### 4 December 2026: making language completeness a release requirement
 
 The owner reiterated that every development task must be recorded immediately and in both Korean and English, with the deployment system separating the two languages correctly. The previous implementation had removed the need to update a separate translation file, but allowed newly written English fragments to remain visible in the Korean reader. The verified production build at [the corrected compiler checkpoint](https://github.com/hslcrb/iris-theme/commit/542ad0840e92cf72327f89665a58bce9956a8f93) compiled 322 headings per locale and reported sixteen such fragments. That was an explicit fallback, not a complete Korean edition. The new requirement supersedes that fallback for publication. The entire Part XXVIII narrative and its contents link are now paired with Korean prose, preserving the original English and the historical translation catalog.
 
+<!-- announcement:record {"en":"separating authored languages before rendering","ko":"렌더링 전에 작성 언어를 분리"} -->
 ### 4 December 2026: separating authored languages before rendering
 
 The canonical Markdown remains `docs/portfolio-development-log.md`. New work is authored as an English block, a corresponding Korean block and an ending marker, using three reserved standalone HTML comment lines. The English block contains the canonical headings and evidence, and the Korean block follows the same paragraph and heading structure. The compiler strips the markers and Korean blocks from the canonical English stream; the Korean fragments become an in-memory translation map keyed by the same source hashes used by the existing historical catalog. The historical catalog stays unchanged. The matching source fragment controls the published heading identifier, so existing chapter links and language switching can continue to target the same section.
 
 In `lib/development-journal-translations.mjs`, the parser rejects unclosed, empty and incorrectly ordered language blocks. It compares block types, heading levels, lists, tables and code blocks before matching text fragments. Each matching fragment is checked against the literal link, image and code evidence already protected by the translation validator. Conflicting translations of the same authored source fragment are rejected. The compiler in `lib/development-journal.ts` merges the authored translations with the historical catalog without writing a second source file. Both published language editions are generated through the existing reader; the Korean edition now requires complete translation coverage. The source digest covers the entire authored Markdown, including Korean text, so a Korean-only correction invalidates the previous build artifact as well.
 
+<!-- announcement:record {"en":"separating implementation, documentation and verification work","ko":"구현·문서 작성·검증 작업의 분리"} -->
 ### 4 December 2026: separating implementation, documentation and verification work
 
 The workflow was divided into an implementation pass, a bilingual writing pass, a verification pass and a release-receipt pass. The repository connector did not provide an executable subagent delegation mechanism, so these roles were performed as separate passes rather than falsely attributed to independently launched agents. The permanent `AGENTS.md` instructions now require this role separation and actual delegation when the environment supports it. They also require complete English and Korean narrative in the same Markdown, preservation of evidence, and a journal entry for every change. The reader's source link now describes the bilingual source. The README explains the authoring contract, and the existing optional historical translation tools ignore authored bilingual fragments rather than attempting to translate them again.
 
+<!-- announcement:record {"en":"checking both languages and preserving evidence","ko":"양쪽 언어 검증 및 증거 보존"} -->
 ### 4 December 2026: checking both languages and preserving evidence
 
 The test changes compare the English source after marker removal with its rendered headings, require zero missing source-language fragments in both compiled editions, and add a bilingual fixture with headings, paragraphs, images, lists and a table. The fixture exercises language isolation, shared anchors, malformed marker rejection, structural differences, changed evidence links and a missing translation. Existing full-article, image, native-anchor and export tests are retained. This is a deterministic build contract rather than an external translation API. The source-level edits and test definitions do not alone establish that the new native build or deployment succeeded; actual results belong in [deployment receipts](deployment.md) and [verification records](verification.md). The previous architecture diagram remains historical evidence of the earlier compiler design, not an observation of the new bilingual reader. No new browser screenshot was captured.
@@ -3335,8 +3660,10 @@ The test changes compare the English source after marker removal with its render
 <a id="into-the-world-magic-hour"></a>
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"Into the World, a living magic-hour landscape","ko":"Into the World, 살아 있는 매직아워 풍경"} -->
 ## Part XXX: Into the World, a living magic-hour landscape
 
+<!-- announcement:record {"en":"starting from the current edition and the new artistic brief","ko":"현행 버전과 새로운 예술적 요구에서 출발"} -->
 ### 4 December 2026: starting from the current edition and the new artistic brief
 
 The owner asked the Third Portfolio to become an interactive artwork: an emotional introduction appearing through typing, sentences rising from below to suggest scrolling, the exact copy “into the world,” and a painterly landscape that is genuinely three-dimensional. The requested setting combines a Japanese-animation-like meadow at magic hour with the Milky Way. The emotional references are the atmosphere associated with Sparkle in Your Name and Perplexity's Comet introduction. Blender is an explicit production requirement, and interaction is central to the brief rather than a decorative addition after a static page has been completed. These references establish mood and movement; they do not supply a licensed soundtrack, a copied film frame or a claim that the portfolio owner made those reference works.
@@ -3345,6 +3672,7 @@ Work began from main at `c3efe7f7a76de9d94ba373611a4fb6e6a0ddb9d0` in the existi
 
 The implementation, reference research, bilingual journal and verification responsibilities were separated across actual agents in the shared workspace. The journal review checked the repository instructions, the complete chapter index, the original portal and appearance context, the stationary-dot replacement and later typing correction, and the latest edition and publication chapters. The much larger historical record remains unchanged; this task does not claim to have freshly repeated its previous research or browser tests. The environment exposed `/usr/bin/blender`, establishing that the requested native authoring application is available. An available executable is not yet evidence of a completed model, an export, a browser frame or a deployed scene. Those outcomes are recorded below only as they are observed.
 
+<!-- announcement:record {"en":"researching a continuous world and readable motion","ko":"연속된 세계와 읽을 수 있는 움직임 조사"} -->
 ### 4 December 2026: researching a continuous world and readable motion
 
 The reference investigation distinguished the [current Comet product page](https://www.perplexity.ai/comet) from [Studio Freight's account of its Comet introduction](https://studiofreight.com/work/perplexity-comet) and the [launch experience linked by that studio](https://perplexity.studiofreight.dev/). The studio describes a journey from stars to Earth, orbital trajectories and variable typography responding to hover. The useful connection to this portfolio is a continuous change of viewpoint and scale, with a small amount of readable language in an expansive world. It is not a requirement to copy a browser product's feature cards or pricing structure. The [official Your Name work page](https://www.cwfilms.jp/products/article/kiminona.html) provided the production context, official images and music credits for the other named reference. The proposed original landscape translates the brief into cool meadow shadows, a warm horizon and a large evening sky.
@@ -3353,6 +3681,7 @@ The requested 21st.dev connection returned the full Typewriter Text component an
 
 Research proposed typing at roughly 45 to 65 milliseconds per character, a readable hold after completion and an incoming line rising from below while its predecessor exits above. Those values were design suggestions at this point, not measured runtime behavior. The fixed “into the world” title should remain readable during the rotating introduction; it should not disappear every time another sentence enters. Native wheel and touch scrolling must continue to move through the portfolio, and reduced motion needs a complete static introduction. The scene should also stop unnecessary work while offscreen or while its tab is hidden. The subsequent implementation establishes the actual timing and lifecycle contract rather than silently treating this research proposal as a tested result.
 
+<!-- announcement:record {"en":"authoring an actual landscape and correcting its first render","ko":"실제 풍경을 제작하고 첫 렌더 결과 수정"} -->
 ### 4 December 2026: authoring an actual landscape and correcting its first render
 
 The landscape work uses Blender 4.3.2 and a reproducible Python generator, `scripts/create-magic-hour-meadow.py`. It builds rolling terrain, a winding path, three distant mountain ridges, meadow blades, small wildflowers and a tree with a branching trunk and sculpted canopy. The browser asset is `public/third-portfolio/world/magic-hour-meadow.glb`; the editable scene is retained as `docs/artwork/into-the-world/magic-hour-meadow.blend`. A manifest records the generator, deterministic seed, coordinate system, camera, mesh inventory, asset size and digest. This makes the geometry an inspectable authored object rather than a flat background labelled as three-dimensional. The original geometry does not depend on a remotely hosted scene or an unknown model download.
@@ -3361,6 +3690,7 @@ The first Blender render failed because this installed build lacks OpenImageDeno
 
 The first GLB was approximately 3.9 MB. Concentrating meadow blades in the useful camera region and reducing the terrain grid lowered the intermediate export to approximately 2.6 MB before a richer tree canopy was added. The asset was being revised for both composition and delivery size, so those intermediate sizes do not stand in for the final manifest. The poster comes from the Blender scene and is used as the initial paint and graphics fallback. It is a rendered still, not a screenshot of the live browser. The animated sky is separately implemented in the web renderer because a Blender world shader does not automatically become a portable glTF sky material.
 
+<!-- announcement:record {"en":"giving the browser world its own rendering lifecycle","ko":"브라우저 세계의 렌더링 생명주기 분리"} -->
 ### 4 December 2026: giving the browser world its own rendering lifecycle
 
 `magic-hour-scene.ts` owns the Three.js renderer, the loaded GLB and the graphics resources; `magic-hour-shaders.ts` owns the original sky and firefly shader source. The scene uses an actual perspective camera and lit landscape meshes. A sky sphere supplies the dusk-to-night gradient, the setting sun, elongated cloud filaments, the diagonal Milky Way, deterministic stars and an occasional comet. Wind moves the grass tips, while seeded fireflies add a small foreground motion. Pointer position gently changes the camera, and ordinary document scroll changes its forward position. Neither effect takes ownership of the page's wheel or touch scrolling.
@@ -3369,6 +3699,7 @@ Binary inspection of the exported GLB caught a concrete authoring-to-runtime mis
 
 The renderer caps device-pixel ratio at 1.6 on wider screens and 1.25 on compact screens. Its paint schedule targets ceilings of sixty and thirty frames per second respectively; these are configured limits, not measured frame rates. Compact screens draw thirty-six fireflies rather than seventy-two. The GLB request has a twenty-second cancellation timeout. Loading failure, shader failure and graphics-context interruption report a fallback state to the React wrapper. Context restoration may resume a successfully loaded scene. Disposal aborts pending loading, cancels animation, removes context listeners and releases geometry, material, texture and renderer resources. The wrapper separately suspends rendering and the introduction clock for pause, reduced motion, offscreen state and document visibility.
 
+<!-- announcement:record {"en":"making the introduction type and rise without moving the document","ko":"문서를 이동시키지 않고 소개문을 타이핑하며 위로 흐르게 구성"} -->
 ### 4 December 2026: making the introduction type and rise without moving the document
 
 `IntoTheWorldHero.tsx` replaces only the hero import and placement in the current `PortfolioExperience.tsx`; the project entry and all later sections retain their existing order. Its scoped stylesheet gives the landscape the full first-screen stage, while a restrained translucent treatment lets the current header remain readable above it. The exact “into the world” wording is ordinary HTML in the main heading and stays visible independently of the introduction cycle. The “Explore my work” link targets the existing project-entry heading. The old edition, root portal and presentation routes are not repurposed for this scene.
@@ -3380,6 +3711,7 @@ The Korean introduction moves from a scene kept in the imagination, to an experi
 The retrieved SmoothUI and Magic UI components informed the timer cleanup, reduced-motion handling and rising-word transition. The production introduction is a new deterministic model adapted to this portfolio's shared suspension and bilingual contract; it is not represented as an unmodified copy of either retrieved component. Five new focused tests in `scripts/test-world-introduction.mjs` passed for complete readable holds in both locales, upward transitions including wraparound, complex graphemes, stable reduced motion and suspension of the clock. Those model tests establish the text contract. They do not establish the appearance, GPU behavior or production deployment of the new scene.
 
 
+<!-- announcement:record {"en":"completing the Blender export and reviewing interruption boundaries","ko":"Blender 내보내기를 완료하고 중단 경계 검토"} -->
 ### 4 December 2026: completing the Blender export and reviewing interruption boundaries
 
 The first complete candidate from `blender -b --python scripts/create-magic-hour-meadow.py` produced the editable scene, portable mesh asset and a 1920-by-1080 WebP poster using Cycles with forty-eight samples and AgX color management. That candidate GLB measures 2,781,256 bytes, with SHA-256 `af9f9c9215bcb631a3d350b3ca6250e3e1ec7e6e4f3296388362e52297b2beab`. The compressed Blender file measures 1,397,421 bytes. The poster measures 104,736 bytes, with SHA-256 `6c39fa3622d913cacb011de8afc7d51e9f0784dc31c6fbf0763734bd34daef06`. The manifest records nineteen Blender meshes, 61,201 vertices and 31,653 polygons. Those are Blender scene counts; they are not a claim that glTF triangulation or runtime draw calls have the same counts.
@@ -3391,6 +3723,7 @@ Source review also checked interrupted initialization. The renderer now paints a
 Scoped ESLint and the full TypeScript check passed after these corrections. The initial direct TypeScript attempt had exposed the need to generate the repository's existing 21st.dev runtime modules and one shader-callback parameter that lacked an explicit type. Running the normal preparation path generated those modules; adding the callback's actual Three.js type resolved the owned error. The check did not require weakening TypeScript or replacing the original component bundles. Fresh integrated export, browser observation and native release verification remain distinct checks below.
 
 
+<!-- announcement:record {"en":"reopening the visual candidate and separating local checks from browser evidence","ko":"시각 후보를 다시 다듬고 로컬 검사와 브라우저 증거 구분"} -->
 ### 4 December 2026: reopening the visual candidate and separating local checks from browser evidence
 
 A second visual review of the completed poster did not accept it as the finished artistic result. The meadow looked too sparse and faceted for the requested painterly atmosphere. The landscape therefore returned to refinement: denser growth, a narrower winding trail and a more detailed leaf canopy, with a larger permitted geometry budget. The 2,781,256-byte GLB and 104,736-byte poster above identify the earlier completed candidate only. A successful file export did not close the visual task, and the new asset measurements are recorded separately when that revision is complete.
@@ -3402,6 +3735,7 @@ The focused application suites passed sixty-three checks: twenty-two hero tests 
 The full repository lint command exposed four existing anchor-rule errors in the unchanged root portal file `components/iris-experience.tsx`, around lines 292 and 616, where the earlier edition work had linked to the Korean Third Portfolio with ordinary anchors. It also retained the two existing diagonal-review warnings. This task does not silently modify the separate root portal to make that command green. A new warning in the owned hero about reading a mutable playback ref during effect cleanup was corrected by capturing the state object for that lifecycle. Scoped validation of the owned implementation and the repository-wide lint result are reported separately so a clean scoped run is not mistaken for a fully clean repository.
 
 
+<!-- announcement:record {"en":"identifying the local production-build network boundary","ko":"로컬 프로덕션 빌드의 네트워크 경계 확인"} -->
 ### 4 December 2026: identifying the local production-build network boundary
 
 The full `npm run typecheck` and scoped ESLint checks of the new hero and scene passed. The local production build then failed while the existing shared `app/layout.tsx` requested Cormorant Garamond and Manrope through `next/font/google`: connections to the Google font host could not complete. Turbopack subsequently reported its unresolved internal font virtual module. The observed sequence ties this local build failure to font acquisition in the environment; it is not a passed export and does not establish a defect in the new landscape shader. The shared site fonts were not replaced or weakened merely to work around that inspection environment.
@@ -3409,6 +3743,7 @@ The full `npm run typecheck` and scoped ESLint checks of the new hero and scene 
 A separate release preflight had confirmed that the existing native Cloudflare trigger is operational, tracks main and runs `npm ci && npm run build` before its established static deployment command. The currently active source at that check was the starting commit `c3efe7f7a76de9d94ba373611a4fb6e6a0ddb9d0`, not this new candidate. The native build can therefore provide an independent production-export result for the exact forthcoming source commit. Its result must be observed after publication; the prior successful deployment is not evidence that this new candidate builds. The [release record](deployment.md) and [verification record](verification.md) retain the concrete source and deployment identities independently of the rendered journal.
 
 
+<!-- announcement:record {"en":"freezing the denser landscape for the first source-bound release","ko":"밀도를 높인 풍경을 첫 소스 연계 배포용으로 고정"} -->
 ### 4 December 2026: freezing the denser landscape for the first source-bound release
 
 The refined Blender candidate replaces the sparse meadow with 23,443 finer grass blades, accepted from 24,000 placement candidates after path clearance, and 10,500 leaf quads, while narrowing the trail and giving its boundary a less regular edge. The source scene now contains 201,274 vertices and 82,355 polygons; the exported asset has twenty-one drawable primitives. The increased density is a deliberate response to the actual poster review, not an unobserved performance optimization. The geometry remains original and editable in Blender. Its added detail increases the download compared with the first candidate, so the renderer retains the explicit pixel-ratio, paint-rate and compact-particle limits already described.
@@ -3417,12 +3752,14 @@ The final GLB measures 6,451,748 bytes with SHA-256 `6ffd2914e2c8882ca6909b25684
 
 The actual Three.js `GLTFLoader.parseAsync` successfully read the completed asset. This checks the runtime loader's ability to parse the exported geometry and quantization extension; it does not measure device rendering speed or establish a browser screenshot. The source, fallback, authored scene, manifest and current bilingual narrative were then held together for publication through the existing main-branch native pipeline. Browser inspection of the running scene and any resulting illustrated continuation remain pending at this freeze. The release receipts identify the exact commit, native build and active deployment once those results are observed.
 
+<!-- announcement:record {"en":"observing the exact candidate build and active deployment","ko":"정확한 후보의 빌드와 활성 배포 확인"} -->
 ### 4 December 2026: observing the exact candidate build and active deployment
 
 The frozen implementation was published as [commit 635fa5a](https://github.com/hslcrb/iris-theme/commit/635fa5a11f6e06c70127c6181a6857513c436bc7). Cloudflare's native build `d054b4e9-c423-476c-a32d-3e3e348bef1e` succeeded at `2026-12-03T16:03:58.963Z`, or 4 December at 01:03:58 in Asia/Seoul. That build completed TypeScript validation, the thirty-five-page export, all fourteen journal tests and the three journal export checks. The candidate journal contained 337 headings per language. Worker version `7952b577-80a0-4491-ba19-7189fc2fffa0` became active through deployment `f631c94b-7180-4b39-8f3e-31bcc50d758c` with one hundred percent of traffic. This closes the previously pending production-export check for this precise source; it does not rewrite the earlier local font-download failure as a local success.
 
 A final independent asset inspection parsed twenty-one render meshes and 141,267 triangles with the actual Three.js loader. The grass positions remain Float32 data in the exported Y-up coordinates. Its normalized Uint16 UV values span zero to one: 46,886 root vertices have V equal to one and 23,443 tip vertices have V equal to zero, confirming the 23,443 blades and the wind shader's anchored-root contract. The reviewer reported no findings in that final review. These are loader and geometry observations; the following browser session supplies the separate evidence that the published canvas actually drew.
 
+<!-- announcement:record {"en":"checking the live desktop scene and its pause boundary","ko":"실제 데스크톱 장면과 일시정지 경계 검사"} -->
 ### 4 December 2026: checking the live desktop scene and its pause boundary
 
 The connected Chrome browser opened the production Korean portfolio at a measured 1532-by-700 viewport. The hero reached its `ready` state, and the observed browser log contained no errors or warnings. The rendered scene showed the violet sky, warm horizon, meadow and solitary tree behind the fixed “into the world” heading. The introduction advanced to its second sentence while the title stayed readable. This was the running WebGL hero, rather than the Blender poster used to establish the earlier art direction.
@@ -3433,6 +3770,7 @@ The pause control was activated and reported its pressed state as true. Reading 
 
 The desktop screenshot is an actual 1532-by-685 JPEG, measuring 77,602 bytes. It captures the live Korean hero during its second sentence, with the fixed heading, compact navigation and landscape in the same frame. The image dimensions describe the saved browser capture and are intentionally recorded separately from the measured browser viewport. A single screenshot establishes this composition and text state, while the timed pause and resume observations above establish the interaction.
 
+<!-- announcement:record {"en":"checking compact layouts, language navigation and the final evidence boundary","ko":"작은 화면과 언어 이동을 확인하고 최종 증거 범위 고정"} -->
 ### 4 December 2026: checking compact layouts, language navigation and the final evidence boundary
 
 Responsive browser inspection requested a 390-by-844 viewport and measured a document width of 386.4 pixels without horizontal overflow. The Korean compact view retained the full heading and second introduction sentence over the active landscape. Following its English language link preserved the existing URL fragment and rebuilt the GLB scene to `ready`; the English introduction was visibly partway through normal typing. Returning to Korean also reached `ready`. The first English-link inspection encountered a browser transport timeout, after which a fresh DOM read recovered the page. This was an automation-transport interruption, not an observed application console error.
@@ -3565,8 +3903,10 @@ No implementation change was required after this live review. Reduced-motion pre
 <a id="winter-first-seasonal-journey"></a>
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"a winter-first cinematic journey through four seasons","ko":"겨울에서 시작하는 사계절의 시네마틱 여정"} -->
 ## Part XXXI: a winter-first cinematic journey through four seasons
 
+<!-- announcement:record {"en":"replacing the current hero with a new seasonal brief","ko":"현행 히어로를 새로운 계절 요구로 교체"} -->
 ### 4 December 2026: replacing the current hero with a new seasonal brief
 
 The owner requested a full reset of the current Third Portfolio hero after the magic-hour landscape in Part XXX. The new direction starts in winter and unfolds as a continuous three-dimensional cinematic journey through spring, summer and autumn as the visitor scrolls. It is a new scene and spatial sequence, rather than a request to adjust the earlier meadow's palette. The preceding source checkpoint in this workspace is `7dffdc935651f436499099e97c9e46b74b042bc7`. The earlier Blender asset, running hero observations and release results remain a record of that earlier delivery; they cannot establish the implementation or quality of this replacement.
@@ -3575,12 +3915,14 @@ The requested landscape connects recognizably Korean rural details with a broad 
 
 The new composition is to use Lorem ipsum placeholder copy and the exact Pretendard GOV typeface. The font treatment must be enforced within the current Third Portfolio rather than changing the separate root portal, archived portfolio or development reader. Application work remains confined to the current hero and its necessary integration; the existing lower project evidence and connected presentations are not a new redesign brief. The earlier “into the world” headline and timed introduction are historical behavior, not requirements that automatically survive this explicit reset.
 
+<!-- announcement:record {"en":"separating requested source assets from confirmed provenance","ko":"요청한 원본 자산과 확인된 출처 구분"} -->
 ### 4 December 2026: separating requested source assets from confirmed provenance
 
 The owner explicitly extended the earlier repository boundary to permit a new public Blender asset repository holding the exact tree from `reviewthetimes-hanbomhigh`. The website implementation remains in `hslcrb/iris-theme`. The new asset repository is an expressly requested companion deliverable, not permission to alter unrelated projects. The existing `gyeongju-digital-twin` work is also named for investigation of its mountain forms, tree placement and hanok references. At this initial writing, these are source targets to inspect. This entry does not yet claim that the tree has been retrieved, that its original bytes have been compared, that the new repository exists, or that any reference scene has been reproduced.
 
 Implementation, scene construction, source investigation, verification and this bilingual narrative have separate agent responsibilities. The journal writer has reread the repository's current authoring and release instructions, the chapter index, the edition split and bilingual publication context, and the preceding landscape account. This initial entry records the new requirement before implementation evidence arrives. Subsequent sections will identify actual source paths and assets, explain the camera and season transitions, retain observed failures and corrections, and distinguish source tests, rendered captures and native deployment results. No new winter scene screenshot or successful seasonal build is asserted at this checkpoint.
 
+<!-- announcement:record {"en":"reading the Gyeongju geometry and streetscape references","ko":"경주의 지오메트리와 거리 구성 레퍼런스 읽기"} -->
 ### 4 December 2026: reading the Gyeongju geometry and streetscape references
 
 The reference investigation obtained a read-only checkout of `hslcrb/gyeongju-digital-twin` at [commit 23f6235](https://github.com/hslcrb/gyeongju-digital-twin/tree/23f623558a166033759910ed5c29ef67783d71f0). Its actual [terrain authoring script](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/scripts/model.py) interpolates the same triangle diagonal used by the mesh when placing objects on the terrain, rather than using an inconsistent second height surface. That project uses a 0.001 coordinate scale and twofold vertical exaggeration. Those values explain the existing reference; they are not automatically the scale of the new fictional journey. The [forest model](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/src/gyeongju-forest-data.ts) separates seeded placement, representative species, terrain-sensitive density and understory growth. The [clearance implementation](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/src/forest-clearance.ts) checks actual architecture triangles and vertical ranges when excluding trees. These concrete patterns explain how a dense landscape can follow the terrain without planting through roads or buildings; they do not provide the exact Hanbom tree requested separately.
@@ -3591,12 +3933,14 @@ The source's [licensing and reuse notice](https://github.com/hslcrb/gyeongju-dig
 
 The investigator also opened three existing rendered references: the [Bulguksa stone gates](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/docs/renders/bulguksa-stone-gates-v2.jpg), [Silla great bell exterior](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/docs/renders/silla-great-bell-exterior.jpg) and [Toham woodland](https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/docs/renders/gyeongju-forest-tall-toham.jpg). The observations were paired granite stairs and long low colonnades; deep curved eaves, red columns and jade-colored brackets; and denser foothill stands with thinner ridges and mixed mature trees and shrubs. These are actual viewed images from the reference project. They are linked as visual research, not inserted as captures of the new portfolio or treated as proof that its geometry has been completed.
 
+<!-- announcement:record {"en":"recovering the exact tree assets and rejecting a broken pine reduction","ko":"정확한 나무 자산을 확보하고 깨진 소나무 축소 결과 거부"} -->
 ### 4 December 2026: recovering the exact tree assets and rejecting a broken pine reduction
 
 The asset investigation confirmed two active tree payloads in the owner's named Hanbom source. The original broadleaf GLB measures 1,777,220 bytes with SHA-256 `cd32def2bcf45d10052a1ab02c4e55fefe48ca5a04fd89d0506ae40965994d57`; the original pine-sapling GLB measures 1,388,172 bytes with SHA-256 `2f6f03c727bebf9709ffbc0f930bc9f0deeaedce3eb956e07f78a5f6ba216208`. The investigator identified Poly Haven's Tree Small 02 by Rico Cilliers and Pine Sapling Medium by Rico Cilliers and Rob Tuytel, and checked their official CC0 provenance. These original payload measurements will distinguish faithful source preservation from the separately prepared lower-detail web variants. Only the requested assets are being prepared for the new public package; private application source is not being copied into the journal or asset repository.
 
 A direct unauthenticated clone of the private source failed, so the investigator retrieved the needed assets through the authorized repository connector. That is an access-route limitation rather than a damaged model or a successful public source checkout. Blender library and browser-oriented reduction work then exposed a real visual defect: collapsing the pine geometry produced large black triangles even though the exported material retained alpha masking and UVs. A structurally valid file was therefore not accepted as a faithful visual result. The next correction replaces collapse of the needle cards with removal of whole disconnected card islands, retaining the geometry and UVs of the remaining cards, while treating bark reduction and dead branches separately. At this checkpoint, the corrected pine preview, final asset hashes and public package publication remain pending.
 
+<!-- announcement:record {"en":"replacing the landing composition with one native-scroll journey","ko":"랜딩 구성을 하나의 기본 스크롤 여정으로 교체"} -->
 ### 4 December 2026: replacing the landing composition with one native-scroll journey
 
 The current `PortfolioExperience.tsx` now mounts `SeasonsJourney` as its landing composition. The former navigation, project cards, profile sections and glass wall are unmounted from this page so the reset can occupy the whole experience. Their retained source, the archived edition and connected presentation routes are not deleted. This clarifies the application boundary of the initial brief: preservation of existing project evidence does not mean keeping the earlier long portfolio composition visible beneath the new cinematic sequence. The current landing metadata also replaces the earlier identity copy with the requested Lorem ipsum wording.
@@ -3605,6 +3949,7 @@ The current `PortfolioExperience.tsx` now mounts `SeasonsJourney` as its landing
 
 The copy model positions its five centers at progress 0, 0.26, 0.5, 0.74 and 1, fades their visibility smoothly and removes vertical copy motion for reduced-motion users. The React owner observes scroll, size, visibility, browser appearance and motion preferences, imports the scene lazily and ignores stale initialization callbacks. It passes progress, pointer, pause and theme changes to the renderer and tears down observers and listeners when released. Four new journey behavior tests passed. Those results concern the model's scroll and transition contract, not the appearance of a completed seasonal landscape. An initial patch application rejected duplicate operations on one file before writing anything; the corrected patch applied normally. No application failure is inferred from that editing-tool rejection.
 
+<!-- announcement:record {"en":"enforcing the exact government font and appearance boundary","ko":"정확한 GOV 글꼴과 화면 모드 범위 적용"} -->
 ### 4 December 2026: enforcing the exact government font and appearance boundary
 
 The implementation obtained the unmodified Pretendard GOV Variable WOFF2 from the [official Pretendard GOV package](https://github.com/orioncactus/pretendard/tree/main/packages/pretendard-gov). The file measures 5,405,612 bytes, corresponds to upstream Git blob `39432c2b9c752fc342653742627026ad44904cae` and has SHA-256 `a2f477842d55918053db560007dd615ab44eab848d3aa09dd61e96b4da76210e`. It is self-hosted at `public/fonts/pretendard-gov/PretendardGOVVariable.woff2`, with the original SIL Open Font License retained alongside it and attribution added to `THIRD-PARTY-NOTICES.md`. This is the requested GOV face, not the earlier renamed portfolio subset or an approximation using another sans-serif font.
@@ -3613,12 +3958,14 @@ The current Third Portfolio layout now wraps its content in `#third-portfolio-fo
 
 Day and night are selected from the browser's `prefers-color-scheme` result, with the existing persistent Deep mode also selecting the night world. Appearance changes update the scene through its theme contract rather than consulting a clock or adding an unrelated theme selector. Motion-preference changes recreate the graphics owner with the new reduced-motion policy. This describes the implemented wrapper behavior inspected in source. Live rendering of both appearances, actual font selection and the integrated native build remain unverified at this checkpoint while the scene and asset specialists continue their work.
 
+<!-- announcement:record {"en":"stopping the separate repository plan after the owner's correction","ko":"소유자의 정정에 따라 별도 저장소 계획 중단"} -->
 ### 4 December 2026: stopping the separate repository plan after the owner's correction
 
 During implementation the owner challenged why a new repository was being created. The earlier wording about a public Blender asset repository had been interpreted as a request for a companion asset library, never as a move of the portfolio away from `hslcrb/iris-theme`. The initial entry above preserves that interpretation as part of the work's chronology; the owner's intervention supersedes the delivery plan. Creation of the separate repository was stopped, while the seasonal portfolio implementation continues in the existing repository.
 
 At the interruption, a repository-creation form had only been filled in. Its Create action had not been clicked. No new external repository existed or had received a publication. The prepared local asset-library folder likewise had no configured origin. Preparation of exact source assets, derived web variants and provenance does not by itself constitute external publication. The reusable files and documentation are now to remain with the existing portfolio repository, and the subsequent account must identify their actual integration there rather than invent a public companion URL or successful asset-repository release.
 
+<!-- announcement:record {"en":"isolating the remaining pine distortion and retaining faithful originals","ko":"남은 소나무 왜곡을 분리하고 정확한 원본 보존"} -->
 ### 4 December 2026: isolating the remaining pine distortion and retaining faithful originals
 
 The first card-island correction did not fully solve the pine defect. Its preview still showed black membrane-like shapes. Inspection then isolated the remaining distortion in the reduced bark: the largest triangle area was 0.5868, compared with 0.0140 in the original mesh. The final correction keeps the pine's entire bark and dead-branch meshes unchanged and retains one in six complete needle-card islands. This is a narrower solution than decimating every material group. The final actual comparison render was opened and inspected: the reduced pine is visibly sparser, as expected from card thinning, but the large distorted membranes were absent in that image. This does not make its appearance or bytes identical to the original; the untouched original asset remains separately preserved.
@@ -3627,12 +3974,14 @@ The frozen broadleaf web variant measures 968,352 bytes and 5,536 triangles, wit
 
 Public provenance comes from the official [Tree Small 02 page](https://polyhaven.com/a/tree_small_02), [Pine Sapling Medium page](https://polyhaven.com/a/pine_sapling_medium) and [Poly Haven license](https://polyhaven.com/license). The named creators and CC0 attribution remain associated with those assets, while any new landscape geometry is documented separately. The package is frozen locally for integration into the existing portfolio, following the owner's repository correction. No separate public repository was created by this work, and these local export results are not represented as an external release.
 
+<!-- announcement:record {"en":"building the original rural terrain and architectural world","ko":"독창적인 시골 지형과 건축 세계 제작"} -->
 ### 4 December 2026: building the original rural terrain and architectural world
 
 The new `scripts/create-four-seasons-world.py` authors the static world in Blender. Its initial geometry export was approximately 5.9 MB before the final terrain and normal corrections. The composition includes a Korean palace courtyard with curved tiled eaves, layered painted brackets, latticed doors, granite walls and paired stairs; an open bell pavilion with a revolved bell; seven rural houses; three greenhouses; and a graded road with markings, guardrails, utility wires and blue address-sign plates. The plates are blank geometry at this stage, so their presence is not yet proof of finished sign lettering. Exact shared Hanbom-source tree originals were imported into the Blender authoring preview. The runtime is responsible for instanced trees, moving traffic, sky, snow and the ocean surface.
 
 The placement export at this checkpoint contains 318 accepted trees with their actual ground heights. Numerical inspection found that the first road at the outer ridge climbed to approximately sixty-eight metres. The landscape author therefore reopened the terrain to form a graded highway corridor targeting roughly 1.1 to 3.5 metres rather than accepting that unintended climb. Terrain and one side of a roof also required face-winding corrections for their normals before the final export. The first real scene render was still running when these findings were reported. They establish actual construction and correction work, but no finished-scene image, camera composition or browser quality result is claimed at this intermediate point.
 
+<!-- announcement:record {"en":"integrating the reusable library inside the existing repository","ko":"기존 저장소 안에 재사용 라이브러리 통합"} -->
 ### 4 December 2026: integrating the reusable library inside the existing repository
 
 The tree package was integrated under [the Hanbom tree artwork directory](artwork/hanbom-trees/README.md) in this repository. Its [manifest](artwork/hanbom-trees/manifest.json) retains the original source identity, byte measurements, material names, bounds and planting anchors. The two untouched source GLBs, packed Blender library, actual comparison render, licensing notice and reproducible authoring scripts are retained together. The runtime web variants are `public/third-portfolio/seasons/hanbom-tree.glb` and `public/third-portfolio/seasons/hanbom-pine.glb`. All five binary files matched their manifest sizes and hashes after integration, and the adapted build and preview scripts passed syntax checks. Both runtime GLBs retain three material primitives, UVs on every primitive and embedded images. Integration therefore does not depend on a separate asset host or the private application's source code.
@@ -3643,6 +3992,7 @@ The planting contract matters for the pine: some dead needles and branches exten
 
 The retained comparison shows the original broadleaf, web broadleaf, original pine and web pine from left to right. It is a Blender authoring render, not a screenshot of the seasonal website. The journal copy is a 1440-by-720 WebP measuring 117,556 bytes, prepared from the actual PNG retained with the library. It makes the pine density tradeoff visible while documenting the corrected silhouette without oversized bark triangles.
 
+<!-- announcement:record {"en":"implementing a continuous seasonal camera and living world","ko":"연속된 계절 카메라와 살아 있는 세계 구현"} -->
 ### 4 December 2026: implementing a continuous seasonal camera and living world
 
 The runtime work is contained in `seasons-scene.ts` and `seasons-shaders.ts`. A continuous Catmull–Rom camera path moves from the forest to the road valley, palace and ocean, with a separate target path preserving the horizon and the large moon in the composition. Seasonal weights blend winter, spring, summer and autumn rather than replacing the entire scene at a threshold. The implemented transition intervals are progress 0.16–0.30, 0.40–0.52 and 0.66–0.78, followed by a return toward winter over 0.90–1.00. The final return is a composition choice that closes the seasonal journey. The weights sum to one and drive material colors, fog and weather together.
@@ -3655,6 +4005,7 @@ A fresh TypeScript check initially caught use of `Color.addScaledVector`, which 
 
 A separate geometry check used the actual Three.js loader to parse the Blender landscape in Node and raycast the terrain below 201 points on the camera path. Every sampled camera position was above the ground; the minimum sampled vertical clearance was approximately 5.0165 metres at progress zero. This verifies those sampled terrain relationships, not every possible obstruction or the visual composition between samples. It also does not measure browser frame rate. The placement count at that check remained 318 actual trees, rather than the generator's larger candidate budget.
 
+<!-- announcement:record {"en":"checking the integrated source and reopening two lifecycle boundaries","ko":"통합 소스를 검사하고 두 생명주기 경계 재검토"} -->
 ### 4 December 2026: checking the integrated source and reopening two lifecycle boundaries
 
 The integrated application checks passed sixty-seven tests: twenty-six hero checks including the four new journey cases, twenty-four portfolio checks and seventeen presentation checks. The owned interface passed scoped ESLint, and the full TypeScript check passed. The current bilingual account independently passed all fourteen journal tests at its 352-heading checkpoint, with zero untranslated Korean source fragments. These are fresh source and journal results. They do not claim that a native production build or browser review has already passed for this new scene.
@@ -3663,12 +4014,14 @@ An optional attempt to inspect the font's internal metadata with Python fontTool
 
 Independent source review then identified two lifecycle defects requiring correction. Disposing tree geometries and materials did not release the additional GPU instance buffers owned by `InstancedMesh`; the requested correction must deduplicate and dispose the instances themselves during teardown. Separately, a theme change while paused could update the HTML palette but leave the canvas showing the previous appearance, creating a contrast mismatch. The requested correction must paint one frame for the new theme without resuming ambient motion. These are findings from review of the implementation, not recorded manual browser reproductions. At this writing the corrections have been assigned and remain pending recheck.
 
+<!-- announcement:record {"en":"correcting instance disposal and paused appearance changes","ko":"인스턴스 해제와 정지 중 화면 모드 변경 수정"} -->
 ### 4 December 2026: correcting instance disposal and paused appearance changes
 
 The renderer correction collects `InstancedMesh` owners in a deduplicated set and calls their disposal in addition to releasing shared geometry, materials and textures. This explicitly releases the per-instance GPU buffers that the earlier cleanup missed. The paused-theme correction now snaps the night uniform to the requested appearance and paints one still frame. It does not advance the ambient clock or resume the animation loop. The same source owner therefore updates the canvas appearance when the HTML palette changes, while preserving the user's paused state. Scoped ESLint and TypeScript passed after both corrections.
 
 Authoring and runtime camera settings were also aligned around a thirty-degree vertical opening lens. During the first fifth of the scroll journey, the runtime gradually opens the field of view toward forty-nine degrees on desktop and fifty-nine on compact screens. Projection updates are skipped until the change exceeds 0.01 degrees. When assets finish loading, the camera now starts at the actual current scroll progress instead of beginning at winter's opening position and catching up from there. These are explicit framing and restoration changes, not a claim that a paused theme change, mid-page reload or final lens transition has already been checked in a live browser. The final framing recheck remains separate from the successful lifecycle source checks.
 
+<!-- announcement:record {"en":"refining the real winter render and freezing the authored landscape","ko":"실제 겨울 렌더를 다듬고 제작 풍경 고정"} -->
 ### 4 December 2026: refining the real winter render and freezing the authored landscape
 
 The first actual winter-opening render used thirty-two Cycles samples. Its composition placed the forest around the path and the distant palace, but the image was too gray and grainy, with overly heavy atmosphere. The author reduced the volume density from 0.006 to 0.002, raised exposure from 0.4 to 0.85, brightened the lighting and increased the render to sixty-four samples. Blender 4.3.2 was run without denoising because this environment's build lacks the denoiser, as established in the preceding task. The final image retains visible fine grain; it is not described as noise-free. Both the winter opening and a separate palace overview were actually opened for inspection before the authoring files were frozen.
@@ -3689,6 +4042,7 @@ A separate projection inspection used the parsed final GLB with a 1532-by-700 fr
 
 The final `public/third-portfolio/seasons/placement.json` measures 37,852 bytes with SHA-256 `6486dd2ff48bb81f59537ba4fbe80fab84f238b2232e8c6203cbf0606947df31`, binding the 325 placements and road data to this candidate. Independent review confirmed both lifecycle corrections before the runtime, tree package and Blender files were frozen together. The separate repository form was closed without creating a repository. This candidate account is frozen for publication through the existing main-branch pipeline; actual source publication, the native build and live browser observations will be recorded only after they occur.
 
+<!-- announcement:record {"en":"observing the published seasonal candidate and its first live winter frame","ko":"공개된 계절 후보와 첫 실제 겨울 화면 확인"} -->
 ### 4 December 2026: observing the published seasonal candidate and its first live winter frame
 
 The frozen seasonal implementation and complete candidate account were published as [commit 2a17a09](https://github.com/hslcrb/iris-theme/commit/2a17a09e6587a8e748c6859773be2f305a05e652). Its native Cloudflare build `5b9b9939-7bf9-4eb1-898f-e77497638962` succeeded at `2026-12-03T16:56:18.059Z`, or 4 December at 01:56:18 in Asia/Seoul. Worker version `1d9182cd-d50c-4b48-9af4-3929b1a10178` became active through deployment `7c20600d-e225-4493-b90e-e1a17217bad8`, receiving one hundred percent of traffic. This is a source-bound production result for the new seasonal candidate, not a reused result from the previous meadow release. Publication remains inside `hslcrb/iris-theme`; the unsubmitted separate-repository form was closed and no new repository was created.
@@ -3699,18 +4053,21 @@ The first actual browser inspection measured a 1532-by-742.4 viewport. The night
 
 This actual production-browser capture is a 1532-by-740 JPEG measuring 191,932 bytes. The saved image dimensions differ slightly from the measured viewport and are reported as captured rather than substituted for it. It shows the night sky and large moon above the winter tree corridor, the path extending into the distance, the thin GOV-first heading and the lower scroll, progress and pause controls. The image was opened and inspected after capture. It is a genuine live frame of this source release; one frame does not establish its sustained frame rate or the success of later interaction attempts.
 
+<!-- announcement:record {"en":"withholding full interaction acceptance after browser timeouts","ko":"브라우저 시간 초과 뒤 전체 인터랙션 승인 보류"} -->
 ### 4 December 2026: withholding full interaction acceptance after browser timeouts
 
 Native scrolling subsequently reached the spring checkpoint at observed progress 0.260. However, later screenshot and pause-control operations timed out. The session therefore does not yet establish a successful pause interaction, complete seasonal traversal or responsive review. The absence of console errors in the initial frame does not resolve these later delays, and successful source tests do not replace observing the control work in the running page.
 
 The runtime investigation was reopened to examine rendering cost and responsiveness before claiming the experience passed. At this checkpoint the timeouts are the observed symptom; their cause has not been established as a particular GPU operation or as browser-automation transport alone. The published candidate and its valid first image remain evidence of what did work, while further performance investigation, any corrections and the subsequent live recheck will be added as they occur. No successful pause, measured frame rate or completed mobile pass is inferred from the initial winter capture.
 
+<!-- announcement:record {"en":"recovering the live controls and confirming the loaded font","ko":"실제 컨트롤을 다시 확인하고 로드된 글꼴 검증"} -->
 ### 4 December 2026: recovering the live controls and confirming the loaded font
 
 A subsequent browser retry captured the scene successfully, and the pause button then responded. Its pressed state became true and its Korean action label changed to the resume action. Native page scrolling could still change the document's position while paused, but the rendered scene progress remained held. Resuming changed the label back and allowed the scene to catch up to the current scroll position. This is the implemented choice to pause the whole visual journey while leaving native document navigation available. The successful retry closes the earlier unverified pause interaction for this candidate; it does not establish the cause of the earlier timeouts or prove a sustained frame rate.
 
 Font readiness was checked separately from the computed CSS declaration. `document.fonts.check('200 126px "Pretendard GOV Variable"')` returned true and `document.fonts.status` was `loaded`. Together with the observed GOV-first family and the verified self-hosted file identity, this establishes the loaded requested face for the tested heading. No substitution of the earlier portfolio subset was used to make that result pass.
 
+<!-- announcement:record {"en":"finding a real seasonal ground-material defect in production","ko":"프로덕션에서 실제 계절 지면 재질 결함 발견"} -->
 ### 4 December 2026: finding a real seasonal ground-material defect in production
 
 Further native scrolling exposed a visual failure that the model and geometry tests had not checked: the ground remained white in the spring and autumn views. The observed spring capture was at progress 0.332 and the autumn capture at 0.751. Camera travel, the later copy and the surrounding scene were present, but the landscape did not communicate the intended seasonal change. The candidate was therefore reopened for material investigation instead of treating a valid WebGL frame as sufficient artistic acceptance.
@@ -3725,6 +4082,7 @@ This 1276-by-798 JPEG measures 80,288 bytes and records the autumn checkpoint be
 
 The runtime specialist is also examining a bounded set of visible trees to reduce rendering work. That performance work remains separate from the observed incorrect ground appearance, and neither is described as completed at this writing. The later successful screenshot and button retry also mean that the earlier timeouts cannot be conclusively assigned to GPU cost from the available evidence alone. Corrected source and fresh live captures must be checked before claiming the seasonal presentation and responsiveness are complete.
 
+<!-- announcement:record {"en":"tracing the pale terrain and unsupported rural houses to their causes","ko":"밝게 남는 지형과 지지되지 않은 시골집의 원인 추적"} -->
 ### 4 December 2026: tracing the pale terrain and unsupported rural houses to their causes
 
 Runtime inspection established why the terrain remained pale: its exported base color was already winter white, approximately RGB 0.807, 0.847 and 0.871, while the seasonal shader only multiplied that surface by weak tints. Changing a seasonal weight therefore did not produce a convincing spring-green or autumn-earth base. The correction replaces that inherited ground color with explicit seasonal albedo, gives the trail an earth color, fades the winter snow cap and uses a luminance-based orange treatment for broadleaf autumn foliage. These are targeted changes to the material contract, rather than a claim that changing the season labels alone fixes the scene. The corrected live appearance remains to be checked after publication.
@@ -3733,6 +4091,7 @@ The spring capture also showed a rural house apparently floating on the left slo
 
 The renderer's cost investigation additionally identified that drawing all 325 tree instances submits approximately 2.5 million tree triangles, even though only part of that forest is useful to the current frame. A frustum- and distance-based selection is being introduced with limits of 104 visible trees on desktop and 64 on compact screens. An initial calculation at progress 0.26 counted 778,244 tree triangles for the selected set. These are geometry budgets, not a measured speedup or proof that they caused the earlier browser timeouts. The original placement collection remains available as the camera moves; the correction controls which instances are drawn rather than replacing the preserved source tree with an unrelated shape.
 
+<!-- announcement:record {"en":"bounding visible-tree work and changing the material response","ko":"보이는 나무의 작업량을 제한하고 재질 반응 변경"} -->
 ### 4 December 2026: bounding visible-tree work and changing the material response
 
 The runtime now selects nearby trees intersecting the expanded viewing volume and the fog-distance limit, instead of submitting all authored placements through one world-sized batch. Desktop permits sixty pines and forty-four broadleaf trees; compact screens permit thirty-six pines and twenty-eight broadleaf trees. Selection is refreshed as the camera travels, and all 325 authored records remain available. The change preserves the documented tree geometry, color textures and alpha masks, while omitting the normal, roughness, metalness and ambient-occlusion maps from runtime tree materials to reduce shading work. Those source maps remain in the retained original assets. The sky noise uses three layers rather than four, and multisample antialiasing is disabled. These are explicit visual and rendering-budget tradeoffs, not a claim of unchanged pixel output.
@@ -3741,6 +4100,7 @@ The revised paint ceilings are thirty frames per second on desktop and twenty-fo
 
 The material correction is now implemented as explicit linear spring and summer greens, autumn ochre for the ground, a nonwinter earth trail and a fading snow cap. Broadleaf foliage changes to orange through its luminance rather than multiplying green by orange; pine foliage remains evergreen. The sign-text path waits for the GOV face, draws the requested Lorem ipsum wording into a local texture and places it on the authored address plates. This completes their earlier blank-geometry stage without inserting real source road names. Fresh integrated checks, replacement landscape verification and corrected live screenshots remain the next evidence boundary.
 
+<!-- announcement:record {"en":"correcting the village foundations and freezing the second candidate","ko":"마을 기초를 수정하고 두 번째 후보 고정"} -->
 ### 4 December 2026: correcting the village foundations and freezing the second candidate
 
 The house-placement investigation measured a maximum gap of approximately 20.00176 metres beneath a west-side house at world coordinates minus 100, minus 191, with east-side gaps of roughly ten to twelve metres. The replacement generator relocates all seven homes to the lower road valley, levels terrain under their full footprints and the three greenhouse footprints, and embeds masonry footings by 0.25 metres. Greenhouse supports now meet their slabs, and canopy placement excludes the building areas. Twenty-eight house-corner ray checks against the actual exported GLB found no remaining air gap. The minimum measured footing penetration was approximately 0.20059 metres, while the ground did not bury the wall bases. These checks directly address the foundation defect observed in the live spring frame.
@@ -3755,12 +4115,14 @@ Independent review accepted the runtime corrections, and fresh scoped ESLint, Ty
 
 The final read-only audit expanded foundation coverage to 250 samples: a five-by-five grid for each of the seven houses and three greenhouses. All samples were supported; the maximum signed air gaps were approximately minus 0.2005946 metres for houses and minus 0.07999994 metres for greenhouses, indicating penetration rather than floating. The road-center coordinate data remained exactly unchanged from the published candidate. The corrected actual Three.js parse contains twenty-one meshes, 235,060 vertices and 221,944 triangles, superseding the earlier export counts. This closes the geometry verification for the corrective source without converting the retained old render into new visual evidence.
 
+<!-- announcement:record {"en":"verifying the corrective source in the active native deployment","ko":"활성 기본 배포에서 수정 소스 확인"} -->
 ### 4 December 2026: verifying the corrective source in the active native deployment
 
 The corrective implementation and its full account were published as [commit dc3eac6](https://github.com/hslcrb/iris-theme/commit/dc3eac6ca354a637fc533e2c214494a0c9da3122). Native build `dc26ec7d-51db-4c06-934f-e1b1f93abc91` succeeded at `2026-12-03T17:10:38.309Z`, or 4 December at 02:10:38 in Asia/Seoul. Its logged Worker version `9fe5ba25-492d-43e3-8685-5b13cd40633b` matched the active version in deployment `66ea5150-9c29-4cb1-a095-f9c8695b2a49`, receiving one hundred percent of traffic. The following observations belong to this corrective source, rather than to the first candidate whose pale ground and unsupported houses are retained above.
 
 The corrected browser pass requested a 1280-by-800 desktop viewport and measured a 1276-pixel CSS width. Reloading while the document was at progress 0.744 restored the corresponding autumn scene and reached `ready`, rather than starting from the opening forest. The observed scene progress was also 0.744, with forty-six visible trees and render scale 1.00. Autumn ground was ochre. No tool timeout occurred during this corrective pass, and the inspected application logs contained no errors or warnings. These are observed results for this session; they do not retroactively establish the cause of the earlier timeouts.
 
+<!-- announcement:record {"en":"observing corrected colors while reversing and completing the desktop journey","ko":"역방향 이동과 데스크톱 여정 완료에서 수정한 색상 관찰"} -->
 ### 4 December 2026: observing corrected colors while reversing and completing the desktop journey
 
 The browser deliberately travelled backward as well as forward. Returning to document progress 0.5 produced scene progress approximately 0.502, eighty-two visible trees and render scale 0.65. The mountains and ground were green, the palace remained fully visible and the relocated houses appeared grounded. Continuing backward to document progress 0.26 produced scene progress approximately 0.263 with 104 visible trees at scale 0.65; lighter leaves and remaining melting snow showed the intermediate spring transition. These observations replace the earlier assumption that correct seasonal weights alone were enough to establish a correct landscape appearance.
@@ -3787,6 +4149,7 @@ The autumn capture is a 1276-by-798 JPEG measuring 73,478 bytes. At progress 0.7
 
 The ending capture is a 1276-by-798 JPEG measuring 41,487 bytes. It records the open water, sky and moon near the end of the journey, with the final copy and progress control. The scene has advanced beyond the visible tree stands. The desktop captures establish the observed composition and colors at these points, while the recorded browser actions establish reversible travel and restored progress.
 
+<!-- announcement:record {"en":"checking compact layout, pause and locale semantics in the corrected scene","ko":"수정 장면의 작은 화면·일시정지·언어 의미 검사"} -->
 ### 4 December 2026: checking compact layout, pause and locale semantics in the corrected scene
 
 Compact inspection requested a 390-by-844 viewport. The measured client width and scroll width were both 386 pixels, with a client height of 844, so there was no horizontal overflow. At the opening, document progress was zero and scene progress approximately 0.0072, with fifty-six visible trees and scale 0.65. The GOV font readiness check returned true. These are measurements from responsive browser emulation, not a claim that the page was tested on a physical touch device.
@@ -3803,6 +4166,7 @@ The compact palace capture is a 386-by-834 JPEG measuring 29,435 bytes. It retai
 
 Opening the English route exposed an English main-landmark label, the Lorem ipsum heading and the English pause action. Returning to Korean and the wider viewport restored the ready opening and passed the font, overflow and console checks described above. Visible content remained the requested placeholder copy; accessible action labels retained their meaningful locale-specific wording. This checks the real route semantics without claiming that an absent language-switching interface was exercised.
 
+<!-- announcement:record {"en":"closing the illustrated verification with explicit limits","ko":"검증 한계를 명시하며 그림을 포함한 기록 마무리"} -->
 ### 4 December 2026: closing the illustrated verification with explicit limits
 
 The corrected night appearance, forward and reverse native travel, restored mid-page progress, responsive layout, font loading, pause and resume, localized accessible controls and observed seasonal material change were checked in the actual browser. No tool timeout occurred during that pass. The visual and geometry evidence supports the terrain-color and foundation corrections. The changed resolution and visible-tree counts were also observed, but no sustained frame rate was measured and the earlier timeouts remain without a proven GPU cause.
@@ -4063,28 +4427,34 @@ Python fontTools로 글꼴 내부 메타데이터를 읽는 선택적 검사는 
 <a id="after-the-winter-projects-and-coast"></a>
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"after the winter forest, eight projects and the coast","ko":"겨울 숲 너머, 여덟 가지 작업과 해안"} -->
 ## Part XXXII: after the winter forest, eight projects and the coast
 
+<!-- announcement:record {"en":"resume at the point where Work stopped","ko":"Work가 멈춘 곳에서 이어가기"} -->
 ### 4 December 2026: resume at the point where Work stopped
 
 The seasonal world was already published before this pass. Its current source baseline was [10667d8](https://github.com/hslcrb/iris-theme/commit/10667d8aabfa0a229272efa493f8324cdede4b36), and the Korean public HTML still served the winter poster without a selected-work section. The preceding Work run was paused at its usage limit. Its visible activity included reference browsing, a shortlist and an account of a locally authored coastal scene. There was no matching narrative commit in the repository. This pass reused the published seasonal world and its evidence, not the paused run's uncommitted files, which were not available in this workspace. It proceeded against [reference evidence #28](https://github.com/hslcrb/iris-theme/issues/28), [the showcase #29](https://github.com/hslcrb/iris-theme/issues/29) and [the coastal finale #30](https://github.com/hslcrb/iris-theme/issues/30). The earlier Lorem ipsum direction remains inside the seasonal scene; the later request for narrative writing applies after it. No second repository was created.
 
+<!-- announcement:record {"en":"what the reference pages actually did","ko":"참고 사이트에서 실제로 본 것"} -->
 ### 4 December 2026: what the reference pages actually did
 
 [Soijeong AI Tech Lab](https://aitech.soijeong.com/) places the buyer's problem before process, screens and cases. The [Soijeong portfolio](https://www.soijeong.com/project/portfolio) changes selection when the 3D filter is pressed, and ends the result set without an active More action. At [SOI.LAB 3D](https://3d.soijeong.com/), the interactive JAKOMO example comes before the capabilities and FAQ. Its product page displayed material swatches and a dimensions button; the earlier Work run recorded rotate and material changes, but the follow-up could not independently reproduce those changes. Those observations suggested a shortlist to scan and a separate place to inspect the evidence.
 
 [POSCO FLOW](https://www.poscoflow.com/kr/) moves from its opening into operating areas, a global section and news; the research did not establish that its language control switched the page. The earlier Work run observed images converging; this pass borrows pacing and uses none of the brand colors. The [CSS Design Awards Snowflake entry](https://www.cssdesignawards.com/sites/snowflake/50211/) was reached through its awards index; the site's separation of UI, UX and innovation is more useful here than copying an awarded layout. On [Framer's designer templates](https://www.framer.com/marketplace/templates/categories/designers/), Recent opened a distinct, reordered catalog. A guessed singular category URL was a 404; the official category link resolved it. [Toss](https://toss.im/en-us) responded with short benefit headlines and demonstrations; a secondary Business control was focused but no navigation was confirmed. [Toss Impact](https://toss.im/impact) changed the selected milestone with its next control without leaving the page. No reference page's copy or styling was imported.
 
+<!-- announcement:record {"en":"give the film an index without taking over the scroll","ko":"영화를 이어가되 스크롤은 그대로 두기"} -->
 ### 4 December 2026: give the film an index without taking over the scroll
 
 The first scene is still the winter world. A native skip link makes the work visible without requiring someone to scroll through the whole opening. Below it, an eight-project contact sheet separates a stable selected chapter from an optional pointer preview. Arrow keys, Home and End move through the tabs; Enter, Space, touch and ordinary links do not require a mouse. Both languages keep the case notes in native expandable content that remains readable without JavaScript. Public links match the case; private work receives a deliberately limited description and no private or broken public-action link. Captures and illustrations are labeled differently. In the public cases, a program listing, terrain correction, recorded work on a type-based film and client-side font conversion supply specific claims, not project counts, client endorsements or invented retention metrics.
 
 The [component and project evidence manifest](references/2026-12-04-21st-narrative/manifest.json) maps the six retrieved 21st.dev demos to original implementations: hover still, restrained outbound-mark motion, heading arrival, a selectable thumbnail index, tiny image tilt, and timed adjacent making steps. Source redistribution terms for the retrieved UI bundles were not independently established: none of their source code, demo images or installation presets ships. The thumbnail never commits a different project. The link target does not chase the pointer. Text is not masked behind a loading or animation state. The making sequence stacks on compact screens and never captures horizontal wheel events. Above it, the seasonal engine remains separate, with the existing self-hosted Pretendard GOV scope and the day/night and Deep controls intact.
 
+<!-- announcement:record {"en":"author the sunset, then keep its motion bounded","ko":"Blender로 해안을 만들고 움직임의 끝을 정하기"} -->
 ### 4 December 2026: author the sunset, then keep its motion bounded
 
 The replacement coast is modeled in Blender, with nearer rock, headlands, water, a lighthouse, the sun and clouds. The editable scene, reproducible generator, 245,908-byte exported GLB and 59,361-byte rendered poster have recorded identities. The GLB contains 26 meshes and 3,082 triangles. Its visible color is authored in the scene; particle playback happens in the web runtime and does not appear in the Blender poster. The first CPU render requested a denoiser unavailable on this Blender build, so it was rerun without it. The runtime export initially risked a washed-out sky; using an explicit unlit material path with vertex color and rechecking the GLB corrected it before browser review. Near the section, WebGL opens the model; a still remains available with reduced motion or a failed GLB. The 144-particle, 4.2-second effect runs once unless replayed and stops for paused, offscreen or hidden states. This is a finite budget, not a measured frame rate.
 
+<!-- announcement:record {"en":"compare source, playback and exported page separately","ko":"소스 검사, 브라우저 동작, 내보내기는 따로 보기"} -->
 ### 4 December 2026: compare source, playback and exported page separately
 
 The first data check overconstrained project names by length and rejected a valid three-character Korean brand name. The corrected test checks meaningful presence, uniqueness and whether every media path exists. The responsive harness initially mistook the four-pixel stable scrollbar gutter for overflow; it now checks whether the page extends past the available viewport. The 1360×900 Korean and 390×844 English Chromium runs exercised keyboard wrapping, hover without changing selection, native notes, and the private case without a source action. A 320×720 Korean run also retained the font and no horizontal overflow. The light, dark and Deep palettes were checked on the layout. The coast was inspected separately on desktop and touch-sized English: no initial GLB request, one request at entry, natural end and replay, pause, reverse scrolling, resize, live motion preference changes, and a forced request failure that preserved the poster and links. No physical-phone test or GPU speed is claimed. [Deployment](deployment.md) and [verification](verification.md) record release identity separately from this narrative.
@@ -4132,26 +4502,32 @@ The first data check overconstrained project names by length and rejected a vali
 <a id="archived-landing-below-current-portfolio"></a>
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"the archived AI-native landing after the current portfolio","ko":"현행 포트폴리오 뒤에 이어지는 구판 AI 네이티브 랜딩"} -->
 ## Part XXXIII: the archived AI-native landing after the current portfolio
 
+<!-- announcement:record {"en":"give both editions an explicit entry","ko":"두 판본에 명시적인 진입점 제공"} -->
 ### 4 December 2026: give both editions an explicit entry
 
 The owner requested an additional index link to the archived Third Portfolio and the entire earlier AI-native landing below the current page's footer-like contact section. The archived edition had previously been isolated under `/old-third-portfolio/`; the current edition was not to be replaced. [Issue #33](https://github.com/hslcrb/iris-theme/issues/33) records the acceptance scope. The first change adds the Korean archive destination beside the current destination in both the desktop navigation and the chapter-index dialog, with the existing dialog-close behavior retained. The independent archive, its English route, and its presentation and case destinations remain available.
 
+<!-- announcement:record {"en":"reuse the actual landing rather than imitate its appearance","ko":"외형을 모방하지 않고 실제 랜딩 재사용"} -->
 ### 4 December 2026: reuse the actual landing rather than imitate its appearance
 
 The archived `PortfolioExperience` already assembles the AI-native canvas headline, introduction, project list and contribution content, employment-linked presentations, qualifications, programs, portrait and the glass tool wall. Importing that same experience avoids copying individual assets, dropping interactive sections or maintaining two different versions of the archived work. The current edition passes it as an explicit React content slot after `NarrativeContact`, leaving the existing opening, selected works and coastal finale in their original order. The archive is not an iframe or an external redirect. Its embedded mode uses a normal content container in place of the nested main landmark and skips the duplicate document-language effect; the standalone edition retains its original main landmark and language lifecycle. The existing archived header and fragment navigation remain, and its edition link opens the independent archived page instead of pointing back to the page that already contains it.
 
+<!-- announcement:record {"en":"separate the document-wide effects from the archived visual identity","ko":"문서 전체에 미치는 효과와 구판의 시각적 정체성 분리"} -->
 ### 4 December 2026: separate the document-wide effects from the archived visual identity
 
 The archived stylesheet previously forced the entire HTML and body backgrounds and color scheme to black whenever the portfolio wrapper existed. Embedding that wrapper would also force the current edition's outer document dark. The selectors now restrict that document-wide behavior to the standalone archive, while the embedded wrapper keeps its original dark surface and local selection and focus styles. The current GOV font scope previously overrode every descendant; the embedded archive is excluded from that override and receives the root font variables so its original typography is retained. This is a deliberate compatibility choice for the requested faithful copy, not a redesign of the current page. The embedded language links remain in the current edition and preserve a recognized archive fragment, falling back to the AI-native introduction. Standalone language links and their stored preference remain separate. The existing hero's intersection and visibility logic is retained rather than starting an additional always-running canvas. This is a source-level lifecycle observation, not a measured performance result.
 
+<!-- announcement:record {"en":"reconcile a moving main branch without reverting the new garden","ko":"이동하는 main에서 새 정원을 되돌리지 않고 통합"} -->
 ### 4 December 2026: reconcile a moving main branch without reverting the new garden
 
 The branch started at [dfe40a4](https://github.com/hslcrb/iris-theme/commit/dfe40a41a0cf89dc43c822eac217c3ebe26a6ed2). Seven small commits recorded the navigation, embeddable archive, dark theme boundary, insertion, original font boundary, language context and regression assertions separately. During the work main advanced six commits to [811f497](https://github.com/hslcrb/iris-theme/commit/811f4970185864d7c9da7f46f562ad2c6a89cb06), including the moonlit Manwoldae SecretGarden and its own journal and evidence. Comparing both branches exposed two overlapping source files: the current composition and its edition regression test. The integration retained SecretGarden instead of SeasonsJourney, retained the new main tree including all artwork and receipts, and reapplied the archive slot and matching tests. The two-parent integration commit [ccd1413](https://github.com/hslcrb/iris-theme/commit/ccd14131b548de6b33b2f6e0f83bf047bdbc12db) records both histories without force-pushing or deleting the parallel work.
 
 A subsequent explicit rollback on main, [a4eab45](https://github.com/hslcrb/iris-theme/commit/a4eab453eccc12bf31135816b2f390eb543eaa82), restored the exact tree of the original baseline and removed the Manwoldae release from the active source. This task respects that rollback: it restores the seasonal opening and its matching assertions, retains only the archive changes, and adds this account to the restored journal. The previously integrated garden remains historical Git evidence, not part of the proposed live page.
 
+<!-- announcement:record {"en":"distinguish source inspection from deployment evidence","ko":"소스 검토와 배포 증거 구분"} -->
 ### 4 December 2026: distinguish source inspection from deployment evidence
 
 The implementation and review were separated into navigation, composition, style and language isolation, regression assertions, and journal passes. The available connector does not expose a separate subagent runner, so these are role-separated passes by one agent, not claims of independent agent approvals. The existing edition test was amended to check both index links, the restored seasonal world as the first scene, the contact-before-archive ordering, the complete archived section sequence, the single main boundary, the scoped theme and font rules, and separate language destinations. The repository's source and branch comparison were inspected through GitHub. The added Node test, full Next.js build, native deployment and visual interaction checks are separate evidence gates; this entry does not claim that those commands or browser checks have passed. No new screenshots were captured. Actual build and deployment results belong in [deployment](deployment.md) and [verification](verification.md).
@@ -4186,24 +4562,29 @@ The implementation and review were separated into navigation, composition, style
 <a id="cloned-archive-after-four-seasons"></a>
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"an independent archived landing immediately after the four-season world","ko":"사계절 세계 바로 아래에 배치하는 독립 구판 랜딩"} -->
 ## Part XXXIV: an independent archived landing immediately after the four-season world
 
+<!-- announcement:record {"en":"request, file ownership and original sequence","ko":"요청, 파일 소유권 및 원본 구성 순서"} -->
 ### 4 December 2026: request, file ownership and original sequence
 
 The owner clarified the preceding integration: the archived Third Portfolio is to follow the seasonal hero directly, not the existing current-page contact section. Merely importing the old route's component is insufficient, because the next design iteration must be able to edit the copied implementation without changing the independent archived edition. Issue [#35](https://github.com/hslcrb/iris-theme/issues/35) records this follow-up to PR #34. The task started from main at `9d2d1c0ab0c262dcaf76a301688b198a1f5e432f`; the prior journal and its explicit Manwoldae rollback remain intact.
 
 The archived route's existing composition, rather than a screenshot or a newly invented approximation, is the source of truth. Its sequence includes the original header and edition notice, AI-native hero, introduction, projects and contribution activity, employment-linked presentations, qualifications, skills and tools, portrait, and the interactive glass-tool section. The archived composition ends at that tool section; it does not mount a separate footer component. The inactive source files containing footer-related implementation are also copied, rather than manufacturing a new footer in the active composition. The current portfolio's own contact section remains intact.
 
+<!-- announcement:record {"en":"independent source and asset copies","ko":"소스와 미디어의 독립 복제"} -->
 ### 4 December 2026: independent source and asset copies
 
 Commit `a417d7a1aa8e732701f61a006121ab21f2613c43` creates `app/third-portfolio/archived-landing/` from the archived route's source tree. All 64 selected source files initially retain their original Git blob identities. Route entry files, layouts and test files are excluded to avoid introducing unintended Next.js routes and duplicate tests. Presentation components and content modules are included. Shared UI primitives and common font resources remain shared infrastructure; the separate archive composition and its local modules are physical repository copies, not re-exports of the old route.
 
 Commit `aa1270e5c72550c55c59cf8f187bba0991d99ffa` copies both archive-specific public media namespaces to `public/third-portfolio/archived-landing/` and `public/images/third-portfolio/archived-landing/`. The 126 media files total 5,370,478 bytes. Git tree entries point to the same original blobs, so the copied paths contain identical bytes without re-encoding or re-rendering images. Seven source modules are subsequently adjusted to resolve their media through the copied namespaces: portfolio-content, github-projects, tool-catalog, PresentationGateway, PortfolioOutline, GitHubProjects and GitHubActivity. Actual navigation destinations for the standalone archived edition and its presentation routes remain valid; changing a media prefix must not accidentally change a route.
 
+<!-- announcement:record {"en":"composition and compatibility","ko":"구성 배치와 호환성"} -->
 ### 4 December 2026: composition and compatibility
 
 The current edition now imports `./archived-landing/PortfolioExperience` instead of `../old-third-portfolio/PortfolioExperience` (`88305685f3b25e7f67f3adccf91f96a3369fd089`). In `PortfolioExperience.tsx`, the archive slot moves directly below `<SeasonsJourney locale={locale} />` and before the narrative showcase (`102766ab6edfa0d94022483a851d76deaf63a853`). The slot is present only once. The existing current-page showcase, coastal finale and contact are not deleted. The archived landing continues to use embedded mode, preserving the single main landmark, document-language ownership, and local dark-theme and typography scopes established by the preceding integration. Existing independent archived routes are not replaced by the copy.
 
+<!-- announcement:record {"en":"source verification and release boundary","ko":"소스 검증 및 배포 확인 범위"} -->
 ### 4 December 2026: source verification and release boundary
 
 The Git tree comparison returned an untruncated tree. It found 64 copied source files and 126 copied media files, with 57 source files still byte-identical to their originals and all 126 media files identical by Git blob SHA. The seven adjusted source modules correspond to the media-path changes. Regression assertions in `scripts/test-portfolio-editions.mjs` now check adjacency of the seasonal hero and archive slot, the local import, one mounted slot, archived component sequence, embedded safeguards, and representative copied files. The test code was added, but a local Node or Next build was not executed in the GitHub connector session. Native Cloudflare build results and visual fidelity must be verified separately; no browser inspection or independent subagent execution is claimed. Small commits separate source copying, media copying, path changes, composition, tests and this journal entry.
@@ -4236,20 +4617,24 @@ Git 트리 조회 결과는 잘리지 않았다. 복제 소스 64개와 미디�
 <a id="markdown-driven-journal-publishing-system"></a>
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"inside the Markdown-driven bilingual journal publishing system","ko":"Markdown 기반 한·영 개발기 자동 공개 시스템의 내부"} -->
 ## Part XXXV: inside the Markdown-driven bilingual journal publishing system
 
+<!-- announcement:record {"en":"a development journal that is also a publishing system","ko":"개발기이자 하나의 공개 시스템"} -->
 ### 4 December 2026: a development journal that is also a publishing system
 
 IRIS treats the development record as a durable engineering artifact rather than a disposable release note. A reader should be able to understand not only what changed but why the change was made, how the implementation evolved, what failed, how the failure was investigated, and what was actually verified. This chapter introduces the existing publishing architecture as a self-contained technical case study. It complements the historical implementation accounts in Parts XXVIII and XXIX instead of replacing them. The architectural goal is to make recording the work and publishing the record a single authoring operation, while keeping the presentation layer reusable.
 
 The authoritative authored narrative is [portfolio-development-log.md](portfolio-development-log.md). It is deliberately a continuous Markdown document with a stable file path and Git history. New prose does not require editing a page component, duplicating the article into another file, manually constructing navigation, or maintaining a second translation source. This makes the record useful to the owner, collaborators, and subsequent AI agents as well as to visitors reading the portfolio. It also makes documentation changes reviewable as ordinary source changes.
 
+<!-- announcement:record {"en":"one source with two complete language editions","ko":"하나의 원본에서 완전한 두 언어판을 생성"} -->
 ### 4 December 2026: one source with two complete language editions
 
 A new dated entry begins with the reserved marker `<!-- journal:en -->`, followed by its complete English Markdown. The marker `<!-- journal:ko -->` introduces the corresponding Korean Markdown, and `<!-- journal:end -->` closes the pair. Each marker occupies its own line in the actual source. These are syntax delimiters for the authoring pipeline, not visible content intended for the reader. Both editions must explain the complete work; the Korean text is not an abbreviated version of the English text.
 
 [The bilingual parser](../lib/development-journal-translations.mjs) removes the delimiters and Korean blocks from the canonical English flow, then matches the Korean fragments with the English fragments using their source hashes and token types. It rejects empty or unclosed pairs, inconsistent Markdown structures, different fragment kinds or counts, conflicting translations, and changed literal evidence such as links or code. Shared heading identifiers enable navigation to the corresponding content across languages. The historical translation catalog remains a compatibility resource for older prose; newly authored translations live in the same Markdown and do not need a separately maintained catalog entry. This separation is deterministic compilation of authored text, not automatic machine translation at deployment time.
 
+<!-- announcement:record {"en":"from Markdown to a reusable TSX reader","ko":"Markdown에서 재사용 가능한 TSX 열람 페이지로"} -->
 ### 4 December 2026: from Markdown to a reusable TSX reader
 
 ![The implemented journal pipeline: authored Markdown and evidence enter the compiler, which supplies the reusable reader and static export checks](images/development/markdown-journal-pipeline.svg)
@@ -4258,18 +4643,21 @@ The preparation and compilation stages are defined in [package.json](../package.
 
 The presentation layer is [JournalDocument.tsx](../app/development/JournalDocument.tsx), a reusable Next.js reader shared by the default entry and localized pages. It consumes the compiled article in production, while the development environment reads the Markdown directly. The production reader checks the artifact schema and input hashes to prevent stale content from being rendered. The compiler derives the heading and task navigation from the narrative itself, processes links and supported Markdown constructs, and supplies image information for stable layout. The TSX file is an application template, not a second copy of the journal. More precisely, this architecture is Markdown-to-structured-artifact-to-TSX-rendered-static-HTML publishing: it does not generate a separate TSX file for every chapter.
 
+<!-- announcement:record {"en":"an automatic deployment with enforceable quality gates","ko":"품질 검증을 강제하는 자동 배포"} -->
 ### 4 December 2026: an automatic deployment with enforceable quality gates
 
 A documentation edit is published through the same repository and release process as a code edit. A commit reaching the `main` branch triggers the existing Cloudflare Workers Builds Git integration. The build command is `npm ci && npm run build`. The npm prebuild hook runs `npm run test:journal`, which in turn prepares and compiles the journal through `npm run prepare:journal` and executes the journal regression suite. Next.js renders the static site, and the postbuild hook runs [verify-development-journal-export.mjs](../scripts/verify-development-journal-export.mjs) against the resulting files. The deployment command is `npx --yes cf@1.0.0-rc.6 deploy ./out`. This route requires neither a separate manual page-publication operation nor GitHub Actions.
 
 The [journal regression suite](../scripts/test-development-journal.mjs) checks content fidelity, anchors, heading and task navigation, evidence links, image dimensions and language completeness. The export verifier checks that the complete compiled article, task links and local images are present in the exported default page and both language pages. Invalid authored structures, missing translations, unsafe content, missing image assets or a stale compilation are defects to resolve, not signals to silently drop sections. A successful Git commit is not itself evidence that the new content is live; the build and deployment result must be checked separately.
 
+<!-- announcement:record {"en":"evidence from a real production release","ko":"실제 프로덕션 릴리스에서 확인한 증거"} -->
 ### 4 December 2026: evidence from a real production release
 
 The preceding archive-copy release, [main commit e658e69](https://github.com/hslcrb/iris-theme/commit/e658e69f0e2d545efebd6b666b261ead28b8fbf5), is a concrete demonstration of the pipeline working with a newly extended bilingual journal. Cloudflare build `82453c3c-e7cc-4700-b731-90a0b4dfaaa7` completed successfully at 10:03:41 KST. The actual build log recorded the compiled source fingerprint `d5f4fa7a6c492fc8adc8e87b9fb20f7a413501967dd7e3ca58156216f1b34c19`, 383 English headings, 383 Korean headings and 0 source-language fragments in the Korean edition. It also recorded successful validation of `development/index.html`, `development/en/index.html` and `development/ko/index.html`, followed by successful build and deployment commands. The associated deployment `ac4bcd45-3196-4a04-bec0-591a0e2e4df5` assigned 100% of traffic to version `4bf5a5df-1719-4c6f-8dda-d3474d3eb0a8`.
 
 These are observed results for that preceding release, not predicted counts for the chapter being added here. The immediately earlier archive integration build `6dde965b-c291-42ae-8a32-cf79613eebaf` failed; the retrieved log excerpt did not establish its root cause. The successful later release demonstrates a working pipeline but does not retroactively establish the earlier failure's cause. Export checks and deployment API evidence do not replace a visual browser inspection, and no new browser screenshot is claimed for this chapter.
 
+<!-- announcement:record {"en":"how to extend the journal in future work","ko":"향후 개발기 확장 방법"} -->
 ### 4 December 2026: how to extend the journal in future work
 
 An author should first read the existing record, then add a dated English and Korean pair to the canonical Markdown before the historical commit ledger. The narrative should document the implementation process, decision rationale, problems and remedies, and actual verification evidence. Supporting images belong under `docs/images/development/` and are referenced by ordinary relative Markdown image links; screenshots must be real, and explanatory diagrams should be identified as such. Local authors can use `npm run test:journal` and `npm run build` to exercise the same publishing contract before merging. After merging, the native production build and active deployment must be checked. The release identifiers and actual results belong in [deployment.md](deployment.md) and [verification.md](verification.md), rather than a circular claim that the new journal entry has already deployed itself.
@@ -4319,21 +4707,24 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision fb8ab77d5f554fc4a2498c9342300a3fe1e60d72 -->
+<!-- announcement:revision dd300040aa804cdaefc0599c0e9d1f4f339383cd -->
 
 <a id="global-journal-announcement-system"></a>
 
 <!-- announcement:entry {"anchor":"global-journal-announcement-system","en":"Development updates now appear across IRIS.","ko":"개발 기록의 최신 변경 사항을 IRIS 전역에서 안내합니다."} -->
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"Mandatory global development announcements","ko":"전역 개발 공지의 의무 등록"} -->
 ## Part XXXVI: Mandatory global development announcements
 
+<!-- announcement:record {"en":"Confirming the archived portfolio navigation","ko":"구 제3 포트폴리오 내비게이션 확인"} -->
 ### 4 December 2026: Confirming the archived portfolio navigation
 
 Before introducing the announcement system, the existing desktop header and INDEX navigation were inspected. Both already provide an Archived Third Portfolio link to the independent archive at `/old-third-portfolio/ko/`. The corresponding entries are retained rather than duplicated. This preserves the distinction between the current portfolio and its earlier edition, including the separately cloned content inside the current portfolio.
 
 The previous journal architecture documentation was deployed from commit `67c288c839bd3da97661b319e85cb9207b839a16`. Cloudflare build `43d84613-32de-4d0d-916a-b7856c934f30` completed successfully. Its logs reported 390 headings in each language, zero untranslated source fragments and successful verification of all three journal exports. The deployment receipt `24edf539-7011-4a58-af71-04162975696a` assigned all traffic to version `0cc9d030-9887-4bdd-9b02-e15978c74977`. This is evidence for the preceding journal release, not a claim that the new announcement interface has already passed production verification.
 
+<!-- announcement:record {"en":"Connecting the journal to a mandatory announcement","ko":"개발기와 의무 공지의 연결"} -->
 ### 4 December 2026: Connecting the journal to a mandatory announcement
 
 Every new development entry must now include a concise public announcement in English and Korean. The canonical Markdown remains the sole editorial source; a separate announcement document or independently maintained page-level message would introduce an unnecessary possibility of inconsistency. The announcement metadata is placed between the entry's unique explicit anchor and its bilingual journal blocks. The most recent valid entry supplies the site-wide notice, and its anchor supplies the destination when a visitor opens that notice.
@@ -4344,6 +4735,7 @@ A revision seal additionally prevents an edited journal from silently publishing
 
 When a notice is absent, malformed or stale, the validator throws an actionable `[ANNOUNCEMENT REQUIRED]` error explaining that a bilingual announcement must be added and registered. Compilation stops before a new static site can be published. The ordinary Markdown rendering process removes the control metadata while preserving the bilingual narrative and anchors. The agent instructions now require registration after each edit, including corrections, and prohibit moving the historical boundary or bypassing validation.
 
+<!-- announcement:record {"en":"Installing a single global announcement component","ko":"단일 전역 공지 컴포넌트 설치"} -->
 ### 4 December 2026: Installing a single global announcement component
 
 The component is mounted once by the application root layout in `app/layout.tsx`, as the first visible body child. Individual routes do not need to import or render it. The root reads the canonical journal on the server and supplies only the validated latest announcement to the client component. The component selects the localized text using the route and links to the corresponding journal anchor. The ordinary English routes use English; Korean and presentation routes use Korean.
@@ -4352,6 +4744,7 @@ The visual form is a compact full-width strip with bracketed quotation text and 
 
 The implementation adjusts the main header, reading progress, journal sticky navigation, current and archived portfolio headers, portfolio-show navigation and presentation stage dimensions. The notice is not inserted inside each page and is not dismissible. Existing page layouts retain their own independent content and interactions. The global announcement itself follows the shared site theme rather than overriding the intentionally dark styling of individual archived content.
 
+<!-- announcement:record {"en":"Verification and release boundary","ko":"검증 및 배포의 경계"} -->
 ### 4 December 2026: Verification and release boundary
 
 The interrupted implementation left a previously created component in the feature branch. The existing file was read and retained instead of overwriting it. Duplicate package-script registrations introduced during resumption were removed, leaving a single registration command, a single announcement regression suite invocation and a single export verifier invocation. The remaining changes were divided into small commits to preserve inspectable development history.
@@ -4403,12 +4796,15 @@ At the time of authoring this entry, the implementation and verification scripts
 <!-- announcement:entry {"anchor":"third-portfolio-dual-shader-arrival","en":"The Third Portfolio opens with a two-shader iris transition.","ko":"제3 포트폴리오에 두 셰이더를 잇는 홍채형 오프닝을 추가했습니다."} -->
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"Opening the Third Portfolio through two shaders","ko":"두 셰이더로 열리는 제3 포트폴리오"} -->
 ## Part XXXVII: Opening the Third Portfolio through two shaders
 
+<!-- announcement:record {"en":"Preserve the current edition while changing its first impression","ko":"현행 판본을 보존하면서 첫인상 변경"} -->
 ### 4 December 2026: Preserve the current edition while changing its first impression
 
 The owner selected [Shader Animation](https://21st.dev/@designali-in/components/shader-animation) and [ATC Shader](https://21st.dev/@xordev/components/atc-shader) in that order, with a natural opening transition. The existing entry on main was the winter-first seasonal journey, followed by the embedded independent archive, the narrative showcase, the coast and contact. Rather than replacing these sections or modifying the independent archived route and presentation routes, the new opening is composed directly before the seasonal journey in the current localized landing. Both language editions use the same scene; the existing global announcement retains its position above it.
 
+<!-- announcement:record {"en":"Port the source mathematics into one rendering surface","ko":"하나의 렌더링 표면으로 원본 수식 이식"} -->
 ### 4 December 2026: Port the source mathematics into one rendering surface
 
 The 21st.dev connector returned the actual component and demonstration sources for designali-in (demo 5625) and xordev (demo 6769). The first used Three.js and a channel-wise concentric ripple; the second used a WebGL2 fragment program with a fifty-step spatial accumulation. In `entry-shaders.ts` these formulas are adapted into one GLSL ES 3.00 fragment program, retaining the first effect's original colour-channel offsets, ripple spacing and moving phase and the second effect's rotated spatial samples and accumulated colour. A finite ripple denominator and bounded exponential reduce numerical singularities. The ATC time begins at the opening instead of accumulating through the preceding hold. The two sources and the absence of a separately declared license in their retrieved bundles are recorded in [third-party notices](../THIRD-PARTY-NOTICES.md); no new license is asserted for their original material.
@@ -4417,10 +4813,12 @@ The 21st.dev connector returned the actual component and demonstration sources f
 
 The timing model in `entry-shader-timing.ts` holds the first scene for 1.35 seconds, then eases a circular reveal over 1.65 seconds. The reveal radius is normalized against the farthest viewport corner, so portrait and landscape canvases reach a complete ATC frame. Only the soft boundary evaluates and mixes both shaders; the rest of the screen evaluates the corresponding scene. This produces a continuous iris opening in a single drawing surface rather than coordinating two independent animation loops or embedding external demos. The timing and mask are integration decisions, not parameters supplied by the owner. The last scene stays visible until the visitor scrolls or selects the entry link; native scrolling leads to the unchanged seasonal experience without forced navigation.
 
+<!-- announcement:record {"en":"Integrate playback and failure boundaries","ko":"재생 및 실패 경계의 통합"} -->
 ### 4 December 2026: Integrate playback and failure boundaries
 
 The client component `ShaderArrival.tsx` owns the WebGL2 program, one fullscreen triangle, resize observer, intersection observer and playback controls. The pixel budget is 900,000 and the device pixel ratio is capped at 1.5; actual performance still depends on the GPU. The clock pauses outside the viewport, in hidden tabs and on explicit pause. Reduced motion goes directly to a still ATC frame. Unsupported contexts, shader compilation failure and context loss retain a static CSS fallback and the localized link to the existing seasonal section. The link is a normal fragment link, and the pause button is keyboard accessible. Cleanup cancels the frame loop, disconnects observers, removes listeners and releases the created GPU objects. The existing dependencies and global layout are unchanged.
 
+<!-- announcement:record {"en":"Source checks and the release contract","ko":"소스 검사와 배포 계약"} -->
 ### 4 December 2026: Source checks and the release contract
 
 The existing edition regression suite is extended to check the ordering, the independent archive boundary, timing endpoints, monotonic opening and the pixel cap. A conceptual diagram is included above; it is not a captured frame. The connector environment could read GitHub and Cloudflare APIs, but the isolated shell could not resolve GitHub, so a local dependency installation, full Next.js build and browser-level visual check are not claimed. The existing native main trigger was inspected: it runs `npm ci && npm run build` and deploys the static export to the existing Worker. The journal registration uses the existing validator's normalized Git blob digest; the native build must independently accept it. The owner also requires the verified production URL and exact deployment identity in delivery responses. Actual build and deployment evidence belongs in [deployment](deployment.md) and [verification](verification.md), and a pending build must not be represented as a successful release.
@@ -4456,16 +4854,20 @@ The existing edition regression suite is extended to check the ordering, the ind
 <!-- announcement:entry {"anchor":"third-portfolio-solid-black-arrival","en":"The Third Portfolio removes the purple loading oval before its shader opening.","ko":"제3 포트폴리오 셰이더 진입 전 보라색 로딩 타원을 제거했습니다."} -->
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"Removing the unintended purple loading oval","ko":"의도하지 않은 보라색 로딩 타원 제거"} -->
 ## Part XXXVIII: Removing the unintended purple loading oval
 
+<!-- announcement:record {"en":"Trace the unwanted shape to the pre-render stage","ko":"렌더링 전 단계에서 불필요한 도형의 원인 추적"} -->
 ### 4 December 2026: Trace the unwanted shape to the pre-render stage
 
 After the dual-shader release, the owner reported a rough purple oval briefly appearing at the very beginning of the current Third Portfolio. Inspection of [ShaderArrival.module.css](../app/third-portfolio/ShaderArrival.module.css) found the literal radial gradient centered at 55% and 48%, beginning with the purple colour #62609a. The associated decorative fallback element in [ShaderArrival.tsx](../app/third-portfolio/ShaderArrival.tsx) was present in the initial HTML while the canvas was invisible. This is a direct source-level explanation consistent with the reported symptom: before WebGL initialization and its first draw, the browser can paint that gradient. The previous deployment's build verification did not establish actual first-paint appearance. The owner's report supplies that missing observation; this investigation does not claim a new browser capture.
 
+<!-- announcement:record {"en":"Make the first visible stage a solid black surface","ko":"첫 화면을 순수한 검은색 표면으로 정리"} -->
 ### 4 December 2026: Make the first visible stage a solid black surface
 
 The decorative fallback element and its gradient are removed entirely instead of merely delaying their appearance. The enclosing arrival stage uses pure black, #000, in the initial loading state and in the WebGL failure state. The canvas stays transparent until the existing initialization path has resized and drawn it, and becomes visible only in the ready state. No additional animation, spinner, or replacement shape is introduced. The existing entry link remains available if WebGL is unsupported or lost, while the pause control remains hidden until the renderer is ready. The ripple formula, ATC shader formula, iris timing, viewport bounds, seasonal journey, embedded archive, presentation pages and shared appearance logic are not changed. This is a targeted correction of the pre-render layer, not a redesign of the selected shaders.
 
+<!-- announcement:record {"en":"Isolate concurrent agent work and verify the candidate","ko":"동시 에이전트 작업 격리와 후보 검증"} -->
 ### 4 December 2026: Isolate concurrent agent work and verify the candidate
 
 During this task, the owner explicitly required isolated branches for concurrent agents and prohibited main updates without an explicit integration instruction. Accordingly the candidate is prepared on `fix/third-portfolio-solid-black-arrival-20261204` from the inspected main commit `a540c4a4988b8f647654bdca526a979d5d7af56f`. The repository's [agent instructions](../AGENTS.md) now make branch isolation and explicit integration authorization superior to the earlier automatic publication requirement. An open pull request is the handoff boundary; a general implementation or deployment request does not authorize merging. A concurrent change to the canonical journal must be reconciled while retaining each entry and its bilingual announcement, followed by registration of the combined source.
@@ -4497,8 +4899,10 @@ The new regression case in [the portfolio edition tests](../scripts/test-portfol
 <!-- announcement:entry {"anchor":"third-portfolio-shader-integration-and-release","en":"The Third Portfolio shader release and integration verification are documented.","ko":"제3 포트폴리오 셰이더 구현·통합·운영 검증의 상세 기록을 보완했습니다."} -->
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"Completing the shader opening's development, integration and release account","ko":"셰이더 오프닝의 개발·통합·배포 전 과정 기록 완결"} -->
 ## Part XXXIX: Completing the shader opening's development, integration and release account
 
+<!-- announcement:record {"en":"Preserve the reason for the opening and distinguish its successive revisions","ko":"오프닝의 변경 이유를 보존하고 각 리비전 구분"} -->
 ### 4 December 2026: Preserve the reason for the opening and distinguish its successive revisions
 
 This chapter continues [the two-shader implementation](#third-portfolio-dual-shader-arrival) and [the black-stage correction](#third-portfolio-solid-black-arrival). Those chapters describe their respective candidate states, not a final release receipt. The owner requested that the entire recent development sequence be recorded rather than leaving the implementation, two integrations and production evidence scattered across conversation responses and separate receipt files. The new account preserves the original chapters and the change in the owner's instructions over time. It does not replace the earlier narrative with a summary or change its historical anchors.
@@ -4507,36 +4911,42 @@ The initial request selected [designali-in's Shader Animation](https://21st.dev/
 
 The initial implementation was published as [e39cfa8](https://github.com/hslcrb/iris-theme/commit/e39cfa808a22ea6f55a6c98cd4b953082c0c7801) at 14:19:42 KST. At that time the repository required automatic main publication. Its native build completed successfully at 14:21:13 KST, with 18 passing journal and announcement tests, 400 headings per language and no untranslated Korean source fragments. [a540c4a](https://github.com/hslcrb/iris-theme/commit/a540c4a4988b8f647654bdca526a979d5d7af56f) added its release records at 14:23:30 KST. The first release was verified through the build and deployment APIs, not by watching the animation in a browser. Consequently the source-level implementation and the observed appearance on an actual visitor's first paint must remain distinct claims.
 
+<!-- announcement:record {"en":"Investigate the loading flash without rewriting the chosen shaders","ko":"선택한 셰이더를 다시 작성하지 않고 로딩 순간의 깜빡임 조사"} -->
 ### 4 December 2026: Investigate the loading flash without rewriting the chosen shaders
 
 The owner subsequently observed an unwanted purple oval at entry. Inspection of the then-published stylesheet identified the decorative fallback's radial gradient, beginning at #62609a and centered at 55% and 48%. Because the canvas initially has zero opacity, that decorative layer could be visible before client initialization and the first WebGL draw. This explained the reported symptom at source level and revealed a weakness in the initial design: the placeholder had its own conspicuous composition instead of simply reserving the background of the actual scene.
 
 The correction removed the fallback element in [ShaderArrival.tsx](../app/third-portfolio/ShaderArrival.tsx) and the corresponding gradient rule in [ShaderArrival.module.css](../app/third-portfolio/ShaderArrival.module.css). The stage now paints solid #000 while loading and on renderer failure. It keeps its canvas hidden until the existing initialization calls resize and draw and marks the renderer ready. The normal entry link remains available without WebGL. No new loading animation or artificial delay was introduced. Both the shader-math file and the timing model were intentionally left byte-identical to the original implementation, so the fix addresses the pre-render layer rather than the requested iris transition. The regression case was added to [test-portfolio-editions.mjs](../scripts/test-portfolio-editions.mjs) to detect reintroduction of the decorative gradient or loss of the readiness and navigation contract.
 
+<!-- announcement:record {"en":"Change the collaboration protocol while keeping automatic deployment","ko":"자동 배포를 유지하면서 협업 절차 변경"} -->
 ### 4 December 2026: Change the collaboration protocol while keeping automatic deployment
 
 During this correction the owner introduced a stronger collaboration requirement: different agents must be able to work independently, each using a distinct branch, and integration into main requires an explicit instruction. The earlier automatic-publication requirement could otherwise be interpreted as allowing every agent to integrate its changes without coordination. The new [AGENTS.md](../AGENTS.md) policy resolves that conflict by making task isolation and explicit integration authorization superior to routine publication. It forbids direct main ref updates, unapproved merges, auto-merge and production deployment of unintegrated work. It also requires preserving each author's canonical bilingual journal entry and announcement when concurrent changes overlap. Combined journal edits must be registered again after reconciliation, since the seal covers the complete source rather than an individual entry.
 
 The correction and policy changes were prepared on the isolated branch `fix/third-portfolio-solid-black-arrival-20261204` at [b2c43a9](https://github.com/hslcrb/iris-theme/commit/b2c43a956ab0b1ff6c103e5e3128f2d08fed9720), committed at 14:28:45 KST. The five changed files comprised the two arrival files, the regression suite, the canonical journal and the agent instructions. [PR #42](https://github.com/hslcrb/iris-theme/pull/42) was initially left open, rather than treating the correction request as permission to integrate. The existing main-only Cloudflare trigger was not altered. Isolation is a source-governance boundary, not a new hosting architecture.
 
+<!-- announcement:record {"en":"Integrate only the reviewed tree after explicit authorization","ko":"명시적 승인 후 검토한 트리만 통합"} -->
 ### 4 December 2026: Integrate only the reviewed tree after explicit authorization
 
 The owner's subsequent merge instruction authorized the pending correction PR. Before integration, the main ref, open PR list, candidate head, mergeability and canonical journal registration were checked. The base was [a540c4a](https://github.com/hslcrb/iris-theme/commit/a540c4a4988b8f647654bdca526a979d5d7af56f), the expected candidate was [b2c43a9](https://github.com/hslcrb/iris-theme/commit/b2c43a956ab0b1ff6c103e5e3128f2d08fed9720), and GitHub reported a clean merge. The PR was integrated at 14:35:00 KST as [b983152](https://github.com/hslcrb/iris-theme/commit/b983152b92259419f18769ad3a94a33cdb56cc98). A separate read of the resulting commit established that its tree was exactly `d74657af6386b3f0b5159615f78f51f893c291ca`, identical to the reviewed branch tree. There was no force update, conflict repair or replacement of another contributor's files.
 
 The merged commit was also checked directly for the solid black background, absence of gradients and fallback markup, initial loading state, hidden undrawn canvas, ready-state canvas visibility, resize and draw before readiness, retained entry link, fallback state, unchanged shader blob, unchanged timing blob and the presence of the regression test. These 12 direct source assertions passed. They are separate from executing the complete portfolio test suite and do not establish GPU output. The journal's registered revision `491ece1d9a337fdcfbb713e97d2cb710270b1fcd` matched the normalized Git blob digest before integration.
 
+<!-- announcement:record {"en":"Verify the corrective production build and preserve its receipt","ko":"수정 운영 빌드를 검증하고 배포 근거 보존"} -->
 ### 4 December 2026: Verify the corrective production build and preserve its receipt
 
 The corrective merge initiated native build `e27cb086-6126-48df-b8bb-c795195d4dd7`, which stopped successfully at 14:36:28 KST. The log reported 120 prepared journal images, 404 English headings and 404 Korean headings, zero untranslated source fragments in Korean, 18 passing journal and announcement tests and zero failures. The source passed optimized Next.js compilation and TypeScript; 35 static pages were generated. The postbuild checks verified all three complete journal exports and a single global announcement on 34 exported Next.js pages. The deployment uploaded 130 files and reused 660 previously uploaded files.
 
 The version recorded in that deployment log was `25194149-cfbd-41a6-9d8e-c7f2062bfcc1`. The independent deployment query returned `e8b6bfca-2a89-4c96-9883-25abd1e18c31` with all traffic assigned to that exact version. The domain query also associated the production hostname with the existing iris-theme Worker. The evidence is preserved in [deployment](deployment.md#solid-black-shader-arrival-native-production-release---4-december-2026) and [verification](verification.md#solid-black-shader-arrival-verification---4-december-2026). Build completion and active version identification are the verified facts; they do not substitute for a browser check of the purple flash.
 
+<!-- announcement:record {"en":"Complete the second integration and verify the final main checkpoint","ko":"두 번째 통합을 완료하고 최종 main 체크포인트 검증"} -->
 ### 4 December 2026: Complete the second integration and verify the final main checkpoint
 
 Following the new isolation policy, the corrective deployment receipt was committed separately as [758800f](https://github.com/hslcrb/iris-theme/commit/758800f0bf7d04c3129c411342b146ab6603dbd4) at 14:37:27 KST and submitted as [PR #43](https://github.com/hslcrb/iris-theme/pull/43). It contained only 17 added lines in the deployment record and 16 added lines in the verification record. The owner subsequently authorized all remaining integrations. A new PR listing showed that this was the only remaining open PR. Its exact head and clean merge status were checked and it was merged at 14:38:43 KST as [909c4e2](https://github.com/hslcrb/iris-theme/commit/909c4e2afd199149e10d9d52cee38daacfaafb82). The reviewed receipt tree and final main tree were identical, with tree ID `d84b314766a44066678c77493e80b86610168036`. The following PR listing returned zero open PRs. Comparing the two merge commits showed that only the two non-rendered receipt files changed. The journal and renderer were untouched.
 
 Although that receipt-only merge did not require new application content, the existing all-path main trigger automatically initiated build `e6c9c073-334e-4639-ba57-5d76624f92f9`. At the previous response this build was still initializing, and only the earlier corrective build had been verified active. The current journal task re-read its final build record and logs. It completed successfully at 14:41:09 KST. The canonical journal SHA-256 remained `92dc2544a50213e98fbc4f50522410914993aa74d7a47384f731f482a980e967`, providing independent evidence that the same journal content was built. The logs again confirmed 404 headings in each language, zero untranslated Korean fragments, 18 passing journal and announcement tests, optimized compilation, TypeScript, 35 static pages, the three complete journal exports and the single global announcement on 34 exported pages. The deploy step uploaded 128 files and reused 662 files. The logged version `3ede83bb-e23a-49d6-940f-ce7bfed9a633` matched the active deployment `52e195e5-ea77-4a98-9b70-9d4977a58327` at 100% traffic. The production domain mapping was independently confirmed again. This closes the previously pending final-main rebuild.
 
+<!-- announcement:record {"en":"Define the verified result, the remaining uncertainty and the next handoff","ko":"검증한 결과와 남은 불확실성 및 다음 작업의 인수인계 경계"} -->
 ### 4 December 2026: Define the verified result, the remaining uncertainty and the next handoff
 
 For this journal update, the exact final main source was read again. All 12 source assertions passed anew, including the unchanged GLSL blob and timing blob. GitHub and Cloudflare were queried separately so a successful Git merge was never used as a proxy for successful delivery. The verified application and journal release is available at the configured [current Korean portfolio](https://iristheme.rhee.life/third-portfolio/ko/) and [current Korean journal entry](https://iristheme.rhee.life/development/ko/#third-portfolio-solid-black-arrival). Earlier direct HTTP retrieval was unavailable; this pass establishes the configured domain, successful exact-source build and active version, not a new HTTP response or browser first-paint observation. The full portfolio-specific Node suite was not executed in this connector session. Actual device playback, visual confirmation that the oval is absent, and GPU performance remain outside the evidence collected. No new screenshot is claimed. No actual independent subagents were invoked; source inspection, bilingual writing, integrity checks and release review were conducted as distinct passes.
@@ -4596,18 +5006,22 @@ The present documentation work itself is a new task, not a continuation of the e
 <!-- announcement:entry {"anchor":"fullpage-scanline-ai-native-prelude","en":"Add a full-screen AI-native statement with Scanline Bloom","ko":"제3 포트폴리오에 셰이더와 AI 네이티브 문구 전환 추가"} -->
 <!-- journal:en -->
 
+<!-- announcement:record {"en":"An AI-native statement between the opening and the seasons","ko":"오프닝과 사계절 사이의 AI 네이티브 선언"} -->
 ## Part XL: An AI-native statement between the opening and the seasons
 
+<!-- announcement:record {"en":"Establish the transition boundary","ko":"화면 전환의 경계 설정"} -->
 ### 4 December 2026: Establish the transition boundary
 
 The owner requested a full-screen transition between the current shader opening and the former four-season 3D hero. Three supplied reference frames showed successive stages of text resolving from blur into legible lines. The white reference surface was not to be reproduced. The selected background was [Scanline Bloom by kedhareswer](https://21st.dev/@kedhareswer/components/scanline-bloom). The initial placeholder copy was superseded by the owner's explicit three-line AI-native statement. The Korean words are retained literally, while the English edition uses an editorial translation.
 
+<!-- announcement:record {"en":"Integrate the source and protect the seasonal track","ko":"원본 통합과 사계절 스크롤 보호"} -->
 ### 4 December 2026: Integrate the source and protect the seasonal track
 
 The current [portfolio composition](../app/third-portfolio/PortfolioExperience.tsx) places ShaderArrival before SeasonsJourney. The latter is a long native-scroll track with a sticky WebGL viewport, so making the whole document a conventional transformed fullPage slide would risk breaking its progress calculation. The existing dependency already pins fullPage.js 4.0.41 and exposes a shared loader. The new [FullpagePrelude](../app/third-portfolio/FullpagePrelude.tsx) uses that loader in native-scroll mode for the opening pair, with a bounded smooth wheel transition to the next section. The seasonal track and the archive remain outside the prelude. The opening link now targets the statement rather than skipping it.
 
 The [Scanline Bloom source](../app/third-portfolio/ScanlineBloom.tsx) was retrieved directly from the component registry and attributed to its author. The BloomStatement wrapper mounts the shader when the statement intersects the viewport and removes it when it leaves, limiting GPU work outside the scene. The dark red ink, softer highlights, dark surface, disabled frame and pointer lens are deliberate adaptations rather than changes to the original shader mathematics. The [local stylesheet](../app/third-portfolio/FullpagePrelude.module.css) layers a dark scrim below the centered words and staggers their opacity, blur and translation. Reduced-motion styling removes the reveal transitions and the wheel controller yields to ordinary scrolling.
 
+<!-- announcement:record {"en":"Verification and concurrent integration limits","ko":"검증 및 동시 작업 통합의 한계"} -->
 ### 4 December 2026: Verification and concurrent integration limits
 
 The work is recorded on the isolated agent/third-portfolio-scanline-transition-20261204 branch. The original registry source and the integration files were committed through GitHub. The existing journal and announcement mechanism were examined and this bilingual entry registers the new notice. The full dependency build, real WebGL output, fullPage lifecycle interactions, mobile touch gestures and Cloudflare release have not been executed or verified in this connector-only pass. In particular, the native-scroll configuration and custom wheel handoff require real browser regression testing; no visual screenshot is claimed. The English copy and muted red palette are implementation choices. At the time of the isolated pass, main and production were intentionally unchanged pending authorization. The owner subsequently explicitly authorized merging all open pull requests in this repository and reiterated that the background must be the specified Scanline Bloom component. PR 45, containing the earlier shader integration and release account, was merged first. A fresh registry retrieval was compared byte for byte with the committed shader after excluding its attribution comment and matched exactly. This entry is renumbered to Part XL to preserve the distinct Part XXXIX from PR 45; both records and announcements remain in the reconciled source. No new build or production deployment is claimed in this integration record.
@@ -4638,20 +5052,24 @@ The work is recorded on the isolated agent/third-portfolio-scanline-transition-2
 <!-- announcement:entry {"anchor":"third-portfolio-scanline-parallel-integration-and-recovery","en":"Document the Scanline Bloom integration and successful build recovery.","ko":"Scanline Bloom 병렬 작업 통합과 빌드 실패·복구 과정을 기록했습니다."} -->
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"Parallel integration and recovery of the Scanline Bloom release","ko":"Scanline Bloom 릴리스의 병렬 통합과 빌드 복구"} -->
 ## Part XLI: Parallel integration and recovery of the Scanline Bloom release
 
+<!-- announcement:record {"en":"Identify the simultaneous work and its integration boundary","ko":"동시 작업과 통합 경계의 확인"} -->
 ### 4 December 2026: Identify the simultaneous work and its integration boundary
 
 The owner requested the remaining pull requests to be merged. At the beginning of that integration pass, the inspected main head was [909c4e2](https://github.com/hslcrb/iris-theme/commit/909c4e2afd199149e10d9d52cee38daacfaafb82), with two open pull requests targeting that same base. [PR #45](https://github.com/hslcrb/iris-theme/pull/45) contained the completed shader opening and solid-black correction narrative, together with its release evidence. [PR #44](https://github.com/hslcrb/iris-theme/pull/44) introduced the AI-native statement and its Scanline Bloom background. Both independently appended a Part XXXIX to the canonical journal and registered an announcement for their respective complete source. The two code changes were largely separable, but their journal appends and revision seals overlapped. Preserving either branch's seal without recomputing it after combining the entries would have violated the publishing contract.
 
 The first integration inspection recovered the actual heads `da1e4fd21625a0bfd3c38e28d5cabebf26f79bde` and `294bdda49b42469a7cf09f1fa33eb7e8ea12c3ef`. It inspected both diffs and validated their journal registrations against the normalized Git blob digests. An integration candidate was prepared in memory to preserve both entries, give them distinct chapter numbers, and check the source compatibility of the opening. Before publishing it, a fresh main read rejected its stale base. This was a protective precondition failure, not a failed production deployment. No branch or commit from that candidate was published and no existing branch was overwritten. The change in main required a fresh inspection rather than repeating the same write.
 
+<!-- announcement:record {"en":"Establish what the other agent actually merged","ko":"다른 에이전트가 실제 통합한 내용의 확인"} -->
 ### 4 December 2026: Establish what the other agent actually merged
 
 The subsequent GitHub inspection showed that the parallel agent had already integrated the two requests. The documentation PR was merged first at 14:54:14 KST as [50bc6ac](https://github.com/hslcrb/iris-theme/commit/50bc6acb7b48f442e93ce43569488473bf2e313f). The Scanline branch then received reconciliation commit [d2b9683](https://github.com/hslcrb/iris-theme/commit/d2b96830f40d81a42df48ed297979d041695c45d) at 14:55:34 KST. Its parents contain the original Scanline journal commit and the newly integrated documentation source. At 14:55:46 KST PR #44 was merged as [622479b](https://github.com/hslcrb/iris-theme/commit/622479b7e56669be302924d15d3dca76bf7ec335), tree `243ede4a27cdfb74e26c3cc27bd2ad4fb838484c`. The API then returned zero open pull requests. The checking agent stopped its competing integration attempt, because the requested result was already present. It did not attribute those merge operations to itself.
 
 The resulting journal retains Part XXXIX for the previous shader release account and Part XL for the AI-native declaration. Their explicit anchors, language pairs and announcements remain separate. Its registered normalized digest is `b671b428e2808ca3de678354f29132bf18766606`, which was independently recalculated and matched. Part XL records the other agent's fresh registry comparison of Scanline Bloom and the attributed local file, excluding the attribution comment. That recorded comparison is historical evidence from the implementing agent, not a newly performed external retrieval in this documentation pass.
 
+<!-- announcement:record {"en":"Inspect the combined portfolio rather than assume that a clean merge proves behavior","ko":"충돌 없는 병합을 동작 검증으로 간주하지 않고 통합 포트폴리오 검사"} -->
 ### 4 December 2026: Inspect the combined portfolio rather than assume that a clean merge proves behavior
 
 In the integrated [PortfolioExperience.tsx](../app/third-portfolio/PortfolioExperience.tsx), the opening pair is enclosed by FullpagePrelude before SeasonsJourney. [FullpagePrelude.tsx](../app/third-portfolio/FullpagePrelude.tsx) registers the two sections through the existing fullPage loader with native scrolling, while its bounded wheel controller handles navigation between them. The seasonal track remains outside that wrapper. The statement preserves the owner's exact Korean wording: 새로운 AI 네이티브, 이전까지 경험하지 못했던, 보다 올라운더의 인재. Its English copy is an editorial translation. [ShaderArrival.tsx](../app/third-portfolio/ShaderArrival.tsx) now links to the statement instead of directly skipping to the seasons. The earlier solid-black loading stage still has no decorative gradient or fallback element.
@@ -4660,18 +5078,21 @@ The [Scanline Bloom source](../app/third-portfolio/ScanlineBloom.tsx) is retaine
 
 The verification pass repeated 12 direct source assertions against the exact merged commit. These covered the new composition, solid black stage, absence of the unwanted gradient and decorative markup, updated navigation destination, matching statement anchor, exact Korean lines, native-scroll configuration, visibility-gated shader mounting, reduced-motion styling, registry attribution and fullPage cleanup call. All assertions passed. This means those expected source patterns exist; it does not establish that a visual animation, touch gesture or wheel interaction behaves correctly at runtime.
 
+<!-- announcement:record {"en":"Investigate the failed native build and retry the exact source","ko":"자체 빌드 실패 조사와 동일 소스 재시도"} -->
 ### 4 December 2026: Investigate the failed native build and retry the exact source
 
 The intermediate documentation merge received a successful native build `ed351012-ca5d-4e98-9184-3ec99d7639b8` at 14:55:38 KST. The final Scanline merge then triggered build `5cded29a-cf9a-4cd7-91c4-d27d507d5747` at 14:55:48 KST. Unlike the intermediate build, this attempt ended unsuccessfully at 14:59:02 KST. The build log reported two Turbopack errors from the root layout's Google Fonts integration: Cormorant Garamond and Manrope could not be fetched. The errors occurred in the existing next/font dependency on external font delivery, not in an identified shader or announcement compilation failure. The log establishes the failed font retrieval but does not establish a definitive network-side cause.
 
 The failed build did not displace the previously active production deployment. Rather than altering the root layout, introducing unrelated font changes, bypassing the journal gate or manually uploading assets, the agent used Cloudflare Workers Builds' native retry operation for the identical main commit. Retry `a20325bc-70cb-458c-b078-76d27c381888` was created at 14:59:44 KST and retained the source `622479b7e56669be302924d15d3dca76bf7ec335`. This distinguishes a recovery of the existing release pipeline from a new implementation. The font request succeeded on the retry; the decision to retry did not require changing the approved source. The dependency on external font retrieval remains a potential future reliability issue, even though the second attempt succeeded.
 
+<!-- announcement:record {"en":"Verify the successful release independently of GitHub","ko":"GitHub와 독립적으로 성공한 운영 배포의 검증"} -->
 ### 4 December 2026: Verify the successful release independently of GitHub
 
 The retry completed successfully at 15:01:18 KST. The build compiled canonical Markdown SHA-256 `14857df42c052ef9aefcd3f2ba9c11ab3f67987c7461e5d1a0d69263efd9e3fc`, prepared 120 journal images and reported 416 English headings and 416 Korean headings, with zero untranslated Korean source fragments. All 18 journal and announcement tests passed. Next.js optimized compilation and TypeScript finished, 35 static pages were generated, and postbuild verified all three full journal exports and the single announcement on 34 exported Next.js pages. The native deploy command uploaded 132 assets and reused 658.
 
 The deployment log reported version `11a20a92-900a-494a-8a01-e62020b7b7ed`. An independent Cloudflare deployment query returned active deployment `0db6b03e-39b7-4e2f-a9b8-065aa8da995c`, assigning 100% traffic to exactly that version. The production domain mapping associates iristheme.rhee.life with the iris-theme Worker. The result was also recorded in [the integration PR discussion](https://github.com/hslcrb/iris-theme/pull/44#issuecomment-7402996221). Subsequent checks in this documentation task obtained the same successful build, exact source and active version again. The [deployment receipt](deployment.md#scanline-bloom-parallel-integration-and-recovery---4-december-2026) and [verification receipt](verification.md#scanline-bloom-integration-verification---4-december-2026) preserve these separate source and release identities.
 
+<!-- announcement:record {"en":"Leave the outstanding regression work explicit","ko":"남은 회귀 검증 작업을 명시"} -->
 ### 4 December 2026: Leave the outstanding regression work explicit
 
 The integrated [portfolio regression suite](../scripts/test-portfolio-editions.mjs) still contains two assertions against the previous composition and the previous seasonal fragment link. The actual component now uses FullpagePrelude and the statement destination. A direct comparison of the committed assertion patterns with the committed component strings returned a mismatch in both cases. The native production prebuild runs the journal suite, not the entire portfolio-specific suite, which explains why successful production compilation does not resolve this discrepancy. Updating those regression expectations should be a subsequent isolated change that preserves the new statement and the original black-stage checks.
@@ -4731,14 +5152,17 @@ The browser restriction in [AGENTS.md](../AGENTS.md) was respected. This pass di
 <!-- announcement:entry {"anchor":"ai-native-staggered-blur-reveal","en":"Document the AI-native statement's typography, staggered reveal and visual diagrams.","ko":"AI 네이티브 선언문의 타이포그래피, 순차 블러 해제 효과 및 SVG 도식을 기록했습니다."} -->
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"The typography and staggered blur reveal of the AI-native statement","ko":"AI 네이티브 선언문의 타이포그래피와 순차 블러 해제"} -->
 ## Part XLII: The typography and staggered blur reveal of the AI-native statement
 
+<!-- announcement:record {"en":"Identify the actual text effect, separately from the background","ko":"배경과 분리하여 실제 텍스트 효과 확인"} -->
 ### 4 December 2026: Identify the actual text effect, separately from the background
 
 The owner asked which effect was applied specifically to the three-line statement ending in 보다 올라운더의 인재 and requested its development account. This is a source inspection and documentation task, not a request to replace the existing effect. The exact inspected main commit is [5bc9108](https://github.com/hslcrb/iris-theme/commit/5bc9108b35dbe669fccb738f0822a9665abba9e7). The previous chapters explain the shader arrival, Scanline Bloom integration and concurrent merge. This chapter isolates the text's own implementation so a later developer does not mistakenly attribute its reveal to the background shader, the page-scrolling library or the older typewriter effect.
 
 The statement is implemented by BloomStatement inside [FullpagePrelude.tsx](../app/third-portfolio/FullpagePrelude.tsx), with its animation in [FullpagePrelude.module.css](../app/third-portfolio/FullpagePrelude.module.css). It renders a real HTML heading with three separate span elements, in their original order. The Korean strings are 새로운 AI 네이티브, 이전까지 경험하지 못했던, 보다 올라운더의 인재. The English edition renders its existing editorial translation. The text is already present in the rendered markup rather than being assembled a character at a time or drawn into the WebGL canvas. A descriptive name for this combination is Staggered Blur Reveal, or staggered focus reveal; the implementation does not import a separately named animation component.
 
+<!-- announcement:record {"en":"Derive the starting state and the reveal clock from the stylesheet","ko":"스타일시트에서 시작 상태와 등장 시간 모델 도출"} -->
 ### 4 December 2026: Derive the starting state and the reveal clock from the stylesheet
 
 The heading's span elements are block-level elements inside a centered grid. The stylesheet applies CSS transitions to three properties, opacity, filter and transform, each with a duration of 0.85 seconds and the standard CSS ease timing function. In the inactive state the selector for the false visibility attribute sets opacity to 0.08, filter to blur(12px), and transform to translateY(12px). Once the attribute becomes true, those overrides no longer match. The properties transition to their ordinary values: full opacity, no blur and no translation. The result is a faint, blurred line rising slightly into focus, rather than a typewriter, clip-path wipe, animated text gradient or per-character effect.
@@ -4751,6 +5175,7 @@ The first line has the default zero delay, the second has a delay of 0.16 second
 
 The same delays belong to the spans themselves rather than to a forward-only keyframe sequence. Consequently they also apply to a transition back toward the inactive state. A rapid change in visibility can interrupt an in-progress transition; this source does not implement a once-only playback latch or an independent timeline. Those are properties of the existing design, not newly reported visual failures.
 
+<!-- announcement:record {"en":"Trace visibility, semantic markup and the separate animation layers","ko":"가시성, 의미론적 마크업 및 독립적인 애니메이션 계층 추적"} -->
 ### 4 December 2026: Trace visibility, semantic markup and the separate animation layers
 
 BloomStatement initializes its React visibility state to false. Its effect observes the statement element using IntersectionObserver with a threshold of 0.25 and updates the state from the entry's isIntersecting flag. React reflects the state in the data-visible attribute and conditionally mounts the separate Scanline Bloom background. The observer configuration includes a 25 percent threshold, but the callback does not compare intersectionRatio with that threshold; it reads isIntersecting. It would therefore be inaccurate to promise that the text always begins at exactly 25 percent of the element's area. Initial observations and boundary crossings can also influence the callback. The observer is disconnected when the component is unmounted.
@@ -4763,6 +5188,7 @@ The heading uses responsive typography from 25 pixels through a viewport-relativ
 
 For reduced-motion users, the media query forces the lines to full opacity, removes blur and translation, and disables their transitions. Thus the default hidden visual style does not require an animation in that mode. The separate scrolling controller also yields to ordinary scrolling when its reduced-motion query matches. This does not prove all accessibility or keyboard behavior, but the text remains semantic HTML and has an explicit reduced-motion treatment.
 
+<!-- announcement:record {"en":"Verify the source and distinguish the previous release from this document","ko":"소스 검증 및 이전 릴리스와 이번 문서의 구별"} -->
 ### 4 December 2026: Verify the source and distinguish the previous release from this document
 
 The inspection checked 13 source-level conditions against the exact main commit: initially false visibility, the observer threshold and its actual callback, one span per line, the visibility attribute, the three-property transition, the inactive property values, both stagger delays, reduced-motion rules, the entry link destination, absence of a text-motion library import, and the Pretendard GOV font scope. All matched. The timing values were independently calculated from the CSS durations and delays. No application code was modified and no new implementation defect was claimed from these checks. Actual browser playback, computed styles, intersection timing, responsive screenshots and GPU output were not inspected. The older regression and Bloom layout concerns remain documented in [Part XLI](#third-portfolio-scanline-parallel-integration-and-recovery). The current task does not correct those separate issues.
@@ -4823,12 +5249,15 @@ BloomStatement는 React 가시성 상태를 false로 초기화한다. 효과 훅
 <!-- announcement:entry {"anchor":"ai-native-reveal-visual-evidence","en":"Add SVG diagrams for the AI-native text timing, properties and rendering layers.","ko":"AI 네이티브 문구의 밀리초 타임라인, 속성 상태 및 렌더링 계층 SVG 도식을 추가했습니다."} -->
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"Making the AI-native reveal visually inspectable","ko":"AI 네이티브 등장 효과를 시각적으로 검증 가능한 개발기로 확장"} -->
 ## Part XLIII: Making the AI-native reveal visually inspectable
 
+<!-- announcement:record {"en":"Resume the interrupted documentation handoff","ko":"중단된 문서화 작업의 인계와 재개"} -->
 ### 4 December 2026: Resume the interrupted documentation handoff
 
 The owner resumed the preceding conversation, explicitly requested that the millisecond diagram and other supporting diagrams be included in the development account, and authorized merging all open pull requests. A second message reported a message-stream error and asked for slower, smaller steps. The repository was checked again instead of treating the previous answer as evidence of completion. The inspected main commit was [5bc9108](https://github.com/hslcrb/iris-theme/commit/5bc9108b35dbe669fccb738f0822a9665abba9e7); [PR 47](https://github.com/hslcrb/iris-theme/pull/47) was open and mergeable with head [27ac826](https://github.com/hslcrb/iris-theme/commit/27ac8263b937390f0f3b47f9e74cec89529c154f), and was the only open PR in the initial listing. The journal on that head contained 4,842 lines and already explained the CSS values, observer and separate WebGL layer, but Part XLII had no image references. Earlier chapters did have screenshot and SVG evidence. Thus the missing material was the visual evidence for this particular explanation, not an absence of the prose itself.
 
+<!-- announcement:record {"en":"Convert the stylesheet and component into three explanatory SVGs","ko":"스타일시트와 컴포넌트를 세 개의 설명 SVG로 전환"} -->
 ### 4 December 2026: Convert the stylesheet and component into three explanatory SVGs
 
 The source in [FullpagePrelude.module.css](../app/third-portfolio/FullpagePrelude.module.css) and [FullpagePrelude.tsx](../app/third-portfolio/FullpagePrelude.tsx) was inspected again. The first figure in Part XLII is a state comparison: opacity 0.08 to 1, blur(12px) to none, and translateY(12px) to none. It records the same 850 ms CSS ease transition for all three properties and the reduced-motion override. It does not draw an invented linear interpolation or represent a sampled easing curve. The ordinary final transform is represented as none rather than implying that an explicit translateY(0px) declaration exists.
@@ -4837,6 +5266,7 @@ The second figure is a scaled millisecond timeline. Its horizontal coordinate is
 
 The third figure separates the observer callback, React state, data-visible attribute and CSS from the three display layers. It records the configured threshold .25 and the actual isIntersecting callback, without treating 25 percent as an experimentally established trigger. The foreground is an HTML h2 with three spans, the radial scrim is behind it at z-index -1, and the conditionally mounted Scanline Bloom layer is behind the scrim at z-index -2. FullPage registration and native scrolling move the viewport; they are not the text animation engine. The diagram is a structural model, not a GPU render or a browser screenshot.
 
+<!-- announcement:record {"en":"Preserve bilingual publishing and prepare the authorized integration","ko":"한·영 공개 구조 보존 및 승인된 통합 준비"} -->
 ### 4 December 2026: Preserve bilingual publishing and prepare the authorized integration
 
 The three original vector assets are stored in docs/images/development with explicit dimensions, viewBox, accessible SVG titles and descriptions, and bilingual labels. Both language blocks in Part XLII receive the same three relative Markdown image references in corresponding positions, with localized alternative text. Existing paragraphs, earlier chapters and the historic commit ledger are retained. This separate chapter records why the figures were added rather than silently rewriting the earlier account. The announcement for the amended chapter is updated, and this follow-up receives its own unique announcement.
@@ -4873,8 +5303,10 @@ The initial read-only connector inspection encountered an argument-name mismatch
 <a id="integrated-history-reader-20261204"></a>
 <!-- announcement:entry {"anchor":"integrated-history-reader-20261204","en":"Trilingual integrated history reader and build input","ko":"한영일 통합 역사 리더와 빌드 원천 추가"} -->
 <!-- journal:en -->
+<!-- announcement:record {"en":"An evidence-linked integrated history reader","ko":"근거와 연결되는 통합 역사 리더"} -->
 ## Part XLIV: An evidence-linked integrated history reader
 
+<!-- announcement:record {"en":"Preserving the original journal while adding the history reader","ko":"기존 개발기를 보존하며 역사 리더 추가"} -->
 ### 4 December 2026: Preserving the original journal while adding the history reader
 
 The owner requested a Korean, English and Japanese history compiled from a single Markdown source, without rewriting the existing portfolio copy or replacing previous journal entries. The current main was inspected at f114145ef58a05c7f10bbcd93c6a9d4c46617588. The existing bilingual journal compiler and announcement rules were preserved. A new supplementary [integrated history source](./integrated-development-history.md) uses matched section and evidence identifiers for its three languages; this task entry records implementation rather than duplicating that history. The new reader reuses the journal stylesheet and global appearance tokens. A generator accepts a restricted Markdown grammar, checks source and evidence parity, serializes text as React data rather than executable markup, and generates TSX in the ignored artifacts directory. The package scripts request generation before development, typechecking and the existing prebuild sequence; the reader is designed for the separate development/integrated-history route. Existing portfolio and archived card files are unchanged.
@@ -4882,6 +5314,7 @@ The owner requested a Korean, English and Japanese history compiled from a singl
 The partial investigation used pinned files, recent commit metadata and two comparisons. The first attempt to construct a Git tree used an incorrect commit metadata shape and stopped before the tree write; the subsequent Git data endpoint supplied the correct tree. The source and generator were committed separately. In the connector JavaScript runtime the actual generator functions accepted five matched sections in each language and nine evidence links, rejected five malformed inputs and demonstrated Korean-source changes without changing the other two language editions. The separate Node test command and full Next.js build were not executed. A local git ls-remote command failed with exit 128 and the message Could not resolve host: github.com; the available Node v22.16.0 is also below the documented minimum. Full ancestry, visual inspection, typechecking, browser accessibility and export verification remain outstanding. No browser automation, production deployment, merge or independent subagent is claimed. The announcement revision is computed with Git blob SHA-1 over the normalized source, matching the existing registration algorithm; the npm registration command itself is not executed in this environment.
 
 
+<!-- announcement:record {"en":"P09 review follow-up","ko":"P09 리뷰 보완"} -->
 ### 5 December 2026: P09 review follow-up
 
 On Node v22.16.0, `node scripts/compile-integrated-history.mjs` generated the trilingual TSX (exit 0); `node --test scripts/test-integrated-history.mjs` passed 4 of 4 tests (exit 0). A scoped Python count confirmed zero U+2014 characters in the Markdown, compiler, test and generated TSX. The source had 16 occurrences and the compiler had one. Git blob hashes matched the fetched baseline and the tested replacements; the generated TSX blob hash is 595ff5a3db811b81947e4c6819ae2a7840cd44b3. The generator output remains ignored under the existing artifacts policy. The one-evidence-per-paragraph rationale is documented in each language.
@@ -4911,14 +5344,17 @@ Node v22.16.0에서 `node scripts/compile-integrated-history.mjs`로 삼언어 T
 <!-- announcement:entry {"anchor":"third-portfolio-coastal-gallery-20261205","en":"Add an interactive cinematic coastal gallery to the Third Portfolio.","ko":"제3 포트폴리오에 인터랙티브 시네마틱 해안 갤러리를 추가했습니다."} -->
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"A cinematic coastal gallery as an independent Third Portfolio route","ko":"제3 포트폴리오의 독립 시네마틱 해안 갤러리"} -->
 ## Part XLV: A cinematic coastal gallery as an independent Third Portfolio route
 
+<!-- announcement:record {"en":"Establish the motion brief and preserve the private reference","ko":"모션 요구사항 확정 및 비공개 레퍼런스 보호"} -->
 ### 5 December 2026: Establish the motion brief and preserve the private reference
 
 The owner supplied a private seven-second motion reference as the design specification for an independent Third Portfolio page. The assignment was not to embed the video, copy its filename or publish its frames. It was to rebuild the sequence in React with independently sourced photographic assets and actual web interactions. The existing portfolio, its shader arrival, the winter-first seasonal journey, the archived edition and the presentations are not replacement targets. The inspected main head was [44dafab](https://github.com/hslcrb/iris-theme/commit/44dafabe9afe83def5c00cd060af4329e3861e3e). The existing journal and the mandatory announcement and isolation rules were read before creating the task branch. The chosen route is [/third-portfolio/coastal-gallery/](/third-portfolio/coastal-gallery/). Its title and path describe this implementation rather than the identity of the private material.
 
 The reference stream measured 720 × 406 pixels, 30 frames per second, seven seconds and 210 video frames, with no audio stream. The frames were decoded locally and examined as seven numbered contact sheets: three sheets sampled at every third frame and four sheets covering the remaining frames. A separate numerical pass measured mean absolute RGB change between every adjacent pair on downsampled 180 × 102 images. These are motion-analysis measurements, not a similarity score for the implementation. The greatest single adjacent-frame difference was about 59.56 intensity units at frame 68, followed by 59.17 at frame 69. Frame 124 registered about 50.74 during the extraction. Both the source images and the contact sheets remained private. Only the derived timing and structural observations are published here.
 
+<!-- announcement:record {"en":"Derive a continuous scene rather than a slideshow","ko":"슬라이드쇼가 아닌 연속 장면 도출"} -->
 ### 5 December 2026: Derive a continuous scene rather than a slideshow
 
 Frames 0 to approximately 42 establish the curved wall with large, skewed photographic cards entering from the left and progressively smaller cards receding to the right, surrounded by a near-black warm background. The card pattern advances continuously and the first right-side caption appears around frame 29 (0.97 seconds). A second caption emerges around frames 45 to 52. Between roughly 1.5 and 2.2 seconds the far wall opens and a warm light pool begins to appear under a distant visitor. Frames 66 to 73 (2.20 to 2.43 seconds) contain the largest adjacent-image differences as the camera moves from the extreme lateral perspective toward the open gallery. The camera continues into a high, overhead view around frames 80 to 85, then lowers again behind the visitor around frames 94 to 104. By approximately 3.5 seconds the wall and visitor are relatively stable.
@@ -4927,6 +5363,7 @@ Frames 114 to 120 show the chosen card disappearing from the wall and leaving an
 
 ![Derived scene timing, projection, extraction and strip sequence](images/development/coastal-gallery-motion-20261205.svg)
 
+<!-- announcement:record {"en":"Construct the React scene, projective geometry and photographic cards","ko":"React 장면, 사영 기하 및 사진 카드 구현"} -->
 ### 5 December 2026: Construct the React scene, projective geometry and photographic cards
 
 The first isolated commit [a96d878](https://github.com/hslcrb/iris-theme/commit/a96d878a989f97d5d19227ebd3196d74c9cb8a63) adds the route, scoped CSS, React component, photographic data and a separate motion model. In [gallery-motion.ts](../app/third-portfolio/coastal-gallery/gallery-motion.ts), the initial scene uses an exponential horizontal compression and a decreasing vertical envelope. The wall view uses a curved upper and lower boundary and a changing overhead factor. The two sets of coordinates are blended with a smooth interpolation rather than switching between two DOM layouts. Each of 27 columns and six rows has a 240 × 144 logical card; the gaps are defined before projection. The four target corners determine a homogeneous CSS matrix3d transform, including perspective coefficients, not merely a uniform translate and scale. The model hides cards whose bounds lie beyond the viewport and computes the destination card from the same slot geometry. A separate target quadrilateral adapts the extracted composition to portrait screens.
@@ -4935,12 +5372,14 @@ The first isolated commit [a96d878](https://github.com/hslcrb/iris-theme/commit/
 
 The chosen replacements are free photographs listed under the [Unsplash License](https://unsplash.com/license): [Amalfi, Michael Martinelli](https://unsplash.com/photos/amalfi-coast-on-the-water-ZzC2lAVatZE), [Hydra, Denisa](https://unsplash.com/photos/a-sailboat-in-the-water-near-a-rocky-shore-1d44vsIObh8), [Cassis, Antoine LE](https://unsplash.com/photos/rocky-shoreline-with-blue-ocean-and-green-hills-yx_TsMFn-rQ), [Porto, Sergei Gussev](https://unsplash.com/photos/a-large-body-of-water-next-to-a-city-Ugf4r01cDPQ), and [Kotor, Eline Vanstraelen](https://unsplash.com/photos/calm-bay-surrounded-by-rugged-mountains-and-a-small-town-G5d4U1k8Obo). The source pages identify their locations and license. The image URLs were obtained from the corresponding source pages; the Amalfi, Porto and Kotor image responses were visually inspected, while the Hydra and Cassis direct-image requests returned an access error in the research tool. The application requests the public image endpoints at runtime with existing local water or architecture images as CSS fallbacks. The private footage does not supply the postcard textures. The credited images illustrate the experience, not photographs or travels claimed by the owner.
 
+<!-- announcement:record {"en":"Refine extraction and provide real interaction","ko":"추출 과정 보완 및 실제 인터랙션 제공"} -->
 ### 5 December 2026: Refine extraction and provide real interaction
 
 The second isolated commit [8fd9875](https://github.com/hslcrb/iris-theme/commit/8fd98756bda8e862b795739fa009c0f55196e6cc) responds to the closer frame review. The original extraction model started expanding at 3.78 seconds; the inspected frames show the vacant wall slot persisting first. The slot is now hidden at 3.78 seconds, the close card becomes visible at 3.98 seconds and the position eases to its target by 4.18 seconds. A nested CSS rotor exposes a dark reverse before returning to the paper face over 4.03 to 4.17 seconds. Each later strip has a front and back face, its own 12 millisecond offset and a 170 millisecond eased rotation; the seams become visible near mid-flip. The last of ten strips settles within 278 milliseconds. The title and source link follow the chosen destination rather than requiring a different page or video.
 
 The sequence plays once and holds the final state. The user can pause, play, replay, seek through the seven-second timeline, select a destination from the index, use the previous and next controls or choose the projected wall slot. The index pauses the clock and returns focus on selection or Escape. Invisible detail controls are hidden from interaction before their reveal. A reduced-motion preference selects a stable card view instead of automatically traversing the scene; resizing recomputes the matrices and the frame request, resize observer and listeners are cleaned up on unmount. The original reference had no audio stream, so no fictional sound switch or music was added. The destination index and transport controls are deliberate usability additions to an otherwise cinematic composition. The separate route does not change the existing portfolio entry flow.
 
+<!-- announcement:record {"en":"Verify the numerical model and distinguish the remaining browser work","ko":"수치 모델 검증 및 남은 브라우저 검증의 구분"} -->
 ### 5 December 2026: Verify the numerical model and distinguish the remaining browser work
 
 The local Git network path was attempted first for dependency installation and full application verification; git ls-remote exited 128 with the literal error Could not resolve host: github.com. The connected GitHub API remained available, allowing the implementation, verification source and journal to be committed on the isolated branch. Node v22.16.0 and a local TypeScript compiler were available, but the repository checkout and locked dependency tree were not. The numerical model and tests were reproduced locally and their exact Git blob identities were checked against the branch: motion source 5382fac825cedad5e2f49531625326261b24ac2e and test source 583cd4b3ca6d7998ae0ba8fc617d3b383e78df72. The initial model was checked before the extraction revision and the revised model was independently rechecked afterward.
@@ -4995,12 +5434,15 @@ node --experimental-strip-types --disable-warning=ExperimentalWarning --test gal
 <!-- announcement:entry {"anchor":"coastal-gallery-api-delivery-and-pr-reconciliation","en":"Document the gallery API delivery and reconcile its review branch.","ko":"해안 갤러리의 GitHub API 작업 과정과 PR 충돌 정리를 기록했습니다."} -->
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"Delivering the coastal gallery through Git objects and preserving concurrent work","ko":"Git 객체를 이용한 해안 갤러리 공개와 병렬 작업 보존"} -->
 ## Part XLVI: Delivering the coastal gallery through Git objects and preserving concurrent work
 
+<!-- announcement:record {"en":"Local execution and remote source publication","ko":"로컬 실행과 원격 소스 공개의 구분"} -->
 ### 5 December 2026: Local execution and remote source publication
 
 The owner requested a fuller development account and PR maintenance after [Part XLV](#third-portfolio-coastal-gallery-20261205). This continues [PR 51](https://github.com/hslcrb/iris-theme/pull/51), without authorizing integration into main. The local command `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main` was executed again and failed with exit 128 and `Could not resolve host: github.com`. Node v22.16.0 and the TypeScript executable were present. Independently, the authenticated GitHub API returned source files, commits, trees, comparisons and PR metadata. The limitation therefore concerns the local network path, not the ability to publish actual Git objects through the connected API.
 
+<!-- announcement:record {"en":"The real Git data transaction history","ko":"실제 Git 데이터 트랜잭션 이력"} -->
 ### 5 December 2026: The real Git data transaction history
 
 The original main was [44dafab](https://github.com/hslcrb/iris-theme/commit/44dafabe9afe83def5c00cd060af4329e3861e3e), tree 739227a2e162d78f073d88bdb6967b200b49b3d8. After reading the canonical journal and repository rules, the agent created `feat/third-portfolio-coastal-gallery-20261205` at that exact commit. The first tree used the inspected base tree and added five gallery source files. A commit referenced the new tree and its parent. Updating the task ref with the expected previous SHA and force=false published it. The second tree changed the motion model, interaction component and stylesheet together. The test file was added through the contents API on the same branch, and the journal and schematic were added through the Git data API. No successful command-line push is asserted.
@@ -5009,6 +5451,7 @@ The PR commit collection was fetched again. [a96d878](https://github.com/hslcrb/
 
 The journal seal uses the rule defined in [journal-announcements.mjs](../lib/journal-announcements.mjs): normalize the revision marker to PENDING and obtain the Git blob SHA-1 of that UTF-8 content, including the object header. The connected API creates exactly that blob and returns its identifier, which becomes the revision of the sealed Markdown before tree creation. The normalized temporary blob is not referenced by the final tree. No generated TSX or validator was changed. The canonical local command `npm run register:announcement` was not executed on this connector-only publication path.
 
+<!-- announcement:record {"en":"Three-way reconciliation without modifying main","ko":"main을 수정하지 않는 삼자 정리"} -->
 ### 5 December 2026: Three-way reconciliation without modifying main
 
 The main branch had advanced to [2af1caa](https://github.com/hslcrb/iris-theme/commit/2af1caa63f2248c4cb1ccf10954e9bac8931e5c5) through [PR 50](https://github.com/hslcrb/iris-theme/pull/50), whereas PR 51 was still at 09cbf0c. The initial comparison reported four commits ahead, two behind and a non-mergeable PR. Main changed four files and the gallery changed eight. The only shared path was the canonical development journal. The separate open [PR 52](https://github.com/hslcrb/iris-theme/pull/52) likewise shared only that journal path. No source, asset or branch from PR 52 was modified.
@@ -5017,6 +5460,7 @@ The full base, original task and latest main journals were fetched at immutable 
 
 The latest main tree aeec0a83f586ccede69ffa0671944326d38e1df5 was used as the base, with the seven original gallery and diagram blobs reused by SHA. No new gallery path collided with a main path. Tree e15ac97c59dafa1e74762e2f2a6112d153239d95 and the actual two-parent commit [e9a5c4e](https://github.com/hslcrb/iris-theme/commit/e9a5c4e4218721f1e8b137f46f51d1669a4aac89) were created. Its first parent is 09cbf0c and its second is 2af1caa. The task branch alone was advanced with an expected-head, non-forced ref update. Its intermediate journal revision was a2359a30b20659262820347b465e6b41565610e0. The subsequent comparison returned five commits ahead, zero behind, and the same eight gallery-side changed files. After GitHub completed its mergeability calculation, PR 51 was independently queried again and returned open, merged false and mergeable true.
 
+<!-- announcement:record {"en":"Verification boundaries and a durable review checklist","ko":"검증 범위와 지속 가능한 리뷰 관문"} -->
 ### 5 December 2026: Verification boundaries and a durable review checklist
 
 The model blob 5382fac825cedad5e2f49531625326261b24ac2e and test blob 583cd4b3ca6d7998ae0ba8fc617d3b383e78df72 still match the previously executed standalone copies. The four passing tests, 12,814 quadrilateral checks and maximum 0.002918 px corner error are historical model evidence, not a new application build. The reproduction commands are `node --experimental-strip-types --disable-warning=ExperimentalWarning --test app/third-portfolio/coastal-gallery/gallery-motion.test.mjs` and `tsc --noEmit --strict --target ES2017 app/third-portfolio/coastal-gallery/gallery-motion.ts`. Further review requires `npm ci`, `npm run register:announcement`, `npm run test:journal`, `npm run typecheck`, `npm run lint` and `npm run build` in a compatible environment. These are instructions for reproducing and extending checks, not commands claimed to have been run this time. The original PR head returned no combined status entries.
@@ -5057,26 +5501,31 @@ main은 [2af1caa](https://github.com/hslcrb/iris-theme/commit/2af1caa63f2248c4cb
 <a id="third-portfolio-sonic-studio-20261205"></a>
 <!-- announcement:entry {"anchor":"third-portfolio-sonic-studio-20261205","en":"Sonic Studio: interactive 3D study and integration handoff.","ko":"Sonic Studio 인터랙티브 3D 연구와 통합 인수인계 기록을 추가했습니다."} -->
 <!-- journal:en -->
+<!-- announcement:record {"en":"A tactile standalone portfolio study","ko":"촉각적인 독립 포트폴리오 연구"} -->
 ## Part XLVII: A tactile standalone portfolio study
 
+<!-- announcement:record {"en":"Establish the visual sequence and its isolation boundary","ko":"시각적 진행 순서와 격리 범위 확정"} -->
 ### 5 December 2026: Establish the visual sequence and its isolation boundary
 
 The owner supplied a private moving reference as the design requirement and requested a separate route below the Third Portfolio, not a replacement of the current landing. Its filename, frames, audio and original asset are not published. Before changing source, the canonical journal, AGENTS.md, package configuration, static-export configuration, portfolio layout and existing project assets were inspected at main commit [44dafab](https://github.com/hslcrb/iris-theme/commit/44dafabe9afe83def5c00cd060af4329e3861e3e). An isolated branch named feat/third-portfolio-sonic-studio-20261205 was created from that exact commit. Another contributor's open P09 review PR was observed; no shared branch, existing landing, dependency manifest, global CSS or deployment configuration is changed by this study. The shared journal is the only intended pre-existing file change.
 
 The local decoder reported 720 by 406 pixels, 30 frames per second, seven seconds and 210 frames. All 209 adjacent grayscale frame differences were calculated, ranging from 0.003 to 50.513 intensity units. Forty-two visual samples at five-frame intervals were inspected as contact sheets. Frame ranges 0–40 show a dark full-screen hero, very large pale-gold lettering, a foreground object following the pointer and a small bottom contact control. Frames 40–65 show the hero moving out and two offset rows of cropped portfolio cards passing through the viewport. Frames 65–90 bring in the gold About heading, lines of body copy, decorative objects and the rounded upper edge of a white panel. Frames 90–140 progressively expose the five numbered service entries; frames 140–209 transition back to the dark project area, where a subsequent outlined card covers part of the preceding card. Mean adjacent differences for those five ranges are respectively 6.061, 41.997, 22.456, 17.713 and 30.061. These measurements distinguish motion phases, not scroll distance or original easing parameters. The recording is not an executable specification of its original camera, CSS or model; the sample times are observations of recorded navigation, not compulsory autoplay timestamps.
 
+<!-- announcement:record {"en":"Construct the replaceable object and scroll composition","ko":"교체 가능한 물체와 스크롤 화면 구성"} -->
 ### 5 December 2026: Construct the replaceable object and scroll composition
 
 The owner explicitly replaced the difficult headphone-model requirement with a temporary Three.js rectangular box because a proper asset will be supplied later. [PlaceholderStage.tsx](../app/third-portfolio/sonic-studio/PlaceholderStage.tsx) therefore contains one BoxGeometry, a yellow material, perspective camera, hemisphere and directional lights, and a replaceable subject group. No headphone geometry or model file is authored or included. Pointer coordinates are normalized against the hero and clamped to a stable range. Exponential damping, with a capped frame interval, converts input into position and rotation; reduced motion, offscreen visibility and hidden-document states suppress the animation loop. Device pixel ratio is bounded to limit render load. Geometry, material, observers and listeners are released on unmount. The CSS fallback is a static gold block, visible before WebGL becomes ready and when the context is unavailable.
 
 The independent route [sonic-studio](../app/third-portfolio/sonic-studio/page.tsx) uses React, the existing Next.js export and local CSS modules. Its English display headings retain the reference's short, heavy visual rhythm, while the author name and Korean body text describe this portfolio rather than presenting somebody else's studio identity or unverified client experience. The dark-gold stage is followed by two oppositely shifted gallery rails, a centered About block with decorative disc, note, radio and pointer silhouettes, a rounded white Services surface with five sequential numbers, and three dark outlined project cards. Two stacked small images and one larger image compose each project card. Desktop sticky positioning and increasing stacking order approximate the observed overlap; narrow screens use ordinary document flow and a horizontally scrollable gallery. The contact controls lead to the portfolio's public GitHub profile, not an invented contact or price. Image selection reuses existing repository assets and project links rather than introducing external stock downloads. All motion is driven by native scrolling and pointer input, not by a video background or timed navigation recording.
 
+<!-- announcement:record {"en":"Correct state-dependent layout measurement and record verification limits","ko":"상태 의존 레이아웃 측정 보정과 검증 한계 기록"} -->
 ### 5 December 2026: Correct state-dependent layout measurement and record verification limits
 
 The implementation was split into source commits for the replaceable stage and motion primitives, the standalone page composition, and defensive corrections. In the correction pass the scroll reveal measurement was changed to layout offsets so the preceding CSS translation cannot feed into the next scroll sample. A WebGL-context-loss flag prevents visibility or media-query events from restarting the loop until restoration, and the mobile gallery permits horizontal scrolling. These are source-review corrections rather than claims about an observed browser failure. The shared global announcement, portfolio font scope and existing navigation were preserved; no common route is rewritten.
 
 The actual local command `node --test /tmp/sonic-check/stage-motion.test.mjs` returned three passes and zero failures. The two locally tested files were checked by `git hash-object`: stage-motion.mjs is 822b3f81e1d0c81af4bb7c4daf32a0de840719b4 and stage-motion.test.mjs is ccb8ec01096586d294512d5db14c291633e8bf41; both match the published GitHub blobs. The tests cover centered and bounded pointer input, zero-size input, non-overshooting damping, the long-frame cap and reveal boundaries. A full checkout could not be obtained: `git ls-remote` returned exit 128 and Could not resolve host: github.com. The local Node version is v22.16.0. Consequently the Next.js build, TypeScript and lint of the complete application, browser-based visual comparison and responsive or WebGL runtime verification have not been performed. Browser automation was not used, consistent with the repository rule. The journal registration is performed through the same normalized Git-blob SHA-1 calculation as the repository's registration command; running the npm registration command itself and the complete journal compiler remains pending. No independent subagent, perfect visual match, merge or production deployment is claimed. Concurrent journal edits must be reconciled and the combined journal registered again before any authorized integration.
 
+<!-- announcement:record {"en":"Reconstruct the source-level interaction and asset boundaries","ko":"소스 수준의 인터랙션과 에셋 경계 재구성"} -->
 ### 5 December 2026: Reconstruct the source-level interaction and asset boundaries
 
 The follow-up separates actual source behavior from the visual impression of the private reference. The hero uses the temporary box and its own WebGL lifecycle; the composition and project content do not depend on the future model. The camera uses a 34-degree field of view, the placeholder dimensions are 2.45 by 2.8 by 1.1 scene units, and the pointer range is normalized to minus one through one. The neutral pose and bounded position and rotation response belong to the stage component, rather than the image gallery. The damping function caps elapsed time at 0.05 seconds and the stage caps device pixel ratio at 1.5 and a nominal 1.5-million-pixel budget. These values describe the implemented approximation, not measurements of the reference model.
@@ -5087,6 +5536,7 @@ The gallery progress is derived from its viewport position, with opposite horizo
 
 The diagram is newly authored from the implementation, not captured from either the private recording or a running browser. Its simplified panels communicate relationships and lifecycle boundaries; they are not pixel-accurate screenshots. The public project content uses existing assets from the repository, and no reference frames or filename are included.
 
+<!-- announcement:record {"en":"Recheck the published branch and reconcile the concurrent journal","ko":"게시된 브랜치 재검증과 병렬 개발기 조정"} -->
 ### 5 December 2026: Recheck the published branch and reconcile the concurrent journal
 
 After the previous response was interrupted, the GitHub API was queried again rather than repeating branch creation or relying on a local clone. [PR #52](https://github.com/hslcrb/iris-theme/pull/52) was open at head 108c7cb13d82fbb71e5581b3723dfa67733dd743. Its original nine changed files consist of eight files in the new route and the canonical journal. The current main had advanced to 2af1caa63f2248c4cb1ccf10954e9bac8931e5c5; the comparison from the original base found two intervening commits and four changed files, all associated with the integrated history and its review. GitHub returned mergeable false and mergeable state dirty for PR #52. The open coastal-gallery PR #51 shares only the canonical journal path, not the route files.
@@ -5095,6 +5545,7 @@ The reconciliation uses the newer main tree as its base, retains the eight exact
 
 For a fresh check, the two local motion test files were matched to the published blob hashes and `node --test stage-motion.test.mjs` was run again: three passes, zero failures. GitHub source inspection found 33 distinct CSS module references with no missing class selector, five static fragment destinations with corresponding IDs, exactly one BoxGeometry construction, and ten distinct image paths, all present in the latest main tree. The complete recursive tree response was not truncated and contains no existing sonic-studio route. These checks verify source consistency and input assets, not actual image decoding or rendered appearance. The local full Next.js build and visual/runtime verification remain unexecuted; no CI or production success is implied. PR #51 remains independent and may require another journal reconciliation if it merges first.
 
+<!-- announcement:record {"en":"Freeze the task boundary and prepare the integration handoff","ko":"작업 경계 확정과 통합 인수인계 준비"} -->
 ### 5 December 2026: Freeze the task boundary and prepare the integration handoff
 
 The owner assigned repository-wide integration to a separate responsible agent. This task therefore completes its own isolated branch and does not merge PRs, alter main, or change another contributor's source. The [integration handoff checklist](handoffs/sonic-studio-20261205.md) is an operational companion to this canonical account, not a second development narrative. It identifies the original and current bases, the actual commit ancestry, all eight route blob identifiers, the explanatory diagram, the unique journal anchor, the temporary model requirement, the behavior contracts and the outstanding release gates. It deliberately does not include the private reference filename, frames, audio or asset.
@@ -5156,12 +5607,15 @@ The handoff separates verification already observed from required future checks.
 <!-- announcement:entry {"anchor":"third-portfolio-runtime-performance-20261205","en":"Reduce portfolio rendering overhead and start font loading earlier","ko":"제3포트폴리오 렌더링 중복 연산과 폰트 로딩 지연 개선"} -->
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"Third Portfolio runtime performance without a redesign","ko":"디자인 변경 없는 제3포트폴리오 실행 성능 개선"} -->
 ## Third Portfolio runtime performance without a redesign
 
+<!-- announcement:record {"en":"Establish the performance-only boundary","ko":"성능에 한정하는 작업 경계 설정"} -->
 ### 5 December 2026: Establish the performance-only boundary
 
 The owner asked for the current Third Portfolio and every subordinate page to become faster without changing the existing appearance, interaction or animation design. The inspected main commit was `2af1caa63f2248c4cb1ccf10954e9bac8931e5c5`. Work was isolated in `perf/third-portfolio-runtime-20261205`. The source tree includes the Korean and English landings, case studies, both presentations and the original component demonstrations; the landing also embeds an independent archived edition. The route layout is common to these pages. The seasonal landscape alone includes a 6,991,556-byte GLB, so competing downloads and repeated graphics work deserve attention. No asset quality, animation timings, section order, geometry, copy, stylesheets, external destination or rendering resolution policy was changed. Re-encoding assets, changing when scenes mount or reducing visual fidelity was deliberately not attempted without real visual and loading measurements.
 
+<!-- announcement:record {"en":"Remove redundant graphics work and start the existing font earlier","ko":"중복 그래픽 연산 제거와 기존 폰트 로딩 선행"} -->
 ### 5 December 2026: Remove redundant graphics work and start the existing font earlier
 
 In [the seasonal scene](../app/third-portfolio/seasons-scene.ts), the previous selection pipeline constructed a temporary object for every tree, filtered it, sorted it and wrote every visible instance matrix to every mesh part whenever culling was evaluated. The replacement checks distance and the same frustum predicate before allocating a candidate, retains the stable distance ordering and the same responsive budgets, and remembers the ordered indices from the last selection. Since tree and part transforms are fixed, an identical selection does not require another matrix write or instance buffer update. A changed selection, including an empty selection after a nonempty one, still updates the count and buffer. The camera, fog, LOD limits and culling schedule are preserved. The first commit was `5abf15c76690eaeef1c41cfdde205b4b7811fd93`.
@@ -5170,6 +5624,7 @@ In [the contribution skyline](../app/third-portfolio/ContributionSkyline.tsx), t
 
 The [shared route layout](../app/third-portfolio/layout.tsx) now declares a font preload for the exact existing Pretendard GOV Variable WOFF2 URL with the anonymous CORS mode used for font requests. This lets resource discovery start earlier on all pages under the Third Portfolio, rather than waiting for the font-face stylesheet. The existing wrapper, font family, font-display mode and CSS remain unchanged. Commit `8c7902f5aad22df4314c391e2bcedab28e414d4c` contains this change. The actual preload request priority and its effect on competing downloads still require a production-style export and measurement.
 
+<!-- announcement:record {"en":"Check equivalence and retain the remaining release gates","ko":"동등성 검사와 남은 배포 게이트 기록"} -->
 ### 5 December 2026: Check equivalence and retain the remaining release gates
 
 The original and modified selection functions were fetched at their exact refs and executed in the connector JavaScript environment with mocked camera, frustum, matrices and mesh upload counters. Across 22 input states at widths 640 and 1200, including repeated selections, a transition to empty and recovery, ordered visible slots and reported tree counts matched. At width 640 matrix writes were 252 versus 140 and buffer update requests 11 versus 6; at width 1200 writes were 396 versus 220 and requests 11 versus 6. These are mock operation counts, not GPU timing or measured browser speed. The extracted original and modified skyline sorting statements matched across 14 yaw frames with 366 synthetic cells. Thirty localized month and weekday labels matched across Korean and English, and the two updated skyline files matched byte for byte. No implementation failure was observed in these targeted checks.
@@ -5203,20 +5658,24 @@ The local `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/mai
 <!-- announcement:entry {"anchor":"third-portfolio-runtime-integration-handoff-20261205","en":"Add portfolio performance regression checks and integration handoff","ko":"제3포트폴리오 성능 회귀 시험 및 통합 인수인계 추가"} -->
 
 <!-- journal:en -->
+<!-- announcement:record {"en":"Third Portfolio performance integration handoff","ko":"제3포트폴리오 성능 작업의 통합 인수인계"} -->
 ## Third Portfolio performance integration handoff
 
+<!-- announcement:record {"en":"Convert isolated work into reproducible review material","ko":"격리 작업을 재현 가능한 검토 자료로 전환"} -->
 ### 5 December 2026: Convert isolated work into reproducible review material
 
 The owner assigned repository-wide integration to a separate coordinating agent and requested that each task agent finish its own branch and prepare a detailed handoff rather than merge independently. The current main was re-read at `2af1caa63f2248c4cb1ccf10954e9bac8931e5c5`. PR #53 was open as a draft. Its original five commits and the four production implementation files were preserved. No production design, dependency, asset, style or route was changed in this follow-up.
 
 The previous targeted equivalence checks were useful but existed only as connector execution evidence. To make the behavior reproducible for the integrator, [the standalone regression script](../scripts/test-third-portfolio-runtime-performance.mjs) was committed in `d28f37e6de6fda2e8f0b246ee31e1b29fcc28a13`. It reads the actual source, extracts the bounded tree-selection function and skyline sorting statements, and compares them with independently expressed pre-optimization behavior. The tree harness covers both responsive budgets, broadleaf and pine batches, two mesh parts per batch, the selection throttle, repeated selections, an empty transition and recovery. It checks the ordered instance slots and reported counts after every step, then checks that the number of matrix writes and buffer update requests is smaller. The skyline harness retains the original stable sorting behavior across 14 yaw values and verifies zero depth recomputations for repeated coefficients. Separate checks compare thirty Korean and English UTC date labels and verify that the common layout preloads the same WOFF2 URL and anonymous CORS mode used by the existing font. The test intentionally remains a standalone Node entry point instead of editing a shared package script during parallel work.
 
+<!-- announcement:record {"en":"Recheck the evidence and identify integration risks","ko":"증거 재확인과 통합 위험 식별"} -->
 ### 5 December 2026: Recheck the evidence and identify integration risks
 
 The five committed test bodies were executed against the exact branch files fetched through GitHub, using a JavaScript harness that substitutes the filesystem reader, assertions and test runner. All five passed: the two tree cases at widths 640 and 1200, skyline ordering and depth caching, localized labels, and the font declaration correspondence. This confirms targeted source-level behavior with deterministic substitutes; it does not execute Three.js, React hydration, Next.js compilation or a browser. The standard reproduction command is `node --test scripts/test-third-portfolio-runtime-performance.mjs`. That exact command on a full local checkout remains outstanding.
 
 The local environment was checked again: Node v22.16.0 and npm 10.9.2 were present, but `git ls-remote https://github.com/hslcrb/iris-theme.git refs/heads/main` returned `fatal: unable to access 'https://github.com/hslcrb/iris-theme.git/': Could not resolve host: github.com`. The previous full-build limitation therefore remains. A separate source inspection found that the existing portfolio-editions test expects ShaderArrival immediately before SeasonsJourney, while the unchanged baseline PortfolioExperience wraps ShaderArrival in FullpagePrelude. This is a potential existing test mismatch, not a newly observed full-suite failure; the integrator must reproduce it before correcting the assertion, and must not remove the intended prelude merely to satisfy a stale regular expression. The PR discussion also explicitly reported that automatic CodeRabbit review was skipped because the PR is a draft. That notice is not a review approval.
 
+<!-- announcement:record {"en":"Prepare the lossless integration checklist","ko":"무손실 통합 체크리스트 준비"} -->
 ### 5 December 2026: Prepare the lossless integration checklist
 
 [The operational handoff for PR #53](./handoffs/pr-53-runtime-performance.md) was committed in `69a34a2b4680db93cfc8daa06a5540700cf569dc`. It maps each implementation commit to its invariant, separates mock operation counts from actual page-load or GPU measurements, provides the reproduction and locked-build commands, specifies the route and interaction regression matrix, and explains when the cached tree and skyline state must be invalidated if other work changes their inputs. It also identifies the font preload as a hypothesis to verify against competing downloads, not a guaranteed LCP improvement.
@@ -5250,18 +5709,22 @@ GitHub로 조회한 정확한 브랜치 파일에 대해 파일 읽기, 단언 �
 <!-- announcement:entry {"anchor":"third-portfolio-coordinated-integration-20261205","en":"Reconcile three parallel portfolio changes with their complete journals.","ko":"제3 포트폴리오 병렬 작업 세 건과 전체 개발기를 통합 정리했습니다."} -->
 <!-- journal:en -->
 
+<!-- announcement:record {"en":"Coordinating three parallel Third Portfolio changes","ko":"제3 포트폴리오 병렬 작업 세 건의 전담 통합"} -->
 ## Part XLVIII: Coordinating three parallel Third Portfolio changes
 
+<!-- announcement:record {"en":"Establish the integration boundary","ko":"통합 경계 확정"} -->
 ### 5 December 2026: Establish the integration boundary
 
 The owner appointed a dedicated integrator after independent agents finished their work. The original delivery request was to preserve every implementation and handoff rather than merely close pull requests. The repository's AGENTS.md requires an isolated branch, preservation of bilingual journal entries, announcement registration and explicit separation of source publication from production verification. The owner explicitly authorized integration. The coordinator inspected main at [2af1caa](https://github.com/hslcrb/iris-theme/commit/2af1caa63f2248c4cb1ccf10954e9bac8931e5c5), including merged PRs 49 and 50, and established an independent integration branch and a backup branch at that exact commit. No force push or deletion of another agent's branch was used.
 
+<!-- announcement:record {"en":"Preserve the three independent changes","ko":"독립 작업 세 건 보존"} -->
 ### 5 December 2026: Preserve the three independent changes
 
 [PR 51](https://github.com/hslcrb/iris-theme/pull/51) provides the standalone coastal gallery, its motion and data modules, a regression test and a journal diagram. The inspected head was 0212cbe77f80d8a8f874e45f0aade2bf4d0a0b59. [PR 52](https://github.com/hslcrb/iris-theme/pull/52) provides the Sonic Studio route, placeholder Three.js stage, interaction and content modules, test, diagram and handoff at 9aa945adf9471bd2c3310a8d4d86575c76a88278. [PR 53](https://github.com/hslcrb/iris-theme/pull/53), a draft at a51f8955bfd3dd7367dd83ab3a5cb89b44527241, improves seasonal instance uploads, both contribution skylines and font preload, and adds a performance regression test and handoff. Each head was ahead of the same main by six, six and eight commits respectively. The changed-file lists had eight, eleven and seven entries. Only the canonical journal overlapped; its three variants each added text immediately before the original commit ledger and changed the announcement revision. The other 23 paths are disjoint.
 
 The integration constructs a tree from the inspected main tree with the exact original nonjournal blobs from the three branches. It retains all three source heads as parents of the candidate commit, in addition to main, so the historical commits are not squashed away. The complete five new bilingual entries are inserted in PR order before the unchanged ledger. The duplicate Part XLV title in the Sonic Studio entry is renumbered to Part XLVII in both languages; the anchor, announcement, narrative and links remain unchanged. The original journal prefix and ledger suffix are checked against each source after normalizing its revision line. The combined announcement revision is calculated from the Git blob of the complete source with the revision set to PENDING, using the same Git blob SHA-1 convention as lib/journal-announcements.mjs.
 
+<!-- announcement:record {"en":"Review boundaries and verification limits","ko":"리뷰 경계와 검증 한계"} -->
 ### 5 December 2026: Review boundaries and verification limits
 
 The PR discussions show that automated Codex reviews for PRs 51 and 52 failed because the account reached its code-review usage limit; CodeRabbit skipped automatic review for the repository or draft. The three submitted-review lists were empty. Those results are not approvals. The earlier agent tests are historical evidence, not fresh full-application tests. A local git ls-remote attempt returned exit 128 because github.com could not be resolved. The GitHub API is available for preserving source and inspecting the proposed tree. The canonical npm registration command, full dependency installation, typecheck, lint, production export, browser regression and active Cloudflare deployment have not been verified by the coordinator at this stage. A connector-side structural check and Git blob identity check do not substitute for those gates.
@@ -5287,6 +5750,58 @@ The branch inventory also identifies the open retrospective-announcement issue 4
 PR 토론에서 PR 51과 52의 Codex 자동 리뷰는 계정의 코드 리뷰 사용량 한도로 실패했고, CodeRabbit은 저장소 또는 Draft에 대한 자동 리뷰를 건너뛰었다. 세 PR의 제출 리뷰 목록은 비어 있었다. 이는 승인이 아니다. 앞선 에이전트의 시험은 역사적 근거이며 새 전체 애플리케이션 시험이 아니다. 로컬 git ls-remote는 github.com DNS 해석 실패로 종료 코드 128을 반환했다. GitHub API로 소스를 보존하고 후보 트리를 검사할 수 있다. 이 단계에서 통합 담당자가 정식 npm 등록 명령, 전체 의존성 설치, 타입 검사, 린트, 운영 export, 브라우저 회귀 및 활성 Cloudflare 배포를 검증하지 못했다. 커넥터의 구조 검사와 Git blob 동일성 검사는 해당 게이트를 대체하지 않는다.
 
 브랜치 목록에서 미해결 소급 공지 이슈 41과 레퍼런스 감사 이슈 28도 확인했다. 소급 공지 브랜치는 확인한 main보다 4개 커밋 앞서고 32개 뒤처져 있으며 열린 PR이 없다. 변경 파일 네 개에 공통 개발기 로직이 포함되므로 세 PR 후보에 조용히 포함하거나 완료했다고 선언하지 않는다. 기존 종료 및 병합 PR 기록도 보존한다. 해당 이슈를 닫거나 부족한 수용 근거를 확보했다고 주장하지 않는다. 통합 브랜치는 후속 검증을 위한 후보이며 백업은 통합 전 main을 보존한다.
+
+<!-- journal:end -->
+
+<a id="third-portfolio-integration-gates-20261205"></a>
+<!-- announcement:entry {"anchor":"third-portfolio-integration-gates-20261205","en":"Register historical notices and strengthen portfolio integration gates.","ko":"전체 개발기 소급 공지와 포트폴리오 통합 검증을 강화했습니다."} -->
+<!-- journal:en -->
+
+<!-- announcement:record {"en":"Retrospective notices and the final integration gates","ko":"전체 기록 소급 공지와 최종 통합 검증"} -->
+## Part XLIX: Retrospective notices and the final integration gates
+
+<!-- announcement:record {"en":"Resume the interrupted integration and verify the actual models","ko":"중단된 통합을 재개하고 실제 모델 검증"} -->
+### 5 December 2026: Resume the interrupted integration and verify the actual models
+
+The owner expressly asked the coordinator to continue the integration, address the remaining issues and perform the verification. The previous candidate [f07ba78](https://github.com/hslcrb/iris-theme/commit/f07ba78e9d7b3dad651e478c483a5bcf07e457de) remained isolated while the coordinator inspected the current main and deployment configuration. Cloudflare reported a successful native build of the previous main source 2af1caa, build 3ab55b43-98d1-4834-af6a-818a97a48292. The dedicated existing main trigger still used the locked dependency installation and production export. A fresh local git ls-remote attempt failed because github.com could not be resolved; the connected remote devices were offline. These conditions precluded a complete local checkout and browser run. They did not prevent inspection of the exact Git blobs.
+
+The coordinator retrieved the committed motion modules, three regression test files and their dependent source files from the integration candidate. In the connector JavaScript environment, all twelve existing test bodies passed with an assertion adapter, type-only syntax removed from the gallery motion module and filesystem reads supplied by the exact fetched source. The gallery test exercised 210 source-clock frames and 12,814 valid quadrilaterals, with largest corner projection error 0.002918 pixels. The Sonic Studio tests exercised pointer bounds, damping and reveal progress. The performance tests checked stable selection at both viewport widths, skyline painter order, cached labels and the shared font preload. This is fresh deterministic model evidence, not a Node test-runner result, GPU benchmark or visual comparison. The real Node test command is now part of the native prebuild, alongside the existing portfolio, hero and presentation suites. The pre-existing portfolio assertion expected ShaderArrival and SeasonsJourney to be direct siblings; it now checks the actual FullpagePrelude containing ShaderArrival and BloomStatement before SeasonsJourney, without changing the application composition.
+
+<!-- announcement:record {"en":"Complete retrospective announcement coverage","ko":"과거 모든 기록에 공지 등록 완성"} -->
+### 5 December 2026: Complete retrospective announcement coverage
+
+The unfinished branch associated with [issue 41](https://github.com/hslcrb/iris-theme/issues/41) contained four source files and no complete registration of the historical headings. The coordinator compared the three shared files with their original merge base and verified all three were unchanged in the integration candidate. The existing branch implementation of record parsing, announcement validation, bilingual metadata filtering and article rendering can therefore be carried forward without overwriting newer changes. Its original head is preserved as an additional parent. The record announcement is distinct from the latest global announcement; it is an inline annotation for each chapter and task, not a new navigation heading.
+
+The canonical source contained 463 eligible English-source headings, 314 historical headings with exact SHA-256 matches in the existing Korean translation catalog and 149 headings in explicitly paired bilingual Markdown. Every historical translation was found; no untranslated title was invented. The coordinator derived concise notices from the existing English and Korean titles, registered them immediately before each eligible English heading and left the Korean blocks and original text untouched. The new chapter and its three tasks receive the same treatment. Dates and chapter labels can be omitted from the notice because the adjacent heading already identifies them. The ledger is not a chapter or task and is excluded. Removing the newly added metadata restores the exact previous narrative plus this new bilingual entry, apart from the required revision seal. The existing catalog was not edited.
+
+The parser requires one well-formed bilingual notice immediately before each eligible heading, rejects missing, misplaced or malformed registrations and validates the entire canonical revision. Translation splitting removes the metadata before parsing the article, so source fragment hashes, text, links and heading identifiers are preserved. Each locale receives the localized annotation after its existing heading. The shared appearance variables, existing announcement font and ordinary document flow are used; the page retains native scrolling and no new sticky control. Tests cover missing and invalid records, one-to-one rendered IDs, and the three exported reader pages. The repository authoring rules now document the required record line. The registration command reports the number of managed entries and chapter/task records. The native build is configured to execute the canonical registration command only after its strict validation passes, the additional regression suites and lint. No manual deployment or GitHub Actions workflow is introduced.
+
+<!-- announcement:record {"en":"Distinguish completed integration from outstanding research evidence","ko":"완료된 통합과 남은 연구 근거 구분"} -->
+### 5 December 2026: Distinguish completed integration from outstanding research evidence
+
+The coordinator also inspected [issue 28](https://github.com/hslcrb/iris-theme/issues/28) and its existing evidence comment. Its prior contributor documented the eight references and project evidence in the retained journal and source manifest, but explicitly left several real interactions unverified: the Soijeong 3D sofa rotation and material change, POSCO Flow language switching and Toss Business navigation. Those observations cannot be turned into passing results by copying old source notes. The repository currently prohibits browser operations without a specific owner change to that rule, and no fresh interactive browser run was performed. The outstanding research requirements are therefore tracked separately from the merged code. The source and journal merge, native build result and active deployment require distinct evidence. The deployment and verification receipts will identify the observed production outcome rather than predicting it.
+
+<!-- journal:ko -->
+
+## Part XLIX: 전체 기록 소급 공지와 최종 통합 검증
+
+### 2026년 12월 5일: 중단된 통합을 재개하고 실제 모델 검증
+
+소유자는 통합을 계속 진행하고 남은 이슈를 처리하며 검증까지 수행하라고 명시적으로 요청했다. 기존 후보 [f07ba78](https://github.com/hslcrb/iris-theme/commit/f07ba78e9d7b3dad651e478c483a5bcf07e457de)는 통합 담당자가 현재 main과 배포 구성을 확인하는 동안 격리 상태로 유지됐다. Cloudflare에서 직전 main 원문 2af1caa의 자체 빌드 3ab55b43-98d1-4834-af6a-818a97a48292가 성공했음을 확인했다. 기존 main 전용 트리거는 잠긴 의존성 설치와 운영 내보내기를 그대로 사용했다. 로컬 git ls-remote를 다시 시도했으나 github.com을 해석하지 못해 실패했으며 연결된 원격 장치도 오프라인 상태였다. 이 조건으로 전체 로컬 체크아웃과 브라우저 실행은 불가능했지만 정확한 Git blob을 검사할 수는 있었다.
+
+통합 담당자는 후보 커밋에서 모션 모듈, 세 회귀 시험 파일 및 해당 시험이 참조하는 원문을 가져왔다. 커넥터 JavaScript 환경에서 단언 어댑터를 적용하고 갤러리 모션 모듈의 타입 전용 문법을 제거하며 정확히 가져온 원문을 파일 읽기에 제공해 기존 시험 본문 열두 개를 모두 통과시켰다. 갤러리 시험은 원본 시간축의 210개 프레임과 유효 사각형 12,814개를 검증했고 최대 모서리 투영 오차는 0.002918픽셀이었다. Sonic Studio 시험은 포인터 범위, 감쇠 및 등장 진행률을 확인했다. 성능 시험은 두 화면 너비에서 선택 결과, 스카이라인 그리기 순서, 캐시된 레이블과 공통 폰트 사전 로딩을 확인했다. 이는 새로 실행한 결정적 모델 검증이며 Node 시험 실행기 결과, GPU 벤치마크 또는 시각 비교가 아니다. 실제 Node 시험 명령을 기존 포트폴리오, 히어로 및 발표 시험과 함께 자체 빌드의 사전 단계에 연결했다. 기존 포트폴리오 단언은 ShaderArrival과 SeasonsJourney가 바로 이어진 형제 요소일 것으로 기대했으나, 실제 구성인 ShaderArrival과 BloomStatement를 포함한 FullpagePrelude 뒤의 SeasonsJourney를 검사하도록 수정했다. 애플리케이션 구성 자체는 바꾸지 않았다.
+
+### 2026년 12월 5일: 과거 모든 기록에 공지 등록 완성
+
+[이슈 41](https://github.com/hslcrb/iris-theme/issues/41)과 관련된 미완성 브랜치에는 원천 파일 네 개가 있었으나 과거 제목 전체에 대한 등록은 완료되지 않았다. 통합 담당자는 공유 파일 세 개를 원래 병합 기준과 비교해 통합 후보에서 모두 변경되지 않았음을 확인했다. 따라서 해당 브랜치의 기록 파싱, 공지 검증, 한·영 메타데이터 필터링과 본문 렌더링 구현을 후속 변경의 덮어쓰기 없이 이어갈 수 있었다. 원본 head도 추가 부모로 보존한다. 기록별 공지는 전역 최신 공지와 구별된다. 각 장과 작업에 붙는 본문 주석이며 새로운 내비게이션 제목이 아니다.
+
+정식 원천에는 공지 대상 영어 기준 제목 463개가 있었다. 과거 제목 314개는 기존 한국어 번역 카탈로그의 SHA-256과 정확히 일치했고 149개는 명시적으로 짝지어진 한·영 Markdown에 포함돼 있었다. 과거 번역을 모두 찾았으며 번역되지 않은 제목을 꾸며내지 않았다. 통합 담당자는 기존 한·영 제목에서 간결한 공지를 만들고 각 대상 영어 제목 바로 앞에 등록했으며 한국어 블록과 원래 서술은 변경하지 않았다. 이 새 장과 세 작업에도 같은 방식을 적용한다. 인접 제목에 날짜와 장 번호가 이미 표시되므로 공지에는 생략할 수 있다. 원장은 장이나 작업이 아니므로 대상에서 제외한다. 새 메타데이터를 제거하면 필수 리비전 봉인을 제외하고 기존 서술과 이번 한·영 항목이 그대로 복원된다. 기존 카탈로그는 수정하지 않았다.
+
+파서는 모든 대상 제목 바로 앞에 올바른 한·영 공지 하나를 요구하며 누락, 잘못된 위치 및 잘못된 형식의 등록을 거부하고 정식 원천 전체 리비전을 검증한다. 번역 분리 과정은 본문 파싱 전 메타데이터를 제거하므로 원문 조각 해시, 텍스트, 링크 및 제목 식별자가 보존된다. 각 언어판은 기존 제목 아래 현지화된 공지를 렌더링한다. 공통 외관 변수, 기존 공지 서체와 일반 문서 흐름을 활용해 기본 스크롤을 유지하고 새 고정 컨트롤은 만들지 않았다. 시험은 누락 및 잘못된 기록, 렌더링 식별자의 일대일 대응과 세 개의 열람 페이지 내보내기를 확인하도록 구성했다. 저장소 작성 규칙에 기록별 공지 행을 명시했으며 등록 명령은 관리 항목과 장·작업 기록 개수를 출력한다. 자체 빌드는 엄격한 검증을 통과한 후 정식 등록 명령을 실행하고 추가 회귀 시험과 린트도 수행하도록 구성했다. 수동 배포나 GitHub Actions 워크플로는 추가하지 않았다.
+
+### 2026년 12월 5일: 완료된 통합과 남은 연구 근거 구분
+
+통합 담당자는 [이슈 28](https://github.com/hslcrb/iris-theme/issues/28)과 기존 근거 댓글도 확인했다. 앞선 담당자는 보존된 개발기와 원천 목록에 여덟 가지 참고 사례와 프로젝트 근거를 기록했지만 소이정 3D 소파 회전 및 재질 변경, POSCO Flow 언어 전환, Toss Business 이동의 실제 조작을 명시적으로 미검증 상태로 남겼다. 이전 원천 기록을 복사한다고 해당 관찰이 통과한 것으로 바뀌지는 않는다. 저장소는 소유자가 해당 규칙을 특별히 변경하지 않는 한 브라우저 조작을 금지하고 있으며 새 상호작용 브라우저 시험을 실행하지 않았다. 따라서 남은 연구 요구사항은 병합되는 코드와 별도로 추적한다. 원천 및 개발기 병합, 자체 빌드 결과와 활성 배포는 구별되는 근거가 필요하다. 배포 및 검증 영수증에는 예상이 아니라 실제 확인한 운영 결과를 기록한다.
 
 <!-- journal:end -->
 
