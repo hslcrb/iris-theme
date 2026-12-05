@@ -7,10 +7,11 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Asterisk, Minus, Plus, 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { chapters, projects } from "@/lib/content";
+import type { PublicRouteGroup } from "@/lib/public-route-index";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function IrisExperience() {
+export function IrisExperience({ routeGroups }: { routeGroups: PublicRouteGroup[] }) {
     const root = useRef<HTMLDivElement>(null);
     const menu = useRef<HTMLDialogElement>(null);
     const gallery = useRef<HTMLDivElement>(null);
@@ -302,7 +303,7 @@ export function IrisExperience() {
                     className="index-button"
                     type="button"
                     onClick={() => menu.current?.showModal()}
-                    aria-label="Open chapter index"
+                    aria-label="Open chapter and page index"
                 >
                     Index <Plus size={17} />
                 </button>
@@ -312,7 +313,7 @@ export function IrisExperience() {
             <dialog
                 ref={menu}
                 className="index-dialog"
-                aria-label="Chapter index"
+                aria-label="Chapter and page index"
                 onClick={(event) => {
                     if (event.target === menu.current) closeMenu();
                 }}
@@ -332,18 +333,32 @@ export function IrisExperience() {
                                 <ArrowUpRight />
                             </a>
                         ))}
-                        <Link className="index-journal" href="/third-portfolio/ko/" onNavigate={closeMenu}>
-                            Third Portfolio <ArrowUpRight aria-hidden="true" />
-                        </Link>
-                        <Link className="index-journal" href="/old-third-portfolio/ko/" onNavigate={closeMenu}>
-                            Archived Third Portfolio <ArrowUpRight aria-hidden="true" />
-                        </Link>
-                        <Link className="index-journal" href="/docs/" onNavigate={closeMenu} prefetch={false}>
-                            Repository documents <ArrowUpRight aria-hidden="true" />
-                        </Link>
-                        <Link className="index-journal" href="/development/" onNavigate={closeMenu}>
-                            Development journal <ArrowUpRight aria-hidden="true" />
-                        </Link>
+                    </nav>
+                    <nav className="index-route-nav" aria-labelledby="index-route-heading">
+                        <div className="index-route-heading">
+                            <h2 id="index-route-heading">All pages</h2>
+                            <span>{routeGroups.reduce((count, group) => count + group.links.length, 0)} links</span>
+                        </div>
+                        <div className="index-route-groups">
+                            {routeGroups.map((group) => (
+                                <section className="index-route-group" key={group.title}>
+                                    <h3>{group.title}</h3>
+                                    <ul>
+                                        {group.links.map((route) => (
+                                            <li key={route.href}>
+                                                <a href={route.href}>
+                                                    <span className="index-route-copy">
+                                                        <span className="index-route-label">{route.label}</span>
+                                                        <span className="index-route-path">{route.href}</span>
+                                                    </span>
+                                                    <ArrowUpRight aria-hidden="true" />
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            ))}
+                        </div>
                     </nav>
                     <div className="index-bottom">
                         <span>RHEE CREATIVE</span>

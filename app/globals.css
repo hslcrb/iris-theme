@@ -348,6 +348,107 @@ section[id] {
     background: var(--panel-background);
 }
 
+/* The expanded index scrolls independently of the page underneath it. */
+.index-dialog {
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+.index-content .index-top {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--panel-background);
+}
+
+.index-content .index-route-nav {
+    padding: 24px 0 48px;
+    gap: 28px;
+}
+
+.index-route-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.index-route-heading h2 {
+    margin: 0;
+    font-size: clamp(24px, 4vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+}
+
+.index-route-heading > span {
+    font-size: 12px;
+}
+
+.index-route-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    align-items: start;
+    gap: 32px 40px;
+}
+
+.index-route-group {
+    min-width: 0;
+}
+
+.index-route-group h3 {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: 0.015em;
+}
+
+.index-route-group ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.index-content .index-route-nav a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 4px;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.45;
+    letter-spacing: 0;
+}
+
+.index-route-nav .index-route-copy {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+    overflow-wrap: anywhere;
+}
+
+.index-content .index-route-nav .index-route-label {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.index-content .index-route-nav .index-route-path {
+    font-size: 11px;
+    line-height: 1.5;
+    opacity: 0.72;
+}
+
+.index-content .index-route-nav a svg {
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+}
+
 .index-dialog::backdrop {
     background: var(--panel-background);
 }
