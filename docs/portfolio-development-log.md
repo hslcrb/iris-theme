@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 4e7cf10954e6e7a460179286486fc27f48671c06 -->
+<!-- announcement:revision d888894e7dd524e5f68964cb79895f26a24674de -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6481,6 +6481,35 @@ Rather than applying an obsolete patch over the current journal, this integratio
 최종 조상 이력 검사에서는 main 커밋 목록 네 페이지를 전부 열거해 도달 가능한 고유 커밋 342개를 수집하고 PR 62건의 정확한 헤드 SHA를 대조했다. 병합된 PR은 60건이며 과거 복구된 PR 1을 포함해 헤드 61개가 도달 가능했다. 유일한 누락 헤드는 병합 없이 종료되어 [PR 23](https://github.com/hslcrb/iris-theme/pull/23)으로 대체된 [PR 22](https://github.com/hslcrb/iris-theme/pull/22)였다. 원본 헤드 4b5c5ab106ca249f587653eb00a01bb005d7a044는 공통 조상보다 두 커밋 앞서며 조사한 main보다 201커밋 뒤처져 있다. 변경 경로 열 개는 후속 PR에 포함됐고, 원본 PR은 기존 구현과 스크린샷을 후속 PR에서 보존했다고 명시했으며 리뷰에도 차단 문제가 없다고 기록됐다. 이전 통합에서 PR 1의 역사적 증빙 블롭 일곱 개를 이미 복원했으며 현재 Git 객체 ID가 정확히 일치함을 재확인했다. 일반 이슈 여덟 건은 모두 종료 상태이며 이슈 28의 외부 레퍼런스 조사 결과에는 기존에 기록한 관측 한계가 여전히 적용된다.
 
 낡은 패치를 현 개발기에 덮어쓰는 대신 원본 PR 22 헤드를 신규 격리 이력 보존 커밋의 두 번째 Git 부모로 추가한다. 첫 부모는 조사와 배포 검증을 마친 main이며 이 한·영 개발기 추가 항목 외에는 트리를 바이트 단위로 동일하게 유지한다. 이를 통해 후속 구현을 되돌리거나 애플리케이션 파일, 증빙 자산, 기존 서술 및 커밋 원장을 변경하지 않고 원본 두 커밋을 명시적으로 보존한다. GitHub가 조상 이력에 따라 과거 PR을 병합 상태로 인식할 수 있지만 이는 대체된 구현을 새로 적용한 것이 아니라 커밋을 보존한 결과다. 원본 리뷰와 종료 시점은 역사적 증빙으로 남는다. 고유 항목 및 기록 공지는 동일한 정규화 Git 블롭 규칙에 따라 봉인하며 신규 main에 대한 네이티브 등록 및 전체 빌드가 별도로 필요하다. 최종 관측 배포는 배포 및 검증 증빙에 따로 기록한다. 신규 브라우저, GPU, 기기 실측 또는 독립 리뷰어의 승인을 주장하지 않는다.
+
+<!-- journal:end -->
+
+<a id="header-complete-route-index-20261205"></a>
+
+<!-- announcement:entry {"anchor":"header-complete-route-index-20261205","en":"Open every deployed page directly from the header Index.","ko":"헤더 Index에서 배포된 모든 페이지를 직접 열 수 있도록 추가했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Add a complete public route directory to the header Index.","ko":"헤더 Index에 전체 공개 경로 목록을 추가했습니다."} -->
+### 5 December 2026: A complete link directory in the header Index
+
+After the deployment audit, the owner asked for every site link to appear directly when the existing header Index is opened, using actual HTML anchor elements rather than an external report or a separate navigation page. The task starts from main commit 65b83170802a26306a0374bb61f85c46a7a06269 on the isolated branch feat/header-complete-route-index-20261205. The existing chapter navigation, dialog trigger and close behavior are retained; the four previous standalone page links are replaced by a comprehensive, grouped directory beneath the chapter list.
+
+The canonical [public route inventory](public-route-inventory.md) supplies the directory at build time. The server Home page reads the Markdown file and passes the output of lib/public-route-index.ts to IrisExperience, which renders each entry as a native anchor with a root-relative href, a human-readable description, the visible route path and a decorative arrow. The parser retains the order of the inventory sections and their entries, removes historical count suffixes from section titles, rejects duplicate paths and mismatched or external origins, and refuses an empty directory or one without the root portal. Root-relative links work on both configured site hostnames without duplicate entries or hard-coded cross-origin redirects. The inventory has 38 authored page routes and two metadata destinations in seven nonempty groups. The directory includes archived pages and original preview routes without changing their existing indexing directives; document query permutations, external websites, raw assets and framework-generated errors are not additional authored routes.
+
+The dialog's stylesheet keeps its existing color system and scroll lock, gives the expanded modal its own vertical scrolling and a sticky close area, and lays out route groups in responsive columns with wrapping path text and native focus feedback. It introduces no new dependencies or animations. The original chapter fragment links remain separate from the new page-directory anchors.
+
+The new scripts/verify-public-route-index.mjs is wired to postbuild. It checks source row parity, duplicates, metadata paths and malformed input, then compares the anchors in the exported homepage with the inventory and checks each destination on disk. It also walks exported Next pages carrying the announcement marker, excluding generated error pages, to detect authored pages omitted from the inventory. On the local Node 22 environment the exact parser and verifier files were reconstructed and their Git blob hashes matched the repository objects. Running the verifier on a fixture containing all actual inventory headings and rows returned 40 unique links in seven groups. Running it against a synthetic static export returned 40 anchors with valid destinations; removing the shoreline-motion fixture caused the expected missing-destination assertion. This was a focused unit and fixture test, not a Next.js production build, browser interaction check or live deployment verification. The native production build and actual visual testing remain pending authorized integration. The registration seal follows the existing normalized Git blob hash rule.
+
+<!-- journal:ko -->
+### 2026년 12월 5일: 헤더 Index의 전체 페이지 링크 목록
+
+배포 경로 감사 이후 소유자는 기존 헤더 Index를 열었을 때 외부 보고서나 별도의 탐색 페이지를 거치지 않고 실제 HTML 앵커 요소를 통해 사이트의 모든 링크에 직접 접근하도록 요청했다. main 커밋 65b83170802a26306a0374bb61f85c46a7a06269에서 격리 브랜치 feat/header-complete-route-index-20261205를 시작했다. 기존 챕터 이동, 다이얼로그 실행 및 닫기 동작을 유지하고 기존 네 개의 개별 페이지 링크 대신 챕터 목록 아래에 전체 경로를 그룹별로 표시한다.
+
+정식 [공개 경로 인벤토리](public-route-inventory.md)를 빌드 시점의 단일 원천으로 사용한다. 서버 Home 페이지에서 Markdown 파일을 읽어 lib/public-route-index.ts의 결과를 IrisExperience에 전달하며, 각 항목은 루트 상대 href, 설명, 눈에 보이는 실제 경로 및 장식용 화살표가 있는 네이티브 앵커로 렌더링된다. 파서는 인벤토리의 섹션 및 항목 순서를 보존하고 제목의 역사적 개수 표기를 제거하며 중복 경로, 일치하지 않는 주소와 외부 오리진을 거부하고 빈 목록 또는 루트 포털 누락을 허용하지 않는다. 루트 상대 링크는 중복 항목이나 외부 호스트로의 강제 이동 없이 설정된 두 호스트에서 동작한다. 인벤토리에는 일곱 개의 비어 있지 않은 그룹에 작성된 페이지 경로 38개와 메타데이터 주소 두 개가 포함된다. 구 포트폴리오와 원형 미리보기는 기존 색인 지시를 변경하지 않고 포함하며 문서 열람 쿼리의 모든 조합, 외부 사이트, 원본 자산, 프레임워크 오류 페이지는 별도의 작성 페이지 경로로 계산하지 않는다.
+
+다이얼로그의 기존 색상 체계와 본문 스크롤 잠금을 보존하고 확장된 모달의 세로 스크롤, 고정 닫기 영역, 반응형 그룹 열, 긴 경로 줄바꿈 및 네이티브 포커스 피드백을 제공하도록 스타일을 보강했다. 새 의존성이나 애니메이션을 추가하지 않았으며 기존 챕터 프래그먼트 이동 링크는 새 페이지 목록과 구분한다.
+
+새 scripts/verify-public-route-index.mjs를 postbuild에 연결했다. 인벤토리 원본 행과 목록의 일치, 중복, 메타데이터 경로 및 잘못된 입력을 검사하고 내보낸 홈페이지의 앵커가 목록과 일치하는지와 각 목적지 파일의 존재를 확인한다. 공지 마커를 포함하는 내보낸 Next 페이지도 순회하여 생성된 오류 페이지를 제외한 작성 경로의 인벤토리 누락을 탐지한다. 로컬 Node 22 환경에 파서와 검증기 원문을 재구성하고 Git 블롭 해시가 저장소 객체와 동일함을 확인했다. 실제 인벤토리의 제목과 모든 행을 담은 시험 자료에서 일곱 그룹의 고유 링크 40개를 확인했다. 모의 정적 내보내기에서도 앵커와 목적지 40개를 확인했으며 shoreline-motion 시험 파일을 제거했을 때 예상한 목적지 누락 단언 오류가 발생했다. 이는 제한된 단위 및 시험 자료 검증이며 Next.js 전체 운영 빌드, 브라우저 상호작용 검증 또는 실제 운영 배포 확인이 아니다. 허가된 통합 이후의 네이티브 운영 빌드와 시각 검증은 별도로 필요하다. 공지 등록 봉인은 기존 정규화 Git 블롭 해시 규칙을 따른다.
 
 <!-- journal:end -->
 
