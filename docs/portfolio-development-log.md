@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 1faf71950083c23ef42ae378edf71b01bcf206cd -->
+<!-- announcement:revision cac07e47e9ee54fa1edfe5490d7fbaf7ea02740d -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6657,6 +6657,8 @@ A separate Cloudflare API read confirmed that the intermediate receipt-only main
 
 The public site was checked again by ordinary HTTP requests from the authorized remote PC during that interval. The root, ecosystem page, Korean journal and scene manifest each returned HTTP 200. The ecosystem HTML contained its expected heading and the manifest identified the Blender-authored ecosystem.glb. A complete download of the 19,723,600-byte GLB returned model/gltf-binary and SHA-256 b830d0769973b7d75bbcf9abb28fe47d95e1422663d3584dfc603458a08c176d, matching the earlier source and export. The root did not yet contain the new route-directory anchors and the Korean journal did not yet contain the repair anchor. Those negative observations were retained: they demonstrate that the still-active intermediate deployment served the ecosystem without the later integrated Index, not that the latest main was already live. The release outcome is recorded separately in the [deployment receipt](deployment.md) and [verification record](verification.md), so the journal does not have to contain a self-referential build identifier. No browser automation or pixel-exact visual acceptance is claimed.
 
+The repaired combined build bde4edbf-cb57-4eb4-a9a0-b5e6888033a8 subsequently completed successfully at 23:18:10.269 KST for exact source f92358a515e9443d0b9a523310a964c8961309ea. All 132 Node tests passed, including the 39 portfolio tests that had previously contained the failing assertion. The full export verified 43 generated static pages, all three complete journal readers, 505 record notices per reader, one global notice on 42 Next pages, 98 document paths and 71 unique text assets with 592 revisions, and 41 rendered Index anchors with all destinations present. Lint reported zero errors and two existing warnings, and TypeScript completed. The active deployment 7d06d4b6-1244-47d3-8202-836b269ecc4b was independently read back with version 5bb976e7-4ff8-47d5-af24-d79c538dd1e1 at 100 percent traffic. A fresh ordinary HTTP check after activation confirmed 41 actual Index anchors including the ecosystem route, the new repair anchor in the Korean journal, HTTP 200 for the page and Blender manifest, and a byte-identical 19,723,600-byte GLB with the same SHA-256. The previously observed navigation and journal omissions were thus resolved in production, rather than assumed from the merge. These results are for the repaired application release; the final documentation-only publication is verified separately.
+
 <!-- journal:ko -->
 ### 2026년 12월 5일: 원천 커밋에 고정된 검증으로 생태계 인도 마무리
 
@@ -6667,6 +6669,8 @@ PR #77은 예상 헤드를 지정해 병합했으며 [f92358a](https://github.co
 Cloudflare API를 별도로 조회해 중간 증빙 전용 main 원천 7de8afe의 빌드 1000ee87-7a3b-44e8-8106-4d690a17c774가 한국 시각 22:51:12.192에 성공했음을 확인했다. 새 교정 빌드 bde4edbf-cb57-4eb4-a9a0-b5e6888033a8이 대기 중일 때 배포 0a8380d0-5a54-460d-9229-156ba9b246a6의 버전 a3e7c46c-2337-4d98-918c-f64f573e96ed가 트래픽 100퍼센트를 담당했다. 빌드 시간 한도에는 도달하지 않았다. 이후 빌드는 실행 상태로 바뀌어 저장소를 복제하고 네이티브 npm ci 및 npm run build 명령을 호출했다. 수동 업로드나 트리거 변경 또는 다른 프로젝트 사용은 없었다.
 
 그 사이 허가된 원격 PC에서 일반 HTTP 요청으로 운영 사이트를 재확인했다. 루트, 생태계 페이지, 한국어 개발기 및 장면 매니페스트 모두 HTTP 200을 반환했다. 생태계 HTML에는 예상 제목이 있었으며 매니페스트는 Blender 제작 ecosystem.glb를 가리켰다. 19,723,600바이트 GLB 전체 다운로드는 model/gltf-binary 및 SHA-256 b830d0769973b7d75bbcf9abb28fe47d95e1422663d3584dfc603458a08c176d를 반환하여 앞선 원천과 내보내기와 일치했다. 루트에는 새 경로 목록 앵커가 아직 없었고 한국어 개발기에는 교정 앵커가 아직 없었다. 이러한 부정 관측도 보존한다. 이는 당시 활성화된 중간 배포가 이후 통합 Index 없이 생태계를 제공했다는 의미이며 최신 main이 이미 운영 중이라는 뜻이 아니다. 배포 결과는 [배포 기록](deployment.md)과 [검증 기록](verification.md)에 별도로 남겨 개발기가 자기 자신의 빌드 식별자를 재귀적으로 기록하지 않도록 한다. 브라우저 자동화나 픽셀 단위 시각적 승인을 주장하지 않는다.
+
+이후 교정 통합 빌드 bde4edbf-cb57-4eb4-a9a0-b5e6888033a8이 정확한 원천 f92358a515e9443d0b9a523310a964c8961309ea에서 한국 시각 23:18:10.269에 성공적으로 종료했다. 앞서 실패 단언을 포함했던 포트폴리오 시험 39개를 포함해 Node 시험 132개 전부 통과했다. 전체 내보내기는 정적 페이지 43개 생성, 세 개발기 전체, 열람기마다 기록 공지 505개, Next 페이지 42개의 단일 전역 공지, 문서 경로 98개와 고유 텍스트 자산 71개 및 리비전 592개, 그리고 렌더링된 Index 앵커 41개와 모든 목적지의 존재를 검증했다. 린트는 오류 0개와 기존 경고 두 개를 보고했고 TypeScript도 완료했다. 활성 배포 7d06d4b6-1244-47d3-8202-836b269ecc4b에서 버전 5bb976e7-4ff8-47d5-af24-d79c538dd1e1이 트래픽 100퍼센트를 담당함을 독립 조회했다. 활성화 이후 다시 일반 HTTP 검사로 생태계 경로를 포함한 실제 Index 앵커 41개, 한국어 개발기의 신규 교정 앵커, 페이지 및 Blender 매니페스트 HTTP 200, 동일 SHA-256의 19,723,600바이트 GLB를 확인했다. 앞선 내비게이션 및 개발기 미반영 상태가 운영에서 해소됐음을 확인했으며 단순 병합으로 추정한 결과가 아니다. 이 결과는 교정된 애플리케이션 배포의 근거이고 최종 문서 전용 공개는 별도로 검증한다.
 
 <!-- journal:end -->
 
