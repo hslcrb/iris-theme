@@ -12,4 +12,3 @@ export function photoBackground(place: Place, large = false) {
     return 'url("https://images.unsplash.com/' + place.photo + '?auto=format&fit=crop&w=' + (large ? 1200 : 480) + '&q=82"), url("' + place.fallback + '")';
 }
 
-export const cardTitles = ["Next Stop", "Across the Sea", "A Place in Time", "The Quiet Coast", "Along the Way", "Far from Home"] as const;

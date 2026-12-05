@@ -3,7 +3,7 @@ import CoastalGallery from "./CoastalGallery";
 
 export const metadata: Metadata = {
     title: { absolute: "IRIS | Coastal Gallery" },
-    description: "A cinematic, interactive photographic gallery by IRIS.",
+    description: "A scroll-driven, interactive 3D WebGL photographic gallery by IRIS.",
     alternates: { canonical: "/third-portfolio/coastal-gallery/" },
     openGraph: { title: "IRIS | Coastal Gallery", images: [] },
 };
