@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { parsePublicRouteIndex } from "../lib/public-route-index.ts";
+import { collectPublicRoutes } from "./prepare-public-routes.mjs";
 import { irisProgress, shaderSize, MAX_SHADER_PIXELS } from "../app/third-portfolio/entry-shader-timing.ts";
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 test("the archived edition owns its route, language state and presentation navigation", () => {
@@ -13,7 +13,7 @@ test("the archived edition owns its route, language state and presentation navig
     assert.ok(read("app/old-third-portfolio/PortfolioExperience.tsx").includes("(구) 제3포트폴리오"));
     assert.ok(existsSync(new URL("../public/old-third-portfolio/profile/hanbom-crest-white.svg", import.meta.url)));
 });
-test("IRIS navigation reaches both editions and the current landing opens with shaders before the seasonal world", () => {
+test("IRIS navigation reaches both editions and the current landing opens with shaders before the seasonal world", async () => {
     const home = read("components/iris-experience.tsx");
     const desktopNav = home.match(/<nav className="desktop-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0];
     const chapterNav = home.match(/<nav aria-label="Chapter index">[\s\S]*?<\/nav>/)?.[0];
@@ -22,8 +22,9 @@ test("IRIS navigation reaches both editions and the current landing opens with s
     assert.match(chapterNav, /chapters\.map\(/);
     assert.match(routeNav, /routeGroups\.map\(/);
     assert.match(routeNav, /<a href=\{route\.href\}>/);
-    assert.match(read("app/page.tsx"), /routeGroups=\{parsePublicRouteIndex\(inventory\)\}/);
-    const inventory = parsePublicRouteIndex(read("docs/public-route-inventory.md"));
+    assert.match(read("app/page.tsx"), /routeGroups=\{groups\}/);
+    assert.match(read("app/page.tsx"), /public-route-index\.json/);
+    const inventory = await collectPublicRoutes();
     const hrefs = inventory.flatMap(group => group.links.map(link => link.href));
     for (const href of ["/third-portfolio/ko/", "/old-third-portfolio/ko/"]) {
         assert.ok(desktopNav.includes('href="' + href + '"'), "Missing desktop edition link: " + href);

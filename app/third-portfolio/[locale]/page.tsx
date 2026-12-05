@@ -1,3 +1,4 @@
+import { routeParams } from "./route-params.mjs";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PortfolioEdition } from "../edition";
@@ -6,7 +7,7 @@ type PageProps = { params: Promise<{ locale: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-    return [{ locale: "en" }, { locale: "ko" }];
+    return routeParams();
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

@@ -1,7 +1,8 @@
+import { routeParams } from "./route-params.mjs";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { ProjectCaseStudy } from "../../../ProjectCaseStudy";
-import { isPortfolioLocale, portfolioLocales } from "../../../locale";
+import { isPortfolioLocale } from "../../../locale";
 import { featuredProjects, localize } from "../../../portfolio-content";
 import "../../../portfolio-font.css";
 
@@ -11,7 +12,7 @@ export const dynamicParams = false;
 export const viewport: Viewport = { colorScheme: "dark", themeColor: "#000000" };
 
 export function generateStaticParams() {
-    return portfolioLocales.flatMap(locale => featuredProjects.map(project => ({ locale, slug: project.id })));
+    return routeParams();
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
