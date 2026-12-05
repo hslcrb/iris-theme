@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { parsePublicRouteIndex } from "../lib/public-route-index.ts";
 import { collectPublicRoutes, origin } from "./prepare-public-routes.mjs";
 
-const inventory = readFileSync("public/route-inventory.md", "utf8");
+const inventory = readFileSync("public/docs/route-inventory.md", "utf8");
 const groups = JSON.parse(readFileSync("artifacts/public-route-index.json", "utf8"));
 assert.deepEqual(parsePublicRouteIndex(inventory), groups, "Generated Markdown and JSON must match exactly");
 assert.deepEqual(await collectPublicRoutes(), groups, "Generated route data is stale");
@@ -28,7 +28,7 @@ if (process.argv.includes("--export")) {
         .map(match => match[1]).filter(href => href.startsWith(origin + "/"))
         .map(href => new URL(href).pathname);
     assert.deepEqual(documentAnchors, hrefs, "Rendered document and header Index must have identical destinations");
-    assert.equal(readFileSync(join(root, "route-inventory.md"), "utf8"), inventory, "Downloaded Markdown differs from generated document");
+    assert.equal(readFileSync(join(root, "docs", "route-inventory.md"), "utf8"), inventory, "Downloaded Markdown differs from generated document");
 
     for (const href of hrefs) {
         const path = href.slice(1);

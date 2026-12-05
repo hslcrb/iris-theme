@@ -24,7 +24,7 @@ test("adding and removing ordinary pages updates both build outputs without touc
     put("public/assets/standalone.html");
     const first = await preparePublicRoutes(root);
     assert.deepEqual(hrefs(first), ["/", "/new-study/", "/robots.txt", "/sitemap.xml"]);
-    assert.deepEqual(parsePublicRouteIndex(readFileSync(join(root, "public/route-inventory.md"), "utf8")), first);
+    assert.deepEqual(parsePublicRouteIndex(readFileSync(join(root, "public/docs/route-inventory.md"), "utf8")), first);
     assert.deepEqual(JSON.parse(readFileSync(join(root, "artifacts/public-route-index.json"), "utf8")), first);
     rmSync(join(root, "app/(exhibitions)/new-study/page.tsx"));
     put("app/another/page.tsx");

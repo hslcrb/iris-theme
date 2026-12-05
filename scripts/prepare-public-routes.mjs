@@ -16,7 +16,7 @@ const groups = [
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const safeSegment = value => {
     if (typeof value !== "string" || !value || value === "." || value === ".." || /[\/\\\x00-\x1f\x7f]/.test(value)) throw new Error("Invalid static route segment: " + JSON.stringify(value));
-    return encodeURIComponent(value);
+    return encodeURIComponent(value).replace(/[!'()*]/g, char => "%" + char.charCodeAt(0).toString(16).toUpperCase());
 };
 
 function discover(directory, segments = [], pages = []) {
@@ -52,7 +52,7 @@ export function expandRoute(segments, params) {
             pieces.push(safeSegment(params[dynamic[1]]));
         } else {
             if (/[\[\]]/.test(segment)) throw new Error("Unsupported route segment: " + segment);
-            pieces.push(safeSegment(segment.startsWith("%5F") ? "_" + segment.slice(3) : segment));
+            pieces.push(safeSegment(/^%5f/i.test(segment) ? "_" + segment.slice(3) : segment));
         }
     }
     return pieces.length ? "/" + pieces.join("/") + "/" : "/";
@@ -61,7 +61,7 @@ export function expandRoute(segments, params) {
 function fallbackLabel(href) {
     if (href === "/docs/routes/") return "Automatic page directory · 자동 생성 전체 페이지 주소";
     if (href === "/") return "Main portal · 메인";
-    const parts = href.split("/").filter(Boolean).map(part => decodeURIComponent(part).replace(/-/g, " "));
+    const parts = href.split("/").filter(Boolean).map(part => decodeURIComponent(part).replace(/-/g, " ").replace(/[|\r\n\x60]/g, " "));
     return parts.join(" / ");
 }
 
@@ -130,9 +130,9 @@ export async function preparePublicRoutes(root = process.cwd()) {
     const markdown = routeMarkdown(routeGroups);
     // One discovery pass, two consumers: JSON for the header, Markdown for /docs.
     mkdirSync(join(root, "artifacts"), { recursive: true });
-    mkdirSync(join(root, "public"), { recursive: true });
+    mkdirSync(join(root, "public", "docs"), { recursive: true });
     writeFileSync(join(root, "artifacts/public-route-index.json"), JSON.stringify(routeGroups, null, 2) + "\n");
-    writeFileSync(join(root, "public/route-inventory.md"), markdown);
+    writeFileSync(join(root, "public/docs/route-inventory.md"), markdown);
     console.log("Public route directory:", routeGroups.flatMap(group => group.links).length, "unique destinations");
     return routeGroups;
 }

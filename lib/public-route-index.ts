@@ -11,7 +11,7 @@ export type PublicRouteGroup = {
 const productionOrigin = "https://iristheme.rhee.life";
 const routeRow = /^\|\s*\[\x60([^\x60]+)\x60\]\((https:\/\/[^)\s]+)\)\s*\|\s*(.+?)\s*\|$/;
 
-/** The public inventory is the single source of truth for the header directory. */
+/** Parse historical labels and cross-check the generated public directory Markdown. */
 export function parsePublicRouteIndex(markdown: string): PublicRouteGroup[] {
     const groups: PublicRouteGroup[] = [];
     const seen = new Set<string>();

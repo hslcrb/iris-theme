@@ -36,7 +36,7 @@ export default function Catalogue({ catalogue }: { catalogue: DocumentCatalogue 
             <p className="docs-kicker">PUBLIC ROUTES · 자동 생성 문서</p>
             <h2>전체 페이지 주소</h2>
             <p>헤더 Index와 동일한 빌드 데이터로 생성한 최신 페이지 목록입니다. 저장소 원천 문서의 리비전과 구분됩니다.</p>
-            <div className="docs-actions"><Link href="/docs/routes/" prefetch={false}>최신 전체 페이지 문서 읽기</Link><a href="/route-inventory.md" download>Markdown 다운로드</a></div>
+            <div className="docs-actions"><Link href="/docs/routes/" prefetch={false}>최신 전체 페이지 문서 읽기</Link><a href="/docs/route-inventory.md" download>Markdown 다운로드</a></div>
         </section>
         {featured && <section className="docs-featured">
             <p className="docs-kicker">DEVELOPMENT JOURNAL · 대표 기록</p>
