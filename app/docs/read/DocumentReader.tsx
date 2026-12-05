@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { assetRoot, commitPattern, digestPattern, documentHref, repository, sourceLinks, type DocumentCatalogue, type DocumentEntry } from "@/lib/repository-documents.mjs";
 import MarkdownView from "./MarkdownView";
 
@@ -133,7 +134,7 @@ export default function DocumentReader() {
         return () => controller.abort();
     }, []);
     return <main className="docs-main docs-reader" id="docs-main">
-        <a className="docs-back" href="/docs/">← 전체 문서</a>
+        <Link className="docs-back" href="/docs/" prefetch={false}>← 전체 문서</Link>
         {result.state === "loading" ? <p role="status" aria-live="polite">문서 원문과 무결성을 확인하는 중…</p> : result.state === "error" ? <section role="alert"><h1>문서 열람 실패</h1><p>{result.message}</p>{result.fallback && <a href={result.fallback}>GitHub 원본에서 확인 ↗</a>}</section> : <ReadyReader data={result} />}
     </main>;
 }

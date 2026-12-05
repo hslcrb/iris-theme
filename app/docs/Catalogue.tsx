@@ -1,9 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { documentHref, type DocumentCatalogue, type DocumentEntry } from "@/lib/repository-documents.mjs";
 
-const groupLabels: Record<string, string> = { root: "저장소 루트", docs: "개발 및 설계 기록", public: "공개 자산 문서", "lemonade-skills-main": "Lemonade 자료" };
+const groupLabels: Record<string, string> = { root: "저장소 루트", docs: "개발 및 설계 기록", public: "공개 자산 문서" };
 const sizeLabel = (bytes: number) => bytes >= 1024 * 1024 ? (bytes / (1024 * 1024)).toFixed(1) + " MB" : Math.ceil(bytes / 1024) + " KB";
 
 function Entry({ doc }: { doc: DocumentEntry }) {
@@ -28,14 +29,14 @@ export default function Catalogue({ catalogue }: { catalogue: DocumentCatalogue 
         <section className="docs-hero">
             <p className="docs-kicker">IRIS / OPEN DOCUMENTATION</p>
             <h1>만들어진 모든 것의<br />기록.</h1>
-            <p>개발기, 설계, 연구, 기술 문서. 저장소의 공개 원천을 한곳에서 읽고 변경의 이력을 따라갑니다.</p>
+            <p>개발기, 설계, 연구, 기술 문서. 저장소의 공개 원천을 한곳에서 읽고 변경의 이력을 따라갑니다. Lemonade 스킬 패키지는 문서 아카이브에서 제외합니다.</p>
             <div className="docs-stats"><span><strong>{catalogue.documents.length}</strong>개 문서</span><span><strong>{groups.length}</strong>개 분류</span><a href={"https://github.com/hslcrb/iris-theme/commit/" + catalogue.ref}>빌드 원천 {catalogue.ref.slice(0, 12)}</a></div>
         </section>
         {featured && <section className="docs-featured">
             <p className="docs-kicker">DEVELOPMENT JOURNAL · 대표 기록</p>
             <h2>IRIS 개발기</h2>
             <p>프로젝트의 과정과 선택, 검증을 담은 공식 기록.</p>
-            <div className="docs-actions"><a href="/development/ko/">기존 개발기 읽기</a><a href={documentHref(featured.path)}>원천과 리비전 보기</a></div>
+            <div className="docs-actions"><Link href="/development/ko/" prefetch={false}>기존 개발기 읽기</Link><a href={documentHref(featured.path)}>원천과 리비전 보기</a></div>
         </section>}
         <section aria-labelledby="docs-directory-title">
             <div className="docs-directory-head"><h2 id="docs-directory-title">전체 문서</h2><span aria-live="polite">{filtered.length}개</span></div>

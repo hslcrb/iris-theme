@@ -16,6 +16,8 @@ test("document formats, headings, encoded paths and unsafe links", () => {
     assert.equal(documentFormat("data.csv"), "text");
     assert.equal(documentFormat("a.pdf"), "binary");
     assert.equal(documentFormat("app/page.tsx"), null);
+    assert.equal(documentFormat("lemonade-skills-main/nested/README.md"), null);
+    assert.equal(documentFormat("lemonade-skills-main/nested/data.csv"), null);
     assert.equal(documentTitle("<!-- note -->\n~~~md\n# Fake\n~~~\n# 실제 제목 ##", "a.md"), "실제 제목");
     assert.equal(documentTitle("Title\n=====\n", "a.md"), "Title");
     assert.equal(documentTitle("", "docs/a.md"), "a.md");
@@ -37,13 +39,16 @@ test("tracked-only catalogue, byte-exact digest, deduplication and stale asset c
     try {
         git("init");
         mkdirSync(join(root, "docs"));
+        mkdirSync(join(root, "lemonade-skills-main"));
+        writeFileSync(join(root, "lemonade-skills-main/README.md"), "# Skills not documents");
         const original = Buffer.from("# 한글\r\nbody\r\n", "utf8");
         writeFileSync(join(root, "docs", "a.md"), original);
         writeFileSync(join(root, "docs", "copy.md"), original);
         writeFileSync(join(root, "docs", "untracked.md"), "# not public");
         writeFileSync(join(root, "LICENSE"), "test license");
-        git("add", "docs/a.md", "docs/copy.md", "LICENSE");
+        git("add", "docs/a.md", "docs/copy.md", "LICENSE", "lemonade-skills-main/README.md");
         git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "Fixture");
+        writeFileSync(join(root, "docs/a.md"), "# Worktree changes must not enter the pinned snapshot");
         const first = prepareRepositoryDocuments(root);
         assert.deepEqual(first.documents.map(x => x.path), ["LICENSE", "docs/a.md", "docs/copy.md"]);
         const digest = createHash("sha256").update(original).digest("hex");
@@ -51,7 +56,8 @@ test("tracked-only catalogue, byte-exact digest, deduplication and stale asset c
         assert.equal(first.documents[1].sha256, digest);
         assert.deepEqual(readFileSync(join(output, digest + ".txt")), original);
         assert.equal(readdirSync(output).filter(x => x.endsWith(".txt")).length, 2);
-        git("rm", "docs/a.md", "docs/copy.md");
+        git("rm", "-f", "docs/a.md", "docs/copy.md");
+        git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "Remove fixtures");
         const second = prepareRepositoryDocuments(root);
         assert.equal(second.documents.length, 1);
         assert.equal(readdirSync(output).filter(x => x.endsWith(".txt")).length, 1);
