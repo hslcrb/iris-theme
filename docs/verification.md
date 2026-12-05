@@ -1,5 +1,31 @@
 # Verification
 
+## Parallel scroll studies and complete PR ancestry verification · 5 December 2026
+
+The final integrated source `88b34605a86577129bab4c5a879fce25b49e05fc` passed native build `98e3f5a7-2d80-4679-9ca1-ec352759f940`. The first two integrated builds failed at lint and TypeScript respectively; PR 69 renamed the test module holder and PR 70 preserved guarded DOM references in the scroll callback. Neither correction disabled a verification gate. PR 71 retained the superseded PR 22 ancestry without reinstating obsolete files.
+
+| Verification gate | Observed result |
+| --- | --- |
+| Integrated history tests | 4/4 |
+| Development journal tests | 20/20 |
+| Portfolio tests | 39/39 |
+| Hero tests | 26/26 |
+| Presentation tests | 17/17 |
+| Third Portfolio integration tests | 18/18 |
+| Repository document tests | 4/4 |
+| Total native Node tests | 128/128 |
+| ESLint | 0 errors, 2 existing warnings |
+| Production compilation and TypeScript | Passed |
+| Static page generation | 42/42 |
+| Bilingual journal | 502 headings per language, zero untranslated Korean fragments |
+| Announcements | 33 managed entries, 500 record notices per journal, one global notice on 41 exported Next pages |
+| Export verification | All three complete journals, 16 required entry routes, 98 document paths and 71 text assets verified |
+| Document revision history | 572 revisions, complete Git checkout |
+| Original PR ancestry | 63/63 heads reachable among 346 commits; zero open PRs and ordinary issues at readback |
+| Deployment | Version 06d73e69-7e46-42f9-aac2-9ff2dbf91116, 100% active traffic |
+
+The final native log reports successful deployment and the independently queried active deployment matches its version. See [deployment receipt](deployment.md) for the failed and successful build IDs and [canonical development account](portfolio-development-log.md#superseded-journal-ancestry-20261205) for the preserved history and exact integration decisions. The source/tree and native checks establish integration and static export, not pixel-identical reproduction of the private references. A separate live browser/GPU, physical-device interaction, remote imagery and independent automated review remain unverified. Existing review discussions and original commits are retained. No new screenshots are claimed.
+
 ## Coastal Gallery native scroll-driven WebGL verification · 5 December 2026
 
 The source under test was main `5481537607b9bc07a8c9f41f120bba3bf77daa84`, produced by PR [64](https://github.com/hslcrb/iris-theme/pull/64). Cloudflare build `402b1219-ffd8-40f4-a161-1597e5a1bd73` completed successfully at 16:26:16.908 KST. This supersedes the pre-merge limitation about not having run the locked native build; it does not retroactively claim local or browser tests.

@@ -1,5 +1,20 @@
 # Deployment
 
+## Parallel scroll studies and complete PR ancestry release · 5 December 2026
+
+PRs [68](https://github.com/hslcrb/iris-theme/pull/68), [69](https://github.com/hslcrb/iris-theme/pull/69), [70](https://github.com/hslcrb/iris-theme/pull/70) and [71](https://github.com/hslcrb/iris-theme/pull/71) integrated the four original contributions and preserved the superseded journal repair history. The owner authorized the integration. The native production trigger remained unchanged.
+
+| Source | Native build | Outcome |
+| --- | --- | --- |
+| `6fba1c7882a3f5d6cfac7180f0c08c58692bf7c0` | `aa86beb7-f502-40df-bc6a-3f4f4fefa52b` | Failed at Next lint after 128 passing tests |
+| `9eb521469ae78f6294426f2ce2e2fb8804900b2b` | `ddd532c1-82f3-4a5c-9904-9394b83ce6d8` | Lint and compilation passed; strict TypeScript failed |
+| `2feae9509afa37c451d7540f2f0b9bd4cb4cdfa6` | `4fce1df9-cbe2-4156-a08d-2ebae910cb26` | Successful build and deployment |
+| `88b34605a86577129bab4c5a879fce25b49e05fc` | `98e3f5a7-2d80-4679-9ca1-ec352759f940` | Successful final ancestry-preserving release |
+
+Final source build completed at 2026-12-05T08:53:55.707Z (17:53:55.707 KST). Deployment `35f2d43d-090b-4aa6-b18a-6610a6596115` was created at 08:53:53.016263Z, with version `06d73e69-7e46-42f9-aac2-9ff2dbf91116` independently read back at 100% traffic. The native log reports 159 uploaded files and 758 already uploaded, all 128 Node tests passing, successful lint and TypeScript, 42/42 static pages, 98 documents and 572 Git revisions. No manual upload or GitHub Actions was used.
+
+Production: https://iristheme.rhee.life/ . New exported routes: [wildflower field](https://iristheme.rhee.life/third-portfolio/wildflower-field/), [shoreline motion](https://iristheme.rhee.life/third-portfolio/shoreline-motion/), [repository documents](https://iristheme.rhee.life/docs/). The final journal account is [here](portfolio-development-log.md#superseded-journal-ancestry-20261205). The complete PR ancestry readback found 346 reachable commits and all 63 PR heads reachable, with no open PRs or ordinary issues at that checkpoint. Direct browser rendering, physical GPU and remote-image availability were not newly established. This receipt refers to the explicitly identified deployed source; it is not a claim about the build of a subsequent receipt commit.
+
 ## Coastal Gallery native scroll-driven WebGL release · 5 December 2026
 
 PR [64](https://github.com/hslcrb/iris-theme/pull/64) was reviewed and merged with an expected head. Cloudflare's existing main-only trigger ran from the push event, not a manual deployment or GitHub Actions. The native build log and active deployment were read back independently of the GitHub merge. The full bilingual account is [in the journal](portfolio-development-log.md#coastal-gallery-native-scroll-webgl-20261205).
