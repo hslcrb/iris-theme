@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision f29fe8953595ba0169037d04c378a65eecdc468a -->
+<!-- announcement:revision c9a0af3800708314b9dfd370ec2354f9725330a5 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6617,6 +6617,27 @@ The external Codex review service reported its usage limit for the two reviewed 
 남은 열린 [PR #73](https://github.com/hslcrb/iris-theme/pull/73)은 헤더 Index에 전체 경로 목록을 추가했다. 원래 기준 65b8317은 생태계 경로 추가 이전이며 원래 헤드 03bd07226cf73e869e77106a62fa2ba261a8b49c는 병렬 작업 전체를 보존한다. 통합에서는 공통 기준으로 양쪽 변경 파일을 비교했다. 서로 겹치지 않는 소스 다섯 개는 원래 Git 블롭을 그대로 채택한다. 패키지의 두 변경도 모두 유지한다. prebuild 시험 그룹에 생태계 회귀 시험을 남기고 postbuild에는 Index 검증기를 연결한다. 원래 Index 한영 개발기 블록을 추출하고 리비전 마커 정규화 이후 원래 기준에 추가된 유일한 서술임을 확인했다. 이 블록을 수정하지 않고 생태계 항목 두 개와 함께 보존한다. 통합 개발기는 기존 정규화 Git 블롭 봉인 규칙을 사용한다. 두 작업 브랜치를 재작성하거나 이력을 버리는 대신 현재 main과 원래 Index 헤드를 두 부모로 하는 커밋을 격리 브랜치에 생성하는 방식을 채택했다. 경로 인벤토리는 이제 작성 경로 39개와 메타데이터 주소 두 개를 포함한 고유 목적지 41개이며 /third-portfolio/levitating-ecosystem/도 포함한다. Index는 빌드 시 해당 인벤토리를 읽으므로 별도의 중복 수동 관리 목록이 필요 없다. 기존 링크 40개 시험 결과는 역사적 기록으로 남긴다. 통합 네이티브 빌드에서 신규 개수와 실제 내보낸 목적지를 검증해야 한다.
 
 열린 두 PR의 외부 Codex 리뷰 서비스는 사용량 제한을 보고했으며 CodeRabbit은 자동 리뷰를 생략했다. 양쪽에서 인라인 리뷰 스레드는 반환되지 않았다. 이는 서비스 한계이지 독립 리뷰 성공을 뜻하지 않는다. 검증 관문은 해제하지 않았다. Blender 렌더, 원천 보존과 최초 운영 인도는 기록한 자산 및 배포 근거로 확립했지만 브라우저와 GPU 시각적 승인 및 비공개 자료와 픽셀 단위 일치는 여전히 입증되지 않았다. 참고 원본 영상 및 내부 파일명은 공개에서 제외한다.
+
+<!-- journal:end -->
+
+<a id="index-edition-verification-20261205"></a>
+
+<!-- announcement:entry {"anchor":"index-edition-verification-20261205","en":"Updated edition navigation checks for the complete route directory without weakening coverage.","ko":"전체 경로 목록에 맞춰 포트폴리오 이동 회귀 시험을 보정하고 검증 관문을 유지했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Preserve edition navigation verification after the final integration","ko":"최종 통합 이후 포트폴리오 이동 검증 보존"} -->
+### 5 December 2026: Preserve edition navigation verification after the final integration
+
+The final integration [PR #76](https://github.com/hslcrb/iris-theme/pull/76) merged as [73cacca](https://github.com/hslcrb/iris-theme/commit/73cacca59b1757f4817f4e376162ad797ca3eeb3). Its tree matches the reviewed integration head 52e740ce83c25f2cf30c1311e1cebefea4ad8a2b, with original Index head 03bd07226cf73e869e77106a62fa2ba261a8b49c retained as a parent. GitHub confirmed PRs 73 through 76 merged and no remaining open pull requests at that readback. The intermediate receipt-only main build 1000ee87-7a3b-44e8-8106-4d690a17c774 completed successfully. The subsequent combined build a2778c60-4d5c-4272-881c-8d7a83b7251d ended unsuccessfully at 22:54:48.103 KST. It passed all four integrated-history and 20 journal tests, then passed 38 of 39 portfolio tests. The failing assertion in scripts/test-portfolio-editions.mjs expected a literal archived-portfolio href following the chapter-index navigation markup. The new Index deliberately separates chapter fragments from its data-driven route directory, so that source-text assertion no longer describes the intended implementation.
+
+Inspection of app/page.tsx and components/iris-experience.tsx confirmed that the server passes the parsed canonical inventory to IrisExperience and that the Index directory renders each route as a native anchor with href={route.href}; both edition links remain explicit in desktop navigation. The repair at 342b10ddb3583ab860bfb552b29592eaf855e3d8 replaces the obsolete unbounded regular-expression checks with separate scoped checks for desktop, chapter and route navigation. It verifies the actual parsed inventory includes each Korean edition exactly once, confirms the server-to-component data binding, tests the ecosystem route, and retains all preceding shader, season and archive assertions. The new full postbuild export verifier still compares every rendered anchor and destination to the inventory and walks authored pages to detect omissions. No UI or Blender asset has been changed, and no test gate has been disabled. The correction is isolated in fix/20261205-index-edition-verification. The failed combined build did not supersede the last successful deployment; a fresh native build is needed to establish the corrected integration's release outcome. Before publishing the repair PR, executing the repository announcement parser against the complete fetched journal rejected the new English notice because it exceeded the 100-character limit. The notice was shortened without changing the narrative or disabling validation, and the complete journal was sealed again using the normalized Git blob rule.
+
+<!-- journal:ko -->
+### 2026년 12월 5일: 최종 통합 이후 포트폴리오 이동 검증 보존
+
+최종 통합 [PR #76](https://github.com/hslcrb/iris-theme/pull/76)을 [73cacca](https://github.com/hslcrb/iris-theme/commit/73cacca59b1757f4817f4e376162ad797ca3eeb3)에 병합했다. 트리는 검토한 통합 헤드 52e740ce83c25f2cf30c1311e1cebefea4ad8a2b와 일치하며 원래 Index 헤드 03bd07226cf73e869e77106a62fa2ba261a8b49c도 부모로 보존했다. GitHub 재조회에서 PR 73~76 모두 병합됐고 열린 PR은 0건이었다. 중간의 배포 증빙 전용 main 빌드 1000ee87-7a3b-44e8-8106-4d690a17c774는 성공했다. 이후 통합 빌드 a2778c60-4d5c-4272-881c-8d7a83b7251d는 한국 시각 22:54:48.103에 실패로 종료했다. 통합 이력 시험 네 개 및 개발기 시험 20개를 전부 통과한 뒤 포트폴리오 시험 39개 중 38개를 통과했다. scripts/test-portfolio-editions.mjs의 실패 단언은 챕터 Index 마크업 뒤에 구 포트폴리오의 리터럴 href가 있어야 한다고 검사했다. 새로운 Index는 챕터 프래그먼트와 데이터 기반 경로 목록을 의도적으로 분리하므로 해당 소스 문자열 시험은 더 이상 목표 구현을 정확히 설명하지 않는다.
+
+app/page.tsx와 components/iris-experience.tsx를 조사해 서버가 정본 인벤토리 파싱 결과를 IrisExperience에 전달하고 Index 목록에서 각 경로를 href={route.href}인 네이티브 앵커로 렌더링하며 데스크톱 내비게이션의 두 포트폴리오 주소는 명시적으로 유지함을 확인했다. 342b10ddb3583ab860bfb552b29592eaf855e3d8에서 기존 범위가 제한되지 않은 정규식 시험을 데스크톱·챕터·경로 내비게이션 각각의 범위 검사로 대체했다. 실제 파싱된 인벤토리에 두 한국어 포트폴리오 주소가 정확히 한 번씩 포함되는지, 서버에서 컴포넌트로 데이터가 전달되는지, 생태계 경로가 포함되는지를 검사하며 앞선 셰이더·계절·아카이브 단언은 유지한다. 신규 postbuild 전체 내보내기 검증기는 여전히 모든 렌더된 앵커와 목적지를 인벤토리와 비교하고 작성 페이지를 순회해 누락을 찾는다. UI와 Blender 자산은 변경하지 않았으며 시험 관문을 해제하지 않았다. 교정은 fix/20261205-index-edition-verification에 격리한다. 실패한 통합 빌드는 마지막 성공 배포를 대체하지 않았으므로 수정된 통합의 배포 결과는 신규 네이티브 빌드에서 확인해야 한다. 교정 PR 공개 전 원격에서 조회한 전체 개발기에 저장소의 공지 파서를 실행하자 새 영문 공지가 100자 제한을 초과하여 거부됐다. 본문을 바꾸거나 검증을 해제하지 않고 공지를 줄였으며 전체 개발기를 정규화 Git 블롭 규칙으로 다시 봉인했다.
 
 <!-- journal:end -->
 

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import { parsePublicRouteIndex } from "../lib/public-route-index.ts";
 import { irisProgress, shaderSize, MAX_SHADER_PIXELS } from "../app/third-portfolio/entry-shader-timing.ts";
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 test("the archived edition owns its route, language state and presentation navigation", () => {
@@ -14,10 +15,21 @@ test("the archived edition owns its route, language state and presentation navig
 });
 test("IRIS navigation reaches both editions and the current landing opens with shaders before the seasonal world", () => {
     const home = read("components/iris-experience.tsx");
-    assert.match(home, /<nav className="desktop-nav"[\s\S]*?href="\/third-portfolio\/ko\/"/);
-    assert.match(home, /<nav aria-label="Chapter index">[\s\S]*?href="\/third-portfolio\/ko\/"/);
-    assert.match(home, /<nav className="desktop-nav"[\s\S]*?href="\/old-third-portfolio\/ko\/"/);
-    assert.match(home, /<nav aria-label="Chapter index">[\s\S]*?href="\/old-third-portfolio\/ko\/"/);
+    const desktopNav = home.match(/<nav className="desktop-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+    const chapterNav = home.match(/<nav aria-label="Chapter index">[\s\S]*?<\/nav>/)?.[0];
+    const routeNav = home.match(/<nav className="index-route-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(desktopNav && chapterNav && routeNav, "Both navigation sections and chapter links must remain available");
+    assert.match(chapterNav, /chapters\.map\(/);
+    assert.match(routeNav, /routeGroups\.map\(/);
+    assert.match(routeNav, /<a href=\{route\.href\}>/);
+    assert.match(read("app/page.tsx"), /routeGroups=\{parsePublicRouteIndex\(inventory\)\}/);
+    const inventory = parsePublicRouteIndex(read("docs/public-route-inventory.md"));
+    const hrefs = inventory.flatMap(group => group.links.map(link => link.href));
+    for (const href of ["/third-portfolio/ko/", "/old-third-portfolio/ko/"]) {
+        assert.ok(desktopNav.includes('href="' + href + '"'), "Missing desktop edition link: " + href);
+        assert.equal(hrefs.filter(value => value === href).length, 1, "Missing or duplicate Index edition link: " + href);
+    }
+    assert.ok(hrefs.includes("/third-portfolio/levitating-ecosystem/"), "Missing ecosystem Index link");
     const current = read("app/third-portfolio/PortfolioExperience.tsx");
     assert.match(current, /<FullpagePrelude opening=\{<ShaderArrival locale=\{locale\} \/>\} statement=\{<BloomStatement locale=\{locale\} \/>\} \/>\s*<SeasonsJourney locale=\{locale\} \/>/);
     assert.ok(!current.includes("<PortfolioEntry"));
