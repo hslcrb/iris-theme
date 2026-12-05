@@ -4319,7 +4319,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision e67f41d4ffaba59e4a4961c80c28155804e37464 -->
+<!-- announcement:revision 0a56cdcf2735c9e8ba5c9e7de6d00d048be251b7 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -4907,7 +4907,7 @@ Node v22.16.0에서 `node scripts/compile-integrated-history.mjs`로 삼언어 T
 <!-- journal:end -->
 
 <a id="third-portfolio-sonic-studio-20261205"></a>
-<!-- announcement:entry {"anchor":"third-portfolio-sonic-studio-20261205","en":"Sonic Studio: interactive 3D stage, scroll composition and expanded engineering record.","ko":"Sonic Studio의 교체형 3D 스테이지·스크롤 구성과 상세 개발 기록을 추가했습니다."} -->
+<!-- announcement:entry {"anchor":"third-portfolio-sonic-studio-20261205","en":"Sonic Studio: interactive 3D study and integration handoff.","ko":"Sonic Studio 인터랙티브 3D 연구와 통합 인수인계 기록을 추가했습니다."} -->
 <!-- journal:en -->
 ## Part XLV: A tactile standalone portfolio study
 
@@ -4947,6 +4947,14 @@ The reconciliation uses the newer main tree as its base, retains the eight exact
 
 For a fresh check, the two local motion test files were matched to the published blob hashes and `node --test stage-motion.test.mjs` was run again: three passes, zero failures. GitHub source inspection found 33 distinct CSS module references with no missing class selector, five static fragment destinations with corresponding IDs, exactly one BoxGeometry construction, and ten distinct image paths, all present in the latest main tree. The complete recursive tree response was not truncated and contains no existing sonic-studio route. These checks verify source consistency and input assets, not actual image decoding or rendered appearance. The local full Next.js build and visual/runtime verification remain unexecuted; no CI or production success is implied. PR #51 remains independent and may require another journal reconciliation if it merges first.
 
+### 5 December 2026: Freeze the task boundary and prepare the integration handoff
+
+The owner assigned repository-wide integration to a separate responsible agent. This task therefore completes its own isolated branch and does not merge PRs, alter main, or change another contributor's source. The [integration handoff checklist](handoffs/sonic-studio-20261205.md) is an operational companion to this canonical account, not a second development narrative. It identifies the original and current bases, the actual commit ancestry, all eight route blob identifiers, the explanatory diagram, the unique journal anchor, the temporary model requirement, the behavior contracts and the outstanding release gates. It deliberately does not include the private reference filename, frames, audio or asset.
+
+At the start of this handoff, the GitHub API returned PR #52 as open and mergeable with clean merge state at 75e6d09456711c8e995ccda9739a0dc2cac85dc0, based on main 2af1caa63f2248c4cb1ccf10954e9bac8931e5c5. The earlier reconciliation commit has the original task head and that main commit as its two parents. This distinguishes the legitimate preservation of the newer P09 review from an overwrite of main. The other two observed open PRs, #51 and #53, overlap this task only in the canonical journal by changed-file comparison. #51 has two distinct coastal-gallery journal anchors and uses the same Part XLV number as this task. #53 has a separate performance anchor and adds an existing GOV font preload to the shared Third Portfolio layout without removing the font-scope wrapper. Consequently the absence of a route-file conflict does not establish behavioral compatibility. The integration agent must recheck those exact relationships against the latest heads, preserve the unique anchors and both language blocks, reconcile any duplicate chapter numbering without discarding content, and verify the shared layout and rendering.
+
+The handoff separates verification already observed from required future checks. A source review reconfirmed the placeholder lifecycle, native scroll-based reveal, two rows of four gallery cards, five service items and three project cards. The eight source blobs are unchanged in this documentation pass. Previous unit-test and source-inspection results remain historical evidence; no new full Next.js build, browser comparison, device or deployment check was executed for this follow-up. The previous journal revision was independently recomputed through the GitHub blob API and matched e67f41d4ffaba59e4a4961c80c28155804e37464. The expanded bilingual entry requires a new seal and updated notice. The checklist explains how to use the current main as the preservation base, compare each PR's distinct changes, register the combined journal, run the locked repository checks, inspect the static export, and verify the native Cloudflare release only when integration is authorized. GitHub mergeability alone is not evidence of lossless integration. The integrator receives an explicit acceptance checklist and may record any intentional code changes with their rationale instead of silently replacing work.
+
 <!-- journal:ko -->
 ## Part XLV: 촉각적인 독립 포트폴리오 연구
 
@@ -4985,6 +4993,14 @@ For a fresh check, the two local motion test files were matched to the published
 조정에는 최신 main 트리를 기준으로 사용하고 기존 작업 blob 여덟 개를 그대로 보존하며 최신 main의 P09 검토 문단을 대체하지 않고 작업의 앵커가 붙은 한영 서술을 이어 붙인다. 기존 두 개발기 버전의 정규화 공지 해시는 GitHub blob API로 각각 다시 산출하여 일치함을 확인하였다. 합쳐진 원본도 동일한 방식으로 다시 봉인하고 확장된 연구 기록을 반영하도록 공지를 수정한다. 격리 브랜치의 병합 계보에는 이전 작업 헤드를 첫 번째 부모로, 검사한 main을 두 번째 부모로 기록하고 강제 갱신 없이 예상 헤드 조건을 사용하는 ref 갱신을 수행한다. main, 다른 작업자 브랜치 또는 생성 산출물을 직접 변경할 필요가 없다.
 
 새 검증으로 로컬 모션 시험 파일 두 개를 게시된 blob 해시와 대조하고 `node --test stage-motion.test.mjs`를 다시 실행하여 3건 통과, 0건 실패를 얻었다. GitHub 소스 검사에서는 서로 다른 CSS 모듈 참조 33개와 누락된 클래스 선택자 0개, 대응 ID가 존재하는 정적 프래그먼트 목적지 다섯 개, BoxGeometry 생성 정확히 한 개 및 최신 main 트리에 모두 존재하는 서로 다른 이미지 경로 열 개를 확인하였다. 전체 재귀 트리 응답은 잘리지 않았으며 기존 sonic-studio 경로는 없다. 이 확인은 소스 일관성과 입력 에셋을 검증한 것이며 실제 이미지 디코딩이나 렌더링 외관을 검증한 것은 아니다. 전체 Next.js 로컬 빌드 및 시각·런타임 검증은 미실행 상태이고 CI나 운영 성공을 의미하지 않는다. PR #51은 독립 작업으로 남아 있으며 먼저 병합될 경우 개발기를 다시 조정해야 할 수 있다.
+
+### 2026년 12월 5일: 작업 경계 확정과 통합 인수인계 준비
+
+소유자는 저장소 전체 통합을 별도의 전담 에이전트에게 맡겼다. 따라서 이 작업은 자체 격리 브랜치를 마무리하되 PR을 병합하거나 main 또는 다른 기여자의 소스를 수정하지 않는다. [통합 인수인계 체크리스트](handoffs/sonic-studio-20261205.md)는 이 정본 기록에 딸린 운영 문서이며 두 번째 개발 서술이 아니다. 최초 및 현재 기준점, 실제 커밋 계보, 경로 파일 여덟 개의 blob 식별자, 설명 도식, 개발기 고유 앵커, 임시 모델 요구, 동작 계약 및 남은 릴리스 게이트를 명시한다. 비공개 레퍼런스의 파일명, 프레임, 음원이나 원본은 의도적으로 넣지 않는다.
+
+인수인계 작업 시작 당시 GitHub API는 main 2af1caa63f2248c4cb1ccf10954e9bac8931e5c5를 기준으로 하는 PR #52가 헤드 75e6d09456711c8e995ccda9739a0dc2cac85dc0에서 열려 있고 병합 가능하며 상태가 clean이라고 반환하였다. 앞선 조정 커밋은 기존 작업 헤드와 해당 main 커밋을 두 부모로 갖는다. 이는 최신 P09 검토 내용을 정상 보존한 작업과 main을 덮어쓰는 행위를 구분한다. 조회한 다른 열린 PR #51과 #53은 변경 파일 비교에서 이 작업과 정본 개발기만 겹친다. #51은 해안 갤러리의 별도 개발기 앵커 두 개를 갖고 이 작업과 동일한 Part XLV 번호를 사용한다. #53은 별도의 성능 앵커를 가지며 공용 제3 포트폴리오 레이아웃에서 글꼴 범위 wrapper를 제거하지 않고 기존 GOV 글꼴 preload를 추가한다. 따라서 경로 파일 충돌이 없더라도 동작 호환성이 입증된 것은 아니다. 통합 에이전트는 최신 헤드를 기준으로 이러한 관계를 다시 확인하고 고유 앵커와 양 언어 블록을 보존하며 중복 장 번호를 내용 손실 없이 조정하고 공용 레이아웃과 렌더링을 검증해야 한다.
+
+인수 문서는 이미 관찰한 검증과 앞으로 필요한 검사를 구분한다. 소스 재검토에서 임시 물체의 수명주기, 기본 스크롤 기반 등장, 갤러리 카드 두 줄에 네 개씩, 서비스 다섯 개 및 프로젝트 카드 세 개를 재확인하였다. 이번 문서 작업에서는 소스 blob 여덟 개를 변경하지 않는다. 이전 단위 시험과 소스 검토 결과는 당시의 근거로 유지하며 이번 후속 작업에서 전체 Next.js 빌드, 브라우저 비교, 기기 또는 배포 검사를 새로 실행하지 않았다. 기존 개발기 revision은 GitHub blob API로 독립 재계산하여 e67f41d4ffaba59e4a4961c80c28155804e37464와 일치함을 확인하였다. 확장된 한영 기록에는 새 봉인과 공지 갱신이 필요하다. 체크리스트는 현행 main을 보존 기준으로 사용하고 각 PR의 고유 변경을 비교하며 통합 개발기를 등록하고 잠금된 저장소 검사를 실행하고 정적 내보내기를 확인하며 승인된 통합에 한해 Cloudflare 자체 릴리스를 검증하는 방법을 설명한다. GitHub의 병합 가능 여부만으로 무손실 통합을 입증할 수 없다. 인수자는 명시적인 완료 조건을 전달받으며 의도적인 코드 변경이 필요하면 작업을 조용히 대체하지 말고 그 근거를 기록할 수 있다.
 
 <!-- journal:end -->
 
