@@ -29,7 +29,7 @@ export default function PlaceholderStage() {
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        let targetX=0,targetY=0,x=0,y=0,raf=0,last=0,visible=true;
+        let targetX=0,targetY=0,x=0,y=0,raf=0,last=0,visible=true,contextLost=false;
         const draw = () => {
             subject.rotation.set(.12+y*.32,-.48+x*.53,-.13+x*.10);
             subject.position.set(x*.34,-y*.24,0);
@@ -39,18 +39,19 @@ export default function PlaceholderStage() {
             const w=Math.max(1,element.clientWidth), h=Math.max(1,element.clientHeight);
             camera.aspect=w/h; camera.updateProjectionMatrix();
             renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5,Math.sqrt(1500000/(w*h))));
-            renderer.setSize(w,h,false); draw();
+            renderer.setSize(w,h,false); if (!contextLost) draw();
         };
         const stop = () => { cancelAnimationFrame(raf); raf=0; last=0; };
         const tick = (now:number) => {
             raf=0;
-            if (!visible || motion.matches || document.hidden) return;
+            if (!visible || motion.matches || document.hidden || contextLost) return;
             const dt=last ? (now-last)/1000 : 1/60; last=now;
             x=damp(x,targetX,dt); y=damp(y,targetY,dt);
             draw(); raf=requestAnimationFrame(tick);
         };
         const start = () => {
             stop();
+            if (contextLost) return;
             if (motion.matches) { x=0;y=0;draw(); }
             else if (visible && !document.hidden) raf=requestAnimationFrame(tick);
         };
@@ -62,8 +63,8 @@ export default function PlaceholderStage() {
         const reset = () => { targetX=0;targetY=0; };
         const observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;start();});
         const sizeObserver = new ResizeObserver(resize);
-        const lose = (event:Event) => {event.preventDefault();stop();delete element.dataset.ready;};
-        const restore = () => {resize();element.dataset.ready="true";start();};
+        const lose = (event:Event) => {event.preventDefault();contextLost=true;stop();delete element.dataset.ready;};
+        const restore = () => {contextLost=false;resize();element.dataset.ready="true";start();};
         surface.addEventListener("webglcontextlost",lose);
         surface.addEventListener("webglcontextrestored",restore);
         hero?.addEventListener("pointermove",pointer as EventListener);

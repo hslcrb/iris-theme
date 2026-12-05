@@ -23,7 +23,10 @@ export default function StudioExperience() {
             raf=0;
             const h=Math.max(1,window.innerHeight);
             for (const target of targets) {
-                const value=motion.matches?1:revealProgress(target.getBoundingClientRect().top,h);
+                // Measure the layout position rather than the previous visual reveal offset.
+                let top=0;
+                for (let node:HTMLElement|null=target;node;node=node.offsetParent as HTMLElement|null) top+=node.offsetTop;
+                const value=motion.matches?1:revealProgress(top-window.scrollY,h);
                 target.style.setProperty("--reveal",String(value));
             }
             const progress=motion.matches?0:clamp((h-galleryElement.getBoundingClientRect().top)/(h+galleryElement.offsetHeight),0,1);

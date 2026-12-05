@@ -76,6 +76,7 @@
     .hero { min-height:calc(83svh - var(--iris-announcement-height,40px)); }
     .heroTitle { top:66px; font-size:14.2vw; }
     .stage { width:93vw; height:98vw; }
+    .gallery { overflow-x:auto; }
     .tile { width:67vw; }
     .rail { transform:translateX(calc(6vw + var(--rail-shift)*-13vw)); }
     .rail:nth-child(2) { transform:translateX(calc(-34vw + var(--rail-shift)*13vw)); }
