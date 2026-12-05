@@ -983,3 +983,13 @@ The build log confirmed the native upload of 171 changed assets and successful d
 - All 132 Node tests, strict TypeScript, 43 static pages, complete journal exports, 505 record notices in each reader, one global announcement on 42 Next pages, 41 actual Index anchors and their exported destinations passed. The complete checkout produced 592 document revisions, 98 documents and 71 unique text assets. ESLint reported zero errors and two existing warnings.
 
 A direct HTTP check after activation returned HTTP 200 on the homepage, ecosystem page, Korean journal and scene manifest. The root contained exactly 41 Index anchors including the ecosystem destination; the Korean journal contained the repair anchor. The downloaded Blender GLB returned HTTP 200, model/gltf-binary, 19,723,600 bytes, and the expected SHA-256 b830d0769973b7d75bbcf9abb28fe47d95e1422663d3584dfc603458a08c176d. The intermediate version's absent Index and repair entry were checked before activation and rechecked successfully afterwards. No change to native main integration, no manual upload and no GitHub Actions were required. See the [detailed development journal](portfolio-development-log.md#ecosystem-delivery-verification-20261205) and [verification record](verification.md). These observations pin the repaired application release; the later documentation publication has its own native build and readback.
+
+## Automatic page directory native release · 6 December 2026
+
+- Source: [15f7612](https://github.com/hslcrb/iris-theme/commit/15f7612aa746c9eeeef9910690a0c6639858c1bf), tree `c03063c9124620d5a6af9f3f59a8a6f8536ff816`, merged [PR #80](https://github.com/hslcrb/iris-theme/pull/80).
+- Native main build `a453f8dd-c72a-4a44-85c2-db6ef079ee6b`, completed successfully at 2026-12-06 00:17:45.105 KST.
+- Deployment `eafef493-2e86-4154-a393-a777cb6ddd9c`, Worker version `4c9abab6-a518-4e92-b373-e9edd3f34a03`, independently observed at 100% traffic.
+- Public routes: [Index](https://iristheme.rhee.life/), [automatic route document](https://iristheme.rhee.life/docs/routes/) and [downloadable Markdown](https://iristheme.rhee.life/docs/route-inventory.md). The native export verified equality of 42 destinations in both views and the Markdown, not a separate HTTP test from a client device.
+- All 136 Node tests passed; lint reported 0 errors and 2 warnings, TypeScript completed. All 44 static pages generated, 507 record notices in each journal edition, and 98 document catalogue paths were verified. No manual deploy or GitHub Actions.
+
+This receipt pins the application release before the parallel UI Shows integration. See [development journal](portfolio-development-log.md#automatic-public-route-directory-20261206) and [verification](verification.md).
