@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision bc55cc234c5efdb20d1595e2a25afd5a33955c4c -->
+<!-- announcement:revision 96b224504ae6a0723ed7f12e4982d0c98c4c95b5 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6518,6 +6518,47 @@ Blender 제작 원천은 scripts/build-levitating-ecosystem.py이다. Island 및
 마지막 카드에는 출처와 작가를 명시한 독립 Unsplash 사진 세 개를 선정했다. [Riven Moss](https://unsplash.com/photos/moss-covered-rocks-and-ferns-in-a-sunlit-forest-D2MGkerNYDw), [Dave Hoefler](https://unsplash.com/photos/a-rock-covered-in-green-moss-and-leaves-6hkJCFsErmU), [Vladislav Anchuk](https://unsplash.com/photos/weather-station-on-a-grassy-mountain-peak-dWHdH-wixQQ)이다. 이는 비공개 참고 자료의 추출 이미지가 아닌 대체 사진이다. 출처 페이지에서 무료 Unsplash 사진임을 확인했고 관측소 사진은 실제로 열어 확인했으나 나머지 두 CDN 미리보기는 가용 검증 도구에서 열지 못했다. 실제 서비스의 이미지 로딩 성공을 주장하지 않는다. 경로 목록에는 기존 사이트맵 정책을 바꾸지 않고 신규 원천 경로를 추가한다. 네이티브 운영 빌드와 활성 배포를 독립 확인하기 전까지 공개 링크는 목표 경로이다.
 
 검증은 구현과 분리했다. 실제 모션 모듈 및 시험 모듈을 격리 로컬 시험 디렉터리에 복사하고 Git 블롭 해시가 브랜치의 원본과 일치함을 확인했다(8eebddbc62bf70327f1c98ce06b46da12be5e7c8 및 41547694de1087d4aee5a70391a6314e1cf39032). 로컬 명령 node --test motion.test.mjs는 시험 3개 중 3개 통과, 실패 0개로 완료했다. 단언은 진행도 210개 위치, 역방향 순회, 유한한 카메라 값 및 제한된 불투명도, 단조로운 접근, 시작·종료점과 구간 경계를 검증한다. 별도의 가용 JavaScript 환경에서도 원격 원천을 읽어 실행해 같은 유한성·범위·가역성·단조성 결과를 얻었다. 기존 네이티브 통합 시험 명령에 신규 시험을 추가했다. 파일 조회에 불필요한 branch 인자를 전달하여 첫 연결 호출이 실패했고 ref 필드로 교정한 후 파일 갱신에 성공했다. 전체 애플리케이션, Blender, 브라우저 및 GPU를 여기에서 실행하지 못했으므로 실제 런타임 결함이 없다고 단정하지 않는다. 이전 항목을 대체하지 않고 정본 개발기를 연장하며 저장소 정규화 Git 블롭 리비전 규칙으로 봉인한다. 네이티브 등록 명령, 전체 개발기 컴파일, 린트, TypeScript, 정적 내보내기, 운영 페이지, 실제 모델 렌더링, 모션 감소 기기 동작 및 시각적 충실도는 별도 확인이 필요하다. 구현·기록·검증은 이 세션에서 분리해 수행했으며 독립 서브에이전트에 위임하지는 못했다. 소유자는 이 작업만 통합하도록 명시적으로 허가했으며 무관한 브랜치까지 허가하지 않았다.
+
+<!-- journal:end -->
+
+<a id="levitating-ecosystem-blender-export-20261205"></a>
+
+<!-- announcement:entry {"anchor":"levitating-ecosystem-blender-export-20261205","en":"Exported the Blender-authored ecosystem, packed its surface maps and verified the motion contract.","ko":"Blender 생태계 모델을 실제 내보내고 표면 텍스처와 스크롤 모션을 검증했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"From procedural preview to an actual Blender production model","ko":"절차적 미리보기에서 실제 Blender 제작 모델로 교체"} -->
+### 5 December 2026: From procedural preview to an actual Blender production model
+
+After the previous checkpoint the owner explicitly connected and authorized the use of a remote PC. Blender 5.2.3 LTS, Git, Node 24.14.0 and the existing GitHub authentication were available. A new isolated checkout of the task branch at 4b8bca0 failed to finish on its first attempt because two deeply nested historical skill files exceeded the Windows path limit; the Git objects had already been transferred. Setting core.longpaths in this checkout only and restoring the existing index allowed the operation to continue without editing another working directory or another branch. Blender then executed scripts/build-levitating-ecosystem.py with four threads and an explicit Python failure exit code. It saved a 7,808,437-byte .blend and a 15,519,524-byte glTF 2.0 binary. A structural read of the binary identified 50 nodes, 42 meshes, 14 materials, Island, six Satellite groups and Field sensor. These three original output files were committed at 0d761f7. This resolves the previous entry's unavailable-authoring limitation.
+
+Two real Cycles camera previews at 720 × 406 were rendered and inspected. The first model had visibly oversized, rounded moss clumps and angular, flat-colored mineral patches compared with the private motion reference. The ground camera's positioning of the mast was usable, but the opening composition required a higher camera target and the mast was visible too early. To improve the material rather than merely change a CSS color, scripts/ecosystem_surface_material.py generates deterministic spherical color and tangent-space normal textures from multiple spatial noise bands, blended moss coverage and darker rock cracks. Both 1024 × 512 PNG images are packed in Blender, using spherical UV coordinates with seam correction; the terrain material uses the packed color image and normal map. The main surface resolution was increased, the 5,200 smaller flatter moss clumps replace the previous 3,100 larger clumps, and the fern count rises from 110 to 130. The darkened moss palette, fine sculpt displacement, and denser surface are built in Blender. The authoring script writes its readiness manifest with LF on every platform. The updated .blend is 11,126,632 bytes and the GLB is 19,723,600 bytes, with 50 nodes, 42 meshes, 10 materials, and two embedded image textures. The binary stays below the 25 MiB asset ceiling. Both the terrain and instrumentation are real authored meshes, not footage or extracted stills.
+
+The web runtime now keeps only transform anchors, Three.js lighting and the atmospheric shader in scene.ts. The earlier procedurally constructed terrain, ferns, satellites, and instrument are removed from runtime rendering. The CSS photographic fallback remains visible during asset loading or an error; the live canvas is enabled only after the actual Blender GLB supplies the central island, all six satellites, and the sensor group. The mast becomes visible when the camera passes the middle of its approach, matching the blurred transition rather than showing the equipment on the opening island. The initial target is raised from .15 to .65; the existing scroll progression and damping remain reversible. The cloud shader receives more contrasting shadow and highlight bands. Camera framing and lighting are an authored approximation, not a reconstruction of the original private model.
+
+![Actual Blender opening camera render](images/development/levitating-ecosystem-hero-2026-12-05.png)
+
+![Actual Blender ground camera render](images/development/levitating-ecosystem-ground-2026-12-05.png)
+
+The two final evidence files were produced by scripts/render-levitating-ecosystem.py using 16 Cycles samples, CPU rendering, denoising, and the browser camera's vertical field-of-view and coordinate conversion. Blender reported both image writes and a successful exit in 45.65 seconds. They show the authored geometry, not the website: the flat render background is intentionally not evidence of the browser's live cloud shader or HTML overlay. The ground render was inspected after refinement and still has less micro-detail and realism than the private reference, so a pixel-exact claim is not supported. The original visual material and its internal filename are not published. The revised source, binaries, evidence and rendering script are recorded in 4661f36.
+
+The first full Windows build reached the existing integrated-history tests and failed one assertion because the default Git checkout had converted LF to CRLF, leaving an exact LF replacement in the fixture unchanged. The isolated checkout's tracked LF files were normalized back to LF without altering the tracked content; the integrated-history test command then passed all four tests. An attempted staged diff check also identified CRLF in the Python-generated scene manifest; the generator and actual file were corrected to LF. The staged diff check then passed. A new binary regression was added to the already connected ecosystem test file: it checks the manifest, GLB header and length, Blender generator, all required named parent groups, embedded textures, normal and base-color material maps, and asset size. Running node --test app/third-portfolio/levitating-ecosystem/motion.test.mjs produced four passes and zero failures, including the 210-position scroll coverage and the new Blender binary check. npm run lint completed with zero errors and the two existing diagonal-review-drift warnings. The package script, rather than dependencies or the lockfile, was changed in the earlier checkpoint. The complete native production build, browser GPU behavior, and live source version remain separate gates and are not established by this local evidence. All source and render work was performed in separated passes, not delegated to independent subagents.
+
+<!-- journal:ko -->
+### 2026년 12월 5일: 절차적 미리보기에서 실제 Blender 제작 모델로 교체
+
+앞선 체크포인트 이후 소유자가 원격 PC를 연결하여 명시적으로 사용을 허가했다. Blender 5.2.3 LTS, Git, Node 24.14.0과 기존 GitHub 인증을 확인했다. 작업 브랜치 4b8bca0을 새 격리 디렉터리에 체크아웃하는 첫 시도는 깊게 중첩된 과거 스킬 파일 두 개의 Windows 경로 길이 제한으로 실패했으나 Git 객체는 이미 내려받았다. 해당 체크아웃에만 core.longpaths를 설정하고 기존 인덱스를 복구하여 다른 작업 디렉터리나 브랜치를 수정하지 않고 이어갔다. Blender에서 scripts/build-levitating-ecosystem.py를 네 스레드 및 Python 오류 종료 코드 설정으로 실행했다. 7,808,437바이트 .blend와 15,519,524바이트 glTF 2.0 바이너리를 저장했다. 바이너리 구조 검사에서 노드 50개, 메시 42개, 재질 14개와 Island, 위성 그룹 여섯 개 및 Field sensor를 확인했다. 최초 산출물 세 파일을 0d761f7에 커밋했다. 앞선 항목의 제작 환경 제한을 실제로 해소한 것이다.
+
+720 × 406 해상도의 실제 Cycles 카메라 미리보기 두 장을 렌더링하고 관찰했다. 첫 모델은 비공개 모션 자료와 비교했을 때 이끼 덩어리가 지나치게 크고 둥글며 암석 면의 단색 각진 부분이 두드러졌다. 지표 카메라의 관측 기둥 배치는 사용 가능했지만 시작 구도에서는 카메라 목표점을 높이고 기둥의 이른 노출을 해결해야 했다. 단순한 CSS 색상 교체가 아니라 재질을 개선하도록 scripts/ecosystem_surface_material.py에서 여러 공간 노이즈 대역, 이끼 피복 혼합 및 어두운 암석 균열로부터 결정론적인 구면 색상과 접선 공간 노멀 텍스처를 생성한다. 1024 × 512 PNG 두 장을 Blender에 패킹하고 이음새를 보정한 구면 UV를 적용했으며 지형 재질은 해당 색상 이미지와 노멀맵을 사용한다. 중앙 지표면 해상도를 늘리고 기존의 큰 이끼 3,100개를 더 작고 납작한 5,200개로 대체했으며 고사리는 110개에서 130개로 늘렸다. 어두운 이끼 팔레트, 미세 조형 변위 및 밀도가 높은 표면은 Blender에서 제작했다. 제작 스크립트는 모든 플랫폼에서 LF로 준비 매니페스트를 저장한다. 새 .blend는 11,126,632바이트이며 GLB는 19,723,600바이트이고 노드 50개, 메시 42개, 재질 10개 및 내장 이미지 텍스처 두 장을 포함한다. 바이너리는 25 MiB 자산 상한 이하다. 지형과 장비는 영상이나 추출한 정지 이미지가 아닌 실제 제작 메시다.
+
+웹 런타임의 scene.ts에는 이제 변환 기준점, Three.js 조명 및 대기 셰이더만 남긴다. 앞서 절차적으로 만들었던 지형, 고사리, 위성섬 및 관측 장비는 런타임 렌더링에서 제거했다. 로딩 또는 오류 중에는 CSS 사진 대체 화면을 유지하며 실제 Blender GLB에서 중앙 섬, 위성섬 여섯 개 및 센서 그룹을 모두 확보한 뒤에만 라이브 캔버스를 켠다. 기둥은 접근 중간점을 넘은 뒤 나타나도록 하여 초기 섬에서 노출되는 대신 블러 전환에 맞춘다. 초기 카메라 목표점은 .15에서 .65로 높이고 기존 스크롤 진행도와 감쇠의 가역성을 유지한다. 구름 셰이더는 명암 대비를 높였다. 카메라 구도와 조명은 제작자가 구현한 근사이며 비공개 원본 모델을 복원한 것은 아니다.
+
+![실제 Blender 시작 카메라 렌더](images/development/levitating-ecosystem-hero-2026-12-05.png)
+
+![실제 Blender 지표 카메라 렌더](images/development/levitating-ecosystem-ground-2026-12-05.png)
+
+최종 증빙 이미지 두 장은 scripts/render-levitating-ecosystem.py에서 Cycles 16샘플, CPU 렌더링, 디노이징, 브라우저 카메라의 수직 시야각과 좌표 변환을 적용해 제작했다. Blender는 두 이미지 저장과 45.65초의 정상 종료를 보고했다. 이는 실제 제작 기하의 근거이며 웹사이트 캡처는 아니다. 단색 렌더 배경은 브라우저의 라이브 구름 셰이더나 HTML 오버레이를 검증하는 근거가 아니다. 보정 후 지표 렌더를 관찰했으며 비공개 자료보다 미세 디테일과 사실성이 낮으므로 픽셀 단위 완전 일치 주장을 하지 않는다. 원본 시각 자료 및 내부 파일명은 공개하지 않는다. 수정 원천과 바이너리, 증빙 및 렌더 스크립트는 4661f36에 기록했다.
+
+첫 Windows 전체 빌드는 기존 통합 이력 시험까지 도달했지만 Git의 기본 체크아웃이 LF를 CRLF로 바꾸어 시험 자료의 정확한 LF 문자열 치환이 수행되지 않아 단언 하나가 실패했다. 격리 체크아웃의 추적 LF 파일을 내용 변경 없이 LF로 정규화하자 통합 이력 시험 네 개가 모두 통과했다. 스테이징 차이 검사에서 Python이 생성한 매니페스트의 CRLF도 발견하여 생성기 및 실제 파일을 LF로 수정했고 이후 스테이징 차이 검사를 통과했다. 기존 통합 시험에 연결된 생태계 시험 파일에 바이너리 회귀 시험을 추가했다. 매니페스트, GLB 헤더와 길이, Blender 생성기, 모든 필수 이름을 가진 부모 그룹, 내장 텍스처, 노멀·색상 재질맵 및 자산 크기를 검사한다. node --test app/third-portfolio/levitating-ecosystem/motion.test.mjs는 진행도 210개 검사와 신규 Blender 바이너리 시험을 포함해 네 개 모두 통과하고 실패는 없었다. npm run lint는 오류 0개와 기존 diagonal-review-drift 경고 두 개로 종료했다. 앞선 체크포인트에서는 의존성이나 잠금파일이 아니라 패키지 시험 스크립트만 바꿨다. 전체 네이티브 운영 빌드, 브라우저 GPU 동작 및 활성 원천 버전 확인은 별도의 관문이며 이 로컬 근거만으로 확정하지 않는다. 원천 제작 및 렌더 작업은 서로 구분된 단계에서 수행했으며 독립 서브에이전트에 위임하지 않았다.
 
 <!-- journal:end -->
 
