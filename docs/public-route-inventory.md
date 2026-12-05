@@ -98,3 +98,13 @@ Added in the 5 December 2026 integration of PRs #66 and #67. The earlier 34-page
 | [`/third-portfolio/shoreline-motion/`](https://iristheme.rhee.life/third-portfolio/shoreline-motion/) | Photographic motion exhibition · 사진 모션 전시 |
 
 2026년 12월 5일 PR #66 및 #67 통합에서 추가했다. 당시 34개 페이지와 이후 문서 경로 2개를 역사적으로 보존하며 실제 작성된 페이지는 총 38개, 메타데이터 주소는 별도 2개이다. 이는 원천 목록이며 운영 배포 검증은 아니다. 기존 검색 색인 정책은 변경하지 않는다.
+
+## Levitating Ecosystem · 부유 생태계 (1 additional page)
+
+| URL | Purpose · 용도 |
+| --- | --- |
+| [`/third-portfolio/levitating-ecosystem/`](https://iristheme.rhee.life/third-portfolio/levitating-ecosystem/) | Scroll-driven spatial ecosystem study · 스크롤 기반 3D 생태계 전시 |
+
+This independent route adds one authored page to the preceding inventory (39 total, with two separate metadata endpoints). The earlier snapshots remain historical. The public URL identifies the intended route, not a production verification. Search discovery remains unchanged.
+
+독립 전시 경로 한 개를 추가하여 앞선 원천 목록 기준 작성 페이지 39개(메타데이터 주소 별도 2개)로 기록한다. 이전 조사 결과는 유지한다. 위 주소는 예정 운영 경로이며 배포 검증 결과가 아니다. 검색 색인 정책은 변경하지 않는다.
