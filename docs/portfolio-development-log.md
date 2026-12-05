@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 9506bfb90baec6f3251e2f30351f1b17af1082ee -->
+<!-- announcement:revision 2a083d6de5b7ae1890fe7781da77fc4b6fcf927f -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6622,7 +6622,7 @@ The external Codex review service reported its usage limit for the two reviewed 
 
 <a id="index-edition-verification-20261205"></a>
 
-<!-- announcement:entry {"anchor":"index-edition-verification-20261205","en":"Aligned the edition navigation regression with the complete route directory without removing its checks.","ko":"전체 경로 목록에 맞춰 포트폴리오 이동 회귀 시험을 보정하고 검증 관문을 유지했습니다."} -->
+<!-- announcement:entry {"anchor":"index-edition-verification-20261205","en":"Updated edition navigation checks for the complete route directory without weakening coverage.","ko":"전체 경로 목록에 맞춰 포트폴리오 이동 회귀 시험을 보정하고 검증 관문을 유지했습니다."} -->
 
 <!-- journal:en -->
 <!-- announcement:record {"en":"Preserve edition navigation verification after the final integration","ko":"최종 통합 이후 포트폴리오 이동 검증 보존"} -->
