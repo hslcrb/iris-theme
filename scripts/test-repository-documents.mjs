@@ -50,6 +50,8 @@ test("tracked-only catalogue, byte-exact digest, deduplication and stale asset c
         git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "Fixture");
         writeFileSync(join(root, "docs/a.md"), "# Worktree changes must not enter the pinned snapshot");
         const first = prepareRepositoryDocuments(root);
+        assert.match(first.commitSha, /^[a-f0-9]{40}$/);
+        assert.ok(!Object.hasOwn(first, "ref"));
         assert.deepEqual(first.documents.map(x => x.path), ["LICENSE", "docs/a.md", "docs/copy.md"]);
         const digest = createHash("sha256").update(original).digest("hex");
         const output = join(root, "public/repository-documents");
@@ -60,6 +62,7 @@ test("tracked-only catalogue, byte-exact digest, deduplication and stale asset c
         git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "Remove fixtures");
         const second = prepareRepositoryDocuments(root);
         assert.equal(second.documents.length, 1);
+        assert.notEqual(first.commitSha, second.commitSha);
         assert.equal(readdirSync(output).filter(x => x.endsWith(".txt")).length, 1);
         assert.deepEqual(JSON.parse(readFileSync(join(output, "catalogue.json"), "utf8")), second);
     } finally { rmSync(root, { recursive: true, force: true }); }

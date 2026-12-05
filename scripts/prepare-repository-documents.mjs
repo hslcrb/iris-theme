@@ -56,7 +56,7 @@ export function prepareRepositoryDocuments(root = process.cwd()) {
     for (const name of readdirSync(output)) {
         if (name.endsWith(".txt") && digestPattern.test(name.slice(0, -4)) && !assets.has(name)) rmSync(join(output, name));
     }
-    const catalogue = { version: 1, ref, documents };
+    const catalogue = { version: 1, commitSha: ref, documents };
     writeFileSync(join(output, "catalogue.json"), JSON.stringify(catalogue));
     console.log("Repository documents:", documents.length, "documents,", assets.size, "unique text assets,", ref);
     return catalogue;
