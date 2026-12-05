@@ -1237,3 +1237,24 @@ Source `3fe0a70b18242d76ac0ada93ad12bf74f85b82fe` was published at `2026-11-30T0
 ## Original component integration — 2 December 2026
 
 The integrated composition candidate passed the source and runtime integrity checks (13 packages, 35 exact source files, 38 generated files, 664 scoped selectors, 15 named icon exports), strict TypeScript, lint with two pre-existing review warnings, the journal, hero, locale and presentation suites, and production export (18 routes, 268 files, 26,000,960 bytes). Cloudflare independently recorded a successful build of main 0c7457fdef7e2a5120fd81d6c08d89098a214ddd. Live inspection observed profile and project cards, GitHub graph and testimonial navigation. The original external browser context was lost, so a complete mobile or per-demo interactive acceptance audit is not established. The final caption-only change removes the implementer's visible attribution links and author fields, retaining source provenance and notices in the repository. Fresh build and browser outcomes for this later revision are distinct from the preceding checks.
+
+## Levitating Ecosystem · 5 December 2026
+
+Source [584417d](https://github.com/hslcrb/iris-theme/commit/584417d362b15ee9ea59fe4c11595273798a0a5d), merged PR [#74](https://github.com/hslcrb/iris-theme/pull/74). Native build `216a8023-f756-4bf4-8a54-6248face00c1` completed successfully; deployment `02b8f66c-a1ac-4195-90a9-f2ab71e37e27`, version `ef3d6faf-96bd-4152-a134-dcf6cef79b84` was independently observed at 100% traffic.
+
+| Check | Observed result |
+| --- | --- |
+| Blender authoring | Blender 5.2.3 LTS export and two actual Cycles camera renders completed |
+| Blender asset | 11,126,632-byte editable blend, 19,723,600-byte GLB, 50 nodes, 42 meshes, 10 materials, two embedded textures |
+| Ecosystem regression tests | 4/4, including 210 sampled positions, reversible timeline and packed GLB contract |
+| Full native Node tests | 132/132 across seven suites (4 + 20 + 39 + 26 + 17 + 22 + 4) |
+| Native ESLint and TypeScript | 0 errors, two existing lint warnings; strict TypeScript passed |
+| Native static export | 43/43 pages; three complete journals and 16 required entry routes verified |
+| Announcements and catalogue | 502 notices per journal, one global notice on 42 Next pages; 98 document paths, 71 distinct text assets and 581 revisions |
+| Public HTML and manifest | HTTP 200; headline and current announcement marker matched; manifest identifies Blender GLB |
+| Public GLB | HTTP 200 model/gltf-binary; SHA-256 `b830d0769973b7d75bbcf9abb28fe47d95e1422663d3584dfc603458a08c176d` matches source and local export |
+| Photographs | Three Unsplash CDN image URLs returned 200 image/jpeg |
+
+On the owner's isolated Windows checkout, default autocrlf conversion caused the integrated-history fixture to fail, then the temporary-repository document fixture to produce a different byte digest. The first was resolved by normalizing tracked LF files locally; the second by setting core.autocrlf=false through process-scoped Git configuration only. No global user setting or repository test was weakened. The corrected local run passed all 132 Node tests, lint, compilation, TypeScript and generation of 43 static pages. All three local journal files passed the first postbuild verifier. The next existing announcement verifier used OS-specific path separators against hard-coded slash-separated paths and failed on Windows after export; inspection of its source explains this mismatch. The production Linux build passed that unchanged verifier and the subsequent catalogue check. The new exported HTML and GLB were directly checked locally, and the source/export/live GLB digest matches.
+
+The [canonical journal](portfolio-development-log.md#levitating-ecosystem-blender-export-20261205) links two actual Blender renders; these are not live browser screenshots. No browser automation was performed under the existing governance rule. Real-device GPU playback, interactive frame-by-frame visual acceptance, and pixel-identical reproduction of the reference are not asserted. The source model retains visibly lower micro-detail than the private reference. The private filename and raw media were not published. This receipt covers only PR #74; the other open index-directory PR was deliberately left untouched.
