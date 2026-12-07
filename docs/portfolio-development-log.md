@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 335f2e554a1bd05b481d3f54b1047163cffcf0ad -->
+<!-- announcement:revision b4176afebd97e182b1750f60ae86db924a8d9d65 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6821,7 +6821,7 @@ An early export stopped at `/development` when a journal checkpoint changed afte
 
 <a id="motion-atlas-20261207"></a>
 
-<!-- announcement:entry {"anchor":"motion-atlas-20261207","en":"Follow fourteen interactive compositions in Motion Atlas.","ko":"Motion Atlas에서 열네 개의 인터랙티브 장면을 스크롤로 탐색할 수 있습니다."} -->
+<!-- announcement:entry {"anchor":"motion-atlas-20261207","en":"Explore fourteen scroll studies with refined aperture motion and a mobile portrait.","ko":"열네 장면의 스크롤 전시에서 눈의 입자 전환과 모바일 초상 구도를 다듬었습니다."} -->
 
 <!-- journal:en -->
 <!-- announcement:record {"en":"Map fourteen visual studies to the scroll position","ko":"열네 장면의 화면 변화를 스크롤 위치에 연결"} -->
@@ -6851,6 +6851,21 @@ For the eye we rasterized the actual canvas drawing function at eight positions 
 
 The first full local export passed all 144 tests and produced 47 static pages. Postbuild resolved the new page from the header Index, the directory document and the generated Markdown, and counted 45 destinations across the three. ESLint reported its two existing warnings in the diagonal review component and zero errors. Of the 31 new WebP assets, 30 are photographic substitutes and one is the rendered fallback for the sculpture. We then added the two measured rendering studies above and registered the bilingual entry again.
 
+<!-- announcement:record {"en":"Compare the aperture and portrait against matched frame positions","ko":"같은 프레임에서 눈과 초상의 변화량을 대조"} -->
+### 7 December 2026 · Correcting the aperture timing, halftone and portrait framing
+
+[PR 85](https://github.com/hslcrb/iris-theme/pull/85) was merged at [28a9481](https://github.com/hslcrb/iris-theme/commit/28a9481ea0faea16e07581512992adadbb4068b7). Its native main build passed 144 tests and exported 47 pages. The deployed version was independently read at 100% traffic. On the production domain we opened the first chapter in Chrome at 1920 × 911, clicked its scroll button and observed the page move 627 CSS pixels. Its menu revealed fourteen chapter links. Entering IRIS in the floral study immediately changed the artwork. Selecting Kiwi in the smoothie scene activated its named button. At a 390 × 844 viewport the page had no horizontal overflow, but the portrait consumed almost the whole width and cut off the shoulders. The reference material depicts landscape compositions; the portrait framing on narrow screens is an adaptation.
+
+The eye’s housing at frame 99 was growing too early, and at frame 164 the star still had a solid silhouette after the source had already turned to dust. We changed the zoom curve, introduced the intermediate disc and diamond, and separated 3,500 scattering fragments from the glyph mask. The housing occupies about four-fifths of the frame width at the earlier marker. The later marker has an open particle cloud. All eight sampled canvas buffers still matched on reverse traversal.
+
+The light pink portrait had lost much of the contrast visible in the original hair and lace. We rotated the ink screen and deepened the spaces between the dots. We measured mean luminance inside the silhouette, omitting a nine-pixel rim to avoid measuring the background. Across the five matched poses the absolute differences fell from 23.7–31.0 to 0.5–4.5 on a 255-level scale. The mesh outline stayed in place. These figures characterize average tone at five poses. Individual sculpted details are approximations.
+
+For narrow screens we limited the shared canvas and fallback stage to the smaller of 82% of its available width and 51% of its height. This reserves a central space for the sculpture and separate top and bottom bands for the titles. We projected the vertices at all 420 yaw samples. In the 386 by 788 stage from Chrome, the visible mesh stays between x = 46.2 and 373.7 and y = 248.1 and 535.7. The gap to the upper and lower titles is over 86 pixels at this size.
+
+![The revised eye, disc, star and scattering fragments](images/development/motion-atlas-aperture-refinement.jpg)
+
+![The portrait after the halftone contrast adjustment](images/development/motion-atlas-portrait-refinement.jpg)
+
 <!-- journal:ko -->
 ### 2026년 12월 7일 · 열네 개의 장면을 하나의 스크롤 전시로 연결하기
 
@@ -6877,6 +6892,20 @@ The first full local export passed all 144 tests and produced 47 static pages. P
 ![망점 초상을 다섯 각도에서 렌더링한 결과](images/development/motion-atlas-portrait-angles.jpg)
 
 로컬 전체 빌드는 시험 144개를 통과하고 정적 페이지 47개를 생성했다. 내보낸 헤더 Index, 주소 목록 문서, 자동 생성 Markdown 세 곳에 새 페이지가 있고 세 목록의 목적지 45개가 일치했다. 린트 오류는 0개였고 기존 대각선 리뷰 컴포넌트에서 경고 두 건이 나왔다. 추가한 WebP 31개 중 30개는 대체 사진이고 한 개는 조각상을 렌더링한 대체 화면이다. 이후 위의 렌더링 검증 이미지 두 장을 개발기에 추가하고 한영 공지를 다시 등록했다.
+
+### 2026년 12월 7일 · 눈의 전환 시점, 망점 농도와 세로 화면의 초상 구도 교정
+
+[PR 85](https://github.com/hslcrb/iris-theme/pull/85)는 [28a9481](https://github.com/hslcrb/iris-theme/commit/28a9481ea0faea16e07581512992adadbb4068b7)로 병합됐다. main 네이티브 빌드에서 시험 144개가 통과하고 페이지 47개를 생성했다. 활성 버전이 트래픽 100%를 받는 것도 확인했다. 운영 주소를 Chrome의 1920 × 911 화면에서 열어 첫 장면의 스크롤 버튼을 누르자 페이지가 627 CSS 픽셀 이동했다. 메뉴에서 열네 장면의 링크를 열고, 꽃 장면에 IRIS를 입력해 그림 속 글자가 바뀌는 것을 보았다. 스무디 장면에서 Kiwi를 선택하자 해당 버튼이 선택 상태가 됐다. 390 × 844 화면에 가로 넘침은 없었지만, 초상이 가로폭을 채우며 어깨가 잘렸다. 레퍼런스는 가로 구도이므로 작은 세로 화면의 초상 구도는 별도로 맞춰야 했다.
+
+눈 장면의 99프레임에서는 기계 테두리가 너무 일찍 커졌고, 164프레임에서는 원본이 이미 가루처럼 흩어졌는데도 별의 윤곽이 남았다. 확대 곡선을 늦추고 원반·마름모를 거치는 중간 형상을 추가했다. 흩어지는 입자 3,500개는 글자 마스크 바깥에서도 그린다. 앞의 기준점에서 테두리는 화면 너비의 약 5분의 4를 차지하고, 뒤의 기준점에서는 별이 입자 구름으로 풀린다. 수정한 뒤 여덟 시점의 캔버스 픽셀이 역방향에서도 같은지 다시 검사했다.
+
+분홍 초상의 머리카락과 레이스는 원본보다 옅게 보였다. 망점의 방향을 틀고 잉크 사이의 어두운 틈을 깊게 했다. 배경의 영향이 섞이지 않도록 실루엣 가장자리 9픽셀을 덜어낸 뒤 내부 평균 밝기를 측정했다. 다섯 각도에서 원본과의 밝기 차이는 255단계 기준 23.7~31.0에서 0.5~4.5로 줄었다. 메시 외곽은 그대로였다. 이 수치는 다섯 구도의 평균 명암에 해당한다. 세부 조각의 선은 여전히 근사 표현이다.
+
+세로 화면에서는 캔버스와 대체 이미지가 공유하는 무대 높이를 가용 너비의 82%와 높이의 51% 중 작은 값으로 제한했다. 초상은 중앙에, 두 제목은 위아래 여백에 놓인다. 420개 회전 위치의 꼭짓점을 모두 투영했다. Chrome에서 관측한 가로 386, 세로 788 무대에서 실루엣은 x 46.2~373.7, y 248.1~535.7 사이에 들어왔다. 이 치수에서는 위아래 제목까지 각각 86픽셀 넘게 남는다.
+
+![수정한 눈과 원반, 별, 흩어지는 입자](images/development/motion-atlas-aperture-refinement.jpg)
+
+![망점 농도를 다시 잡은 초상](images/development/motion-atlas-portrait-refinement.jpg)
 
 <!-- journal:end -->
 

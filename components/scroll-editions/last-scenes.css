@@ -124,7 +124,19 @@
   .le-bottle{width:36%;height:auto}.le-flavour{top:45%}.le-floating-fruit{top:calc(50% + (var(--fy) - 50%)*.74)}.le-blendfoot button{font-size:4cqw}.le-blendfoot button:nth-child(2){font-size:2.1cqw}
   .le-artnav nav{gap:1.6cqw}.le-artintro{top:18%}.le-artintro h3,.le-best h3{font-size:8.4cqw}
   .le-orbit-card{width:14%}.le-artnote,.le-best p{font-size:2cqw}.le-best{left:54%;top:27%}.le-mosaic>div{width:280%;left:-107%}
-  .le-poemtitle,.le-poemend{font-size:7.2cqw}.le-poemtitle{top:12%}.le-poemend{bottom:8%}.le-gold{font-size:1.2cqw}.le-gold-one{top:21%}.le-gold-two{top:34%}.le-gold-three{bottom:30%;left:3%}
+  /* The surface projection uses canvas height as its world-unit scale. Bound
+     that height by both page axes so the widest rotating shoulder fits. The
+     CSS poster inside the same stage follows the identical height scale. */
+  .le-portraitstage{inset:48% 0 auto;height:min(82cqw,51cqh);transform:translateY(-50%);background-position:center top}
+  .le-poetnav{left:5%;right:5%;top:3.5%}
+  .le-poemtitle,.le-poemend{font-size:clamp(24px,min(9.2cqw,6.5cqh),60px)}
+  .le-poemtitle{top:11%;left:5%}
+  .le-poemend{bottom:12%;right:5%}
+  .le-gold{font-size:clamp(7px,1.5cqw,10px)}
+  .le-gold-one{right:5%;top:13%}
+  .le-gold-two{right:5%;top:calc(13% + 3.5em)}
+  .le-gold-three{left:5%;bottom:19%}
+  .le-writing{left:5%;bottom:4.5%;font-size:clamp(9px,2.3cqw,15px)}
   .le-shorenav nav button:nth-child(even){display:none}.le-coastcard{width:22%}.le-shorepitch h3{font-size:5.5cqw}
   .le-shorepitch p{font-size:1.8cqw}.le-camera{width:31%}.le-cloudtop,.le-cloudbottom{font-size:6cqw}.le-shoretitle{font-size:9.4cqw}
 }
