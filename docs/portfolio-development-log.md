@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 9c03429ea23ef22fb70133607cd15ce4baf698ed -->
+<!-- announcement:revision 0dfab1f040585f835d9dbfc8c9d14cbba25a1da9 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -7017,7 +7017,7 @@ The caption score carries arrival, chapter destination, departure and disappeara
 | Held in light | 154 | 172 | 174 | 181 |
 | Under one sky | 189 | 210 | 211 | 212 |
 
-The particle renderer has five formation passages, with the opening field drawn independently. Each passage specifies when a cloud starts forming, reaches its target, begins releasing and leaves. The two schedules intentionally have different values. For example, the wing caption begins at 103, and the particles begin assembling at 108. The title prepares the change while the previous form has already cleared. The ring settles by 73, and its button lands at 80 to give the selected pose some space inside the hold. [Particle passages](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/components/third-portfolio/quasar/particles.ts#L158)
+The particle renderer has five formation passages, with the opening field drawn independently. Each passage specifies when a cloud starts forming, reaches its target, begins releasing and leaves. The two schedules intentionally have different values. For example, the wing caption begins at 103, and the particles begin assembling at 108. The title prepares the change while the previous form has already cleared. The ring settles by 73, and its button lands at 80 to give the selected pose some space inside the hold. [Particle passages](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/components/third-portfolio/quasar/particles.ts#L155)
 
 | Formation | Enter | Reach target | Begin release | Leave |
 | --- | --- | --- | --- | --- |
@@ -7069,6 +7069,93 @@ The water grid has 128 columns and 66 rows of cells, which produces 8,643 vertic
 
 The first rendered preview exposed a faint main figure, overly regular water ribbons and narrow wings. The next passes increased the prominence of the active grains, introduced less regular water ridges and changed the wing paths into rounded upper and lower lobes. The final core also received longer visible rays. We inspected the actual offscreen framebuffer after each geometric revision. The existing six-pose figure records the resulting graphics layer. [Rendered evidence in the first account](#quasar-tide-scroll-study)
 
+#### Bounding work and releasing graphics resources
+
+The initial canvas width selects 4,400 formation particles below 640 CSS pixels and 6,800 at larger widths. Resizing recalculates projection and drawing-buffer dimensions. The allocated formation count is selected again when a renderer is recreated, including after context restoration. The background draw uses 310 entries from the stored variation arrays in addition to the formation draw.
+
+There are nine uploaded buffers. Five contain the formation coordinates, one contains the dispersed coordinates, one contains the variation values, and two contain the water positions and indices. Their typed-array payloads total 540,120 bytes in the smaller configuration and 741,720 bytes in the larger configuration. These counts describe the application’s uploaded input arrays. Framebuffer, driver and page memory have separate costs.
+
+Drawing density takes the minimum of the supplied device ratio clamped between 0.5 and two, and a ratio that limits the longest buffer edge to 2,200 pixels. The projected sculpture extent uses both the canvas width and height, with a wider relative allowance in portrait. This keeps the geometric composition centered as the canvas changes shape. The position arrays stay resident while uniforms carry the new frame and phase.
+
+The component schedules at most one outstanding animation callback. A hidden document or a stage outside the observed viewport cancels it and resets the elapsed-time reference. When visibility returns, the controller reads the current scroll position. Cleanup disconnects both observers, removes scroll, resize, visibility and context listeners, cancels the callback, and deletes the buffers and programs. Shader compile and link errors propagate through construction after cleanup, allowing the interface to show its fallback. [Resource lifecycle](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/components/third-portfolio/quasar/particles.ts#L211)
+
+#### Motion preferences, fallback images and readable controls
+
+The system preference is read through `prefers-reduced-motion` and updated on changes. The visitor’s button supplies a nullable override, which takes precedence after interaction. With motion reduced, the current chapter selects its resting frame, the ambient phase is zero and a chapter jump uses instant scrolling. Once the state is stable, the controller stops requesting frames until an event requires a new one. The manual setting lives in the mounted component.
+
+The opening also contains a mount-time CSS reveal lasting 920 ms, with its second and third lines delayed by 95 and 190 ms. System reduced motion disables that reveal and removes caption translation and blur. The manual motion button controls the hook’s ongoing scene animation. Recording these two mechanisms separately makes a future change to the entrance predictable.
+
+A failed WebGL creation or a context-loss event selects a poster for the current chapter. Six landscape and six portrait posters came from the actual renderer at fixed phase. The picture element selects the portrait set by orientation, and the same chapter state selects the image number. On restoration the renderer recreates its buffers and reads the current position. The source keeps the buttons and text outside the decorative canvas. [Interface and image fallback](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/Quasar.tsx)
+
+Six ordinary buttons expose their names and the active step. The motion control exposes its pressed state. The labelled notes dialog has a close form and an outside-click handler. Decorative imagery is hidden from assistive reading, while the scene descriptions remain in text. When JavaScript is disabled, a six-section article provides the story and the recording link, and the tall sticky presentation is hidden. These are the semantics present in source. The retained interaction checks cover simulated focus, activation and events.
+
+#### The responsive and lint defects we actually corrected
+
+The first repository-wide lint command reported thirteen `react-hooks/refs` errors. A single hook result object mixed refs and render state, and property access through that object triggered the check. Destructuring refs, state and callbacks at the component top let the checker follow each value. A scoped repeat passed, followed by full builds with zero errors and two existing warnings. The earlier entry calls the failing run scoped. Its retained log shows that it ran `eslint app components lib`. [Corrected component](https://github.com/hslcrb/iris-theme/blob/f5288eb08e7fcf9a0cf7dde30c5f147afe704ed2/app/third-portfolio/quasar/Quasar.tsx)
+
+The first small-screen calculation found replay overlapping the footer at 568 × 320. A width-only rule had applied the portrait composition in landscape. We restricted that composition to portrait and reserved a 48-pixel bottom minimum for controls and copy in short landscape. A later calculation used the actual default announcement heights, 56 pixels up to 600 pixels wide and 40 above. It still found a 4.2-pixel replay overlap at 320 × 480. The final portrait rule uses `max(48px, 8.5%)`, leaving a calculated 7.8-pixel gap. [Final clearance correction](https://github.com/hslcrb/iris-theme/commit/cfc4b6f6e51cdf887fe5ec5addc8ed3754d817c3)
+
+The layout helper measured the actual local GOV font with FreeType and Raqm, using enlarged measurements to reduce rounding. It compared headline, introductory copy, header controls, replay and footer boxes. The following results use zero safe-area inset and the stylesheet’s default notice heights. They are font-and-CSS calculations.
+
+| Viewport | Replay-to-footer gap | Introduction-to-footer gap |
+| --- | --- | --- |
+| 320 × 480 | 7.8 px | 11.8 px |
+| 320 × 568 | 6.9 px | 10.9 px |
+| 360 × 640 | 7.8 px | 10.2 px |
+| 375 × 667 | 9.8 px | 9.9 px |
+| 390 × 844 | 23.1 px | 16.0 px |
+| 568 × 320 | 9.4 px | 9.4 px |
+| 667 × 375 | 8.6 px | 8.6 px |
+| 844 × 390 | 8.5 px | 8.5 px |
+| 720 × 528 | 17.7 px | 21.6 px |
+| 1440 × 900 | 58.6 px | 65.5 px |
+
+The tooling itself needed two recoveries. A helper named `inspect.py` shadowed Python’s standard-library module and interrupted numerical diagnostics when NumPy loaded. Renaming it restored that import. FontTools also needed an available Brotli-capable package environment to decode the WOFF2 before measuring it. The original rendered frames survived these interruptions, and the diagnostics were resumed with the corrected tools.
+
+#### What the verification outputs establish
+
+The persistent score test contains two cases. One checks all six destinations and the completely transparent captions at frames 100 and 184. The second starts at zero and approaches 1, then 80/210, then zero at 120, 60 and 30 simulated updates per second. Each transition gets 180 updates. This gives nine transitions and 1,620 intermediate bounds checks, followed by exact-target checks. This sequence remains in the build gate. [Tracked score tests](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/score.test.mjs)
+
+The initial exploratory command and its successful output were also recovered from the original tool history. That command imported the actual score module and swept from 0 to 210 in quarter-frame increments, covering 841 positions. At each position it checked the active chapter range and all six caption opacities against zero and one. Separately, it exercised start/goal pairs `[[0, 1], [1, 0], [0.4, 0.7], [0.3, 0.1]]` at intervals of 8.333, 16.67 and 33.33 ms while elapsed time remained below 1,600 ms, checking monotone approach and exact arrival. All twelve convergence runs passed. The command was not rerun in this audit. Distinguishing that exploratory observation from the later persistent test preserves both original results.
+
+For graphics, the harness bundled the real renderer and recorded its shaders, buffers, uniforms and draw commands. A native EGL pbuffer replayed them through Mesa llvmpipe, OpenGL ES 3.2, and checked compilation, linking and error state. The six settled poses were rendered at 720 × 528 and 390 × 844. In both, a return from the finale to the ring and an additional hold at the same phase reproduced the original ring’s RGBA bytes. Changing phase while holding the ring changed its image.
+
+The sweep over all 211 frame indices produced 211 distinct framebuffer hashes. Its saved trace contains 7,888 entries, of which 214 are snapshot markers and 7,674 are graphics API entries. The draw count is 596, comprising 382 point draws and 214 water draws. This corrects the earlier shorthand that called all 7,888 entries graphics commands. The saved central-region brightness check found 4,852 pixels above the selected threshold at frame 80 and zero at frame 99. That observation supports the intended clear interval. It measures brightness in a chosen region.
+
+The eleven simulated React groups covered initialization failure and fallback, six chapter endpoints, replay, focus and bidirectional selection, the system motion preference, manual override, the notes dialog, restored-context scheduling and tab visibility, context loss, portrait coordinates, and unmount cleanup. Actual components ran in jsdom with supplied layout and graphics behavior. These results establish the specified handlers and state changes. The framebuffer pass establishes shader output in the selected software renderer. Browser compositing, physical touch latency and hardware frame-rate measurements require their own observations.
+
+This documentation audit also recreated the five coordinate arrays twice at the large count and once at the small count. All coordinates were finite, repeated large arrays were byte-identical, and each small array matched the corresponding large array’s prefix. That fresh check verifies the seeded geometry claim. The original framebuffers, interaction results and ten layout sizes above remain the original implementation observations.
+
+#### Preserving the parallel work and the release trail
+
+The original task began at `af6ae0a` on its own branch. Its first checkpoint recorded the frame study, followed by the renderer, interface and verification commits. During review, Motion Atlas reached main as `28a9481`. Both tasks had appended to the journal before its ledger and extended the same integration-test command. The merge therefore required reconciliation in both files. We retained both complete bilingual entries, included both test files and registered the combined journal. The integration commit has both histories as parents. [Quasar integration](https://github.com/hslcrb/iris-theme/commit/cfc4b6f6e51cdf887fe5ec5addc8ed3754d817c3)
+
+| Public checkpoint | Recorded work |
+| --- | --- |
+| [7592a83](https://github.com/hslcrb/iris-theme/commit/7592a834c09d624f4f53d6cd9e060347a0db7431) | Frame study and colour research |
+| [3c897aa](https://github.com/hslcrb/iris-theme/commit/3c897aa7f22586e91c7bc4a6cd43839d6c8284bf) | Point sculptures and water shaders |
+| [f5288eb](https://github.com/hslcrb/iris-theme/commit/f5288eb08e7fcf9a0cf7dde30c5f147afe704ed2) | Scroll controller, controls, posters and score tests |
+| [de5fac2](https://github.com/hslcrb/iris-theme/commit/de5fac217b7432bd308859583e18659196b303bb) | Render evidence and first responsive correction |
+| [cfc4b6f](https://github.com/hslcrb/iris-theme/commit/cfc4b6f6e51cdf887fe5ec5addc8ed3754d817c3) | Parallel history reconciliation and final portrait clearance |
+| [544fc75](https://github.com/hslcrb/iris-theme/commit/544fc75b159e644139c5b9f30fc203a22ef12375) | PR 86 merge and first Quasar production source |
+| [b1ceeb7](https://github.com/hslcrb/iris-theme/commit/b1ceeb7d01feb66ba7cb349b88999d11d6db6e51) | PR 88 release record merged after the adjacent refinement |
+
+The first isolated export passed 144 tests, generated 47 pages and checked 45 directory destinations. After integration it passed 146 tests, generated 48 pages and checked 46 destinations. Both completed TypeScript and export validation. The integrated journal had 512 chapter/task records per edition. These are two observed builds of different trees, which explains the different counts. The route inventory discovered the new App Router page during the build.
+
+The environment’s direct Git push had no configured interactive credentials. The published checkpoints used the GitHub connection to create blobs, trees and commits and to move the task ref with an expected parent. Each uploaded blob and completed tree was compared with the local Git object identity before advancing the branch. The final task tree, `9509228ac0256f0ef224eae4e1248f696e827d34`, matched the reviewed local export. PR 86 was merged with the reviewed head supplied as a condition.
+
+The first native Cloudflare build, `718eea30-e559-424e-8e4c-fa8ef9c264b0`, completed successfully at 11:44:41 KST on 7 December. Its source was `544fc75`. Deployment `5e287159-98ce-434f-b2eb-6f506483b78c` routed 100% to version `2d83a742-f042-4706-9883-2a5fc4f44944` at the readback. After the receipt merge, build `108f4ce0-3f28-4920-8816-dc39db5d217d` completed at 11:50:44 KST for `b1ceeb7`. Deployment `74c84b6b-ea1c-4c37-bb32-1fffb9a17358` routed 100% to version `3f6599dc-a25b-4566-98d1-bdbb8d4a651c`. These are dated production observations. [Original release receipt](https://github.com/hslcrb/iris-theme/blob/b1ceeb7d01feb66ba7cb349b88999d11d6db6e51/docs/deployment.md#quasar-scroll-exhibition--7-december-2026)
+
+Public HTTP requests then checked the Quasar page, Korean journal anchor, automatic directory, Motion Atlas and both finale posters. All six returned 200. The page had its expected canonical URL, one canvas, six chapter buttons and the recording link. Each finale image matched its tracked SHA-256. The native build’s source and version, its active deployment and these content checks together supplied the release evidence. [Verification receipt](https://github.com/hslcrb/iris-theme/blob/b1ceeb7d01feb66ba7cb349b88999d11d6db6e51/docs/verification.md#quasar-scroll-exhibition--7-december-2026)
+#### Expanding this account from the retained evidence
+
+The follow-up request asked for a much more detailed development record. This branch began at `c85f6cd`, after reading the canonical Quasar entry and the latest parallel release records. The existing journal history remains before this addition. The first public checkpoint expanded the frame study and independent schedules; the next recorded the scroll coordinate, sculpture construction and shaders. [Frame and schedule checkpoint](https://github.com/hslcrb/iris-theme/commit/1a00e75dc063c8a87d617fbf99d75f746a4c5180) · [Controller and renderer checkpoint](https://github.com/hslcrb/iris-theme/commit/7fe476b238ac93afc330aa075350d0c01732b149)
+
+The audit compared the pinned implementation, saved trace and test outputs, font measurements, public commits and dated deployment responses. It recovered the original exploratory command before finalizing the test account. The two corrections above therefore preserve the earlier observation and explain precisely how its wording changed. Source and published identifiers use public names; the private reference title and raw reference media stay outside this account.
+
+The first complete bilingual draft passed all twenty journal and announcement tests. They verify the full canonical article, headings, anchors, image dimensions, table rows, translation contracts and announcement registration. The publication gate also runs the repository build, which regenerates documentation and route inventories and verifies the exported Korean and English pages. The release receipt records that gate’s observed result and the deployed content after this entry reaches main.
+
+
 <!-- journal:ko -->
 ### 2026년 12월 7일 · 프레임 측정부터 배포된 스크롤 제어부까지 퀘이사의 제작 과정
 
@@ -7095,7 +7182,7 @@ The first rendered preview exposed a faint main figure, overly regular water rib
 | 결정 | 154 | 172 | 174 | 181 |
 | 퀘이사 | 189 | 210 | 211 | 212 |
 
-입자 렌더러에는 다섯 형상의 구간이 있고 첫 배경은 독립적으로 그린다. 각 구간은 구름이 모이기 시작하는 위치, 목표 형상이 완성되는 위치, 다시 풀어지는 위치, 사라지는 위치를 정한다. 두 진행표의 값은 의도적으로 다르다. 나비 문구는 103에서 등장하고 입자는 108부터 모인다. 이전 형상이 비워진 뒤 제목이 다음 변화를 먼저 알리는 셈이다. 고리는 73에서 안정되지만 버튼은 80으로 이동해 선택한 자세가 유지 구간 안에 여유 있게 들어가도록 했다. [입자 구간 설정](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/components/third-portfolio/quasar/particles.ts#L158)
+입자 렌더러에는 다섯 형상의 구간이 있고 첫 배경은 독립적으로 그린다. 각 구간은 구름이 모이기 시작하는 위치, 목표 형상이 완성되는 위치, 다시 풀어지는 위치, 사라지는 위치를 정한다. 두 진행표의 값은 의도적으로 다르다. 나비 문구는 103에서 등장하고 입자는 108부터 모인다. 이전 형상이 비워진 뒤 제목이 다음 변화를 먼저 알리는 셈이다. 고리는 73에서 안정되지만 버튼은 80으로 이동해 선택한 자세가 유지 구간 안에 여유 있게 들어가도록 했다. [입자 구간 설정](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/components/third-portfolio/quasar/particles.ts#L155)
 
 | 형상 | 진입 | 목표 도달 | 해체 시작 | 이탈 |
 | --- | --- | --- | --- | --- |
@@ -7146,6 +7233,93 @@ The first rendered preview exposed a faint main figure, overly regular water rib
 수면 격자는 가로 128칸, 세로 66칸이다. 이로부터 정점 8,643개, 인덱스 50,688개, 삼각형 16,896개가 나온다. 정점 셰이더는 여러 파형과 가운데가 내려간 지형, 깊이에 따른 감소를 합친다. 프래그먼트 셰이더는 값 노이즈, 굵은 결, 가느다란 실선과 좁게 빛나는 물가를 겹친다. 지평선은 진행 앞부분에서 낮아졌다가 마지막을 향해 조금 올라온다. 페이지는 투명 캔버스 주변에 CSS 사진층과 가장자리 음영을 합성한다.
 
 첫 렌더링에서는 주요 형상이 옅고 수면이 규칙적인 리본처럼 보였으며 날개가 좁았다. 다음 수정에서 활성 입자의 밝기 차이를 키우고 수면 능선을 덜 규칙적으로 만들었다. 날개 경로는 둥근 위·아래 날개로 바꾸었다. 마지막 핵의 광선도 더 길게 읽히도록 조정했다. 형상을 고칠 때마다 실제 오프스크린 프레임버퍼를 확인했다. 앞선 기록의 여섯 장면 그림에는 그 결과의 그래픽 레이어를 담았다. [첫 기록의 렌더링 근거](#quasar-tide-scroll-study)
+#### 작업량의 상한과 그래픽 자원 해제
+
+처음 캔버스를 만들 때 너비가 CSS 기준 640픽셀보다 작으면 형상 입자 4,400개를, 그 이상이면 6,800개를 선택한다. 창 크기가 바뀌면 투영 비율과 드로잉 버퍼의 크기를 다시 계산한다. 할당한 형상 입자 수는 컨텍스트 복구처럼 렌더러가 새로 만들어질 때 다시 선택한다. 배경 드로우는 형상 드로우에 더해, 저장한 변형 배열에서 310개의 항목을 사용한다.
+
+업로드하는 버퍼는 아홉 개다. 다섯 개에 형상 좌표를, 하나에 흩어진 좌표를, 하나에 변형 값을, 두 개에 수면 위치와 인덱스를 넣는다. 이 타입 배열의 데이터 크기를 합하면 작은 설정에서 540,120바이트, 큰 설정에서 741,720바이트다. 이 수치는 애플리케이션이 업로드한 입력 배열의 크기를 뜻한다. 프레임버퍼, 드라이버와 페이지의 메모리에는 별도의 비용이 든다.
+
+그리기 밀도는 입력된 기기의 픽셀 비율을 0.5~2 범위로 제한한 값과, 버퍼의 긴 변을 2,200픽셀 이내로 제한하는 비율 중 작은 값을 택한다. 형상이 차지하는 투영 범위는 캔버스의 너비와 높이를 함께 사용하며, 세로 화면에는 상대적으로 넓은 여유를 준다. 이 계산으로 캔버스 비율이 바뀌어도 형상의 구도가 중앙을 유지한다. 위치 배열은 버퍼에 둔 채, 새 프레임과 주변 움직임의 시간값을 유니폼으로 전달한다.
+
+컴포넌트가 예약해 두는 애니메이션 콜백은 최대 하나다. 문서가 숨겨지거나 관찰 중인 무대가 뷰포트 밖으로 나가면 예약을 취소하고 경과 시간의 기준을 초기화한다. 다시 보이면 제어부가 현재 스크롤 위치를 읽는다. 정리 과정에서는 두 옵저버를 해제하고 스크롤·크기 변경·가시성·컨텍스트 리스너를 제거하며, 콜백을 취소하고 버퍼와 프로그램을 삭제한다. 셰이더 컴파일이나 링크 오류도 자원을 정리한 뒤 생성 과정 밖으로 전달되므로 인터페이스가 대체 화면을 보여 줄 수 있다. [자원의 생성과 해제](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/components/third-portfolio/quasar/particles.ts#L211)
+
+#### 동작 줄이기, 대체 이미지와 읽을 수 있는 조작부
+
+시스템 설정은 `prefers-reduced-motion`으로 읽고 변경될 때 갱신한다. 방문자가 버튼을 누르면 처음에는 비어 있던 사용자 설정값이 생기며, 이후 이 값이 우선한다. 동작을 줄인 상태에서는 현재 장면의 정착 프레임을 선택하고 주변 움직임의 시간값을 0으로 고정하며 장면 이동에 즉시 스크롤을 사용한다. 상태가 안정되면 새 사건이 생길 때까지 프레임 요청을 멈춘다. 수동 설정은 마운트된 컴포넌트 안에 유지한다.
+
+첫 화면에는 마운트 시 실행하는 920ms 길이의 CSS 진입 효과도 있다. 둘째와 셋째 줄은 각각 95ms와 190ms 늦게 시작한다. 시스템의 동작 줄이기 설정은 이 진입 효과를 끄고 문구의 이동과 흐림도 제거한다. 수동 동작 버튼은 훅이 계속 진행하는 장면 애니메이션을 제어한다. 이 두 장치를 구분해서 기록하면 이후 진입 효과를 수정할 때 영향을 예측할 수 있다.
+
+WebGL 생성이 실패하거나 컨텍스트 손실 이벤트가 발생하면 현재 장면의 포스터를 선택한다. 가로 여섯 장과 세로 여섯 장은 실제 렌더러의 시간값을 고정한 상태에서 만들었다. picture 요소는 화면 방향에 따라 세로 세트를 고르고, 동일한 장면 상태가 이미지 번호를 결정한다. 컨텍스트가 복구되면 렌더러가 버퍼를 다시 만들고 현재 위치를 읽는다. 소스에서 버튼과 글은 장식용 캔버스 밖에 둔다. [인터페이스와 이미지 대체 화면](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/Quasar.tsx)
+
+일반 버튼 여섯 개가 각 이름과 활성 단계를 제공한다. 동작 제어 버튼은 눌림 상태를 제공한다. 이름이 붙은 기록 대화상자에는 닫기 폼과 바깥 영역 클릭 처리기가 있다. 장식 이미지는 보조 기술의 읽기 대상에서 제외하며 장면 설명은 텍스트로 남긴다. JavaScript를 끈 경우에는 여섯 절로 된 글이 이야기와 기록 링크를 제공하고 긴 고정 무대는 숨긴다. 이것이 소스에 구현한 의미 구조다. 보존한 상호작용 검사는 모의 환경에서의 초점, 활성화와 이벤트를 다룬다.
+
+#### 실제로 발견하고 고친 반응형·린트 문제
+
+처음 실행한 저장소 전체 린트에서 `react-hooks/refs` 오류 열세 개가 나왔다. 하나의 훅 반환 객체에 ref와 렌더링 상태가 섞여 있었고, 그 객체를 통한 속성 접근이 검사에 걸렸다. 컴포넌트 상단에서 ref·상태·콜백을 구조 분해하자 검사기가 각 값의 흐름을 따라갈 수 있었다. 범위를 좁힌 재검사는 통과했고, 이후 전체 빌드에는 오류 0개와 기존 경고 2개가 남았다. 앞선 개발기에는 실패한 실행을 범위 제한 검사로 적었다. 보존한 로그의 실제 명령은 `eslint app components lib`였다. [수정한 컴포넌트](https://github.com/hslcrb/iris-theme/blob/f5288eb08e7fcf9a0cf7dde30c5f147afe704ed2/app/third-portfolio/quasar/Quasar.tsx)
+
+처음 작은 화면을 계산했을 때 568 × 320에서 다시 보기 버튼이 푸터와 겹쳤다. 너비만 보는 규칙이 가로 화면에도 세로 구도를 적용하고 있었다. 해당 구도를 세로 방향으로 제한하고, 높이가 낮은 가로 화면의 조작부와 문구에는 아래쪽으로 최소 48픽셀을 확보했다. 이후 계산에서는 실제 공지 기본 높이인 너비 600픽셀 이하의 56픽셀과 그 이상의 40픽셀을 반영했다. 그러자 320 × 480에서 다시 보기 버튼이 여전히 4.2픽셀 겹쳤다. 최종 세로 규칙에는 `max(48px, 8.5%)`를 적용해 계산상 7.8픽셀의 간격을 확보했다. [마지막 간격 수정](https://github.com/hslcrb/iris-theme/commit/cfc4b6f6e51cdf887fe5ec5addc8ed3754d817c3)
+
+레이아웃 보조 스크립트는 실제 로컬 GOV 글꼴을 FreeType과 Raqm으로 측정했다. 반올림 오차를 줄이기 위해 확대된 크기에서 측정한 뒤 환산했다. 제목·첫 설명·헤더 조작부·다시 보기·푸터의 영역을 비교했다. 다음 결과는 안전 영역 여백을 0으로 두고 스타일시트의 기본 공지 높이를 사용한 값이다. 글꼴과 CSS를 기반으로 계산한 결과다.
+
+| 화면 크기 | 다시 보기와 푸터 사이 간격 | 첫 설명과 푸터 사이 간격 |
+| --- | --- | --- |
+| 320 × 480 | 7.8 px | 11.8 px |
+| 320 × 568 | 6.9 px | 10.9 px |
+| 360 × 640 | 7.8 px | 10.2 px |
+| 375 × 667 | 9.8 px | 9.9 px |
+| 390 × 844 | 23.1 px | 16.0 px |
+| 568 × 320 | 9.4 px | 9.4 px |
+| 667 × 375 | 8.6 px | 8.6 px |
+| 844 × 390 | 8.5 px | 8.5 px |
+| 720 × 528 | 17.7 px | 21.6 px |
+| 1440 × 900 | 58.6 px | 65.5 px |
+
+검증 도구 자체에서도 두 번의 복구가 필요했다. `inspect.py`라는 보조 파일이 Python 표준 라이브러리의 같은 이름 모듈을 가렸고, NumPy를 불러올 때 수치 진단이 중단됐다. 파일 이름을 바꾸자 정상적으로 불러올 수 있었다. FontTools에서 측정 전 WOFF2를 해독하려면 Brotli를 지원하는 패키지 환경도 필요했다. 이 중단 과정에서도 원래 렌더링한 프레임은 남아 있었고, 도구를 바로잡은 뒤 진단을 이어 갔다.
+
+#### 검증 출력이 실제로 뒷받침하는 범위
+
+영구 보존한 진행표 시험은 두 사례로 구성된다. 하나는 여섯 목적지와 프레임 100·184에서 모든 문구가 완전히 투명한 상태를 검사한다. 둘째는 0에서 시작해 1, 80/210, 0을 차례로 목표로 삼으며, 이를 초당 120·60·30회의 모의 갱신 간격으로 반복한다. 전환마다 180번 갱신하므로 전환 아홉 번에 중간 경계 검사 1,620개가 실행되고, 마지막에는 목표값과 정확히 같은지 확인한다. 빌드에 계속 포함되는 검사는 이 순서다. [추적 중인 진행표 시험](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/score.test.mjs)
+
+초기 탐색 명령과 성공 출력도 작업 당시 도구 기록에서 다시 찾았다. 이 명령은 실제 진행표 모듈을 가져와 0부터 210까지 0.25 간격으로 총 841개 위치를 순회했다. 각 위치에서 활성 장면이 여섯 개 범위에 드는지, 문구 여섯 개의 불투명도가 0~1 사이인지 확인했다. 별도로 시작값과 목표값 `[[0, 1], [1, 0], [0.4, 0.7], [0.3, 0.1]]`을 각각 8.333·16.67·33.33ms 간격으로 1,600ms 미만까지 반복해 단조로운 접근과 정확한 목표 도달을 확인했다. 수렴 실행은 열두 번이며 모두 통과했다. 이번 감사에서 해당 명령을 새로 실행하지 않았다. 이 초기 탐색과 이후 영구 시험을 구분해 원래 관찰도 보존한다.
+
+그래픽 검증에서는 실제 렌더러를 번들로 만들고 셰이더·버퍼·유니폼·그리기 명령을 기록했다. 네이티브 EGL pbuffer가 이를 Mesa llvmpipe, OpenGL ES 3.2에서 재생하며 컴파일·링크·오류 상태를 확인했다. 여섯 정착 장면을 720 × 528과 390 × 844에서 렌더링했다. 두 크기 모두 마지막 장면에서 고리로 되돌아오고 동일한 시간값으로 한 번 더 머물렀을 때, 원래 고리의 RGBA 바이트가 그대로 재현됐다. 고리의 진행값을 유지하면서 주변 시간값을 바꾸면 이미지는 달라졌다.
+
+전체 211개 프레임 인덱스를 순회한 결과 프레임버퍼 해시도 모두 달랐다. 저장한 추적 목록은 7,888항목이며, 이 중 214개가 이미지 저장 표식이고 7,674개가 그래픽 API 항목이다. 드로우 수는 596회로, 점 그리기 382회와 수면 그리기 214회로 구성된다. 앞선 개발기에서 7,888항목 전체를 그래픽 명령으로 적은 표현을 여기서 바로잡는다. 보존한 중앙 영역의 밝기 검사에서는 선택한 문턱을 넘는 픽셀이 프레임 80에서 4,852개, 프레임 99에서 0개였다. 이 관찰은 의도한 비움 구간을 뒷받침한다. 지정한 영역 안의 밝기를 측정한 결과다.
+
+모의 React 검사 열한 그룹은 초기화 실패와 대체 화면, 여섯 장면의 목적지, 다시 보기, 초점과 양방향 선택, 시스템 동작 설정, 수동 우선 설정, 기록 대화상자, 컨텍스트 복구 후 예약과 탭 가시성, 컨텍스트 손실, 세로 화면 좌표, 마운트 해제를 다뤘다. 실제 컴포넌트를 jsdom에서 실행하되 레이아웃과 그래픽 동작은 제공한 모의 환경을 사용했다. 이 결과는 지정한 처리기와 상태 변경을 확인한다. 프레임버퍼 검증은 선택한 소프트웨어 렌더러의 셰이더 출력을 확인한다. 브라우저 합성, 실제 터치 지연과 하드웨어 프레임 속도에는 각각 별도의 관찰이 필요하다.
+
+이번 문서 감사에서는 다섯 좌표 배열을 큰 입자 수로 두 번, 작은 입자 수로 한 번 다시 만들었다. 모든 좌표가 유한했고 큰 배열을 반복 생성한 결과는 바이트 단위로 같았으며, 작은 배열은 각각 큰 배열의 앞부분과 일치했다. 이 새 검사는 고정 시드로 만드는 기하의 성질을 확인한다. 위의 원래 프레임버퍼·상호작용 결과·열 가지 화면 크기 계산은 최초 구현 때의 관찰로 구분해 남긴다.
+
+#### 병렬 작업과 공개 이력을 보존한 과정
+
+최초 작업은 `af6ae0a`에서 독립 브랜치로 시작했다. 첫 체크포인트에는 프레임 분석을 기록했고, 이어 렌더러·인터페이스·검증 커밋을 만들었다. 리뷰 중에는 Motion Atlas가 `28a9481`로 main에 들어왔다. 두 작업 모두 개발기의 커밋 목록 앞에 글을 추가했고, 같은 통합 시험 명령을 확장했다. 따라서 두 파일을 함께 조정해야 했다. 양쪽의 완전한 한영 기록을 유지하고 두 시험 파일을 모두 포함한 뒤 합쳐진 개발기를 등록했다. 통합 커밋의 부모에는 두 이력이 모두 들어 있다. [퀘이사 통합](https://github.com/hslcrb/iris-theme/commit/cfc4b6f6e51cdf887fe5ec5addc8ed3754d817c3)
+
+| 공개 체크포인트 | 기록한 작업 |
+| --- | --- |
+| [7592a83](https://github.com/hslcrb/iris-theme/commit/7592a834c09d624f4f53d6cd9e060347a0db7431) | 프레임 분석과 색상 조사 |
+| [3c897aa](https://github.com/hslcrb/iris-theme/commit/3c897aa7f22586e91c7bc4a6cd43839d6c8284bf) | 점으로 만든 형상과 수면 셰이더 |
+| [f5288eb](https://github.com/hslcrb/iris-theme/commit/f5288eb08e7fcf9a0cf7dde30c5f147afe704ed2) | 스크롤 제어부·조작부·포스터·진행표 시험 |
+| [de5fac2](https://github.com/hslcrb/iris-theme/commit/de5fac217b7432bd308859583e18659196b303bb) | 렌더링 근거와 첫 반응형 수정 |
+| [cfc4b6f](https://github.com/hslcrb/iris-theme/commit/cfc4b6f6e51cdf887fe5ec5addc8ed3754d817c3) | 병렬 이력 조정과 최종 세로 화면 간격 수정 |
+| [544fc75](https://github.com/hslcrb/iris-theme/commit/544fc75b159e644139c5b9f30fc203a22ef12375) | PR 86 병합과 퀘이사의 첫 운영 배포 소스 |
+| [b1ceeb7](https://github.com/hslcrb/iris-theme/commit/b1ceeb7d01feb66ba7cb349b88999d11d6db6e51) | 인접 작품의 개선 이후 병합한 PR 88 배포 기록 |
+
+처음 독립 브랜치의 내보내기는 시험 144개를 통과하고 페이지 47개를 만들었으며, 목록 목적지 45개를 검사했다. 통합 뒤에는 시험 146개를 통과하고 페이지 48개를 만들었으며, 목적지 46개를 검사했다. 두 실행 모두 TypeScript와 내보내기 검증을 완료했다. 통합된 개발기의 장·작업 기록은 언어별 512개였다. 서로 다른 트리를 빌드한 두 관찰이므로 합계가 다르다. 경로 목록은 빌드 중 새 App Router 페이지를 찾아 반영했다.
+
+환경의 직접 Git push에는 대화형 인증 정보가 설정되어 있지 않았다. 공개 체크포인트는 GitHub 연결로 blob·tree·commit을 만들고 예상 부모를 지정해 작업 브랜치를 이동하는 방식으로 게시했다. 브랜치를 전진시키기 전 업로드한 각 blob과 완성한 tree가 로컬 Git 객체 식별자와 같은지 비교했다. 최종 작업 트리 `9509228ac0256f0ef224eae4e1248f696e827d34`는 검토한 로컬 내보내기와 일치했다. PR 86은 검토한 head를 조건으로 지정해 병합했다.
+
+첫 네이티브 Cloudflare 빌드 `718eea30-e559-424e-8e4c-fa8ef9c264b0`는 12월 7일 한국 시각 11:44:41에 성공했다. 소스는 `544fc75`였다. 확인 당시 배포 `5e287159-98ce-434f-b2eb-6f506483b78c`는 버전 `2d83a742-f042-4706-9883-2a5fc4f44944`에 100%를 연결했다. 기록 병합 후에는 `b1ceeb7`의 빌드 `108f4ce0-3f28-4920-8816-dc39db5d217d`가 11:50:44에 완료됐다. 배포 `74c84b6b-ea1c-4c37-bb32-1fffb9a17358`는 버전 `3f6599dc-a25b-4566-98d1-bdbb8d4a651c`에 100%를 연결했다. 모두 관찰 날짜가 있는 운영 기록이다. [최초 공개 배포 기록](https://github.com/hslcrb/iris-theme/blob/b1ceeb7d01feb66ba7cb349b88999d11d6db6e51/docs/deployment.md#quasar-scroll-exhibition--7-december-2026)
+
+이후 공개 HTTP 요청으로 퀘이사 페이지, 한국어 개발기 앵커, 자동 경로 목록, Motion Atlas와 마지막 장면 포스터 두 장을 확인했다. 여섯 요청이 모두 200을 반환했다. 페이지에는 예상한 canonical URL, 캔버스 하나, 장면 버튼 여섯 개와 기록 링크가 있었다. 마지막 장면 이미지 두 장의 SHA-256도 각각 추적 중인 파일과 일치했다. 네이티브 빌드의 소스와 버전, 활성 배포와 이 콘텐츠 검사를 함께 공개 배포의 근거로 삼았다. [공개 배포 검증 기록](https://github.com/hslcrb/iris-theme/blob/b1ceeb7d01feb66ba7cb349b88999d11d6db6e51/docs/verification.md#quasar-scroll-exhibition--7-december-2026)
+
+#### 보존한 근거를 다시 읽으며 이번 기록을 확장한 과정
+
+후속 요청은 개발 과정을 훨씬 세세하게 남겨 달라는 것이었다. 이 브랜치는 퀘이사의 정본 기록과 가장 최근 병렬 배포 기록을 읽은 뒤 `c85f6cd`에서 시작했다. 기존 개발기 이력은 이 추가 기록 앞에 그대로 남아 있다. 첫 공개 체크포인트에서는 프레임 분석과 서로 독립적인 진행표를 확장했고, 다음 체크포인트에서는 스크롤 좌표·형상 생성·셰이더를 기록했다. [프레임과 진행표 체크포인트](https://github.com/hslcrb/iris-theme/commit/1a00e75dc063c8a87d617fbf99d75f746a4c5180) · [제어부와 렌더러 체크포인트](https://github.com/hslcrb/iris-theme/commit/7fe476b238ac93afc330aa075350d0c01732b149)
+
+감사에서는 고정된 구현 소스, 저장한 추적 목록과 시험 출력, 글꼴 측정, 공개 커밋과 관찰 날짜가 있는 배포 응답을 대조했다. 시험 설명을 확정하기 전에 최초 탐색 명령도 다시 찾았다. 위의 두 정정은 앞선 관찰을 보존하면서 어떤 표현을 어떻게 고쳤는지 구체적으로 설명한다. 소스와 공개 식별자에는 공개 가능한 이름을 사용하며, 내부 레퍼런스의 제목과 원본 매체는 이 기록에 넣지 않는다.
+
+처음 완성한 한영 초안은 개발기와 공지 시험 스무 개를 모두 통과했다. 이 시험들은 정본 글 전체, 제목, 앵커, 이미지 크기, 표의 행, 번역 계약과 공지 등록을 확인한다. 공개 절차에는 저장소 전체 빌드도 포함한다. 빌드에서 문서와 경로 목록을 다시 만들고 한국어·영어로 내보낸 페이지를 검증한다. 이 기록이 main에 들어간 뒤의 배포 기록에는 해당 절차의 실제 결과와 배포된 콘텐츠의 확인 결과를 남긴다.
+
 
 <!-- journal:end -->
 
