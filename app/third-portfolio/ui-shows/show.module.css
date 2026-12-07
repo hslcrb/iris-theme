@@ -3,7 +3,6 @@
     min-height: calc(100svh - var(--iris-announcement-height, 40px));
     margin-inline: auto;
     padding: clamp(40px, 8vw, 112px) clamp(20px, 5vw, 64px);
-    font-family: var(--font-pretendard-gov), "Pretendard GOV", system-ui, sans-serif;
 }
 .intro { margin-bottom: clamp(40px, 8vw, 88px); }
 .eyebrow, .category, .number { font-size: 12px; letter-spacing: .12em; font-weight: 600; opacity: .62; }

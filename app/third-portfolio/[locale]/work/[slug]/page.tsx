@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ProjectCaseStudy } from "../../../ProjectCaseStudy";
 import { isPortfolioLocale } from "../../../locale";
 import { featuredProjects, localize } from "../../../portfolio-content";
-import "../../../portfolio-font.css";
 
 type PageProps = { params: Promise<{ locale: string; slug: string }> };
 

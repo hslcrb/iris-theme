@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { PortfolioDocumentLanguage } from "../locale-links";
-import "../portfolio-font.css";
 import { CasePresentation } from "../presentation/CasePresentation";
 import { hetrasPresentation } from "../presentation/hetras-content";
 
@@ -36,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function PresentationPage() {
     return (
-        <div className="portfolio-language" lang="ko">
+        <div lang="ko">
             <PortfolioDocumentLanguage locale="ko" />
             <CasePresentation key="hetras" data={hetrasPresentation} />
         </div>

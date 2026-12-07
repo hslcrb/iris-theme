@@ -4,7 +4,6 @@
     background: #070906;
     color: #eeeade;
     color-scheme: dark;
-    font-family: var(--iris-archive-font-sans, Arial, sans-serif);
 }
 .stage {
     position: sticky;
@@ -28,14 +27,14 @@
     background: radial-gradient(ellipse at 50% 44%,#06070538 4%,transparent 50%,#0506047a 100%),linear-gradient(180deg,#07080591,transparent 17%,transparent 80%,#06070555);
 }
 .header { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: clamp(12px,2.4vw,36px); gap: 20px; }
-.brand { color: #f3f0e4; font: 500 clamp(14px,1.7vw,23px)/1 var(--iris-archive-font-sans,Arial,sans-serif); letter-spacing: -.045em; }
+.brand { color: #f3f0e4; font-size: clamp(14px,1.7vw,23px); font-weight: 500; line-height: 1; letter-spacing: -.045em; }
 .nav { display: flex; align-items: center; gap: clamp(10px,2.5vw,36px); }
 .nav a { color: #dedbd1; font-size: clamp(8px,.72vw,12px); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 .nav a:hover { color: white; }
 .nav .contact { padding: .65em 1.65em; background: #ece7d9; color: #26271f; border-radius: 999px; }
 .nav .contact:hover { background: #fff; color: #171711; }
 .copy { position: absolute; z-index: 1; top: 49%; left: 50%; width: 100%; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none; }
-.copy h1 { margin: 0; width: max-content; max-width: 145%; font: 400 clamp(54px,10.7vw,180px)/.95 "Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif; letter-spacing: -.047em; transform: scaleX(.73); transform-origin: center; color: #e9e7d9; text-shadow: 0 4px 28px #02030265; }
+.copy h1 { margin: 0; width: max-content; max-width: 145%; font: 400 clamp(54px,10.7vw,180px)/.95 "Arial Narrow","Roboto Condensed",var(--third-portfolio-default-font,"Helvetica Neue",Arial,sans-serif); letter-spacing: -.047em; transform: scaleX(.73); transform-origin: center; color: #e9e7d9; text-shadow: 0 4px 28px #02030265; }
 .copy p { margin: clamp(12px,1.8vw,24px) 0 clamp(15px,2vw,28px); color: #e6e0ce; font-size: clamp(10px,1.02vw,15px); line-height: 1.35; font-weight: 400; text-shadow: 0 2px 12px #020302; }
 .seed,.ambient { display: grid; place-items: center; cursor: pointer; pointer-events: auto; color: inherit; }
 .seed { width: clamp(36px,3.5vw,52px); aspect-ratio: 1; border: 1px solid #e6dfcda0; border-radius: 50%; background: #080a061a; transition: color .25s, background .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
