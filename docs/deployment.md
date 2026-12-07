@@ -1017,3 +1017,13 @@ A subsequent ordinary HTTPS check from the authorized verification PC confirmed 
 The preceding receipt recorded the limits of its external retrieval tool, not a permanent site failure. This independent follow-up establishes successful HTTPS delivery of these five pages. The replacement certificate pack 3913ff79-b00e-4436-a0dd-2455d91ba9f4 was active, the hostname-scoped rewrite remained enabled, and native application build fb8f5615-ca63-4d5c-be76-618a47592d0d for 72c95584a6fda5c2f396b2d0186b204814170f99 completed successfully. Active deployment 1a1e02c1-69ad-40e3-a1b8-ffb7348e6152 served Worker version 4980cdcf-14a3-4089-8217-a9c000472a47 at 100% traffic. The receipt-only main commit 34f048f11b72fb6270f4694fd10b6142aa9d5f28 had a separately queued native build at the API read. No new application source was modified in this follow-up. Browser visual fidelity, responsive rendering and interactive behavior were not measured by these HTTP reads.
 
 한국어 확인: 인증서 활성화 후 정식 목록과 서울역 작품, 전용 도메인 목록·작품·한국어 개발기 모두 HTTPS 200을 확인했다. 이전 외부 조회 도구의 접근 한계와 실제 서비스 상태를 구분한다. 기존 기록을 보존하고 이번 독립 확인 결과만 추가했으며, 브라우저 시각 검증을 했다고 주장하지 않는다.
+
+
+## Motion Atlas native releases · 7 December 2026
+
+[Motion Atlas](https://iristheme.rhee.life/third-portfolio/motion-atlas/) is part of the Third Portfolio static export. The all-path main trigger ran the locked Next.js build and published the export to the existing iris-theme Worker.
+
+- [First exhibition release, PR 85](https://github.com/hslcrb/iris-theme/pull/85). Source [28a9481](https://github.com/hslcrb/iris-theme/commit/28a9481ea0faea16e07581512992adadbb4068b7). Native build `3b9e3eee-21cd-4dfe-805c-ffed754c123e` completed at `2026-12-07T02:39:53.615Z`. Deployment `125f5f18-e60f-4cda-8510-79c254f91f10` served Worker `77e33265-356f-4de0-9d26-101c0e9de47c` at 100%.
+- [Optics and mobile framing, PR 87](https://github.com/hslcrb/iris-theme/pull/87). Source [0a159e9](https://github.com/hslcrb/iris-theme/commit/0a159e9b101c1f6605bdd7cd00a37cbb7de8ce5f). Native build `3c497034-ea01-4863-8eb5-6c27efcb7bad` completed at `2026-12-07T02:47:39.985Z`. Deployment `2e9200bf-b611-4a16-9814-8de0b085202b` served Worker `01470cd8-8796-4913-8a0b-d764c2d68763` at 100%.
+
+The deployment percentage was read independently from the Worker deployment endpoint for each release. The active Worker ID matched its native build log. These identifiers pin the two exhibition releases. The subsequent receipt commit follows the same main trigger and has its own build. See the [verification record](verification.md#motion-atlas-production-verification--7-december-2026).

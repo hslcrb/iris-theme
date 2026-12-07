@@ -1301,3 +1301,18 @@ A subsequent ordinary HTTPS check from the authorized verification PC confirmed 
 The preceding receipt recorded the limits of its external retrieval tool, not a permanent site failure. This independent follow-up establishes successful HTTPS delivery of these five pages. The replacement certificate pack 3913ff79-b00e-4436-a0dd-2455d91ba9f4 was active, the hostname-scoped rewrite remained enabled, and native application build fb8f5615-ca63-4d5c-be76-618a47592d0d for 72c95584a6fda5c2f396b2d0186b204814170f99 completed successfully. Active deployment 1a1e02c1-69ad-40e3-a1b8-ffb7348e6152 served Worker version 4980cdcf-14a3-4089-8217-a9c000472a47 at 100% traffic. The receipt-only main commit 34f048f11b72fb6270f4694fd10b6142aa9d5f28 had a separately queued native build at the API read. No new application source was modified in this follow-up. Browser visual fidelity, responsive rendering and interactive behavior were not measured by these HTTP reads.
 
 한국어 확인: 인증서 활성화 후 정식 목록과 서울역 작품, 전용 도메인 목록·작품·한국어 개발기 모두 HTTPS 200을 확인했다. 이전 외부 조회 도구의 접근 한계와 실제 서비스 상태를 구분한다. 기존 기록을 보존하고 이번 독립 확인 결과만 추가했으며, 브라우저 시각 검증을 했다고 주장하지 않는다.
+
+
+## Motion Atlas production verification · 7 December 2026
+
+The first release passed 144 Node tests, produced 47 static pages and verified 45 directory destinations. The optics correction includes the intervening Quasar route. Its native build passed 146 tests, produced 48 static pages and verified 46 destinations. Each lint pass reported two existing warnings in the diagonal review component and zero errors. The full journal record is split between [the original build](portfolio-development-log.md#motion-atlas-20261207) and [the dated optical and mobile corrections](portfolio-development-log.md#motion-atlas-optics-20261207).
+
+The production exhibition, route directory, Korean journal and 296,000-byte portrait mesh all returned HTTP 200. The page contained the fourteen section IDs in upload order, and the directory included the new route. The served mesh matched the repository file with SHA-256 `4fabfe0eef1ed56585d56139866ffc0c6dc311382de5e1de7e3d808ef13fc252`. The reference recordings and their filenames were excluded from the release.
+
+On the production origin Chrome opened the studio menu and displayed all fourteen index links. Editing the flower lettering to IRIS changed the accessible artwork name and the visible type. Selecting Kiwi set its named smoothie button to its pressed state. A 440-pixel wheel movement in the prism reached progress 0.2741, and moving back 440 pixels restored progress zero.
+
+After the corrected version went live, a 390 × 844 viewport gave a page width of 386 CSS pixels. The portrait surface was 386 × 317, with its top at y = 276 and bottom at y = 592. The upper heading ended at y = 214 and the lower heading began at y = 678. This leaves 62 and 86 CSS pixels between the canvas box and the two headings. The desktop viewport was then restored. The image below records the final production flower chapter with visitor-edited lettering and Poster selected.
+
+![The live Motion Atlas botanical poster in Chrome](images/development/motion-atlas-live-poster.jpg)
+
+These observations concern the tested browser and sampled states. All 3,101 source frames were decoded for analysis. A full-scene, pixel-for-pixel equivalence result was not established. The exhibition uses locally hosted photographic replacements and reconstructed graphics.
