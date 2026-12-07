@@ -24,7 +24,7 @@
         "prepare:integrated-history": "node scripts/compile-integrated-history.mjs",
         "test:integrated-history": "npm run prepare:integrated-history && node --test scripts/test-integrated-history.mjs",
         "prepare:journal": "node scripts/prepare-development-journal.mjs && node scripts/compile-development-journal.mjs",
-        "test:third-portfolio-integration": "node --test app/third-portfolio/coastal-gallery/gallery-motion.test.mjs app/third-portfolio/sonic-studio/stage-motion.test.mjs scripts/test-third-portfolio-runtime-performance.mjs app/third-portfolio/wildflower-field/field-motion.test.mjs app/third-portfolio/shoreline-motion/motion.test.mjs app/third-portfolio/levitating-ecosystem/motion.test.mjs app/third-portfolio/ui-shows/seoul-station-tids/board-model.test.mjs",
+        "test:third-portfolio-integration": "node --test app/third-portfolio/coastal-gallery/gallery-motion.test.mjs app/third-portfolio/sonic-studio/stage-motion.test.mjs scripts/test-third-portfolio-runtime-performance.mjs app/third-portfolio/wildflower-field/field-motion.test.mjs app/third-portfolio/shoreline-motion/motion.test.mjs app/third-portfolio/levitating-ecosystem/motion.test.mjs app/third-portfolio/ui-shows/seoul-station-tids/board-model.test.mjs app/third-portfolio/motion-atlas/scroll-position.test.mjs",
         "prepare:docs": "node scripts/prepare-repository-documents.mjs",
         "test:docs": "node --test scripts/test-repository-documents.mjs scripts/test-repository-document-history.mjs",
         "prepare:routes": "node scripts/prepare-public-routes.mjs",
