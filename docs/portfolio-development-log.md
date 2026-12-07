@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 10c77aec1e41c595c381d2a87266130034c9162e -->
+<!-- announcement:revision 335f2e554a1bd05b481d3f54b1047163cffcf0ad -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6833,6 +6833,24 @@ The source recordings have 3,101 frames in total. Twelve have 210 frames at 30 f
 
 Each chapter has a native scrolling section and a sticky stage. At full motion a seven-second source occupies three stage heights of scroll travel. The shorter prism uses 2.3. The stage follows the same fraction on wheel, touch and keyboard input. An intersection observer brings nearby scenes into the document and releases distant ones. Buttons that seek inside a scene share the same mapping. Reduced motion gives each chapter one viewport and an individually chosen still. The route directory discovers the new page through the existing App Router build.
 
+The opening studio uses displacement and blur to form the name, lifts into a draggable orbit of project prints and then raises an awards table. A small scroll control on the nearly black opening also works with a keyboard. In the second scene, editing the line changes the lettering under the flowers. The petals and pale stems are SVG paths that grow at different times, and the print can be exported. The animal scene draws lettered pixel stamps into a canvas. A visitor can choose a species, scatter the flock or change its size. The fourth scene moves suspended cookware and its balloon cords above a kitchen counter. The cloud and counter are independent, locally served Unsplash photographs.
+
+The skyline shrinks into a window between frames 145 and 167. The dark room, figure, steps and residence cards have their own geometry. In the prism, a measured curve moves the incident ray and opens the fan of colours. A mouse can steer the ray. The orbiting gallery becomes a tiled wall and gives way to the mirrored sphere. For reduced motion we chose frame 73 for this chapter after finding that frame 90 sat inside its deliberate black cut. The travel scene moves through three Bangkok covers, a list of stays and a detail view. The mechanical eye draws an aperture and iris through a glyph mask, then turns the pupil into a four-pointed star and disperses its particles before the magazine covers arrive.
+
+On the gridded ceramicist’s work surface, horizontal panning and hand dragging move the photographs relative to the sidebar. The smoothie labels and fruit are vector artwork and move on separate layers through four colourways. In the print scene, independent cards rotate into a folded stack and fan out toward a tiled index. The pink-on-brown portrait uses a 200 by 185 vertex surface. Each vertex carries a cross-section position and six lighting coefficients. A WebGL shader rotates and shades the surface at the scroll angle, then a fragment shader prints the halftone dots. A locally rendered still covers devices that cannot create a WebGL context. The closing chapter shares the existing coastal card poses and camera drawing, so its fan, lens enlargement and final line use the same landmarks as the individual exhibit.
+
+We rendered each of the 3,101 normalized positions through React and revisited the middle and opening positions of every chapter. All 28 repeated markup samples matched. Every local photograph referenced in these outputs existed. Independent checks also compared the first nine chapters at every forward and backward position. These checks exercise the deterministic composition and asset paths. Canvas pixels and GPU lighting require a renderer of their own. The chapter positioning tests cover multiple viewport heights, both scroll directions, the shorter prism and the reduced-motion single-screen case. The complete project checks and release identifiers can be followed in the [verification record](verification.md) and [deployment record](deployment.md).
+
+Testing the motion preference twice uncovered a stale still. The first scene could be at scroll position zero, switch to its selected still at 31%, then keep showing that still when the visitor turned motion back on. We forced a position read on preference changes. A separate run of the actual controller with simulated viewport geometry checked nine forward and backward positions, short-distance settling, large seeks and both preference changes. Switching motion back on now restores zero immediately. Scene headings name their sections and the chapter and index targets accept keyboard focus.
+
+For the eye we rasterized the actual canvas drawing function at eight positions and repeated them in reverse. Each pair of pixel buffers matched. For the portrait an offscreen Mesa renderer compiled the application’s vertex and fragment shaders, loaded the 296,000-byte mesh and drew its 73,600 triangles at five angles between −52° and +97°. All five buffers matched on the return pass. The figures show the outputs of our two renderers.
+
+![Eight renderings of the typographic eye and star](images/development/motion-atlas-aperture.jpg)
+
+![Five measured angles of the halftone portrait](images/development/motion-atlas-portrait-angles.jpg)
+
+The first full local export passed all 144 tests and produced 47 static pages. Postbuild resolved the new page from the header Index, the directory document and the generated Markdown, and counted 45 destinations across the three. ESLint reported its two existing warnings in the diagonal review component and zero errors. Of the 31 new WebP assets, 30 are photographic substitutes and one is the rendered fallback for the sculpture. We then added the two measured rendering studies above and registered the bilingual entry again.
+
 <!-- journal:ko -->
 ### 2026년 12월 7일 · 열네 개의 장면을 하나의 스크롤 전시로 연결하기
 
@@ -6841,6 +6859,24 @@ Each chapter has a native scrolling section and a sticky stage. At full motion a
 원본의 전체 길이는 3,101프레임이다. 열두 편은 초당 30프레임으로 210장씩, 빛 실험은 같은 속도로 161장, 회전하는 초상은 초당 60프레임으로 420장이다. 첨부 순서대로 전체를 디코딩하고 축소 화면에서 인접 프레임 사이의 변화량을 구했다. 여러 시점의 화면을 한 장에 나란히 놓고 전환이 큰 구간은 따로 살폈다. 첫 작품의 큰 수직 전환은 84~88프레임에, 동물 형상이 바뀌는 네 지점은 51·96·138·174프레임 부근에 있다. 이 숫자를 장면 안의 위치로 환산해 사진·글자·마스크·카드의 회전과 깊이가 스크롤을 되감는 손에 따라 움직이게 했다. 분석용 원본과 프레임 모음은 공개 트리에서 제외했다.
 
 각 장면은 문서 안에서 스크롤하는 구간과 그 위에 고정되는 무대로 이루어진다. 일반 모드에서 7초짜리 장면 하나의 스크롤 거리는 무대 높이의 세 배다. 조금 짧은 프리즘 장면은 2.3배로 맞췄다. 휠·터치·키보드 모두 같은 스크롤 비율을 사용한다. 화면에 가까운 작품부터 마운트하고 멀어진 작품의 자원을 해제한다. 장면 안의 이동 버튼도 같은 위치 계산을 쓴다. 동작 줄이기에서는 작품마다 화면 한 장의 높이로 줄이고 대표 정지 구도를 골랐다. 기존 경로 목록은 App Router에서 새 페이지를 자동으로 발견한다.
+
+첫 스튜디오 장면은 글자 윤곽을 일그러뜨리고 흐림을 걷어 이름을 드러낸다. 이어 작업물들이 드래그할 수 있는 궤도로 떠오르고 수상 표가 아래에서 올라온다. 거의 검은 첫 화면의 작은 스크롤 버튼도 키보드로 누를 수 있다. 두 번째 장면에서는 문구를 직접 고치면 꽃 아래의 글자가 바뀐다. SVG 경로로 그린 꽃잎과 밝은 줄기는 시간차를 두고 자라며 완성된 그림을 내보낼 수 있다. 세 번째 장면은 작은 기호로 채운 픽셀 동물을 캔버스에 찍는다. 종을 고르거나 무리를 흩뜨리거나 개체 수를 바꿀 수 있다. 네 번째에서는 풍선 줄에 매달린 주방용품이 조리대 위로 이동한다. 구름과 조리대는 각각 자체 호스팅하는 Unsplash 사진이다.
+
+도시 전경은 145~167프레임 사이에 창 너머로 물러난다. 어두운 실내·인물·계단·매물 카드는 따로 그린다. 프리즘은 기준점 사이의 곡선을 따라 광선을 움직이고 부채꼴 스펙트럼을 펼친다. 마우스로 입사각을 바꿀 수도 있다. 궤도를 돌던 갤러리는 타일 벽이 되었다가 반사구에 자리를 내준다. 이 장면의 90프레임이 의도적으로 검게 비는 전환부라는 점을 확인해, 동작 줄이기의 대표 구도는 사진 궤도가 보이는 73프레임으로 골랐다. 방콕 장면에서는 표지 세 장을 지나 숙소 목록과 상세 보기로 들어간다. 기계식 눈은 글자 마스크 안에 조리개와 홍채를 그리고, 동공이 네 갈래 별로 바뀐 뒤 입자가 흩어지면 잡지 표지가 올라온다.
+
+도예가의 격자 작업대에서는 가로 이동과 손으로 끌기가 사진을 옆 메뉴와 독립적으로 움직인다. 스무디의 라벨과 과일은 벡터로 그리고 네 가지 맛마다 배경과 글자·병이 서로 다른 층에서 이동하게 했다. 인쇄물 장면에서는 낱장이 돌아와 접힌 묶음이 된 뒤 펼쳐지며 타일 목록이 나타난다. 갈색 바탕의 분홍색 초상은 가로 200개, 세로 185개의 꼭짓점을 잇는 표면이다. 꼭짓점마다 단면 좌표와 빛 세기를 정하는 계수 여섯 개를 저장했다. WebGL 셰이더가 스크롤 각도에 맞춰 형상을 돌리고 밝기를 계산하면 프래그먼트 셰이더가 망점으로 찍는다. WebGL을 열 수 없는 기기에는 자체 렌더링한 정지 초상을 제공한다. 마지막 해안 장면은 기존 전시의 카드 위치와 카메라 도형을 재사용해 사진 부채, 렌즈 확대, 마지막 가로 문장의 전환 시점을 유지했다.
+
+전체 3,101개 위치에서 React 마크업을 렌더링하고 열네 장면의 중간과 처음으로 되돌아갔다. 다시 채취한 28개의 마크업이 각각 일치했고, 출력에서 가리킨 로컬 사진이 모두 존재했다. 처음 아홉 장면은 별도 검사에서 모든 위치의 정방향과 역방향 출력도 대조했다. 이 시험은 구도 계산과 자산 경로를 검증한다. 캔버스의 픽셀과 GPU의 명암은 렌더러로 별도로 확인해야 한다. 스크롤 위치 시험에는 여러 뷰포트 높이, 양방향 이동, 길이가 다른 프리즘과 동작 줄이기의 한 화면 구성도 포함했다. 프로젝트 전체 검사와 운영 식별자는 [검증 기록](verification.md) 및 [배포 기록](deployment.md)에 이어서 남긴다.
+
+동작 설정을 연속으로 바꾸자 대표 정지 화면이 남는 문제가 드러났다. 첫 장면이 스크롤 위치 0에 있을 때 동작 줄이기를 켜면 31% 구도로 바뀌지만, 설정을 끈 직후에도 그 구도가 남을 수 있었다. 설정 변경 시 현재 위치를 즉시 다시 읽게 고쳤다. 실제 컨트롤러에 가상의 뷰포트 치수를 넣고 아홉 위치의 정방향·역방향 이동, 작은 이동의 수렴, 큰 이동과 설정 전환을 점검했다. 동작을 다시 켜면 이제 즉시 위치 0으로 돌아온다. 각 구간의 이름은 장면 제목에서 읽고, 키보드로 장면이나 목록 링크를 누르면 목적지로 포커스가 이동할 수 있게 했다.
+
+눈 장면은 실제 캔버스 그리기 함수를 여덟 위치에서 실행한 뒤 역순으로 그렸다. 같은 위치의 픽셀 버퍼는 모두 일치했다. 초상은 오프스크린 Mesa 렌더러에서 실제 버텍스·프래그먼트 셰이더를 컴파일하고 296,000바이트 메시의 삼각형 73,600개를 −52°부터 +97°까지 다섯 각도로 그렸다. 되돌아왔을 때 다섯 픽셀 버퍼가 모두 일치했다. 아래 두 그림은 이번에 구현한 렌더러에서 얻은 출력이다.
+
+![활자로 만든 눈과 별을 여덟 시점에서 그린 결과](images/development/motion-atlas-aperture.jpg)
+
+![망점 초상을 다섯 각도에서 렌더링한 결과](images/development/motion-atlas-portrait-angles.jpg)
+
+로컬 전체 빌드는 시험 144개를 통과하고 정적 페이지 47개를 생성했다. 내보낸 헤더 Index, 주소 목록 문서, 자동 생성 Markdown 세 곳에 새 페이지가 있고 세 목록의 목적지 45개가 일치했다. 린트 오류는 0개였고 기존 대각선 리뷰 컴포넌트에서 경고 두 건이 나왔다. 추가한 WebP 31개 중 30개는 대체 사진이고 한 개는 조각상을 렌더링한 대체 화면이다. 이후 위의 렌더링 검증 이미지 두 장을 개발기에 추가하고 한영 공지를 다시 등록했다.
 
 <!-- journal:end -->
 
