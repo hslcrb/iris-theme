@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision fda0753e15324c0a421e6c68494c865ac125e046 -->
+<!-- announcement:revision 9c03429ea23ef22fb70133607cd15ce4baf698ed -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -7029,6 +7029,46 @@ The particle renderer has five formation passages, with the opening field drawn 
 
 The renderer chooses the first matching passage. The bloom and ring overlap at frames 58–59, so the bloom still owns those two positions and the ring is selected after 59. Only one central formation is drawn at a time. Inside the interval, a normalized formation value and a release value determine gathering and opacity. Per-particle delay adds variation inside a group, allowing the cloud to settle in strands. At 100 and 184, all caption opacities are zero. These two checked positions sit in deliberately open spaces between scenes.
 
+#### Turning the song and colours into a scene
+
+The supplied lyrics suggested recognition, trust and the willingness to wait for another person. We gave that interpretation a visible action. Two bright particles have separate routes across the opening. In the finale the first arrives over frames 157–181, the second over 173–195. Their meeting positions are slightly offset so that both lights can still be seen. After frame 195, a smooth progression raised to the power 1.75 accelerates them toward the same off-center nucleus at 210. This timing belongs to the artwork. The listening control links to the artist’s recording in a new tab.
+
+The page’s Korean text was written around this movement. The opening’s three lines let the encounter develop downward. The short middle captions leave the butterfly and diamond room to take shape. The closing line returns to the left while the globe occupies the center. The type inherits the Third Portfolio’s locally hosted Pretendard GOV family. Size, weight, line height and spacing give this exhibit its own voice within that family. [Scene interface](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/Quasar.tsx)
+
+The artist-facing colour references are Cloud Dancer and Aqua Splash. In the implementation we chose screen values of `#f2f0e9` for the principal pale text, `#82e1d8` for aqua emphasis, `#b8cecb` for quiet labels and `#050e11` for the ground. These are authored display interpretations. The particle shader independently blends floating-point colours, with its aqua transition spanning frames 25–164. The wave shader changes over frames 15–182. Those staggered intervals let the environment start changing before the figure has completed its colour change. [Colour and composition styles](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/Quasar.module.css)
+
+The ocean photograph sits behind the canvas. Its opacity rises from 7.5% to 13.5% across the journey. A vertical mask fades both edges, a screen blend lifts the foam, and the texture moves upward by up to 5% of its own height. This low-opacity layer adds the unevenness of water below the generated filaments. The asset had already been credited to Ivan Bandura in the repository. The successful path reused `/images/water.webp` after the first external download timed out. [Photograph credit](https://unsplash.com/photos/VM4v2biiS_g)
+
+#### Giving scrolling a reversible coordinate
+
+The outer track is `620svh` minus the announcement height. The sticky stage is `100svh` minus the same height, with its top pinned below the announcement. Their height difference gives the scene approximately 5.2 small viewport heights of travel. The controller uses measured element dimensions, so it accounts for the actual layout at the time of a scroll or resize. The announcement’s measured CSS variable participates in both the stage position and the calculation. [Scroll controller](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/useQuasarStage.ts)
+
+The measurement subtracts the track’s current viewport top from the stage’s sticky inset, divides by available travel, then clamps the result to zero through one. Multiplying by 210 gives the frame coordinate. A passive scroll listener reads this target. The browser continues to handle normal wheel, touch and keyboard scrolling. The chapter buttons perform the inverse calculation using the selected resting frame, allowing button navigation and manual travel to arrive at the same position.
+
+The displayed coordinate follows the target through an exponential response with a 78 ms time constant. In the source, `-Math.expm1(-elapsed / 78)` computes the interpolation factor. The time constant describes how quickly the remaining distance decays. At a stable target, roughly 63% of the remaining distance is covered after one time constant and about 95% after three. A distance below 0.00012 snaps to the exact target, which lets the controller finish settling. Frame elapsed time is capped at 48 ms, and the first frame uses 16 ms.
+
+Two values travel through the rendering call. Scroll progress determines the formation. Ambient phase determines slow rotation, wing movement, wave drift and scintillation. The latter can continue after a visitor stops scrolling. This is why the rewind checks supply the same phase as well as the same progress. Returning to the same geometric position at a later phase naturally changes some highlights. The page updates React’s chapter state only when the active chapter changes, while per-frame caption clarity and the bottom progress line update CSS variables.
+
+#### Building the five point sculptures
+
+All five formations, their dispersed starting cloud and their per-particle variation are constructed once when the renderer starts. A seeded generator begins at 740729 and uses a 32-bit linear congruential update. Each formation keeps the same particle order. Rebuilding with the same count produces the same arrays, and returning through the score brings each grain toward its assigned target again. [Sculpture construction](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/components/third-portfolio/quasar/sculptures.ts)
+
+The bloom assigns particles to six arms and concentrates more samples toward the center. Some positions receive a small planar displacement to keep the outline from becoming mechanically smooth. The ring samples a thick orbit with a shallow vertical component and a larger depth component. Its visible tilt comes from those coordinates and the shader’s perspective. A minority of particles receive a broader radius variation, producing clusters along the rim.
+
+The butterfly allocates samples to a body, antennae and four curved lobes. Rounded outer paths return toward a common joint. Interior points use a square-root radial distribution, with a small offset suggesting veins. Depth bends the wings toward the viewer. In the shader, a sinusoidal flap modifies their x and z coordinates. The diamond uses an eight-part crown and girdle. Weighted sampling places many points along its top edge, perimeter and descending facets, then fills parts of the faces so that the shape has volume.
+
+The globe sends 43% of its samples to a spherical shell distribution and the remainder to a five-arm core. The shell concentrates many projected points near its silhouette. The core is offset by −0.024 in x and +0.016 in y, the same target used by the two travelling lights. These probabilities describe the generator’s branch choices. A finite seeded sample has its own actual counts. The visible arms and shell were checked through the renderer after their density and brightness were adjusted.
+
+#### How the renderer forms light and water
+
+The renderer creates two shader programs. One draws the indexed water surface. The other draws 310 background points, including the two lead lights, and then the active point sculpture when the score selects one. A frame therefore uses two draws in a quiet interval and three with a central formation. The depth and stencil buffers are disabled. Coordinates are rotated and projected directly in the vertex shader, and the transparent layers combine through additive colour blending. [Rendering implementation](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/components/third-portfolio/quasar/particles.ts)
+
+Inside a formation, gathering combines the passage’s progress with a delay derived from each particle’s stored variation. The scattered cloud curls while gathering increases. Positions blend from that cloud to the selected target, rotate a little around the vertical axis, and use `1 / (1 - 0.16 * z)` as a perspective factor. The fragment shader gives every point a narrow exponential center and a wider faint halo. A small set of bright grains receives a crossed flare. The shader concentrates extra pale light near the core of the bloom, butterfly and globe.
+
+The water grid has 128 columns and 66 rows of cells, which produces 8,643 vertices, 50,688 indices and 16,896 triangles. Its vertex shader combines several waves, a central basin and depth falloff. The fragment shader layers value noise, broad veins, fine strands and a narrow luminous shore. The horizon falls through the first part of the score and rises slightly toward the finale. The CSS photograph and vignette are composited around this transparent canvas by the page.
+
+The first rendered preview exposed a faint main figure, overly regular water ribbons and narrow wings. The next passes increased the prominence of the active grains, introduced less regular water ridges and changed the wing paths into rounded upper and lower lobes. The final core also received longer visible rays. We inspected the actual offscreen framebuffer after each geometric revision. The existing six-pose figure records the resulting graphics layer. [Rendered evidence in the first account](#quasar-tide-scroll-study)
+
 <!-- journal:ko -->
 ### 2026년 12월 7일 · 프레임 측정부터 배포된 스크롤 제어부까지 퀘이사의 제작 과정
 
@@ -7066,6 +7106,46 @@ The renderer chooses the first matching passage. The bloom and ring overlap at f
 | 구체와 다섯 갈래 빛 | 188 | 209 | 212 | 214 |
 
 렌더러는 조건에 맞는 첫 구간을 선택한다. 별꽃과 고리는 58–59프레임에서 겹치므로 이 두 위치에서는 별꽃 구간을 선택하고, 59를 지나면 고리를 선택한다. 가운데 주요 형상은 한 번에 하나씩 그린다. 구간 안에서는 정규화한 형성값과 해체값으로 모임 정도와 불투명도를 구한다. 입자마다 작은 지연을 주어 한 덩어리 안에서도 서로 다른 순간에 자리를 잡도록 했다. 확인한 100프레임과 184프레임에서는 모든 문구의 불투명도가 0이었다. 두 위치 모두 장면 사이에 의도적으로 비워 둔 공간에 해당한다.
+
+#### 곡과 색을 하나의 장면으로 옮기기
+
+제공된 가사에서 서로를 알아보는 기쁨, 믿음, 다른 사람을 기다릴 수 있는 마음을 읽었다. 그 해석을 눈으로 볼 수 있는 행동으로 만들었다. 첫 장면의 밝은 입자 두 개는 서로 다른 길로 움직인다. 마지막에서는 하나가 157–181프레임, 다른 하나가 173–195프레임에 도착한다. 만나는 위치도 조금 어긋나게 두어 두 빛을 각각 볼 수 있게 했다. 195를 지나면 부드러운 진행값을 1.75제곱해 가속하고, 210에서 중심을 약간 벗어난 같은 핵에 닿는다. 이 시간 배분은 작품을 위해 정한 값이다. 원곡 듣기는 아티스트의 음원을 새 탭으로 연다.
+
+페이지의 한국어 문구도 이 움직임을 따라 썼다. 첫 세 줄은 만남의 감정을 아래로 이어 가고, 중간의 짧은 제목은 나비와 결정이 맺힐 자리를 남긴다. 마지막 문장은 구체가 가운데를 차지하는 동안 왼쪽으로 돌아간다. 글꼴은 제3 포트폴리오가 자체 호스팅하는 Pretendard GOV를 상속한다. 그 안에서 크기, 굵기, 행간과 자간을 조정해 이 전시의 표정을 만들었다. [장면 인터페이스](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/Quasar.tsx)
+
+색을 정할 때 참고한 이름은 Cloud Dancer와 Aqua Splash다. 구현에서는 주요 밝은 글자에 `#f2f0e9`, 청록 강조에 `#82e1d8`, 조용한 보조 문구에 `#b8cecb`, 바탕에 `#050e11`을 골랐다. 이 값들은 화면에서 조정한 해석값이다. 입자 셰이더는 별도의 부동소수점 색을 혼합하며 25–164프레임에 걸쳐 청록으로 이동한다. 수면 셰이더는 15–182프레임에 걸쳐 바뀐다. 구간을 조금 어긋나게 두어 형상의 색이 완성되기 전부터 주변 공간이 함께 변하도록 했다. [색과 배치 스타일](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/Quasar.module.css)
+
+바다 사진은 캔버스 뒤에 놓는다. 전체 진행 동안 불투명도가 7.5%에서 13.5%로 올라간다. 세로 마스크로 위아래를 흐리게 지우고, 스크린 합성으로 포말을 밝히며, 사진 자체 높이의 최대 5%만큼 위로 이동시킨다. 옅은 사진층은 생성된 빛줄기 아래에 실제 물결의 불규칙성을 더한다. 이 사진은 이미 저장소에서 이반 반두라의 작품으로 출처를 기록해 둔 자료였다. 첫 외부 다운로드가 시간 초과로 끝난 뒤 기존 `/images/water.webp`를 재사용해 연결했다. [사진 출처](https://unsplash.com/photos/VM4v2biiS_g)
+
+#### 스크롤을 거슬러 갈 수 있는 좌표로 만들기
+
+바깥 트랙은 `620svh`에서 공지 높이를 뺀 길이다. 고정 무대는 `100svh`에서 같은 높이를 빼고, 공지 바로 아래에 붙인다. 둘의 높이 차이로 작은 뷰포트 높이 약 5.2개에 해당하는 이동 거리를 얻는다. 제어부는 실제 요소 치수를 읽으므로 스크롤하거나 화면 크기를 바꾸는 순간의 레이아웃을 계산에 반영한다. 측정한 공지 높이의 CSS 변수도 무대 위치와 진행 계산에 함께 들어간다. [스크롤 제어부](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/useQuasarStage.ts)
+
+측정식은 무대가 붙는 상단 여백에서 트랙의 현재 뷰포트 상단 위치를 빼고, 실제 이동 가능 거리로 나눈 뒤 결과를 0과 1 사이에 제한한다. 여기에 210을 곱하면 프레임 좌표가 된다. passive 스크롤 리스너는 이 목표값을 읽는다. 휠·터치·키보드의 기본 스크롤은 브라우저가 처리한다. 장면 버튼에서는 선택한 완성 프레임을 사용해 같은 계산을 거꾸로 수행한다. 그래서 버튼 이동과 직접 스크롤이 같은 위치에 도착한다.
+
+화면에 적용하는 좌표는 시간 상수 78ms의 지수 응답으로 목표를 따라간다. 소스의 `-Math.expm1(-elapsed / 78)`이 보간 비율을 구한다. 시간 상수는 남은 거리가 얼마나 빨리 줄어드는지를 나타낸다. 목표가 고정되면 한 시간 상수 뒤에 남은 거리의 약 63%, 세 시간 상수 뒤에 약 95%를 이동한다. 차이가 0.00012보다 작아지면 정확한 목표값에 붙여 정착을 끝낸다. 한 프레임의 경과 시간은 최대 48ms로 제한하고 첫 프레임에는 16ms를 사용한다.
+
+렌더링 호출에는 두 값이 전달된다. 스크롤 진행률이 형상을 정하고, 주변 움직임의 시간값이 느린 회전, 날갯짓, 물결과 반짝임을 정한다. 스크롤을 멈춘 뒤에도 후자는 계속 흐를 수 있다. 되감기 검사에서 진행률과 함께 주변 움직임의 시간값까지 고정한 이유다. 나중 시간에 같은 기하 위치로 돌아오면 일부 빛은 자연스럽게 달라진다. React의 장면 상태는 활성 장면이 바뀔 때 갱신하고, 프레임마다 바뀌는 문구 선명도와 아래 진행선은 CSS 변수로 갱신한다.
+
+#### 다섯 입자 형상을 만들기
+
+다섯 형상과 흩어진 출발 구름, 입자별 변화값은 렌더러가 시작할 때 한 번 만든다. 씨앗값 740729에서 시작하는 생성기가 32비트 선형 합동 방식으로 난수를 갱신한다. 각 형상은 같은 입자 순서를 유지한다. 같은 개수로 다시 만들면 같은 배열을 얻고, 진행표를 되짚으면 각 알갱이가 다시 자기에게 배정된 목표로 향한다. [형상 생성 코드](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/components/third-portfolio/quasar/sculptures.ts)
+
+별꽃은 입자를 여섯 갈래에 배정하고 중심 근처에 더 많이 모은다. 일부 좌표에는 작은 평면 이동을 더해 외곽이 지나치게 매끈해지는 것을 줄였다. 고리는 두께가 있는 궤도에 얕은 수직 성분과 큰 깊이 성분을 준다. 그 좌표와 셰이더의 원근 계산이 화면에서 기울어진 모습을 만든다. 일부 입자의 반지름에는 더 넓은 변화폭을 주어 테두리에 덩어리가 생기도록 했다.
+
+나비는 몸통, 더듬이와 네 개의 곡선 날개에 표본을 배정한다. 둥근 바깥 경로는 같은 관절 부근으로 돌아온다. 안쪽 점들은 제곱근 반지름 분포로 채우고 작은 변화로 날개맥을 암시한다. 깊이값은 날개가 관람자 쪽으로 굽는 모양을 만든다. 셰이더에서는 사인 함수의 날갯짓으로 x와 z 좌표를 바꾼다. 결정은 여덟 부분으로 나눈 윗면과 둘레를 사용한다. 가중치를 둔 표본 배치로 윗모서리, 테두리와 아래로 뻗는 면에 점을 많이 두고, 일부 면의 안쪽도 채워 부피감을 준다.
+
+구체는 표본의 43% 확률을 구형 껍질 분포에, 나머지를 다섯 갈래 중심광에 배정한다. 껍질은 투영했을 때 외곽 근처에 많은 점이 모이도록 만든다. 중심광은 x에서 −0.024, y에서 +0.016만큼 이동하며 두 별이 향하는 목표도 같은 좌표다. 이 비율은 생성기의 분기 확률이고, 유한한 씨앗 표본의 실제 개수는 따로 정해진다. 밀도와 밝기를 조절한 뒤 렌더러를 통해 갈래와 껍질이 눈에 읽히는지 확인했다.
+
+#### 렌더러가 빛과 수면을 그리는 방식
+
+렌더러에는 셰이더 프로그램이 두 개 있다. 하나는 인덱스를 가진 수면을 그린다. 다른 하나는 두 주인공 빛을 포함한 배경 점 310개를 그리고, 진행표에 활성 형상이 있으면 그 형상도 그린다. 따라서 주요 형상을 비운 프레임은 드로 호출 두 번, 형상이 있는 프레임은 세 번을 사용한다. 깊이와 스텐실 버퍼는 끈다. 정점 셰이더에서 좌표를 직접 회전·투영하고, 투명한 층은 색을 더하는 합성으로 겹친다. [렌더링 구현](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/components/third-portfolio/quasar/particles.ts)
+
+형상 안에서는 구간 진행률과 입자별 저장값에서 나온 지연을 결합해 모임 정도를 구한다. 모임 정도가 커지는 동안 흩어진 구름은 휘감기듯 돌아간다. 구름에서 선택한 목표까지 좌표를 섞고 수직축으로 조금 회전한 다음, `1 / (1 - 0.16 * z)`를 원근 비율로 사용한다. 프래그먼트 셰이더는 각 점에 좁고 밝은 지수 곡선의 중심과 넓고 옅은 후광을 준다. 소수의 밝은 점에는 십자 광선을 더한다. 별꽃·나비·구체의 핵 주변에는 밝은 색을 더 모은다.
+
+수면 격자는 가로 128칸, 세로 66칸이다. 이로부터 정점 8,643개, 인덱스 50,688개, 삼각형 16,896개가 나온다. 정점 셰이더는 여러 파형과 가운데가 내려간 지형, 깊이에 따른 감소를 합친다. 프래그먼트 셰이더는 값 노이즈, 굵은 결, 가느다란 실선과 좁게 빛나는 물가를 겹친다. 지평선은 진행 앞부분에서 낮아졌다가 마지막을 향해 조금 올라온다. 페이지는 투명 캔버스 주변에 CSS 사진층과 가장자리 음영을 합성한다.
+
+첫 렌더링에서는 주요 형상이 옅고 수면이 규칙적인 리본처럼 보였으며 날개가 좁았다. 다음 수정에서 활성 입자의 밝기 차이를 키우고 수면 능선을 덜 규칙적으로 만들었다. 날개 경로는 둥근 위·아래 날개로 바꾸었다. 마지막 핵의 광선도 더 길게 읽히도록 조정했다. 형상을 고칠 때마다 실제 오프스크린 프레임버퍼를 확인했다. 앞선 기록의 여섯 장면 그림에는 그 결과의 그래픽 레이어를 담았다. [첫 기록의 렌더링 근거](#quasar-tide-scroll-study)
 
 <!-- journal:end -->
 
