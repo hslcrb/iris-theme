@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision a79b07acc113315a9d7b1105210219837b0d8688 -->
+<!-- announcement:revision ec63d354f000780e0e75e000d42f67f72ccaa103 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6983,6 +6983,119 @@ While this refinement was under review, the parallel Quasar exhibition reached m
 ![망점 농도를 다시 잡은 초상](images/development/motion-atlas-portrait-refinement.jpg)
 
 검수 중 별도 작업이던 Quasar 전시가 [PR 86](https://github.com/hslcrb/iris-theme/pull/86)으로 main에 먼저 들어왔다. 두 브랜치가 같은 개발기의 등록 정보를 갱신한 상태였다. 먼저 공개된 두 전시의 기록과 Quasar의 경로·시험을 보존하고 이번 교정을 별도의 날짜 항목으로 추가했다. 두 부모를 둔 통합 커밋에 양쪽 작업 이력을 남겼다.
+
+<!-- journal:end -->
+
+<a id="motion-atlas-complete-account-20261207"></a>
+
+<!-- announcement:entry {"anchor":"motion-atlas-complete-account-20261207","en":"Read the complete Motion Atlas frame study and scroll architecture.","ko":"Motion Atlas의 프레임 분석과 스크롤 구조를 상세한 개발기로 확장했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Recover the decisions behind the fourteen-scene exhibition","ko":"열네 장면의 구현 판단을 원천과 작업 기록에서 복원"} -->
+### 7 December 2026 · Expanding the account from the inspected release
+
+The owner asked for a much more detailed development journal after the fourteen-scene exhibition and its optical corrections were delivered. The two existing entries explain the broad implementation and the most visible corrections, but they compress several independent rendering systems into a handful of paragraphs. A future reader could see what was built without being able to follow why one scene uses SVG, another uses canvas, and another needs a vertex surface. This continuation records those decisions, the actual transition coordinates, the interaction state and the boundaries of the evidence. It preserves the original entries as historical checkpoints.
+
+The documentation branch starts from [c85f6cd](https://github.com/hslcrb/iris-theme/commit/c85f6cdc2e363e7cf58007f0f84d641677dab096), the merged production-verification record. At the opening inspection there were no open pull requests. We reread the repository instructions, both Motion Atlas entries, the earlier shoreline account, the current scene implementations and the retained rendering reports. Three contributors separately recover the first four, middle five and last five scenes. The integration pass checks their accounts against the shared controller and release records. Draft working notes stay outside the repository. The single authored narrative remains this Markdown file.
+
+This account distinguishes three kinds of statements. The current source establishes how the released implementation computes a state. Retained logs and committed images establish particular observations from the earlier implementation task. Fresh compilation and publication checks establish whether this expanded document can be released. Reading a renderer again does not repeat its GPU test, and a successful documentation build does not increase the number of reference frames visually inspected. Where the earlier wording compresses an interaction, the detailed account states the precise action and preserves the older record.
+
+<!-- announcement:record {"en":"Translate measured frame positions into reversible scene coordinates","ko":"측정한 프레임 위치를 되감을 수 있는 장면 좌표로 변환"} -->
+### 7 December 2026 · What the frame study measured and what it could establish
+
+The source set contains 3,101 decoded frames. Twelve studies contain 210 frames at 30 frames per second, the shorter optical study contains 161 at 30, and the portrait contains 420 at 60. For a study with N frames, a source position f corresponds to normalized progress f divided by N minus one. This makes the first frame zero and the final frame one. The original playback speed is useful for comparing the pacing of the references, but the site reads progress from the visitor's position in the document.
+
+The initial shared analysis decoded every recording to RGB samples at 168 by 94 pixels. For each adjacent pair, it calculated the mean absolute channel difference. Larger values identify intervals worth examining closely, including abrupt transitions and major camera movement. Six evenly spaced images per study supplied a first view of its overall composition, and scene-specific inspection examined more points around transitions. The first studio's major vertical movement around frames 84–88 and the animal changes around 51, 96, 138 and 174 became useful landmarks. These measurements do not recover an original application's easing functions or prove that every source frame was visually examined at full resolution.
+
+A landmark is only the beginning of an implementation. A rising card requires a position and an orientation, a window transition requires an independently clipped view and room geometry, and a pupil becoming a star requires both a shape transition and a change in which mask permits pixels to appear. Each scene therefore decomposes its image into separately controlled layers and evaluates those layers at the same progress. On a return scroll, the same coordinate can produce the same composition without relying on a previous animation having completed. Visitor edits introduce additional state, so deterministic output comparisons hold those edits fixed.
+
+The original filenames and decoded reference sheets remain private. Public sections use scene numbers and neutral names. The published asset set contains substitute photographs, authored vectors and the portrait representation required by the implementation. No recording or extracted frame sequence is a runtime dependency. The detailed scene entries link to the public code and to renderer outputs produced by this project.
+
+<!-- announcement:record {"en":"Make scroll readings and scene controls use the same position model","ko":"스크롤 관측과 장면 버튼이 같은 위치 모델을 사용하도록 구성"} -->
+### 7 December 2026 · The document, the sticky stage and the inverse mapping
+
+The [route component](../app/third-portfolio/motion-atlas/page.tsx) supplies the public title, canonical address and one client-rendered exhibition. The [exhibition controller](../app/third-portfolio/motion-atlas/MotionAtlas.tsx) declares the fourteen chapters in attachment order. Each declaration contains its drawing component, Korean section name, background colour and reduced-motion still. A common drawing interface receives progress and active. This lets a canvas, an SVG composition and a DOM card arrangement share one scroll contract while keeping their rendering code independent.
+
+The [stage stylesheet](../app/third-portfolio/motion-atlas/atlas.module.css) subtracts the measured global announcement height from 100svh. That remaining height is H. An ordinary chapter is 4H high, while its sticky stage occupies H, leaving 3H of scroll travel. The prism chapter is 3.3H high and has 2.3H of travel. The sticky top uses the same announcement variable, avoiding a mismatch between the reserved space and the stage's stopping point. Using the measured stage and track sizes in JavaScript also keeps the mapping tied to the current layout.
+
+The forward calculation in [scroll-position.ts](../app/third-portfolio/motion-atlas/scroll-position.ts) subtracts the track's current top from the sticky inset, divides by track height minus stage height, and clamps the result to zero through one. Its denominator has a minimum of one, so a collapsed travel region remains finite. The inverse calculation starts with the track's document top, subtracts the inset and adds the requested fraction of the available travel. A scene control passes its fraction through the shared [seek context](../components/scroll-editions/useSceneSeek.ts), which uses that inverse calculation and a native instant scroll. A subsequent position read sees the same fraction. The control therefore addresses a real location in the chapter.
+
+The controller batches scroll notifications into a requested animation frame. It follows small changes with the existing shoreline damping function. That function uses elapsed time with a 66-millisecond response constant, caps a single elapsed interval at 64 milliseconds and snaps when the remaining difference is less than 0.00012. These constants describe the implemented response, not measured display latency. If the target is more than 0.22 away from the displayed progress, or the caller requests immediate synchronization, the controller cancels the pending settling frame and displays the target directly. A large chapter jump can arrive at its intended composition without a long catch-up animation. Wheel, touch and keyboard scrolling all feed the document position.
+
+<!-- announcement:record {"en":"Track scene lifetime and correct the reduced-motion round trip","ko":"장면 자원 수명과 동작 줄이기 왕복 전환을 확인"} -->
+### 7 December 2026 · Nearby rendering, explicit stills and the stale-state correction
+
+An intersection observer watches each track with a vertical margin of 90 percent. Nearness mounts its drawing and starts its scroll and size observers. Actual visibility is calculated separately from the track bounds, the viewport and the sticky inset. That active value is passed to the drawing, and the surface becomes inert when it is inactive. Leaving the near region removes the listener, disconnects the resize observer and cancels both the queued position read and the settling animation. Unmounting also removes the motion-preference listener and disconnects the intersection observer.
+
+This architecture bounds the number of mounted drawings around the visitor. It does not make the imported JavaScript modules lazy-loaded, and it is not a measured frame-rate result. It also defines the lifetime of visitor state. A scene that remains mounted retains its local edits. Once a distant scene is unmounted, its local React state can be recreated from its defaults when revisited. The exhibition does not claim persistent saved designs or server-side sessions.
+
+Reduced motion changes every track to one stage height and makes the stage relative. The controller selects a specific progress for each scene instead of assuming its first frame is informative. In order, those values are 0.31, 0.60, 0.34, 0.26, 0.88, 0.52, 0.35, 0.27, 0.38, 0.64, 0.47, 0.34, 0.28 and 0.34. The gallery's earlier candidate around frame 90 fell inside its deliberately dark transition. Choosing approximately frame 73 retained a visible photographic orbit. In this mode, a scene's seek control can update the displayed composition directly without requiring travel that no longer exists.
+
+The original preference test exposed a specific state error. At the opening chapter's document position zero, enabling reduced motion selected its 0.31 still. Disabling it could leave that still visible until another event caused a position read. The correction calls immediate synchronization on preference changes while the track is listening. The actual controller was then executed with mocked viewport geometry at nine forward and backward positions, including small-distance settling, large seeks, both preference changes and observer cleanup. That test established that re-enabling motion restores the current native position immediately. It did not simulate a physical touch device.
+
+The HTML supplies an h1, a named h2 for every section, focusable section and footer targets, a skip-to-index link and a next-scene link. The footer uses fourteen ordinary anchors and a return link to the Korean Third Portfolio. Visible focus styles make keyboard navigation discoverable. These source-level provisions complement the observed production interactions. They are not a claim that a full assistive-technology audit was performed.
+
+<!-- announcement:record {"en":"Keep photographs, rendering evidence and route discovery traceable","ko":"사진 출처와 렌더 증거 및 경로 자동 발견을 추적 가능하게 기록"} -->
+### 7 December 2026 · Asset boundaries and the shared portfolio infrastructure
+
+The visual implementation introduces 31 WebP files. Thirty are replacement photographs, while the remaining file is the portrait renderer's fallback image. Eleven photos belong to the middle-scene asset group, seventeen to the studio and closing-scene group, and two supply the kitchen counter and clouds. Their source information is retained in the two JSON manifests and the kitchen's [source note](../public/third-portfolio/motion-atlas/art/SOURCES.md). The browser reads these files from the same site. Reference frames are not substituted for scene artwork.
+
+The portrait's separate binary surface contains 296,000 bytes. Its SHA-256 is 4fabfe0eef1ed56585d56139866ffc0c6dc311382de5e1de7e3d808ef13fc252. This identity is useful because a successful HTML request alone cannot establish that a model asset reached production unchanged. The earlier release verification fetched the public surface and compared it with the repository file. The scene-specific account explains the vertex data and rendering path.
+
+The route remains inside the current Third Portfolio's existing layout. The earlier GOV typography change gives the route an inherited default while permitting explicitly chosen families within a composition. The new exhibition does not require a duplicate navigation registry. The existing route-discovery build finds its page and produces the header Index, rendered directory and downloadable route list from the same inventory. In the first release those checks reported 45 destinations. The later parallel Quasar route raised the total to 46. Those are counts at identified release checkpoints.
+
+The committed evidence images show application renderer output and a production browser capture. The comparison sheets containing private reference frames stay outside the public tree. The distinction matters for both provenance and reproducibility. A renderer sheet demonstrates the pixels produced by the named implementation and backend at selected positions. The live poster capture demonstrates a particular visible browser state after editing the text. Neither is a substitute for the source recording or a claim of universal pixel equivalence.
+
+<!-- journal:ko -->
+### 2026년 12월 7일 · 확인한 배포본에서 상세 기록 이어 쓰기
+
+열네 장면과 광학·모바일 교정을 인도한 뒤 사용자가 개발기를 훨씬 더 세세하게 쓰라고 요청했다. 기존 두 항목은 구현의 큰 구조와 눈에 띄는 수정 사항을 설명하지만, 서로 다른 렌더링 체계 여러 개를 몇 문단으로 압축하고 있었다. 무엇을 만들었는지는 알 수 있어도 어떤 장면에는 SVG를, 다른 장면에는 캔버스를, 초상에는 정점 표면을 택한 이유까지 따라가기 어려웠다. 이번 후속 기록에는 그 판단과 실제 전환 좌표, 상호작용 상태, 증거가 뒷받침하는 범위를 풀어 쓴다. 먼저 작성한 항목은 당시의 체크포인트로 보존한다.
+
+문서 작업 브랜치는 운영 검증 기록까지 병합된 [c85f6cd](https://github.com/hslcrb/iris-theme/commit/c85f6cdc2e363e7cf58007f0f84d641677dab096)에서 시작한다. 시작 시 열린 PR은 없었다. 저장소 지침과 Motion Atlas의 두 항목, 앞선 해안 장면의 기록, 현재 장면 구현, 보존된 렌더링 보고서를 다시 읽었다. 기여자 세 명이 처음 네 장면, 가운데 다섯 장면, 마지막 다섯 장면을 나누어 복원한다. 통합 단계에서는 이 기록을 공통 컨트롤러와 배포 기록에 대조한다. 작업용 초안은 저장소 밖에 두고, 정식 서술 원본은 이 Markdown 한 파일로 유지한다.
+
+이번 기록은 세 종류의 사실을 구분한다. 현재 소스는 배포된 구현이 상태를 계산하는 방식을 보여 준다. 보존한 로그와 커밋된 이미지는 앞선 구현 작업에서 실제로 관측한 특정 결과를 뒷받침한다. 이번에 실행하는 컴파일과 공개 검사는 확장한 문서를 배포할 수 있는지 확인한다. 렌더러를 다시 읽었다고 GPU 시험을 다시 실행한 것은 아니며, 문서 빌드가 성공했다고 원본을 시각적으로 검사한 프레임 수가 늘어나는 것도 아니다. 앞선 표현이 상호작용을 짧게 묶어 설명한 곳은 기존 기록을 보존하면서 실제 동작을 더 정확하게 풀어 쓴다.
+
+### 2026년 12월 7일 · 프레임 분석으로 측정한 것과 확인할 수 있었던 것
+
+원천 자료 전체는 디코딩한 프레임 3,101장이다. 열두 장면은 초당 30프레임에 210장씩이고, 짧은 광학 장면은 같은 속도에 161장, 초상은 초당 60프레임에 420장이다. N장으로 이루어진 장면에서 프레임 위치 f를 N에서 1을 뺀 값으로 나누면 정규화한 진행률이 된다. 첫 프레임은 0, 마지막 프레임은 1이 된다. 원본의 재생 속도는 레퍼런스 사이의 호흡을 비교하는 데 유용하지만, 사이트는 문서 안에서 방문자가 도달한 위치로 진행률을 읽는다.
+
+초기 공통 분석에서는 모든 영상을 168×94픽셀 RGB 표본으로 디코딩했다. 이웃한 두 프레임마다 채널값 차이의 절댓값 평균을 구했다. 값이 큰 구간은 급격한 전환이나 큰 시점 이동을 포함하여 더 자세히 살펴볼 후보가 된다. 장면마다 균등하게 고른 여섯 이미지를 통해 전체 구도를 먼저 보고, 개별 장면 분석에서 전환 주변의 시점을 추가로 살폈다. 첫 스튜디오의 84~88프레임 부근 수직 이동, 동물 장면의 51·96·138·174프레임 부근 변화가 이런 기준점이다. 이 측정으로 원래 웹 애플리케이션의 이징 함수를 복원하거나 원본의 모든 프레임을 원본 해상도에서 한 장씩 눈으로 검사했다고 주장할 수는 없다.
+
+기준점만 찾으면 구현이 끝나는 것은 아니다. 올라오는 카드에는 위치와 방향이 필요하고, 창문 전환에는 별도로 잘라 보이는 외부 풍경과 실내 기하가 필요하다. 동공이 별이 될 때는 형상과 함께 픽셀이 드러날 수 있는 마스크도 바뀌어야 한다. 따라서 각 장면을 독립적으로 제어하는 층으로 나누고 같은 진행률에서 각 층을 계산한다. 역방향 스크롤에서도 앞선 애니메이션이 끝났는지에 기대지 않고 같은 좌표의 구도를 다시 만들 수 있다. 방문자의 편집은 추가 상태를 만들므로 결정성 비교에서는 그 편집 상태를 고정한다.
+
+원본 파일명과 디코딩한 레퍼런스 모음은 비공개로 유지한다. 공개 항목에는 장면 번호와 중립적인 이름을 쓴다. 배포 자산에는 대체 사진, 직접 작성한 벡터, 구현에 필요한 초상 표현이 들어간다. 런타임에서 영상이나 추출 프레임 시퀀스를 불러오지 않는다. 아래 장면별 상세 기록은 공개 소스와 이 프로젝트의 렌더러가 만든 결과물을 근거로 연결한다.
+
+### 2026년 12월 7일 · 문서와 고정 무대, 양방향 위치 계산
+
+[라우트 컴포넌트](../app/third-portfolio/motion-atlas/page.tsx)는 공개 제목과 정식 주소, 클라이언트에서 작동하는 전시를 제공한다. [전시 컨트롤러](../app/third-portfolio/motion-atlas/MotionAtlas.tsx)는 첨부 순서대로 열네 장면을 선언한다. 선언에는 그리기 컴포넌트, 한국어 구간 이름, 배경색, 동작 줄이기의 대표 진행률이 들어간다. 공통 그리기 인터페이스는 progress와 active를 받는다. 덕분에 캔버스, SVG 구도, DOM 카드 배열이 하나의 스크롤 규약을 쓰면서 각각의 렌더링 구현을 유지한다.
+
+[무대 스타일시트](../app/third-portfolio/motion-atlas/atlas.module.css)는 100svh에서 실제 측정된 전역 공지 높이를 뺀다. 남은 높이를 H라고 하면 일반 장면의 문서 높이는 4H이고, 고정 무대가 H를 차지하여 스크롤 이동 거리는 3H가 된다. 프리즘의 문서 높이는 3.3H, 이동 거리는 2.3H다. 고정 위치의 top도 같은 공지 변수를 사용하므로 예약한 공간과 무대가 멈추는 위치가 어긋나지 않는다. JavaScript에서도 현재 측정한 무대와 트랙 높이를 사용해 위치 계산을 실제 레이아웃에 맞춘다.
+
+[scroll-position.ts](../app/third-portfolio/motion-atlas/scroll-position.ts)의 순방향 계산은 고정 위치의 여백에서 현재 트랙 상단 좌표를 빼고, 트랙 높이에서 무대 높이를 뺀 값으로 나눈 뒤 0~1로 제한한다. 분모의 최솟값은 1이라 이동 구간이 없어도 유한한 값이 나온다. 역방향 계산은 트랙의 문서상 시작점에서 고정 여백을 빼고, 가용 이동 거리의 요청 비율만큼 더한다. 장면 컨트롤은 공통 [이동 컨텍스트](../components/scroll-editions/useSceneSeek.ts)에 비율을 전달한다. 이 컨텍스트가 역산하여 즉시 네이티브 스크롤을 수행하면 다음 위치 관측에서도 같은 비율을 읽는다. 버튼이 실제 장면 안의 문서 위치를 가리키는 구조다.
+
+컨트롤러는 여러 스크롤 알림을 요청된 애니메이션 프레임 하나로 모은다. 작은 이동에는 기존 해안 장면의 감쇠 함수를 적용한다. 이 함수는 경과 시간과 66밀리초의 응답 상수를 쓰고, 한 번의 경과 시간을 최대 64밀리초로 제한하며, 남은 차이가 0.00012보다 작으면 목표값에 도달시킨다. 이 상수들은 구현된 응답을 설명하며 실측 화면 지연 시간이 아니다. 목표와 표시 중인 진행률 차이가 0.22보다 크거나 즉시 동기화를 요청하면, 진행 중이던 수렴 프레임을 취소하고 목표를 바로 표시한다. 장면 사이를 크게 건너뛸 때 오래 따라오는 동작 없이 의도한 구도에 도착하게 한다. 휠·터치·키보드 스크롤 모두 문서 위치를 통해 같은 계산으로 들어온다.
+
+### 2026년 12월 7일 · 가까운 장면의 렌더링, 대표 정지 구도와 남아 있던 상태 교정
+
+교차 관측기는 세로 90%의 여유 범위를 두고 각 트랙을 감시한다. 가까워진 장면은 그리기 컴포넌트를 마운트하고 스크롤·크기 관측을 시작한다. 실제 가시 여부는 트랙의 경계, 뷰포트, 고정 여백으로 별도 계산한다. 그 active 값을 그리기 컴포넌트에 넘기며, 비활성 표면은 inert 상태가 된다. 가까운 범위를 벗어나면 스크롤 리스너를 제거하고 크기 관측기를 끊으며, 예약된 위치 읽기와 수렴 애니메이션을 모두 취소한다. 언마운트할 때는 동작 설정 리스너와 교차 관측기도 정리한다.
+
+이 구조는 방문자 주변에 마운트된 장면 수를 제한한다. import된 JavaScript 모듈을 지연 로딩하는 구조는 아니며, 실측 프레임률을 뜻하지도 않는다. 방문자 상태의 수명도 여기에서 결정된다. 마운트된 장면은 지역 편집 상태를 유지한다. 멀어진 장면을 언마운트한 뒤 돌아오면 지역 React 상태가 기본값으로 다시 만들어질 수 있다. 저장된 디자인이나 서버 세션을 지속적으로 보관하는 기능으로 소개하지 않는다.
+
+동작 줄이기에서는 각 트랙을 무대 하나의 높이로 바꾸고 무대를 상대 위치로 놓는다. 첫 프레임이 반드시 내용을 잘 보여 준다고 가정하지 않고 장면별 진행률을 고른다. 순서대로 0.31, 0.60, 0.34, 0.26, 0.88, 0.52, 0.35, 0.27, 0.38, 0.64, 0.47, 0.34, 0.28, 0.34다. 갤러리의 초기 후보였던 90프레임 부근은 의도적으로 검어지는 전환 안에 있었다. 약 73프레임을 골라 사진 궤도가 보이게 했다. 이 모드에서는 사라진 스크롤 이동 거리를 요구하지 않고 장면의 이동 컨트롤이 표시 구도를 직접 갱신할 수 있다.
+
+첫 설정 전환 시험은 구체적인 상태 오류를 드러냈다. 첫 장면의 문서 위치가 0일 때 동작 줄이기를 켜면 0.31의 정지 구도를 선택한다. 다시 끄면 다음 이벤트가 위치를 읽기 전까지 그 구도가 남을 수 있었다. 수정에서는 트랙이 관측 중일 때 설정 변경 직후 즉시 위치를 동기화한다. 실제 컨트롤러에 모의 뷰포트 기하를 넣고 정방향·역방향의 아홉 위치, 작은 이동의 수렴, 큰 이동, 설정의 양방향 전환과 관측기 정리를 실행했다. 그 시험으로 동작을 다시 켰을 때 현재 네이티브 위치가 즉시 복원됨을 확인했다. 실제 터치 기기를 모사한 시험은 아니다.
+
+HTML에는 h1, 각 구간의 이름을 담은 h2, 포커스를 받을 수 있는 장면·푸터 목적지, 목록으로 건너뛰기와 다음 장면 링크가 있다. 푸터는 일반 앵커 열네 개와 한국어 제3 포트폴리오로 돌아가는 링크를 제공한다. 포커스 표시 스타일로 키보드 이동 위치도 보이게 한다. 이 소스상의 구성과 실제 운영 상호작용 관찰은 서로 보완한다. 보조공학 도구를 포함한 전체 접근성 감사를 수행했다는 주장은 아니다.
+
+### 2026년 12월 7일 · 자산의 경계와 공통 포트폴리오 기반
+
+이번 시각 구현은 WebP 31개를 추가한다. 30개는 대체 사진이고 나머지 하나는 초상 렌더러의 대체 이미지다. 가운데 장면 자산 묶음에 사진 11개, 작업실과 마지막 장면 묶음에 17개, 주방 조리대와 구름에 두 개가 있다. 출처는 JSON 목록 두 개와 주방의 [출처 문서](../public/third-portfolio/motion-atlas/art/SOURCES.md)에 남긴다. 브라우저는 같은 사이트에서 이 파일들을 읽는다. 레퍼런스 프레임을 장면의 그림 대신 넣지 않는다.
+
+초상의 별도 이진 표면은 296,000바이트다. SHA-256은 4fabfe0eef1ed56585d56139866ffc0c6dc311382de5e1de7e3d808ef13fc252다. HTML 요청 하나가 성공한 것만으로 모델 자산이 변경 없이 운영에 도달했다고 확인할 수 없으므로 이 식별값이 필요하다. 앞선 배포 검증에서는 공개 주소의 표면을 받아 저장소 파일과 비교했다. 정점 데이터와 그리는 과정은 뒤의 장면별 기록에서 설명한다.
+
+새 주소는 현행 제3 포트폴리오의 기존 레이아웃 안에 있다. 앞선 GOV 글꼴 변경으로 기본 서체를 상속하면서 각 구도에 명시적으로 선택한 글꼴을 사용할 수 있다. 새로운 전시를 위해 내비게이션 목록을 중복 작성할 필요는 없었다. 기존 경로 발견 빌드가 페이지를 찾아 동일한 목록에서 헤더 Index, 렌더링된 주소 문서, 다운로드 주소 목록을 생성한다. 첫 배포에서 이 검사가 확인한 목적지는 45개였다. 이후 병렬 작업인 Quasar 주소가 더해지면서 46개가 됐다. 각각 식별된 배포 시점의 개수다.
+
+커밋된 증거 이미지는 애플리케이션 렌더러의 출력과 운영 브라우저의 캡처다. 비공개 원본 프레임이 들어간 비교 모음은 공개 트리 밖에 둔다. 이 구분은 출처와 재현 가능성에 모두 중요하다. 렌더러 모음은 특정 구현과 백엔드가 선택한 위치에서 생성한 픽셀을 보여 준다. 실제 포스터 캡처는 문구를 편집한 뒤 브라우저에 보인 특정 상태를 보여 준다. 어느 쪽도 원본 영상을 대신하거나 모든 위치의 픽셀 동일성을 입증하는 자료로 소개하지 않는다.
 
 <!-- journal:end -->
 
