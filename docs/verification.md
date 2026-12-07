@@ -1,5 +1,23 @@
 # Verification
 
+## Quasar scroll exhibition · 7 December 2026
+
+The reviewed tree `9509228ac0256f0ef224eae4e1248f696e827d34` was exported locally together with Motion Atlas. The build passed **146 tests**, compiled TypeScript and generated 48 static pages. Lint reported two existing warnings and zero errors. Postbuild confirmed 512 chapter and task records in each journal edition, one global notice on 47 application pages and all 46 directory destinations.
+
+At fixed ambient time all 211 scroll positions rendered distinct native GLES framebuffers. Returning to the ring reproduced its earlier RGBA bytes. The desktop and portrait checks used 720 × 528 and 390 × 844 framebuffers. Separate React DOM tests exercised 11 groups of behaviors, including reversal, replay, motion preference and WebGL recovery. Font measurements and CSS dimensions were checked at ten viewport sizes, including 320 × 480 and 568 × 320. The [journal figure](images/development/quasar-framebuffer.webp) shows the actual shader output. Browser-composited pixels and physical-device touch latency were outside these measurements.
+
+The native build `718eea30-e559-424e-8e4c-fa8ef9c264b0` deployed [the merged source](https://github.com/hslcrb/iris-theme/commit/544fc75b159e644139c5b9f30fc203a22ef12375). Independent HTTPS requests checked the following production resources.
+
+| Resource | Observation |
+| --- | --- |
+| [Quasar](https://iristheme.rhee.life/third-portfolio/quasar/) | HTTP 200, matching canonical, one canvas, six numbered chapter controls, artist recording link |
+| [Korean journal](https://iristheme.rhee.life/development/ko/#quasar-tide-scroll-study) | HTTP 200, exhibition anchor present |
+| [Public route directory](https://iristheme.rhee.life/docs/routes/) | HTTP 200, Quasar destination present |
+| [Motion Atlas](https://iristheme.rhee.life/third-portfolio/motion-atlas/) | HTTP 200, original canonical address retained |
+| Landscape and portrait finale posters | HTTP 200, each SHA-256 matched its tracked WebP |
+
+At readback the production Worker routed 100% to version `2d83a742-f042-4706-9883-2a5fc4f44944` in deployment `5e287159-98ce-434f-b2eb-6f506483b78c`. The [deployment receipt](deployment.md#quasar-scroll-exhibition--7-december-2026) records the corresponding source and completion time.
+
 ## Parallel scroll studies and complete PR ancestry verification · 5 December 2026
 
 The final integrated source `88b34605a86577129bab4c5a879fce25b49e05fc` passed native build `98e3f5a7-2d80-4679-9ca1-ec352759f940`. The first two integrated builds failed at lint and TypeScript respectively; PR 69 renamed the test module holder and PR 70 preserved guarded DOM references in the scroll callback. Neither correction disabled a verification gate. PR 71 retained the superseded PR 22 ancestry without reinstating obsolete files.
