@@ -123,7 +123,7 @@
     .intro > span { margin-bottom: 3px; }
     .middle h2 { bottom: 14%; font-size: clamp(42px, 11.5vw, 64px); }
     .closing h2 { left: 5%; bottom: 14%; font-size: clamp(39px, 10vw, 70px); }
-    .replay { right: 5%; bottom: 8.5%; }
+    .replay { right: 5%; bottom: max(48px, 8.5%); }
     .index { right: 2%; top: 46%; }
     .index button { min-height: 27px; }
     .indexName { display: none; }
