@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision a79b07acc113315a9d7b1105210219837b0d8688 -->
+<!-- announcement:revision fda0753e15324c0a421e6c68494c865ac125e046 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6983,6 +6983,89 @@ While this refinement was under review, the parallel Quasar exhibition reached m
 ![망점 농도를 다시 잡은 초상](images/development/motion-atlas-portrait-refinement.jpg)
 
 검수 중 별도 작업이던 Quasar 전시가 [PR 86](https://github.com/hslcrb/iris-theme/pull/86)으로 main에 먼저 들어왔다. 두 브랜치가 같은 개발기의 등록 정보를 갱신한 상태였다. 먼저 공개된 두 전시의 기록과 Quasar의 경로·시험을 보존하고 이번 교정을 별도의 날짜 항목으로 추가했다. 두 부모를 둔 통합 커밋에 양쪽 작업 이력을 남겼다.
+
+<!-- journal:end -->
+
+<a id="quasar-detailed-engineering-record-20261207"></a>
+
+<!-- announcement:entry {"anchor":"quasar-detailed-engineering-record-20261207","en":"Read the detailed Quasar frame, shader, verification and release account.","ko":"퀘이사의 프레임·셰이더·검증·배포 과정을 자세한 개발기로 기록했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Preserve the detailed Quasar engineering and verification decisions","ko":"퀘이사 구현과 검증 과정의 구체적인 판단을 기록"} -->
+### 7 December 2026 · Quasar from frame measurements to the deployed scroll controller
+
+The owner asked for a fuller account after the first Quasar release. The earlier entry preserved the sequence and delivery result. This continuation records the numbers behind that sequence, the decisions inside the renderer, the intermediate defects, and the evidence needed to revisit the work. We reopened the canonical journal and the release records at [the inspected main revision](https://github.com/hslcrb/iris-theme/commit/c85f6cdc2e363e7cf58007f0f84d641677dab096), then began the documentation branch from that revision. The frame analysis, renderer and verification were audited independently against the tracked source and retained local observations. The implementation described below is the source delivered by [PR 86](https://github.com/hslcrb/iris-theme/pull/86).
+
+#### Reading the motion as a spatial sequence
+
+The supplied study contains 211 frames indexed from 0 through 210. Its 30 fps sampling produces a 7.033-second file, while the last indexed frame begins at 7.000 seconds. The web score maps the first and last indices to progress 0 and 1. This distinction matters when someone later checks a screenshot against the score. Frame 80 is progress 80/210, approximately 0.381, and selecting it does not prescribe a playback duration.
+
+We decoded every frame, inspected contact sheets and returned to individual poses to measure where each silhouette occupied the screen. The small changes at the beginning established three staggered lines with unequal left margins. The middle established a centered figure above a low caption. The ending returned the caption to the lower left. Holding these locations kept the eye on the transforming figure. The brightest edge of the ground moved below it, giving the impression that the same space continued through each change.
+
+The layout measurements were approximate readings of the 720 × 528 composition. The first headline began near 3% of the width, with its later lines near 13%. The major figures centered at roughly 42–46% of the height, while the middle captions rested near 87%. The browser adaptation uses responsive sizes and new Korean text, so these readings guided the composition. They also explain the empty intervals after the ring and diamond, when the horizon becomes visible between captions.
+
+#### The caption and particle schedules
+
+The caption score carries arrival, chapter destination, departure and disappearance separately. Arrival normally takes seven frame units. The first title is already present at zero and has its own short CSS entrance. Every chapter button seeks a pose at which the figure and its caption can be read together. The finale uses departure values beyond the last legal frame, keeping its closing text visible at the bottom of the page. [Caption score](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/score.ts)
+
+| Chapter | Caption starts | Button destination | Caption leaves | Caption disappears |
+| --- | --- | --- | --- | --- |
+| First light | 0 | 0 | 22 | 29 |
+| In bloom | 29 | 50 | 51 | 59 |
+| An orbit for two | 56 | 80 | 91 | 99 |
+| On your wings | 103 | 137 | 147 | 154 |
+| Held in light | 154 | 172 | 174 | 181 |
+| Under one sky | 189 | 210 | 211 | 212 |
+
+The particle renderer has five formation passages, with the opening field drawn independently. Each passage specifies when a cloud starts forming, reaches its target, begins releasing and leaves. The two schedules intentionally have different values. For example, the wing caption begins at 103, and the particles begin assembling at 108. The title prepares the change while the previous form has already cleared. The ring settles by 73, and its button lands at 80 to give the selected pose some space inside the hold. [Particle passages](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/components/third-portfolio/quasar/particles.ts#L158)
+
+| Formation | Enter | Reach target | Begin release | Leave |
+| --- | --- | --- | --- | --- |
+| Six-petal bloom | 30 | 49 | 51 | 59 |
+| Tilted ring | 58 | 73 | 90 | 99 |
+| Four-wing butterfly | 108 | 128 | 146 | 155 |
+| Faceted diamond | 157 | 168 | 173 | 181 |
+| Globe and five rays | 188 | 209 | 212 | 214 |
+
+The renderer chooses the first matching passage. The bloom and ring overlap at frames 58–59, so the bloom still owns those two positions and the ring is selected after 59. Only one central formation is drawn at a time. Inside the interval, a normalized formation value and a release value determine gathering and opacity. Per-particle delay adds variation inside a group, allowing the cloud to settle in strands. At 100 and 184, all caption opacities are zero. These two checked positions sit in deliberately open spaces between scenes.
+
+<!-- journal:ko -->
+### 2026년 12월 7일 · 프레임 측정부터 배포된 스크롤 제어부까지 퀘이사의 제작 과정
+
+첫 퀘이사 배포 뒤 사용자가 개발기를 더 세세하게 써 달라고 요청했다. 앞선 기록에는 장면의 순서와 전달 결과를 남겼다. 이번 후속 기록에는 그 순서를 만드는 수치, 렌더러 안의 판단, 중간에 드러난 결함, 작업을 다시 검토할 때 필요한 근거를 더한다. [확인한 main 리비전](https://github.com/hslcrb/iris-theme/commit/c85f6cdc2e363e7cf58007f0f84d641677dab096)에서 정본 개발기와 배포 기록을 다시 읽고 그 지점에서 문서 작업 브랜치를 시작했다. 프레임 분석, 렌더러, 검증을 서로 나누어 맡아 저장소 코드와 보관된 관측 결과를 대조했다. 아래에서 설명하는 구현은 [PR 86](https://github.com/hslcrb/iris-theme/pull/86)으로 전달한 소스다.
+
+#### 움직임을 공간의 순서로 읽기
+
+제공받은 자료에는 0번부터 210번까지 211프레임이 들어 있다. 초당 30프레임이므로 파일 길이는 7.033초이고, 마지막 인덱스의 프레임은 7.000초에서 시작한다. 웹 진행표에서는 처음과 마지막 인덱스를 진행률 0과 1에 대응시킨다. 나중에 캡처와 진행표를 대조할 때 이 차이를 알아야 한다. 80프레임의 진행률은 80/210, 약 0.381이다. 이 위치를 선택하면 고리의 특정 자세에 도착한다.
+
+모든 프레임을 디코딩해 연속 시트로 살펴보고, 개별 장면으로 돌아가 실루엣이 차지하는 위치를 측정했다. 첫 구간에서는 왼쪽 여백이 서로 다른 세 줄 제목이 차례로 선명해졌다. 중간에서는 형상을 가운데, 문구를 그 아래에 놓았다. 마지막에는 문구를 다시 왼쪽 아래로 돌렸다. 이 위치 관계를 따라가면 관람자의 시선이 변형되는 형상 주변에 머문다. 가장 밝은 수면의 능선은 형상 아래를 지나며 장면이 바뀌어도 같은 공간이 계속된다는 인상을 만든다.
+
+배치 수치는 720 × 528 구도를 눈으로 읽고 측정한 근삿값이다. 첫 제목은 너비의 약 3% 지점, 그다음 줄들은 약 13% 지점에서 시작했다. 주요 형상은 높이의 약 42–46%, 가운데 문구는 약 87% 지점에 놓였다. 브라우저 화면에는 반응형 크기와 새 한국어 문구를 적용했으므로 이 수치를 구도의 기준으로 사용했다. 고리와 결정 뒤에서 문구를 잠깐 비워 둔 이유도 여기에 있다. 그 사이에 지평선이 다시 드러난다.
+
+#### 문구와 입자의 두 진행표
+
+문구 진행표는 등장, 장면 선택 목적지, 퇴장 시작, 소멸 시점을 각각 갖는다. 보통 등장은 프레임 단위 일곱 칸에 걸쳐 진행된다. 첫 제목은 0에서 이미 보이는 상태이며 짧은 CSS 등장 효과를 따로 갖는다. 각 장면 버튼은 형상과 문구를 함께 읽을 수 있는 위치로 이동한다. 마지막 문구의 퇴장 값은 마지막 유효 프레임보다 크게 두어 페이지 끝에서도 맺음말을 볼 수 있게 했다. [문구 진행표](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/score.ts)
+
+| 장면 | 문구 등장 시작 | 버튼 목적지 | 문구 퇴장 시작 | 문구 소멸 |
+| --- | --- | --- | --- | --- |
+| 첫 신호 | 0 | 0 | 22 | 29 |
+| 개화 | 29 | 50 | 51 | 59 |
+| 공전 | 56 | 80 | 91 | 99 |
+| 비상 | 103 | 137 | 147 | 154 |
+| 결정 | 154 | 172 | 174 | 181 |
+| 퀘이사 | 189 | 210 | 211 | 212 |
+
+입자 렌더러에는 다섯 형상의 구간이 있고 첫 배경은 독립적으로 그린다. 각 구간은 구름이 모이기 시작하는 위치, 목표 형상이 완성되는 위치, 다시 풀어지는 위치, 사라지는 위치를 정한다. 두 진행표의 값은 의도적으로 다르다. 나비 문구는 103에서 등장하고 입자는 108부터 모인다. 이전 형상이 비워진 뒤 제목이 다음 변화를 먼저 알리는 셈이다. 고리는 73에서 안정되지만 버튼은 80으로 이동해 선택한 자세가 유지 구간 안에 여유 있게 들어가도록 했다. [입자 구간 설정](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/components/third-portfolio/quasar/particles.ts#L158)
+
+| 형상 | 진입 | 목표 도달 | 해체 시작 | 이탈 |
+| --- | --- | --- | --- | --- |
+| 여섯 잎 별꽃 | 30 | 49 | 51 | 59 |
+| 기울어진 고리 | 58 | 73 | 90 | 99 |
+| 네 날개 나비 | 108 | 128 | 146 | 155 |
+| 면과 모서리가 있는 결정 | 157 | 168 | 173 | 181 |
+| 구체와 다섯 갈래 빛 | 188 | 209 | 212 | 214 |
+
+렌더러는 조건에 맞는 첫 구간을 선택한다. 별꽃과 고리는 58–59프레임에서 겹치므로 이 두 위치에서는 별꽃 구간을 선택하고, 59를 지나면 고리를 선택한다. 가운데 주요 형상은 한 번에 하나씩 그린다. 구간 안에서는 정규화한 형성값과 해체값으로 모임 정도와 불투명도를 구한다. 입자마다 작은 지연을 주어 한 덩어리 안에서도 서로 다른 순간에 자리를 잡도록 했다. 확인한 100프레임과 184프레임에서는 모든 문구의 불투명도가 0이었다. 두 위치 모두 장면 사이에 의도적으로 비워 둔 공간에 해당한다.
 
 <!-- journal:end -->
 
