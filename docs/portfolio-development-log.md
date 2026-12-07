@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision aefb4b2d66acc0e06ddf7f9cc0d98b6dc23dbb5e -->
+<!-- announcement:revision d06e1ed99522058892dbe5b99f627b052912c948 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6779,6 +6779,43 @@ A final head read before creating the integration commit found that PR #79 had a
 병렬 작업이 동일 개발기, 역사적 경로 목록과 패키지 스크립트를 수정하여 GitHub는 충돌 상태를 보고했다. 한쪽을 대체하는 대신 이미 검증된 main에서 통합 브랜치를 생성했다. 충돌하지 않는 UI 및 설정 블롭 아홉 개를 다른 브랜치에서 바이트 단위로 그대로 가져왔으며 자동 경로 생성 스크립트와 기존 내비게이션을 보존했다. 병렬 브랜치가 바꾼 패키지 스크립트는 기존 제3 포트폴리오 통합 시험 명령 하나뿐이므로 새로운 경로 시험 명령을 잃지 않도록 보드 모델 시험을 합쳤다. 역사적 인벤토리에 추가한 UI 표시명도 보존하지만 현재 경로 집합은 자동 발견 결과로 유지한다. 각각 작성된 두 개발기 항목을 전체 보존하고 합쳐진 전체 개발기를 정규화 Git 블롭 규칙으로 봉인한다. 병합 커밋은 두 부모를 유지하므로 원래 원천 및 개발 이력은 계속 도달 가능하다. 통합 트리는 작성 페이지 42개와 메타데이터 주소 두 개로 총 44개 목적지를 생성할 것으로 예상한다. 통합된 네이티브 내보내기 검사가 끝나기 전까지는 원천 기반 예상이다. 새 UI 페이지를 추가하면서 Index 컴포넌트나 Markdown 렌더러를 고칠 필요가 없다. 기존 도메인은 정본 주소로 유지한다. 최종 통합 네이티브 빌드와 활성 배포는 이미 성공한 42개 목적지 배포와 별도로 확인해야 한다. [배포 기록](deployment.md) 및 [검증 기록](verification.md)을 참조한다.
 
 통합 커밋 직전 헤드를 다시 조회한 결과 PR #79는 [51c77b8](https://github.com/hslcrb/iris-theme/commit/51c77b84916d3fa6bb5f6a48abab944c3dce78c1)로 진전했다. 변경 파일은 정본 개발기 하나뿐이며 추가된 한영 문단에는 정확한 사용자 지정 도메인과 재작성 설정, 인증서 검증 대기 및 TLS 검사 실패가 기록되어 있다. 통합 트리는 앞선 체크포인트가 아니라 갱신된 전체 항목을 사용하며 통합 커밋은 최신 헤드를 부모로 유지한다. 별도 호스트의 HTTPS 결과는 아직 검증되지 않았다.
+
+<!-- journal:end -->
+
+<a id="third-portfolio-gov-default-20261207"></a>
+
+<!-- announcement:entry {"anchor":"third-portfolio-gov-default-20261207","en":"Use Pretendard GOV by default for Korean and English in the Third Portfolio.","ko":"제3 포트폴리오의 한글과 영문 기본 서체를 Pretendard GOV로 통일했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Use Pretendard GOV for Korean and English with local font overrides","ko":"한영 기본 서체를 GOV로 맞추고 개별 글꼴 지정을 허용"} -->
+### 7 December 2026 · Choosing Pretendard GOV for Korean and English in the Third Portfolio
+
+On 4 December the portfolio had given its whole route one GOV-first stack and applied it to descendants and pseudo-elements with `!important`. Ordinary local font choices could lose to that rule, while embedded content followed exceptions with their own defaults. On 7 December the initial request concerned Hangul alone. We prepared a Hangul-only font definition. The owner then asked to include English, retain `!important` and address text that appeared in Malgun Gothic or another system face. The heading “새로운 AI 네이티브” illustrates the final requirement. Its Korean syllables, Latin initials and spaces should be typeset together, and a designer should still be able to choose another family on an individual heading or button.
+
+The work began from [the inspected main revision](https://github.com/hslcrb/iris-theme/commit/716a292ee1bebb224944b3bc50bad503b449fa01). The [route layout](../app/third-portfolio/layout.tsx) already preloaded the locally hosted variable font. A fresh size and digest check found 5,405,612 bytes and SHA-256 `a2f477842d55918053db560007dd615ab44eab848d3aa09dd61e96b4da76210e`, matching the file introduced on 4 December. The [portfolio stylesheet](../app/third-portfolio/portfolio-font.css) now gives this same file a CSS family name, `Pretendard GOV Portfolio`, that matches the Hangul script, basic Latin letters and digits, accented Latin ranges and common punctuation. Its `unicode-range` lets Japanese kana, Han characters and emoji continue through the fallback stack. This character-level choice also covers an English name within a Korean sentence. The existing full GOV face is still addressable by the [canvas signs](../app/third-portfolio/seasons-scene.ts), which select it explicitly when measuring and drawing text.
+
+The route places `font-family: var(--font-portfolio) !important` on the wrapper once. The declaration's importance belongs to that element. Its descendants inherit the resulting family, and an ordinary local declaration such as `font-family: Georgia, serif` on a title takes precedence over the inherited value. Input fields and buttons inherit the family through a zero-specificity selector. Authors who want only a heavier or larger heading can set `font-weight` or `font-size` alone. Both the sans and serif tokens put GOV first for the covered characters. The remaining families come from the site's [root layout](../app/layout.tsx) and the appropriate generic fallback.
+
+The fallback audit found concrete ways around the wrapper. A Korean edition stylesheet named Malgun Gothic after an older Korean subset. The embedded landing and its dialog selected Wanted Sans, and Review Drift and the captured 21st.dev demos started with system sans. The [implementation](https://github.com/hslcrb/iris-theme/commit/e6ac9aba80fb84adfa95c5a08961dda1d2860b8e) removed the competing page defaults, supplied the portfolio's font token to the demo hosts, and let the UI Shows index and Seoul Station board inherit. The current case studies and presentations also dropped the legacy class that could revive the former font stack during navigation. The standalone old portfolio keeps its own styles. In the coastal gallery and wildflower study, headings with an expressly chosen serif or condensed face keep that first choice and can fall back to the portfolio family. This accounts for the competing declarations in source. The original Windows rendering reported by the owner was not captured.
+
+To check whether the actual glyphs used the font, we examined the self-hosted WOFF2 with FontTools. It contains all 11,172 modern Hangul syllables and all 95 printable ASCII characters. We then rendered a small HTML fixture with the actual stylesheet and font using WeasyPrint and Pango, and read the embedded font for each text span with PyMuPDF. The default line “기본 IRIS 2026”, the weight-only line “굵게 Seoul 123”, the emphasis “강조 Studio” and the adjacent default “다시 Default” all used GOV. The line “개별 Wanted”, with its own family declaration, used Wanted Sans. These observations come from a local typesetting engine. Desktop browser rendering and the owner's device were outside this measurement.
+
+An early export stopped at `/development` when a journal checkpoint changed after the build had compiled the Markdown. The source hash had advanced beyond the generated reader. We sealed the revised notice, held the source steady, and repeated `npm run build`. All 142 tests passed, including the 20 journal tests. Lint reported zero errors and two existing warnings. Next.js completed its compilation and type checks and generated 46 static pages. Postbuild verified 510 chapter and task notices in each language, the global announcement on 45 pages and all 44 directory destinations. The separate `npm run typecheck` and `npm run verify:21st` checks passed as well, with 665 scoped selectors in the component bundle. The implementation was published on the isolated task branch for review. This build was local and the production rollout awaits integration.
+
+<!-- journal:ko -->
+### 2026년 12월 7일 · 제3 포트폴리오의 한글과 영문을 Pretendard GOV로 표시하기
+
+12월 4일에는 제3 포트폴리오 전체에 GOV 우선 목록을 두고 자식 요소와 가상 요소에도 `!important`를 붙였다. 이 선언은 컴포넌트가 직접 고른 글꼴까지 덮을 수 있었고, 예외로 둔 삽입 콘텐츠에는 각자 정한 기본 서체가 남아 있었다. 12월 7일 첫 요청에 맞춰 한글만 담당하는 글꼴 정의를 마련했다. 이어 사용자가 영문까지 GOV로 통일하고 `!important`를 유지해 달라고 짚었다. 일부 글자가 맑은 고딕이나 다른 시스템 글꼴처럼 보인다는 관찰도 전했다. “새로운 AI 네이티브”라는 제목으로 보면 한글 음절과 영문 약자, 그 사이 공백까지 한 서체로 이어져야 한다. 특정 제목이나 버튼은 디자이너가 따로 고른 글꼴을 쓸 수 있어야 한다.
+
+작업은 [확인한 main 리비전](https://github.com/hslcrb/iris-theme/commit/716a292ee1bebb224944b3bc50bad503b449fa01)에서 시작했다. [공통 라우트 레이아웃](../app/third-portfolio/layout.tsx)은 이미 자체 호스팅하는 가변 글꼴을 미리 불러오고 있었다. 파일을 다시 측정한 결과 5,405,612바이트, SHA-256 `a2f477842d55918053db560007dd615ab44eab848d3aa09dd61e96b4da76210e`로 12월 4일 도입한 파일과 일치했다. [포트폴리오 스타일시트](../app/third-portfolio/portfolio-font.css)는 같은 파일에 `Pretendard GOV Portfolio`라는 CSS 이름을 붙이고 한글, 기본 라틴 문자와 숫자, 악센트가 있는 라틴 문자 범위, 자주 쓰는 문장부호를 지정했다. 이 `unicode-range`에 속하지 않는 가나와 한자, 이모지는 다음 글꼴에서 찾는다. 한국어 문장 안에 영문 이름이 들어가도 글자별로 같은 기준이 적용된다. [캔버스 간판](../app/third-portfolio/seasons-scene.ts)은 글자 너비를 재고 그릴 때 기존 이름으로 전체 GOV 서체를 지정하므로 그 선택도 계속 유효하다.
+
+공통 래퍼 한 곳에 `font-family: var(--font-portfolio) !important`를 선언했다. 이 선언의 우선순위는 해당 요소에 적용된다. 자식은 결정된 글꼴을 상속하므로 제목 하나에 `font-family: Georgia, serif`를 쓰면 그 값이 상속값에 우선한다. 입력칸과 버튼도 명시도가 0인 선택자를 통해 글꼴을 상속한다. 제목을 더 굵거나 크게 만들 때는 `font-weight` 또는 `font-size`만 지정하면 된다. 산세리프와 세리프 목록 모두 지정 범위의 문자에 GOV를 먼저 쓰고, 이후에는 사이트 [루트 레이아웃](../app/layout.tsx)이 제공하는 글꼴과 각 계열의 대체 서체를 따른다.
+
+기본값이 다른 글꼴로 바뀔 수 있는 선언을 추적했다. 한국어 판본의 스타일시트에는 이전 한글 서브셋 뒤에 맑은 고딕이 적혀 있었다. 삽입 랜딩과 프로젝트 대화상자는 Wanted Sans를, 리뷰 카드와 21st.dev 데모는 시스템 산세리프를 본문 기본값으로 사용했다. [구현 커밋](https://github.com/hslcrb/iris-theme/commit/e6ac9aba80fb84adfa95c5a08961dda1d2860b8e)에서 이런 페이지 단위 선언을 정리하고 데모를 감싸는 요소에 포트폴리오 서체 값을 전달했다. UI Shows 목록과 서울역 전광판도 기본값을 상속한다. 현행 프로젝트 상세와 발표 화면에서는 페이지 이동 뒤 옛 서체 목록을 되살릴 수 있던 공용 클래스를 걷어냈다. 독립된 구 포트폴리오는 자체 스타일을 유지한다. 해안 갤러리의 세리프 제목과 야생화 전시의 장평이 좁은 제목처럼 글꼴을 명시한 요소는 원래 선택을 먼저 쓰고 필요하면 포트폴리오 서체로 넘어간다. 여기까지는 소스에서 확인한 경로이며, 사용자가 보았던 윈도우 화면 자체를 재현한 결과는 아니다.
+
+실제 글자까지 확인하기 위해 자체 호스팅 WOFF2를 FontTools로 읽었다. 현대 한글 완성형 11,172자 전체와 인쇄 가능한 ASCII 95자가 모두 들어 있었다. 이어서 실제 스타일시트와 글꼴로 작은 HTML 문서를 만들고 WeasyPrint와 Pango로 조판한 뒤, PyMuPDF로 각 문구에 삽입된 서체 이름을 읽었다. 기본 문구 “기본 IRIS 2026”, 굵기만 바꾼 “굵게 Seoul 123”, 강조 문구 “강조 Studio”, 그 옆의 “다시 Default”는 모두 GOV를 사용했다. 별도 글꼴을 지정한 “개별 Wanted”에는 Wanted Sans가 들어갔다. 이 결과는 로컬 조판 엔진에서 확인한 값이다. 데스크톱 브라우저와 사용자 기기에서의 출력은 이 측정에 포함하지 않았다.
+
+첫 내보내기는 빌드가 Markdown을 컴파일한 뒤 개발기 체크포인트가 갱신되면서 `/development`에서 중단됐다. 원본의 해시와 생성된 열람기의 해시가 달라진 것이 원인이었다. 변경한 공지를 다시 등록하고 원본을 고정한 채 `npm run build`를 재실행했다. 개발기 시험 20개를 포함한 전체 142개 시험이 통과했고 린트는 오류 0개와 기존 경고 2개를 보고했다. Next.js는 컴파일과 타입 검사를 마치고 정적 페이지 46개를 생성했다. 내보내기 후 검사에서는 언어별 장·작업 공지 510개, 45개 페이지의 전역 공지, 전체 주소 목록의 목적지 44개를 확인했다. 별도로 실행한 `npm run typecheck`와 `npm run verify:21st`도 통과했으며 컴포넌트 묶음의 범위 제한 선택자 665개를 확인했다. 구현은 검토용 격리 브랜치에 올렸다. 이번에 확인한 것은 로컬 빌드이며 운영 반영은 통합 이후의 단계다.
 
 <!-- journal:end -->
 
