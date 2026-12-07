@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 6a4011dc528bd0217af8729ba9c58651d38f9fa9 -->
+<!-- announcement:revision 1460f526ed4957909b808ded4a756e0774aa8842 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -7711,6 +7711,55 @@ The remaining visual limits are concrete. Replacement photographs change subject
 기록된 배포 검사에서 공개 전시, 주소 목록, 한국어 개발기, 초상 표면은 HTTP 200을 반환했다. 전시에는 순서가 맞는 장면 ID 열네 개가 있었고 주소 목록에는 새 경로가 연결됐다. 내려받은 표면의 SHA-256은 저장소와 같았다. 별도로 문서 카탈로그를 요청한 보조 검사에서는 그 클라이언트에 HTTP 403이 반환됐다. 네이티브 빌드는 카탈로그 내보내기를 검증했지만, 이 추가 요청을 공개 카탈로그 조회 성공으로 기록하지 않는다. 성공한 주소 네 개를 사이트의 모든 자원에 일반화하지 않도록 실패한 요청도 구분해 둔다.
 
 남은 시각적 차이는 구체적이다. 대체 사진은 피사체의 세부와 질감을 바꾼다. 직접 작성한 꽃 경로, 주방용품, 과일, 카메라 기하는 레퍼런스의 형상을 해석한다. 초상의 머리카락과 레이스에는 미세 구조의 근사가 남아 있다. 측정한 눈의 전환 시점과 초상의 평균 명암은 교정했지만, 열네 원본 시퀀스 전체에서 픽셀별로 동일하다는 수용 판정은 완료하지 않았다. 공개 구현, 결정성 검사, 표본 렌더러 출력, 운영 관찰은 각각 자신의 층에서 근거를 더한다. [배포 기록](deployment.md)과 [검증 기록](verification.md)은 이 서술과 별도로 배포 식별 증거를 보존한다.
+
+<!-- journal:end -->
+
+<a id="motion-atlas-journal-expansion-20261207"></a>
+
+<!-- announcement:entry {"anchor":"motion-atlas-journal-expansion-20261207","en":"Read 25 detailed Motion Atlas journal sections covering all fourteen scenes and their verification.","ko":"열네 장면의 구현과 검증 과정을 상세 개발기 25개 항목으로 확장했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Publish the expanded bilingual account after independent source and evidence checks","ko":"소스와 증거를 독립 검수한 뒤 확장한 한영 개발기를 공개"} -->
+### 7 December 2026 · Checking and publishing the expanded development account
+
+This documentation task adds twenty-five dated sections in both languages. Fourteen explain the individual scenes, five describe the shared frame study and architecture, five trace verification and release evidence, and this final section records how the expanded account was checked. The original implementation and correction entries remain in place. The earlier journal text and commit ledger were compared with the inspected c85f6cd source after removing only the newly inserted continuation and normalizing the generated announcement revision. The comparison was exact. The intended repository change is the canonical Markdown, followed by separate deployment and verification receipts.
+
+The new account can be read in these groups.
+
+- [Frame analysis, scroll calculations, scene lifetime and asset boundaries](#motion-atlas-complete-account-20261207)
+- [Scenes 01–04, the studio, floral print, pixel animals and kitchen](#motion-atlas-scenes-one-four-20261207)
+- [Scenes 05–09, the skyline, prism, gallery, travel and eye](#motion-atlas-scenes-five-nine-20261207)
+- [Scenes 10–14, the workbench, fruit, prints, portrait and coast](#motion-atlas-scenes-ten-fourteen-20261207)
+- [Rendering evidence, production observations and release history](#motion-atlas-evidence-account-20261207)
+
+The authoring pass and independent review used separate roles. Each scene-group author read the current implementation and retained observations before drafting complete English and Korean sections. Another contributor checked that draft against the code. The shared-architecture and evidence text received a separate review, and the historical native build and deployment identifiers were reread through the Cloudflare API. These reviews found concrete wording errors. The studio's trigonometric path is a periodic orbit with variable height, the gallery coordinates lie on a spherical surface, and only a wall tile seeks to the later sentence. The smoothie arrows preserve the ingredient panel's state, while its named flavour buttons close it. The bottle clips its texture and reflected-light marks inside its gradient-filled body.
+
+The evidence review also corrected the interpretation of the tests. The flower's 51 markup outputs reflect SVG growth followed by repeated settled states. The portrait's offscreen loop renders five distinct angles but compares four repeated angles on return. The tone measurement uses a 9 by 9 minimum-value filter, and one comparison pose differs by approximately 0.26 degrees from its reference coordinate. These details are now explicit in the relevant sections. The earlier entries remain as historical text, with their imprecise measurement descriptions corrected by this continuation. The application source was not changed as part of this documentation task.
+
+The first architecture checkpoint and first four-scene checkpoint each passed all twenty journal tests after announcement registration. After assembling all scene groups and evidence sections, npm run build passed 146 tests, lint with zero errors and two existing warnings, compilation, TypeScript and the 48-page export. Postbuild checked the complete article, task links and local images on all three journal readers, 537 chapter and task notices in each, the global notice on 47 Next pages, 99 repository-document paths with 72 unique text assets, and 46 directory destinations. Those figures describe the completed export before adding this last publication section.
+
+The build's existing vendoring step rewrote line endings in two tracked fullPage distribution files. Those incidental working-tree changes were restored, leaving the authored journal as the only intended content change in this branch. The notice was registered again for this final section, which changes the source hash and adds one record notice. A final frozen-source export and the existing native main release therefore have to verify this exact revision. Their observed results, source commit and deployment identities are recorded in the [deployment receipt](deployment.md) and [verification receipt](verification.md). This keeps the release's own identifiers outside the narrative that must already be sealed before that release can be created.
+
+<!-- journal:ko -->
+### 2026년 12월 7일 · 확장한 개발기를 검사하고 공개하기
+
+이번 문서 작업은 두 언어에 날짜가 붙은 상세 항목 스물다섯 개를 더한다. 열네 개는 개별 장면, 다섯 개는 공통 프레임 분석과 구조, 다섯 개는 검증과 배포 근거를 설명한다. 마지막 이 항목은 확장한 기록 자체를 어떻게 검사했는지 남긴다. 원래 구현 항목과 교정 항목은 그대로 둔다. 새로 삽입한 후속 기록만 제거하고 자동 생성된 공지 리비전값을 정규화한 뒤, 이전 개발기와 커밋 원장을 확인한 c85f6cd 원천과 대조했다. 내용은 정확히 일치했다. 의도한 저장소 변경은 정본 Markdown이며, 이후 배포·검증 영수증을 별도로 추가한다.
+
+새 기록은 다음 묶음으로 읽을 수 있다.
+
+- [프레임 분석·스크롤 계산·장면 수명·자산의 경계](#motion-atlas-complete-account-20261207)
+- [장면 01~04, 스튜디오·꽃 활자·픽셀 동물·주방](#motion-atlas-scenes-one-four-20261207)
+- [장면 05~09, 도시·프리즘·갤러리·여행·눈](#motion-atlas-scenes-five-nine-20261207)
+- [장면 10~14, 작업대·과일·인쇄물·초상·해안](#motion-atlas-scenes-ten-fourteen-20261207)
+- [렌더링 증거·운영 관찰·배포 이력](#motion-atlas-evidence-account-20261207)
+
+작성과 독립 검수의 역할을 나누었다. 각 장면 묶음의 작성자는 현재 구현과 보존된 관찰을 먼저 읽고 완전한 영어·한국어 본문을 작성했다. 다른 기여자가 그 초안을 코드에 대조했다. 공통 구조와 증거 본문도 별도로 검토했고, 역사적 네이티브 빌드와 배포 식별자는 Cloudflare API로 다시 읽었다. 이 검수에서 구체적인 표현 오류가 드러났다. 스튜디오의 삼각함수 경로는 높이가 달라지는 주기적 궤도이며, 갤러리 좌표는 구 표면에 놓인다. 나중 문장으로 이동하는 것은 타일 벽의 항목이다. 스무디 화살표는 재료 패널 상태를 유지하고, 맛 이름 버튼은 패널을 닫는다. 병은 그라데이션 본체 안으로 질감과 반사광을 잘라 넣는다.
+
+증거 검토에서는 시험의 해석도 교정했다. 꽃의 마크업 51종은 SVG가 성장한 뒤 완성된 상태가 반복되는 결과다. 초상의 오프스크린 반복문은 서로 다른 각도 다섯 개를 그리고 돌아오면서 각도 네 개를 재비교한다. 명암 측정에는 9×9 최소값 필터를 쓰며, 한 비교 자세는 기준 좌표와 약 0.26도 차이가 있다. 해당 항목에 이 세부를 명시했다. 앞선 항목은 역사적 본문으로 보존하고 부정확했던 측정 설명을 이번 후속 기록에서 바로잡는다. 이번 문서 작업에서 애플리케이션 소스는 변경하지 않았다.
+
+첫 공통 구조 체크포인트와 첫 네 장면 체크포인트는 각각 공지 등록 뒤 개발기 시험 20개를 모두 통과했다. 모든 장면과 근거 항목을 합친 다음 실행한 npm run build에서는 시험 146개, 오류 0개와 기존 경고 두 건의 린트, 컴파일, TypeScript와 48페이지 내보내기가 통과했다. postbuild는 개발기 열람기 세 곳의 전체 기사·작업 링크·로컬 이미지를 검사했고 각 열람기의 장·작업 공지 537개, Next 페이지 47개의 전역 공지, 고유 텍스트 자산 72개를 사용하는 저장소 문서 경로 99개, 주소 목록 목적지 46개를 확인했다. 이 수치는 마지막 공개 항목을 더하기 전에 완료한 내보내기에 해당한다.
+
+빌드의 기존 벤더 처리 단계는 추적 중인 fullPage 배포 파일 두 개의 줄끝을 다시 썼다. 이 부수적인 작업 트리 변경은 복원하여 브랜치의 의도한 콘텐츠 변경을 정본 개발기 하나로 유지했다. 마지막 항목을 더한 뒤 공지를 다시 등록하면 원천 해시가 바뀌고 기록 공지가 하나 늘어난다. 따라서 원천을 고정한 마지막 내보내기와 기존 main 네이티브 배포에서 이 리비전을 다시 확인해야 한다. 실제 결과와 원천 커밋, 배포 식별자는 [배포 영수증](deployment.md)과 [검증 영수증](verification.md)에 기록한다. 배포를 만들기 전에 이미 봉인되어 있어야 하는 본문과 그 배포 자체의 식별자를 분리하는 방식이다.
 
 <!-- journal:end -->
 
