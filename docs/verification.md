@@ -1,5 +1,49 @@
 # Verification
 
+## Quasar detailed development account · 7 December 2026
+
+The expanded bilingual entry was reviewed on tree `df12ff01cb0c6f4df994966384511b87f543d8f3`, then merged in [PR 90](https://github.com/hslcrb/iris-theme/pull/90) as source `606321690569ec74dc63f44da39e7ff35b3763cb`. The complete local build and the native production build both passed. The earlier Quasar graphics, simulated interaction and font measurements are identified as historical inside the entry; the results here concern the expanded documentation and its publication.
+
+| Gate | Observed result |
+| --- | --- |
+| Local and native Node tests | 146 passed in each build |
+| Journal and announcement tests | 20 passed within each complete build |
+| ESLint | Zero errors, two existing warnings |
+| TypeScript | Passed |
+| Static pages | 48 generated |
+| Complete bilingual journal | 528 headings per language; zero source-language fragments in Korean |
+| Journal announcements | 514 chapter/task records in each of the three exported journal pages |
+| Global announcement | One per page on 47 exported application pages |
+| Repository documents | 99 paths, 72 unique text assets and complete snapshot-pinned history validated |
+| Automatic directory | 46 destinations validated |
+| Source preservation | One announcement-seal replacement and a 343-line entry insertion; earlier journal content preserved |
+| Git publication | Uploaded blobs and completed remote trees matched the reviewed local Git object identities |
+| Native production build | `4ce183af-a3e9-4bac-8220-3f93d58567d5`, success |
+
+Two review passes compared the English and Korean wording, pinned source links, recovered exploratory command, saved rendering traces and dated release responses. They corrected the translation of the original-recording link, tightened source line links, added the pixel-ratio lower bound and documented premultiplied-alpha poster composition. The source account also corrects the earlier lint scope and distinguishes 7,674 graphics API entries from 214 image markers.
+
+The build's fullPage vendoring step generated line-ending differences in its license and CSS. Comparing both files after CRLF normalization established identical content, and only that generated churn was restored before publication. The final committed diff passed the whitespace check.
+
+Independent HTTPS checks completed at 2026-12-07T03:16:11.881493Z, or 12:16:11.881493 KST.
+
+| Public resource | Observed result |
+| --- | --- |
+| [Korean journal entry](https://iristheme.rhee.life/development/ko/#quasar-detailed-engineering-record-20261207) | HTTP 200; new entry exactly matches reviewed HTML; 12 subsections, 4 tables, 28 data rows |
+| [English journal entry](https://iristheme.rhee.life/development/en/#quasar-detailed-engineering-record-20261207) | HTTP 200; new entry exactly matches reviewed HTML; 12 subsections, 4 tables, 28 data rows |
+| [Quasar exhibition](https://iristheme.rhee.life/third-portfolio/quasar/) | HTTP 200; matching canonical, one canvas, six chapter controls and the new journal notice |
+| [Route directory](https://iristheme.rhee.life/docs/routes/) | HTTP 200; Quasar destination present |
+
+The content comparison parses the local and live documents, starts at the explicit entry anchor, and serializes its sibling elements through the end of the entry without their trailing whitespace. It therefore compares the complete new article section while allowing the generated Git-history ledger elsewhere on the page to reflect the published commit. The resulting SHA-256 digests were:
+
+- Korean: `c6a646d17309c9a734cb6473d784634d152a8c25223bc7d8dea26b53354aab7c`.
+- English: `4f8ab6cfc3afe0516d85a4cb27eca9eecda4af4b06fcb9a624155271277aad5c`.
+
+The initial HTTP helper expected a relative directory link. Inspection showed the generated directory uses the absolute canonical URL. Resolving links against the public origin corrected the helper, after which all four requests passed. The returned journal content already matched on the initial retrieval.
+
+CodeRabbit reported its check as skipped because this repository requires a manual review request. That status is separate from the completed source/evidence review and the build gates above.
+
+The native log's version `b12d9850-0dd2-4921-bdce-6f70386838eb` matched deployment `7a95d425-ddd9-41f1-a8a0-7243b213c66b` at 100% traffic. See the [deployment receipt](deployment.md#quasar-detailed-development-account--7-december-2026) for the source and completion time.
+
 ## Quasar scroll exhibition · 7 December 2026
 
 The reviewed tree `9509228ac0256f0ef224eae4e1248f696e827d34` was exported locally together with Motion Atlas. The build passed **146 tests**, compiled TypeScript and generated 48 static pages. Lint reported two existing warnings and zero errors. Postbuild confirmed 512 chapter and task records in each journal edition, one global notice on 47 application pages and all 46 directory destinations.

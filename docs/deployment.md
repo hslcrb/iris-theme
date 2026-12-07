@@ -1,5 +1,29 @@
 # Deployment
 
+## Quasar detailed development account · 7 December 2026
+
+[PR 90](https://github.com/hslcrb/iris-theme/pull/90) added the complete expanded Quasar account in [Korean](https://iristheme.rhee.life/development/ko/#quasar-detailed-engineering-record-20261207) and [English](https://iristheme.rhee.life/development/en/#quasar-detailed-engineering-record-20261207). The twelve sections explain the frame measurements, two timing schedules, scroll controller, particle and water renderer, resource lifecycle, motion preferences, corrected defects, verification conditions and original release trail.
+
+| Release field | Observed value |
+| --- | --- |
+| Source | [606321690569ec74dc63f44da39e7ff35b3763cb](https://github.com/hslcrb/iris-theme/commit/606321690569ec74dc63f44da39e7ff35b3763cb) |
+| Reviewed PR head | `7de24c8e836066afa753e8154388de93b816c5d6` |
+| Git tree | `df12ff01cb0c6f4df994966384511b87f543d8f3` |
+| Native trigger | `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc`, GitHub main push |
+| Cloudflare build | `4ce183af-a3e9-4bac-8220-3f93d58567d5`, success |
+| Completion | 2026-12-07T03:15:29.589Z / 12:15:29.589 KST |
+| Production Worker | `iris-theme` on `iristheme.rhee.life` |
+| Active deployment at readback | `7a95d425-ddd9-41f1-a8a0-7243b213c66b` |
+| Worker version and traffic at readback | `b12d9850-0dd2-4921-bdce-6f70386838eb`, 100% |
+
+The native build metadata identifies the merged source. Its completed deploy log reports the same version as the independently queried active deployment. The existing main-only trigger performed the build and deployment.
+
+The four publication checkpoints preserved their local Git blob and tree identities. Immediately before merge, GitHub reported the reviewed head, the unchanged base `c85f6cdc2e363e7cf58007f0f84d641677dab096` and a clean merge. No other PR was open at that observation. The owner had authorized immediate integration, and the merge supplied the reviewed head as a condition.
+
+At 12:16:11 KST, independent HTTPS requests confirmed both journal editions, the exhibition and the route directory. The new entry in each language exactly matched its reviewed local HTML serialization. Each contained twelve subsections, four tables and twenty-eight table data rows. The exhibition exposed its six chapter controls and the new journal announcement. Detailed checks and the entry digests are in [verification](verification.md#quasar-detailed-development-account--7-december-2026).
+
+This receipt records the observed deployment of `6063216`. Publication of this receipt produces a subsequent main build with its own identifiers.
+
 ## Quasar scroll exhibition · 7 December 2026
 
 [PR 86](https://github.com/hslcrb/iris-theme/pull/86) integrated the [Quasar exhibition](https://iristheme.rhee.life/third-portfolio/quasar/) alongside Motion Atlas. The [Korean development journal](https://iristheme.rhee.life/development/ko/#quasar-tide-scroll-study) contains the frame study, implementation and native rendering evidence.
