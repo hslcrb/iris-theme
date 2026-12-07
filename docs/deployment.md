@@ -1,5 +1,22 @@
 # Deployment
 
+## Quasar scroll exhibition · 7 December 2026
+
+[PR 86](https://github.com/hslcrb/iris-theme/pull/86) integrated the [Quasar exhibition](https://iristheme.rhee.life/third-portfolio/quasar/) alongside Motion Atlas. The [Korean development journal](https://iristheme.rhee.life/development/ko/#quasar-tide-scroll-study) contains the frame study, implementation and native rendering evidence.
+
+| Release field | Observed value |
+| --- | --- |
+| Source | [544fc75](https://github.com/hslcrb/iris-theme/commit/544fc75b159e644139c5b9f30fc203a22ef12375) |
+| Git tree | `9509228ac0256f0ef224eae4e1248f696e827d34` |
+| Native trigger | `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc` on a GitHub main push |
+| Cloudflare build | `718eea30-e559-424e-8e4c-fa8ef9c264b0`, success |
+| Build completion (UTC) | 2026-12-07T02:44:41.018Z |
+| Production Worker | `iris-theme` on `iristheme.rhee.life` |
+| Active deployment at readback | `5e287159-98ce-434f-b2eb-6f506483b78c` |
+| Worker version and traffic at readback | `2d83a742-f042-4706-9883-2a5fc4f44944`, 100% |
+
+Cloudflare's build metadata identifies the source above. The native build output and active deployment identify the same Worker version. A separate HTTP request to the exhibition checked its canonical address, canvas, six chapter controls and link to the recording. See [verification](verification.md#quasar-scroll-exhibition--7-december-2026).
+
 ## Parallel scroll studies and complete PR ancestry release · 5 December 2026
 
 PRs [68](https://github.com/hslcrb/iris-theme/pull/68), [69](https://github.com/hslcrb/iris-theme/pull/69), [70](https://github.com/hslcrb/iris-theme/pull/70) and [71](https://github.com/hslcrb/iris-theme/pull/71) integrated the four original contributions and preserved the superseded journal repair history. The owner authorized the integration. The native production trigger remained unchanged.
