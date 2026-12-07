@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 61b41259dffb95245ad2404a8c71ecf5afb6ef18 -->
+<!-- announcement:revision 6a4011dc528bd0217af8729ba9c58651d38f9fa9 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6988,7 +6988,7 @@ While this refinement was under review, the parallel Quasar exhibition reached m
 
 <a id="motion-atlas-complete-account-20261207"></a>
 
-<!-- announcement:entry {"anchor":"motion-atlas-complete-account-20261207","en":"Read the complete Motion Atlas frame study and scroll architecture.","ko":"Motion Atlas의 프레임 분석과 스크롤 구조를 상세한 개발기로 확장했습니다."} -->
+<!-- announcement:entry {"anchor":"motion-atlas-complete-account-20261207","en":"Read the detailed Motion Atlas frame study, scroll model and rendering lifecycle.","ko":"Motion Atlas의 프레임 분석과 스크롤 계산, 장면 수명을 상세히 기록했습니다."} -->
 
 <!-- journal:en -->
 <!-- announcement:record {"en":"Recover the decisions behind the fourteen-scene exhibition","ko":"열네 장면의 구현 판단을 원천과 작업 기록에서 복원"} -->
@@ -7003,7 +7003,7 @@ This account distinguishes three kinds of statements. The current source establi
 <!-- announcement:record {"en":"Translate measured frame positions into reversible scene coordinates","ko":"측정한 프레임 위치를 되감을 수 있는 장면 좌표로 변환"} -->
 ### 7 December 2026 · What the frame study measured and what it could establish
 
-The source set contains 3,101 decoded frames. Twelve studies contain 210 frames at 30 frames per second, the shorter optical study contains 161 at 30, and the portrait contains 420 at 60. For a study with N frames, a source position f corresponds to normalized progress f divided by N minus one. This makes the first frame zero and the final frame one. The original playback speed is useful for comparing the pacing of the references, but the site reads progress from the visitor's position in the document.
+The source set contains 3,101 decoded frames. Twelve studies contain 210 frames at 30 frames per second, the shorter optical study contains 161 at 30, and the portrait contains 420 at 60. For a study with N frames, a source position f corresponds to normalized progress calculated as f / (N − 1). This makes the first frame zero and the final frame one. The original playback speed is useful for comparing the pacing of the references, but the site reads progress from the visitor's position in the document.
 
 The initial shared analysis decoded every recording to RGB samples at 168 by 94 pixels. For each adjacent pair, it calculated the mean absolute channel difference. Larger values identify intervals worth examining closely, including abrupt transitions and major camera movement. Six evenly spaced images per study supplied a first view of its overall composition, and scene-specific inspection examined more points around transitions. The first studio's major vertical movement around frames 84–88 and the animal changes around 51, 96, 138 and 174 became useful landmarks. These measurements do not recover an original application's easing functions or prove that every source frame was visually examined at full resolution.
 
@@ -7038,7 +7038,7 @@ The HTML supplies an h1, a named h2 for every section, focusable section and foo
 <!-- announcement:record {"en":"Keep photographs, rendering evidence and route discovery traceable","ko":"사진 출처와 렌더 증거 및 경로 자동 발견을 추적 가능하게 기록"} -->
 ### 7 December 2026 · Asset boundaries and the shared portfolio infrastructure
 
-The visual implementation introduces 31 WebP files. Thirty are replacement photographs, while the remaining file is the portrait renderer's fallback image. Eleven photos belong to the middle-scene asset group, seventeen to the studio and closing-scene group, and two supply the kitchen counter and clouds. Their source information is retained in the two JSON manifests and the kitchen's [source note](../public/third-portfolio/motion-atlas/art/SOURCES.md). The browser reads these files from the same site. Reference frames are not substituted for scene artwork.
+The visual implementation introduces 31 WebP files. Thirty are replacement photographs, while the remaining file is the portrait renderer's fallback image. Eleven photos belong to the middle-scene asset group, seventeen supply chapters ten through fourteen, and two supply the kitchen counter and clouds. Their source information is retained in the two JSON manifests and the kitchen's [source note](../public/third-portfolio/motion-atlas/art/SOURCES.md). The browser reads these files from the same site. Reference frames are not substituted for scene artwork.
 
 The portrait's separate binary surface contains 296,000 bytes. Its SHA-256 is 4fabfe0eef1ed56585d56139866ffc0c6dc311382de5e1de7e3d808ef13fc252. This identity is useful because a successful HTML request alone cannot establish that a model asset reached production unchanged. The earlier release verification fetched the public surface and compared it with the repository file. The scene-specific account explains the vertex data and rendering path.
 
@@ -7057,7 +7057,7 @@ The committed evidence images show application renderer output and a production 
 
 ### 2026년 12월 7일 · 프레임 분석으로 측정한 것과 확인할 수 있었던 것
 
-원천 자료 전체는 디코딩한 프레임 3,101장이다. 열두 장면은 초당 30프레임에 210장씩이고, 짧은 광학 장면은 같은 속도에 161장, 초상은 초당 60프레임에 420장이다. N장으로 이루어진 장면에서 프레임 위치 f를 N에서 1을 뺀 값으로 나누면 정규화한 진행률이 된다. 첫 프레임은 0, 마지막 프레임은 1이 된다. 원본의 재생 속도는 레퍼런스 사이의 호흡을 비교하는 데 유용하지만, 사이트는 문서 안에서 방문자가 도달한 위치로 진행률을 읽는다.
+원천 자료 전체는 디코딩한 프레임 3,101장이다. 열두 장면은 초당 30프레임에 210장씩이고, 짧은 광학 장면은 같은 속도에 161장, 초상은 초당 60프레임에 420장이다. N장으로 이루어진 장면에서 프레임 위치 f의 정규화 진행률은 f / (N − 1)로 계산한다. 첫 프레임은 0, 마지막 프레임은 1이 된다. 원본의 재생 속도는 레퍼런스 사이의 호흡을 비교하는 데 유용하지만, 사이트는 문서 안에서 방문자가 도달한 위치로 진행률을 읽는다.
 
 초기 공통 분석에서는 모든 영상을 168×94픽셀 RGB 표본으로 디코딩했다. 이웃한 두 프레임마다 채널값 차이의 절댓값 평균을 구했다. 값이 큰 구간은 급격한 전환이나 큰 시점 이동을 포함하여 더 자세히 살펴볼 후보가 된다. 장면마다 균등하게 고른 여섯 이미지를 통해 전체 구도를 먼저 보고, 개별 장면 분석에서 전환 주변의 시점을 추가로 살폈다. 첫 스튜디오의 84~88프레임 부근 수직 이동, 동물 장면의 51·96·138·174프레임 부근 변화가 이런 기준점이다. 이 측정으로 원래 웹 애플리케이션의 이징 함수를 복원하거나 원본의 모든 프레임을 원본 해상도에서 한 장씩 눈으로 검사했다고 주장할 수는 없다.
 
@@ -7089,7 +7089,7 @@ HTML에는 h1, 각 구간의 이름을 담은 h2, 포커스를 받을 수 있는
 
 ### 2026년 12월 7일 · 자산의 경계와 공통 포트폴리오 기반
 
-이번 시각 구현은 WebP 31개를 추가한다. 30개는 대체 사진이고 나머지 하나는 초상 렌더러의 대체 이미지다. 가운데 장면 자산 묶음에 사진 11개, 작업실과 마지막 장면 묶음에 17개, 주방 조리대와 구름에 두 개가 있다. 출처는 JSON 목록 두 개와 주방의 [출처 문서](../public/third-portfolio/motion-atlas/art/SOURCES.md)에 남긴다. 브라우저는 같은 사이트에서 이 파일들을 읽는다. 레퍼런스 프레임을 장면의 그림 대신 넣지 않는다.
+이번 시각 구현은 WebP 31개를 추가한다. 30개는 대체 사진이고 나머지 하나는 초상 렌더러의 대체 이미지다. 가운데 장면 자산 묶음에 사진 11개, 장면 10~14 묶음에 17개, 주방 조리대와 구름에 두 개가 있다. 출처는 JSON 목록 두 개와 주방의 [출처 문서](../public/third-portfolio/motion-atlas/art/SOURCES.md)에 남긴다. 브라우저는 같은 사이트에서 이 파일들을 읽는다. 레퍼런스 프레임을 장면의 그림 대신 넣지 않는다.
 
 초상의 별도 이진 표면은 296,000바이트다. SHA-256은 4fabfe0eef1ed56585d56139866ffc0c6dc311382de5e1de7e3d808ef13fc252다. HTML 요청 하나가 성공한 것만으로 모델 자산이 변경 없이 운영에 도달했다고 확인할 수 없으므로 이 식별값이 필요하다. 앞선 배포 검증에서는 공개 주소의 표면을 받아 저장소 파일과 비교했다. 정점 데이터와 그리는 과정은 뒤의 장면별 기록에서 설명한다.
 
@@ -7101,7 +7101,7 @@ HTML에는 h1, 각 구간의 이름을 담은 h2, 포커스를 받을 수 있는
 
 <a id="motion-atlas-scenes-one-four-20261207"></a>
 
-<!-- announcement:entry {"anchor":"motion-atlas-scenes-one-four-20261207","en":"Read the studio, botanical print, pixel flock and kitchen implementation in detail.","ko":"스튜디오·꽃 활자·픽셀 동물·주방 장면의 구현 과정을 세세하게 기록했습니다."} -->
+<!-- announcement:entry {"anchor":"motion-atlas-scenes-one-four-20261207","en":"Read the studio, botanical print, pixel flock and kitchen construction and controls in detail.","ko":"스튜디오·꽃 활자·픽셀 동물·주방의 구현과 조작 상태를 세세하게 기록했습니다."} -->
 
 <!-- journal:en -->
 <!-- announcement:record {"en":"Record the studio reveal, orbit and recognition table in detail","ko":"스튜디오의 글자 등장·작업물 궤도·수상 표 구현을 상세히 기록"} -->
@@ -7113,9 +7113,9 @@ Every draw starts with `f = 209p`, where `p` is the chapter’s normalized progr
 
 The first lift runs over 81–92, about 39–44% of the chapter. It moves the opening upward by 106% of its layer height and brings the work composition from below. A second envelope over 161–173 moves the work upward by 108% and introduces the table. The work layer combines both envelopes in its vertical position and opacity. All three sections occupy independent layers with continuous overlap, within a clipped stage. [Layer positions and styling](../components/scroll-editions/first-scenes.css)
 
-Sixteen work buttons follow an elliptical arrangement. Their horizontal positions use a sine wave with a 22-percentage-point radius. Cosine supplies depth, width, opacity and foreground ordering. A second sine term distributes them vertically, with perspective rotation along the orbit. Scroll contributes up to 2.6 radians between frames 113 and 158. Dragging adds a separate angle based on horizontal displacement divided by 105. Pointer capture maintains the drag through movement, and release or cancellation clears the drag state. Clicking a print opens its local photograph in an overlay. That user angle remains in the mounted scene while scroll movement continues. [Orbit and pointer handlers](../components/scroll-editions/FirstScenes.tsx)
+Sixteen work buttons follow a periodic orbit with independently varied heights. Their horizontal positions use a sine wave with a 22-percentage-point radius. Cosine supplies depth, width, opacity and foreground ordering. A second sine term distributes them vertically, with perspective rotation along the orbit. Scroll contributes up to 2.6 radians between frames 113 and 158. Dragging adds a separate angle based on horizontal displacement divided by 105. Pointer capture maintains the drag through movement, and release or cancellation clears the drag state. Clicking a print opens its local photograph in an overlay. That user angle remains in the mounted scene while scroll movement continues. [Orbit and pointer handlers](../components/scroll-editions/FirstScenes.tsx)
 
-The table has eight interactive rows and a hovering print. After frame 181, the default highlight advances in seven-frame steps and clamps at the fifth row. Pointer hover or keyboard focus can select any row. Leaving the list restores the scroll-selected row. Clicking opens the corresponding preview. The table becomes interactive from frame 166, and the orbit has its own active-frame range through 166. These `inert` conditions prevent the offstage compositions from accepting focus during their hidden phases. The preview closes through its button, with an Escape handler on that button. [Table and preview behaviour](../components/scroll-editions/FirstScenes.tsx)
+The table has eight interactive rows and a hovering print. After frame 181, the default highlight advances in seven-frame steps and clamps at the fifth row. Pointer hover or keyboard focus can select any row. When the pointer leaves the list, the scroll-selected row is restored. Clicking opens the corresponding preview. The table becomes interactive from frame 166, and the orbit has its own active-frame range through 166. These `inert` conditions prevent the offstage compositions from accepting focus during their hidden phases. The preview closes through its button, with an Escape handler on that button. [Table and preview behaviour](../components/scroll-editions/FirstScenes.tsx)
 
 The almost-black beginning prompted a small navigation addition during implementation. “Scroll ↓” fades over frames 16–33 and seeks 24% of the chapter. The menu targets the introduction, work and table at 24%, 57% and 92%, and its final link leads to the fourteen-scene index. The earlier production Chrome observation recorded a 627 CSS-pixel movement after the opening button was pressed. The numerical forward-and-reverse test compared all 210 static React outputs for this chapter and found matching hashes on return. That test covers default state. Drag angle, preview and focus choices add visitor state, which the shared controller releases when it unmounts a distant chapter. Visual comparison across every browser, input device and frame remains outside those recorded checks. [Chapter lifecycle](../app/third-portfolio/motion-atlas/MotionAtlas.tsx)
 
@@ -7173,7 +7173,7 @@ The initial targeted ESLint pass for all four scene components completed with ze
 
 첫 수직 전환은 장면의 약 39~44%에 해당하는 81~92프레임에서 일어난다. 첫 구도는 자기 레이어 높이의 106%만큼 위로 이동하고, 작업물 구도가 아래에서 올라온다. 161~173프레임의 두 번째 변화는 작업물 구도를 108% 위로 밀면서 표를 드러낸다. 작업물 레이어는 이 두 값을 함께 사용해 세로 위치와 불투명도를 구한다. 잘리는 무대 안에서 세 구도를 독립 레이어로 배치하고 겹침을 연속적으로 바꾼다. [레이어 위치와 스타일](../components/scroll-editions/first-scenes.css)
 
-작업물 버튼 열여섯 개는 타원형 배치를 따른다. 가로 좌표에는 반지름 22퍼센트포인트의 사인파를 사용한다. 코사인 값으로 깊이·너비·불투명도·앞뒤 순서를 정한다. 두 번째 사인 항은 카드를 세로로 분산시키며 궤도에 따른 원근 회전을 더한다. 스크롤은 113~158프레임 사이에 최대 2.6라디안의 회전을 더한다. 드래그는 가로 이동량을 105로 나눈 별도의 각도를 더한다. 포인터 캡처로 드래그를 이어가며, 손을 떼거나 동작이 취소되면 드래그 상태를 해제한다. 작업물을 누르면 해당 로컬 사진을 오버레이로 연다. 방문자가 더한 각도는 장면이 마운트된 동안 유지되어 이어지는 스크롤 회전과 함께 작동한다. [궤도와 포인터 처리](../components/scroll-editions/FirstScenes.tsx)
+작업물 버튼 열여섯 개는 높이를 따로 분산시킨 주기적 궤도를 따른다. 가로 좌표에는 반지름 22퍼센트포인트의 사인파를 사용한다. 코사인 값으로 깊이·너비·불투명도·앞뒤 순서를 정한다. 두 번째 사인 항은 카드를 세로로 분산시키며 궤도에 따른 원근 회전을 더한다. 스크롤은 113~158프레임 사이에 최대 2.6라디안의 회전을 더한다. 드래그는 가로 이동량을 105로 나눈 별도의 각도를 더한다. 포인터 캡처로 드래그를 이어가며, 손을 떼거나 동작이 취소되면 드래그 상태를 해제한다. 작업물을 누르면 해당 로컬 사진을 오버레이로 연다. 방문자가 더한 각도는 장면이 마운트된 동안 유지되어 이어지는 스크롤 회전과 함께 작동한다. [궤도와 포인터 처리](../components/scroll-editions/FirstScenes.tsx)
 
 표에는 누를 수 있는 행 여덟 개와 그 위에 떠 있는 인쇄물 미리보기가 있다. 181프레임 이후 기본 강조 행은 7프레임마다 넘어가며 다섯 번째 행에서 멈춘다. 포인터를 올리거나 키보드 포커스를 주면 어느 행이든 선택할 수 있다. 포인터가 목록을 벗어나면 스크롤 위치에 따른 강조로 돌아간다. 행을 누르면 대응하는 미리보기를 연다. 표의 조작은 166프레임부터 열고, 작업물 궤도는 166프레임까지 별도의 활성 구간을 갖는다. `inert` 조건은 화면 밖에 놓인 구도가 숨겨진 동안 포커스를 받지 않게 한다. 미리보기는 닫기 버튼으로 닫으며, 같은 버튼에 Escape 키 처리도 붙어 있다. [표와 미리보기 동작](../components/scroll-editions/FirstScenes.tsx)
 
@@ -7220,6 +7220,497 @@ The initial targeted ESLint pass for all four scene components completed with ze
 카탈로그 조작부는 장면의 공통 위치 이동 함수를 사용한다. 주 내비게이션은 지정한 진행률로 이동하고, 첫 메뉴와 화면 찾기는 12%·23%·68%·95%의 네 목적지를 보여준다. 제품 버튼도 68%로 이동해 조리대 구도를 연다. 목적지를 선택하면 로컬 메뉴를 닫는다. 그다음 스크롤은 같은 위치에서 이어진다. 손을 반대로 움직이면 시트·경첩·풍선 줄도 각자의 수식을 따라 되돌아간다. 세로 컨테이너에서는 매달린 조립체를 키우고 조리대 안내 패널의 너비를 넓힌다. 더 긴 화면에서도 장면의 시각적 우선순위가 이어지도록 정한 값이다. [이동 처리](../components/scroll-editions/Counterweight.tsx) · [세로 화면 규칙](../components/scroll-editions/first-scenes.css)
 
 처음 네 장면 컴포넌트에 실행한 파일 지정 ESLint는 오류 없이 끝났다. 이 장면의 210개 위치를 정적으로 렌더링했을 때 서로 다른 출력은 165개였다. 전체를 역순으로 돌아갔을 때 모든 대응 해시가 같았고, 전시 전체 자산 검사에서도 참조한 로컬 사진이 모두 존재했다. 당시 시험은 변환 수식·생성한 마크업·자산 존재를 확인한다. 주방용품은 벡터 도형으로 재구성했고 두 사진은 별도로 선정한 이미지다. 이 장면의 완전한 이미지 일치는 추가 측정이 필요한 상태다. 이번 상세 문서화는 실제 검사와 현재 소스를 따른다. 운영 식별자는 배포 기록에서 관리한다. [검증 기록](verification.md) · [배포 기록](deployment.md)
+
+<!-- journal:end -->
+
+<a id="motion-atlas-scenes-five-nine-20261207"></a>
+
+<!-- announcement:entry {"anchor":"motion-atlas-scenes-five-nine-20261207","en":"Study the skyline, prism, orbital gallery, travel covers and typographic eye in detail.","ko":"도시·프리즘·갤러리·여행·눈 장면의 전환과 교정 과정을 상세히 기록했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Reconstruct the skyline, window and residence-card transition","ko":"도시 전경이 창 안으로 물러나는 과정과 매물 카드의 움직임을 기록"} -->
+### 7 December 2026 · Bringing the skyline through a window
+
+The fifth chapter had to make a change of scale feel like one continuous movement. A broad lavender sky, a very tall central tower and a split headline eventually become the view through a dark room. We decoded its 210 frames and compared consecutive reduced images, then inspected twenty evenly distributed samples and full-size landmarks. The greatest differences clustered around frames 145–160, where the room becomes legible. The frame coordinates below start at zero. Progress from zero to one maps to frames 0–209, giving the chapter a stable coordinate system for its overlapping movements.
+
+The entrance, copy and retreat each need their own interval. The skyline rises during 0–36, navigation appears during 24–33 and the headline opens during 47–69. Supporting copy arrives during 76–88. Its earlier departure during 115–127 clears the smaller details before the headline leaves during 116–132. Each interval clamps a local fraction to zero through one and applies the cubic curve `u²(3−2u)`. Its flat tangents at both ends let a layer settle at its landmark. Reversing the scroll evaluates the same curve from the opposite direction. [Scene calculations](../components/scroll-editions/MiddleScenes.tsx)
+
+The construction combines a local skyline photograph, a violet-to-rose sky, a separate SVG tower, window divisions, an outlined figure and four perspective steps. The tower has its own steel gradient, repeating window pattern and warm crown. Its independence from the photograph preserves the tall centreline around which the headline is split. The initial view briefly enlarges by up to 13% during 130–145. During 145–167 it contracts to 49% of the stage width and 71% of its height, with a 7% top inset. The tower therefore remains a recognisable anchor as the surrounding room appears. [Layer styling](../components/scroll-editions/middle-scenes.css)
+
+The figure follows the room reveal and scales from 2.8 to one around its feet. Steps widen toward the foreground. Four residence cards enter during 158–175, with alternating sides travelling inward from a 200% offset. Their delayed arrival lets the window first establish the new distance. Source review also caught an early assembly problem. The rising view exposed the dark room and floor before the opening skyline had established itself. A full-stage pastel backdrop now fades with the room fraction, and floor opacity follows that fraction. This correction was made while reviewing the layer expressions.
+
+Card selection lives in React state, while room movement comes from scroll. Selecting a residence opens its local detail once the room is nearly complete. Rewinding hides that detail with its scene, and returning can show the selection again while the component remains mounted. The header's four buttons seek to corresponding chapter positions. Card focus becomes available after its reveal passes 80%, and the early header uses `inert` while faint. These names and prices are fixed illustrative content. [Scene controls](../components/scroll-editions/MiddleScenes.tsx)
+
+All 210 positions participated in the 1,001-position forward-and-reverse markup check for chapters five through nine. Every repeated output matched. The photographs referenced by that combined output existed, and the scoped stylesheet parsed successfully. These checks cover deterministic geometry and valid assets. The replacement skyline, illustrated tower and figure establish an interpreted architectural scene. A full-browser pixel comparison of this chapter remains outside the recorded verification.
+
+<!-- announcement:record {"en":"Trace the prism through measured ray positions and pointer offsets","ko":"프리즘의 광선 기준점과 포인터 보정값을 기록"} -->
+### 7 December 2026 · Giving the prism a reversible path of light
+
+The sixth composition keeps its heading on the left and a triangular glass object on the right while the ray repeatedly changes direction. The source has 161 frames at 30 frames per second, with a taller 720 × 438 canvas. Using its own frame range preserves the timing of its short reversals. A broad coloured fan dominates the beginning, narrows into a pale angular path and later returns across the text. Those changes need independent geometry for the object and light.
+
+Seventeen frame-and-angle landmarks describe the path between frames 0 and 160. The local angle rises from 0.1 at the opening to 0.85 near frame 42, falls and recovers through the middle, approaches zero around 84–135, then reaches one at 153. Smoothstep interpolation rounds each arrival. This angle is a normalised artistic control. The fan closes as it passes 0.17–0.53 and opens again above 0.9. That second opening gives the final low beam its own spread without requiring a new scene. [Ray landmarks](../components/scroll-editions/MiddleScenes.tsx)
+
+The ray's entry, internal turn and exit all derive from the same angle. Eight narrow coloured polygons use these shared points, which keeps their interior joins together while their remote ends spread apart. A fine white path provides the luminous centre and a blurred wider path supplies its glow. Translucent triangular faces, an inset dark face and short bright edge fragments suggest glass thickness. Screen blending carries the luminous colours across the dark field. The shapes and filters use the source's viewBox proportions. [Prism drawing](../components/scroll-editions/MiddleScenes.tsx)
+
+The first pointer expression selected an absolute angle whenever the pointer entered. Source review showed that this gave the pointer complete ownership of the pose. We changed it to an additive offset of up to 0.275 in either direction, then clamped the combined value. The scrolling angle consequently remains part of every calculation. Leaving the stage clears the offset and restores the current scroll-derived pose. Touch input retains the chapter's native scrolling. [Input handling](../components/scroll-editions/MiddleScenes.tsx)
+
+Docs opens a short instruction panel. Palettes opens eight swatches whose buttons seek to 10–80% of the chapter, close the panel and clear the pointer adjustment. Both panels expose their expanded state and have a close control. The narrow-stage rule lowers and shortens the optical drawing while enlarging the heading. These choices retain room for the beam, text and local controls at a portrait aspect ratio. [Responsive styling](../components/scroll-editions/middle-scenes.css)
+
+The 161 static positions matched on reverse traversal. A later production Chrome observation also recorded a 440-pixel wheel movement reaching progress 0.2741 and the reverse movement returning to zero. That browser sample exercised the chapter's actual scroll connection. The optical shapes, spectral colours and apparent refraction remain authored approximations. Physical light transport and colour accuracy require additional measurements beyond the preserved structural and interaction checks. [Verification record](verification.md)
+
+<!-- announcement:record {"en":"Record the orbital gallery, tiled wall and reduced-motion correction","ko":"궤도형 갤러리와 타일 벽, 동작 줄이기의 정지 구도 교정을 기록"} -->
+### 7 December 2026 · Moving the gallery from orbit to a tiled wall
+
+The seventh chapter moves through several densities. Its opening is almost empty. Small works gather around a central mark, contract, expand and finally yield to large tiles. A sentence, mirrored sphere and profile then take over. The source samples placed these changes at distinct distances, so the implementation gives each composition an opacity envelope and a position function. A visitor can stop on the orbit, on the wall or between the two.
+
+Thirty-two positions form the orbit. Their vertical coordinates are evenly spaced, their horizontal radius is `sqrt(1−y²)`, and the golden angle separates neighbouring longitudes. This distributes tiles across a spherical surface. The longitude advances by 0.044 radians per source frame. Its cosine supplies depth, which changes each tile's width, opacity and stacking order. The viewer sees near tiles grow and cover far ones. These are independently positioned HTML surfaces with depth inferred from the sphere coordinates. [Orbital geometry](../components/scroll-editions/MiddleScenes.tsx)
+
+The cluster holds its full radius through frame 31, contracts to 15% at 51, expands again by 62 and holds through 81. It then contracts toward 2% at 94 while the orbit fades over 85–94. The tiled wall becomes visible over 93–100 and moves upward by 93 container-height units during 115–134. Its departure over 134–141 overlaps the sentence's arrival over 136–142. These short overlaps carry continuity through the intentional nearly black cut. The space between phases gives the next scale of content a clear entrance.
+
+The mirrored sphere grows into the sentence during 144–157. Its metallic appearance comes from nested radial gradients and inset shadows. The closing profile enters during 186–202 as the sentence shifts left and fades over 189–198. A three-button dock seeks to the projects, sphere and profile positions. A wall tile activates the sentence region at 70% progress. Twelve image entries cycle through the thirty-two orbital positions and then populate the wall, including six existing portfolio images and six local photographic substitutions. [Appearance and reused assets](../components/scroll-editions/middle-scenes.css)
+
+The first reduced-motion choice was 43% progress, approximately frame 90. Inspection showed it landing in the dark transition where the orbit had almost disappeared and the wall had yet to arrive. We moved the chosen still to 35%, approximately frame 73, where the expanded orbital collection is visible. This was a representative-frame correction discovered by checking the actual composition. The chosen frame is now stored with the chapter configuration. [Chapter configuration](../app/third-portfolio/motion-atlas/MotionAtlas.tsx)
+
+All 210 progress positions produced the same markup in the reverse pass. This establishes repeatability of tile transforms and the visibility boundaries. The source study and CSS review guided the silhouette, spacing and gradient sphere. Exact reflection behaviour, browser compositing at every intermediate position and equivalence of the substituted work images remain outside those measured results.
+
+<!-- announcement:record {"en":"Document the travel covers, local stay selection and image corrections","ko":"여행 표지와 숙소 선택, 대체 사진을 고른 과정을 기록"} -->
+### 7 December 2026 · Carrying three travel covers into the stay catalogue
+
+The eighth chapter begins with a city, passes a garden-house scene and reaches a temple before moving into accommodation cards. Warm haze carries the lower edge through these changes. The page had to preserve that continuity and give the visible controls meaningful local behaviour. We used three cover layers, a shared lower haze, circular cover selectors, a floating search strip, the stay grid and a separate detail composition. Photographic replacement was part of the owner's request.
+
+The first cover stays underneath the following two. A left-edge inset reveals the garden cover during frames 61–79, then the temple during 99–118. The heading arrives over 5–22 and the caption over 32–45. The circular selector changes its pressed state at 71 and 108, close to the middle of each wipe. Its buttons seek to 21%, 42% and 60%, where the chosen cover is established. A shared fraction keeps the cover's title and photograph travelling together. [Cover sequence](../components/scroll-editions/MiddleScenes.tsx)
+
+During 135–161 the landscape moves upward by 65%. At the same time the search strip moves from 74% to 22% of the stage height and the card section from 84% to 34%. The navigation gains a pale background as it enters the reading area. Giving these layers the same transition fraction preserves their spacing during a partial scroll or reversal. The detail view appears over 185–203 while the cards and cover fade. [Stage styling](../components/scroll-editions/middle-scenes.css)
+
+Each of the eight cards stores its selected index and seeks to 98%. Its name, main photograph, description and price then populate the detail. All stays returns to 80%. Native date controls hold arrival and departure, with arrival becoming the minimum departure date. Moving arrival beyond the selected departure clears that departure. A native select holds one to four guests. These values describe a local presentation session. Availability, inventory and transaction state would require a service beyond the current fixed example data. [Stay controls](../components/scroll-editions/MiddleScenes.tsx)
+
+Asset collection had concrete failures. The initial Python download script could not import `requests`, so it used the standard-library URL client. Direct requests to the public photo HTML and a photo-metadata endpoint returned HTTP 401. Search retrieval still exposed the public author and image links, and the CDN image requests succeeded. Eleven photographs were saved locally as WebP across these middle chapters. This made image loading use the site's own assets and retained a provenance record alongside them. [Photo sources](../public/images/scroll-editions/middle/sources.json)
+
+Visual inspection also changed the selection. An early image labelled for the temple was actually a crowded night-market view. We replaced it with a photograph of temple detail. A general pool resort gave way to a photographed Thai garden house, and the later publication artwork received an astronaut helmet in place of a distant space view. These were decisions made after opening the downloaded images. The composition keeps its observed transition structure while the owner's permitted photographic substitutions remain visible.
+
+The narrow-aspect layout changes the stay grid to two columns and enlarges its labels, search strip and detail text. The chapter's 210 progress values passed the combined reversible-markup and asset checks. Targeted TypeScript and lint passed. The initial isolated TypeScript command had stopped with TS5112 because the compiler required an explicit configuration override for a named-file check. Repeating that isolated invocation with `--ignoreConfig` passed. The markup checks exercise the composition and source paths. Native date popovers, detailed touch behaviour and every selected-stay variant have more limited recorded coverage.
+
+<!-- announcement:record {"en":"Explain the eye's aperture geometry, timed correction and 3500 fragments","ko":"눈의 조리개 형상과 전환 시점 교정, 입자 3500개의 동작을 기록"} -->
+### 7 December 2026 · Opening the typographic eye and releasing its fragments
+
+The ninth composition needed to retain its mechanical weight through several transformations. A closed housing opens its iris, looks sideways, moves toward the viewer and becomes a luminous aperture. The aperture becomes a star and then dust before the orange magazine heading and covers appear. We decoded all 210 frames, inspected the initial sample sheet and later made denser comparisons around 88–132 and 151–169. Those later samples exposed errors that the first repeatability tests had allowed through.
+
+The canvas has a 900 × 508 backing surface and draws the composition in 720 × 406 world coordinates with a 1.25 scale. A rounded housing, four screw assemblies, sliding lids, a radial iris and 180 short fibres give the eye its internal structure. The iris sits behind a circular clip. A glyph atlas is generated once with a seeded sequence, a 4.15-pixel monospaced font and 4.4-pixel line spacing. Applying it with `destination-in` turns the shaded mechanism into rows of characters. [Canvas renderer](../components/scroll-editions/mechanical-eye.ts)
+
+The housing appears over 0–8 and the lids open over 13–34. The gaze moves left through 39–51, returns through 55–65, moves right through 56–67 and returns through 68–81. The overlapping bounded curves make the iris pass naturally through the middle. These expressions use the current frame alone. Rewinding can therefore reopen the same lid gap and recover the same fibre arrangement. The chapter renders the canvas while active and stops drawing once its finished magazine composition has taken over. [React lifecycle](../components/scroll-editions/MiddleScenes.tsx)
+
+The first zoom formula added 2.8 times a smooth transition across 94–116. At frame 99 it had already made the housing substantially larger than the reference. The earlier particle phase ran over 151–174, leaving a filled four-point star at frame 164. Its fragments also passed through the character mask, which made the surrounding dust too thin. The forward-and-reverse canvas test had passed for that version. It proved the renderer would repeat its own result, while matched-frame inspection revealed the timing and density errors.
+
+We changed the zoom to a small 0.18 increase over 88–101 followed by 0.62 over 98–112. This stages the approach and keeps the housing near four-fifths of the width at frame 99. At 106 the iris yields to a filled aperture. Its radius briefly grows from 175 toward 208 world units, then contracts toward 168. The housing fades during 119–133, allowing the new central outline to become the focus before the surrounding mechanism disappears.
+
+A radial superellipse gives the outline a continuous progression. The radius at each angle divides by the combined powered magnitudes of sine and cosine. An exponent of two gives a circle, one gives a diamond and 0.59 pulls the sides inward into four points. The exponent crosses those values during 112–122 and 122–132, with 192 segments describing the contour. This makes the intermediate shapes part of the same adjustable geometry. Its colour becomes paler during 137–147. [Aperture calculation](../components/scroll-editions/mechanical-eye.ts)
+
+The revised drawing applies the character mask to the housing and aperture first. It then draws 205 luminous background glints and 3,500 fragments in normal composition. Of those fragments, 1,900 begin inside a star-shaped distribution and the remainder starts around the glints. Each fixed seed determines position, velocity, size, opacity and tint. Breaking the central shape and the background stars together produces a wider dust field. The star leaves during 155–164. Fragment travel continues over 156–181 and its opacity falls over 166–186.
+
+The orange heading opens during 166–185 as the canvas fades over 168–188. Three separately positioned covers rise during 179–195, with different offsets and fixed tilts. The Home button seeks back to 18%, allowing the eye to be revisited. Because particle travel is calculated from stored starting points and the current fraction, a backward seek reconstructs the same cloud. The character mask stays cached across these draws, which also keeps glyph placement stable.
+
+We rasterized the actual drawing function at frames 0, 11, 33, 55, 99, 132, 153 and 164, saved each RGBA buffer, then revisited the same positions in reverse. Every buffer matched before and after the correction. The updated images show a smaller housing at the early zoom marker and an open particle cloud at the late marker. These eight samples cover the opening, gaze, enlargement, star and dispersion. The eye's individual characters, photographic covers and browser-native rendering remain interpreted details. The published figure contains the authored renderer's output.
+
+![Eight revised canvas samples spanning the eye, star and particle cloud](images/development/motion-atlas-aperture-refinement.jpg)
+
+<!-- journal:ko -->
+### 2026년 12월 7일 · 도시 전경이 창 너머의 풍경이 되기까지
+
+다섯 번째 장면에서는 화면의 크기가 바뀌는 과정을 하나의 연속된 움직임으로 느끼게 해야 했다. 넓은 연보라색 하늘, 가운데 높이 솟은 탑과 양쪽으로 나뉜 큰 제목이 마지막에는 어두운 방의 창 너머 풍경이 된다. 원본 210프레임을 모두 디코딩해 축소한 인접 이미지의 차이를 구한 뒤, 일정한 간격으로 뽑은 스무 시점과 주요 원본 크기 화면을 살폈다. 가장 큰 변화는 방의 구조가 읽히기 시작하는 145~160프레임 부근에 몰렸다. 아래 프레임 번호는 0부터 센다. 진행률 0~1을 0~209프레임으로 바꾸어, 서로 겹치는 움직임이 공통 좌표를 사용하게 했다.
+
+등장, 문구, 뒤로 물러나는 이동에는 각각의 구간이 필요했다. 도시 전경은 0~36프레임에 올라오고, 메뉴는 24~33프레임에 나타나며, 큰 제목은 47~69프레임에 열린다. 보조 문구는 76~88프레임에 들어온다. 보조 문구가 115~127프레임에 먼저 떠나면 큰 제목이 116~132프레임에 빠질 때 작은 정보가 겹치지 않는다. 각 구간은 자기 진행률을 0~1로 제한하고 `u²(3−2u)`라는 3차 곡선을 적용한다. 양 끝에서 기울기가 평평해지므로 레이어가 기준 구도에 도착할 때 자연스럽게 멎는다. 스크롤을 거꾸로 움직이면 같은 곡선을 반대 방향에서 계산한다. [장면 계산](../components/scroll-editions/MiddleScenes.tsx)
+
+화면은 로컬 도시 사진, 보랏빛에서 장밋빛으로 내려오는 하늘, 별도 SVG 탑, 창살, 윤곽으로 그린 인물과 원근이 다른 네 계단으로 구성했다. 탑에는 금속 명암, 반복되는 창문 무늬와 따뜻한 꼭대기 빛을 따로 넣었다. 사진과 독립적으로 그린 탑은 큰 제목이 양쪽으로 갈라지는 중심축을 유지한다. 전경은 130~145프레임에 최대 13%까지 잠시 커진다. 이어 145~167프레임에는 무대 너비의 49%, 높이의 71%로 줄고 위쪽 7% 지점에 놓인다. 주변에 방이 드러나는 동안에도 같은 탑을 보고 있다는 관계를 유지하기 위한 치수다. [레이어 스타일](../components/scroll-editions/middle-scenes.css)
+
+인물은 방이 나타나는 진행률을 따르며 발을 기준으로 2.8배에서 원래 크기로 줄어든다. 계단은 앞쪽으로 갈수록 넓어진다. 네 매물 카드는 158~175프레임에 좌우를 번갈아 자기 폭의 200% 바깥에서 들어온다. 카드의 등장을 늦추면 창이 먼저 새로운 거리를 설명할 시간이 생긴다. 소스 검토에서는 초기 조립의 문제도 찾았다. 전경이 올라오는 동안 어두운 방과 바닥이 너무 일찍 드러나 첫 도시 구도가 자리 잡기 전에 실내가 보였다. 무대 전체의 파스텔 배경이 방의 진행률에 따라 사라지도록 하고 바닥의 불투명도도 같은 값에 연결했다. 이 교정은 레이어 계산식을 검토하며 진행했다.
+
+카드 선택은 React 상태에, 방의 움직임은 스크롤 위치에 담는다. 매물을 선택하면 방의 전환이 거의 끝난 구간에서 해당 상세 내용이 열린다. 되감으면 장면과 함께 숨겨지고, 컴포넌트가 마운트된 동안에는 다시 돌아왔을 때 선택한 내용을 이어 볼 수 있다. 위쪽 네 버튼은 대응하는 장면 위치로 이동한다. 카드는 등장률이 80%를 넘은 뒤 키보드 포커스를 받으며, 메뉴는 처음에 희미하게 보이는 동안 `inert`를 적용한다. 매물 이름과 가격은 고정된 예시 내용이다. [장면 조작](../components/scroll-editions/MiddleScenes.tsx)
+
+이 장면의 210개 위치는 다섯 번째부터 아홉 번째까지 총 1,001개 위치를 정방향·역방향으로 비교한 마크업 검사에 들어갔다. 같은 위치의 출력은 모두 일치했다. 합쳐진 출력이 가리킨 사진 파일이 모두 있었고, 범위를 한정한 스타일시트도 문법 분석을 통과했다. 이 검사는 구도 계산의 재현성과 자산의 유효성을 확인한다. 대체 도시 사진과 직접 그린 탑·인물은 해석을 거친 건축 장면을 이룬다. 이 장면 전체의 브라우저 픽셀 대조는 기록된 검증 범위 밖에 남아 있다.
+
+### 2026년 12월 7일 · 프리즘의 빛이 같은 길을 되짚도록 만들기
+
+여섯 번째 구도에서는 왼쪽 제목과 오른쪽 삼각 유리가 자리를 지키는 동안 광선이 여러 번 방향을 바꾼다. 원본은 초당 30프레임으로 161장이고, 화면은 720 × 438로 조금 더 높다. 고유한 프레임 범위를 사용해야 짧게 방향을 바꾸는 시점을 보존할 수 있었다. 처음에는 넓은 색의 부채가 화면을 채우다가 가늘고 밝은 꺾인 선으로 좁아지고, 뒤에는 다시 글자 앞을 가로지른다. 이런 변화에는 물체와 빛을 각각 조절할 수 있는 도형이 필요했다.
+
+0~160프레임 사이의 열일곱 개 프레임·각도 기준점으로 광선의 길을 정했다. 내부 각도값은 시작의 0.1에서 42프레임 부근의 0.85로 올라가고, 중간에서 낮아졌다가 회복하며, 84~135프레임 사이에는 0 가까이 내려온 뒤 153프레임에 1에 닿는다. 이웃 기준점 사이에는 smoothstep을 적용해 도착을 둥글게 다듬었다. 이 각도는 0~1로 정규화한 시각 제어값이다. 색의 부채는 0.17~0.53을 지날 때 닫히고 0.9 위에서 다시 열린다. 마지막에 낮게 뻗는 광선도 같은 장면 안에서 다시 퍼질 수 있도록 만든 구간이다. [광선 기준점](../components/scroll-editions/MiddleScenes.tsx)
+
+입사점, 내부에서 꺾이는 지점, 출사점은 모두 같은 각도에서 계산한다. 좁고 긴 색 도형 여덟 개가 이 점들을 공유하므로 바깥쪽 끝이 벌어지는 동안 유리 안의 접점은 붙어 있다. 가는 흰 경로로 빛의 중심을 그리고, 그보다 두껍게 흐린 경로를 더해 광채를 만든다. 반투명 삼각형 면, 안쪽의 어두운 면과 짧게 끊긴 밝은 모서리는 유리의 두께를 표현한다. screen 혼합으로 밝은 색을 어두운 배경 위에 올린다. 도형과 필터의 치수는 원본의 viewBox 비율에 맞췄다. [프리즘 그리기](../components/scroll-editions/MiddleScenes.tsx)
+
+처음 포인터 계산식은 마우스가 들어오면 그 위치의 절대 각도를 선택했다. 소스를 검토하니 포인터가 구도를 전적으로 결정하게 되는 구조였다. 이를 양쪽으로 최대 0.275를 더하는 보정값으로 바꾸고 합친 값을 제한했다. 이후에도 모든 계산에는 스크롤에서 얻은 각도가 계속 들어간다. 포인터가 무대를 벗어나면 보정값을 지워 현재 스크롤 위치의 구도로 돌아온다. 터치는 장면의 기본 문서 스크롤을 따른다. [입력 처리](../components/scroll-editions/MiddleScenes.tsx)
+
+Docs는 짧은 조작 설명을 연다. Palettes는 여덟 색상 버튼을 열며, 각 버튼은 장면의 10~80% 위치로 이동한 뒤 패널을 닫고 포인터 보정값을 지운다. 두 패널은 펼쳐진 상태를 알리고 닫기 버튼도 제공한다. 폭보다 높이가 큰 무대에서는 광학 도형을 아래로 옮기고 높이를 줄이는 한편 제목을 키운다. 세로 구도에서도 광선과 글자, 패널을 조작할 공간을 확보하려는 배치다. [반응형 스타일](../components/scroll-editions/middle-scenes.css)
+
+정적인 161개 위치는 역방향으로 다시 방문해도 일치했다. 뒤이은 운영 Chrome 관측에서는 휠로 440픽셀 움직였을 때 진행률이 0.2741에 도달하고, 반대로 같은 거리를 이동했을 때 0으로 돌아오는 것도 기록했다. 이 브라우저 표본은 실제 장면과 스크롤의 연결을 확인한다. 광학 도형과 스펙트럼의 색, 굴절처럼 보이는 경로는 직접 구성한 근사 표현이다. 물리적인 빛의 전달과 색 정확도는 보존된 구조·조작 검사보다 더 많은 측정이 필요한 범위다. [검증 기록](verification.md)
+
+### 2026년 12월 7일 · 궤도를 돌던 갤러리를 타일 벽으로 펼치기
+
+일곱 번째 장면은 화면의 밀도가 여러 번 달라진다. 처음은 거의 비어 있다. 작은 작업물들이 중앙 표식 주변으로 모이고, 좁아졌다가 다시 넓어진 뒤 큰 타일에 자리를 넘긴다. 이어 문장, 반사구와 프로필이 들어온다. 원본 표본에서 이 변화들이 서로 다른 거리에 놓인 것을 확인하고, 각 구도에 등장·퇴장 불투명도와 위치 함수를 부여했다. 관람자는 궤도나 타일 벽, 그 사이의 전환 어디에서든 멈출 수 있다.
+
+서른두 좌표가 궤도를 이룬다. 세로 좌표는 일정하게 벌리고, 가로 반지름은 `sqrt(1−y²)`로 구하며, 이웃 경도에는 황금각만큼 차이를 둔다. 이 계산으로 타일이 구 표면에 퍼진다. 경도는 원본 한 프레임마다 0.044라디안씩 전진한다. 그 코사인으로 얻은 깊이값이 각 타일의 너비, 불투명도와 쌓임 순서를 바꾼다. 가까이 온 타일이 커지며 먼 타일을 가리는 모습이 된다. 구 좌표에서 깊이를 계산해 독립적으로 배치하는 HTML 표면들이다. [궤도 도형 계산](../components/scroll-editions/MiddleScenes.tsx)
+
+무리의 반지름은 31프레임까지 유지되고 51프레임에 15%로 줄었다가 62프레임에 다시 펼쳐져 81프레임까지 머문다. 이어 94프레임의 2%를 향해 좁아지며 궤도는 85~94프레임에 사라진다. 타일 벽은 93~100프레임에 나타나고 115~134프레임에는 무대 높이의 93%만큼 위로 이동한다. 벽이 떠나는 134~141프레임은 문장이 들어오는 136~142프레임과 겹친다. 짧은 겹침으로 의도적으로 어둡게 비는 전환부의 연속성을 이어 간다. 구간 사이의 여백은 크기가 달라진 다음 콘텐츠의 등장을 읽게 한다.
+
+반사구는 144~157프레임에 문장 안으로 자란다. 여러 방사형 그라데이션과 안쪽 그림자로 금속 같은 표면을 만든다. 마지막 프로필이 186~202프레임에 들어올 때 문장은 왼쪽으로 이동하고 189~198프레임에 사라진다. 세 버튼으로 된 하단 메뉴는 작업, 반사구와 프로필 위치로 이동한다. 타일 벽의 항목을 누르면 70%의 문장 구간으로 간다. 기존 포트폴리오 이미지 여섯 개와 로컬 대체 사진 여섯 개를 묶은 열두 항목이 궤도 좌표 서른두 곳에 반복 배치된 뒤 타일 벽을 채운다. [표면 표현과 재사용 자산](../components/scroll-editions/middle-scenes.css)
+
+처음 동작 줄이기 대표 구도는 진행률 43%, 약 90프레임이었다. 실제 화면을 살피니 궤도가 거의 떠나고 타일 벽이 아직 들어오기 전의 어두운 전환에 걸려 있었다. 사진 무리가 펼쳐진 35%, 약 73프레임으로 대표 구도를 옮겼다. 실제 구성을 확인하며 발견한 대표 프레임 선택의 교정이었다. 지금은 이 값이 장면 구성 정보에 들어 있다. [장면 구성](../app/third-portfolio/motion-atlas/MotionAtlas.tsx)
+
+210개 진행 위치는 역순에서도 같은 마크업을 만들었다. 타일의 변환과 보이는 구간의 경계가 재현된다는 근거다. 원본 분석과 CSS 검토로 외곽, 간격과 그라데이션 반사구를 맞췄다. 정확한 반사 동작, 모든 중간 위치의 브라우저 합성 결과와 대체 작업물 이미지의 동일성은 이 측정에서 확인한 범위 밖이다.
+
+### 2026년 12월 7일 · 세 여행 표지에서 숙소 목록까지 이어가기
+
+여덟 번째 장면은 도시에서 시작해 정원이 있는 집을 지나 사원에 닿은 뒤 숙소 카드로 넘어간다. 따뜻한 안개가 이 변화들의 아래쪽 경계를 잇는다. 그 연속성을 유지하면서 화면에 보이는 컨트롤에도 실제로 조작할 수 있는 동작을 부여해야 했다. 표지 레이어 세 개, 공통 하단 안개, 원형 표지 선택 버튼, 떠 있는 검색 영역, 숙소 격자와 별도 상세 구도를 구성했다. 사진 대체는 사용자가 허용한 요구에 포함돼 있었다.
+
+첫 표지는 뒤의 두 표지 아래에 계속 놓인다. 왼쪽 인셋 마스크가 61~79프레임에 정원 표지를, 99~118프레임에 사원 표지를 연다. 제목은 5~22프레임에, 설명은 32~45프레임에 들어온다. 원형 선택 버튼의 눌림 상태는 각 전환의 중간에 가까운 71프레임과 108프레임에서 바뀐다. 버튼은 선택한 표지가 자리 잡은 21%, 42%, 60%로 이동한다. 표지의 제목과 사진이 같은 진행률을 사용해 함께 움직인다. [표지 순서](../components/scroll-editions/MiddleScenes.tsx)
+
+135~161프레임에는 풍경이 위로 65% 이동한다. 동시에 검색 영역은 무대 높이의 74%에서 22%로, 카드 영역은 84%에서 34%로 올라온다. 메뉴는 정보를 읽는 영역으로 접어들며 밝은 바탕을 얻는다. 이 레이어들에 같은 전환 비율을 주면 조금씩 스크롤하거나 방향을 바꿀 때도 서로의 간격을 유지한다. 상세 보기는 185~203프레임에 나타나고 카드와 표지는 그동안 흐려진다. [무대 스타일](../components/scroll-editions/middle-scenes.css)
+
+숙소 카드 여덟 개는 선택한 항목의 인덱스를 저장하고 98%로 이동한다. 그러면 해당 이름, 대표 사진, 설명과 가격이 상세 구도에 들어간다. All stays는 80%로 돌아간다. 기본 날짜 입력 요소에 체크인·체크아웃을 담고, 체크인 날짜를 체크아웃의 최솟값으로 사용한다. 체크인을 이미 선택한 체크아웃 뒤로 옮기면 체크아웃 값을 비운다. 기본 선택 요소로 방문 인원을 한 명부터 네 명까지 고른다. 이 값들은 페이지 안의 프레젠테이션 세션에 속한다. 실제 예약 가능 여부와 재고, 거래 상태를 다루려면 현재의 고정 예시 데이터 밖에 별도 서비스가 필요하다. [숙소 조작](../components/scroll-editions/MiddleScenes.tsx)
+
+자산을 모으는 과정에는 구체적인 실패가 있었다. 최초 Python 다운로드 스크립트에서 `requests`를 불러올 수 없어 표준 라이브러리 URL 클라이언트를 사용했다. 공개 사진 HTML과 사진 메타데이터 엔드포인트에 직접 요청했을 때는 HTTP 401이 돌아왔다. 검색으로는 공개 작가·이미지 링크를 읽을 수 있었고 CDN 이미지 요청도 성공했다. 이 가운데 장면들에 사용하는 사진 열한 장을 로컬 WebP로 저장했다. 사이트 자체 자산 주소로 이미지를 읽게 하고, 옆에 출처 기록을 남겼다. [사진 출처](../public/images/scroll-editions/middle/sources.json)
+
+사진을 열어 보면서 선정도 바뀌었다. 사원용이라고 잡았던 초기 사진은 실제로 붐비는 야시장 화면이었다. 이를 사원 장식의 사진으로 교체했다. 일반적인 수영장 리조트는 촬영된 태국 정원 주택으로 바꾸었고, 뒤쪽 출판물 그림에는 먼 우주 전경을 대신할 우주비행사 헬멧을 골랐다. 모두 내려받은 이미지를 직접 연 뒤의 판단이었다. 화면은 관측한 전환 구조를 유지하고, 사용자가 허용한 대체 사진의 차이도 함께 드러낸다.
+
+폭보다 높이가 큰 구도에서는 숙소 격자를 두 열로 바꾸고 라벨, 검색 영역과 상세 글자를 키운다. 이 장면의 210개 진행값은 합동 역방향 마크업·자산 검사를 통과했다. 대상 TypeScript 검사와 린트도 통과했다. 최초의 파일 지정 TypeScript 검사는 컴파일러가 개별 파일을 검사할 때 명시적인 설정 우회를 요구해 TS5112로 중단됐다. 같은 격리 검사에 `--ignoreConfig`를 붙여 다시 실행한 결과는 통과였다. 마크업 검사는 구도와 원천 경로를 확인한다. 기본 날짜 선택 창, 세부 터치 동작과 모든 숙소 선택 조합에 대한 기록된 검증은 그보다 한정돼 있다.
+
+### 2026년 12월 7일 · 활자로 만든 눈을 열고 입자로 풀어내기
+
+아홉 번째 구도는 여러 번 모습을 바꾸는 동안에도 기계의 무게감을 유지해야 했다. 닫힌 외장이 홍채를 드러내고, 옆을 본 뒤 관람자 쪽으로 다가와 빛나는 조리개가 된다. 조리개는 별이 되고 먼지처럼 흩어진 다음 주황색 잡지 제목과 표지가 들어온다. 210프레임을 모두 디코딩하고 첫 표본 모음을 살핀 뒤, 88~132프레임과 151~169프레임을 더 촘촘하게 대조했다. 후반의 대조에서는 처음 재현성 시험을 통과했던 오류가 드러났다.
+
+캔버스의 내부 해상도는 900 × 508이고, 720 × 406의 장면 좌표에 1.25배율을 적용한다. 둥근 모서리의 외장, 나사 네 곳, 밀리는 덮개와 방사형 홍채, 짧은 섬유 180개로 눈의 내부를 만든다. 홍채는 원형 클립 뒤에 놓인다. 고정된 씨앗의 문자열을 4.15픽셀 고정폭 글꼴과 4.4픽셀 줄 간격으로 그려 글자 마스크를 한 번 생성한다. 이를 `destination-in`으로 적용하면 명암을 가진 기계가 글자의 행으로 표현된다. [캔버스 렌더러](../components/scroll-editions/mechanical-eye.ts)
+
+외장은 0~8프레임에 나타나고 덮개는 13~34프레임에 열린다. 시선은 39~51프레임에 왼쪽으로 움직이고, 55~65프레임에 돌아오며, 56~67프레임에 오른쪽으로 갔다가 68~81프레임에 다시 중앙을 찾는다. 구간을 제한한 곡선들이 겹치며 홍채가 중앙을 자연스럽게 통과한다. 계산식은 현재 프레임만 사용한다. 되감으면 같은 덮개 틈과 같은 홍채 섬유 배치를 되찾을 수 있다. 장면이 활성화돼 있을 때 캔버스를 그리고, 완성된 잡지 구도가 들어선 뒤에는 그리기를 멈춘다. [React 생명주기](../components/scroll-editions/MiddleScenes.tsx)
+
+최초 확대식은 94~116프레임의 부드러운 전환값에 2.8을 곱해 더했다. 이 값으로는 99프레임에서 외장이 이미 원본보다 훨씬 커졌다. 초기 입자 전환은 151~174프레임에 걸쳐 있어 164프레임에도 채워진 네 갈래 별이 남았다. 파편도 글자 마스크를 통과하므로 주변 먼지가 너무 성기게 보였다. 그 버전의 정방향·역방향 캔버스 시험은 통과했다. 렌더러가 자기 결과를 반복한다는 점은 확인됐지만, 같은 프레임의 그림을 대조하자 시점과 밀도 오류가 드러났다.
+
+확대를 88~101프레임에서 0.18만큼 늘어나는 작은 움직임과, 98~112프레임에서 0.62만큼 늘어나는 움직임으로 바꾸었다. 접근을 두 단계로 나누어 99프레임의 외장이 화면 너비의 약 5분의 4에 머물게 했다. 106프레임에는 홍채가 채워진 조리개로 넘어간다. 반지름은 장면 좌표의 175에서 잠시 208 쪽으로 커졌다가 168 쪽으로 줄어든다. 외장은 119~133프레임에 흐려져, 주변 기계가 떠나기 전에 가운데의 새로운 윤곽이 주인공이 되게 한다.
+
+방사형 초타원으로 윤곽의 연속된 변화를 만들었다. 각 방향의 반지름을 사인·코사인의 절댓값에 거듭제곱을 적용한 합으로 나눈다. 지수가 2이면 원, 1이면 마름모가 되고, 0.59이면 변이 안쪽으로 당겨져 네 갈래를 이룬다. 지수는 112~122프레임과 122~132프레임에 이 값들을 지나며, 윤곽은 192개 구간으로 그린다. 중간 형상도 같은 조절 가능한 도형 안에 포함된다. 색은 137~147프레임에 더 밝아진다. [조리개 계산](../components/scroll-editions/mechanical-eye.ts)
+
+수정한 그리기 순서에서는 외장과 조리개에 먼저 글자 마스크를 적용한다. 이어 빛나는 배경 별 205개와 파편 3,500개를 일반 합성으로 그린다. 파편 1,900개는 별 모양 분포 안에서 출발하고 나머지는 배경 별 주변에서 시작한다. 각 고정 씨앗이 위치, 속도, 크기, 불투명도와 색을 정한다. 중앙 형상과 배경 별을 함께 풀면 더 넓은 먼지 영역을 만들 수 있다. 별은 155~164프레임에 사라진다. 파편의 이동은 156~181프레임까지 이어지고 불투명도는 166~186프레임에 낮아진다.
+
+주황색 제목은 166~185프레임에 열리고 캔버스는 168~188프레임에 흐려진다. 따로 배치한 세 표지는 179~195프레임에 서로 다른 거리와 고정된 기울기로 올라온다. Home 버튼은 18%로 돌아가 눈을 다시 방문하게 한다. 파편의 이동은 저장된 출발점과 현재 진행률로 구하므로 뒤로 이동해도 같은 구름을 다시 구성한다. 글자 마스크는 여러 번 그리는 동안 캐시에 남아 글자의 자리도 안정적으로 유지한다.
+
+실제 그리기 함수를 0·11·33·55·99·132·153·164프레임에서 래스터화해 RGBA 버퍼를 보관한 뒤, 같은 위치를 역순으로 다시 방문했다. 교정 전후 모두 같은 위치의 버퍼가 일치했다. 갱신한 그림에서는 앞쪽 확대 기준점의 외장이 작아지고, 뒤쪽 기준점에서는 별이 열린 입자 구름으로 풀린다. 여덟 표본은 등장, 시선, 확대, 별과 흩어짐을 포함한다. 개별 문자와 표지 사진, 브라우저의 실제 그리기는 해석을 거친 세부 표현으로 남는다. 공개 그림에는 직접 구현한 렌더러의 출력을 담았다.
+
+![눈과 별, 입자 구름을 잇는 수정된 캔버스 표본 여덟 개](images/development/motion-atlas-aperture-refinement.jpg)
+
+<!-- journal:end -->
+
+<a id="motion-atlas-scenes-ten-fourteen-20261207"></a>
+
+<!-- announcement:entry {"anchor":"motion-atlas-scenes-ten-fourteen-20261207","en":"Read the detailed process for the workbench, fruit, prints, portrait and coastal finale.","ko":"작업대·과일·인쇄물·초상·해안 피날레의 제작과 검증을 상세히 기록했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Reconstruct the ceramicist’s gridded workspace and independent photo controls","ko":"도예가의 격자 작업대와 독립적인 사진 조작을 재구성"} -->
+### 7 December 2026 · Scene 10, a ceramicist’s working surface
+
+The tenth chapter begins with a small illustrated artist and a signature against a dusty rose grid. It then opens into a working surface with a pale sidebar, a large two-line name, a handwritten note and scattered photographic prints. Preserving that change of scale required separate layers for the introduction, the grid, the moving contents and the sidebar. The final five studies supplied 1,260 decoded frames. A sixteen-position sheet and enlarged transition frames established this chapter’s sidebar width, photograph angles and sideways travel. [Scene components](../components/scroll-editions/LastScenes.tsx).
+
+The component maps normalized progress to positions 0–209 and evaluates each transition with a bounded cubic smoothstep, `t²(3−2t)`. A horizontal clip reveals the signature over frames 4–25, the smaller role line appears over 20–34, and frames 45–53 crossfade the introduction into the board. The sidebar enters from 105% beyond its own left edge during this last interval. The board and sidebar become interactive after the reveal reaches 90%, keeping early focus traversal aligned with the visible composition. [Scene components](../components/scroll-editions/LastScenes.tsx).
+
+The board’s horizontal movement rises over frames 69–92 and returns over 179–207. Its contents translate by as much as 32% of the available width, while the grid’s background position moves by a separate 150-pixel offset. Between frames 104 and 166, the last two photographs slide inward by 22 percentage points and adjust their vertical positions by different amounts. Six button-backed prints use five local pottery photographs. Each print retains its own rotation, white paper margin, crop and shadow throughout the movement. The name, oval work button and cream note travel with this group. [Scene stylesheet](../components/scroll-editions/last-scenes.css).
+
+Dragging adds a separate offset to the scroll pose. Pointer capture keeps the gesture attached to the board, and the offset is limited to −32% through +26% horizontally and −15% through +15% vertically. Pressing a photograph or a link follows that control’s action directly. A photograph opens an enlarged view with its own close button, while the work button seeks to 72% of the chapter. Reversing scroll restores the scripted composition with the visitor’s current drag offset still applied. These local edits remain while the chapter is mounted and return to their initial values when it is mounted again. [Interaction implementation](../components/scroll-editions/LastScenes.tsx).
+
+Asset selection included failed candidate requests. We inspected the successfully downloaded images, chose suitable clay, vessel and tableware subjects, and removed unused candidates from the release. The retained WebP files are served from the same origin, with their Unsplash source addresses recorded alongside them. The chapter’s reduced-motion position is 64%, which shows the working surface. Its 210 React samples produced 152 distinct markup outputs, and the opening and middle samples matched when revisited. Targeted lint and the full TypeScript check also passed during implementation. Per-photograph browser interaction coverage and exact photographic equivalence remain outside the recorded verification. [Photographic sources](../public/images/scroll-editions/studio/sources.json).
+
+<!-- announcement:record {"en":"Connect four illustrated smoothie compositions to one reversible scroll position","ko":"네 가지 스무디 구도를 하나의 되돌릴 수 있는 스크롤 위치에 연결"} -->
+### 7 December 2026 · Scene 11, four fruit compositions across one continuous surface
+
+The eleventh study keeps a bottle near the centre of each composition while large fruit names, foreground fruit and the coloured background travel sideways together. Four palettes distinguish the flavours. The photographic reference informed the scale, colour and placement of the product, while the implemented bottles, labels, fruit and leaves are individually authored SVG elements. The composition has a central bottle, a large title behind it, seven surrounding fruit placements and navigation above and below. [Fruit and bottle artwork](../components/scroll-editions/FruitLabel.tsx).
+
+A single horizontal shift is the sum of three smoothsteps over frames 54–78, 108–130 and 155–179. Its value advances from zero to three. Each flavour’s panel translates by its index minus this shift, multiplied by 100% of the stage width. Only panels within one width of the current shift are rendered. Between transitions this leaves one composition, and during a transition it allows the two neighbouring compositions to meet along a continuous moving edge. The heading has its own short entry over frames 0–16. A bounded sinusoidal displacement based on progress gives the fruit slightly different lateral movement according to each placement’s index. [Scene components](../components/scroll-editions/LastScenes.tsx).
+
+The bottle combines a gradient-filled body with clipped texture and reflected-light marks, a threaded lid, a rounded paper label and three leaves. Gradient stops provide the dark edges, reflected light and central colour of the liquid. A deterministic set of 240 small marks supplies texture inside the contour, and twenty-two short strokes describe the lid. The fruit illustration appears both around the bottle and as a smaller mark on its label. Each SVG instance obtains a React-generated identifier for gradients and clipping paths. These identifiers distinguish the paint definitions of two flavours during a wipe. The artwork’s organic detail is an approximation produced by these paths and gradients. [SVG implementation](../components/scroll-editions/FruitLabel.tsx).
+
+The selected flavour comes from the rounded shift value, and its named button exposes that selection through `aria-pressed`. The four buttons seek to frames 0, 85, 135 and 189 through the shared chapter navigation context. Previous and next controls wrap around the four choices. The ingredient panel has local open state. The four named flavour buttons close it before seeking, while the previous and next arrows leave that state unchanged. Its text reads the currently selected flavour, so moving the scroll position or using an arrow while it is open also updates the displayed ingredients. The header and footer enter at separate intervals and use `inert` during their early hidden state. [Navigation context](../components/scroll-editions/useSceneSeek.ts).
+
+The chapter controller supplies the same fraction for forward and reverse travel, and the layer equations reproduce the corresponding transition in either direction. Reduced motion chooses the 47% pose, showing the green composition. All 210 sampled positions produced distinct static markup, and both revisit samples matched. The production Chrome pass subsequently selected Kiwi and observed its button become pressed. That observation adds a directly tested product-selection action. Frame rate on physical phones, complete ingredient-panel keyboard coverage and a pixel-level match against the photographic product remain unmeasured. [Production verification](verification.md).
+
+<!-- announcement:record {"en":"Move independent poster cards from two orbits through a folded stack into a wall","ko":"독립된 포스터를 두 궤도와 접힌 묶음을 거쳐 벽면으로 전개"} -->
+### 7 December 2026 · Scene 12, printed work gathering and unfolding
+
+The twelfth study changes the spatial arrangement of printed work several times. Small posters circulate around two large headings, approach one another as a folded circular stack, and expand toward a tilted wall beside a closing statement. The source’s 720 × 450 composition has more height relative to its width than the neighbouring 720 × 406 studies. The orbit, introductory type, navigation, small text and final wall occupy separate layers against its black field. The nine poster designs combine local photographs with live headings and captions, allowing the printed faces to remain sharp during the CSS transforms. [Scene components](../components/scroll-editions/LastScenes.tsx).
+
+Thirty-two card nodes share a repeatable angular arrangement. The alternating index chooses an outer or inner orbit, while the remaining index advances in steps of π/8. The angle also receives a five-radian contribution across the chapter’s progress and a small phase offset between rings. Before the stack forms, every other pair is visible, yielding sixteen visible cards with room around the headlines. The other sixteen appear as the stack develops. This density adjustment was made during implementation after the initial card arrangement was assembled. Nine poster records provide blue, cream, lilac, paper and sky treatments across the repeated faces. [Poster implementation](../components/scroll-editions/LastScenes.tsx).
+
+Frames 0–28 reveal the opening. Between frames 98 and 124, each card interpolates from its orbital position toward a centre at roughly half the stage width, with its sideways position derived from sine and its height and stacking order derived from cosine. Rotation around the vertical axis brings the cards toward their folded arrangement, while the opening headings and navigation fade. The next interpolation, over 146–180, moves cards toward grid positions, changes their tilt and reduces the vertical-axis rotation. A separate ending layer appears over 161–184, replacing the remaining orbit with the final composition through overlapping opacity curves. [Scene components](../components/scroll-editions/LastScenes.tsx).
+
+The ending wall contains sixty-four poster faces arranged in eight columns and eight rows. Its parent receives a 33-degree horizontal-axis rotation and a −24-degree in-plane rotation, creating the diagonal receding surface visible on the left. The adjacent title and small paragraphs occupy a separate right-hand region. The library controls seek to meaningful positions in the same chapter, and the closing button returns to the opening collection at 24%. The closing layer becomes interactive once its appearance is established, while the introductory navigation becomes inert after the stack has nearly formed. [Scene stylesheet](../components/scroll-editions/last-scenes.css).
+
+Revisiting a position recomputes each card’s translation, rotation, opacity, blur and order from its index and the supplied fraction. The 210-position React pass produced 210 distinct markup outputs, with matching opening and middle samples on return. The reduced-motion selection is 34%, leaving the visible orbital collection as the representative pose. Lint and TypeScript accepted the implementation, and the completed exhibition passed the release build’s broader gates. These checks establish finite transforms and consistent generated structure. The record has no isolated GPU frame-time measurement for the sixty-four-card ending wall, and it has no production-browser traversal of every individual card angle. [Release verification](verification.md).
+
+<!-- announcement:record {"en":"Fit the rotating halftone portrait, refine its shading and verify mobile clearance","ko":"회전 망점 초상의 형상과 명암을 맞추고 모바일 여백을 검증"} -->
+### 7 December 2026 · Scene 13, a rotating portrait with a measured mobile frame
+
+The thirteenth source contains 420 frames at sixty frames per second. Its large pink portrait turns across a dark brown field while the corner typography stays in place. Hair, facial relief and lace carry much of the image’s detail, so a generic rotating solid would lose the study’s character. We examined fourteen angular landmarks and built a sampled surface from measured silhouettes and broad tonal observations. The reconstruction uses two hundred samples around each of 185 vertical rows. The resulting 37,000 vertices provide a continuous surface whose rotation can be evaluated at any intermediate scroll position. [Portrait renderer](../components/scroll-editions/Sculpture.tsx).
+
+The geometry file contains exactly 296,000 bytes. Each vertex occupies eight signed bytes, comprising two horizontal-plane coordinates and six coefficients that describe its directional tone. The renderer uploads these attributes as normalized signed values and generates the vertical coordinate from the row index. Six cosine terms evaluate tone over the measured yaw interval. The first coefficient is constant, and the remaining terms use the first through fifth multiples of the phase. This compact one-dimensional cosine basis preserves broad changes in the visible shading as the portrait turns. The sampled relief and tonal basis approximate the sculpted detail available in the source. [Portrait geometry](../public/images/scroll-editions/studio/portrait.relief).
+
+Adjacent rows are connected by two triangles per horizontal interval, with wraparound at the last column. This produces 73,600 triangles and uses 16-bit indices because the vertex count fits their range. The fourteen frame landmarks map from −52 degrees at the opening to +97 degrees at the ending. `yawAt` clamps the incoming fraction and interpolates linearly between neighbouring landmarks. The vertex shader rotates the horizontal coordinates, applies the stage aspect ratio, and keeps depth available for hidden-surface testing. One geometry serves the turn as its angle and tone change with scroll. [Portrait renderer](../components/scroll-editions/Sculpture.tsx).
+
+The first rendered version looked too pale through the hair and lace. The optical refinement rotated the screen used to place the halftone dots, widened the visual separation between dark gaps and pale marks, and introduced a small surface-dependent variation in dot size. The final fragment shader combines the interpolated tone with the dot pattern before mixing brown and pink. Five sampled poses were measured inside the silhouette using a 9 × 9 minimum-value filter on the alpha mask, an erosion of roughly four pixels along either axis. Their mean-luminance differences improved from 23.7–31.0 to 0.5–4.5 on the 255-level scale. This measurement describes average tone in those five poses. The individual hair and garment shapes remain reconstructed approximations. [Recorded optical correction](portfolio-development-log.md#motion-atlas-optics-20261207).
+
+Resource handling follows the chapter’s active state. An active portrait fetches its local binary data, checks the exact byte count, compiles both shaders and links their program. A successful draw reveals the canvas over a locally rendered fallback. The pixel ratio is limited to 1.6, and a resize observer redraws at the current angle after a size change. Context loss reveals the fallback and stops calls through the stored draw function. Restoration rebuilds the rendering resources. Leaving the active chapter cancels the request, disconnects the observer and deletes the buffers, shaders and program. [Portrait renderer](../components/scroll-editions/Sculpture.tsx).
+
+Horizontal pointer dragging is connected to native chapter seeking. The gesture stores the starting pointer position and progress, then applies horizontal displacement divided by the stage width, multiplied by 1.17 and bounded to the chapter range. Four top navigation controls choose distinct portrait angles, and the next link moves to Scene 14. The representative reduced-motion pose is 28%. Forward and reverse scroll therefore return to the same angle calculation, while a paused scroll leaves the portrait at its current pose. In offscreen Mesa, the actual shaders rendered five angles from the stored mesh and produced matching pixel buffers for the four angles revisited on the return pass. [Measured portrait renderings](images/development/motion-atlas-portrait-angles.jpg).
+
+The first production inspection exposed a separate narrow-screen defect. Chrome at 390 × 844 showed a portrait that filled nearly the whole width and cropped the shoulders. The desktop projection scales its world coordinates using canvas height, so the tall mobile surface enlarged the horizontal silhouette. We corrected the CSS framing by centring the shared canvas and fallback container at 48% of the chapter height and limiting its height to `min(82cqw,51cqh)`. The title and closing line moved into separate bands above and below that container, and the small numerical labels received their own positions. The rule applies when the chapter’s aspect ratio is at most one. [Responsive portrait rules](../components/scroll-editions/last-scenes.css).
+
+We then projected all 37,000 vertices through 420 yaw samples at five stage sizes, 386 × 788, 320 × 568, 430 × 932, 768 × 1024 and 600 × 600. Each size contained the horizontal silhouette and left positive space between the projected surface and the two headings. At 386 × 788, the projected mesh occupied x = 46.2–373.7 and y = 248.1–535.7. Its analytically estimated heading clearances were 90.4 and 86.7 pixels. A later production Chrome measurement observed the canvas box itself at 386 × 317, from y = 276 to 592. The upper heading ended at y = 214 and the lower began at y = 678, giving directly observed box clearances of 62 and 86 CSS pixels. The different measurements retain their respective geometric and browser coordinate systems. [Production browser measurements](verification.md).
+
+The React-only sampling produced one identical canvas markup structure across all 420 positions because rotation takes place in its effect and GPU program. The separate shader rendering and browser measurements supplied the necessary visual evidence for that structure. The production mesh also returned HTTP 200 with a digest matching the stored binary. Lint and full TypeScript verification passed during implementation, and the corrected combined release passed 146 tests after the parallel exhibition was integrated. Fine-detail likeness across every source frame and rendering performance on a physical mobile GPU remain unmeasured. [Production verification](verification.md).
+
+<!-- announcement:record {"en":"Reuse the coastal motion model for the final fan, cloud, camera and closing line","ko":"해안 모션 모델을 재사용해 마지막 사진 부채와 구름·카메라·문장을 연결"} -->
+### 7 December 2026 · Scene 14, from the photographic fan into the camera
+
+The closing study already had a closely related implementation in the portfolio’s separate coastal exhibition. We read its earlier journal and motion model, then reused the pure `sample` function and the existing camera SVG inside the new chapter. This preserved the established card and lens landmarks while allowing the combined exhibition’s native scroll controller to supply progress. Six local photographs cover shore, shell, sail, foam, distant scenery and wave subjects, with a seventh cloud photograph behind the camera. Their bytes were downloaded and inspected during this implementation, and their source addresses accompany the local assets. [Coastal motion model](../app/third-portfolio/shoreline-motion/motion.mjs).
+
+The opening fan uses each card’s offset from the centre to calculate horizontal spread, vertical curvature and rotation. Staggered entry intervals lift the cards from below the viewport, beginning near frame 4 and settling near frame 24. The title begins resolving its letter slots over frames 13–48, with small symbols occupying the approaching positions. Around frames 62–77, the two halves of the fan move toward opposite edges and expose the central statement. The statement itself appears over 72–83. Each card retains independent positioning and a perspective rotation, so reversing near the split lets the two groups join the fan again. [Final chapter implementation](../components/scroll-editions/LastScenes.tsx).
+
+The next movement draws the cards inward over 94–101, changes their photographic order over 95–104, and returns them to a lower fan over 101–111. A second image layer on each card carries the reorder crossfade. Frames 134–145 expand the cloud panel from a fifth of the stage size until it covers the viewport, while the earlier statement and cards fade. The corner captions enter separately over 149–157 and 153–161. The Atlas chapter presents the cloud through CSS scale and background-position movement. Its camera is a vector assembly of casing, flash, lens and film slot reused from the existing exhibit. [Camera artwork](../app/third-portfolio/shoreline-motion/Camera.tsx).
+
+The lens grows exponentially from scale one to forty-four over frames 172–179. A dark cover rises over 176–180, followed by a line of large horizontal text whose opacity settles over 184–190 and whose travel continues through 209. The navigation switches to its light-on-dark treatment once the dark cover exceeds its threshold. Its six controls seek to frames 2, 82, 112, 156, 177 and 201, and the central call to action seeks to the camera captions. The statement’s controls become interactive when its opacity reaches 70%. All these destinations go through the same context used by the preceding chapters. [Final chapter implementation](../components/scroll-editions/LastScenes.tsx).
+
+This reuse also carries the known reverse-scroll behaviour of the coastal pose calculation into the combined page. All 210 sampled positions produced distinct markup, with matching opening and middle states on return. The image-path check resolved every local photograph, and the completed route passed the shared build and export gates. Reduced motion chooses 34%, close to the moment when the fan begins opening around the statement. The local photographs differ from the supplied imagery, and the vector camera is an authored reconstruction. A new whole-scene pixel comparison and an isolated production-browser run through the closing lens were outside the recorded pass. [Source photographs](../public/images/scroll-editions/studio/sources.json).
+
+<!-- journal:ko -->
+### 2026년 12월 7일 · 장면 10, 도예가의 작업대
+
+열 번째 장면은 차분한 장밋빛 격자 위의 작은 작가 그림과 서명으로 시작한다. 이어 밝은 사이드바, 두 줄로 크게 적힌 이름, 손글씨 메모, 흩어진 사진이 놓인 작업대로 펼쳐진다. 크기가 바뀌는 이 전환을 살리기 위해 도입부와 격자, 움직이는 내용물, 사이드바를 각각의 레이어로 두었다. 마지막 다섯 자료에서는 총 1,260프레임을 디코딩했다. 이 장면은 열여섯 시점을 모은 이미지와 전환부 확대 화면으로 사이드바 너비, 사진 각도, 가로 이동량을 확인했다. [장면 컴포넌트](../components/scroll-editions/LastScenes.tsx).
+
+컴포넌트는 정규화된 진행도를 0~209 위치로 환산하고, 각 전환에 범위가 제한된 3차 smoothstep인 `t²(3−2t)`를 적용한다. 가로 클립이 4~25프레임에 서명을 드러내고 작은 직업 표시는 20~34프레임에 나타난다. 45~53프레임에는 도입부와 작업대를 교차시켜 보여 준다. 이 마지막 구간에서 사이드바는 자신의 너비를 기준으로 왼쪽 바깥 105% 위치에서 들어온다. 작업대와 사이드바의 조작은 등장 진행도가 90%를 넘은 뒤 활성화해, 초반 키보드 포커스가 실제로 보이는 구도와 맞도록 했다. [장면 컴포넌트](../components/scroll-editions/LastScenes.tsx).
+
+작업대의 가로 이동은 69~92프레임에 커지고 179~207프레임에 돌아온다. 내용물은 가용 너비의 최대 32%만큼 이동하고 격자 배경은 별도로 최대 150픽셀의 위치 차이를 받는다. 104~166프레임에는 마지막 사진 두 장이 안쪽으로 22퍼센트포인트 이동하며 각각 다른 양만큼 위아래 위치를 바꾼다. 버튼으로 만든 사진 여섯 장에 로컬 도예 사진 다섯 개를 배치했다. 각 사진의 기울기, 흰 종이 여백, 이미지 크롭과 그림자는 움직이는 동안 유지된다. 큰 이름과 타원형 작업 보기 버튼, 크림색 메모도 같은 그룹에 속해 이동한다. [장면 스타일시트](../components/scroll-editions/last-scenes.css).
+
+직접 끌기는 스크롤로 정해진 구도에 별도 오프셋을 더한다. 포인터 캡처가 제스처를 작업대에 붙잡아 두며, 오프셋은 가로 −32%~+26%, 세로 −15%~+15%로 제한했다. 사진이나 링크를 누르면 해당 요소의 동작을 곧바로 수행한다. 사진을 누르면 닫기 버튼이 있는 확대 보기가 열리고, 작업 보기 버튼은 장면의 72% 지점으로 이동한다. 스크롤을 되감으면 관람자가 직접 끌어 둔 오프셋을 적용한 채 정해진 구도가 돌아온다. 이러한 로컬 조작 상태는 장면이 마운트된 동안 유지되고 다시 마운트되면 초기값으로 돌아간다. [상호작용 구현](../components/scroll-editions/LastScenes.tsx).
+
+사진 후보를 고르는 과정에서 일부 요청이 실패했다. 정상적으로 받은 이미지를 직접 확인해 물레, 용기, 식기 소재를 고르고 사용하지 않는 후보는 공개 결과에서 정리했다. 채택한 WebP는 사이트와 같은 출처에서 제공하며, 옆 파일에 Unsplash 원본 주소를 기록했다. 동작 줄이기의 대표 위치는 작업대가 보이는 64%다. React로 210개 위치를 렌더링했을 때 서로 다른 마크업 152개가 나왔고, 시작과 중간을 다시 방문했을 때 각각 일치했다. 구현 당시 대상 파일 린트와 저장소 전체 TypeScript 검사도 통과했다. 사진 하나하나를 브라우저로 조작하는 검사와 대체 사진의 정확한 시각적 일치 여부는 기록된 검증 범위 밖에 있다. [사진 출처](../public/images/scroll-editions/studio/sources.json).
+
+### 2026년 12월 7일 · 장면 11, 이어진 화면을 가로지르는 네 가지 과일 구도
+
+열한 번째 장면은 구도마다 병을 중앙 가까이에 놓고 큰 과일 이름과 전경의 과일, 배경색을 함께 가로로 움직인다. 네 가지 팔레트로 맛을 구분했다. 사진으로 된 레퍼런스는 제품의 크기와 색, 배치를 정하는 근거로 사용했고, 구현에 쓰는 병과 라벨, 과일, 잎은 독립된 SVG 요소로 직접 그렸다. 중앙의 병 뒤에 큰 제목이 있고, 주변에는 과일 일곱 개를 배치하며 위아래에 탐색 조작부를 둔다. [과일과 병 그림](../components/scroll-editions/FruitLabel.tsx).
+
+가로 이동량 하나는 54~78, 108~130, 155~179프레임에 걸친 smoothstep 세 개의 합이다. 이 값은 0에서 3까지 진행한다. 맛별 패널은 자신의 인덱스에서 이동량을 뺀 값에 무대 너비의 100%를 곱한 만큼 이동한다. 현재 이동량에서 한 화면 너비 이내에 있는 패널만 렌더링한다. 전환 사이에는 구도 하나가 남고, 전환 중에는 이웃한 두 구도의 경계가 이어져 이동한다. 큰 제목에는 0~16프레임의 짧은 등장 구간이 따로 있다. 진행도에 따른 제한된 사인파 변위와 배치 인덱스를 사용해 과일마다 가로 움직임에 작은 차이를 주었다. [장면 컴포넌트](../components/scroll-editions/LastScenes.tsx).
+
+병은 그라데이션으로 채운 본체와 그 안으로 잘라 넣은 질감·반사광, 나사산이 있는 뚜껑, 모서리가 둥근 종이 라벨, 잎 세 장을 합쳐 만든다. 그라데이션 지점으로 내용물 가장자리의 어두움과 반사광, 가운데 색을 표현했다. 항상 같은 위치에 생기는 작은 점 240개가 외곽선 안쪽에 질감을 주고 짧은 선 스물두 개가 뚜껑의 결을 만든다. 과일 그림은 병 주변과 라벨의 작은 표시 양쪽에 사용한다. 각 SVG 인스턴스는 React가 생성한 식별자로 그라데이션과 클리핑 경로를 구분한다. 이 식별자는 가로 전환 도중 같은 문서에 있는 두 맛의 채색 정의를 구별해 준다. 그림의 유기적인 세부 표현은 이러한 경로와 그라데이션으로 만든 근사 결과다. [SVG 구현](../components/scroll-editions/FruitLabel.tsx).
+
+선택된 맛은 가로 이동량을 반올림해 정하고 해당 이름 버튼에 `aria-pressed`로 표시한다. 버튼 네 개는 공용 장면 탐색 컨텍스트를 거쳐 0, 85, 135, 189프레임으로 이동한다. 이전·다음 버튼은 네 가지 선택지를 순환한다. 재료 패널은 열림 여부를 로컬 상태로 가진다. 이름이 붙은 맛 버튼 네 개는 패널을 닫고 이동하지만, 이전·다음 화살표는 그 상태를 유지한다. 패널의 글은 현재 선택된 맛에서 읽으므로 열린 채로 스크롤하거나 화살표로 이동해도 재료 표시가 바뀐다. 위쪽과 아래쪽 조작부는 서로 다른 구간에 등장하며 초기의 숨겨진 상태에서는 `inert`를 사용한다. [탐색 컨텍스트](../components/scroll-editions/useSceneSeek.ts).
+
+장면 컨트롤러는 정방향과 역방향에 같은 진행도 값을 공급하며 레이어 계산식은 양쪽 방향에서 해당 전환을 재현한다. 동작 줄이기는 녹색 구도가 나타나는 47% 위치를 선택한다. 표본 위치 210개는 모두 서로 다른 정적 마크업을 만들었고 다시 방문한 두 위치도 일치했다. 이후 운영 Chrome 검사에서는 Kiwi를 선택해 해당 버튼이 눌린 상태로 바뀌는 것을 확인했다. 이 관찰로 제품 선택 동작 하나를 직접 검증했다. 실제 휴대전화의 프레임 속도, 재료 패널의 전체 키보드 조작, 사진으로 표현된 원본 제품과의 화소 단위 일치 여부는 측정되지 않았다. [운영 검증 기록](verification.md).
+
+### 2026년 12월 7일 · 장면 12, 모였다 펼쳐지는 인쇄물
+
+열두 번째 장면은 인쇄물의 공간 배치를 여러 번 바꾼다. 작은 포스터가 두 개의 큰 제목 주위를 돌고, 접힌 원형 묶음으로 가까워졌다가 마지막 문구 옆의 기울어진 벽면으로 펼쳐진다. 원본은 720 × 450 구도여서 이웃한 720 × 406 장면보다 너비에 비해 높이가 크다. 궤도, 도입 문구, 탐색 조작부, 작은 글과 마지막 벽면을 검은 바탕 위 별도 레이어에 두었다. 포스터 아홉 종류는 로컬 사진에 실제 제목과 설명 글자를 결합해 CSS 변환 중에도 인쇄면의 글자를 선명하게 유지한다. [장면 컴포넌트](../components/scroll-editions/LastScenes.tsx).
+
+카드 노드 서른두 개가 재현 가능한 각도 배치를 공유한다. 번갈아 나오는 인덱스로 바깥·안쪽 궤도를 고르고, 나머지 인덱스로 π/8씩 각도를 높인다. 여기에 장면 진행 전체에 걸쳐 5라디안의 회전을 더하고 두 고리 사이에는 작은 위상 차이를 준다. 묶음이 형성되기 전에는 한 쌍씩 건너뛰어 열여섯 장을 보이게 하므로 제목 주변에 공간이 생긴다. 나머지 열여섯 장은 묶음이 만들어질 때 나타난다. 이 밀도 조정은 초기 카드 배치를 만든 뒤 구현 과정에서 추가했다. 포스터 데이터 아홉 개가 반복되는 인쇄면에 파랑, 크림, 연보라, 종이색과 하늘색 구성을 공급한다. [포스터 구현](../components/scroll-editions/LastScenes.tsx).
+
+0~28프레임에는 첫 구도가 나타난다. 98~124프레임에는 각 카드가 기존 궤도에서 무대 너비의 절반 부근으로 모인다. 이때 가로 위치는 사인값에서, 높이와 앞뒤 표시 순서는 코사인값에서 구한다. 세로 축 회전이 카드들을 접힌 배치로 돌리는 동안 첫 제목과 탐색 조작부가 사라진다. 다음 보간 구간인 146~180프레임에는 카드를 격자 위치로 옮기고 기울기를 바꾸며 세로 축 회전을 줄인다. 별도의 마지막 레이어는 161~184프레임에 나타나고, 겹쳐지는 불투명도 곡선으로 남은 궤도와 마지막 구도를 이어 준다. [장면 컴포넌트](../components/scroll-editions/LastScenes.tsx).
+
+마지막 벽면은 여덟 열과 여덟 행에 포스터 예순네 장을 배치한다. 그 부모 요소에 가로 축 33도, 화면 평면 안에서 −24도 회전을 적용해 왼쪽의 비스듬히 멀어지는 면을 만든다. 옆의 큰 제목과 작은 문단은 오른쪽 독립 영역을 차지한다. 라이브러리 조작부는 같은 장면의 주요 위치로 이동하고, 마지막 버튼은 24%의 첫 컬렉션으로 돌아간다. 마지막 레이어의 등장이 충분히 진행되면 조작할 수 있게 하고, 첫 탐색 조작부는 카드 묶음이 거의 완성되면 inert 상태로 바꾼다. [장면 스타일시트](../components/scroll-editions/last-scenes.css).
+
+같은 위치를 다시 방문하면 카드마다 인덱스와 전달된 진행도로 이동, 회전, 불투명도, 흐림과 표시 순서를 다시 계산한다. React로 210개 위치를 검사했을 때 서로 다른 마크업 210개가 나왔고, 되돌아간 첫 위치와 중간 위치도 일치했다. 동작 줄이기의 대표 구도는 궤도 위 컬렉션이 보이는 34%다. 린트와 TypeScript가 구현을 통과시켰고 전체 전시는 릴리스 빌드의 공통 검사를 거쳤다. 이 검사들은 유한한 변환값과 일관된 생성 구조를 확인한다. 예순네 장이 놓인 마지막 벽면의 GPU 프레임 시간은 개별 측정한 기록이 없고, 운영 브라우저로 카드의 모든 각도를 순회한 기록도 없다. [릴리스 검증](verification.md).
+
+### 2026년 12월 7일 · 장면 13, 모바일 구도까지 측정한 회전 초상
+
+열세 번째 자료는 초당 60프레임으로 총 420프레임이다. 짙은 갈색 바탕에서 분홍색의 큰 초상이 회전하며 모서리의 문구는 자리를 지킨다. 머리카락과 얼굴의 굴곡, 레이스가 그림의 세부를 이루므로 이 형상을 유지하는 일이 중요했다. 각도의 기준점 열네 곳을 살피고 실루엣 측정과 넓은 명암의 관찰값으로 표본 표면을 만들었다. 세로 185개 행마다 둘레를 따라 표본 200개를 둔다. 이렇게 생긴 꼭짓점 37,000개는 연속된 표면을 이루며 스크롤의 중간 위치에서도 회전을 계산할 수 있다. [초상 렌더러](../components/scroll-editions/Sculpture.tsx).
+
+기하 파일의 크기는 정확히 296,000바이트다. 꼭짓점 하나는 부호 있는 8바이트를 사용하며 수평면 좌표 두 개와 보는 방향에 따른 농도를 나타내는 계수 여섯 개로 이루어진다. 렌더러는 이 속성을 정규화된 부호 값으로 업로드하고 행 인덱스에서 높이 좌표를 만든다. 측정한 좌우 회전 범위에서 코사인 항 여섯 개로 농도를 계산한다. 첫 번째 계수는 상수이고 나머지는 위상의 1배부터 5배까지를 사용한다. 이 작은 1차원 코사인 기저는 초상이 돌아갈 때 보이는 넓은 명암의 변화를 유지한다. 표본으로 만든 표면과 농도 기저는 원본에서 확인한 조각의 세부를 근사한다. [초상 기하 데이터](../public/images/scroll-editions/studio/portrait.relief).
+
+이웃하는 두 행은 가로 구간마다 삼각형 두 개로 연결하고 마지막 열은 첫 열로 이어 준다. 따라서 삼각형은 73,600개이며 전체 꼭짓점 수가 범위 안에 들어가므로 16비트 인덱스를 사용한다. 프레임 기준점 열네 개는 첫 위치의 −52도부터 마지막의 +97도까지 대응한다. `yawAt`은 전달받은 진행도를 범위 안으로 제한하고 이웃한 기준점 사이를 선형 보간한다. 정점 셰이더는 수평 좌표를 회전하고 무대 종횡비를 적용하며 가려지는 면을 판별할 깊이를 유지한다. 같은 기하를 사용하는 동안 각도와 농도가 스크롤에 따라 바뀐다. [초상 렌더러](../components/scroll-editions/Sculpture.tsx).
+
+처음 렌더링한 결과에서는 머리카락과 레이스가 지나치게 밝았다. 명암을 교정하면서 망점을 배치하는 격자를 회전하고 어두운 틈과 밝은 점의 구분을 넓혔다. 표면 위치에 따라 점 크기를 조금 바꾸는 값도 추가했다. 최종 프래그먼트 셰이더는 보간한 농도와 점무늬를 합친 뒤 갈색과 분홍색을 섞는다. 표본 자세 다섯 개에서 알파 마스크에 9×9 최소값 필터를 적용하고 각 축 방향으로 약 4픽셀 안쪽의 평균 밝기를 측정했다. 255단계 밝기 척도의 차이는 23.7~31.0에서 0.5~4.5로 줄었다. 이 수치는 측정한 다섯 자세의 평균 농도를 설명한다. 머리카락과 옷의 개별 형태는 재구성한 근사 형상이다. [명암 교정 당시 기록](portfolio-development-log.md#motion-atlas-optics-20261207).
+
+자원 관리는 장면 활성 상태를 따른다. 활성화된 초상은 로컬 바이너리를 받아 정확한 바이트 수를 검사하고 셰이더 두 개를 컴파일한 뒤 프로그램으로 연결한다. 그리기에 성공하면 자체 렌더링한 대체 그림 위로 캔버스를 드러낸다. 화소 배율은 최대 1.6으로 제한하며 크기 관찰자는 화면 치수가 바뀔 때 현재 각도를 다시 그린다. WebGL 컨텍스트가 손실되면 대체 그림을 드러내고 저장된 그리기 함수를 통한 호출을 중단한다. 복구 시에는 렌더링 자원을 다시 만든다. 활성 구간을 벗어나면 요청을 취소하고 크기 관찰자를 해제하며 버퍼와 셰이더, 프로그램을 삭제한다. [초상 렌더러](../components/scroll-editions/Sculpture.tsx).
+
+가로로 끄는 포인터 동작은 네이티브 장면 이동에 연결했다. 제스처가 시작된 포인터 위치와 진행도를 저장한 뒤, 가로 변위를 무대 너비로 나누고 1.17을 곱해 장면 범위 안으로 제한한다. 상단 조작부 네 개는 서로 다른 초상 각도를 선택하고, 다음 링크는 장면 14로 이동한다. 동작 줄이기의 대표 위치는 28%다. 정방향과 역방향 스크롤 모두 같은 각도 계산으로 돌아가며 스크롤을 멈추면 그 자세가 유지된다. 오프스크린 Mesa에서 실제 셰이더와 저장된 메시로 각도 다섯 개를 그렸고, 되돌아오며 다시 방문한 각도 네 개의 픽셀 버퍼가 각각 일치했다. [측정한 초상 렌더링](images/development/motion-atlas-portrait-angles.jpg).
+
+첫 운영 검사에서는 작은 세로 화면의 별도 문제가 드러났다. 390 × 844 Chrome 화면에서 초상이 가로폭을 거의 채우며 어깨가 잘렸다. 데스크톱 투영은 캔버스 높이로 월드 좌표의 크기를 정하므로, 긴 모바일 무대에서 실루엣이 가로로도 커진 것이 원인이었다. 캔버스와 대체 이미지가 공유하는 컨테이너를 장면 높이의 48% 지점에 가운데 정렬하고 높이를 `min(82cqw,51cqh)`로 제한해 구도를 고쳤다. 제목과 마지막 문구는 컨테이너 위아래의 별도 영역으로 옮기고 작은 숫자 표기도 각각 자리를 정했다. 이 규칙은 장면 종횡비가 1 이하일 때 적용한다. [초상의 반응형 규칙](../components/scroll-editions/last-scenes.css).
+
+이어서 386 × 788, 320 × 568, 430 × 932, 768 × 1024, 600 × 600의 무대 크기 다섯 가지에서 꼭짓점 37,000개를 420개 좌우 회전 표본에 걸쳐 모두 투영했다. 모든 크기에서 실루엣의 가로 범위가 화면 안에 들어오고 표면과 위아래 제목 사이에 양의 여백이 남았다. 386 × 788에서는 투영된 메시가 x = 46.2~373.7, y = 248.1~535.7에 놓였다. 계산한 제목 간격은 90.4픽셀과 86.7픽셀이었다. 이후 운영 Chrome에서 직접 읽은 캔버스 박스는 386 × 317이며 y = 276부터 592까지였다. 위 제목은 y = 214에서 끝났고 아래 제목은 y = 678에서 시작해 박스와의 실제 간격은 62 CSS픽셀과 86 CSS픽셀이었다. 각각 기하 계산과 브라우저에서 얻은 좌표계에 속하는 값으로 기록했다. [운영 브라우저 측정](verification.md).
+
+React만 사용한 표본 검사는 420개 위치 모두에서 같은 캔버스 마크업 구조를 출력한다. 회전은 effect와 GPU 프로그램에서 이루어지기 때문이다. 별도로 실행한 셰이더 렌더링과 브라우저 치수 측정이 이 구조의 시각적 검증을 보완했다. 운영 주소의 메시도 HTTP 200으로 응답했고 저장된 바이너리와 해시가 일치했다. 구현 중 린트와 저장소 전체 TypeScript 검사가 통과했으며, 병렬 전시를 포함해 교정한 릴리스에서는 시험 146개가 통과했다. 원본 모든 프레임에 대한 세부 형태의 일치와 실제 모바일 GPU의 렌더링 성능은 측정되지 않았다. [운영 검증](verification.md).
+
+### 2026년 12월 7일 · 장면 14, 사진 부채에서 카메라 안으로
+
+마지막 자료와 밀접한 구현이 포트폴리오의 독립된 해안 전시에 이미 있었다. 이전 개발기와 모션 모델을 읽은 뒤, 순수 함수 `sample`과 기존 카메라 SVG를 새 장면에서 재사용했다. 카드와 렌즈의 기존 기준점을 유지하면서 합본 전시의 네이티브 스크롤 컨트롤러가 진행도를 공급하도록 했다. 해변, 조개, 돛배, 포말, 먼 풍경, 파도를 소재로 한 로컬 사진 여섯 장을 쓰고 카메라 뒤에는 일곱 번째 구름 사진을 배치했다. 이번 구현에서 사진 바이트를 내려받아 직접 확인했으며 로컬 자산 옆에 원본 주소를 기록했다. [해안 모션 모델](../app/third-portfolio/shoreline-motion/motion.mjs).
+
+처음의 사진 부채는 카드마다 가운데에서 떨어진 정도로 가로 펼침, 세로 곡률과 회전을 계산한다. 시간차를 둔 등장 구간은 약 4프레임부터 카드를 화면 아래에서 끌어올려 24프레임 무렵 자리를 잡게 한다. 제목은 13~48프레임에 글자 슬롯을 채우며, 글자가 나타나기 직전의 위치에는 작은 기호를 둔다. 약 62~77프레임에는 부채의 양쪽 절반이 서로 반대 가장자리로 이동해 가운데 문구를 드러낸다. 문구 자체는 72~83프레임에 나타난다. 각 카드의 위치와 원근 회전이 독립적으로 계산되므로 갈라지는 지점 근처에서 스크롤을 되감으면 두 무리가 다시 부채로 모인다. [마지막 장면 구현](../components/scroll-editions/LastScenes.tsx).
+
+다음 움직임은 94~101프레임에 카드를 안쪽으로 모으고 95~104프레임에 사진 순서를 바꾸며 101~111프레임에 아래쪽 부채로 돌려놓는다. 카드마다 두 번째 이미지 레이어가 순서 변경의 교차 전환을 담당한다. 134~145프레임에는 구름 패널이 무대 크기의 5분의 1에서 전체 화면까지 커지고, 앞서 있던 문구와 카드는 사라진다. 모서리 문구는 149~157프레임과 153~161프레임에 따로 등장한다. Atlas 장면의 구름은 CSS 배율과 배경 위치 이동으로 표현한다. 카메라는 기존 전시에서 재사용한 외장, 플래시, 렌즈와 필름 배출구의 벡터 조립체다. [카메라 그림](../app/third-portfolio/shoreline-motion/Camera.tsx).
+
+렌즈는 172~179프레임에 1배에서 44배까지 지수적으로 확대된다. 176~180프레임에는 어두운 덮개가 올라오고, 이어 큰 가로 문장의 불투명도가 184~190프레임에 자리 잡으며 이동은 209프레임까지 이어진다. 어두운 덮개가 기준을 넘으면 탐색 조작부는 어두운 바탕에 밝은 글자를 쓰는 모습으로 바뀐다. 조작부 여섯 개는 2, 82, 112, 156, 177, 201프레임을 선택하며 중앙의 동작 버튼은 카메라 문구 지점으로 이동한다. 가운데 문구의 버튼은 불투명도가 70%에 도달하면 활성화한다. 앞선 장면들과 같은 컨텍스트가 이 목적지들을 처리한다. [마지막 장면 구현](../components/scroll-editions/LastScenes.tsx).
+
+이 재사용을 통해 기존 해안 위치 계산에서 확인했던 역스크롤 동작도 합본 페이지에 이어졌다. 표본 210개는 모두 서로 다른 마크업을 만들었고 처음과 중간을 다시 방문했을 때 일치했다. 이미지 경로 검사는 모든 로컬 사진을 찾았으며 완성된 라우트는 공통 빌드와 내보내기 검사를 통과했다. 동작 줄이기는 가운데 문구 주변으로 부채가 열리기 시작하는 시점에 가까운 34%를 고른다. 로컬 사진은 제공된 자료의 사진과 다르고, 벡터 카메라는 직접 재구성한 그림이다. 이번 기록의 검증에는 전체 장면의 새로운 화소 비교와 마지막 렌즈를 끝까지 통과하는 운영 브라우저 단독 검사가 포함되지 않았다. [원본 사진 출처](../public/images/scroll-editions/studio/sources.json).
+
+<!-- journal:end -->
+
+<a id="motion-atlas-evidence-account-20261207"></a>
+
+<!-- announcement:entry {"anchor":"motion-atlas-evidence-account-20261207","en":"Read the detailed Motion Atlas verification, corrections and release history.","ko":"Motion Atlas의 검증 방법과 교정 근거, PR·배포 이력을 세세하게 기록했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Separate deterministic markup checks from actual renderer output","ko":"마크업 결정성 검사와 실제 렌더러 출력을 구분하여 기록"} -->
+### 7 December 2026 · What the 3,101-state check actually exercised
+
+The retained whole-exhibition harness imports the actual fourteen React scene components, compiles their TypeScript for the test process and renders each with the shared seek provider. For each scene, it visits every normalized coordinate corresponding to the source frame count. It records a SHA-256 of the rendered markup, rejects non-finite transform values and video elements, and checks that referenced local photograph paths exist. It then revisits the midpoint and opening of every scene. All 3,101 positions rendered, all 28 repeated samples matched their earlier hashes, and the missing-photograph list was empty.
+
+The number of distinct strings clarifies the scope of that result. The studio, orbital gallery, smoothie, print arrangement and coastal finale each produced 210 different markup outputs. The flower scene produced 51, the animal scene five, and the portrait one. The flower is rendered as SVG in the markup and settles into repeated compositions after its early growth. The animals and portrait do much of their visible drawing in effects or a canvas, which server-side markup rendering does not execute. In particular, one constant portrait canvas element across 420 progress values cannot prove that 420 GPU frames are correct. Recording the test's boundary avoids turning a useful structural check into an unsupported visual claim.
+
+Separate contributor checks traversed all 840 positions in the first four scenes and all 1,001 positions in the middle five scenes in both directions. The committed [position tests](../app/third-portfolio/motion-atlas/scroll-position.test.mjs) exercise the inverse relationship between a chapter button and a native position read. Their geometries use stage heights of 406, 810 and 438 pixels, sticky insets of 40, 56 and 40 pixels, and track multipliers of 4, 4 and 3.3. A sequence containing both increasing and decreasing frame numbers must round-trip within 1e-10. Additional assertions check clamping before and after a chapter and finite output when the track has no travel.
+
+These checks run at different layers. The positioning tests verify the numerical contract. The actual controller test additionally exercises listener and preference behavior. React rendering checks finite transform strings, component composition and asset paths. Canvas and WebGL require separate rendering runs. None of those counts is a substitute for a measured browser frame rate or a complete device matrix.
+
+<!-- announcement:record {"en":"Record canvas, GPU and tone measurements with their actual sampling limits","ko":"캔버스·GPU·명암 측정의 실제 표본과 한계를 기록"} -->
+### 7 December 2026 · Raster evidence and a correction to the portrait measurement wording
+
+The mechanical-eye check executes the application's actual drawing function with a Canvas 2D backend at eight selected positions and compares the returned RGBA buffers on a reverse pass. Both the initial and corrected versions produced identical paired buffers. This establishes reproducibility for those sampled states with that backend. The authored before-and-after sheets show the visible change in housing enlargement, the intermediate shapes and the separated dust. They are application outputs.
+
+The portrait check creates a surfaceless EGL pbuffer at 720 by 405 pixels and uses Mesa llvmpipe. The recorded backend identifies LLVM 19.1.7 and OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1. The harness extracts the actual vertex and fragment shader strings from [Sculpture.tsx](../components/scroll-editions/Sculpture.tsx), compiles and links them, uploads the 296,000-byte surface and draws 220,800 indices, or 73,600 triangles. Its actual sequence is −52°, −19°, 0°, 41°, 97°, 41°, 0°, −19° and −52°. That gives five initial angles and four repeated angles. Compilation and linking succeed, glGetError returns zero, and the four repeated framebuffers match their forward counterparts. The earlier account described five matching reverse buffers. The retained loop shows that 97° was rendered once, so this detailed record corrects the reverse-comparison count to four pairs.
+
+The opaque pixel counts at those angles are 84,790, 90,452, 89,121, 81,440 and 75,940. The counts are unchanged before and after the tone correction. The source diff also retains the same mesh bytes and vertex-position projection. Together those checks support the retained silhouette at the sampled views; an equal pixel count alone would not establish an equal outline. The corresponding comparison frames are 0, 81, 119, 221 and 419. Four landmarks align exactly with the sampled angles. The frame-119 pose maps to approximately −0.26°, so its comparison with the zero-degree render is approximate. The earlier shorthand “matched poses” should be read with that small alignment difference in mind.
+
+The original optical-correction entry describes removing a nine-pixel rim before the brightness comparison. Reopening the retained measurement script establishes the precise method. Pillow applies MinFilter(9) to the rendered alpha mask, which is a 9 by 9 minimum-value window. Along either axis it erodes the mask by roughly four pixels. The new wording corrects the description of the measurement operation. The reported measurements were computed by that script and are unchanged.
+
+Each reference sample and authored rendering is converted to Pillow's luminance channel, and the statistics use pixels inside that eroded alpha mask. A second statistic subtracts a Gaussian-blurred luminance image with radius 1.5 and computes the RMS of the remaining high-frequency values. It describes the strength of small light-dark variations within the mask.
+
+| Yaw | Reference mean luminance | Earlier rendering | Corrected rendering | Corrected absolute difference |
+| --- | --- | --- | --- | --- |
+| −52° | 156.2 | 181.9 | 156.7 | 0.5 |
+| −19° | 137.3 | 168.3 | 141.8 | 4.5 |
+| 0° | 135.1 | 159.7 | 133.2 | 1.9 |
+| 41° | 132.2 | 155.9 | 129.7 | 2.5 |
+| 97° | 136.4 | 161.8 | 134.5 | 1.9 |
+
+The original absolute mean differences ranged from 23.7 to 31.0 on a 255-level scale. The corrected range is 0.5 to 4.5. High-frequency RMS changed from 12.05–16.75 to 25.78–28.61, compared with 25.28–28.91 in the five reference samples. Rotating the screen pattern and changing the mix of continuous relief and dots restored darker separation within the pale portrait. A regular halftone pattern can approach these aggregate statistics while retaining different individual curls or lace edges. The results support the tone correction at the sampled views, not a full-sequence pixel-equivalence result.
+
+![The corrected portrait rendered at five sampled angles](images/development/motion-atlas-portrait-refinement.jpg)
+
+<!-- announcement:record {"en":"Connect browser actions and mobile geometry to the precise observed states","ko":"브라우저 조작과 모바일 기하를 실제 관찰한 상태에 연결"} -->
+### 7 December 2026 · Production interactions and the narrow-screen follow-up
+
+The first production check used the connected Chrome on the deployed origin. At 1920 by 911 pixels, activating the opening scene's scroll button moved the document by 627 CSS pixels. The studio menu provides an All 14 scenes destination, and the page's chapter index contains fourteen links. This expands the earlier compressed description of a menu revealing fourteen chapters. Entering IRIS in the flower input changed the accessible artwork name and visible lettering. Selecting Kiwi in the smoothie scene gave its named button the pressed state. These observations concern the explicit controls that were exercised.
+
+The prism supplied a separate reverse-scroll observation. Moving the wheel down 440 pixels reached the stage's reported progress of 0.2741. Moving back up 440 pixels restored 0.0000. The measurement came from the page's progress attribute and document movement. It shows that this tested interval can be traversed both ways through the native document. It does not establish the visual equality of every scene at every possible user-selected state.
+
+At 390 by 844 pixels, the first production portrait exposed a real composition defect. The document had no horizontal overflow, but the sculpture's shoulders were clipped within its stage. Those are different conditions. A page can fit its viewport while an intentionally clipped rendering surface still cuts off its subject. The correction reserves separate title bands and limits the shared canvas and fallback surface using the smaller of 82 container-width units and 51 container-height units in portrait aspect ratios.
+
+The mesh projection check visits all 420 yaw coordinates at five stage sizes. At the observed 386 by 788 stage, projected vertices remain within x = 46.2–373.7 and y = 248.1–535.7. The recorded mesh-to-title gaps are about 90.4 and 86.7 pixels. After deployment, the actual Chrome check measures the canvas box itself at 386 by 317 pixels, beginning at y = 276 and ending at y = 592. The upper heading ends at 214 and the lower heading starts at 678, giving box-to-title gaps of 62 and 86 pixels. Projected mesh bounds and the canvas element's rectangle describe different objects, so the two measurements are kept separate.
+
+The desktop viewport was restored after the mobile inspection. The committed image below shows the production flower composition with visitor-edited IRIS lettering and Poster selected. The available evidence covers that browser, those tested viewport conditions and the recorded actions. No physical-phone performance, exhaustive touch-gesture coverage or general cross-browser acceptance was established in this pass.
+
+![The production flower composition after editing the lettering and selecting Poster](images/development/motion-atlas-live-poster.jpg)
+
+<!-- announcement:record {"en":"Preserve both branches when the journal and release records advance together","ko":"개발기와 배포 기록이 동시에 진행될 때 양쪽 브랜치를 보존"} -->
+### 7 December 2026 · The implementation commits and the two integration points
+
+The initial application branch began at the typography integration af6ae0a. A small [analysis checkpoint](https://github.com/hslcrb/iris-theme/commit/9e0d362eb06aa2e10f851f230bb9909bfd02cbce) recorded the frame study. [The first nine scenes](https://github.com/hslcrb/iris-theme/commit/12d52b1392baebdb45c13db06e85da7846813f47), [the remaining scenes and route](https://github.com/hslcrb/iris-theme/commit/fc7a519b9b7118ca5e6e5efaf82e633f0f67b90f), and [the bilingual evidence account](https://github.com/hslcrb/iris-theme/commit/9ab9691d9eb1684a60fe723b82115d44433c57bd) followed. [PR 85](https://github.com/hslcrb/iris-theme/pull/85) brought that history into main as 28a9481. This chronology separates what had been recorded from the later production findings.
+
+The optical and portrait correction was prepared on another isolated branch. While it was being checked, Quasar reached main through PR 86 as 544fc75. Both histories updated the canonical journal and its registered revision. Choosing one file wholesale would have removed valid work. [The integration commit](https://github.com/hslcrb/iris-theme/commit/2bdb8ae5688739655a903b18115f5d123c38f243) retains the incoming route and its tests, preserves the original Motion Atlas entry and the Quasar entry, and adds the optical correction as a separate dated entry. It has both histories as parents. [PR 87](https://github.com/hslcrb/iris-theme/pull/87) then merged as 0a159e9.
+
+A similar situation occurred when publishing the release evidence. The Quasar receipt in PR 88 advanced main while the Motion Atlas receipt was being assembled. [594d614](https://github.com/hslcrb/iris-theme/commit/594d61486b0967c9eaccdcbd2a884b0eebfcaf7a) preserves the existing deployment and verification records, adds the Motion Atlas observations and carries both parent histories. [PR 89](https://github.com/hslcrb/iris-theme/pull/89) merged that receipt as c85f6cd. The changes include the actual browser capture. They do not retroactively change which source the earlier builds deployed.
+
+Publication used Git objects and expected-head branch updates through the GitHub connection. The created blob and tree identities were checked against local Git objects before moving the task branch. Main advanced through the authorized pull-request merges. This protects the intended content and allows a changed branch head to stop an update. The development journal was registered again after reconciling its entries. Its historical body and commit ledger remained intact.
+
+<!-- announcement:record {"en":"Tie test totals and production state to their identified native releases","ko":"시험 개수와 운영 상태를 해당 네이티브 배포 식별자에 연결"} -->
+### 7 December 2026 · Build gates, native releases and remaining visual limits
+
+The first full local export and the first native application release passed 144 Node tests, generated 47 static pages and verified 45 directory destinations. After Quasar was integrated, the native suite contained 146 tests, the export contained 48 pages and the route inventory contained 46 destinations. The eight test-group counts in that later build were 4, 4, 20, 42, 26, 17, 29 and 4. ESLint reported zero errors and the same two existing warnings in the diagonal review component. Compilation and the framework's type checks passed.
+
+The build also compiles the full bilingual journal, checks its announcement registration and checks the static reader exports. The corrected application release contained 513 chapter and task notices per reader and one global announcement on each of 47 exported Next pages. A count of 48 generated pages and a count of 47 pages checked for the global announcement refer to different checked sets. They should retain the labels emitted by their respective gates.
+
+The existing main-only Cloudflare Workers Builds integration ran the locked installation and npm build, then deployed the static export to the existing iris-theme Worker. The build source, completed outcome and active version were read independently. These historical release checkpoints use Asia/Seoul completion times.
+
+| Release | Source commit | Native build | Completion in Korea |
+| --- | --- | --- | --- |
+| Initial exhibition | 28a9481ea0faea16e07581512992adadbb4068b7 | 3b9e3eee-21cd-4dfe-805c-ffed754c123e | 7 December 2026, 11:39:53.615 |
+| Optical and mobile correction | 0a159e9b101c1f6605bdd7cd00a37cbb7de8ce5f | 3c497034-ea01-4863-8eb5-6c27efcb7bad | 7 December 2026, 11:47:39.985 |
+| Production-verification record | c85f6cdc2e363e7cf58007f0f84d641677dab096 | 5a86c4b0-ae81-4b5e-b33a-e160e6321697 | 7 December 2026, 11:53:41.439 |
+
+The first deployment was 125f5f18-e60f-4cda-8510-79c254f91f10 and served version 77e33265-356f-4de0-9d26-101c0e9de47c. The corrected deployment was 2e9200bf-b611-4a16-9814-8de0b085202b and served version 01470cd8-8796-4913-8a0b-d764c2d68763. The receipt deployment was 327ff625-80c8-404c-ad8c-9d9516510f98 and served version e3973c68-7113-4a2a-8b9f-d91d54ef9316. Each was observed at 100 percent traffic at its own readback, and its version matched the corresponding native log. They are release identities, not simultaneous active deployments.
+
+The public exhibition, route directory, Korean journal and portrait surface returned HTTP 200 in the recorded release checks. The exhibition contained fourteen ordered section IDs, and the directory linked to its address. The fetched surface matched its repository SHA-256. A separate supplementary request for the document catalogue returned HTTP 403 in that client. That request did not establish successful public catalogue retrieval, although the native build had verified the catalogue's export. Keeping the unsuccessful request separate avoids generalizing the four successful URLs to every site resource.
+
+The remaining visual limits are concrete. Replacement photographs change subject detail and texture. Authored flower paths, cookware, fruit and camera geometry interpret the reference shapes. The portrait's hair and lace retain approximate microstructure. The measured eye timing and average portrait tone were corrected, but there is no completed pixel-for-pixel acceptance result across all fourteen reference sequences. The public implementation, deterministic checks, sampled renderer output and production observations each contribute evidence at their own level. The [deployment record](deployment.md) and [verification record](verification.md) retain the release receipts separately from this narrative.
+
+<!-- journal:ko -->
+### 2026년 12월 7일 · 3,101개 상태 검사에서 실제로 실행한 범위
+
+보존된 전체 전시 검사 코드는 실제 React 장면 열네 개를 가져와 시험 과정에서 TypeScript를 컴파일하고 공통 이동 제공자 안에서 렌더링한다. 장면마다 원본 프레임 수에 대응하는 정규화 좌표를 모두 방문한다. 렌더링된 마크업의 SHA-256을 기록하고 유한하지 않은 변환값과 영상 요소를 거르며 참조된 로컬 사진 경로가 존재하는지 검사한다. 이어 모든 장면의 중간과 처음으로 돌아간다. 3,101개 위치를 모두 렌더링했고 반복한 28개 표본은 앞선 해시와 일치했으며, 누락 사진 목록은 비어 있었다.
+
+서로 다른 문자열의 개수는 결과의 범위를 설명해 준다. 스튜디오, 궤도 갤러리, 스무디, 인쇄물 배열, 해안 피날레는 각각 마크업 210종을 만들었다. 꽃 장면은 51종, 동물 장면은 5종, 초상은 한 종류였다. 꽃은 SVG를 마크업으로 렌더링하며 초반 성장이 끝난 뒤 같은 구도가 반복된다. 동물과 초상의 주요 화면은 effect나 캔버스에서 계산하며 서버 마크업 렌더링은 그 과정을 실행하지 않는다. 특히 420개 진행률에서 같은 캔버스 요소가 나왔다는 사실만으로 GPU 프레임 420개가 올바르다고 판단할 수 없다. 시험의 경계를 기록해야 유용한 구조 검사가 근거 없는 시각적 주장으로 확대되지 않는다.
+
+기여자의 별도 검사에서는 첫 네 장면의 840개 위치와 가운데 다섯 장면의 1,001개 위치를 모두 양방향으로 순회했다. 커밋된 [위치 시험](../app/third-portfolio/motion-atlas/scroll-position.test.mjs)은 장면 버튼과 네이티브 위치 관측이 서로 역관계인지 검사한다. 무대 높이는 406·810·438픽셀, 고정 여백은 40·56·40픽셀, 트랙 배수는 4·4·3.3을 사용한다. 증가·감소하는 프레임 번호를 섞은 순서가 1e-10 이내 오차로 왕복해야 한다. 장면 앞뒤에서의 값 제한과 이동 거리가 없는 트랙에서 유한한 값을 반환하는지도 확인한다.
+
+이 검사는 서로 다른 층에서 작동한다. 위치 시험은 수치 규약을 검증하고, 실제 컨트롤러 시험은 리스너와 설정 전환까지 실행한다. React 렌더링은 유한한 변환 문자열, 컴포넌트 구성, 자산 경로를 확인한다. 캔버스와 WebGL에는 별도의 렌더링 실행이 필요하다. 어느 시험 개수도 브라우저의 실측 프레임률이나 전체 기기 조합 검증을 대신하지 않는다.
+
+### 2026년 12월 7일 · 래스터 증거와 초상 측정 표현의 정정
+
+기계식 눈의 검사는 Canvas 2D 백엔드에서 애플리케이션의 실제 그리기 함수를 선택한 여덟 위치에 실행하고, 역방향 순회에서 반환한 RGBA 버퍼를 대조한다. 초기 버전과 수정 버전 모두 대응하는 버퍼가 일치했다. 이는 그 백엔드와 선택한 상태에서의 재현성을 확인한 결과다. 직접 생성한 수정 전후 모음에서는 테두리 확대, 중간 형상, 분리된 먼지의 시각적 변화를 볼 수 있다. 모두 애플리케이션 출력이다.
+
+초상 검사는 720×405픽셀의 화면 없는 EGL pbuffer를 만들고 Mesa llvmpipe를 사용한다. 기록된 백엔드는 LLVM 19.1.7과 OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1이다. 검사 코드는 [Sculpture.tsx](../components/scroll-editions/Sculpture.tsx)의 실제 버텍스·프래그먼트 셰이더 문자열을 추출하여 컴파일·링크하고, 296,000바이트 표면을 업로드하여 인덱스 220,800개, 즉 삼각형 73,600개를 그린다. 실제 순서는 −52°·−19°·0°·41°·97°·41°·0°·−19°·−52°다. 처음 그린 각도 다섯 개와 다시 방문한 각도 네 개가 된다. 컴파일과 링크가 성공하고 glGetError는 0이며, 재방문한 프레임버퍼 네 개가 정방향 대응값과 일치했다. 앞선 기록에서는 역방향 버퍼 다섯 개가 같다고 적었다. 보존한 반복문에서 97°는 한 번만 렌더링하므로 이번 상세 기록은 역방향 비교 개수를 네 쌍으로 정정한다.
+
+각 각도의 불투명 픽셀 수는 84,790·90,452·89,121·81,440·75,940이다. 명암 교정 전후에도 이 개수는 같다. 소스 차이에서도 동일한 메시 바이트와 정점 위치 투영식을 유지했음을 확인했다. 두 검사를 함께 보면 표본 구도의 실루엣을 유지했다는 근거가 되며, 픽셀 개수가 같다는 사실만으로 외곽선이 같다고 판정하지 않는다. 대응 비교 프레임은 0·81·119·221·419다. 네 기준점은 표본 각도와 정확히 맞지만, 119프레임의 자세는 약 −0.26°이므로 0° 렌더와의 비교는 근사 정렬이다. 앞선 기록의 짧은 표현인 ‘같은 구도’에는 이 작은 차이가 포함되어 있음을 명시한다.
+
+원래 광학 교정 항목에는 밝기 비교 전에 가장자리 9픽셀을 덜어냈다고 적었다. 보존한 측정 스크립트를 다시 열어 정확한 방식을 확인했다. Pillow는 렌더된 알파 마스크에 MinFilter(9)를 적용하며, 이는 9×9 최소값 창이다. 각 축 방향으로 마스크를 대략 4픽셀 안쪽으로 줄인다. 이번 설명은 측정 연산에 대한 표현을 바로잡는다. 보고한 수치들은 실제로 이 스크립트로 계산한 값이므로 바뀌지 않는다.
+
+레퍼런스 표본과 구현 렌더를 각각 Pillow 밝기 채널로 바꾸고, 축소된 알파 마스크 내부에서 통계를 구한다. 두 번째 통계는 반경 1.5의 가우시안 흐림을 적용한 밝기 이미지를 원래 밝기 이미지에서 뺀 뒤 남은 고주파 값의 RMS를 계산한다. 마스크 안의 작은 명암 변화가 얼마나 강한지를 나타낸다.
+
+| 회전각 | 레퍼런스 평균 밝기 | 이전 렌더 | 수정 렌더 | 수정 후 절대 차이 |
+| --- | --- | --- | --- | --- |
+| −52° | 156.2 | 181.9 | 156.7 | 0.5 |
+| −19° | 137.3 | 168.3 | 141.8 | 4.5 |
+| 0° | 135.1 | 159.7 | 133.2 | 1.9 |
+| 41° | 132.2 | 155.9 | 129.7 | 2.5 |
+| 97° | 136.4 | 161.8 | 134.5 | 1.9 |
+
+이전 평균 밝기의 절대 차이는 255단계 기준 23.7~31.0이었다. 교정 후 범위는 0.5~4.5다. 고주파 RMS는 12.05~16.75에서 25.78~28.61로 바뀌었고, 다섯 레퍼런스 표본은 25.28~28.91이었다. 망점 방향을 돌리고 연속적인 부조 명암과 점의 혼합을 바꾸어 옅은 초상 안의 어두운 분리를 회복했다. 규칙적인 망점 패턴도 이 집계 통계에 가까워질 수 있지만 개별 머리카락이나 레이스의 선은 다를 수 있다. 결과가 뒷받침하는 것은 선택한 구도의 명암 교정이며 전체 시퀀스의 픽셀 동일성은 아니다.
+
+![다섯 표본 각도에서 렌더링한 교정 후 초상](images/development/motion-atlas-portrait-refinement.jpg)
+
+### 2026년 12월 7일 · 운영 상호작용과 좁은 화면의 후속 확인
+
+첫 운영 검사는 연결된 Chrome으로 배포 주소에서 진행했다. 1920×911픽셀 화면에서 첫 장면의 스크롤 버튼을 누르자 문서가 627 CSS 픽셀 이동했다. 스튜디오 메뉴는 All 14 scenes 목적지를 제공하고, 페이지의 장면 목록에는 링크 열네 개가 있다. 앞서 메뉴가 열네 장면을 보여 주었다고 압축해서 표현한 부분의 실제 이동 구조를 풀어 쓴 것이다. 꽃 입력칸에 IRIS를 넣자 접근 가능한 그림 이름과 보이는 문구가 바뀌었다. 스무디에서 Kiwi를 선택하자 해당 이름의 버튼이 눌린 상태가 됐다. 이 관찰은 실제로 조작한 명시적 컨트롤에 해당한다.
+
+프리즘에서는 별도로 역방향 스크롤을 관측했다. 휠을 아래로 440픽셀 움직였을 때 무대가 보고하는 진행률은 0.2741이었고, 다시 위로 440픽셀 움직이자 0.0000으로 복원됐다. 페이지의 진행률 속성과 문서 이동에서 읽은 값이다. 검사한 구간을 네이티브 문서로 양방향 이동할 수 있음을 보여 준다. 모든 사용자 선택 상태에서 모든 장면의 화면이 같다는 결론까지 확장하지 않는다.
+
+390×844픽셀 화면의 첫 운영 초상에서는 실제 구도 결함이 드러났다. 문서에는 가로 넘침이 없었지만 무대 안에서 조각상의 어깨가 잘렸다. 이 둘은 다른 조건이다. 페이지가 뷰포트 안에 들어와도 넘치는 부분을 자르는 렌더링 표면이 피사체를 잘라낼 수 있다. 교정에서는 제목 영역을 위아래로 나누고, 세로 비율에서 캔버스와 대체 이미지가 공유하는 표면 높이를 컨테이너 너비 단위 82와 높이 단위 51 중 작은 값으로 제한한다.
+
+메시 투영 검사는 무대 크기 다섯 가지에서 회전 좌표 420개를 모두 방문한다. 실제로 관측한 386×788 무대에서 투영한 정점은 x 46.2~373.7, y 248.1~535.7 안에 남는다. 메시와 제목 사이 기록된 간격은 약 90.4·86.7픽셀이다. 배포 후 실제 Chrome에서는 캔버스 박스 자체가 가로 386, 세로 317픽셀이며 y 276에서 시작해 592에서 끝나는 것을 측정했다. 위쪽 제목은 214에서 끝나고 아래쪽 제목은 678에서 시작하여 박스와 제목 사이 간격은 62·86픽셀이다. 투영된 메시 경계와 캔버스 요소의 사각형은 서로 다른 대상을 재므로 두 값을 구분해 기록한다.
+
+모바일 확인 뒤 데스크톱 뷰포트를 복원했다. 아래 커밋된 이미지는 방문자가 문구를 IRIS로 고치고 Poster를 선택한 운영 꽃 장면이다. 확보한 증거는 해당 브라우저, 검사한 뷰포트 조건과 기록된 동작을 다룬다. 이 과정에서 실제 휴대전화 성능, 전체 터치 제스처 조합, 모든 브라우저에 대한 수용 검증을 확정하지 않았다.
+
+![문구를 편집하고 Poster를 선택한 운영 꽃 장면](images/development/motion-atlas-live-poster.jpg)
+
+### 2026년 12월 7일 · 구현 커밋과 두 번의 통합 지점
+
+초기 애플리케이션 브랜치는 글꼴 통합본 af6ae0a에서 시작했다. 작은 [분석 체크포인트](https://github.com/hslcrb/iris-theme/commit/9e0d362eb06aa2e10f851f230bb9909bfd02cbce)에 프레임 분석을 기록했다. 이어 [첫 아홉 장면](https://github.com/hslcrb/iris-theme/commit/12d52b1392baebdb45c13db06e85da7846813f47), [나머지 장면과 경로](https://github.com/hslcrb/iris-theme/commit/fc7a519b9b7118ca5e6e5efaf82e633f0f67b90f), [한영 증거 기록](https://github.com/hslcrb/iris-theme/commit/9ab9691d9eb1684a60fe723b82115d44433c57bd)을 작성했다. [PR 85](https://github.com/hslcrb/iris-theme/pull/85)가 이 이력을 28a9481로 main에 통합했다. 이 순서를 남겨 먼저 기록한 구현과 나중에 운영에서 발견한 내용을 구분한다.
+
+광학과 초상 교정은 다른 격리 브랜치에서 준비했다. 이를 검사하는 동안 Quasar가 PR 86을 통해 544fc75로 main에 들어왔다. 두 이력이 같은 정본 개발기와 등록 리비전을 갱신한 상태였다. 한쪽 파일을 통째로 고르면 유효한 작업이 사라질 수 있었다. [통합 커밋](https://github.com/hslcrb/iris-theme/commit/2bdb8ae5688739655a903b18115f5d123c38f243)은 들어온 경로와 시험, 원래 Motion Atlas 항목과 Quasar 항목을 보존하고 광학 교정을 별도 날짜의 항목으로 추가한다. 양쪽 이력을 부모로 둔다. 이후 [PR 87](https://github.com/hslcrb/iris-theme/pull/87)이 0a159e9로 병합됐다.
+
+배포 증거를 공개할 때도 비슷한 상황이 있었다. Motion Atlas의 배포 기록을 모으는 동안 PR 88의 Quasar 기록이 main을 갱신했다. [594d614](https://github.com/hslcrb/iris-theme/commit/594d61486b0967c9eaccdcbd2a884b0eebfcaf7a)는 기존 배포·검증 기록을 보존하고 Motion Atlas 관찰을 더하며 두 부모 이력을 이어받는다. [PR 89](https://github.com/hslcrb/iris-theme/pull/89)는 이 기록을 c85f6cd로 병합했다. 실제 브라우저 캡처도 포함한다. 나중에 추가한 기록이 앞선 빌드의 배포 원천을 소급해서 바꾸지는 않는다.
+
+공개 과정에서는 GitHub 연결을 통해 Git 객체와 예상 헤드를 지정한 브랜치 갱신을 사용했다. 태스크 브랜치를 움직이기 전에 생성한 블롭·트리의 식별값을 로컬 Git 객체와 비교했다. main은 사용자가 승인한 PR 병합으로 진행했다. 의도한 내용이 맞는지 확인하고 브랜치 헤드가 바뀌면 갱신을 멈출 수 있는 방식이다. 개발기 항목들을 조정한 뒤에는 공지를 다시 등록했다. 이전 본문과 커밋 원장은 보존했다.
+
+### 2026년 12월 7일 · 빌드 관문, 네이티브 배포와 남아 있는 시각적 한계
+
+첫 전체 로컬 내보내기와 첫 네이티브 애플리케이션 배포는 Node 시험 144개를 통과하고 정적 페이지 47개와 주소 목록 목적지 45개를 확인했다. Quasar를 통합한 이후 네이티브 시험은 146개, 내보낸 페이지는 48개, 경로 목록 목적지는 46개였다. 후자의 시험 묶음 여덟 개는 각각 4·4·20·42·26·17·29·4개다. ESLint 오류는 0개였고 대각선 리뷰 컴포넌트에 기존 경고 두 건이 그대로 있었다. 컴파일과 프레임워크 타입 검사도 통과했다.
+
+빌드는 완전한 한영 개발기를 컴파일하고 공지 등록을 검사하며 정적 열람기 내보내기도 확인한다. 교정된 애플리케이션 배포에는 열람기마다 장·작업 공지 513개가 있었고, 내보낸 Next 페이지 47개 각각에 전역 공지 하나가 있었다. 생성 페이지 48개와 전역 공지를 확인한 페이지 47개는 서로 다른 검사 집합의 개수다. 각 관문이 출력한 의미를 그대로 붙여 기록해야 한다.
+
+기존 main 전용 Cloudflare Workers Builds 연결은 잠금 파일에 따른 설치와 npm 빌드를 실행하고 정적 결과를 기존 iris-theme Worker에 배포했다. 빌드 원천과 완료 결과, 활성 버전을 독립적으로 읽었다. 아래 역사적 배포 체크포인트의 완료 시각은 한국 시간이다.
+
+| 배포 | 원천 커밋 | 네이티브 빌드 | 한국 완료 시각 |
+| --- | --- | --- | --- |
+| 첫 전시 | 28a9481ea0faea16e07581512992adadbb4068b7 | 3b9e3eee-21cd-4dfe-805c-ffed754c123e | 2026년 12월 7일 11:39:53.615 |
+| 광학·모바일 교정 | 0a159e9b101c1f6605bdd7cd00a37cbb7de8ce5f | 3c497034-ea01-4863-8eb5-6c27efcb7bad | 2026년 12월 7일 11:47:39.985 |
+| 운영 검증 기록 | c85f6cdc2e363e7cf58007f0f84d641677dab096 | 5a86c4b0-ae81-4b5e-b33a-e160e6321697 | 2026년 12월 7일 11:53:41.439 |
+
+첫 배포는 125f5f18-e60f-4cda-8510-79c254f91f10이며 버전 77e33265-356f-4de0-9d26-101c0e9de47c를 제공했다. 교정 배포는 2e9200bf-b611-4a16-9814-8de0b085202b이며 버전 01470cd8-8796-4913-8a0b-d764c2d68763를 제공했다. 배포 기록 반영은 327ff625-80c8-404c-ad8c-9d9516510f98이며 버전 e3973c68-7113-4a2a-8b9f-d91d54ef9316를 제공했다. 각 시점의 재조회에서 모두 트래픽 100%를 확인했고 해당 버전은 그 네이티브 로그와 일치했다. 이는 각각의 배포 식별자이며 동시에 활성화된 세 배포를 뜻하지 않는다.
+
+기록된 배포 검사에서 공개 전시, 주소 목록, 한국어 개발기, 초상 표면은 HTTP 200을 반환했다. 전시에는 순서가 맞는 장면 ID 열네 개가 있었고 주소 목록에는 새 경로가 연결됐다. 내려받은 표면의 SHA-256은 저장소와 같았다. 별도로 문서 카탈로그를 요청한 보조 검사에서는 그 클라이언트에 HTTP 403이 반환됐다. 네이티브 빌드는 카탈로그 내보내기를 검증했지만, 이 추가 요청을 공개 카탈로그 조회 성공으로 기록하지 않는다. 성공한 주소 네 개를 사이트의 모든 자원에 일반화하지 않도록 실패한 요청도 구분해 둔다.
+
+남은 시각적 차이는 구체적이다. 대체 사진은 피사체의 세부와 질감을 바꾼다. 직접 작성한 꽃 경로, 주방용품, 과일, 카메라 기하는 레퍼런스의 형상을 해석한다. 초상의 머리카락과 레이스에는 미세 구조의 근사가 남아 있다. 측정한 눈의 전환 시점과 초상의 평균 명암은 교정했지만, 열네 원본 시퀀스 전체에서 픽셀별로 동일하다는 수용 판정은 완료하지 않았다. 공개 구현, 결정성 검사, 표본 렌더러 출력, 운영 관찰은 각각 자신의 층에서 근거를 더한다. [배포 기록](deployment.md)과 [검증 기록](verification.md)은 이 서술과 별도로 배포 식별 증거를 보존한다.
 
 <!-- journal:end -->
 
