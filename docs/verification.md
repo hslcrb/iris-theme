@@ -1417,3 +1417,35 @@ The independent evidence review corrected the 9 by 9 alpha-mask method, the four
 The PR discussion was also inspected. CodeRabbit skipped automatic review under its repository policy, and the Codex review could not run because its review usage limit had been reached. There were no inline review threads. These unavailable automated reviews are separate from the completed independent source/evidence review and the successful build gates.
 
 한국어 확인. 이전 개발기와 원장, Quasar의 상세 본문 및 배포 기록을 보존한 상태에서 한영 25개 항목을 공개했다. 운영 열람기 세 곳의 전체 HTML을 검토한 컴파일 결과와 직접 대조했고 전시의 열네 장면과 주소 목록도 확인했다. 자동 리뷰 봇의 미실행을 검수 통과로 계산하지 않았으며, 이번 검증은 문서와 배포 결과에 해당한다.
+
+
+## Repository integration audit verification · 7 December 2026
+
+The [continuation](portfolio-development-log.md#repository-integration-continuation-20261207) records recovery, independent verification, actual merge, review resolution and the owner's explicit direct-main instruction.
+
+| Check | Observed result |
+| --- | --- |
+| Recovered audit head | 18e7ff683d7f3918bacfd4c14cd47481b95e9726 |
+| Base/head | Ahead 1, behind 0; +68/-1 in canonical journal only |
+| Prior journal and ledger | Exact equality after removing only appended entries and restoring generated seal |
+| Recomputed registration SHA-1 | 2485e9b6bafb92665430de2d8d5b3cc3ab5433be |
+| Recomputed journal blob SHA-1 | 86f61bd67105978d50f02795f66810eb39212cdb |
+| Merge | PR 94, f50f2cfc5eeaa9ef86e047e130830b02d75eb134 |
+| Merge tree | 492c535579ec5bba4a26462ac46ba1a59ad24dc8, identical to audit head |
+| Merge parents | f06af532837a2b17f502a36c3aaf473521f80318 and 18e7ff683d7f3918bacfd4c14cd47481b95e9726 |
+| Reachable commit inventory | 437 unique SHAs, REST pages 100/100/100/100/37 |
+| Remote branch heads | 90/90 reachable at merge checkpoint |
+| Closed PR heads | 86/86 reachable; 84 merged, two deliberately closed |
+| Open PRs and ordinary issues | 0 at respective readbacks |
+| Historical review | PR 11 reply posted with PR 12 and correction link; thread resolved |
+| Native test groups | 4/4/20/42/26/17/29/4, 146 passed, zero failures |
+| Lint and TypeScript | Zero errors, two existing warnings; type check finished |
+| Static export | 48 pages; three complete journal readers checked |
+| Registered journal | 55 managed entries, 542 record notices per reader |
+| Exported global announcement | 47 Next pages |
+| Documents and directory | 99 paths, 72 unique text assets, 46 destinations |
+| Active version | 86c6be99-dce4-4bb1-b8fa-e19300418a30, 100% |
+
+The enumeration is pinned to the PR 94 merge and does not certify future or unpushed work. The earlier session used independent contributors; the resumed pass used API reads and independent source/hash checks. No fresh local npm execution, public HTTP check, browser automation or visual acceptance test is claimed. The native build verified the merged audit source. The next documentation commit must pass its own native build.
+
+한국어 확인. 재개 시 원격 기록과 전체 개발기 본문을 재검사했고 이전 원문 및 원장과 정확히 일치함을 확인했다. PR 94 병합 이후 도달 가능한 437개 커밋에 조사한 모든 브랜치·종료 PR 헤드가 포함됐다. 역사적 리뷰는 실제 정정 링크를 남겨 해결했다. 새 기록의 배포는 앞선 검증과 구분한다.

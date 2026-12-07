@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 2485e9b6bafb92665430de2d8d5b3cc3ab5433be -->
+<!-- announcement:revision 985920c33ff9eaaf4279299a3849a67e6045df1d -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -8178,6 +8178,66 @@ We retain the original paragraph as historical text and add this dated explanati
 이에 구현 시점을 명시적으로 정정한다. 이전의 “The common section wrapper no longer accepts or renders an ordinal index”로 시작하는 문단에서 섹션 순번 제거와 발표 메타데이터의 와이어프레임 표현 교체는 PR 11 시점의 예정 작업이었다. 실제 구현은 [PR 12](https://github.com/hslcrb/iris-theme/pull/12)에 포함됐다. [df998f617ce12bffad4517c0ec229c8a7f5548ca](https://github.com/hslcrb/iris-theme/commit/df998f617ce12bffad4517c0ec229c8a7f5548ca)는 섹션의 `index` 속성과 표시 숫자를 제거하고 `app/third-portfolio/page.tsx`의 와이어프레임 설명을 교체한다. [f4faf58ff2e2590802a525fa6c1b6de9f3cfd339](https://github.com/hslcrb/iris-theme/commit/f4faf58ff2e2590802a525fa6c1b6de9f3cfd339)는 발표 엔진과 중첩된 정규 경로 교정을 포함한다. [b2081f90d712192699969a29203d5c5cdb6e14d2](https://github.com/hslcrb/iris-theme/commit/b2081f90d712192699969a29203d5c5cdb6e14d2)는 그 구현 과정을 기록한다. 병합 결과는 현재 이력에 이미 포함돼 있다.
 
 원래 문단은 역사적 본문으로 보존하고, 과거 체크포인트를 조용히 고치는 대신 날짜가 있는 설명을 추가했다. 최초 리뷰는 당시 검사한 소스에 대해 타당했다. 후속 구현은 코드의 누락을 해결했고, 이번 후속 기록은 남아 있던 서술의 모호함을 해결한다. 정정 내용을 공개하면 역사적 스레드를 해결 처리할 근거가 생긴다. 리뷰 해결 조작을 새 자동 리뷰 승인으로 해석하지 않는다. 구현 시점의 귀속을 바로잡는 일이 새로운 시각·인터랙션 검증을 뜻하지도 않는다.
+
+<!-- journal:end -->
+
+<a id="repository-integration-continuation-20261207"></a>
+
+<!-- announcement:entry {"anchor":"repository-integration-continuation-20261207","en":"Record the resumed audit, verified merge, review resolution and native release.","ko":"중단 후 재개한 통합 감사, 실제 병합, 리뷰 해결과 네이티브 배포를 상세히 기록했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Recover the interrupted work without replacing its original branch","ko":"중단된 작업의 원래 브랜치를 교체하지 않고 복구"} -->
+### 7 December 2026 · Recovering the interrupted integration checkpoint
+
+The owner supplied a saved conversation from 12:43:35 KST after the previous integration session reached its conversation limit. Its visible transcript records the initial independent integration, preservation and release checks, the identification of the outstanding historical PR 11 finding, journal editing, and creation of the audit branch. The conversation did not establish a completed merge. We used the saved record as historical context, not as a substitute for remote readback. The new GitHub inventory at the resumed checkpoint showed main at [f06af532837a2b17f502a36c3aaf473521f80318](https://github.com/hslcrb/iris-theme/commit/f06af532837a2b17f502a36c3aaf473521f80318), zero open PRs, zero open ordinary issues, and 90 remote branches. The additional branch was the earlier task branch, now at [18e7ff683d7f3918bacfd4c14cd47481b95e9726](https://github.com/hslcrb/iris-theme/commit/18e7ff683d7f3918bacfd4c14cd47481b95e9726).
+
+The branch was one commit ahead and zero behind main. Its entire intended diff was 68 inserted lines and one replaced registration line in the canonical journal. We read the complete base and head text, removed only the two newly appended entries, restored the previous generated revision marker, and obtained exact equality with the original source, including the commit ledger. An independent Git blob-style SHA-1 computation reproduced both the new registered revision, 2485e9b6bafb92665430de2d8d5b3cc3ab5433be, and the complete journal blob, 86f61bd67105978d50f02795f66810eb39212cdb. The two new entries had three corresponding dated headings in each language. The original heads of PR 1 and PR 22 each compared zero commits ahead of the inspected main. These checks distinguish a closed PR label from actual missing history and distinguish preservation of source text from preservation of Git ancestry. The saved session's earlier checkout and contributor checks remain historical evidence; this continuation used separate API and source verification passes rather than claiming a new full local checkout or delegated review.
+
+<!-- announcement:record {"en":"Merge the verified audit and inspect every reachable branch and PR head","ko":"검증한 감사 기록을 병합하고 전체 브랜치·PR 헤드의 도달 가능성을 대조"} -->
+### 7 December 2026 · Publishing PR 94 and auditing the resulting Git graph
+
+At 12:47:22 KST, we opened [PR 94](https://github.com/hslcrb/iris-theme/pull/94) from the recovered branch into main, with the exact diff and independently observed checks in its description. The first creation response showed mergeability false, but the subsequent read at 12:47:30 showed mergeability true, zero inline review threads and the expected base and head. We did not treat the transient initial response as an established conflict or claim a fresh automated review. We used a merge commit with the expected head SHA, not a squash, rebase or forced update. GitHub returned success and [f50f2cfc5eeaa9ef86e047e130830b02d75eb134](https://github.com/hslcrb/iris-theme/commit/f50f2cfc5eeaa9ef86e047e130830b02d75eb134) as the merged main head.
+
+The Git commit readback confirmed both original parents, f06af532837a2b17f502a36c3aaf473521f80318 and 18e7ff683d7f3918bacfd4c14cd47481b95e9726. The resulting tree, 492c535579ec5bba4a26462ac46ba1a59ad24dc8, exactly matched the reviewed task tree. The journal blob read from the merged commit was unchanged from the reviewed head. The open PR inventory was empty. We then enumerated all commits reachable from this pinned merge SHA using five GitHub REST pages containing 100, 100, 100, 100 and 37 commits respectively. The union contained 437 unique SHAs. Every one of the 90 remote branch heads and every one of the 86 closed PR heads appeared in that set. Of the closed PRs, 84 were marked merged and two were deliberately closed without a merge result; both latter heads were also reachable. These are counts at this specific checkpoint, not an assertion that later contributor changes or unpushed local work have been audited. No branch or old discussion was deleted. No application, evidence, or reference file was overwritten by this merge.
+
+<!-- announcement:record {"en":"Resolve the historical review with the actual implementation and correction links","ko":"실제 구현과 정정 기록을 연결하여 역사적 리뷰 해결"} -->
+### 7 December 2026 · Resolving the historical review and recording the exact release
+
+The remaining review thread on [PR 11](https://github.com/hslcrb/iris-theme/pull/11) was originally correct: the foundation described planned section ordinal and wireframe changes as if they already existed. We first published the dated correction, then replied at 12:48:17 KST with the actual [PR 12](https://github.com/hslcrb/iris-theme/pull/12), the merge SHA and the [correction anchor](#historical-review-chronology-correction-20261207). Only after posting that evidence did we resolve the thread. The returned thread explicitly reported resolution, retained the original comment and included the new reply. This was resolution of an existing finding, not a replacement for an automated approval or fresh visual regression test.
+
+The existing Cloudflare native Git trigger, 6954d2e4-f3a7-42af-bdb0-f0d84e5625bc, received the main push for f50f2cf and created build 744e9983-586a-43ba-8a3f-b7a7c231d96b at 12:47:47.278 KST. The build was initially observed running; later the build endpoint reported success and completion at 12:50:15.528 KST. The full log was read. All eight Node test groups passed (4, 4, 20, 42, 26, 17, 29 and 4 tests, 146 total, zero failures). ESLint reported zero errors and two existing warnings, TypeScript finished, and Next generated all 48 static pages. The journal registration step reported 55 managed entries and 542 chapter and task records. Postbuild verified all three complete journal exports, task links and local images, 16 required routes, one global notice on each of 47 Next pages, 542 record notices in each reader, 99 document paths with 72 unique text assets, and 46 directory destinations. The deploy command uploaded 183 changed assets and logged version 86c6be99-dce4-4bb1-b8fa-e19300418a30. An independent deployment endpoint confirmed that same version at 100 percent traffic in deployment 54a4b214-be4b-4c11-a716-a85c526c30b9. No manual upload, GitHub Actions, or browser automation was used. This establishes the native build and active version of the PR 94 source; a fresh public HTTP or visual acceptance check has not been performed in this continuation. The deployment and verification receipts record the same release identities.
+
+<!-- announcement:record {"en":"Record the owner's direct main authorization and keep the continuation atomic","ko":"소유자의 직접 main 반영 승인과 원자적 기록 갱신을 명시"} -->
+### 7 December 2026 · Recording the continuation directly on main
+
+The owner then explicitly instructed that the entire resumed procedure be documented immediately on main. We inspected main and the open PR inventory again; main still pointed to f50f2cf and no open PR was present. A previously created receipt branch was still at that same commit, so it contained no additional work to recover. We chose one atomic documentation commit, adding this bilingual continuation before the existing ledger and appending the observed release and verification receipts to their existing files. The registration algorithm seals the combined journal without changing earlier narrative, and the tree is constructed from the inspected main tree. The direct main update uses the exact expected prior SHA and a non-forced fast-forward, so concurrent changes cannot be silently overwritten. The user authorized this direct main operation for this record; it does not repeal the default isolation rules for unrelated work.
+
+The new record itself is a build input. Its own native build and active deployment must be distinguished from the already verified PR 94 release. No result for a build not yet observed is asserted here. See [deployment](deployment.md) and [verification](verification.md) for the pinned evidence. The saved private conversation HTML was read for recovery only and was not uploaded to the repository.
+
+<!-- journal:ko -->
+### 2026년 12월 7일 · 중단된 통합 체크포인트 복구
+
+소유자는 이전 통합 세션이 대화 한도에 도달한 뒤 한국 시간 12시 43분 35초에 저장한 대화 파일을 제공했다. 해당 대화에는 초기 통합·보존·배포 독립 점검, 남아 있던 PR 11의 과거 리뷰 발견, 개발기 편집과 감사 브랜치 생성까지 남아 있다. 완료된 병합은 그 대화에서 확인되지 않는다. 따라서 저장 기록은 역사적 맥락으로 활용하고 원격 저장소 재조회 대신 사용하지 않았다. 재개 시점의 GitHub 목록에는 main [f06af532837a2b17f502a36c3aaf473521f80318](https://github.com/hslcrb/iris-theme/commit/f06af532837a2b17f502a36c3aaf473521f80318), 열린 PR 0건, 일반 열린 이슈 0건, 원격 브랜치 90개가 확인됐다. 증가한 브랜치는 앞선 작업의 감사 브랜치로, [18e7ff683d7f3918bacfd4c14cd47481b95e9726](https://github.com/hslcrb/iris-theme/commit/18e7ff683d7f3918bacfd4c14cd47481b95e9726)를 가리켰다.
+
+해당 브랜치는 main보다 한 커밋 앞서고 뒤처진 커밋은 없었다. 의도한 전체 변경은 정본 개발기 68줄 추가와 공지 등록 리비전 한 줄 교체였다. 기준과 헤드의 전체 본문을 받아 새로 추가한 항목 두 개만 제거하고 이전 자동 생성 리비전 표시를 복원했다. 결과는 커밋 원장을 포함한 이전 원문과 정확히 일치했다. Git 블롭 방식 SHA-1을 독립적으로 재계산하여 새 등록 리비전 2485e9b6bafb92665430de2d8d5b3cc3ab5433be와 개발기 전체 블롭 86f61bd67105978d50f02795f66810eb39212cdb를 모두 재현했다. 새 항목 두 개에는 언어별로 날짜가 붙은 대응 소제목 세 개가 있었다. PR 1과 PR 22의 원래 헤드도 각각 조사한 main보다 앞선 커밋 수가 0이었다. 이 검사는 PR 종료 표시와 실제 이력 누락, 본문 보존과 Git 조상 이력 보존을 서로 구분한다. 저장된 이전 세션의 체크아웃과 기여자 점검은 역사적 근거로 남기며, 이번 재개에서는 별도의 API·원천 검증을 수행했다. 새로운 전체 로컬 체크아웃이나 위임 검수를 수행했다고 주장하지 않는다.
+
+### 2026년 12월 7일 · PR 94 공개와 병합 결과의 Git 그래프 감사
+
+한국 시간 12시 47분 22초에 복구한 브랜치에서 main으로 [PR 94](https://github.com/hslcrb/iris-theme/pull/94)를 열고 정확한 변경량과 독립적으로 확인한 검사를 본문에 남겼다. 생성 직후 응답에서는 병합 가능 여부가 거짓이었으나 12시 47분 30초 재조회에서는 참으로 바뀌었고, 인라인 리뷰 스레드 0건과 예상한 기준·헤드를 확인했다. 최초의 일시적 응답을 실제 충돌로 단정하지 않았고 새로운 자동 리뷰가 승인했다고 주장하지도 않았다. 예상 헤드 SHA를 지정해 일반 병합 커밋 방식으로 처리했다. 스쿼시, 리베이스, 강제 갱신을 쓰지 않았다. GitHub는 성공을 반환했으며 [f50f2cfc5eeaa9ef86e047e130830b02d75eb134](https://github.com/hslcrb/iris-theme/commit/f50f2cfc5eeaa9ef86e047e130830b02d75eb134)가 병합된 main 헤드였다.
+
+Git 커밋 재조회에서는 원래 두 부모 f06af532837a2b17f502a36c3aaf473521f80318와 18e7ff683d7f3918bacfd4c14cd47481b95e9726를 확인했다. 결과 트리 492c535579ec5bba4a26462ac46ba1a59ad24dc8는 검토한 태스크 트리와 정확히 같았다. 병합 커밋에서 다시 읽은 개발기 블롭도 검토한 헤드와 동일했다. 열린 PR 목록은 비어 있었다. 이어 병합 SHA를 기준으로 도달 가능한 전체 커밋을 GitHub REST 다섯 페이지로 읽었다. 각 페이지에는 100, 100, 100, 100, 37개 커밋이 들어 있었고 합집합에는 고유 SHA 437개가 있었다. 원격 브랜치 헤드 90개 전부와 종료 PR 헤드 86개 전부가 그 집합에 있었다. 종료 PR 가운데 84개는 병합 표시, 두 개는 의도적인 비병합 종료 표시였으나 후자의 헤드도 도달 가능했다. 이는 해당 체크포인트의 수치이며 이후 기여자의 변경이나 푸시되지 않은 로컬 작업까지 감사했다는 뜻은 아니다. 브랜치나 옛 토론은 삭제하지 않았다. 이 병합에서 애플리케이션·증거·레퍼런스 파일을 덮어쓰지도 않았다.
+
+### 2026년 12월 7일 · 역사적 리뷰 해결과 정확한 배포 확인
+
+[PR 11](https://github.com/hslcrb/iris-theme/pull/11)의 남은 리뷰는 처음 제기됐을 때 타당했다. 기반 작업에 실제로 없었던 섹션 순번 제거와 와이어프레임 변경을 이미 완료한 것처럼 설명했기 때문이다. 우선 날짜가 붙은 정정 내용을 공개하고, 한국 시간 12시 48분 17초에 실제 [PR 12](https://github.com/hslcrb/iris-theme/pull/12), 병합 SHA와 [정정 항목](#historical-review-chronology-correction-20261207)을 연결하는 답글을 작성했다. 근거를 게시한 뒤 스레드를 해결 처리했다. 반환된 스레드에는 해결 상태, 원래 댓글, 새 답글이 모두 확인됐다. 이는 기존 지적의 해결이며 자동 리뷰 승인이나 새로운 시각 회귀 검증을 대신하지 않는다.
+
+기존 Cloudflare 네이티브 Git 트리거 6954d2e4-f3a7-42af-bdb0-f0d84e5625bc는 f50f2cf에 해당하는 main 푸시를 받아 한국 시간 12시 47분 47.278초에 빌드 744e9983-586a-43ba-8a3f-b7a7c231d96b를 만들었다. 최초에는 실행 중이었고 나중에 빌드 API에서 성공 및 12시 50분 15.528초 완료를 확인했다. 전체 로그를 읽었다. Node 시험 여덟 묶음은 4·4·20·42·26·17·29·4개로 총 146개가 모두 통과했고 실패는 0개였다. ESLint는 오류 0개와 기존 경고 두 건을 보고했고 TypeScript 검사가 끝났으며 Next 정적 페이지 48개가 모두 생성됐다. 공지 등록 단계는 관리 항목 55개와 장·작업 기록 542개를 보고했다. postbuild는 열람기 세 곳의 전체 개발기·작업 링크·로컬 이미지, 필수 경로 16개, Next 페이지 47개 각각의 전역 공지 하나, 열람기마다 기록 공지 542개, 고유 텍스트 자산 72개를 사용하는 문서 경로 99개, 주소 목록 목적지 46개를 검사했다. 배포 명령은 변경 자산 183개를 업로드하고 버전 86c6be99-dce4-4bb1-b8fa-e19300418a30을 출력했다. 별도의 배포 API에서도 배포 54a4b214-be4b-4c11-a716-a85c526c30b9에서 동일 버전이 트래픽 100%를 받는 것을 확인했다. 수동 업로드, GitHub Actions, 브라우저 자동화를 사용하지 않았다. 이는 PR 94 원천의 네이티브 빌드와 활성 버전을 확인한 결과이며 이번 재개에서 별도의 공개 HTTP 조회나 시각 수용 검증은 수행하지 않았다. 배포·검증 영수증에도 동일한 릴리스 식별자를 기록한다.
+
+### 2026년 12월 7일 · 재개 작업의 전 과정을 main에 직접 기록
+
+소유자는 이어서 재개한 모든 과정 자체를 즉시 main의 개발기에 기록하라고 명시했다. main과 열린 PR 목록을 재조회하니 main은 여전히 f50f2cf였고 열린 PR은 없었다. 앞서 생성된 영수증 브랜치도 동일한 커밋에 있어 따로 회수할 추가 작업이 없었다. 하나의 원자적 문서 커밋으로 이번 한영 후속 기록을 기존 원장 앞에 추가하고 기존 배포·검증 파일에는 실제 확인한 영수증을 덧붙이는 방식을 택했다. 등록 알고리즘으로 이전 본문은 바꾸지 않고 통합한 개발기를 봉인하며 확인한 main 트리를 기준으로 새 트리를 구성한다. 예상한 이전 SHA를 지정한 비강제 fast-forward 갱신으로 직접 main에 반영하여 병렬 작업을 조용히 덮어쓰지 않도록 한다. 이번 기록에 한해 소유자가 직접 main 작업을 승인한 것이며, 별도 작업의 기본 격리 규칙을 폐지한 것은 아니다.
+
+새 기록도 빌드 입력이다. 이 기록 자체의 네이티브 빌드와 활성 배포는 앞서 확인한 PR 94 릴리스와 구분해야 한다. 아직 관찰하지 못한 빌드 결과를 여기서 성공으로 주장하지 않는다. 고정된 근거는 [배포](deployment.md)와 [검증](verification.md)에 남긴다. 제공된 비공개 대화 HTML은 복구에만 활용하고 저장소에 업로드하지 않았다.
 
 <!-- journal:end -->
 

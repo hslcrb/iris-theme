@@ -1093,3 +1093,25 @@ The native log identifies the source above and the same Worker version as the in
 This receipt identifies the observed journal publication. Its own later merge follows the same native main trigger and has a separate build identity.
 
 한국어 확인. 상세 개발기 25개 항목을 포함한 원천과 네이티브 빌드, 활성 버전을 서로 대조했고 트래픽 100%를 확인했다. 한국어·영어·기본 열람기의 전체 기사 HTML이 검토한 내보내기와 일치했다. 이 식별자는 개발기 공개 배포에 해당하며 뒤따르는 영수증 커밋의 배포와 구분한다.
+
+
+## Repository integration audit release · 7 December 2026
+
+The interrupted audit was recovered from its existing branch and published through [PR 94](https://github.com/hslcrb/iris-theme/pull/94). The complete [audit](portfolio-development-log.md#repository-integration-audit-20261207), [historical correction](portfolio-development-log.md#historical-review-chronology-correction-20261207), and [continuation](portfolio-development-log.md#repository-integration-continuation-20261207) preserve the original article and ledger.
+
+| Release field | Observed value |
+| --- | --- |
+| Source | [f50f2cf](https://github.com/hslcrb/iris-theme/commit/f50f2cfc5eeaa9ef86e047e130830b02d75eb134) |
+| Reviewed and merged tree | 492c535579ec5bba4a26462ac46ba1a59ad24dc8 |
+| Native main trigger | 6954d2e4-f3a7-42af-bdb0-f0d84e5625bc |
+| Native build | 744e9983-586a-43ba-8a3f-b7a7c231d96b |
+| Outcome | Success |
+| Completed KST | 2026-12-07T12:50:15.528+09:00 |
+| Deployment | 54a4b214-be4b-4c11-a716-a85c526c30b9 |
+| Logged and active Worker version | 86c6be99-dce4-4bb1-b8fa-e19300418a30 |
+| Traffic at readback | 100% |
+| Origin | https://iristheme.rhee.life |
+
+The native build ran the existing main trigger, npm ci and npm run build, and deployed out/ using the configured deploy command. The log confirms 146 passed Node tests, 48 static pages, 542 chapter/task notices in each reader, 47 Next pages with the global notice, and 183 uploaded changed assets. No new public HTTP check was performed. The later direct-main documentation continuation has its own native build; this receipt is not proof of that later deployment.
+
+한국어 확인. PR 94의 병합 SHA와 네이티브 빌드, 로그에 나온 버전, 활성 배포 API의 트래픽 100%를 대조했다. 공개 URL의 별도 HTTP 검증은 하지 않았고 후속 기록 자체의 배포 결과는 구분한다.
