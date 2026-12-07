@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 0dfab1f040585f835d9dbfc8c9d14cbba25a1da9 -->
+<!-- announcement:revision 170d83cdb01792e8491ef684912ffdd8a08ab1af -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -7087,7 +7087,9 @@ The opening also contains a mount-time CSS reveal lasting 920 ms, with its secon
 
 A failed WebGL creation or a context-loss event selects a poster for the current chapter. Six landscape and six portrait posters came from the actual renderer at fixed phase. The picture element selects the portrait set by orientation, and the same chapter state selects the image number. On restoration the renderer recreates its buffers and reads the current position. The source keeps the buttons and text outside the decorative canvas. [Interface and image fallback](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/Quasar.tsx)
 
-Six ordinary buttons expose their names and the active step. The motion control exposes its pressed state. The labelled notes dialog has a close form and an outside-click handler. Decorative imagery is hidden from assistive reading, while the scene descriptions remain in text. When JavaScript is disabled, a six-section article provides the story and the recording link, and the tall sticky presentation is hidden. These are the semantics present in source. The retained interaction checks cover simulated focus, activation and events.
+The captured RGBA stores premultiplied colour. The first poster helper used ordinary alpha pasting and therefore attenuated that colour twice. We corrected the export helper to composite `rgb + background * (1 - alpha)` over `#050e11`, then regenerated the delivered posters. This was a correction to image export. Keeping the formula here lets a later renderer capture reproduce the same poster brightness.
+
+Six ordinary buttons expose their names and the active step. The motion control exposes its pressed state. The labelled notes dialog has a close form and an outside-click handler. Decorative imagery is hidden from assistive reading, while the scene descriptions remain in text. When JavaScript is disabled, a six-section article provides the story and the official recording link, and the tall sticky presentation is hidden. These are the semantics present in source. The retained interaction checks cover simulated focus, activation and events.
 
 #### The responsive and lint defects we actually corrected
 
@@ -7146,7 +7148,8 @@ The environment’s direct Git push had no configured interactive credentials. T
 
 The first native Cloudflare build, `718eea30-e559-424e-8e4c-fa8ef9c264b0`, completed successfully at 11:44:41 KST on 7 December. Its source was `544fc75`. Deployment `5e287159-98ce-434f-b2eb-6f506483b78c` routed 100% to version `2d83a742-f042-4706-9883-2a5fc4f44944` at the readback. After the receipt merge, build `108f4ce0-3f28-4920-8816-dc39db5d217d` completed at 11:50:44 KST for `b1ceeb7`. Deployment `74c84b6b-ea1c-4c37-bb32-1fffb9a17358` routed 100% to version `3f6599dc-a25b-4566-98d1-bdbb8d4a651c`. These are dated production observations. [Original release receipt](https://github.com/hslcrb/iris-theme/blob/b1ceeb7d01feb66ba7cb349b88999d11d6db6e51/docs/deployment.md#quasar-scroll-exhibition--7-december-2026)
 
-Public HTTP requests then checked the Quasar page, Korean journal anchor, automatic directory, Motion Atlas and both finale posters. All six returned 200. The page had its expected canonical URL, one canvas, six chapter buttons and the recording link. Each finale image matched its tracked SHA-256. The native build’s source and version, its active deployment and these content checks together supplied the release evidence. [Verification receipt](https://github.com/hslcrb/iris-theme/blob/b1ceeb7d01feb66ba7cb349b88999d11d6db6e51/docs/verification.md#quasar-scroll-exhibition--7-december-2026)
+Public HTTP requests then checked the Quasar page, Korean journal anchor, automatic directory, Motion Atlas and both finale posters. All six returned 200. The page had its expected canonical URL, one canvas, six chapter buttons and the official recording link. Each finale image matched its tracked SHA-256. The native build’s source and version, its active deployment and these content checks together supplied the release evidence. [Verification receipt](https://github.com/hslcrb/iris-theme/blob/b1ceeb7d01feb66ba7cb349b88999d11d6db6e51/docs/verification.md#quasar-scroll-exhibition--7-december-2026)
+
 #### Expanding this account from the retained evidence
 
 The follow-up request asked for a much more detailed development record. This branch began at `c85f6cd`, after reading the canonical Quasar entry and the latest parallel release records. The existing journal history remains before this addition. The first public checkpoint expanded the frame study and independent schedules; the next recorded the scroll coordinate, sculpture construction and shaders. [Frame and schedule checkpoint](https://github.com/hslcrb/iris-theme/commit/1a00e75dc063c8a87d617fbf99d75f746a4c5180) · [Controller and renderer checkpoint](https://github.com/hslcrb/iris-theme/commit/7fe476b238ac93afc330aa075350d0c01732b149)
@@ -7233,6 +7236,7 @@ The first complete bilingual draft passed all twenty journal and announcement te
 수면 격자는 가로 128칸, 세로 66칸이다. 이로부터 정점 8,643개, 인덱스 50,688개, 삼각형 16,896개가 나온다. 정점 셰이더는 여러 파형과 가운데가 내려간 지형, 깊이에 따른 감소를 합친다. 프래그먼트 셰이더는 값 노이즈, 굵은 결, 가느다란 실선과 좁게 빛나는 물가를 겹친다. 지평선은 진행 앞부분에서 낮아졌다가 마지막을 향해 조금 올라온다. 페이지는 투명 캔버스 주변에 CSS 사진층과 가장자리 음영을 합성한다.
 
 첫 렌더링에서는 주요 형상이 옅고 수면이 규칙적인 리본처럼 보였으며 날개가 좁았다. 다음 수정에서 활성 입자의 밝기 차이를 키우고 수면 능선을 덜 규칙적으로 만들었다. 날개 경로는 둥근 위·아래 날개로 바꾸었다. 마지막 핵의 광선도 더 길게 읽히도록 조정했다. 형상을 고칠 때마다 실제 오프스크린 프레임버퍼를 확인했다. 앞선 기록의 여섯 장면 그림에는 그 결과의 그래픽 레이어를 담았다. [첫 기록의 렌더링 근거](#quasar-tide-scroll-study)
+
 #### 작업량의 상한과 그래픽 자원 해제
 
 처음 캔버스를 만들 때 너비가 CSS 기준 640픽셀보다 작으면 형상 입자 4,400개를, 그 이상이면 6,800개를 선택한다. 창 크기가 바뀌면 투영 비율과 드로잉 버퍼의 크기를 다시 계산한다. 할당한 형상 입자 수는 컨텍스트 복구처럼 렌더러가 새로 만들어질 때 다시 선택한다. 배경 드로우는 형상 드로우에 더해, 저장한 변형 배열에서 310개의 항목을 사용한다.
@@ -7251,7 +7255,9 @@ The first complete bilingual draft passed all twenty journal and announcement te
 
 WebGL 생성이 실패하거나 컨텍스트 손실 이벤트가 발생하면 현재 장면의 포스터를 선택한다. 가로 여섯 장과 세로 여섯 장은 실제 렌더러의 시간값을 고정한 상태에서 만들었다. picture 요소는 화면 방향에 따라 세로 세트를 고르고, 동일한 장면 상태가 이미지 번호를 결정한다. 컨텍스트가 복구되면 렌더러가 버퍼를 다시 만들고 현재 위치를 읽는다. 소스에서 버튼과 글은 장식용 캔버스 밖에 둔다. [인터페이스와 이미지 대체 화면](https://github.com/hslcrb/iris-theme/blob/544fc75b159e644139c5b9f30fc203a22ef12375/app/third-portfolio/quasar/Quasar.tsx)
 
-일반 버튼 여섯 개가 각 이름과 활성 단계를 제공한다. 동작 제어 버튼은 눌림 상태를 제공한다. 이름이 붙은 기록 대화상자에는 닫기 폼과 바깥 영역 클릭 처리기가 있다. 장식 이미지는 보조 기술의 읽기 대상에서 제외하며 장면 설명은 텍스트로 남긴다. JavaScript를 끈 경우에는 여섯 절로 된 글이 이야기와 기록 링크를 제공하고 긴 고정 무대는 숨긴다. 이것이 소스에 구현한 의미 구조다. 보존한 상호작용 검사는 모의 환경에서의 초점, 활성화와 이벤트를 다룬다.
+캡처한 RGBA에는 알파가 이미 곱해진 색이 저장된다. 처음 포스터 보조 스크립트에서 일반적인 알파 붙여넣기를 사용하자 색에 알파가 두 번 곱해져 어두워졌다. 내보내기 스크립트를 고쳐 `#050e11` 배경 위에 `rgb + background * (1 - alpha)`로 합성하고, 공개할 포스터를 다시 만들었다. 이 수정은 이미지 내보내기 과정에서 이루어졌다. 공식을 기록해 두면 이후 렌더러를 다시 캡처할 때 같은 포스터 밝기를 재현할 수 있다.
+
+일반 버튼 여섯 개가 각 이름과 활성 단계를 제공한다. 동작 제어 버튼은 눌림 상태를 제공한다. 이름이 붙은 작품 노트 대화상자에는 닫기 폼과 바깥 영역 클릭 처리기가 있다. 장식 이미지는 보조 기술의 읽기 대상에서 제외하며 장면 설명은 텍스트로 남긴다. JavaScript를 끈 경우에는 여섯 절로 된 글이 이야기와 원곡 링크를 제공하고 긴 고정 무대는 숨긴다. 이것이 소스에 구현한 의미 구조다. 보존한 상호작용 검사는 모의 환경에서의 초점, 활성화와 이벤트를 다룬다.
 
 #### 실제로 발견하고 고친 반응형·린트 문제
 
@@ -7286,7 +7292,7 @@ WebGL 생성이 실패하거나 컨텍스트 손실 이벤트가 발생하면 �
 
 전체 211개 프레임 인덱스를 순회한 결과 프레임버퍼 해시도 모두 달랐다. 저장한 추적 목록은 7,888항목이며, 이 중 214개가 이미지 저장 표식이고 7,674개가 그래픽 API 항목이다. 드로우 수는 596회로, 점 그리기 382회와 수면 그리기 214회로 구성된다. 앞선 개발기에서 7,888항목 전체를 그래픽 명령으로 적은 표현을 여기서 바로잡는다. 보존한 중앙 영역의 밝기 검사에서는 선택한 문턱을 넘는 픽셀이 프레임 80에서 4,852개, 프레임 99에서 0개였다. 이 관찰은 의도한 비움 구간을 뒷받침한다. 지정한 영역 안의 밝기를 측정한 결과다.
 
-모의 React 검사 열한 그룹은 초기화 실패와 대체 화면, 여섯 장면의 목적지, 다시 보기, 초점과 양방향 선택, 시스템 동작 설정, 수동 우선 설정, 기록 대화상자, 컨텍스트 복구 후 예약과 탭 가시성, 컨텍스트 손실, 세로 화면 좌표, 마운트 해제를 다뤘다. 실제 컴포넌트를 jsdom에서 실행하되 레이아웃과 그래픽 동작은 제공한 모의 환경을 사용했다. 이 결과는 지정한 처리기와 상태 변경을 확인한다. 프레임버퍼 검증은 선택한 소프트웨어 렌더러의 셰이더 출력을 확인한다. 브라우저 합성, 실제 터치 지연과 하드웨어 프레임 속도에는 각각 별도의 관찰이 필요하다.
+모의 React 검사 열한 그룹은 초기화 실패와 대체 화면, 여섯 장면의 목적지, 다시 보기, 초점과 양방향 선택, 시스템 동작 설정, 수동 우선 설정, 작품 노트 대화상자, 컨텍스트 복구 후 예약과 탭 가시성, 컨텍스트 손실, 세로 화면 좌표, 마운트 해제를 다뤘다. 실제 컴포넌트를 jsdom에서 실행하되 레이아웃과 그래픽 동작은 제공한 모의 환경을 사용했다. 이 결과는 지정한 처리기와 상태 변경을 확인한다. 프레임버퍼 검증은 선택한 소프트웨어 렌더러의 셰이더 출력을 확인한다. 브라우저 합성, 실제 터치 지연과 하드웨어 프레임 속도에는 각각 별도의 관찰이 필요하다.
 
 이번 문서 감사에서는 다섯 좌표 배열을 큰 입자 수로 두 번, 작은 입자 수로 한 번 다시 만들었다. 모든 좌표가 유한했고 큰 배열을 반복 생성한 결과는 바이트 단위로 같았으며, 작은 배열은 각각 큰 배열의 앞부분과 일치했다. 이 새 검사는 고정 시드로 만드는 기하의 성질을 확인한다. 위의 원래 프레임버퍼·상호작용 결과·열 가지 화면 크기 계산은 최초 구현 때의 관찰로 구분해 남긴다.
 
@@ -7310,7 +7316,7 @@ WebGL 생성이 실패하거나 컨텍스트 손실 이벤트가 발생하면 �
 
 첫 네이티브 Cloudflare 빌드 `718eea30-e559-424e-8e4c-fa8ef9c264b0`는 12월 7일 한국 시각 11:44:41에 성공했다. 소스는 `544fc75`였다. 확인 당시 배포 `5e287159-98ce-434f-b2eb-6f506483b78c`는 버전 `2d83a742-f042-4706-9883-2a5fc4f44944`에 100%를 연결했다. 기록 병합 후에는 `b1ceeb7`의 빌드 `108f4ce0-3f28-4920-8816-dc39db5d217d`가 11:50:44에 완료됐다. 배포 `74c84b6b-ea1c-4c37-bb32-1fffb9a17358`는 버전 `3f6599dc-a25b-4566-98d1-bdbb8d4a651c`에 100%를 연결했다. 모두 관찰 날짜가 있는 운영 기록이다. [최초 공개 배포 기록](https://github.com/hslcrb/iris-theme/blob/b1ceeb7d01feb66ba7cb349b88999d11d6db6e51/docs/deployment.md#quasar-scroll-exhibition--7-december-2026)
 
-이후 공개 HTTP 요청으로 퀘이사 페이지, 한국어 개발기 앵커, 자동 경로 목록, Motion Atlas와 마지막 장면 포스터 두 장을 확인했다. 여섯 요청이 모두 200을 반환했다. 페이지에는 예상한 canonical URL, 캔버스 하나, 장면 버튼 여섯 개와 기록 링크가 있었다. 마지막 장면 이미지 두 장의 SHA-256도 각각 추적 중인 파일과 일치했다. 네이티브 빌드의 소스와 버전, 활성 배포와 이 콘텐츠 검사를 함께 공개 배포의 근거로 삼았다. [공개 배포 검증 기록](https://github.com/hslcrb/iris-theme/blob/b1ceeb7d01feb66ba7cb349b88999d11d6db6e51/docs/verification.md#quasar-scroll-exhibition--7-december-2026)
+이후 공개 HTTP 요청으로 퀘이사 페이지, 한국어 개발기 앵커, 자동 경로 목록, Motion Atlas와 마지막 장면 포스터 두 장을 확인했다. 여섯 요청이 모두 200을 반환했다. 페이지에는 예상한 canonical URL, 캔버스 하나, 장면 버튼 여섯 개와 원곡 링크가 있었다. 마지막 장면 이미지 두 장의 SHA-256도 각각 추적 중인 파일과 일치했다. 네이티브 빌드의 소스와 버전, 활성 배포와 이 콘텐츠 검사를 함께 공개 배포의 근거로 삼았다. [공개 배포 검증 기록](https://github.com/hslcrb/iris-theme/blob/b1ceeb7d01feb66ba7cb349b88999d11d6db6e51/docs/verification.md#quasar-scroll-exhibition--7-december-2026)
 
 #### 보존한 근거를 다시 읽으며 이번 기록을 확장한 과정
 
