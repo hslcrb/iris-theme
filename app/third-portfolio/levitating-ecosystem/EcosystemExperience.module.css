@@ -1,7 +1,7 @@
 .experience {
     --ink:#112c23; --lime:#cbf432; --paper:#f8faf8;
     position:relative; color:var(--ink); background:var(--paper);
-    font-family:Arial,"Helvetica Neue",sans-serif; letter-spacing:-.035em;
+    letter-spacing:-.035em;
     isolation:isolate; color-scheme:light;
 }
 .track {position:relative;height:480svh;}

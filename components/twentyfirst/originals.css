@@ -92,6 +92,11 @@
   text-align: left;
 }
 
+:where(#third-portfolio-font-scope) :host {
+  --font-sans: var(--third-portfolio-default-font);
+  font-family: var(--font-sans);
+}
+
 :host.dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);

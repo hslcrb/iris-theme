@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import postcss from "postcss";
 import { collectPublicRoutes } from "./prepare-public-routes.mjs";
 import { irisProgress, shaderSize, MAX_SHADER_PIXELS } from "../app/third-portfolio/entry-shader-timing.ts";
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
@@ -48,7 +49,6 @@ test("the independent landing copy immediately follows the seasonal hero", () =>
     const edition = read("app/third-portfolio/edition.tsx");
     const archive = read("app/third-portfolio/archived-landing/PortfolioExperience.tsx");
     const theme = read("app/third-portfolio/archived-landing/PortfolioExperience.module.css");
-    const font = read("app/third-portfolio/portfolio-font.css");
     const language = read("app/third-portfolio/archived-landing/locale-links.tsx");
     assert.match(edition, /archive=\{<ArchivedPortfolioExperience locale=\{locale\} embedded \/>\}/);
     assert.match(current, /<SeasonsJourney locale=\{locale\} \/>\s*\{archive\}\s*<NarrativeShowcase[\s\S]*\{finale\}[\s\S]*<NarrativeContact locale=\{locale\} \/>/);
@@ -58,11 +58,98 @@ test("the independent landing copy immediately follows the seasonal hero", () =>
     assert.match(archive, /if \(embedded\) return;/);
     assert.match(archive, /<AiNativeHero[\s\S]*<IntroductionOutline[\s\S]*<ProjectsOutline[\s\S]*<PresentationOutline[\s\S]*<CredentialsOutline[\s\S]*<SkillsOutline[\s\S]*<PortraitOutline[\s\S]*<GlassTilesDemo/);
     assert.match(theme, /:global\(html\):has\(\.portfolio:not\(\[data-portfolio-embedded="true"\]\)\)/);
-    assert.match(font, /:not\(\[data-portfolio-embedded="true"\], \[data-portfolio-embedded="true"\] \*\)/);
     assert.match(language, /iris:third-portfolio:language/);
     assert.match(language, /iris:old-third-portfolio:language/);
     assert.match(language, /\/third-portfolio\/\$\{next\}\//);
     assert.match(read("app/old-third-portfolio/edition.tsx"), /<PortfolioExperience locale=\{locale\} \/>/);
+});
+
+test("the default GOV face covers Hangul and English together without selecting other writing systems", () => {
+    const stylesheet = postcss.parse(read("app/third-portfolio/portfolio-font.css"));
+    const faces = [];
+    stylesheet.walkAtRules("font-face", rule => {
+        faces.push(Object.fromEntries(rule.nodes.filter(node => node.type === "decl").map(d => [d.prop, d.value])));
+    });
+    const gov = faces.find(face => face["font-family"] === '"Pretendard GOV Portfolio"');
+    assert.ok(gov, "Expected the portfolio's default GOV face");
+    assert.ok(gov.src.includes("/fonts/pretendard-gov/PretendardGOVVariable.woff2"));
+    assert.equal(gov["font-weight"], "100 900");
+    const allowed = new Set();
+    for (const item of gov["unicode-range"].split(",")) {
+        const match = /^U\+([0-9a-f]+)(?:-([0-9a-f]+))?$/i.exec(item.trim());
+        assert.ok(match, "Invalid Unicode range: " + item);
+        const first = Number.parseInt(match[1], 16);
+        const last = Number.parseInt(match[2] ?? match[1], 16);
+        for (let point = first; point <= last; point++) allowed.add(point);
+    }
+    const hangulScript = /\p{Script=Hangul}/u;
+    for (let point = 0; point <= 0x10ffff; point++) {
+        if (hangulScript.test(String.fromCodePoint(point)) && !allowed.has(point)) {
+            assert.fail("Missing Hangul at U+" + point.toString(16).toUpperCase());
+        }
+    }
+    for (let point = 0x20; point <= 0x7e; point++) assert.ok(allowed.has(point), "Missing printable ASCII " + point);
+    for (const letter of "Rhee’s résumé — “Portfolio 2026”…") assert.ok(allowed.has(letter.codePointAt(0)), "Missing " + letter);
+    for (const letter of "駅時刻表カタカナひらがなЖλع🙂") assert.ok(!allowed.has(letter.codePointAt(0)), "Unexpected GOV selection for " + letter);
+});
+
+test("the important GOV default stays on the route wrapper while nested family definitions can override it", () => {
+    const stylesheet = postcss.parse(read("app/third-portfolio/portfolio-font.css"));
+    const scope = stylesheet.nodes.find(node => node.type === "rule" && [":where(#third-portfolio-font-scope)", "#third-portfolio-font-scope"].includes(node.selector));
+    assert.ok(scope);
+    const variables = new Map([["--font-sans", "OriginalSans"], ["--font-serif", "OriginalSerif"]]);
+    const resolve = value => value.replace(/var\((--[\w-]+)\)/g, (_, name) => resolve(variables.get(name) ?? name));
+    const root = stylesheet.nodes.find(node => node.type === "rule" && node.selector === ":root");
+    root.walkDecls(/^--/, decl => variables.set(decl.prop, resolve(decl.value)));
+    scope.walkDecls(/^--/, decl => variables.set(decl.prop, decl.value));
+    for (const [name, fallback] of [["--font-sans", "OriginalSans"], ["--font-serif", "OriginalSerif"], ["--font-portfolio", "OriginalSans"]]) {
+        const stack = resolve(variables.get(name)).split(",").map(family => family.trim());
+        assert.equal(stack[0], '"Pretendard GOV Portfolio"', name);
+        assert.ok(stack.includes(fallback), name + " must retain its fallback family");
+        assert.ok(!stack.includes('"Pretendard GOV Variable"'), name + " would select the unrestricted face for other scripts");
+    }
+    const declarations = [];
+    stylesheet.walkRules(rule => rule.walkDecls(/^(font|font-family)$/, decl => declarations.push(decl)));
+    const defaultFamily = declarations.find(decl => decl.parent === scope && decl.prop === "font-family");
+    assert.equal(defaultFamily?.important, true, "The default is important on the route wrapper");
+    assert.match(resolve(defaultFamily.value), /^"Pretendard GOV Portfolio",/);
+    for (const decl of declarations) {
+        if (decl === defaultFamily) continue;
+        assert.equal(decl.important, undefined, decl.parent.selector);
+        assert.equal(decl.value, "inherit", decl.parent.selector);
+    }
+    for (const tag of ["input", "select", "textarea", "button"]) {
+        const control = declarations.find(decl => decl.value === "inherit" && decl.parent.selector.includes(tag));
+        assert.ok(control, "Native control must inherit: " + tag);
+        assert.match(control.parent.selector, /^:where\(.+\)$/, "An ordinary class must be able to set the control family");
+    }
+    const embedded = read("app/third-portfolio/archived-landing/PortfolioExperience.module.css");
+    assert.doesNotMatch(embedded, /fonts\/wanted-sans\/|"IRIS Wanted Hangul"/);
+    assert.match(read("app/old-third-portfolio/PortfolioExperience.module.css"), /"IRIS Wanted Hangul"/);
+});
+
+test("portfolio exhibit wrappers and the station board use the route family for unstyled children", () => {
+    const wrappers = [
+        ["coastal-gallery/CoastalGallery.module.css", ".track"],
+        ["wildflower-field/WildflowerField.module.css", ".track"],
+        ["shoreline-motion/scene.module.css", ".root"],
+        ["levitating-ecosystem/EcosystemExperience.module.css", ".experience"],
+        ["review-drift.css", ".review-drift-demo"],
+        ["archived-landing/review-drift.css", ".review-drift-demo"],
+        ["ui-shows/show.module.css", ".index"],
+        ["ui-shows/seoul-station-tids/board.module.css", ".board"],
+    ];
+    for (const [file, selector] of wrappers) {
+        const stylesheet = postcss.parse(read("app/third-portfolio/" + file));
+        const rules = [];
+        stylesheet.walkRules(selector, rule => rules.push(rule));
+        assert.ok(rules.length, file + " " + selector);
+        for (const rule of rules) {
+            rule.walkDecls(/^(font|font-family)$/, decl => {
+                assert.match(decl.value, /^(?:inherit$|var\(--(?:third-portfolio-default-font|font-portfolio|font-sans)\b)/, file + " " + selector);
+            });
+        }
+    }
 });
 
 test("the cloned landing has its own source and media paths", () => {

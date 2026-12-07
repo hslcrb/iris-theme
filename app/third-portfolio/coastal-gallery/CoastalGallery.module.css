@@ -4,7 +4,7 @@
     background: #100906;
     color: #f6ecde;
     color-scheme: dark;
-    font-family: var(--iris-archive-font-sans, Arial, sans-serif);
+    --gallery-heading-font: var(--iris-archive-font-serif, Georgia), var(--third-portfolio-default-font, serif);
 }
 .stage {
     position: sticky;
@@ -21,10 +21,10 @@
 .track[data-mode="webgl"] .poster { display: none; }
 .shade { pointer-events: none; background: linear-gradient(0deg,#100906eb 0%,#10090669 22%,transparent 55%),linear-gradient(180deg,#100906a8,transparent 23%); }
 .header { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: clamp(15px,3vw,42px); gap: 16px; text-shadow: 0 2px 12px #100906; }
-.header a { font: 400 clamp(23px,3vw,42px)/1 var(--iris-archive-font-serif,Georgia,serif); letter-spacing: -.045em; }
+.header a { font: 400 clamp(23px,3vw,42px)/1 var(--gallery-heading-font); letter-spacing: -.045em; }
 .header span,.eyebrow,.scrollHint { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
 .editorial { position: absolute; left: clamp(20px,5vw,78px); bottom: clamp(66px,12vh,130px); max-width: min(62%,680px); pointer-events: none; text-shadow: 0 2px 18px #100906; }
-.editorial h1 { margin: .16em 0 .16em; font: 400 clamp(48px,8vw,124px)/.88 var(--iris-archive-font-serif,Georgia,serif); letter-spacing: -.065em; }
+.editorial h1 { margin: .16em 0 .16em; font: 400 clamp(48px,8vw,124px)/.88 var(--gallery-heading-font); letter-spacing: -.065em; }
 .country { font-size: clamp(12px,1.4vw,20px); letter-spacing: .035em; }
 .caption { font-size: clamp(11px,1.2vw,15px); margin-top: 10px; line-height: 1.5; color: #e4cebb; }
 .credit { display: inline-block; margin-top: 12px; font-size: 11px; pointer-events: auto; text-decoration: underline; text-underline-offset: 3px; }
@@ -39,7 +39,7 @@
 .staticGallery { display: none; padding: 28px clamp(20px,5vw,78px) 80px; gap: 30px; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); }
 .staticGallery article { min-width: 0; }
 .staticPhoto { aspect-ratio: 3/2; background-size: cover; background-position: center; }
-.staticGallery h2 { margin: 12px 0 5px; font: 400 32px/1 var(--iris-archive-font-serif,Georgia,serif); }
+.staticGallery h2 { margin: 12px 0 5px; font: 400 32px/1 var(--gallery-heading-font); }
 .staticGallery p,.staticGallery a { font-size: 13px; line-height: 1.55; }
 .staticGallery a { display: inline-block; margin-top: 9px; text-decoration: underline; }
 .track[data-mode="static"] { height: auto; }

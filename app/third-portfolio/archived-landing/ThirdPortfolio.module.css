@@ -1,13 +1,4 @@
-@font-face {
-    font-family: "IRIS Portfolio Sans";
-    src: url("/fonts/iris-portfolio/old-third-portfolio-sans-ko.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-}
-
 .edition:lang(ko) {
-    font-family: "IRIS Portfolio Sans", "Malgun Gothic", sans-serif;
     word-break: keep-all;
 }
 

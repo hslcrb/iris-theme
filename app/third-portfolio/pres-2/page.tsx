@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { PortfolioDocumentLanguage } from "../locale-links";
-import "../portfolio-font.css";
 import { CasePresentation } from "../presentation/CasePresentation";
 import { sejongPresentation } from "../presentation/sejong-content";
 
@@ -27,7 +26,7 @@ export const viewport: Viewport = { colorScheme: "dark", themeColor: "#000000" }
 
 export default function SejongPresentationPage() {
     return (
-        <div className="portfolio-language" lang="ko">
+        <div lang="ko">
             <PortfolioDocumentLanguage locale="ko" />
             <CasePresentation key="sejong" data={sejongPresentation} />
         </div>

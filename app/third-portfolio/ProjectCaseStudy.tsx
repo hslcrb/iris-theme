@@ -595,7 +595,7 @@ export function ProjectCaseStudy({ projectId, locale }: { projectId: ProjectId; 
     const hero = evidence[projectId][0];
     return (
         <MotionConfig reducedMotion="user">
-            <div className={`portfolio-language ${styles["case-shell"]}`} lang={locale} data-project={projectId}>
+            <div className={styles["case-shell"]} lang={locale} data-project={projectId}>
                 <PortfolioDocumentLanguage locale={locale} />
                 <a href="#case-content" className={styles["skip-link"]}>{phrase(locale, "Skip to the case study", "프로젝트 본문으로 이동")}</a>
                 <header className={styles["case-header"]}>
