@@ -43,10 +43,12 @@ attribute float height;
 uniform float angle;
 uniform float aspect;
 varying float intensity;
+varying vec3 surfacePoint;
 void main(){
   float phase=clamp((angle+0.907571)/2.60054,0.0,1.0)*3.141593;
   intensity=clamp(coat.x+coat.y*cos(phase)+coat.z*cos(2.0*phase)+coat.w*cos(3.0*phase)
     +glaze.x*cos(4.0*phase)+glaze.y*cos(5.0*phase),0.0,1.0);
+  surfacePoint=vec3(position.x, height, position.y);
   vec2 p=position*290.0;
   float x=p.x*cos(angle)+p.y*sin(angle);
   float z=p.y*cos(angle)-p.x*sin(angle);
@@ -55,12 +57,17 @@ void main(){
 const fragmentSource = `
 precision mediump float;
 varying float intensity;
+varying vec3 surfacePoint;
 uniform float dotPitch;
 void main(){
-  vec2 grid=fract(gl_FragCoord.xy/dotPitch)-.5;
-  float radius=.13+.56*sqrt(intensity);
-  float mark=1.0-smoothstep(radius-.09,radius+.06,length(grid));
-  float pigment=clamp(.73*intensity+.31*mark,0.0,1.0);
+  // The mesh carries broad relief. A rotated ink screen restores the fine
+  // alternating dark gaps and pale marks across both shadow and highlight.
+  vec2 screen=mat2(.966,-.259,.259,.966)*gl_FragCoord.xy/dotPitch;
+  vec2 grid=fract(screen)-.5;
+  float thread=sin(dot(surfacePoint,vec3(417.0,511.0,251.0)));
+  float radius=.07+.51*sqrt(intensity)+.04*thread;
+  float mark=1.0-smoothstep(radius-.075,radius+.055,length(grid));
+  float pigment=clamp(.65*intensity+.415*mark-.122,0.0,1.0);
   gl_FragColor=vec4(mix(vec3(.212,.141,.122),vec3(.951,.774,.758),pigment),1.0);
 }`;
 
