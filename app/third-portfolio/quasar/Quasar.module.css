@@ -114,12 +114,12 @@
 .staticStory { padding: 8vw; }
 .staticStory section { margin-block: 2.5rem; }
 .sr { position: absolute; overflow: hidden; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 620px) {
+@media (max-width: 620px) and (orientation: portrait) {
     .mast, .footer { left: 5%; right: 5%; }
     .mast { top: 1.8%; }
-    .opening h1 { left: 4.5%; bottom: 20%; font-size: clamp(60px, min(15vw, 12vh), 88px); }
+    .opening h1 { left: 4.5%; bottom: max(112px, 20%); font-size: clamp(60px, min(15vw, 12vh), 88px); }
     .opening h1 span + span { margin-left: 8vw; }
-    .intro { left: 13%; right: auto; bottom: 7.6%; font-size: clamp(10px, 2.9vw, 14px); line-height: 1.33; }
+    .intro { left: 13%; right: auto; bottom: max(52px, 7.6%); font-size: clamp(10px, 2.9vw, 14px); line-height: 1.33; }
     .intro > span { margin-bottom: 3px; }
     .middle h2 { bottom: 14%; font-size: clamp(42px, 11.5vw, 64px); }
     .closing h2 { left: 5%; bottom: 14%; font-size: clamp(39px, 10vw, 70px); }
@@ -132,7 +132,8 @@
 @media (max-height: 500px) and (orientation: landscape) {
     .opening h1 { font-size: 14vh; }
     .index button { min-height: 20px; }
-    .intro { font-size: 10px; }
+    .intro { bottom: max(48px, 12%); font-size: 10px; }
+    .replay, .closing h2 { bottom: max(48px, 12%); }
     .chapterName { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
