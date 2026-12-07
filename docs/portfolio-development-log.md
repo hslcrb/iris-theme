@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision d06e1ed99522058892dbe5b99f627b052912c948 -->
+<!-- announcement:revision 960a792eb3aa2dce8b518f393de6a5966a8f8c62 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -6816,6 +6816,39 @@ An early export stopped at `/development` when a journal checkpoint changed afte
 실제 글자까지 확인하기 위해 자체 호스팅 WOFF2를 FontTools로 읽었다. 현대 한글 완성형 11,172자 전체와 인쇄 가능한 ASCII 95자가 모두 들어 있었다. 이어서 실제 스타일시트와 글꼴로 작은 HTML 문서를 만들고 WeasyPrint와 Pango로 조판한 뒤, PyMuPDF로 각 문구에 삽입된 서체 이름을 읽었다. 기본 문구 “기본 IRIS 2026”, 굵기만 바꾼 “굵게 Seoul 123”, 강조 문구 “강조 Studio”, 그 옆의 “다시 Default”는 모두 GOV를 사용했다. 별도 글꼴을 지정한 “개별 Wanted”에는 Wanted Sans가 들어갔다. 이 결과는 로컬 조판 엔진에서 확인한 값이다. 데스크톱 브라우저와 사용자 기기에서의 출력은 이 측정에 포함하지 않았다.
 
 첫 내보내기는 빌드가 Markdown을 컴파일한 뒤 개발기 체크포인트가 갱신되면서 `/development`에서 중단됐다. 원본의 해시와 생성된 열람기의 해시가 달라진 것이 원인이었다. 변경한 공지를 다시 등록하고 원본을 고정한 채 `npm run build`를 재실행했다. 개발기 시험 20개를 포함한 전체 142개 시험이 통과했고 린트는 오류 0개와 기존 경고 2개를 보고했다. Next.js는 컴파일과 타입 검사를 마치고 정적 페이지 46개를 생성했다. 내보내기 후 검사에서는 언어별 장·작업 공지 510개, 45개 페이지의 전역 공지, 전체 주소 목록의 목적지 44개를 확인했다. 별도로 실행한 `npm run typecheck`와 `npm run verify:21st`도 통과했으며 컴포넌트 묶음의 범위 제한 선택자 665개를 확인했다. 구현은 검토용 격리 브랜치에 올렸다. 이번에 확인한 것은 로컬 빌드이며 운영 반영은 통합 이후의 단계다.
+
+<!-- journal:end -->
+
+<a id="quasar-tide-scroll-study"></a>
+
+<!-- announcement:entry {"anchor":"quasar-tide-scroll-study","en":"Follow the changing light of Quasar by scrolling through the Third Portfolio.","ko":"제3 포트폴리오에서 스크롤로 퀘이사의 빛을 따라가 보세요."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Reconstruct a six-scene particle sequence for Quasar","ko":"여섯 장면의 입자 움직임을 퀘이사에 맞춰 재구성"} -->
+### 7 December 2026 · Giving Quasar a tide and a shared orbit
+
+The owner brought a short private motion study and asked for a page where a visitor could determine the pace of each scene. We read the journal through the portfolio’s latest typeface change and opened an independent branch from [the inspected main revision](https://github.com/hslcrb/iris-theme/commit/af6ae0a6482ba3421754d86372ebe3c4a598a15f). The distinct public address is [Quasar](/third-portfolio/quasar/). It gives this work its own entry in the Third Portfolio while other contributors can work on adjacent routes. The private reference stayed in the analysis workspace. The public page uses original artwork and copy.
+
+The reference runs for 7.033 seconds at 30 frames per second and measures 720 × 528 pixels. All 211 frames were decoded. Frame sheets made the brief intermediate poses legible, and per-frame luminance measurements helped distinguish changes in the particle cluster from motion in the luminous ground. Six compositions emerged in order. A low field leaves room for a three-line opening at the lower left. Points gather above the horizon, flatten into a ring, rise into wings, and settle into the edges of a faceted jewel. The final shell opens up to the scale of a globe. The captions move from the opening’s asymmetric placement to the lower center, then back to the left in the finale. Tracking the empty space mattered as much as tracking the points. A caption held too long would cover the moment a new silhouette comes into focus.
+
+At frames 0–8 the opening lines sharpen in sequence. Their left edges sit at approximately 3%, 13% and 13% of the width. The opening holds through frame 21 and slips vertically out of focus across frames 22–28. A lower-center caption arrives at frames 30–37, and a six-petal figure becomes legible at frames 36–51. It disperses at frames 52–58. The next ellipsoid compresses into a tilted ring at frames 60–72 and holds through frame 90. A burst clears it at frames 91–97. Frames 98–103 briefly leave the horizon on its own. Between frames 111 and 128, dust gathers into wings, which hold their profile and flutter through frame 147. The dust scatters at frames 148–153. A diamond takes shape at frames 160–168, holds through 173 and shatters at frames 174–179. The horizon has a second interval to itself through frame 188. The final two-line caption enters from frame 189, and a spherical shell and six-point core assemble at frames 198–210. In the settled poses the ring occupies about 56% of the width and 23% of the height, the wings 26% and 40%, the jewel 34% and 36%, and the shell 44% and 58%. The figures cluster at about half the width and 42–46% of the height, with the central caption baseline near 87%. These measurements give the scroll sequence room to breathe between formations.
+
+The musical starting point was the joy of recognizing someone, followed by a promise to keep going together even when one person needs to pause. The [album description](https://www.makestar.com/product/2189) places piano and EPEX’s group voices in Younha’s rock arrangement. This led us to imagine two lights finding the same path and a horizon that lifts with them. We wrote a new visual narrative for that feeling. The palette follows [Cloud Dancer, PANTONE 11-4201 for 2026](https://www.pantone.com/na/en-us/color-of-the-year/2026) into [Aqua Splash, PANTONE 14-4812 for 2027](https://www.pantone.com/color-of-the-year/2027). The former suggested broad pearly highlights, the latter turquoise light moving across a dark field where the individual points stay visible.
+
+For the water texture we located [Ivan Bandura’s sea-foam photograph](https://unsplash.com/photos/VM4v2biiS_g). A new request to the external image server timed out. The [repository’s credit record](../public/images/SOURCES.md) then identified the very same photograph in the local collection. Opening the 652,280-byte WebP confirmed a 2,000 × 1,499 RGB image, with the white foam concentrated at the lower left and a deep turquoise channel at the upper right. Its SHA-256 is `15128fd783759d51d6ee3a37016bface4ed862138cdf37d6f8b34ad580e8f320`. The existing `/images/water.webp` URL lets the scene use the credited photograph with a single same-origin request.
+
+<!-- journal:ko -->
+### 2026년 12월 7일 · 퀘이사에 물결과 두 빛의 궤도를 입히다
+
+사용자는 짧은 비공개 모션 자료를 제시하며 각 장면의 속도를 관람자가 직접 정할 수 있는 페이지를 요청했다. 제3 포트폴리오의 최근 기본 글꼴 변경까지 개발기를 읽고, [확인한 main 리비전](https://github.com/hslcrb/iris-theme/commit/af6ae0a6482ba3421754d86372ebe3c4a598a15f)에서 독립 브랜치를 열었다. 공개 주소는 [퀘이사](/third-portfolio/quasar/)로 정했다. 다른 기여자가 인접 경로를 작업하는 동안 이 작품도 제3 포트폴리오 안에서 독자적인 진입점을 갖는다. 비공개 자료는 분석 공간에 두고 공개 페이지를 위해 그림과 문구를 새로 만들기로 했다.
+
+비공개 자료는 720 × 528픽셀, 초당 30프레임, 총 7.033초다. 211프레임 전체를 디코딩했다. 연속 프레임을 한눈에 놓고 짧게 지나가는 중간 자세를 읽었다. 프레임별 밝기 변화로 입자 덩어리의 움직임과 아래쪽 빛의 물결도 구분했다. 구도는 크게 여섯 번 바뀐다. 낮은 물결 위, 왼쪽 아래 세 줄 문구로 시작한다. 지평선 위로 점들이 모이고, 납작한 고리가 되었다가 날개를 펴고, 보석의 면과 모서리를 이룬다. 마지막에는 입자 껍질이 구체 크기로 열린다. 문구는 처음의 왼쪽 비대칭 자리에서 아래쪽 중앙으로 옮겨왔다가 마지막에 다시 왼쪽으로 돌아간다. 점 사이의 여백도 추적했다. 이전 문구가 조금만 오래 남아도 다음 형상이 또렷해지는 순간을 가리기 때문이다.
+
+0–8프레임에서는 도입부의 세 줄이 차례로 선명해진다. 각 줄의 왼쪽 시작점은 화면 너비의 약 3%, 13%, 13%다. 21프레임까지 그 자리를 지키다가 22–28프레임에서 세로로 밀려나며 흐려진다. 30–37프레임에서는 아래쪽 중앙에 문구가 떠오르고, 36–51프레임에서는 여섯 갈래 꽃잎 모양이 보인다. 52–58프레임 사이 점들이 흩어진다. 다음 타원체는 60–72프레임에서 기울어진 고리로 납작해져 90프레임까지 모양을 유지한다. 91–97프레임에 입자가 터지고 98–103프레임에는 잠시 지평선만 남는다. 111–128프레임 사이에 먼지가 모여 날개와 중심선을 만든다. 날개는 147프레임까지 윤곽을 유지하며 떨리다가 148–153프레임에 흩어진다. 보석은 160–168프레임에 형태를 잡고, 173프레임까지 머물다가 174–179프레임에 부서진다. 다시 188프레임까지는 지평선만 보인다. 189프레임부터 마지막 두 줄이 들어오고, 198–210프레임에 구형 껍질과 여섯 갈래 중심광이 모인다. 완성된 고리의 너비와 높이는 전체 화면의 약 56%와 23%, 날개는 26%와 40%, 보석은 34%와 36%, 구체는 44%와 58%다. 형상의 중심은 너비의 절반, 높이의 42–46% 부근에 있다. 중앙 문구의 기준선은 높이의 약 87%에 놓인다. 이 수치로 각 형상 사이에서 관람자의 눈이 잠깐 쉴 구간을 정했다.
+
+곡에서 먼저 읽힌 감정은 누군가를 알아본 기쁨이었다. 한 사람이 잠시 쉬어 가더라도 계속 함께 가고 싶다는 마음이 뒤를 잇는다. [음반 소개](https://www.makestar.com/product/2189)에는 윤하의 록 편곡에 피아노와 이펙스의 목소리가 들어갔다고 적혀 있다. 여기서 두 빛이 같은 길을 찾고 지평선이 함께 떠오르는 모습을 떠올렸다. 곡의 감정에 맞춰 화면에 쓰일 이야기를 새로 썼다. 색은 [2026년 클라우드 댄서, 팬톤 11-4201](https://www.pantone.com/na/en-us/color-of-the-year/2026)에서 [2027년 아쿠아 스플래시, 팬톤 14-4812](https://www.pantone.com/color-of-the-year/2027)로 건너간다. 전자에서는 진주빛이 넓게 번지는 모습, 후자에서는 짙은 바탕 위 작은 점 하나하나가 보이는 청록색 물빛을 가져왔다.
+
+물결에 쓸 사진으로 [이반 반두라의 바다 거품](https://unsplash.com/photos/VM4v2biiS_g)을 골랐다. 외부 이미지 서버에서 새로 받으려던 요청은 시간 초과로 끝났다. 이후 [저장소의 사진 출처 기록](../public/images/SOURCES.md)에서 바로 그 사진이 이미 들어 있음을 확인했다. 652,280바이트 WebP 파일을 직접 열어 보니 2,000 × 1,499픽셀 RGB 사진이었다. 왼쪽 아래로 흰 포말이 몰리고 오른쪽 위로 깊은 청록색 물길이 열려 있다. SHA-256은 `15128fd783759d51d6ee3a37016bface4ed862138cdf37d6f8b34ad580e8f320`이다. 기존 `/images/water.webp`를 쓰면 작가의 출처도 유지하고 사이트 자체 주소에서 한 번에 사진을 읽을 수 있다.
 
 <!-- journal:end -->
 
