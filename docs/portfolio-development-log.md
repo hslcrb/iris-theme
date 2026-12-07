@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision fc050e4d42a16a09a0ea292e71612b19b960fa4b -->
+<!-- announcement:revision 2485e9b6bafb92665430de2d8d5b3cc3ab5433be -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -8111,6 +8111,73 @@ A local synchronization also exposed a tooling race. Two fetches shared the temp
 통합 전 main을 다시 읽자 [PR 90](https://github.com/hslcrb/iris-theme/pull/90)이 Quasar 상세 개발기를 공개했고 [PR 91](https://github.com/hslcrb/iris-theme/pull/91)이 그 배포 기록을 추가한 것을 확인했다. main은 이제 [8fc8e2f](https://github.com/hslcrb/iris-theme/commit/8fc8e2f492f7795273ab0123c39fddf2f06dbdd0)였다. 독립 브랜치 두 개가 같은 개발기 뒤에 내용을 더하고 등록 봉인을 바꾼 상태다. 통합에서는 들어온 개발기 전체와 배포·검증 문서 두 개를 보존한 뒤, Motion Atlas 후속 기록 전체를 원장 앞에 넣고 합친 원천을 다시 등록한다. 로컬 병합은 양쪽 작업 이력을 부모로 둔다. 앞서 원천을 고정한 실행은 기록 공지 538개 상태에서 모든 관문을 통과했지만, 합친 원천에는 Quasar 기록 하나가 더해지므로 별도 내보내기 검사가 필요하다.
 
 로컬 동기화에서도 도구의 경합 하나가 드러났다. 두 fetch가 임시 FETCH_HEAD 참조를 공유했고, 태스크 커밋을 가져온 뒤 로컬 브랜치를 맞추기 전에 그 값이 바뀌었다. 그래서 로컬 태스크의 이름표가 잠시 다른 쪽에서 가져온 커밋을 가리켰지만 인덱스와 작업 파일에는 의도한 태스크 트리가 남아 있었다. 명시적인 공개 태스크 SHA로 이름표를 복원하고 작업 트리가 깨끗한지 확인했다. 이후 동기화는 새로 만든 커밋의 정확한 SHA를 사용한다. 원격 태스크 브랜치는 이미 블롭·트리 식별값과 예상 헤드를 지정한 갱신으로 확인한 상태였다. 이 문제로 공개 main 내용이 바뀌거나 작성한 본문이 사라지지는 않았다.
+
+<!-- journal:end -->
+
+<a id="repository-integration-audit-20261207"></a>
+
+<!-- announcement:entry {"anchor":"repository-integration-audit-20261207","en":"Audit every pull request and remote branch while preserving the complete portfolio history.","ko":"전체 PR과 원격 브랜치를 대조하고 포트폴리오의 기존 이력을 보존했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Establish the exact repository state before authorized integration","ko":"통합 승인 이후 저장소의 정확한 기준 상태 확인"} -->
+### 7 December 2026 · Establishing the integration boundary from the current journal
+
+The owner asked to integrate and merge everything still open, preserve every contribution, and write the work in detail. We began with the repository instructions, the canonical journal, the previous integration accounts, and the latest Motion Atlas and Quasar continuations. The inspected main was [f06af532837a2b17f502a36c3aaf473521f80318](https://github.com/hslcrb/iris-theme/commit/f06af532837a2b17f502a36c3aaf473521f80318), the merged receipt for the detailed Motion Atlas account. The task branch, `integrate/repository-audit-20261207-f06af53`, starts from that exact commit. The explicit integration instruction authorizes publication through a reviewed PR. It does not require applying old branch trees over newer work.
+
+Two independent GitHub reads found no open pull request. The complete closed list contained 85 PRs, of which 83 carried a merged result and two were deliberately closed without one. All eight ordinary issues were closed. A full Git checkout supplied the object graph for a separate preservation check: main reached 435 commits, and all 88 non-main remote branch heads were its ancestors. The remote inventory contained 89 branches including main. These observations describe the inspected checkpoint; the open list and main must be read again before the publication operation because another contributor can continue working during an audit.
+
+The coordination separated the GitHub review inventory, Git object and evidence preservation, and native deployment verification into independent contributor passes. The authoring coordinator retained responsibility for the canonical Markdown, registration, full build and final PR. The initial production check independently matched the inspected main source to a successful native push-event build and its active Worker version at 100 percent traffic. That confirms the baseline release only. The new journal entry requires its own build and release receipt.
+
+<!-- announcement:record {"en":"Distinguish archived PR status from missing Git history","ko":"과거 PR의 종료 상태와 실제 Git 이력 누락을 구분"} -->
+### 7 December 2026 · Checking the two deliberately closed pull requests
+
+[PR 1](https://github.com/hslcrb/iris-theme/pull/1) and [PR 22](https://github.com/hslcrb/iris-theme/pull/22) needed more than a status-label check. Their original heads, `fc533f864f4b475f596b4ee1125405fed05c44e5` and `4b5c5ab106ca249f587653eb00a01bb005d7a044`, are both ancestors of the inspected main. GitHub comparisons also returned zero commits ahead for both. PR 1's old release evidence had been recovered by [797d390](https://github.com/hslcrb/iris-theme/commit/797d39098e9c86feb8b6b5ec79c3d08af381d4cb), and PR 22's superseded history had been retained by [6feebcb](https://github.com/hslcrb/iris-theme/commit/6feebcbb29b09d7d00f40bfd1cab0ad1f496df75). Both preservation commits are reachable from main. The earlier [ancestry account](#superseded-journal-ancestry-20261205) records why the successor implementation was kept.
+
+The PR 1 evidence check went beyond ancestry. Its seven original evidence blobs still have identical Git object IDs in main: the three earlier reports are preserved as historical copies under `docs/evidence/third-portfolio-release-2026-12-01/`, while the JSON report and three JPEGs retain their existing paths. PR 22 was superseded by [PR 23](https://github.com/hslcrb/iris-theme/pull/23), and its original commits were subsequently added to the graph without restoring the older files. Reopening either closed PR would not recover a missing commit. Their discussions, branch references, original objects and successor records remain intact.
+
+No application conflict appeared at this checkpoint because there was no outstanding application PR to integrate. The concrete work became verifying preservation, correcting one historical reporting ambiguity and publishing the audit. The final comparison will remove only this task's new journal continuation and normalize the generated announcement revision before comparing the old source byte for byte. The existing commit ledger and evidence files are part of that preservation boundary.
+
+<!-- journal:ko -->
+### 2026년 12월 7일 · 현재 개발기에서 통합 작업의 기준 확정
+
+소유자는 열린 작업을 모두 통합·병합하고 각 기여가 빠지지 않게 보존하며 과정을 자세히 기록하라고 요청했다. 저장소 지침, 정본 개발기, 앞선 통합 기록과 최신 Motion Atlas·Quasar 후속 기록부터 읽었다. 확인한 main은 상세 Motion Atlas 개발기의 배포 영수증을 병합한 [f06af532837a2b17f502a36c3aaf473521f80318](https://github.com/hslcrb/iris-theme/commit/f06af532837a2b17f502a36c3aaf473521f80318)이었다. 작업 브랜치 `integrate/repository-audit-20261207-f06af53`는 정확히 이 커밋에서 시작한다. 명시적인 통합 지시에 따라 검토한 PR을 통해 공개할 수 있다. 오래된 브랜치 트리를 최신 작업 위에 다시 적용해야 한다는 뜻은 아니다.
+
+독립적인 GitHub 조회 두 번에서 열린 PR이 없음을 확인했다. 종료된 PR 전체 목록은 85건이었고, 병합 결과가 있는 항목은 83건, 의도적으로 병합 없이 종료된 항목은 두 건이었다. 일반 이슈 여덟 건도 모두 닫혀 있었다. 전체 Git 체크아웃으로 별도의 보존 검사를 수행했다. main에서 도달 가능한 커밋은 435개이며, main 이외 원격 브랜치 88개의 헤드는 모두 main의 조상이었다. main을 포함한 원격 브랜치 목록은 89개다. 이 수치는 확인한 체크포인트의 상태다. 점검 중 다른 기여자가 작업할 수 있으므로 공개 직전에 열린 목록과 main을 다시 읽어야 한다.
+
+GitHub 리뷰 목록, Git 객체와 증거 보존, 네이티브 배포 확인을 독립된 기여자에게 나누어 점검했다. 작성 담당자는 정본 Markdown, 공지 등록, 전체 빌드와 최종 PR을 맡았다. 초기 운영 확인에서는 조사한 main 소스와 성공한 네이티브 푸시 이벤트 빌드, 트래픽 100%를 받는 활성 Worker 버전을 별도로 대조했다. 이는 기준 배포의 확인이다. 새 개발기 항목에는 별도의 빌드와 배포 영수증이 필요하다.
+
+### 2026년 12월 7일 · 의도적으로 종료된 PR 두 건의 실제 보존 상태 확인
+
+[PR 1](https://github.com/hslcrb/iris-theme/pull/1)과 [PR 22](https://github.com/hslcrb/iris-theme/pull/22)는 상태 표시만 보고 판단할 수 없었다. 원본 헤드 `fc533f864f4b475f596b4ee1125405fed05c44e5`와 `4b5c5ab106ca249f587653eb00a01bb005d7a044`는 모두 확인한 main의 조상이다. GitHub 비교에서도 두 헤드의 앞선 커밋 수는 모두 0이었다. PR 1의 과거 배포 증거는 [797d390](https://github.com/hslcrb/iris-theme/commit/797d39098e9c86feb8b6b5ec79c3d08af381d4cb)에서 복원됐고, PR 22의 대체된 이력은 [6feebcb](https://github.com/hslcrb/iris-theme/commit/6feebcbb29b09d7d00f40bfd1cab0ad1f496df75)에서 보존됐다. 두 보존 커밋도 main에서 도달 가능하다. 후속 구현을 유지한 이유는 앞선 [조상 이력 기록](#superseded-journal-ancestry-20261205)에 남아 있다.
+
+PR 1은 조상 관계를 넘어 증거 파일도 대조했다. 원본 증거 블롭 일곱 개의 Git 객체 ID가 현재 main에서도 정확히 같았다. 이전 보고서 세 개는 `docs/evidence/third-portfolio-release-2026-12-01/` 아래 역사적 사본으로 남아 있고, JSON 보고서와 JPEG 세 개는 기존 경로를 유지한다. PR 22는 [PR 23](https://github.com/hslcrb/iris-theme/pull/23)으로 대체됐으며 이후 원본 커밋만 그래프에 포함하여 오래된 파일을 복원하지 않았다. 두 PR을 다시 열어도 새로 회수할 누락 커밋은 없다. 토론, 브랜치 참조, 원본 객체와 후속 기록은 그대로 남는다.
+
+이 체크포인트에서는 대기 중인 애플리케이션 PR이 없어 애플리케이션 충돌도 발생하지 않았다. 실제 작업은 보존 상태 확인, 역사적 서술의 모호함 한 건 정정, 점검 기록 공개가 됐다. 마지막 비교에서는 이번에 추가한 개발기 후속 부분만 제거하고 자동 생성 공지 리비전을 정규화한 뒤 이전 원천과 바이트 단위로 대조한다. 기존 커밋 원장과 증거 파일도 이 보존 범위에 포함된다.
+
+<!-- journal:end -->
+
+<a id="historical-review-chronology-correction-20261207"></a>
+
+<!-- announcement:entry {"anchor":"historical-review-chronology-correction-20261207","en":"Clarify when the changes discussed in PR 11 were actually implemented in PR 12.","ko":"PR 11의 기록에 앞서 적힌 변경이 실제로 PR 12에서 구현됐음을 정정했습니다."} -->
+
+<!-- journal:en -->
+<!-- announcement:record {"en":"Correct the implementation chronology identified by the historical review","ko":"과거 리뷰에서 지적한 구현 시점의 서술 정정"} -->
+### 7 December 2026 · Separating the PR 11 foundation from the PR 12 implementation
+
+The repository-wide review pass found one historical inline finding on [PR 11](https://github.com/hslcrb/iris-theme/pull/11). It correctly objected that the journal described planned page changes as completed before the corresponding implementation was present in that PR. The original foundation introduced assets and contribution-calendar work, but did not contain the `PortfolioOutline.tsx` and presentation-page edits needed for those claims. The later journal already named the follow-up implementation commits, yet it did not explicitly correct the earlier chronology. Leaving the review thread open and leaving the wording unexplained made it difficult for a new integrator to tell whether code was still missing.
+
+This is the explicit correction. In the earlier paragraph beginning “The common section wrapper no longer accepts or renders an ordinal index,” removal of the section ordinal and replacement of the presentation's wireframe metadata were planned work at the PR 11 checkpoint. They were implemented in [PR 12](https://github.com/hslcrb/iris-theme/pull/12). Commit [df998f617ce12bffad4517c0ec229c8a7f5548ca](https://github.com/hslcrb/iris-theme/commit/df998f617ce12bffad4517c0ec229c8a7f5548ca) removes the section `index` property and rendered number and replaces the wireframe description in `app/third-portfolio/page.tsx`. Commit [f4faf58ff2e2590802a525fa6c1b6de9f3cfd339](https://github.com/hslcrb/iris-theme/commit/f4faf58ff2e2590802a525fa6c1b6de9f3cfd339) contains the presentation engine and nested canonical-route correction. Commit [b2081f90d712192699969a29203d5c5cdb6e14d2](https://github.com/hslcrb/iris-theme/commit/b2081f90d712192699969a29203d5c5cdb6e14d2) records that implementation. Their merged result is already in the current history.
+
+We retain the original paragraph as historical text and add this dated explanation rather than silently rewriting its checkpoint. The original review was valid for the source it inspected. The subsequent implementation addresses the code gap, and this continuation addresses the remaining reporting ambiguity. Publishing the correction provides a factual basis for resolving the historical thread; a review-resolution operation does not constitute a fresh automated approval. No new visual or interaction verification is implied by correcting the date attribution.
+
+<!-- journal:ko -->
+### 2026년 12월 7일 · PR 11의 기반 작업과 PR 12의 실제 구현 구분
+
+저장소 전체 리뷰를 확인하면서 [PR 11](https://github.com/hslcrb/iris-theme/pull/11)의 과거 인라인 지적 한 건을 찾았다. 해당 PR에 구현이 들어오기 전에 개발기가 예정된 페이지 변경을 완료한 것처럼 설명했다는 지적은 타당했다. 당시 기반 작업에는 자산과 기여도 달력이 들어 있었지만, 그 서술을 뒷받침할 `PortfolioOutline.tsx`와 발표 페이지 변경은 포함되지 않았다. 이후 개발기에는 후속 구현 커밋이 기록돼 있었으나 앞선 시점의 서술을 명시적으로 정정하지 않았다. 리뷰 스레드가 열린 상태이고 설명도 남지 않으면 새 통합 담당자가 아직 코드가 빠져 있는지 판단하기 어려워진다.
+
+이에 구현 시점을 명시적으로 정정한다. 이전의 “The common section wrapper no longer accepts or renders an ordinal index”로 시작하는 문단에서 섹션 순번 제거와 발표 메타데이터의 와이어프레임 표현 교체는 PR 11 시점의 예정 작업이었다. 실제 구현은 [PR 12](https://github.com/hslcrb/iris-theme/pull/12)에 포함됐다. [df998f617ce12bffad4517c0ec229c8a7f5548ca](https://github.com/hslcrb/iris-theme/commit/df998f617ce12bffad4517c0ec229c8a7f5548ca)는 섹션의 `index` 속성과 표시 숫자를 제거하고 `app/third-portfolio/page.tsx`의 와이어프레임 설명을 교체한다. [f4faf58ff2e2590802a525fa6c1b6de9f3cfd339](https://github.com/hslcrb/iris-theme/commit/f4faf58ff2e2590802a525fa6c1b6de9f3cfd339)는 발표 엔진과 중첩된 정규 경로 교정을 포함한다. [b2081f90d712192699969a29203d5c5cdb6e14d2](https://github.com/hslcrb/iris-theme/commit/b2081f90d712192699969a29203d5c5cdb6e14d2)는 그 구현 과정을 기록한다. 병합 결과는 현재 이력에 이미 포함돼 있다.
+
+원래 문단은 역사적 본문으로 보존하고, 과거 체크포인트를 조용히 고치는 대신 날짜가 있는 설명을 추가했다. 최초 리뷰는 당시 검사한 소스에 대해 타당했다. 후속 구현은 코드의 누락을 해결했고, 이번 후속 기록은 남아 있던 서술의 모호함을 해결한다. 정정 내용을 공개하면 역사적 스레드를 해결 처리할 근거가 생긴다. 리뷰 해결 조작을 새 자동 리뷰 승인으로 해석하지 않는다. 구현 시점의 귀속을 바로잡는 일이 새로운 시각·인터랙션 검증을 뜻하지도 않는다.
 
 <!-- journal:end -->
 
