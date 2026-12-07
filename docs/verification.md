@@ -1378,3 +1378,42 @@ After the corrected version went live, a 390 × 844 viewport gave a page width o
 ![The live Motion Atlas botanical poster in Chrome](images/development/motion-atlas-live-poster.jpg)
 
 These observations concern the tested browser and sampled states. All 3,101 source frames were decoded for analysis. A full-scene, pixel-for-pixel equivalence result was not established. The exhibition uses locally hosted photographic replacements and reconstructed graphics.
+
+
+## Motion Atlas detailed journal verification · 7 December 2026
+
+Verified source [98a5b19](https://github.com/hslcrb/iris-theme/commit/98a5b19fe444c7ccf5678bec632b98248b117183) through native build f0e48be8-d915-4fdd-a0af-2ec1c4a6635a and the active Worker version 1ead8372-634a-4038-9fff-dc211d66d67c. The complete narrative is in the [expanded canonical account](portfolio-development-log.md#motion-atlas-complete-account-20261207) and its [publication-check section](portfolio-development-log.md#motion-atlas-journal-expansion-20261207).
+
+| Check | Observed result |
+| --- | --- |
+| Native Node tests | 146 pass, zero failures |
+| Lint | Zero errors, two existing warnings |
+| TypeScript and static export | Pass, 48 pages |
+| Reader export | Complete article, task links and local images in all three readers |
+| Record notices | 539 per reader |
+| Global announcement | One on each of 47 Next pages |
+| Repository documents | 99 paths, 72 unique text assets |
+| Directory destinations | 46 verified |
+| Added bilingual content | 6 entries, 25 dated sections per language, 200,682 UTF-8 bytes |
+| Independent language structure | 110 corresponding links and 25 literal code spans per language |
+| Private-material scan | Zero matches among 41 filename and stem variants |
+| Review scope | Source, retained measurements, translation structure and preservation |
+| Prior journal preservation | Entire 8fc8e2f source matches after removing this continuation and normalizing only the revision seal |
+| Prior Quasar entry and receipts | Byte-identical at integration |
+| Public content | Five requests returned HTTP 200, with complete article equality on all three readers |
+
+| Public path | HTTP status | Response bytes | Content check |
+| --- | --- | --- | --- |
+| /development/ | 200 | 3554605 | Complete en article matches |
+| /development/en/ | 200 | 3555161 | Complete en article matches |
+| /development/ko/ | 200 | 3994429 | Complete ko article matches |
+| /third-portfolio/motion-atlas/ | 200 | 30400 | 14 chapters and latest notice |
+| /docs/routes/ | 200 | 37267 | Both exhibition routes present |
+
+The English article SHA-256 is daaa8b06145f94276e398f8a68f8595a1de2da9c2fcea0ed4fe5ca49e2c63b55. The Korean article SHA-256 is d925f8f917a858b4c697bfe5fba6fa6f0c06d28d161381d7c8a76bca171bcbd8. Each article comparison used the full compiled HTML, including earlier history, the retained Quasar account and all six new Motion Atlas entry anchors. It was not limited to a heading excerpt.
+
+The independent evidence review corrected the 9 by 9 alpha-mask method, the four reverse GPU comparisons after five initial angle samples, and the reason for repeated settled floral SVG states. Those are corrections to historical descriptions. This documentation task did not claim a new browser, pixel-fidelity or physical-device performance run.
+
+The PR discussion was also inspected. CodeRabbit skipped automatic review under its repository policy, and the Codex review could not run because its review usage limit had been reached. There were no inline review threads. These unavailable automated reviews are separate from the completed independent source/evidence review and the successful build gates.
+
+한국어 확인. 이전 개발기와 원장, Quasar의 상세 본문 및 배포 기록을 보존한 상태에서 한영 25개 항목을 공개했다. 운영 열람기 세 곳의 전체 HTML을 검토한 컴파일 결과와 직접 대조했고 전시의 열네 장면과 주소 목록도 확인했다. 자동 리뷰 봇의 미실행을 검수 통과로 계산하지 않았으며, 이번 검증은 문서와 배포 결과에 해당한다.

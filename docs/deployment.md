@@ -1068,3 +1068,28 @@ The preceding receipt recorded the limits of its external retrieval tool, not a 
 - [Optics and mobile framing, PR 87](https://github.com/hslcrb/iris-theme/pull/87). Source [0a159e9](https://github.com/hslcrb/iris-theme/commit/0a159e9b101c1f6605bdd7cd00a37cbb7de8ce5f). Native build `3c497034-ea01-4863-8eb5-6c27efcb7bad` completed at `2026-12-07T02:47:39.985Z`. Deployment `2e9200bf-b611-4a16-9814-8de0b085202b` served Worker `01470cd8-8796-4913-8a0b-d764c2d68763` at 100%.
 
 The deployment percentage was read independently from the Worker deployment endpoint for each release. The active Worker ID matched its native build log. These identifiers pin the two exhibition releases. The subsequent receipt commit follows the same main trigger and has its own build. See the [verification record](verification.md#motion-atlas-production-verification--7-december-2026).
+
+
+## Motion Atlas detailed journal publication · 7 December 2026
+
+[PR 92](https://github.com/hslcrb/iris-theme/pull/92) publishes six complete bilingual entries with 25 dated sections covering all fourteen scenes, shared architecture, measured corrections and release evidence. The [Korean account](https://iristheme.rhee.life/development/ko/#motion-atlas-complete-account-20261207) and [English account](https://iristheme.rhee.life/development/en/#motion-atlas-complete-account-20261207) preserve the incoming Quasar narrative and release records.
+
+| Release field | Observed value |
+| --- | --- |
+| Source | [98a5b19](https://github.com/hslcrb/iris-theme/commit/98a5b19fe444c7ccf5678bec632b98248b117183) |
+| Reviewed tree | ccf6527c68b118a973fc455784d55bd72c8bd418 |
+| Canonical journal SHA-256 | d1b63f9a4e1c8666b825fb510b91938725caa50cd8ed26b7367e73d163d37ec8 |
+| Native main trigger | 6954d2e4-f3a7-42af-bdb0-f0d84e5625bc |
+| Native build | f0e48be8-d915-4fdd-a0af-2ec1c4a6635a |
+| Build outcome | success |
+| Completed in Asia/Seoul | 2026-12-07T12:26:14.338000+09:00 |
+| Worker and origin | iris-theme · https://iristheme.rhee.life |
+| Active deployment at readback | 918f587f-49ab-4dbd-937e-7e6f1c24d964 |
+| Logged and active Worker version | 1ead8372-634a-4038-9fff-dc211d66d67c |
+| Traffic at readback | 100% |
+
+The native log identifies the source above and the same Worker version as the independent active-deployment read. The locked build passed 146 tests, TypeScript, all 48 static pages and the journal, announcement, document and route export gates. All three live journal readers contained the exact complete compiled article from the reviewed export. The exhibition and route directory also returned HTTP 200. See the [verification receipt](verification.md#motion-atlas-detailed-journal-verification--7-december-2026).
+
+This receipt identifies the observed journal publication. Its own later merge follows the same native main trigger and has a separate build identity.
+
+한국어 확인. 상세 개발기 25개 항목을 포함한 원천과 네이티브 빌드, 활성 버전을 서로 대조했고 트래픽 100%를 확인했다. 한국어·영어·기본 열람기의 전체 기사 HTML이 검토한 내보내기와 일치했다. 이 식별자는 개발기 공개 배포에 해당하며 뒤따르는 영수증 커밋의 배포와 구분한다.
