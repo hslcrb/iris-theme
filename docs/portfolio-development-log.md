@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 5d8213d66924f4a13891a1d521ede9ab515e1b80 -->
+<!-- announcement:revision fb0744834497331d4d5f50312cae02e4bc8af29d -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -8321,6 +8321,32 @@ Fresh direct HTTP retrieval failed: local curl returned exit 6 for DNS resolutio
 새 복원 트리는 과거의 검증된 원본 트리 81efff3776d0d7f77cf07c4523c9c04fc7d46f1c를 바탕으로 직접 구성한다. 이 한영 기록 및 앞선 배포 기록을 포함하여 이후의 문서 경로 네 개를 그대로 이어 간다. 새 커밋의 부모는 과거 커밋이 아니라 현재 main이다. 이로써 기존 이력, 증빙, 사용자가 거부한 개인화의 기록을 삭제하거나 reset, 강제 푸시하지 않고 보존한다. 통합 전 비교에서 문서 외 변경이 없음을 확인해야 한다. 새로운 모션 구현이나 근거 없는 수정을 추가하지 않는다.
 
 이번 직접 HTTP 조회에서는 로컬 curl이 DNS 해석 실패로 종료 코드 6을 반환했고 공개 웹 조회도 주소에 접근하지 못했으며 연결된 원격 실행 PC는 오프라인이었다. 저장소 지침은 별도 명시적 허가 없는 브라우저 자동화도 금지한다. 네이티브 Git 연동으로 실제 빌드와 활성 버전을 확인하되, 배포 성공만을 모션 문제 해결의 증거로 삼지 않는다. 사용자가 개발 기록·통합·배포까지 마치라고 했으므로 이러한 한계를 숨기지 않고 결과를 기록한다.
+<!-- journal:end -->
+
+<a id="motion-atlas-runtime-delivery-20261211"></a>
+<!-- announcement:entry {"anchor":"motion-atlas-runtime-delivery-20261211","en":"Check Motion Atlas export assets and prevent stale route documents after releases.","ko":"모션 아틀라스 실행 자산을 검증하고 이전 배포 문서의 캐시 재사용을 방지합니다."} -->
+<!-- journal:en -->
+<!-- announcement:record {"en":"Investigate missing motion at the deployment boundary and add an export asset gate.","ko":"모션 누락의 배포 경계를 조사하고 실제 내보내기 자산 검증을 추가합니다."} -->
+### December 11, 2026 · Motion Atlas delivery and missing-motion investigation
+
+The owner reported again that motion was missing even after the verified historical source had been reapplied and deployed. Repeating the same source reconstruction did not resolve the reported interaction problem. The preceding deployment for 9071190df90106e0cf7a4c27fa264d9c0b2e0764 succeeded at 16:18:46.516 KST, build e2de6d6e-151e-47e3-89d5-22a1da314978, deployment d827deb4-af12-4dd3-a3ef-c7d66a9b29f7, active version 24ad4a6c-c3de-4761-941c-230ea8a407e1 at 100 percent. That is deployment evidence, not evidence of working motion. The motion implementation and its assets remain the original restored source.
+
+Cloudflare readback identified the existing production Worker and custom domain, Rocket Loader off, and a zone browser cache TTL of 14,400 seconds. The existing URL rewrite, security and response-header rules did not target this public route. Request Trace returned 200 for the atlas page, both route payloads and the sampled three motion images. The JavaScript chunk /_next/static/chunks/17prszbltyfgg.js, recorded in the rejected personalization build, returned 404. The absent historical chunk demonstrates a concrete version-skew hazard after a release or restoration. It does not establish that the owner's current browser actually requested that chunk. Direct HTTP from the execution environment still failed with DNS exit 6, the public web retrieval failed, and no browser automation was performed under the repository instruction.
+
+To mitigate stale documents without changing the original motion, a new Cloudflare response-header rule was appended to the existing scoped ruleset. It is limited to iristheme.rhee.life, the exact atlas document paths and its __next.*.txt payloads. Rule 40b1f70d3ee34131943fb8a09ab2314c (ref iris-motion-atlas-document-revalidation-20261211) sets Cache-Control to no-store, no-cache, max-age=0, must-revalidate. Readback preserved the existing private-site search exclusion rule. A prefix purge limited to iristheme.rhee.life/third-portfolio/motion-atlas/ succeeded. Subsequent Request Trace showed 200 and a match for the page and full payload; an atlas image and the Korean portfolio root returned 200 without a match. No global cache or access policy was changed. This prevents future reuse of cached route responses under the new policy but cannot erase a visitor's existing browser cache.
+
+The native build previously checked route existence and source tests but did not report the exact JavaScript and stylesheet references of the exported atlas. The new export gate reads its HTML and two route payloads, requires fourteen ordered scene elements and initial JS/CSS, checks each recognizable Next static JS/CSS reference against a non-empty exported file, and logs each path, byte length and SHA-256. Four local Node fixture tests passed, including rejection of a missing route-payload chunk, an absent initial script and an incomplete scene sequence. The fixture-tested source hashes were checked before publication. The gate runs after the existing export checks and its fixture tests run during prebuild. This adds verification only, without changing the atlas or its design. It is not a full dynamic-import graph or browser acceptance test. The exact native output and its live asset response statuses must be checked after merging. Current root cause and interactive recovery remain unverified.
+
+<!-- journal:ko -->
+### 2026년 12월 11일 · 모션 아틀라스 배포 전달과 모션 누락 조사
+
+사용자는 실제 브라우저에서 모션이 여전히 사라졌다고 다시 보고했다. 과거 정상 검증 원천을 재적용하고 배포한 것만으로 사용자가 보고한 상호작용 문제가 해결되지 않았다. 직전 9071190df90106e0cf7a4c27fa264d9c0b2e0764의 네이티브 빌드 e2de6d6e-151e-47e3-89d5-22a1da314978는 한국 시간 16시 18분 46.516초에 성공했고, 배포 d827deb4-af12-4dd3-a3ef-c7d66a9b29f7의 활성 버전 24ad4a6c-c3de-4761-941c-230ea8a407e1은 트래픽 100퍼센트를 받았다. 이것은 배포 증거이지 모션 동작의 증거가 아니다. 모션 원본 코드와 자산은 기존 복원 상태를 유지한다.
+
+Cloudflare 재조회에서 기존 운영 Worker와 사용자 지정 도메인, Rocket Loader 비활성화, 존의 브라우저 캐시 TTL 14,400초를 확인했다. 기존 URL 재작성·보안·응답 헤더 규칙은 해당 공개 경로를 대상으로 하지 않았다. 요청 추적에서 아틀라스 문서, 경로 데이터 두 개 및 표본 모션 이미지 세 개는 200을 반환했다. 사용자가 거부한 개인화 빌드의 자산 업로드 기록에 있던 /_next/static/chunks/17prszbltyfgg.js는 404를 반환했다. 과거 청크의 부재는 배포나 복원 뒤 버전 불일치가 일어날 수 있다는 구체적인 위험이다. 그러나 사용자의 현재 브라우저가 이 청크를 실제 요청했다는 사실까지 입증하지는 않는다. 실행 환경의 직접 HTTP 조회는 DNS 종료 코드 6으로 실패했고 공개 웹 조회도 실패했다. 저장소 지침에 따라 브라우저 자동화는 수행하지 않았다.
+
+원본 모션을 바꾸지 않고 오래된 문서 재사용 가능성을 완화하기 위해 기존 Cloudflare 범위 제한 응답 헤더 규칙 집합에 새 규칙을 추가했다. iristheme.rhee.life의 정확한 아틀라스 문서 경로 및 __next.*.txt 경로 데이터만 대상으로 한다. 규칙 40b1f70d3ee34131943fb8a09ab2314c, 참조명 iris-motion-atlas-document-revalidation-20261211은 Cache-Control을 no-store, no-cache, max-age=0, must-revalidate로 설정한다. 재조회에서 기존 비공개 사이트 검색 제외 규칙이 보존된 것을 확인했다. iristheme.rhee.life/third-portfolio/motion-atlas/ 접두사에 한정한 캐시 삭제도 성공했다. 후속 요청 추적에서 문서와 전체 경로 데이터는 200 및 규칙 일치를 반환했고, 아틀라스 이미지와 제3 포트폴리오 한국어 루트는 200이면서 규칙 불일치를 반환했다. 전역 캐시·접근 정책은 바꾸지 않았다. 새 정책 아래에서 이후 문서의 캐시 재사용을 방지하되 방문자 브라우저에 이미 저장된 캐시 자체를 지우지는 못한다.
+
+기존 네이티브 빌드는 경로 존재와 소스 시험을 검사했지만 내보낸 아틀라스의 정확한 자바스크립트·스타일시트 참조를 보고하지 않았다. 새 검증 관문은 HTML과 두 경로 데이터를 읽어 순서가 맞는 열네 장면, 초기 JS·CSS를 요구하고, 식별 가능한 Next 정적 JS·CSS 참조가 내보내기 파일에 존재하며 비어 있지 않은지 확인한다. 각 경로와 바이트 수, SHA-256을 로그에 남긴다. 로컬 Node 표본 시험 네 개는 모두 통과했으며 누락된 경로 데이터 청크, 초기 스크립트 부재, 잘못된 장면 순서를 각각 거부하는 것을 확인했다. 게시 전에 표본 시험에 사용한 코드 블롭 해시와 대조했다. 기존 내보내기 검증 뒤에 관문을 추가하고 prebuild에서 표본 시험을 실행한다. 아틀라스 디자인과 원본 코드는 바꾸지 않는 검증 변경이며 모든 동적 import 경로나 브라우저 상호작용을 검증하는 것은 아니다. 병합 후 네이티브 산출물과 운영 자산 응답을 확인해야 하며, 현재 근본 원인과 모션 복구 자체는 미확인으로 기록한다.
 <!-- journal:end -->
 
 ## Recorded commit sequence
