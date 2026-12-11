@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 47a63f2f40163a672c302030daaf4176ac32ef49 -->
+<!-- announcement:revision 5d8213d66924f4a13891a1d521ede9ab515e1b80 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -8291,6 +8291,36 @@ The restoration is deliberately a recovery of the previous implementation, not a
 정확한 작업 직전 원천은 [ed7ff44](https://github.com/hslcrb/iris-theme/commit/ed7ff447651836591589ac258016f92e15e750fc)다. 이 커밋과 확인한 main을 비교하면 앱 파일 아홉 개와 앞서 작성한 개발기가 변경돼 있다. 현재 main 트리를 바탕으로 원본 Git 블롭 아홉 개를 새 트리에 그대로 넣는다. 장면 제목과 메타데이터, 스튜디오, 꽃 활자, 픽셀 필드, 주방, 중간 장면, 후반 장면, 과일 라벨을 원문 수정 없이 복구한다. 나머지 트리는 보존하고 개발기에 부적합한 개인화 작업과 후속 복원 결정을 함께 남긴다. reset, 강제 푸시, 이력 재작성, 삭제를 하지 않는다.
 
 이번 복원은 개인화 재시도가 아니라 종전 구현의 회복이다. 사용자는 품질이 너무 나쁘다는 평가 외에 구체적인 원인을 지정하지 않았으므로 특정 미감 문제나 측정하지 않은 사용성 결함을 임의로 만들어 기록하지 않는다. 통합 전에 원래 블롭 해시와 소스의 동일성을 검사하고, 병합 이후 새 네이티브 빌드와 활성 배포를 별도로 확인해야 한다. 브라우저 시각적 수용 검증을 수행했다고 주장하지 않는다.
+<!-- journal:end -->
+
+<a id="motion-atlas-verified-source-restore-20261211"></a>
+<!-- announcement:entry {"anchor":"motion-atlas-verified-source-restore-20261211","en":"Reapply the last browser-verified Motion Atlas source without rewriting history.","ko":"실제 모션 검증 기록이 있는 원본 커밋을 최신 이력 위에 다시 적용합니다."} -->
+<!-- journal:en -->
+<!-- announcement:record {"en":"Reconstruct the verified original source tree and preserve later documentation.","ko":"정상 동작 검증 원천을 복사하고 이후 개발 기록을 보존합니다."} -->
+### December 11, 2026 · Reapply the last browser-verified source
+
+After the first restoration, the owner reported that the original text was visible but the motion was missing. The owner explicitly rejected further speculative edits and asked to copy the code from when it worked into a new latest commit. The report is evidence that the previous source and deployment checks were not sufficient to establish actual interactive recovery. We do not diagnose an accessibility preference, browser cache or runtime error without observing it.
+
+The last recorded browser-verified optical and mobile correction is [0a159e9](https://github.com/hslcrb/iris-theme/commit/0a159e9b101c1f6605bdd7cd00a37cbb7de8ce5f) from December 7. Its release record documents forward and reverse prism scrolling, the studio menu, editable botanical artwork and other sampled interactions. It is a known historical reference, not a new browser test. A complete recursive Git-tree comparison of this reference and [b2e0aea](https://github.com/hslcrb/iris-theme/commit/b2e0aea0b5ee8ab4998727dce634eec4660cd608) found 3,108 files outside docs and zero differences in those files. Only the three documentation files and the later historical poster photograph differed. No application code, CSS, JavaScript dependency or public motion asset had changed.
+
+Before this operation, the remaining documentation [PR 96](https://github.com/hslcrb/iris-theme/pull/96) had been merged and the open pull-request inventory was empty. The native build d32c8e60-a037-4e5e-9fdc-1baf8777278d for b2e0aea succeeded at 16:04:41.983 KST; deployment 5edec308-ac27-4c2c-884f-2558ee1379f8 served Worker version 6a305fa1-59d5-4203-9e7b-b1122c7b62a7 at 100 percent. That successful deployment did not resolve the owner's reported symptom to our knowledge.
+
+For this forward restoration, the new Git tree is constructed from the exact historical source tree 81efff3776d0d7f77cf07c4523c9c04fc7d46f1c. We carry forward the four later documentation paths, including this new bilingual record and the previous deployment receipts. The parent is the current main, not the historical commit. This preserves the full intervening history, evidence and rejected personalization record without reset, force push or deletion. The comparison must show only documentation changes before integration. No new motion implementation or speculative fix is introduced.
+
+Fresh direct HTTP retrieval failed: local curl returned exit 6 for DNS resolution, public web retrieval could not access the URL, and the authorized remote execution devices were offline. Repository instructions also prohibit browser automation without explicit permission. The production build and active version will be checked through the native Git integration; a successful deployment alone cannot demonstrate that the reported motion issue is fixed. The owner has requested that development records, integration and deployment be completed, so these limitations must be reported instead of treating the task as visually verified.
+
+<!-- journal:ko -->
+### 2026년 12월 11일 · 실제 동작 검증 기록이 있는 원본 커밋 재적용
+
+첫 복원 뒤 사용자는 기존 내용은 보이지만 모션이 사라졌다고 보고했다. 추측에 따른 추가 수정 대신 동작하던 시점의 코드를 새 최신 커밋으로 가져오라고 명시했다. 이 보고는 앞선 소스 동일성 검사와 배포 성공만으로 실제 상호작용 복구를 입증할 수 없음을 보여 준다. 직접 관찰하지 않은 접근성 설정이나 브라우저 캐시, 런타임 오류를 원인으로 단정하지 않는다.
+
+마지막으로 브라우저 동작을 검증한 광학·모바일 수정 원천은 12월 7일의 [0a159e9](https://github.com/hslcrb/iris-theme/commit/0a159e9b101c1f6605bdd7cd00a37cbb7de8ce5f)다. 당시 검증 기록에는 프리즘 정방향·역방향 스크롤, 스튜디오 메뉴, 꽃 활자 편집 등 실제 동작 표본이 남아 있다. 이는 당시 관찰에 대한 기록이지 이번의 새 브라우저 검증은 아니다. 이 원천과 [b2e0aea](https://github.com/hslcrb/iris-theme/commit/b2e0aea0b5ee8ab4998727dce634eec4660cd608)의 전체 Git 트리를 재귀적으로 대조한 결과 docs 바깥 파일 3,108개에서 차이가 없었다. 변경된 경로는 문서 세 개와 이후에 추가한 역사적 포스터 사진뿐이다. 앱 코드, CSS, 자바스크립트 의존성, 공개 모션 자산의 변경은 없었다.
+
+이번 작업 전에 남아 있던 배포 증빙 [PR 96](https://github.com/hslcrb/iris-theme/pull/96)까지 병합했고 열린 PR은 0개였다. b2e0aea의 네이티브 빌드 d32c8e60-a037-4e5e-9fdc-1baf8777278d는 한국 시간 16시 04분 41.983초에 성공했으며, 배포 5edec308-ac27-4c2c-884f-2558ee1379f8의 Worker 버전 6a305fa1-59d5-4203-9e7b-b1122c7b62a7이 트래픽 100퍼센트를 받는 것을 확인했다. 그러나 이 배포가 사용자가 보고한 모션 문제를 해소했다는 증거는 확보하지 못했다.
+
+새 복원 트리는 과거의 검증된 원본 트리 81efff3776d0d7f77cf07c4523c9c04fc7d46f1c를 바탕으로 직접 구성한다. 이 한영 기록 및 앞선 배포 기록을 포함하여 이후의 문서 경로 네 개를 그대로 이어 간다. 새 커밋의 부모는 과거 커밋이 아니라 현재 main이다. 이로써 기존 이력, 증빙, 사용자가 거부한 개인화의 기록을 삭제하거나 reset, 강제 푸시하지 않고 보존한다. 통합 전 비교에서 문서 외 변경이 없음을 확인해야 한다. 새로운 모션 구현이나 근거 없는 수정을 추가하지 않는다.
+
+이번 직접 HTTP 조회에서는 로컬 curl이 DNS 해석 실패로 종료 코드 6을 반환했고 공개 웹 조회도 주소에 접근하지 못했으며 연결된 원격 실행 PC는 오프라인이었다. 저장소 지침은 별도 명시적 허가 없는 브라우저 자동화도 금지한다. 네이티브 Git 연동으로 실제 빌드와 활성 버전을 확인하되, 배포 성공만을 모션 문제 해결의 증거로 삼지 않는다. 사용자가 개발 기록·통합·배포까지 마치라고 했으므로 이러한 한계를 숨기지 않고 결과를 기록한다.
 <!-- journal:end -->
 
 ## Recorded commit sequence
