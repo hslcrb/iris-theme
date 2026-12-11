@@ -71,7 +71,7 @@ export function Bottle({flavour}: {flavour:number}) {
       {Array.from({length:22},(_,i)=><path key={i} d={`M${50+i*3.1} 19v16`} stroke={b.dark} opacity=".46" strokeWidth="1"/>)}
       <rect x="48" y="37" width="71" height="4" rx="1.5" fill={b.dark} opacity=".64"/>
       <rect x="41" y="80" width="85" height="139" rx="29" fill={ref("label")} stroke="#958d75" strokeOpacity=".48"/>
-      <g textAnchor="middle" fill={b.dark}><text x="84" y="105" fontSize="18" fontWeight="900" transform="rotate(-4 84 105)">Blendy</text><text x="84" y="115" fontSize="5.5" letterSpacing="1.35">SMOOTHIE</text><text x="84" y="124" fontSize="2.8" letterSpacing=".5">REAL FRUIT · NO ADDED SUGAR</text>
+      <g textAnchor="middle" fill={b.dark}><text x="84" y="105" fontSize="18" fontWeight="900" transform="rotate(-4 84 105)">IRIS</text><text x="84" y="115" fontSize="5.5" letterSpacing="1.35">SMOOTHIE</text><text x="84" y="124" fontSize="2.8" letterSpacing=".5">FRUIT LABEL · DESIGN STUDY</text>
       <text x="84" y="185" fontFamily="Georgia,serif" fontStyle="italic" fontSize="13">{b.name}</text><text x="84" y="197" fontSize="3.6" letterSpacing=".4">{b.ingredient}</text><text x="84" y="209" fontSize="4">250 ml</text></g>
     </svg>
     <span className="le-bottle-fruit"><Fruit flavour={flavour} variation={1}/></span>

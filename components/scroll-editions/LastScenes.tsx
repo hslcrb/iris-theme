@@ -47,7 +47,7 @@ export function Ten({progress}:SceneProps) {
   };
   return <div className="le-stage le-clay">
     <div className="le-intromark" style={{opacity:1-open,visibility:open===1?"hidden":"visible"}}>
-      <ArtistMark/><strong style={{clipPath:`inset(0 ${100*(1-span(frame,4,25))}% 0 0)`}}>ODETTE VALE</strong><small style={{opacity:span(frame,20,34)}}>CERAMICIST</small>
+      <ArtistMark/><strong style={{clipPath:`inset(0 ${100*(1-span(frame,4,25))}% 0 0)`}}>RHEEHOSE</strong><small style={{opacity:span(frame,20,34)}}>DESIGN STUDY</small>
     </div>
     <div className="le-board" ref={board} inert={open<.9} style={{opacity:open}} onPointerDown={e=>{
       if(e.button!==0||(e.target as Element).closest("button,a")) return;
@@ -55,9 +55,9 @@ export function Ten({progress}:SceneProps) {
     }} onPointerMove={moveBoard} onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}}>
       <div className="le-gridpaper" style={{backgroundPosition:`${move[0]*3-pan*150}px ${move[1]*3}px`}}/>
       <div className="le-pins" style={{transform:`translate(${move[0]-pan*32}%,${move[1]}%)`}}>
-        <div className="le-clay-title">Odette<br/>Vale</div>
+        <div className="le-clay-title">Rhee<br/>hose</div>
         <button type="button" className="le-work" onClick={()=>seek(.72)}>VIEW WORK<small>✣ &nbsp; DRAG TO MOVE</small></button>
-        <div className="le-sticky">Thrown, glazed,<br/>fired by me! <i>⟶</i></div>
+        <div className="le-sticky">A study of form,<br/>surface and light. <i>⟶</i></div>
         {ceramics.map(([pic,label],i)=>{
           const [x,y,angle]=pinLayout[i],stack=span(frame,104,166);
           return <button key={label} type="button" aria-label={label} onClick={()=>setDetail(i)} className="le-polaroid" style={{
@@ -68,9 +68,9 @@ export function Ten({progress}:SceneProps) {
       </div>
     </div>
     <aside className="le-clayside" inert={open<.9} style={{transform:`translateX(${-105*(1-open)}%)`}}>
-      <ArtistMark/><p>Hey there! I’m Odette, a ceramic artist making small-batch vases, bowls and tableware in glazes I mix myself.</p>
+      <ArtistMark/><p>I design interfaces and build browser tools. Here, a workshop becomes a study of how objects can be explored on a screen.</p>
       <div><button onClick={()=>setDetail(0)}>OPEN THE STUDIO ↗</button><p>COLLECTIONS</p><button onClick={()=>setDetail(2)}>▱ &nbsp; Vases ↗</button><button onClick={()=>setDetail(3)}>▱ &nbsp; Tableware ↗</button></div>
-      <small>Independent ceramics<br/>Studio notebook</small>
+      <small>IRIS motion atlas<br/>Studio notebook</small>
     </aside>
     {detail!==null&&<aside className="le-detail" aria-label={ceramics[detail][1]}><button aria-label="Close photograph" onClick={()=>setDetail(null)}>×</button><div style={{backgroundImage:image(ceramics[detail][0])}}/><b>{ceramics[detail][1]}</b></aside>}
   </div>;
@@ -92,11 +92,11 @@ export function Eleven({progress}:SceneProps) {
   return <div className="le-stage le-blends">
     {blends.map((b,i)=>Math.abs(i-shift)<1&&<div key={b.name} className="le-product" style={css({background:b.back,transform:`translateX(${(i-shift)*100}%)`,"--drift":Math.sin(progress*Math.PI*2)*.35+"cqw","--intro":(1-span(frame,0,16))*18+"%"})}><ProductLayer index={i}/></div>)}
     <header className="le-minihead le-blendhead" inert={frame<9} style={{opacity:span(frame,5,20)}}>
-      <b>Blendy</b><nav aria-label="Choose a smoothie">{blends.map((b,i)=><button key={b.name} aria-pressed={current===i} onClick={()=>{setPanel(false);seek(stops[i]/209);}}>{b.name}</button>)}</nav>
+      <b>IRIS</b><nav aria-label="Choose a smoothie">{blends.map((b,i)=><button key={b.name} aria-pressed={current===i} onClick={()=>{setPanel(false);seek(stops[i]/209);}}>{b.name}</button>)}</nav>
       <button onClick={()=>setPanel(!panel)}>Recipe &nbsp; | &nbsp; Details</button>
     </header>
     <footer className="le-blendfoot" inert={frame<16} style={{opacity:span(frame,12,26)}}><button aria-label="Previous flavour" onClick={()=>seek(stops[(current+3)%4]/209)}>←</button><button onClick={()=>setPanel(!panel)}>VIEW BLEND</button><button aria-label="Next flavour" onClick={()=>seek(stops[(current+1)%4]/209)}>→</button></footer>
-    {panel&&<aside className="le-recipes"><button onClick={()=>setPanel(false)} aria-label="Close ingredients">×</button><b>{blends[current].name}</b><span>{blends[current].ingredient.toLowerCase()}</span><small>250 ml · smoothie</small></aside>}
+    {panel&&<aside className="le-recipes"><button onClick={()=>setPanel(false)} aria-label="Close ingredients">×</button><b>{blends[current].name}</b><span>{blends[current].ingredient.toLowerCase()}</span><small>250 ml · label study</small></aside>}
   </div>;
 }
 
@@ -113,9 +113,9 @@ const orbitCount=32;
 export function Twelve({progress}: SceneProps) {
   const f=progress*209, seek=useSceneSeek(), enter=span(f,0,28), stack=span(f,98,124), flatten=span(f,146,180), end=span(f,161,184);
   return <div className="le-stage le-design">
-    <header className="le-artnav" inert={stack>.9} style={{opacity:(1-stack)*enter}}><b>◎ Kinetica</b><nav aria-label="Artwork views"><button onClick={()=>seek(.23)}>Presets</button><button onClick={()=>seek(.65)}>How it plays</button><button onClick={()=>seek(.96)}>Library</button></nav><button onClick={()=>seek(.96)}>Open collection →</button></header>
-    <div className="le-artintro" style={{opacity:enter*(1-stack)}}><h3>Finished<br/>artwork</h3><h3>Now give<br/>it (life)</h3></div>
-    <div className="le-artnote" style={{opacity:span(f,16,29)*(1-stack)}}>Bring your static layouts into motion — with no timeline or keyframes to wrestle in.<span>Choose a piece. Change your perspective.</span></div>
+    <header className="le-artnav" inert={stack>.9} style={{opacity:(1-stack)*enter}}><b>◎ IRIS</b><nav aria-label="Artwork views"><button onClick={()=>seek(.23)}>Presets</button><button onClick={()=>seek(.65)}>How it plays</button><button onClick={()=>seek(.96)}>Library</button></nav><button onClick={()=>seek(.96)}>Open collection →</button></header>
+    <div className="le-artintro" style={{opacity:enter*(1-stack)}}><h3>A printed<br/>page</h3><h3>Now let<br/>it move</h3></div>
+    <div className="le-artnote" style={{opacity:span(f,16,29)*(1-stack)}}>A printed page holds still. A screen can show the same composition from another angle.<span>Look again, from another angle.</span></div>
     <div className="le-orbit" style={{opacity:1-end}} aria-hidden="true">{Array.from({length:orbitCount},(_,i)=>{
       const ring=i%2, k=Math.floor(i/2), theta=k*Math.PI/8+progress*5+ring*.32;
       const phase=theta+stack*.55, z=Math.cos(phase);
@@ -128,7 +128,7 @@ export function Twelve({progress}: SceneProps) {
     })}</div>
     <div className="le-artend" inert={end<.9} style={{opacity:end}}>
       <div className="le-mosaic"><div style={{transform:`perspective(90cqw) rotateX(33deg) rotateZ(-24deg) translateY(${-8*end}%)`}}>{Array.from({length:64},(_,i)=><Poster key={i} index={(i*7+Math.floor(i/8))%9}/>)}</div></div>
-      <div className="le-best"><h3>Begin with<br/>the best<br/>bits</h3><p>Hundreds of hand-shaped motion presets, ready for designers.</p><p>Choose your motion. Upload your files. Skip the blank canvas.</p><button onClick={()=>seek(.24)}>See all presets →</button></div>
+      <div className="le-best"><h3>Start with<br/>the page<br/>itself</h3><p>An archive of print and composition studies.</p><p>The same artwork, turned and placed in a different order.</p><button onClick={()=>seek(.24)}>See all presets →</button></div>
     </div>
   </div>;
 }
@@ -142,12 +142,12 @@ export function Thirteen({progress,active}:SceneProps) {
     }} onPointerMove={e=>{if (drag.current) seek(clamp(drag.current.progress+(e.clientX-drag.current.start)/Math.max(1,e.currentTarget.clientWidth)*1.17));}} onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}}>
       <Sculpture progress={progress} active={active}/>
     </div>
-    <header className="le-minihead le-poetnav"><b>Vellum</b><nav aria-label="Portrait angles">{["Product","Resources","Blog","Pricing"].map((v,i)=><button key={v} onClick={()=>seek([0,.34,.65,.99][i])}>{v}</button>)}</nav><a href="#scene-14">NEXT ↗</a></header>
-    <h3 className="le-poemtitle">Written<br/>in old lace</h3><h3 className="le-poemend">Poems<br/>never age.</h3>
-    <div className="le-gold le-gold-one"><b>No.214</b><span>POEMS PRESERVED</span></div>
-    <div className="le-gold le-gold-two"><b>1,587</b><span>HANDWRITTEN VERSES</span></div>
-    <div className="le-gold le-gold-three"><b>3:00</b><span>CANDLELIT<br/>WRITING</span></div>
-    <p className="le-writing">A quiet home for restless poets.<br/>Where old romance meets a modern<br/>writing desk.</p>
+    <header className="le-minihead le-poetnav"><b>IRIS</b><nav aria-label="Portrait angles">{["Product","Resources","Blog","Pricing"].map((v,i)=><button key={v} onClick={()=>seek([0,.34,.65,.99][i])}>{v}</button>)}</nav><a href="#scene-14">NEXT ↗</a></header>
+    <h3 className="le-poemtitle">Letters<br/>take shape</h3><h3 className="le-poemend">Words<br/>can stay.</h3>
+    <div className="le-gold le-gold-one"><b>No. 14</b><span>MOTION STUDIES</span></div>
+    <div className="le-gold le-gold-two"><b>2026</b><span>DESIGN NOTES</span></div>
+    <div className="le-gold le-gold-three"><b>SVG</b><span>FORM &amp;<br/>TYPE</span></div>
+    <p className="le-writing">A portrait made of lines and space.<br/>Another way to look at the things<br/>we usually call letters.</p>
   </div>;
 }
 
@@ -161,12 +161,12 @@ export function Fourteen({progress}:SceneProps) {
     <header className="le-minihead le-shorenav"><button aria-label="Return to opening fan" onClick={()=>seek(0)}>≋</button><nav aria-label="Coastal scenes">{["Home","Our Team","Cases","Features","Pricing","Contact"].map((v,i)=><button key={v} onClick={()=>seek([2,82,112,156,177,201][i]/209)}>{v}</button>)}</nav><button onClick={()=>seek(112/209)}>View Collections &nbsp; →</button></header>
     <div className="le-shoretitle" aria-label={coastalTitle} style={{opacity:q.title}}>{Array.from(coastalTitle).map((l,i)=><span key={i} aria-hidden="true">{q.letters*coastalTitle.length-i>.65?l:q.letters*coastalTitle.length-i>-5?symbols[i%6]:""}</span>)}</div>
     {q.cards.map((p,i)=><div className="le-coastcard" aria-hidden="true" key={i} style={{left:p.x+"%",top:p.y+"%",opacity:p.opacity,transform:`translate(-50%,-50%) perspective(80cqw) rotateZ(${p.angle}deg) rotateY(${-p.angle*.32}deg) scale(${p.scale})`,backgroundImage:image(coast[i])}}><span style={{opacity:q.reorder,backgroundImage:image(coast[coastOrder[i]])}}/></div>)}
-    <div className="le-shorepitch" inert={q.pitch<.7} style={{opacity:q.pitch,filter:`blur(${(1-q.pitch)*4}px)`}}><h3>From shore <span style={{backgroundImage:image("shore")}}/> to product<br/>built through real process</h3><p>Turning moments into meaningful digital experiences.</p><button onClick={()=>seek(156/209)}>View the collection →</button></div>
+    <div className="le-shorepitch" inert={q.pitch<.7} style={{opacity:q.pitch,filter:`blur(${(1-q.pitch)*4}px)`}}><h3>From shore <span style={{backgroundImage:image("shore")}}/> to screen<br/>a study of looking and making</h3><p>I keep making things, looking at them, and returning to the work.</p><button onClick={()=>seek(156/209)}>View the collection →</button></div>
     <div className="le-cloudpanel" style={{opacity:Math.min(1,q.panel*6),transform:`translate(-50%,-50%) scale(${.2+.8*q.panel})`,backgroundImage:image("cloud"),backgroundPosition:`50% ${48+progress*12}%`}}>
       <div className="le-camera" style={{opacity:1-q.dark,transform:`translate(-50%,-50%) scale(${q.lens}) rotate(-2deg)`}}><Camera/></div>
-      <div className="le-cloudtop" style={{opacity:q.top}}>Not just <b>visuals</b></div><div className="le-cloudbottom" style={{opacity:q.bottom}}>Real <b>products</b> that run</div>
+      <div className="le-cloudtop" style={{opacity:q.top}}>From <b>Figma</b></div><div className="le-cloudbottom" style={{opacity:q.bottom}}>To <b>tools</b> that run</div>
     </div>
     <div className="le-black" style={{opacity:q.dark}}/>
-    <div className="le-marquee" style={{opacity:q.marquee,transform:`translate(${98-190*q.travel}cqw,-50%)`}}>✺ Crafting <i>digital</i> animation <b>experiences.</b> · The next idea begins here.</div>
+    <div className="le-marquee" style={{opacity:q.marquee,transform:`translate(${98-190*q.travel}cqw,-50%)`}}>✺ Designing <i>interfaces</i> and making <b>tools.</b> · Rheehose / IRIS</div>
   </div>;
 }
