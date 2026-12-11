@@ -1501,3 +1501,10 @@ The tests above are the new native build's observed results rather than reused h
 The user rejected the personalized result despite its earlier automated checks. Technical build success is not evidence of editorial quality. The restoration is not a new personalization attempt. The application files have been restored byte for byte, the historical journal preserved, and the later deployment verified independently through Cloudflare APIs. Prior receipt content is retained as a historical account, not an assertion that PR 95 remains active.
 
 한국어 확인. 원래 코드 동일성, 새 커밋, main 병합, 시험 및 배포를 각각 검증했다. 품질 판단은 사용자 평가를 우선하며 자동 시험 통과를 사용자 만족으로 해석하지 않는다. 운영 URL의 직접 응답과 렌더링 검증은 이번 작업에서 완료하지 못했다.
+
+
+## Last browser-verified source comparison · 11 December 2026
+
+Compared the known historical browser-verified source 0a159e9b101c1f6605bdd7cd00a37cbb7de8ce5f to main b2e0aea0b5ee8ab4998727dce634eec4660cd608 by the complete recursive Git trees. Both trees were untruncated. All 3,108 files outside docs matched; the only differences were the canonical journal, deployment and verification records, and the later poster photograph. The latest main had zero open pull requests and a successful native deployment at the recorded readback. Direct live HTML retrieval from this execution environment failed, and current browser motion was not independently observed. The user's missing-motion report remains unresolved by those checks.
+
+한국어 확인. 당시 브라우저에서 검증된 원천과 최신 main의 앱 소스가 동일하다는 사실은 현재 모션 정상 동작의 증거가 아니다. 소스 복사 및 재배포를 진행하되 실제 사용자 증상을 확인하지 못한 점을 명시한다.

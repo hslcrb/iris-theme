@@ -1158,3 +1158,10 @@ The owner rejected the quality of PR 95 and requested the exact earlier applicat
 The independent source comparison between the pre-personalization commit and the merged restoration reports exactly one differing file: docs/portfolio-development-log.md. The application source and assets are identical. Cloudflare native deployment succeeded; 183 changed assets were uploaded. An ordinary HTTP check from the execution environment failed with curl exit 6 (host resolution failed), so direct site response and browser behavior were not independently verified. This receipt records the restoration release, not the earlier rejected deployment.
 
 한국어 확인. 사용자 품질 평가에 따라 작업 직전 코드의 Git 블롭을 그대로 가져온 새 커밋을 병합했다. 원래 코드와의 비교에서 정본 개발기만 달랐으며, 네이티브 빌드와 배포 성공 및 새 버전 트래픽 100%를 확인했다. 직접 접속은 DNS 조회 실패로 확인하지 못했다.
+
+
+## Final receipt integration before verified-source reapplication · 11 December 2026
+
+PR 96 was merged as [b2e0aea](https://github.com/hslcrb/iris-theme/commit/b2e0aea0b5ee8ab4998727dce634eec4660cd608). Native main build d32c8e60-a037-4e5e-9fdc-1baf8777278d succeeded at 2026-12-11T16:04:41.983+09:00. Deployment 5edec308-ac27-4c2c-884f-2558ee1379f8 served version 6a305fa1-59d5-4203-9e7b-b1122c7b62a7 at 100 percent at readback. The owner subsequently reported missing motion, so this deployment receipt does not establish restoration of the interaction.
+
+한국어 확인. 남은 증빙 PR까지 main에 통합하고 해당 커밋의 네이티브 배포 성공 및 트래픽 100퍼센트를 확인했다. 이후 보고된 모션 문제와 기술적 배포 결과는 구분한다.
