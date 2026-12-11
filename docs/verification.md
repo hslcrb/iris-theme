@@ -1449,3 +1449,31 @@ The [continuation](portfolio-development-log.md#repository-integration-continuat
 The enumeration is pinned to the PR 94 merge and does not certify future or unpushed work. The earlier session used independent contributors; the resumed pass used API reads and independent source/hash checks. No fresh local npm execution, public HTTP check, browser automation or visual acceptance test is claimed. The native build verified the merged audit source. The next documentation commit must pass its own native build.
 
 한국어 확인. 재개 시 원격 기록과 전체 개발기 본문을 재검사했고 이전 원문 및 원장과 정확히 일치함을 확인했다. PR 94 병합 이후 도달 가능한 437개 커밋에 조사한 모든 브랜치·종료 PR 헤드가 포함됐다. 역사적 리뷰는 실제 정정 링크를 남겨 해결했다. 새 기록의 배포는 앞선 검증과 구분한다.
+
+
+## Motion Atlas personalization verification · 11 December 2026
+
+The reviewed task head was 73d9e14ea73eeeec511cc415ec722d3862ce29b5. The source-only check found nine atlas TSX files and one canonical bilingual journal file changed. Fourteen chapters and twelve project image references were checked, with the atlas controller unchanged apart from chapter titles. CSS, geometry and motion timing remained unchanged in the reviewed source. The project references use existing assets; illustrative or placeholder imagery is not represented as proof of actual work. The journal seal and preservation of prior contents were checked before the merge.
+
+| Check | Observed result |
+| --- | --- |
+| PR | [95](https://github.com/hslcrb/iris-theme/pull/95), merged |
+| Merge source | 9adc2527fe779b8908717247e5d8f2d6b07ec2cf |
+| Merge parents | ed7ff447651836591589ac258016f92e15e750fc; 73d9e14ea73eeeec511cc415ec722d3862ce29b5 |
+| Merge tree | 41252593b0a5dc44699e9751f054668f68a030e5 |
+| Native build | 9799bcea-555a-4592-85dd-d65e7467e3a7, success |
+| Test groups | 4/4/20/42/26/17/29/4; 146 passed, 0 failed |
+| Lint | 0 errors, 2 warnings in existing unrelated UI code |
+| Next.js | 16.4.6; compilation and TypeScript completed |
+| Static export | 48/48 pages generated |
+| Journal | 561 English and 561 Korean headings, 0 source-language fragments in Korean |
+| Announcements | 57 managed entries; 547 chapter/task notices per reader; 47 exported pages with a single global notice |
+| Export gates | Three complete journal readers, 16 required routes, 99 repository-document paths, 72 unique text assets, 46 directory destinations and anchors verified |
+| Active deployment | abd7af8a-5bc3-4b3d-8190-176003d8052f |
+| Active version | 88582aea-ec89-4268-89ea-b2b197a8afb5, 100% |
+| Direct HTTP | Not independently verified: DNS failure in local execution; external web retrieval inaccessible |
+| Rendered regression | Not performed; text fit and browser interaction remain unverified |
+
+The tests above are the new native build's observed results rather than reused historical results. A review comment was recorded before the merge; no independent visual test or subagent review is claimed. The [deployment receipt](deployment.md#motion-atlas-personalization-release--11-december-2026) identifies the exact release. Future explicitly authorized production work is not complete merely because its PR was created or merged: the source commit, native build outcome and active deployed version must be checked, and any unresolved HTTP or visual verification must be identified separately.
+
+한국어 확인. 이번 커밋의 네이티브 테스트 146개 통과와 실패 0개, 정적 페이지 48개 생성, 개발기 검증 통과 및 활성 배포를 확인했다. 기존의 화면 실험 구조를 유지하고 문구를 개인화하는 변경이지만 새 문구의 실제 화면 적합성과 브라우저 조작 회귀는 확인하지 못했다. 이 한계를 숨기지 않으며 명시적으로 운영 반영을 지시받은 후속 작업은 PR 생성이나 병합만으로 완료 처리하지 않는다.

@@ -1115,3 +1115,26 @@ The interrupted audit was recovered from its existing branch and published throu
 The native build ran the existing main trigger, npm ci and npm run build, and deployed out/ using the configured deploy command. The log confirms 146 passed Node tests, 48 static pages, 542 chapter/task notices in each reader, 47 Next pages with the global notice, and 183 uploaded changed assets. No new public HTTP check was performed. The later direct-main documentation continuation has its own native build; this receipt is not proof of that later deployment.
 
 한국어 확인. PR 94의 병합 SHA와 네이티브 빌드, 로그에 나온 버전, 활성 배포 API의 트래픽 100%를 대조했다. 공개 URL의 별도 HTTP 검증은 하지 않았고 후속 기록 자체의 배포 결과는 구분한다.
+
+
+## Motion Atlas personalization release · 11 December 2026
+
+[PR 95](https://github.com/hslcrb/iris-theme/pull/95) was merged after the owner's explicit integration instruction. The existing native Git integration built the exact merge commit and deployed the static export. No manual deployment, alternate Worker, or GitHub Actions were used.
+
+| Release field | Observed value |
+| --- | --- |
+| Source | [9adc252](https://github.com/hslcrb/iris-theme/commit/9adc2527fe779b8908717247e5d8f2d6b07ec2cf) |
+| Merged task head | 73d9e14ea73eeeec511cc415ec722d3862ce29b5 |
+| Native main trigger | 6954d2e4-f3a7-42af-bdb0-f0d84e5625bc |
+| Native build | 9799bcea-555a-4592-85dd-d65e7467e3a7 |
+| Outcome | Success |
+| Completed KST | 2026-12-11T15:45:35.408+09:00 |
+| Deployment | abd7af8a-5bc3-4b3d-8190-176003d8052f |
+| Logged and active Worker version | 88582aea-ec89-4268-89ea-b2b197a8afb5 |
+| Traffic at readback | 100% |
+| Origin | https://iristheme.rhee.life |
+| Exhibition | https://iristheme.rhee.life/third-portfolio/motion-atlas/ |
+
+The native build log confirms 146 tests passed, 0 failed, successful TypeScript compilation, 48/48 static pages, and the full journal and export gates. Deployment uploaded 184 changed files and retained the configured custom domains. The active-deployment endpoint independently returned the same Worker version as the build log. Direct HTTP readback could not be verified in the current environment: the local curl attempt returned a DNS resolution error and the separate web retrieval tool reported the URL inaccessible. This does not establish a production outage or successful browser rendering. No new visual acceptance test is claimed. See [verification](verification.md#motion-atlas-personalization-verification--11-december-2026).
+
+한국어 확인. 사용자가 명시적으로 병합을 승인한 뒤 PR 95를 main에 병합했다. 동일 커밋의 네이티브 빌드 성공 및 활성 Worker 버전의 트래픽 100%를 API와 빌드 로그로 확인했다. 직접 HTTP 조회는 실행 환경에서 실패했으므로 접속과 렌더링 성공을 별도로 단정하지 않는다. 이 영수증은 위 애플리케이션 릴리스를 기록하며 영수증 자체의 배포를 의미하지 않는다.
