@@ -36,7 +36,7 @@ export function Two({progress}:EditionProps) {
     const [input,setInput] = useState<string|null>(null);
     const [colour,setColour] = useState(0);
     const [poster,setPoster] = useState(false);
-    const text = input ?? "red poppy".slice(0,defaultLetters===8?9:defaultLetters);
+    const text = input ?? "rhee life".slice(0,defaultLetters===8?9:defaultLetters);
     const amount = input===null ? ease(frame,16,64) : Math.min(1,text.replace(/\s/g,"").length/8);
     const [pointer,setPointer]=useState<{x:number;y:number}|null>(null);
     const svg=useRef<SVGSVGElement>(null);
@@ -74,7 +74,7 @@ export function Two({progress}:EditionProps) {
         const matrix=svg.current.getScreenCTM();if(!matrix)return;
         const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());setPointer({x:point.x,y:point.y});
     }} onPointerLeave={()=>setPointer(null)}>
-        <div className="se-garden-wordmark">letterpress</div>
+        <div className="se-garden-wordmark">rhee press</div>
         <div className="se-garden-modes">{["Type","Poster"].map((mode,i)=><button key={mode} aria-pressed={Number(poster)===i} onClick={()=>setPoster(Boolean(i))}>{mode}</button>)}</div>
         <svg ref={svg} viewBox="0 0 720 406" className="se-garden-art" role="img" aria-label={`Botanical print spelling ${text||"an empty line"}`}>
             <rect width="720" height="406" fill={poster?"#ede5d6":"#1d1d1b"}/>
