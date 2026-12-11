@@ -14,20 +14,20 @@ type Study = ComponentType<{ progress: number; active: boolean }>;
 type Chapter = { title: string; drawing: Study; still: number; paper: string };
 
 const chapters: Chapter[] = [
-    { title: "스튜디오의 작업 노트", drawing: One, still: .31, paper: "#0b0b0b" },
-    { title: "문장에서 피어나는 꽃", drawing: Two, still: .60, paper: "#1c1b18" },
-    { title: "글자로 지은 동물원", drawing: Three, still: .34, paper: "#090b0f" },
-    { title: "구름 위의 주방", drawing: Four, still: .26, paper: "#eddfbd" },
-    { title: "도시를 품은 창", drawing: Five, still: .88, paper: "#a08ed4" },
-    { title: "프리즘을 통과하는 빛", drawing: Six, still: .52, paper: "#101012" },
-    { title: "궤도를 그리는 갤러리", drawing: Seven, still: .35, paper: "#0d0d0d" },
-    { title: "방콕의 세 가지 풍경", drawing: Eight, still: .27, paper: "#e5c6af" },
-    { title: "활자로 깨어나는 눈", drawing: Nine, still: .38, paper: "#100c09" },
-    { title: "디자이너의 작업대", drawing: Ten, still: .64, paper: "#ba8e98" },
-    { title: "과일 사이로 넘어가는 병", drawing: Eleven, still: .47, paper: "#c4b4dc" },
-    { title: "인쇄물의 궤적", drawing: Twelve, still: .34, paper: "#0c0c0c" },
-    { title: "레이스로 조각한 초상", drawing: Thirteen, still: .28, paper: "#34251f" },
-    { title: "해안에서 카메라까지", drawing: Fourteen, still: .34, paper: "#efebe7" },
+    { title: "만들고 고쳐 온 작업들", drawing: One, still: .31, paper: "#0b0b0b" },
+    { title: "글자에서 피어나는 리라이프", drawing: Two, still: .60, paper: "#1c1b18" },
+    { title: "픽셀로 만든 작은 세계", drawing: Three, still: .34, paper: "#090b0f" },
+    { title: "생활의 공간을 생각하는 주방", drawing: Four, still: .26, paper: "#eddfbd" },
+    { title: "창 너머의 도시와 공간", drawing: Five, still: .88, paper: "#a08ed4" },
+    { title: "빛과 색을 살피는 실험", drawing: Six, still: .52, paper: "#101012" },
+    { title: "나의 작업이 그리는 궤도", drawing: Seven, still: .35, paper: "#0d0d0d" },
+    { title: "방콕을 바라보는 여행 인터페이스", drawing: Eight, still: .27, paper: "#e5c6af" },
+    { title: "형태를 바라보는 눈", drawing: Nine, still: .38, paper: "#100c09" },
+    { title: "물건과 화면을 살피는 작업대", drawing: Ten, still: .64, paper: "#ba8e98" },
+    { title: "과일로 색을 입힌 패키지 연구", drawing: Eleven, still: .47, paper: "#c4b4dc" },
+    { title: "종이에서 화면으로 옮겨 온 인쇄물", drawing: Twelve, still: .34, paper: "#0c0c0c" },
+    { title: "글자와 선으로 빚은 초상", drawing: Thirteen, still: .28, paper: "#34251f" },
+    { title: "풍경을 바라보고 화면을 만드는 일", drawing: Fourteen, still: .34, paper: "#efebe7" },
 ];
 
 const chapterId = (index: number) => "scene-" + String(index + 1).padStart(2, "0");

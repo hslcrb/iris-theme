@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 985920c33ff9eaaf4279299a3849a67e6045df1d -->
+<!-- announcement:revision 8ff468fb150ff03ad1c8e842d17b98c0c4f2aa26 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -8239,6 +8239,32 @@ Git 커밋 재조회에서는 원래 두 부모 f06af532837a2b17f502a36c3aaf4735
 
 새 기록도 빌드 입력이다. 이 기록 자체의 네이티브 빌드와 활성 배포는 앞서 확인한 PR 94 릴리스와 구분해야 한다. 아직 관찰하지 못한 빌드 결과를 여기서 성공으로 주장하지 않는다. 고정된 근거는 [배포](deployment.md)와 [검증](verification.md)에 남긴다. 제공된 비공개 대화 HTML은 복구에만 활용하고 저장소에 업로드하지 않았다.
 
+<!-- journal:end -->
+
+<a id="motion-atlas-personal-copy-20261211"></a>
+<!-- announcement:entry {"anchor":"motion-atlas-personal-copy-20261211","en":"Personalize Motion Atlas project displays and copy while retaining its motion.","ko":"모션 아틀라스의 움직임은 유지하고 실제 작업과 기록을 중심으로 문구와 목록을 개인화합니다."} -->
+<!-- journal:en -->
+<!-- announcement:record {"en":"Personalize fourteen scenes using public project evidence and preserve motion.","ko":"공개된 작업을 근거로 열네 장면의 글과 목록을 개인화하고 움직임을 보존합니다."} -->
+### December 11, 2026 · Motion Atlas as a personal project notebook
+
+The owner asked for the fourteen existing scenes to reflect his own work without redesigning them, retaining English and Korean in their existing places. The inspected atlas implementation lives in iris-theme at ed7ff447651836591589ac258016f92e15e750fc, not in the separate private study repository. Earlier sample text contained invented names, awards, property rates and commercial claims. This revision makes those scenes personal without presenting their illustrative objects, travel imagery or fictional brands as real ventures or credentials.
+
+The [public project profile](https://github.com/hslcrb/hslcrb/blob/main/README.md) and existing repository project assets ground the copy. The opening studio and orbit gallery now present PlayTheClipse, Wayglass, The Switcher, JSONote, HANBOM DATA, Reisian, LabelStudio and the Hetras and Sejong design studies. Existing project placeholders are used where a verified screenshot is unavailable; they are not represented as screenshots. The carousel retains its positions, item count and motion. The kitchen, prism, Bangkok, ceramic, fruit-label, print, portrait and coastal scenes remain visual studies. Invented award titles, accommodation prices and unsupported product claims are replaced by work descriptions and study labels. The plant lettering, pixel greeting, artist labels, captions and fourteen Korean chapter titles are personalized in their existing languages. Private writing guidance informed the editing, but neither that guidance nor private biographical source material is copied here.
+
+The first attempted all-at-once replacement stopped before saving when a phrase matched twice. The changes were then applied in two smaller source commits, 34b7af4b7783aa13a28b1c4a244f85d60b142320 and 8032faf765cf52617e61d3d08c702c95c6e26922. The exact-count replacements reject ambiguous matches. The remote comparison against the immutable starting commit reports nine modified TSX files, two commits ahead and zero behind the starting point, with no changed CSS, geometry, media files, routing, database or configuration. The follow-up source comparison removes only the fourteen chapter-title values and confirms byte-for-byte equality of the atlas controller. All 12 explicit project image references checked in the studio, gallery and concluding scene files exist in the repository tree. This verifies the targeted source changes, not the visual fit of every new label.
+
+The journal is updated with its existing Git-blob announcement seal algorithm and its previous contents are preserved. The full npm build, type checking and a rendered interaction regression test were not run in this connector session; in particular the longer labels need visual review. No main-branch merge or Cloudflare deployment is authorized by the current request. The isolated task branch is for review.
+
+<!-- journal:ko -->
+### 2026년 12월 11일 · 모션 아틀라스를 개인 작업 노트로
+
+소유자는 기존 열네 장면의 디자인을 다시 만들지 않으면서 실제 자신의 작업을 담고, 영어와 한국어가 있던 자리를 각각 지키라고 요청했다. 확인한 아틀라스 구현은 별도의 비공개 연구 저장소가 아니라 iris-theme의 ed7ff447651836591589ac258016f92e15e750fc에 있다. 기존 예시 문구에는 가상의 인물과 수상 이력, 부동산 가격, 상품 홍보 문구가 있었다. 일러스트 속 물건이나 여행 사진, 가상의 브랜드를 실제 사업이나 경력으로 꾸미지 않으면서 장면을 개인화하는 것이 이번 수정의 기준이다.
+
+[공개 프로젝트 프로필](https://github.com/hslcrb/hslcrb/blob/main/README.md)과 저장소의 기존 프로젝트 자산을 문구의 근거로 삼았다. 첫 스튜디오와 궤도 갤러리에는 PlayTheClipse, Wayglass, The Switcher, JSONote, HANBOM DATA, Reisian, LabelStudio와 헤트라스·세종 디자인 연구를 배치했다. 실제 스크린샷이 확인되지 않은 곳은 기존 프로젝트 플레이스홀더를 사용하고 이를 스크린샷으로 설명하지 않는다. 캐러셀의 배치와 항목 수, 움직임을 유지한다. 주방, 프리즘, 방콕, 도자기, 과일 라벨, 인쇄물, 초상, 해안 장면은 시각 연구로 남긴다. 가상의 수상 명칭, 숙소 가격, 근거 없는 상품 문구는 작업 설명과 연구 표기로 바꿨다. 꽃 활자, 픽셀 인사말, 창작자 표기, 캡션과 한국어 장면 제목 열네 개도 기존 언어로 개인화했다. 비공개 글쓰기 지침은 편집에 참고했지만 지침 원문이나 비공개 자전적 자료를 여기에 복제하지 않는다.
+
+첫 일괄 교체 시도에서는 문구 하나가 두 번 일치하여 저장 전에 중단했다. 이후 소스 변경을 34b7af4b7783aa13a28b1c4a244f85d60b142320과 8032faf765cf52617e61d3d08c702c95c6e26922 두 커밋으로 나누어 반영했다. 교체 문자열의 정확한 일치 횟수를 검사하고 모호한 경우 작업을 중단한다. 고정된 출발 커밋과 원격 비교 결과는 TSX 아홉 파일 변경, 출발점 대비 앞선 커밋 두 개와 뒤처진 커밋 영 개다. CSS, 기하, 미디어 파일, 경로, 데이터베이스, 설정은 변경 파일에 없다. 후속 소스 대조에서는 열네 장면 제목 값만 제거하면 아틀라스 제어 코드가 바이트 단위로 일치함을 확인했다. 스튜디오·갤러리·마지막 장면 파일에서 확인한 프로젝트 이미지 참조 12개는 모두 저장소 트리에 존재한다. 이는 소스 변경 범위 검증이며 새 문구가 모든 화면에 적절하게 맞는다는 시각 검증은 아니다.
+
+개발기는 기존 Git 블롭 공지 봉인 알고리즘으로 갱신하며 이전 본문을 보존한다. 이번 연결 환경에서는 전체 npm 빌드, 타입 검사, 실제 렌더링과 조작 회귀 시험을 수행하지 못했다. 특히 길어진 문구는 시각 검토가 필요하다. 이번 요청에 main 병합이나 Cloudflare 운영 배포의 명시적인 허가는 없으므로 격리된 작업 브랜치에서 검토하도록 한다.
 <!-- journal:end -->
 
 ## Recorded commit sequence
