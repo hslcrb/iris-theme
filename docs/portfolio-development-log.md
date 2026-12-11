@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 8ff468fb150ff03ad1c8e842d17b98c0c4f2aa26 -->
+<!-- announcement:revision 47a63f2f40163a672c302030daaf4176ac32ef49 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -8265,6 +8265,32 @@ The journal is updated with its existing Git-blob announcement seal algorithm an
 첫 일괄 교체 시도에서는 문구 하나가 두 번 일치하여 저장 전에 중단했다. 이후 소스 변경을 34b7af4b7783aa13a28b1c4a244f85d60b142320과 8032faf765cf52617e61d3d08c702c95c6e26922 두 커밋으로 나누어 반영했다. 교체 문자열의 정확한 일치 횟수를 검사하고 모호한 경우 작업을 중단한다. 고정된 출발 커밋과 원격 비교 결과는 TSX 아홉 파일 변경, 출발점 대비 앞선 커밋 두 개와 뒤처진 커밋 영 개다. CSS, 기하, 미디어 파일, 경로, 데이터베이스, 설정은 변경 파일에 없다. 후속 소스 대조에서는 열네 장면 제목 값만 제거하면 아틀라스 제어 코드가 바이트 단위로 일치함을 확인했다. 스튜디오·갤러리·마지막 장면 파일에서 확인한 프로젝트 이미지 참조 12개는 모두 저장소 트리에 존재한다. 이는 소스 변경 범위 검증이며 새 문구가 모든 화면에 적절하게 맞는다는 시각 검증은 아니다.
 
 개발기는 기존 Git 블롭 공지 봉인 알고리즘으로 갱신하며 이전 본문을 보존한다. 이번 연결 환경에서는 전체 npm 빌드, 타입 검사, 실제 렌더링과 조작 회귀 시험을 수행하지 못했다. 특히 길어진 문구는 시각 검토가 필요하다. 이번 요청에 main 병합이나 Cloudflare 운영 배포의 명시적인 허가는 없으므로 격리된 작업 브랜치에서 검토하도록 한다.
+<!-- journal:end -->
+
+<a id="motion-atlas-restore-20261211"></a>
+<!-- announcement:entry {"anchor":"motion-atlas-restore-20261211","en":"Restore the Motion Atlas code to its exact pre-personalization state.","ko":"개인화 결과에 대한 사용자의 품질 불만을 반영해 모션 아틀라스 코드를 작업 직전 상태로 복원합니다."} -->
+<!-- journal:en -->
+<!-- announcement:record {"en":"Restore the original atlas source without rewriting Git history.","ko":"Git 이력을 보존하면서 작업 직전 모션 아틀라스 원본 코드를 복원합니다."} -->
+### December 11, 2026 · Restore the pre-personalization Motion Atlas
+
+The owner explicitly rejected the quality of the personalization delivered in [PR 95](https://github.com/hslcrb/iris-theme/pull/95) and instructed us to restore the code from immediately before that work, bringing that earlier content forward as a new commit rather than rewriting history. Passing automated tests did not establish that the personalization met the owner's editorial or visual expectations. The earlier entry remains as a historical account, not an endorsement of the rejected result.
+
+The personalization had reached main as [9adc252](https://github.com/hslcrb/iris-theme/commit/9adc2527fe779b8908717247e5d8f2d6b07ec2cf). Cloudflare native build 9799bcea-555a-4592-85dd-d65e7467e3a7 succeeded at 15:45:35 KST, with 146 tests passing, 48 static pages generated and Worker version 88582aea-ec89-4268-89ea-b2b197a8afb5 serving 100 percent of traffic in deployment abd7af8a-5bc3-4b3d-8190-176003d8052f. This is the observed release of the rejected personalization, not proof of its quality or of the new restoration's deployment.
+
+The exact pre-task source is [ed7ff44](https://github.com/hslcrb/iris-theme/commit/ed7ff447651836591589ac258016f92e15e750fc). Comparing that revision with the inspected main identified nine changed application files and the previous journal addition. The restoration copies the nine original Git blobs into a new tree based on current main. It restores the original chapter titles, metadata, studio, garden, pixel field, counterweight, middle scenes, last scenes and fruit labels without editing their contents. The rest of the tree is preserved; the journal records both the unsuccessful personalization and the subsequent decision. No reset, forced push, history rewrite, or deletion is used.
+
+The restoration is deliberately a recovery of the previous implementation, not another attempt at personalization. The owner did not provide a more specific diagnosis beyond rejecting its quality, so no particular aesthetic defect or measured usability problem is invented. Source identity is checked against the original blob hashes before integration. The new native build and active deployment must be checked separately after integration; no browser visual acceptance is claimed.
+
+<!-- journal:ko -->
+### 2026년 12월 11일 · 모션 아틀라스 개인화 작업 직전 코드 복원
+
+사용자는 [PR 95](https://github.com/hslcrb/iris-theme/pull/95)로 제공한 개인화 결과물의 품질이 너무 나쁘다고 평가하여 작업 직전 코드로 복원하라고 명시했다. Git 이력을 되감는 대신 과거의 내용을 현재 이력 위에 새 커밋으로 가져오라는 지시다. 자동화 시험의 통과는 개인화 결과가 사용자의 문체 및 시각적 기대를 충족했음을 입증하지 못했다. 앞선 개발기는 삭제하지 않고 당시 작업의 기록으로 보존하며, 거부된 결과물을 성공적인 개인화로 평가하지 않는다.
+
+개인화 작업은 [9adc252](https://github.com/hslcrb/iris-theme/commit/9adc2527fe779b8908717247e5d8f2d6b07ec2cf)로 main에 병합됐다. Cloudflare 네이티브 빌드 9799bcea-555a-4592-85dd-d65e7467e3a7은 한국 시간 15시 45분 35초에 성공했다. 시험 146개 통과, 정적 페이지 48개 생성, 배포 abd7af8a-5bc3-4b3d-8190-176003d8052f에서 Worker 버전 88582aea-ec89-4268-89ea-b2b197a8afb5의 트래픽 100퍼센트를 확인했다. 이 결과는 사용자가 거부한 개인화 버전의 실제 배포 기록이며, 그 품질이나 새 복원 버전의 배포 성공을 뜻하지 않는다.
+
+정확한 작업 직전 원천은 [ed7ff44](https://github.com/hslcrb/iris-theme/commit/ed7ff447651836591589ac258016f92e15e750fc)다. 이 커밋과 확인한 main을 비교하면 앱 파일 아홉 개와 앞서 작성한 개발기가 변경돼 있다. 현재 main 트리를 바탕으로 원본 Git 블롭 아홉 개를 새 트리에 그대로 넣는다. 장면 제목과 메타데이터, 스튜디오, 꽃 활자, 픽셀 필드, 주방, 중간 장면, 후반 장면, 과일 라벨을 원문 수정 없이 복구한다. 나머지 트리는 보존하고 개발기에 부적합한 개인화 작업과 후속 복원 결정을 함께 남긴다. reset, 강제 푸시, 이력 재작성, 삭제를 하지 않는다.
+
+이번 복원은 개인화 재시도가 아니라 종전 구현의 회복이다. 사용자는 품질이 너무 나쁘다는 평가 외에 구체적인 원인을 지정하지 않았으므로 특정 미감 문제나 측정하지 않은 사용성 결함을 임의로 만들어 기록하지 않는다. 통합 전에 원래 블롭 해시와 소스의 동일성을 검사하고, 병합 이후 새 네이티브 빌드와 활성 배포를 별도로 확인해야 한다. 브라우저 시각적 수용 검증을 수행했다고 주장하지 않는다.
 <!-- journal:end -->
 
 ## Recorded commit sequence

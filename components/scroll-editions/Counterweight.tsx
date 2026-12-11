@@ -42,19 +42,19 @@ export function Four({progress}:EditionProps) {
     const open=Math.sin(Math.PI*descent);
     const strings=1-ease(frame,63,76)*(1-ease(frame,190,200));
     const spread=(1-ease(frame,16,53))*.95+ease(frame,127,154)*.92;
-    const menuItems=["Shop","iris","iris PRO","Simply Good","Recipes","Journal"];
+    const menuItems=["Shop","olla","olla PRO","Simply Good","Recipes","Journal"];
     function jump(fraction:number){seek(fraction);setMenu(null);}
     return <div className="se-first se-shop">
-        <header><b>iris</b><nav aria-label="Kitchenware exhibit">{menuItems.map((m,i)=><button key={m} onClick={()=>i===0?setMenu(menu===m?null:m):jump([0,.2,.41,.65,.72,.88][i])}>{m}{!i?" ﹀":""}</button>)}</nav><button aria-label="Find a kitchenware view" onClick={()=>setMenu(menu==="Find"?null:"Find")}>⌕</button></header>
+        <header><b>olla</b><nav aria-label="Kitchenware exhibit">{menuItems.map((m,i)=><button key={m} onClick={()=>i===0?setMenu(menu===m?null:m):jump([0,.2,.41,.65,.72,.88][i])}>{m}{!i?" ﹀":""}</button>)}</nav><button aria-label="Find a kitchenware view" onClick={()=>setMenu(menu==="Find"?null:"Find")}>⌕</button></header>
         {menu && <div className="se-shop-menu">{["Pans","Stack-smart","On the counter","Suspended"].map((m,i)=><button key={m} onClick={()=>jump([.12,.23,.68,.95][i])}>{m}</button>)}</div>}
         <div className="se-shop-story">
             <div className="se-shop-sheet" style={{transform:`translateY(${-descent*50}%)`}}>
                 <article className="se-shop-hero">
-                    <div className="se-shop-sky"><div className="se-shop-stars"/><small>Stack study<sup>·</sup><br/>kitchenware</small><b>iris</b></div>
-                    <div className="se-shop-yellow"><div><em>NEW</em><p>Small things, made to fit.<br/>An IRIS study of stacked<br/>kitchenware.</p></div><div className="se-shop-pots"><Pots spread={spread} uid={uid}/></div><button onClick={()=>jump(.68)}>Explore the stack</button></div>
+                    <div className="se-shop-sky"><div className="se-shop-stars"/><small>Stack-smart<sup>™</sup><br/>kitchenware</small><b>olla</b></div>
+                    <div className="se-shop-yellow"><div><em>NEW</em><p>Say hello to simplicity.<br/>Introducing Stack-smart<sup>™</sup><br/>kitchenware.</p></div><div className="se-shop-pots"><Pots spread={spread} uid={uid}/></div><button onClick={()=>jump(.68)}>Shop Stack-smart™</button></div>
                 </article>
                 <article className="se-shop-kitchen">
-                    <div><strong>Objects should fit the lives around them.</strong><span>A study of stacking, balance and<br/> the space we use every day.</span></div>
+                    <div><strong>Cooks for your family. Fits your space.</strong><span>A stack-smart kitchenware system designed<br/> to save up to 50% more cupboard space.</span></div>
                 </article>
             </div>
             <svg className="se-shop-balloons" aria-hidden="true" viewBox="0 0 150 200" style={{opacity:strings,transform:`translateY(${-130*(1-strings)-descent*45}%)`}}>
