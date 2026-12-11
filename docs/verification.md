@@ -1477,3 +1477,27 @@ The reviewed task head was 73d9e14ea73eeeec511cc415ec722d3862ce29b5. The source-
 The tests above are the new native build's observed results rather than reused historical results. A review comment was recorded before the merge; no independent visual test or subagent review is claimed. The [deployment receipt](deployment.md#motion-atlas-personalization-release--11-december-2026) identifies the exact release. Future explicitly authorized production work is not complete merely because its PR was created or merged: the source commit, native build outcome and active deployed version must be checked, and any unresolved HTTP or visual verification must be identified separately.
 
 한국어 확인. 이번 커밋의 네이티브 테스트 146개 통과와 실패 0개, 정적 페이지 48개 생성, 개발기 검증 통과 및 활성 배포를 확인했다. 기존의 화면 실험 구조를 유지하고 문구를 개인화하는 변경이지만 새 문구의 실제 화면 적합성과 브라우저 조작 회귀는 확인하지 못했다. 이 한계를 숨기지 않으며 명시적으로 운영 반영을 지시받은 후속 작업은 PR 생성이나 병합만으로 완료 처리하지 않는다.
+
+
+## Motion Atlas restoration verification · 11 December 2026
+
+| Check | Observed result |
+| --- | --- |
+| Original source | ed7ff447651836591589ac258016f92e15e750fc |
+| Restored application blobs | 9 original hashes |
+| Main comparison against original | Only docs/portfolio-development-log.md differs |
+| History | Forward commit and merge, no reset or forced push |
+| Main | e40292c38473443893907b2b5295c889cf559158 |
+| Native build | 09c1dbd6-048a-44dc-b2b0-8e5fec958205, success |
+| Automated tests | 146 passed, 0 failed |
+| Lint | 0 errors, 2 existing warnings |
+| TypeScript | Completed successfully |
+| Export and journal | 48 static pages, 562 headings per language, 58 managed entries, 548 record announcements |
+| Worker deployment | a5a81348-d11b-4cf4-81b0-a502144f510d |
+| Active version | 83a80a87-9eef-49b8-a200-c35b88603621, 100% |
+| Direct HTTP check | curl exit 6, DNS resolution failed |
+| New visual acceptance test | Not performed |
+
+The user rejected the personalized result despite its earlier automated checks. Technical build success is not evidence of editorial quality. The restoration is not a new personalization attempt. The application files have been restored byte for byte, the historical journal preserved, and the later deployment verified independently through Cloudflare APIs. Prior receipt content is retained as a historical account, not an assertion that PR 95 remains active.
+
+한국어 확인. 원래 코드 동일성, 새 커밋, main 병합, 시험 및 배포를 각각 검증했다. 품질 판단은 사용자 평가를 우선하며 자동 시험 통과를 사용자 만족으로 해석하지 않는다. 운영 URL의 직접 응답과 렌더링 검증은 이번 작업에서 완료하지 못했다.

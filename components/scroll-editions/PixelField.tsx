@@ -90,9 +90,9 @@ export function Three({progress,active}:EditionProps) {
         <div className="se-field-species">{animals.map((animal,i)=><button key={animal.name} aria-pressed={i===species} onClick={()=>choose(i)}><i style={{backgroundColor:`rgb(${animal.rgb.join(" ")})`}}/>{animal.name}</button>)}</div>
         <button className="se-field-tweaks" onClick={()=>setTweaks(!tweaks)} aria-expanded={tweaks}>☷　Tweaks</button>
         {tweaks&&<label className="se-field-settings">Flock size <input type="range" min="6" max={swarm.length} value={density} onChange={e=>setDensity(+e.target.value)}/></label>}
-        <div className="se-field-center"><div className="se-field-orb"/><strong>Good afternoon, Rheehose</strong>
+        <div className="se-field-center"><div className="se-field-orb"/><strong>Good afternoon, Rosalie</strong>
             <form onSubmit={e=>{e.preventDefault();apply();}}>
-                <label><span aria-hidden="true">⌕</span><input ref={input} value={entry} onChange={e=>setEntry(e.target.value)} placeholder="Name a little creature..." aria-label="Choose an animal by name"/></label>
+                <label><span aria-hidden="true">⌕</span><input ref={input} value={entry} onChange={e=>setEntry(e.target.value)} placeholder="Ask anything..." aria-label="Choose an animal by name"/></label>
                 <div className="se-field-actions"><button type="button" aria-expanded={suggestions} onClick={()=>setSuggestions(!suggestions)}>＋　Add a species</button><button type="submit" aria-label="Apply species">↑</button></div>
             </form>
             {suggestions && <div className="se-field-suggestions">{animals.map((a,i)=><button key={a.name} onClick={()=>choose(i)}>{a.name}</button>)}</div>}
