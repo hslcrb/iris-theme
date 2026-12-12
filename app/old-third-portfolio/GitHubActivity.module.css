@@ -1,0 +1,115 @@
+.activity {
+    --focus-background: #202020;
+    --focus-foreground: #fff;
+    min-width: 0;
+    width: 100%;
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid #242824;
+    color: #f5f5f5;
+    background: #000;
+}
+
+.activity-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 22px;
+}
+
+.activity-title {
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(15px, 1.5vw, 18px);
+    font-weight: 550;
+    line-height: 1.4;
+    letter-spacing: -.025em;
+}
+
+.profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    max-width: 100%;
+    color: #d9deda;
+    text-decoration: none;
+    text-underline-offset: 5px;
+}
+
+.profile-link img {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    opacity: 85%;
+}
+
+.profile-link:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.profile-link:focus-visible {
+    outline: 2px solid #ddd;
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+.total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    text-align: right;
+}
+
+.total strong {
+    color: #f4f7f4;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -.045em;
+    white-space: nowrap;
+}
+
+.total-unit {
+    color: #939b95;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.activity-status,
+.screen-reader-total {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+    .activity {
+        margin-top: 28px;
+        padding-top: 22px;
+    }
+
+    .activity-heading {
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    .profile-link {
+        gap: 8px;
+    }
+
+    .profile-link img {
+        width: 20px;
+        height: 20px;
+    }
+}

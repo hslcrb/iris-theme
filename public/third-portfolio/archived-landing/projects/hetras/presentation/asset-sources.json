@@ -1,0 +1,108 @@
+{
+    "sourceRepository": "hslcrb/hifive-himedia-sangse",
+    "rootScript": "script.md",
+    "scriptBlobSha": "29749fad1f37d8e7096c01cdfa11115c200cbe6e",
+    "figmaFile": "01BomXur70DtiulVWCT0mE",
+    "assets": [
+        {
+            "filename": "product-size.png",
+            "variable": "imgHotelWood2",
+            "width": 747,
+            "height": 505,
+            "bytes": 209926,
+            "sha256": "70da5cd1f66aaa3349bbbd1710d90f52cf7ee3c59e554e0c82f1a8966728b8b5",
+            "upstreamPath": "public/art/media/70da5cd1f66aaa3349bbbd1710d90f52cf7ee3c59e554e0c82f1a8966728b8b5.png",
+            "gitBlobSha": "4065612c94635adff91437a22ad1962843e847f8"
+        },
+        {
+            "filename": "card-congratulations-back.png",
+            "variable": "imgHetrasLive2Webp",
+            "width": 391,
+            "height": 278,
+            "bytes": 24439,
+            "sha256": "ad5ae20a3cde05efee40c915ff2ab75039d3d67e72a49202c07e2d447c83a655",
+            "upstreamPath": "public/art/media/ad5ae20a3cde05efee40c915ff2ab75039d3d67e72a49202c07e2d447c83a655.png",
+            "gitBlobSha": "fd91228f6818201769908283e4b9fee5c9729c59"
+        },
+        {
+            "filename": "card-congratulations.jpg",
+            "variable": "img4",
+            "width": 321,
+            "height": 250,
+            "bytes": 49930,
+            "sha256": "48df1fb6fee70b0878995d0fd67809086995bf8239c277f9785fc2a457d90cb3",
+            "upstreamPath": "public/art/media/48df1fb6fee70b0878995d0fd67809086995bf8239c277f9785fc2a457d90cb3.jpg",
+            "gitBlobSha": "01ad4b09e313e0afb14996e39f50fe45e986279d"
+        },
+        {
+            "filename": "card-thank-you.jpg",
+            "variable": "img6",
+            "width": 247,
+            "height": 357,
+            "bytes": 47986,
+            "sha256": "c2d7429d2c6c1f8aab136e4a1dde612cc3ab5a1351120c6181e3274ac8ebf152",
+            "upstreamPath": "public/art/media/c2d7429d2c6c1f8aab136e4a1dde612cc3ab5a1351120c6181e3274ac8ebf152.jpg",
+            "gitBlobSha": "566552a892254269a76d1fbd2cfbe009c63ff67e"
+        },
+        {
+            "filename": "card-you-are-doing-well.jpg",
+            "variable": "img7",
+            "width": 241,
+            "height": 344,
+            "bytes": 38180,
+            "sha256": "5e448bab8cce8fad96f497b580b12684ef51911f385578934f31ddc1fe620675",
+            "upstreamPath": "public/art/media/5e448bab8cce8fad96f497b580b12684ef51911f385578934f31ddc1fe620675.jpg",
+            "gitBlobSha": "712c9092787e7924c050d1b72e8e2b8cd8c182e1"
+        },
+        {
+            "filename": "card-not-envious.jpg",
+            "variable": "img8",
+            "width": 310,
+            "height": 234,
+            "bytes": 45895,
+            "sha256": "b11052297cb86901d1bbc0c32cde9a9ea1beb3f5d1acda8ea8325c02fe02ffc4",
+            "upstreamPath": "public/art/media/b11052297cb86901d1bbc0c32cde9a9ea1beb3f5d1acda8ea8325c02fe02ffc4.jpg",
+            "gitBlobSha": "d3c54e9c576d92f07049038f8ade19ac0d5d1516"
+        },
+        {
+            "filename": "scent-woody.png",
+            "variable": "imgHotelWood1",
+            "width": 349,
+            "height": 237,
+            "bytes": 123513,
+            "sha256": "e6cdf0db1c429d2a4fa06d858a663ae63d57835afb81ebbfc96b79a79d8275b7",
+            "upstreamPath": "public/art/media/e6cdf0db1c429d2a4fa06d858a663ae63d57835afb81ebbfc96b79a79d8275b7.png",
+            "gitBlobSha": "15d97ef17463d7abaa09ca2d147a362d4dc90a1e"
+        },
+        {
+            "filename": "scent-floral.png",
+            "variable": "imgFlowerPark",
+            "width": 349,
+            "height": 237,
+            "bytes": 196030,
+            "sha256": "fca25f68ae88b0e072a6dab9fe9e19bb357f1ef49da235a477f3c4c00e559fef",
+            "upstreamPath": "public/art/media/fca25f68ae88b0e072a6dab9fe9e19bb357f1ef49da235a477f3c4c00e559fef.png",
+            "gitBlobSha": "d66801ff4f2be3925130049b1bd47835467e4fa9"
+        },
+        {
+            "filename": "scent-fresh.png",
+            "variable": "imgMuhwagwa1",
+            "width": 349,
+            "height": 237,
+            "bytes": 135202,
+            "sha256": "cbb186456dcd9b6e94dfea59fe99a48c7c6e000821eafe144d2e95bc29eb705e",
+            "upstreamPath": "public/art/media/cbb186456dcd9b6e94dfea59fe99a48c7c6e000821eafe144d2e95bc29eb705e.png",
+            "gitBlobSha": "aa49cfc011257e6da4dd5df54ccaae0222d887d0"
+        },
+        {
+            "filename": "scent-unscented.jpg",
+            "variable": "imgUnscented1",
+            "width": 134,
+            "height": 372,
+            "bytes": 22816,
+            "sha256": "5e521651ed8e5f4381dd09e992b9a7a5fcfb2f5071e3c3aaccf0ee72746e5556",
+            "upstreamPath": "public/art/media/5e521651ed8e5f4381dd09e992b9a7a5fcfb2f5071e3c3aaccf0ee72746e5556.jpg",
+            "gitBlobSha": "078762b9e263a69fa950c181d77c44d52a079d70"
+        }
+    ]
+}

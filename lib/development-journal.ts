@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Marked, Renderer, TextRenderer } from "marked";
 import { journalSourceHash, splitBilingualJournal, translateJournalTokens } from "./development-journal-translations.mjs";
@@ -13,14 +13,6 @@ export type JournalHeading = { id: string; text: string; depth: number };
 
 const sourceBase = "https://journal-source.invalid/docs/";
 const repositoryBase = "https://github.com/hslcrb/iris-theme/blob/main";
-const historicalRepositoryBase = "https://github.com/hslcrb/iris-theme/blob/b346d8b2dd27405d4935f70c194716965811bbee";
-
-function repositoryDestination(pathname: string, suffix = "") {
-    // Removed portfolio source remains inspectable at the last pre-blog tree.
-    const local = join(process.cwd(), decodeURIComponent(pathname));
-    const base = existsSync(local) ? repositoryBase : historicalRepositoryBase;
-    return `${base}${pathname}${suffix}`;
-}
 const anchorPattern = /^<a id="([a-z0-9-]+)">$/;
 
 function escapeAttribute(value: string) {
@@ -34,9 +26,6 @@ export function journalDestination(href: string, image = false) {
         if (!["https:", "http:", "mailto:"].includes(resolved.protocol)) {
             throw new Error(`Unsupported journal URL: ${href}`);
         }
-        if (!image && resolved.href.startsWith(repositoryBase + "/")) {
-            return repositoryDestination(resolved.pathname.slice("/hslcrb/iris-theme/blob/main".length), resolved.search + resolved.hash);
-        }
         return resolved.href;
     }
     if (image) {
@@ -45,7 +34,7 @@ export function journalDestination(href: string, image = false) {
         }
         return resolved.pathname.replace("/docs/", "/");
     }
-    return repositoryDestination(resolved.pathname, resolved.search + resolved.hash);
+    return `${repositoryBase}${resolved.pathname}${resolved.search}${resolved.hash}`;
 }
 
 type JournalTask = { id: string; title: string; time: string | null };

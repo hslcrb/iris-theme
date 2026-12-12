@@ -13,7 +13,7 @@ function walk(dir) {
         if (entry.isDirectory()) walk(path);
         else if (entry.name.endsWith(".html")) {
             const html = readFileSync(path,"utf8");
-            const route = relative(root,path).replaceAll("\\", "/");
+            const route = relative(root,path);
             const marker = 'data-iris-announcement="' + latest.anchor + '"';
             // Public assets can contain standalone HTML documents, outside Next routing.
             if (!html.includes('id="__NEXT_DATA__"') && !html.includes("self.__next_f") && !html.includes(marker)) continue;
@@ -29,10 +29,21 @@ const requiredPages = [
     "development/index.html",
     "development/en/index.html",
     "development/ko/index.html",
-    ...JSON.parse(readFileSync("artifacts/blog-posts.json", "utf8")).map(post => `${post.slug}/index.html`),
+    "third-portfolio/index.html",
+    "third-portfolio/en/index.html",
+    "third-portfolio/ko/index.html",
+    "third-portfolio/coastal-gallery/index.html",
+    "third-portfolio/sonic-studio/index.html",
+    "third-portfolio/pres/index.html",
+    "third-portfolio/pres-2/index.html",
+    "old-third-portfolio/index.html",
+    "old-third-portfolio/en/index.html",
+    "old-third-portfolio/ko/index.html",
+    "old-third-portfolio/pres/index.html",
+    "old-third-portfolio/pres-2/index.html",
 ];
 for (const page of requiredPages) assert.ok(published.has(page),"Expected exported page missing: "+page);
-console.log("Verified all "+requiredPages.length+" required blog and journal routes.");
+console.log("Verified all "+requiredPages.length+" required portfolio, presentation and journal entry routes.");
 console.log("Verified a single global announcement on "+published.size+" exported Next pages.");
 
 for (const page of ["development/index.html", "development/en/index.html", "development/ko/index.html"]) {

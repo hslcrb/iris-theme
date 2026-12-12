@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="파도 인쇄소의 세 가지 스폿 잉크를 비교하는 Lemonade 예제입니다.">
+        <title>파도 인쇄소 | 잉크 견본장</title>
+        <style>
+:root {
+    color-scheme: light;
+    --paper: #f2e9fa;
+    --foreground: #21132d;
+    --muted: #594469;
+    --line: #897a93;
+    --board: #29173b;
+    --ink: #372781;
+    --stock: #efe8f5;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--foreground);
+    font-family: system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+    outline: 3px solid #5741a3;
+    outline-offset: 5px;
+}
+
+.wrap {
+    width: min(100% - 3rem, 76rem);
+    margin-inline: auto;
+}
+
+.site-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.85rem 1.5rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    padding-block: 1.1rem;
+}
+
+.wordmark {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+
+.site-header a,
+.site-footer,
+.plate-number,
+.ink-value {
+    font-size: 0.88rem;
+}
+
+.workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.52fr);
+    align-items: center;
+    gap: clamp(1.8rem, 5vw, 6rem);
+    padding-block: clamp(2.25rem, 5vw, 5rem);
+}
+
+.plate-number {
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    font-weight: 650;
+}
+
+h1 {
+    margin-block: 0.35rem 0.85rem;
+    font-size: clamp(2.6rem, 6.6vw, 6rem);
+    font-weight: 880;
+    line-height: 1.02;
+    letter-spacing: -0.085em;
+    word-break: keep-all;
+}
+
+.intro {
+    max-inline-size: 28rem;
+    margin-block: 0 1.9rem;
+    font-size: clamp(1rem, 1.4vw, 1.12rem);
+    color: var(--muted);
+    word-break: keep-all;
+}
+
+.ink-options {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.ink-options legend {
+    padding: 0;
+    margin-block-end: 0.55rem;
+    font-weight: 750;
+}
+
+.ink-option {
+    display: grid;
+    grid-template-columns: 1.15rem 1.1rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.45rem 0.55rem;
+    border-top: 1px solid var(--line);
+    cursor: pointer;
+}
+
+.ink-option:last-of-type {
+    border-bottom: 1px solid var(--line);
+}
+
+.ink-option:has(:checked) {
+    background: #e2d6ee;
+    font-weight: 750;
+}
+
+.ink-option input {
+    margin: 0;
+    accent-color: #4d3381;
+}
+
+.ink-chip {
+    width: 0.9rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--chip);
+}
+
+.ink-value {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.plate {
+    min-width: 0;
+    margin: 0;
+    padding: clamp(0.85rem, 3vw, 2.1rem);
+    background: var(--board);
+    color: #f7effb;
+}
+
+.plate svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--ink);
+    background: var(--stock);
+    box-shadow: 0 0.65rem 1.35rem rgb(0 0 0 / 30%);
+}
+
+.plate figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    padding-top: 0.85rem;
+    font-size: 0.87rem;
+}
+
+.site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 1rem 1.5rem;
+    color: var(--muted);
+}
+
+@media (max-width: 47rem) {
+    .wrap {
+        width: min(100% - 2rem, 38rem);
+    }
+
+    .workbench {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.15rem;
+    }
+
+    .intro {
+        margin-block-end: 1.2rem;
+    }
+}
+        </style>
+    </head>
+    <body>
+        <header class="wrap site-header">
+            <span class="wordmark">파도 인쇄소</span>
+            <a href="#ink-options">잉크로 바로 가기</a>
+        </header>
+
+        <main class="wrap workbench" id="ink-workbench">
+            <section aria-labelledby="page-title">
+                <p class="plate-number">견본장 01 / 파도의 단면</p>
+                <h1 id="page-title">파도의 색을<br>고르다.</h1>
+                <p class="intro">
+                    같은 판도 잉크와 종이가 달라지면 전혀 다른 표정이 납니다.
+                    세 가지 조합을 같은 그림 위에서 비교해 보세요.
+                </p>
+
+                <fieldset class="ink-options" id="ink-options">
+                    <legend>잉크 선택</legend>
+                    <label class="ink-option">
+                        <input type="radio" name="ink" value="night" checked>
+                        <span class="ink-chip" style="--chip: #372781" aria-hidden="true"></span>
+                        <span>밤바다</span>
+                        <span class="ink-value">#372781</span>
+                    </label>
+                    <label class="ink-option">
+                        <input type="radio" name="ink" value="coral">
+                        <span class="ink-chip" style="--chip: #ad243e" aria-hidden="true"></span>
+                        <span>산호</span>
+                        <span class="ink-value">#AD243E</span>
+                    </label>
+                    <label class="ink-option">
+                        <input type="radio" name="ink" value="kelp">
+                        <span class="ink-chip" style="--chip: #184b40" aria-hidden="true"></span>
+                        <span>다시마</span>
+                        <span class="ink-value">#184B40</span>
+                    </label>
+                </fieldset>
+            </section>
+
+            <figure class="plate" id="poster-preview">
+                <svg viewBox="0 0 720 530" role="img" aria-labelledby="poster-title poster-description" xmlns="http://www.w3.org/2000/svg">
+                    <title id="poster-title">파도의 단면</title>
+                    <desc id="poster-description">원형의 해 아래로 폭이 다른 파도선이 겹쳐 흐르는 인쇄 견본.</desc>
+                    <defs>
+                        <pattern id="ink-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+                            <circle cx="2" cy="2" r="1.25" fill="currentColor"></circle>
+                        </pattern>
+                        <path id="wave-line" d="M0 285 C90 285 103 184 192 187 C278 190 314 326 407 320 C508 313 524 205 612 213 C656 217 693 249 720 267"></path>
+                    </defs>
+                    <path d="M19 37V19H37 M683 19H701V37 M19 493V511H37 M683 511H701V493" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                    <circle cx="485" cy="151" r="88" fill="url(#ink-dots)"></circle>
+                    <path d="M44 143H675" fill="none" stroke="currentColor" stroke-dasharray="3 7"></path>
+                    <g fill="none" stroke="currentColor">
+                        <use href="#wave-line" stroke-width="2"></use>
+                        <use href="#wave-line" y="19" stroke-width="4"></use>
+                        <use href="#wave-line" y="39" stroke-width="7"></use>
+                        <use href="#wave-line" y="60" stroke-width="10"></use>
+                        <use href="#wave-line" y="84" stroke-width="13"></use>
+                        <use href="#wave-line" y="111" stroke-width="16"></use>
+                    </g>
+                    <g fill="currentColor" font-family="monospace" font-size="12" letter-spacing="2">
+                        <text x="46" y="57">TIDE PRESS / 01</text>
+                        <text x="46" y="480">ONE PLATE, THREE INKS</text>
+                        <text x="623" y="480">PL. 01</text>
+                    </g>
+                </svg>
+                <figcaption>
+                    <span>스크린 인쇄 견본 · 단색판</span>
+                    <span id="ink-caption" role="status">밤바다 잉크 / 라일락 종이</span>
+                </figcaption>
+            </figure>
+        </main>
+
+        <footer class="wrap site-footer">
+            Lemonade Agent Skills 예제. 인쇄 주문이나 결제 없이 색 조합만 비교할 수 있습니다.
+        </footer>
+
+        <script>
+const inks = {
+    night: {
+        ink: "#372781",
+        stock: "#efe8f5",
+        label: "밤바다 잉크 / 라일락 종이",
+    },
+    coral: {
+        ink: "#ad243e",
+        stock: "#fae9d4",
+        label: "산호 잉크 / 살구색 종이",
+    },
+    kelp: {
+        ink: "#184b40",
+        stock: "#e4edd2",
+        label: "다시마 잉크 / 옅은 녹색 종이",
+    },
+};
+
+const inkOptions = document.querySelector("#ink-options");
+const posterPreview = document.querySelector("#poster-preview");
+const inkCaption = document.querySelector("#ink-caption");
+
+function showInk(value) {
+    const sample = inks[value];
+    posterPreview.style.setProperty("--ink", sample.ink);
+    posterPreview.style.setProperty("--stock", sample.stock);
+    inkCaption.textContent = sample.label;
+}
+
+inkOptions.addEventListener("change", (event) => {
+    if (event.target.matches('input[name="ink"]')) {
+        showInk(event.target.value);
+    }
+});
+
+showInk(inkOptions.querySelector(":checked").value);
+        </script>
+    </body>
+</html>
