@@ -7,39 +7,37 @@ import "./development.css";
 
 const copy = {
     en: {
-        title: "Development Journal / IRIS",
-        description: "The complete development journal of IRIS: the original portal, automatic themes, hidden gestures, Portfolio Shows, source research, and release records.",
+        title: "Building the IRIS blog",
+        description: "How IRIS became a Markdown blog: editorial pages, generated TSX, and the work of publishing at blog.rhee.life.",
         skip: "Skip to the journal",
         home: "IRIS, return home",
         navigation: "Journal navigation",
-        shows: "Portfolio Shows",
-        docs: "All documents",
+        writing: "All writing",
         contents: "Contents",
         contentsLabel: "Journal contents",
-        eyebrow: "2026 development record",
+        eyebrow: "Building the IRIS blog",
         ledger: "Recorded commit sequence",
         source: "Read the source file",
-        onward: "The record continues.",
+        onward: "IRIS Journal",
         onwardNavigation: "Continue from the journal",
-        returnHome: "Return to IRIS",
+        returnHome: "All writing",
         top: "Back to top",
     },
     ko: {
-        title: "개발기 / IRIS",
-        description: "첫 포털부터 자동 테마, 숨은 제스처, 포트폴리오 발표, 원본 자료 조사와 배포 기록까지 담은 아이리스 개발기 전문입니다.",
+        title: "아이리스 블로그 개발기",
+        description: "에디토리얼 화면, Markdown에서 생성하는 TSX, blog.rhee.life 공개까지. 아이리스 블로그를 새로 만드는 과정을 기록합니다.",
         skip: "개발기 본문으로 바로 가기",
         home: "아이리스 첫 화면으로",
         navigation: "개발기 메뉴",
-        shows: "포트폴리오 발표",
-        docs: "전체 문서",
+        writing: "글 목록",
         contents: "목차",
         contentsLabel: "개발기 목차",
-        eyebrow: "2026 개발 기록",
+        eyebrow: "아이리스 블로그 개발기",
         ledger: "커밋 기록",
         source: "한·영 개발기 원본 파일 보기",
-        onward: "기록은 계속됩니다",
+        onward: "IRIS Journal",
         onwardNavigation: "개발기에서 이동",
-        returnHome: "아이리스로 돌아가기",
+        returnHome: "글 목록으로",
         top: "본문 처음으로",
     },
 } as const;
@@ -72,15 +70,14 @@ export default function JournalDocument({ locale, automatic = false }: { locale:
     const text = copy[locale];
 
     return (
-        <div className="journal-page" lang={locale}>
+        <div className="journal-page" id="top" lang={locale}>
             <a className="journal-skip" href="#journal-text">{text.skip}</a>
             <header className="journal-header" id="journal-navigation">
                 <Link href="/" className="wordmark" aria-label={text.home} data-deep-mode-trigger="logo">
                     <span className="wordmark-glyph">iris<span className="wordmark-dot">.</span></span>
                 </Link>
                 <nav aria-label={text.navigation}>
-                    <Link href="/portfolio-shows/">{text.shows}</Link>
-                    <Link href="/docs/" prefetch={false}>{text.docs}</Link>
+                    <Link href="/">{text.writing}</Link>
                     <a href="#journal-contents">{text.contents}</a>
                 </nav>
                 <JournalLanguage locale={locale} automatic={automatic} />
@@ -88,19 +85,20 @@ export default function JournalDocument({ locale, automatic = false }: { locale:
             <main className="journal-layout" id="development-journal">
                 <aside className="journal-sidebar" aria-label={text.contentsLabel}>
                     <p className="journal-eyebrow">{text.eyebrow}</p>
+                    <details className="reading-index" id="journal-contents">
+                    <summary>{text.contents}</summary>
                     <nav
                         className="journal-contents"
-                        id="journal-contents"
                         tabIndex={-1}
                         aria-labelledby="journal-contents-title"
                     >
-                        <h2 id="journal-contents-title">{text.contents}</h2>
+                        <h2 id="journal-contents-title" className="visually-hidden">{text.contents}</h2>
                         {journal.taskGroups.map(({ date, tasks }) => (
                             <details className="journal-date" key={date ?? "undated"}>
                                 <summary>
                                     <span>{journalDateLabel(date, locale)}</span>
                                     <span className="journal-task-count">
-                                        {locale === "ko" ? `작업 ${tasks.length}개` : `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`}
+                                        {locale === "ko" ? `기록 ${tasks.length}개` : `${tasks.length} ${tasks.length === 1 ? "entry" : "entries"}`}
                                     </span>
                                 </summary>
                                 <ol>
@@ -117,11 +115,12 @@ export default function JournalDocument({ locale, automatic = false }: { locale:
                         ))}
                         <a className="journal-ledger-link" href="#recorded-commit-sequence">{text.ledger}</a>
                     </nav>
+                    </details>
                     <a className="journal-source" href="https://github.com/hslcrb/iris-theme/blob/main/docs/portfolio-development-log.md">{text.source}</a>
                 </aside>
                 <div className="journal-article-column">
                     {locale === "ko" && journal.sourceLanguageFragments > 0 && (
-                        <p className="journal-source-language-note" role="note">기존 한국어 번역은 유지되며, 새로 작성하거나 수정한 일부 내용은 번역이 준비되기 전까지 작성 언어 그대로 표시됩니다. 기록은 생략하지 않습니다.</p>
+                        <p className="journal-source-language-note" role="note">일부 문단은 한국어 번역이 준비될 때까지 원문으로 표시됩니다.</p>
                     )}
                 <article
                     className="journal-prose"
@@ -137,7 +136,7 @@ export default function JournalDocument({ locale, automatic = false }: { locale:
                 <p>{text.onward}</p>
                 <nav aria-label={text.onwardNavigation}>
                     <Link href="/">{text.returnHome}</Link>
-                    <Link href="/portfolio-shows/">{text.shows}</Link>
+                    <a href="https://github.com/hslcrb/iris-theme">GitHub</a>
                     <a href="#journal-text">{text.top}</a>
                 </nav>
             </footer>
