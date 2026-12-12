@@ -5,10 +5,11 @@ import { usePathname } from "next/navigation";
 
 type Announcement = { anchor: string; en: string; ko: string };
 
-export default function SiteAnnouncement({ announcement }: { announcement: Announcement }) {
+export default function SiteAnnouncement({ announcement, postLanguages = {} }: { announcement: Announcement; postLanguages?: Record<string, "en" | "ko"> }) {
     const pathname = usePathname() ?? "/";
-    const korean = /(?:^|\/)ko(?:\/|$)/.test(pathname) || /(?:^|\/)pres(?:-2)?(?:\/|$)/.test(pathname);
-    const locale = korean ? "ko" : "en";
+    const normalizedPath = pathname.endsWith("/") ? pathname : pathname + "/";
+    const locale = postLanguages[normalizedPath] ?? (/^\/development\/(?:en\/)?$/.test(normalizedPath) ? "en" : "ko");
+    const korean = locale === "ko";
     const bar = useRef<HTMLElement>(null);
 
     useEffect(() => {
@@ -30,9 +31,8 @@ export default function SiteAnnouncement({ announcement }: { announcement: Annou
     return (
         <aside ref={bar} className="iris-announcement" aria-label={korean ? "개발 공지" : "Development announcement"} data-iris-announcement={announcement.anchor} lang={locale}>
             <a href={`/development/${locale}/#${announcement.anchor}`}>
-                <span aria-hidden="true">[[</span>
-                <span className="iris-announcement-message">“{announcement[locale]}”</span>
-                <span aria-hidden="true">]] ↗</span>
+                <span className="iris-announcement-label">{korean ? "최근 기록" : "Latest entry"}</span>
+                <span className="iris-announcement-message">{announcement[locale]}</span>
             </a>
         </aside>
     );

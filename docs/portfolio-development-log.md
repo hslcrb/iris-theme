@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision fb0744834497331d4d5f50312cae02e4bc8af29d -->
+<!-- announcement:revision 0a96f65723bdab536636f9534931b99a9d7213cb -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -8347,6 +8347,72 @@ Cloudflare 재조회에서 기존 운영 Worker와 사용자 지정 도메인, R
 원본 모션을 바꾸지 않고 오래된 문서 재사용 가능성을 완화하기 위해 기존 Cloudflare 범위 제한 응답 헤더 규칙 집합에 새 규칙을 추가했다. iristheme.rhee.life의 정확한 아틀라스 문서 경로 및 __next.*.txt 경로 데이터만 대상으로 한다. 규칙 40b1f70d3ee34131943fb8a09ab2314c, 참조명 iris-motion-atlas-document-revalidation-20261211은 Cache-Control을 no-store, no-cache, max-age=0, must-revalidate로 설정한다. 재조회에서 기존 비공개 사이트 검색 제외 규칙이 보존된 것을 확인했다. iristheme.rhee.life/third-portfolio/motion-atlas/ 접두사에 한정한 캐시 삭제도 성공했다. 후속 요청 추적에서 문서와 전체 경로 데이터는 200 및 규칙 일치를 반환했고, 아틀라스 이미지와 제3 포트폴리오 한국어 루트는 200이면서 규칙 불일치를 반환했다. 전역 캐시·접근 정책은 바꾸지 않았다. 새 정책 아래에서 이후 문서의 캐시 재사용을 방지하되 방문자 브라우저에 이미 저장된 캐시 자체를 지우지는 못한다.
 
 기존 네이티브 빌드는 경로 존재와 소스 시험을 검사했지만 내보낸 아틀라스의 정확한 자바스크립트·스타일시트 참조를 보고하지 않았다. 새 검증 관문은 HTML과 두 경로 데이터를 읽어 순서가 맞는 열네 장면, 초기 JS·CSS를 요구하고, 식별 가능한 Next 정적 JS·CSS 참조가 내보내기 파일에 존재하며 비어 있지 않은지 확인한다. 각 경로와 바이트 수, SHA-256을 로그에 남긴다. 로컬 Node 표본 시험 네 개는 모두 통과했으며 누락된 경로 데이터 청크, 초기 스크립트 부재, 잘못된 장면 순서를 각각 거부하는 것을 확인했다. 게시 전에 표본 시험에 사용한 코드 블롭 해시와 대조했다. 기존 내보내기 검증 뒤에 관문을 추가하고 prebuild에서 표본 시험을 실행한다. 아틀라스 디자인과 원본 코드는 바꾸지 않는 검증 변경이며 모든 동적 import 경로나 브라우저 상호작용을 검증하는 것은 아니다. 병합 후 네이티브 산출물과 운영 자산 응답을 확인해야 하며, 현재 근본 원인과 모션 복구 자체는 미확인으로 기록한다.
+<!-- journal:end -->
+
+<a id="journal-editorial-blog-20261212"></a>
+<!-- announcement:entry {"anchor":"journal-editorial-blog-20261212","en":"Build a journal-only editorial blog with verified Markdown-to-TSX generation.","ko":"개발기 중심의 에디토리얼 블로그와 마크다운에서 TSX를 생성하는 글쓰기 과정을 검증했습니다."} -->
+<!-- journal:en -->
+<!-- announcement:record {"en":"Compile Markdown articles and preserve the complete development record.","ko":"마크다운 글을 컴파일하고 개발 기록 전문을 보존했습니다."} -->
+### 12 December 2026: A blog built around the development journal
+
+The owner asked to keep the development journal's editorial character, remove the rest of the site, and make a blog whose pages are generated from Markdown. This settled the scope: the journal would become the foundation of the new site. The earlier portal, portfolio editions, presentations and demonstrations had accumulated different entrances and reading patterns. The new home needed to bring a reader directly to the writing, with a way to publish another article without constructing another page component by hand.
+
+The conversion removes those application routes and their supporting components, visual assets and unused runtime dependencies. The document-browser route and its integrated-history view also leave the public application. The reference collection and vendored Lemonade packages are removed from the working source. The historical record remains: the canonical Markdown, its Korean translation catalog, source documents, development images and verification evidence are retained. Earlier descriptions of the removed work still describe what was built at the time; they have not been shortened or rewritten to suggest that this blog existed from the beginning.
+
+New articles live in `content/posts/*.md`. [The blog compiler](../scripts/compile-blog.mjs) reads the title, date, description and optional language from frontmatter, then turns the Markdown tokens into actual JSX inside `app/(generated-posts)/<slug>/page.tsx`. It also writes the date-sorted index in `artifacts/blog-posts.json`. The shared [article component](../components/blog-post.tsx) supplies the heading, date, contents links and reading column. Braces and code samples remain text, while raw HTML and unsafe link protocols are rejected before output is written. Local post images are checked and given their actual dimensions. Reserved routes and handwritten files cannot be replaced by a post, and removing a Markdown file cleans up only the generator's own marked page. A development watcher reruns compilation when the article sources change. The generator and these checks replace the old portfolio-specific build tasks.
+
+The first page uses the existing development journal as its real opening article. There are no invented essays or sample posts filling the list. Future Markdown articles appear alongside it. The journal's black-and-white palette, serif English headings, Korean body typography and generous reading space carry into the home, article template and missing-page view. Short navigation labels lead to the writing and the journal. The full journal keeps its three existing language routes and native scrolling; its date index sits inside an ordinary collapsible contents control. The root layout retains automatic appearance, the persistent Deep-mode gesture and the current bilingual announcement. These are implementation choices, not a claim that responsive rendering or keyboard interaction has already passed a new browser review.
+
+Removing old source files raised a preservation issue in the journal itself. Its relative evidence links had resolved to the repository's current main branch, where the removed files would no longer exist. [The journal renderer](../lib/development-journal.ts) now keeps existing-path links current and resolves removed-source links against the inspected baseline commit, `b346d8b2dd27405d4935f70c194716965811bbee`. The prose and authored destinations stay intact. This keeps a historical implementation reference readable without publishing the former application again. The journal still uses its established bilingual compiler; the new TSX generator is the authoring path for new blog articles, not a second authored copy of this account.
+
+![Implementation schematic showing Markdown article generation and the preserved bilingual journal feeding the static export](images/development/markdown-editorial-blog.svg)
+
+The diagram shows the two source paths and their common static export. It is an implementation schematic drawn for this entry, not a screenshot or evidence of a rendered page.
+
+The first compiler test run exposed a concrete incompatibility with Marked 18: a task-list item also supplied a separate checkbox token. The renderer initially rejected that token. The correction gives the list renderer sole responsibility for the accessible checkbox and consumes the extra token without emitting another input. The initial eight compiler fixtures then passed. They covered an empty article directory, Markdown structures and heading targets, literal text through TSX compilation and server rendering, invalid metadata, rejected HTML and URL schemes, real local-image dimensions, deterministic sorting and stale-page cleanup, and protection of handwritten or reserved routes.
+
+Independent review found three further problems before delivery. A body heading could reuse an ID already owned by the article wrapper, including `post-title`, `post-body` or `top`. The heading generator now reserves those IDs. The contents labels, image descriptions and link titles did not fully decode named character references; the compiler now uses `he` for that conversion. Joining rendered tokens with newlines also inserted unwanted spaces around inline punctuation and within a formatted word. Rendering adjacent tokens without those separators preserves the authored text. New server-rendering fixtures cover these cases instead of relying on a visual guess.
+
+The first full integration build passed its tests and application compilation, then failed the TypeScript check with TS2367. The generated English page declared its language with `as const` and still compared that fixed English value with Korean when building metadata. The generator now writes the already-known metadata locale as a literal. A semantic TypeScript fixture checks generated pages in both languages. The same pass removed an unused image-rule suppression from pages without images, resolving the lint warning seen in that build. The corrected integration build passed with a temporary English Markdown article, which was subsequently removed rather than published as sample writing.
+
+The journal registration had a separate Windows failure. The checked-out source used CRLF line endings, while the existing announcement parser expected exact LF-delimited marker lines. It rejected the first historical notice at line 55 as malformed. Normalizing the canonical Markdown to LF made registration pass; an explicit rule in `.gitattributes` keeps future checkouts in that form. The validator was not relaxed. A comparison against the inspected baseline confirmed that, after normalizing line endings and excluding only this entry and the announcement seal, the complete historical source was byte-for-byte unchanged. Its headings, prose, authored links and commit ledger remained intact.
+
+The development watcher was tested through actual HTTP responses from the local server. Adding a temporary Markdown file produced a 200 response and a new home-list entry; editing it changed the served body with another 200 response. Deleting it produced 404 and removed its home-list entry. The source directory then contained only its keep-file, and the generated article manifest contained zero posts. These checks establish the add, edit and remove cycle without leaving a test article in the site.
+
+A fresh `npm ci` installed the locked dependency set successfully. It reported the inherited ESLint 9 deprecation warning; installation did not fail. With the temporary post gone, `npm run build` passed all 37 tests, lint without warnings, Next.js compilation, type checking and static export. The tests comprise eleven compiler fixtures, five theme checks, one static-segment fixture and twenty journal checks. The export contains four authored public routes: the home and the three complete journal readers. The export gates found all 551 record notices in each reader, verified the current navigation and sitemap, confirmed the retired route directories were absent, and checked the latest announcement across seven exported HTML pages including the framework error pages. The theme fixtures exercise saved Deep mode, automatic-mode restoration and storage denial; they are not browser gesture or visual tests.
+
+Implementation, bilingual authoring, independent verification and publication review were assigned to separate agents. Browser operations remain prohibited by the repository instruction, so there are no new browser screenshots or claims of visual acceptance across responsive layouts. The final main read still matched `b346d8b2dd27405d4935f70c194716965811bbee`, and no open pull request was present at that read. The work is prepared on `blog/markdown-editorial-20261212` for isolated branch publication and review. Main integration and production deployment have not been authorized or performed. [The existing production site](https://iristheme.rhee.life) does not contain this isolated revision. After this account is registered, the sealed source receives a final repeat build and type check before publication; their outcome belongs to the branch's review record rather than a claimed deployment here.
+
+<!-- journal:ko -->
+### 2026년 12월 12일: 개발기를 중심으로 다시 만든 블로그
+
+사용자는 개발기의 에디토리얼 분위기만 남기고 나머지 사이트를 걷어낸 뒤, 마크다운에서 페이지를 생성하는 블로그를 만들라고 요청했다. 이번 개편의 출발점은 개발기다. 기존 포털과 포트폴리오 판본, 발표, 시연 페이지는 서로 다른 입구와 읽기 방식을 갖고 있었다. 새 첫 화면은 독자를 글로 바로 안내해야 했고, 다음 글을 쓸 때마다 페이지 컴포넌트를 손으로 만들 필요가 없어야 했다.
+
+이에 따라 기존 애플리케이션 경로와 이를 뒷받침하던 컴포넌트, 시각 자산, 사용하지 않는 런타임 의존성을 제거했다. 문서 탐색 경로와 통합 이력 화면도 공개 애플리케이션에서 빠졌다. 참고 자료 모음과 저장소에 포함했던 Lemonade 패키지는 작업 소스에서 제거했다. 과거 기록은 남겼다. 정본 마크다운, 한국어 번역 카탈로그, 원본 문서, 개발 이미지와 검증 자료를 보존했다. 앞선 글은 그때 실제로 만든 것을 설명한다. 이번 블로그가 처음부터 있었던 것처럼 고치거나 이전 개발 과정을 짧은 요약으로 바꾸지 않았다.
+
+새 글은 `content/posts/*.md`에 쓴다. [블로그 컴파일러](../scripts/compile-blog.mjs)는 프런트매터에서 제목, 날짜, 설명과 선택적인 언어를 읽고, 마크다운 토큰을 실제 JSX로 바꾸어 `app/(generated-posts)/<slug>/page.tsx`에 넣는다. 날짜순 목록은 `artifacts/blog-posts.json`에 쓴다. 공통 [본문 컴포넌트](../components/blog-post.tsx)가 제목, 날짜, 목차 링크와 읽기 영역을 맡는다. 중괄호와 코드 예시는 텍스트로 남기고, 원시 HTML과 안전하지 않은 링크 프로토콜은 결과 파일을 쓰기 전에 거부한다. 로컬 글 이미지는 파일을 확인해 실제 크기를 지정한다. 예약 경로나 손으로 작성한 파일은 글이 덮어쓸 수 없으며, 마크다운 파일을 지울 때도 생성기가 표시한 자기 페이지만 정리한다. 개발 감시기는 글 원문이 바뀌면 컴파일을 다시 실행한다. 생성기와 관련 검사가 기존 포트폴리오 전용 빌드 작업을 대신한다.
+
+첫 화면의 첫 글은 이미 존재하는 개발기다. 목록을 채우려고 가상의 에세이나 예제 글을 넣지 않았다. 앞으로 쓰는 마크다운 글이 개발기와 함께 나타난다. 개발기의 흑백 바탕, 영문 세리프 제목, 한국어 본문 서체와 넉넉한 읽기 공간을 첫 화면, 글 템플릿, 없는 페이지 안내에 이어 썼다. 짧은 메뉴 이름으로 글 목록과 개발기에 연결한다. 개발기 전문은 기존 세 언어 경로와 기본 스크롤을 유지하며, 날짜별 색인은 일반적인 접이식 목차 안에 둔다. 루트 레이아웃에는 자동 외관, 저장되는 Deep 모드 제스처와 최신 한영 공지를 남겼다. 이는 구현한 방식에 대한 설명이다. 새 브라우저 검토에서 반응형 화면이나 키보드 조작을 확인했다는 뜻은 아니다.
+
+옛 소스를 삭제하면서 개발기 안의 근거 링크도 살펴야 했다. 상대 경로로 작성한 링크는 저장소의 현재 main을 가리키고 있었으므로, 파일을 삭제하면 해당 구현을 읽을 수 없게 된다. [개발기 렌더러](../lib/development-journal.ts)는 남아 있는 경로를 현재 소스로 연결하고, 삭제된 소스의 링크는 확인한 기준 커밋 `b346d8b2dd27405d4935f70c194716965811bbee`에서 찾도록 바뀌었다. 본문과 원래 작성한 링크 경로는 유지했다. 이로써 이전 애플리케이션을 다시 공개하지 않고도 과거 구현의 근거를 읽을 수 있다. 개발기는 기존 한영 컴파일러를 계속 사용한다. 새 TSX 생성기는 앞으로 쓰는 블로그 글의 작성 경로이며, 이 개발기를 별도의 원문으로 복제하는 장치가 아니다.
+
+![마크다운 글 생성 경로와 보존한 한영 개발기가 정적 내보내기로 이어지는 구현 개념도](images/development/markdown-editorial-blog.svg)
+
+그림은 두 원문 경로가 같은 정적 내보내기로 모이는 구조를 보여 준다. 이번 기록을 위해 그린 구현 개념도다. 스크린샷이나 실제 페이지 렌더링의 증거로 제시하지 않는다.
+
+첫 컴파일러 시험에서는 Marked 18과의 구체적인 불일치가 드러났다. 작업 목록 항목이 별도의 체크박스 토큰도 내보냈고, 렌더러가 그 토큰을 거부했다. 목록 렌더러만 접근성 이름을 갖춘 체크박스를 만들도록 정리하고, 추가 토큰에서는 입력 요소를 다시 만들지 않도록 고쳤다. 이후 초기 컴파일러 표본 시험 여덟 개가 통과했다. 빈 글 디렉터리, 마크다운 구조와 제목 목적지, TSX 컴파일·서버 렌더링을 거친 문자 보존, 잘못된 메타데이터, HTML과 URL 스킴 거부, 로컬 이미지의 실제 크기, 일정한 정렬과 오래된 생성 페이지 정리, 수기 파일과 예약 경로 보호를 검사했다.
+
+독립 검토에서는 전달 전에 세 가지 문제를 더 찾았다. 본문 제목이 글을 감싸는 요소의 `post-title`, `post-body`, `top` 같은 ID를 다시 사용할 수 있었다. 제목 생성기에서 이 ID들을 예약했다. 목차 이름과 이미지 설명, 링크 제목은 이름으로 된 문자 참조를 완전히 풀어내지 못하고 있어, 해당 변환에 `he`를 사용하도록 바꿨다. 렌더링한 토큰 사이에 줄바꿈을 넣는 방식은 인라인 문장부호 앞뒤나 서식이 적용된 단어 중간에 원하지 않는 공백도 만들었다. 인접한 토큰을 구분자 없이 이어 원래 문장을 보존하도록 고쳤다. 눈으로 괜찮아 보인다고 판단하는 데 그치지 않고, 새 서버 렌더링 표본 시험으로 이 사례들을 검사한다.
+
+첫 전체 통합 빌드는 시험과 애플리케이션 컴파일을 통과한 뒤 TypeScript 검사에서 TS2367로 실패했다. 생성한 영문 페이지가 `as const`로 언어를 영어에 고정해 놓고, 메타데이터를 만들 때 그 값을 한국어와 비교하고 있었다. 생성기가 이미 알고 있는 메타데이터 언어를 리터럴로 쓰도록 고쳤다. 의미 분석을 수행하는 TypeScript 표본 시험으로 두 언어의 생성 페이지를 확인한다. 같은 수정에서 이미지가 없는 페이지에는 불필요한 이미지 규칙 억제 주석을 넣지 않도록 하여, 해당 빌드에서 나온 린트 경고도 해결했다. 교정한 통합 빌드는 임시 영문 마크다운 글을 포함한 상태로 통과했다. 그 글은 예제 글로 공개하지 않고 이후 제거했다.
+
+개발기 등록에는 별도의 Windows 문제가 있었다. 체크아웃한 원문은 CRLF 줄바꿈을 사용했지만 기존 공지 파서는 LF로 나뉜 정확한 표시 줄을 요구했다. 그 결과 55번째 줄에 있는 첫 역사적 공지를 잘못된 형식으로 판단했다. 정본 마크다운의 줄바꿈을 LF로 정리하자 등록이 통과했으며, `.gitattributes`에 명시적인 규칙을 넣어 다음 체크아웃에서도 같은 형식을 유지하게 했다. 검증 규칙을 느슨하게 만들지는 않았다. 확인한 기준 커밋과 대조한 결과, 줄바꿈을 정규화하고 이번 항목과 공지 봉인 값만 제외하면 과거 원문 전체가 바이트 단위로 같았다. 기존 제목, 본문, 작성한 링크와 커밋 기록은 그대로 남았다.
+
+개발 감시기는 로컬 서버의 실제 HTTP 응답으로 확인했다. 임시 마크다운 파일을 추가하자 200 응답과 새 첫 화면 목록 항목이 생겼고, 내용을 수정한 뒤에는 바뀐 본문이 200으로 제공됐다. 파일을 삭제하자 404로 바뀌고 첫 화면 목록에서도 사라졌다. 이후 원문 디렉터리에는 빈 디렉터리를 보존하는 파일만 남았으며, 생성된 글 목록의 글 수는 0개였다. 사이트에 시험용 글을 남기지 않으면서 추가, 편집, 삭제의 순환을 확인했다.
+
+새로 실행한 `npm ci`는 잠금 파일의 의존성을 정상 설치했다. 기존 ESLint 9의 지원 종료 경고가 나왔지만 설치가 실패하지는 않았다. 임시 글을 제거한 상태에서 `npm run build`는 시험 37개, 경고 없는 린트, Next.js 컴파일, 타입 검사와 정적 내보내기를 모두 통과했다. 시험은 컴파일러 표본 열한 개, 테마 검사 다섯 개, 정적 세그먼트 표본 한 개와 개발기 검사 스무 개로 구성된다. 직접 작성한 공개 경로는 첫 화면과 개발기 열람 경로 세 개, 총 네 개다. 내보내기 검증은 각 열람기의 기록 공지 551개를 모두 확인했고, 현재 메뉴와 사이트맵, 제거한 경로 디렉터리의 부재, 프레임워크 오류 페이지를 포함한 내보낸 HTML 일곱 페이지의 최신 공지를 검사했다. 테마 시험은 저장된 Deep 모드, 자동 모드 복원과 저장소 접근 거부를 다룬다. 브라우저에서 제스처나 화면을 검사한 것은 아니다.
+
+구현, 한영 집필, 독립 검증과 공개 확인은 서로 다른 에이전트가 맡았다. 저장소 지침은 브라우저 조작을 계속 금지하므로 새 브라우저 스크린샷이나 반응형 화면 전반의 시각적 수용 검증 결과는 없다. 마지막 main 조회는 여전히 `b346d8b2dd27405d4935f70c194716965811bbee`와 같았고, 그때 열린 PR은 없었다. 작업은 격리된 `blog/markdown-editorial-20261212` 브랜치에서 공개와 검토를 준비했다. main 통합과 운영 배포는 승인되거나 수행되지 않았다. [기존 운영 사이트](https://iristheme.rhee.life)에는 이 격리된 개편이 반영되지 않았다. 이 기록을 등록한 뒤 봉인된 원문으로 빌드와 타입 검사를 한 번 더 수행하고 브랜치를 공개한다. 그 결과는 이곳의 배포 주장에 섞지 않고 브랜치 검토 기록에 남긴다.
 <!-- journal:end -->
 
 ## Recorded commit sequence

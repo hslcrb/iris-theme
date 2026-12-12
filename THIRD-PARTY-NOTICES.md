@@ -1,5 +1,15 @@
 # Third-party notices
 
+## Current journal blog
+
+The journal blog uses Next.js, React, Marked, he and Sharp under their respective package licenses. The existing Cormorant Garamond and Manrope families are provided through Next's font build integration. Wanted Sans remains self-hosted with its [SIL Open Font License and copyright notice](public/fonts/wanted-sans/OFL.txt) and [source record](public/fonts/wanted-sans/SOURCES.md).
+
+Historical screenshots, artwork and source evidence remain under `docs/` for the complete development journal. The code license does not transfer rights in third-party images, brand marks or captured interfaces.
+
+## Historical notices before the blog conversion
+
+The following notices describe earlier portfolio releases. Their application routes, dependencies, reference packages and public assets were removed in the journal-only conversion of 12 December 2026; these paragraphs are retained as provenance for the historical record. Removed paths can be inspected in the [pre-blog source tree](https://github.com/hslcrb/iris-theme/tree/b346d8b2dd27405d4935f70c194716965811bbee). They do not describe the current blog runtime.
+
 ## fullPage.js 4.0.41
 
 Portfolio Shows uses fullPage.js by Alvaro Trigo under GNU GPL version 3. The application source is published under GPL-3.0-only. Its original JavaScript and stylesheet distributions are served unchanged from `/vendor/fullpage/` so their license comments remain intact. The build preparation script copies these files from the pinned dependency. The presentation displays fullPage.js attribution, and a copy of the license is served at `/licenses/fullpage-js.txt`.
