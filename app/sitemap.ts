@@ -4,7 +4,7 @@ import { getBlogPosts } from "@/lib/blog";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const origin = "https://iristheme.rhee.life";
+    const origin = "https://blog.rhee.life";
     return [
         { url: `${origin}/`, changeFrequency: "weekly", priority: 1 },
         ...["", "en/", "ko/"].map(locale => ({ url: `${origin}/development/${locale}`, changeFrequency: "weekly" as const, priority: 0.8 })),

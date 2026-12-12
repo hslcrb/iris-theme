@@ -1,5 +1,28 @@
 # Deployment
 
+## Blog publication to blog.rhee.life · 12 December 2026
+
+The owner authorized merging the outstanding work and publishing the editorial blog at [blog.rhee.life](https://blog.rhee.life). This instruction replaces the earlier requirement to leave the blog conversion awaiting review. The owner also requested a new development journal in place of the former portfolio account and explicitly asked for no verification during this publication.
+
+Cloudflare accepted the update to the existing native Workers Builds trigger. The returned configuration keeps `hslcrb/iris-theme` branch `main` as its production source, builds the locked Next.js project with `npm ci && npm run build:publish`, and publishes `out/` through `npx --yes cf@1.0.0-rc.6 deploy ./out`. The existing Worker remains `iris-theme`; the new canonical blog address is `https://blog.rhee.life`.
+
+The domain attachment operation also returned success, identifying `blog.rhee.life` as enabled for `iris-theme`. Existing domain aliases were preserved. These are responses from the configuration operations, not independent checks of DNS, HTTPS, certificate readiness or the publicly served site.
+
+| Publishing operation | Returned result |
+| --- | --- |
+| Native trigger update | Success; trigger `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc` |
+| Build command | `npm ci && npm run build:publish` |
+| Deploy command | `npx --yes cf@1.0.0-rc.6 deploy ./out` |
+| Custom domain attachment | Success; `blog.rhee.life`, enabled, Worker `iris-theme` |
+| Domain record | `f840866334e9d294376d7d0d109e040ebdc9cdb6` |
+| Returned certificate record | `8bfa7131-d46e-4ae3-b6c2-60ca37563b91` |
+
+Publication is being prepared on `publish/blog-domain-20261212`. Source integration and the native build/deployment have not yet been recorded as complete. Their returned results will be added after those operations. No additional test, lint, type, browser, HTTP or independent deployment check is performed under the owner's instruction.
+
+The release receipts below belong to the former portfolio site and its earlier development journal. Their URLs, source commits and observations remain historical records; they do not describe the new blog or prove that its domain is serving the new source. See the [publication verification scope](verification.md#blog-publication-scope--12-december-2026).
+
+한국어 기록. 사용자는 남은 작업의 병합과 `blog.rhee.life` 공개를 승인하고, 기존 포트폴리오 개발기를 새 기록으로 교체하되 이번에는 검증을 수행하지 말라고 지시했다. Cloudflare는 기존 `main` 트리거의 빌드 명령 변경과 `iris-theme` Worker에 대한 새 도메인 연결 요청에 성공을 반환했다. 기존 도메인 별칭은 보존했다. 이 결과는 설정 요청의 응답이며 실제 접속이나 인증서 준비 상태를 별도로 확인한 결과가 아니다. 원천 통합과 네이티브 빌드·배포 완료는 아직 기록하지 않았으며, 아래의 이전 배포 기록은 과거 자료로 남긴다.
+
 ## Quasar detailed development account · 7 December 2026
 
 [PR 90](https://github.com/hslcrb/iris-theme/pull/90) added the complete expanded Quasar account in [Korean](https://iristheme.rhee.life/development/ko/#quasar-detailed-engineering-record-20261207) and [English](https://iristheme.rhee.life/development/en/#quasar-detailed-engineering-record-20261207). The twelve sections explain the frame measurements, two timing schedules, scroll controller, particle and water renderer, resource lifecycle, motion preferences, corrected defects, verification conditions and original release trail.

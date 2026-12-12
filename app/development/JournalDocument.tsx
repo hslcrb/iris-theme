@@ -7,15 +7,15 @@ import "./development.css";
 
 const copy = {
     en: {
-        title: "Development journal",
-        description: "The complete development journal of IRIS: the original portal, automatic themes, hidden gestures, Portfolio Shows, source research, and release records.",
+        title: "Building the IRIS blog",
+        description: "How IRIS became a Markdown blog: editorial pages, generated TSX, and the work of publishing at blog.rhee.life.",
         skip: "Skip to the journal",
         home: "IRIS, return home",
         navigation: "Journal navigation",
         writing: "All writing",
         contents: "Contents",
         contentsLabel: "Journal contents",
-        eyebrow: "IRIS / Development journal",
+        eyebrow: "Building the IRIS blog",
         ledger: "Recorded commit sequence",
         source: "Read the source file",
         onward: "IRIS Journal",
@@ -24,15 +24,15 @@ const copy = {
         top: "Back to top",
     },
     ko: {
-        title: "개발기",
-        description: "첫 포털부터 자동 테마, 숨은 제스처, 포트폴리오 발표, 원본 자료 조사와 배포 기록까지 담은 아이리스 개발기 전문입니다.",
+        title: "아이리스 블로그 개발기",
+        description: "에디토리얼 화면, Markdown에서 생성하는 TSX, blog.rhee.life 공개까지. 아이리스 블로그를 새로 만드는 과정을 기록합니다.",
         skip: "개발기 본문으로 바로 가기",
         home: "아이리스 첫 화면으로",
         navigation: "개발기 메뉴",
         writing: "글 목록",
         contents: "목차",
         contentsLabel: "개발기 목차",
-        eyebrow: "아이리스 개발기",
+        eyebrow: "아이리스 블로그 개발기",
         ledger: "커밋 기록",
         source: "한·영 개발기 원본 파일 보기",
         onward: "IRIS Journal",
@@ -98,7 +98,7 @@ export default function JournalDocument({ locale, automatic = false }: { locale:
                                 <summary>
                                     <span>{journalDateLabel(date, locale)}</span>
                                     <span className="journal-task-count">
-                                        {locale === "ko" ? `작업 ${tasks.length}개` : `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`}
+                                        {locale === "ko" ? `기록 ${tasks.length}개` : `${tasks.length} ${tasks.length === 1 ? "entry" : "entries"}`}
                                     </span>
                                 </summary>
                                 <ol>
@@ -120,7 +120,7 @@ export default function JournalDocument({ locale, automatic = false }: { locale:
                 </aside>
                 <div className="journal-article-column">
                     {locale === "ko" && journal.sourceLanguageFragments > 0 && (
-                        <p className="journal-source-language-note" role="note">기존 한국어 번역은 유지되며, 새로 작성하거나 수정한 일부 내용은 번역이 준비되기 전까지 작성 언어 그대로 표시됩니다. 기록은 생략하지 않습니다.</p>
+                        <p className="journal-source-language-note" role="note">일부 문단은 한국어 번역이 준비될 때까지 원문으로 표시됩니다.</p>
                     )}
                 <article
                     className="journal-prose"

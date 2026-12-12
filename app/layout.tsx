@@ -26,15 +26,15 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-    metadataBase: new URL("https://iristheme.rhee.life"),
-    title: { default: "IRIS Journal / 아이리스 개발기", template: "%s / IRIS" },
+    metadataBase: new URL("https://blog.rhee.life"),
+    title: { default: "IRIS Journal / 아이리스 블로그", template: "%s / IRIS" },
     description:
-        "아이리스의 개발 과정과 수정, 검증을 남기는 블로그. 한국어와 영어로 읽는 개발 기록입니다.",
+        "글을 쓰고, 화면을 고치고, 공개하기까지. 아이리스 블로그를 만드는 과정을 한국어와 영어로 기록합니다.",
     alternates: { canonical: "/" },
     icons: { icon: "/icon.svg" },
     openGraph: {
         title: "IRIS Journal",
-        description: "아이리스가 만들어지는 과정. 디자인, 구현과 검증의 기록.",
+        description: "아이리스 블로그를 만드는 과정과 그때의 선택을 기록합니다.",
         type: "website",
         locale: "ko_KR",
     },

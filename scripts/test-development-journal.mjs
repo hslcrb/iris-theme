@@ -92,8 +92,7 @@ test("the canonical index reaches every task once and leaves the long-form sourc
     const allIds = taskGroups.flatMap(({ tasks }) => tasks.map(({ id }) => id));
     assert.equal(allIds.length, new Set(allIds).size);
     assert.equal(allIds.length, headings.filter(({ depth }) => depth === 3).length);
-    assert.ok(taskGroups.some(({ date }) => date === "29 November 2026"));
-    assert.ok(taskGroups.some(({ date }) => date === "30 November 2026"));
+    assert.ok(taskGroups.some(({ date }) => date === "12 December 2026"));
     assert.ok(html.includes('id="recorded-commit-sequence"'));
 });
 

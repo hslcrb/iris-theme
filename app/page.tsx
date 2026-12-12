@@ -19,8 +19,8 @@ export default function Home() {
                     <h1>IRIS<br />Journal</h1>
                 </div>
                 <div className="blog-introduction">
-                    <p>아이리스가 만들어지는 과정.</p>
-                    <p>화면을 바꾼 이유, 구현하면서 마주친 문제, 확인한 결과를 남깁니다. 완성된 모습만으로는 알기 어려운 이야기입니다.</p>
+                    <p>아이리스 블로그를 만드는 과정.</p>
+                    <p>글을 쓰고 화면을 고치며 내린 선택을 남깁니다. 어떤 모습을 원했는지, 무엇을 덜어냈는지, 다음에는 어디를 바꿀지.</p>
                     <a href="#writing">기록 읽기</a>
                 </div>
             </header>
@@ -34,9 +34,9 @@ export default function Home() {
                         <Link className="blog-text-link" href={`/${post.slug}/`}>{post.lang === "ko" ? "글 읽기" : "Read article"}</Link>
                     </article>)}
                     <article className="blog-entry blog-journal-entry">
-                        <p className="blog-entry-date">2026년 11월 29일부터</p>
-                        <h3><Link href="/development/ko/">아이리스 개발기</Link></h3>
-                        <p>첫 포털을 만들던 날부터 지금까지. 디자인, 구현, 수정과 배포의 경위를 한 편의 긴 기록으로 읽습니다.</p>
+                        <time className="blog-entry-date" dateTime="2026-12-12">2026년 12월 12일</time>
+                        <h3><Link href="/development/ko/">아이리스 블로그 개발기</Link></h3>
+                        <p>포트폴리오를 걷어내고 글을 읽는 공간으로 바꾼 과정. Markdown 원본에서 페이지가 만들어지고 블로그를 공개하기까지의 선택을 기록합니다.</p>
                         <div className="blog-editions"><Link href="/development/ko/" hrefLang="ko">한국어로 읽기</Link><Link href="/development/en/" hrefLang="en" lang="en">Read in English</Link></div>
                     </article>
                     <section className="blog-recent" aria-labelledby="recent-title">

@@ -5,7 +5,7 @@ export default {
     worker: {
         name: "iris-theme",
         compatibilityDate: "2026-11-29",
-        domains: ["iristheme.rhee.life", "ui.shows.rhee.life"],
+        domains: ["blog.rhee.life", "iristheme.rhee.life", "ui.shows.rhee.life"],
         workersDev: true,
         assets: {
             htmlHandling: "force-trailing-slash",

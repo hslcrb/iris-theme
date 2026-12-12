@@ -8,6 +8,7 @@
     "dev": "node scripts/dev.mjs",
     "prebuild": "npm run prepare:blog && npm run test:blog && npm run test:journal && npm run lint",
     "build": "next build",
+    "build:publish": "npm run prepare:blog && npm run prepare:journal && node scripts/build-publish.mjs && node scripts/normalize-static-segments.mjs",
     "postbuild": "node scripts/normalize-static-segments.mjs && node scripts/verify-development-journal-export.mjs && node scripts/verify-announcement-export.mjs && node scripts/verify-blog-export.mjs",
     "start": "node scripts/preview.mjs",
     "pretypecheck": "npm run prepare:blog && next typegen",

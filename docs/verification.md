@@ -1,5 +1,15 @@
 # Verification
 
+## Blog publication scope · 12 December 2026
+
+The owner explicitly requested publication to [blog.rhee.life](https://blog.rhee.life) without verification. For this publication, no new test suite, lint, standalone type check, browser session, HTTP probe or independent source/deployment audit is run. The blog conversion checks performed before that instruction concern their own earlier source and are not reused as proof of the later journal replacement or domain configuration.
+
+The accompanying [deployment record](deployment.md#blog-publication-to-blogrheelife--12-december-2026) contains the successful responses to the native trigger update and `blog.rhee.life` domain attachment. It records the returned domain and certificate identifiers without claiming a public response or certificate-readiness check. Merge and native build/deployment results remain pending. Any later result returned by those authorized operations will be recorded as an operation result, not an independently checked active version, successful public request or visual acceptance.
+
+The earlier verification accounts below are retained as historical records for the former portfolio site. Their successful checks, screenshots, domains and release identifiers do not apply to the newly requested blog publication. Public rendering, responsive behavior and domain response are deliberately unverified for this publication under the owner's instruction.
+
+한국어 기록. 이번 공개에는 사용자의 명시적인 검증 생략 지시를 적용한다. 새 시험·린트·별도 타입 검사·브라우저 조작·HTTP 접속·독립 배포 검사를 수행하지 않는다. 병합과 Cloudflare 게시 작업이 반환한 결과는 작업 결과로만 기록하며, 운영 응답이나 실제 화면을 검증했다고 표현하지 않는다. 아래의 검증 기록과 이번 지시 이전의 시험 결과는 각각 당시 원천에 대한 과거 기록으로 남긴다.
+
 ## Quasar detailed development account · 7 December 2026
 
 The expanded bilingual entry was reviewed on tree `df12ff01cb0c6f4df994966384511b87f543d8f3`, then merged in [PR 90](https://github.com/hslcrb/iris-theme/pull/90) as source `606321690569ec74dc63f44da39e7ff35b3763cb`. The complete local build and the native production build both passed. The earlier Quasar graphics, simulated interaction and font measurements are identified as historical inside the entry; the results here concern the expanded documentation and its publication.
