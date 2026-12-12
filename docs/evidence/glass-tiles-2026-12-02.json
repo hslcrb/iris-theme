@@ -1,0 +1,189 @@
+{
+  "taskDate": "2026-12-02",
+  "timezone": "Asia/Seoul",
+  "candidateSource": "e4998a1bf2e69e64bf51be3e3cf2031379e77c6b",
+  "candidateVersion": "46eb6c0f-4368-45af-8f09-f3d22cdb70aa",
+  "candidateDeployment": "c98e9e80-73d1-46cd-b6db-a41bb4c2e83f",
+  "candidateExport": {
+    "paths": 221,
+    "bytes": 24037187
+  },
+  "shaderSha256": {
+    "VERT": "a0dbb0608a659e05e24f1b2cb823b4ce726e84813e01726710e727d54f103db2",
+    "FRAG": "d688033231e6c889d693310d675294747be0d9a8f0de89f1b107793ad05713ed"
+  },
+  "figmaSvgSha256": "2e18bbf5225a80e8b4305c7fad4856ada0dc929e694794184c9ce76b3fe2c19e",
+  "checks": {
+    "lintErrors": 0,
+    "lintWarnings": 2,
+    "newFileLintWarnings": 0,
+    "typecheck": "passed",
+    "tests": 32,
+    "productionBuild": "passed"
+  },
+  "images": [
+    {
+      "path": "docs/images/development/glass-tiles/desktop.jpg",
+      "sha256": "3cc7309ebc2c3c0d73b51c7c2fd8a9071233aaa3640adb2526decc933f75125d",
+      "bytes": 115566,
+      "width": 1532,
+      "height": 740,
+      "source": "e4998a1bf2e69e64bf51be3e3cf2031379e77c6b",
+      "observations": [
+        "{\"buffer\":[1628,788],\"columns\":8,\"host\":{\"height\":742.4000244140625,\"width\":1532,\"y\":-0.375},\"iconRect\":{\"bottom\":103.95000457763672,\"height\":65.13750457763672,\"left\":74.0374984741211,\"right\":117.46249771118164,\"top\":38.8125,\"width\":43.42499923706055,\"x\":74.0374984741211,\"y\":38.8125},\"icons\":32,\"langLinks\":[\"/third-portfolio/en/#glass-tiles\",\"/third-portfolio/ko/#glass-tiles\"],\"logo\":\"/images/third-portfolio/figma.svg#figma-logo\",\"maxCenterError\":{\"x\":0,\"y\":0.3897505726306463},\"overflow\":-4,\"renderer\":\"webgl\",\"rows\":4}"
+      ]
+    },
+    {
+      "path": "docs/images/development/glass-tiles/pointer.jpg",
+      "sha256": "0da5f2824839b7cdabd9771d278a699059ecd1815e9f7342453c4b17859af431",
+      "bytes": 113572,
+      "width": 1532,
+      "height": 740,
+      "source": "e4998a1bf2e69e64bf51be3e3cf2031379e77c6b",
+      "observations": [
+        "[]"
+      ]
+    },
+    {
+      "path": "docs/images/development/glass-tiles/mobile.jpg",
+      "sha256": "71de7b45022cb8b70ee1faa5fd721445e99bfeac5a8b752b2d3a65ea591f01b3",
+      "bytes": 48645,
+      "width": 386,
+      "height": 834,
+      "source": "e4998a1bf2e69e64bf51be3e3cf2031379e77c6b",
+      "observations": [
+        "{\"buffer\":[328,717],\"columns\":4,\"documentWidth\":386,\"heading\":{\"bottom\":820.3500137329102,\"height\":65.2750015258789,\"left\":24,\"right\":320.75,\"top\":755.0750122070312,\"width\":296.75,\"x\":24,\"y\":755.0750122070312},\"host\":{\"height\":844,\"width\":386.3999938964844,\"y\":0.3499999940395355},\"iconRect\":{\"bottom\":40.40000009536743,\"height\":32.8125,\"left\":37.36249923706055,\"right\":59.23749923706055,\"top\":7.587500095367432,\"width\":21.875,\"x\":37.36249923706055,\"y\":7.587500095367432},\"icons\":36,\"maxCenterError\":{\"x\":0.00002288818359375,\"y\":0.1012131775855778},\"overflow\":-4,\"renderer\":\"webgl\",\"rows\":9,\"viewport\":[390,844]}"
+      ]
+    },
+    {
+      "path": "docs/images/development/glass-tiles/landscape.jpg",
+      "sha256": "de0e80db6b7bd63bdd8eb2b6c77e60723422b3ce2689c92effc08754e9c03dbc",
+      "bytes": 51719,
+      "width": 896,
+      "height": 398,
+      "source": "e4998a1bf2e69e64bf51be3e3cf2031379e77c6b",
+      "observations": [
+        "{\"columns\":\"8\",\"glassTop\":18.48750114440918,\"headerPosition\":\"relative\",\"heading\":{\"bottom\":378.4875030517578,\"height\":91.80000305175781,\"left\":40,\"right\":457.3000183105469,\"top\":286.6875,\"width\":417.3000183105469,\"x\":40,\"y\":286.6875},\"overflow\":-4,\"renderer\":\"webgl\",\"rows\":\"4\",\"viewport\":[900,400]}"
+      ]
+    }
+  ],
+  "observedIssue": {
+    "type": "Fragment arrival after preceding review layout calculation",
+    "directDesktopGlassTop": 1546.8250732421875,
+    "mobileLocaleGlassTop": 769.9500122070312,
+    "hashPreserved": true,
+    "status": "Resolved and verified against the final deployed source",
+    "correction": "Observe preceding review height only during requested glass fragment arrival; cancel immediately on native user scrolling intent"
+  },
+  "limits": [
+    "Desktop Chrome with viewport override; no physical mobile/Safari claim",
+    "Reduced-motion and WebGL context recovery reviewed in source, not forced through browser mutation",
+    "No FPS measurement",
+    "Known prior non-browser HTTP403 surface not used as successful verification"
+  ],
+  "finalAcceptance": {
+    "status": "accepted in production Chrome",
+    "source": "eb4b9b3e17ddc4e5dc1bb292f55dea66e728c7cc",
+    "tree": "d62e9594de784e3171bef6f1816f97e3ea5fc681",
+    "version": "c007dcef-ba0c-4317-9fef-7efd98d54ab0",
+    "deployment": "e680d08c-2e7b-48de-80ef-5ea9bd4f553f",
+    "createdAt": "2026-12-01T17:13:13.664947Z",
+    "trafficPercentage": 100,
+    "export": {
+      "paths": 225,
+      "bytes": 24437370,
+      "routes": 15
+    },
+    "directDesktopArrival": {
+      "route": "/third-portfolio/ko/#glass-tiles",
+      "viewport": [
+        1536,
+        742
+      ],
+      "glassTop": -0.375,
+      "headingBottom": 702.0249862670898,
+      "renderer": "webgl",
+      "columns": 8,
+      "rows": 4,
+      "mainCount": 1,
+      "horizontalOverflow": false
+    },
+    "mobileLocaleArrival": {
+      "route": "/third-portfolio/en/#glass-tiles",
+      "viewport": [
+        390,
+        844
+      ],
+      "glassTop": 0.3499999940395355,
+      "headingBottom": 820.3500137329102,
+      "shellLanguage": "en",
+      "sampleLanguage": "en",
+      "renderer": "webgl",
+      "columns": 4,
+      "rows": 9,
+      "horizontalOverflow": false
+    },
+    "manualScroll": {
+      "wheelDelta": -600,
+      "glassTopAfterSettledScroll": 600.3500366210938,
+      "didNotSnapBack": true
+    },
+    "journal": {
+      "normalizedCharacters": 424815,
+      "equal": true,
+      "sha256": "cf8bff44b6716d7660ae787a96a716af06ebd5106b8f088a714b2aa2a6e731c8",
+      "headings": 197,
+      "newImagesLoaded": 4,
+      "horizontalOverflow": false
+    },
+    "localJournal": {
+      "renderedCharacters": 489913,
+      "renderedBytes": 490375,
+      "headings": 197,
+      "imageElements": 58,
+      "renderedSha256": "97986dfe577fd4f72b9c77099088c49d4ab591bbf30e315a7e860f44c86ac243",
+      "wholeSourceInExport": true,
+      "previousJournalPreserved": true
+    },
+    "consoleWarningsAndErrors": [],
+    "images": [
+      {
+        "path": "docs/evidence/glass-tiles/final-desktop.jpg",
+        "sha256": "9b66822ecad77b07c155617e85046a18a835a33938a63c802d2118e1059ebb68",
+        "width": 1532,
+        "height": 740,
+        "bytes": 114023,
+        "source": "eb4b9b3e17ddc4e5dc1bb292f55dea66e728c7cc",
+        "observations": [
+          "{\"columns\":\"8\",\"heading\":{\"bottom\":702.0249862670898,\"height\":110.9749984741211,\"left\":40,\"right\":544.4750061035156,\"top\":591.0499877929688,\"width\":504.4750061035156,\"x\":40,\"y\":591.0499877929688},\"host\":{\"bottom\":742.0250244140625,\"height\":742.4000244140625,\"left\":0,\"right\":1532,\"top\":-0.375,\"width\":1532,\"x\":0,\"y\":-0.375},\"mainCount\":1,\"overflow\":-4,\"renderer\":\"webgl\",\"rows\":\"4\",\"url\":\"https://iristheme.rhee.life/third-portfolio/ko/#glass-tiles\",\"viewport\":[1536,742]}"
+        ]
+      },
+      {
+        "path": "docs/evidence/glass-tiles/final-mobile.jpg",
+        "sha256": "5cf4059533e2b7610b45bae7527eeb6ac0bc6da0c524055ebca4904128b4fa14",
+        "width": 386,
+        "height": 834,
+        "bytes": 42533,
+        "source": "eb4b9b3e17ddc4e5dc1bb292f55dea66e728c7cc",
+        "observations": [
+          "{\"columns\":\"4\",\"glassTop\":0.3499999940395355,\"headingBottom\":820.3500137329102,\"lang\":\"en\",\"overflow\":-4,\"renderer\":\"webgl\",\"rows\":\"9\",\"sampleLanguage\":\"en\",\"url\":\"https://iristheme.rhee.life/third-portfolio/en/#glass-tiles\",\"viewport\":[390,844]}"
+        ]
+      },
+      {
+        "path": "docs/evidence/glass-tiles/final-journal.jpg",
+        "sha256": "adf2a97ff18fd2354ab4370d66d0db96b9371538e24d965824ceb3cce34eb991",
+        "width": 1532,
+        "height": 740,
+        "bytes": 108098,
+        "source": "eb4b9b3e17ddc4e5dc1bb292f55dea66e728c7cc",
+        "observations": [
+          "{\"images\":[{\"complete\":true,\"height\":740,\"src\":\"/images/development/glass-tiles/desktop.jpg\",\"top\":-358.3625183105469,\"width\":1532},{\"complete\":true,\"height\":740,\"src\":\"/images/development/glass-tiles/pointer.jpg\",\"top\":353.9375,\"width\":1532},{\"complete\":true,\"height\":834,\"src\":\"/images/development/glass-tiles/mobile.jpg\",\"top\":1033.0875244140625,\"width\":386},{\"complete\":true,\"height\":398,\"src\":\"/images/development/glass-tiles/landscape.jpg\",\"top\":2715.150146484375,\"width\":896}],\"overflow\":-4}"
+        ]
+      }
+    ],
+    "viewportOverrideReset": true,
+    "canonicalJournalChangedAfterFreeze": false,
+    "finalReceiptsOnly": true,
+    "nonBrowserHttp": "Not repeated; prior task established403 responses on this surface, no claim of fresh HTTP byte matches"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "title": "Into the World",
+  "generator": "scripts/create-magic-hour-meadow.py",
+  "seed": 20261204,
+  "blender": "4.3.2",
+  "coordinateSystem": "glTF Y-up, forward -Z",
+  "camera": {
+    "position": [
+      0,
+      2.5,
+      9
+    ],
+    "target": [
+      0,
+      5,
+      -15
+    ],
+    "verticalFovDegrees": 41.1
+  },
+  "glb": {
+    "file": "magic-hour-meadow.glb",
+    "bytes": 6451748,
+    "sha256": "6ffd2914e2c8882ca6909b256846fe5b866f4b2f972a68b8144c2c781f52175b"
+  },
+  "meshes": [
+    {
+      "name": "Meadow rolling terrain",
+      "vertices": 12221,
+      "polygons": 12000
+    },
+    {
+      "name": "Path winding toward the horizon",
+      "vertices": 1505,
+      "polygons": 1200
+    },
+    {
+      "name": "Mountain ridge 0",
+      "vertices": 2227,
+      "polygons": 2080
+    },
+    {
+      "name": "Mountain ridge 1",
+      "vertices": 2227,
+      "polygons": 2080
+    },
+    {
+      "name": "Mountain ridge 2",
+      "vertices": 2227,
+      "polygons": 2080
+    },
+    {
+      "name": "Grass meadow blades",
+      "vertices": 117215,
+      "polygons": 46886
+    },
+    {
+      "name": "Grass wildflower petals",
+      "vertices": 21380,
+      "polygons": 5345
+    },
+    {
+      "name": "Tree trunk",
+      "vertices": 32,
+      "polygons": 24
+    },
+    {
+      "name": "Tree branch 00",
+      "vertices": 24,
+      "polygons": 16
+    },
+    {
+      "name": "Tree branch 01",
+      "vertices": 24,
+      "polygons": 16
+    },
+    {
+      "name": "Tree branch 02",
+      "vertices": 24,
+      "polygons": 16
+    },
+    {
+      "name": "Tree branch 03",
+      "vertices": 24,
+      "polygons": 16
+    },
+    {
+      "name": "Tree branch 04",
+      "vertices": 24,
+      "polygons": 16
+    },
+    {
+      "name": "Tree branch 05",
+      "vertices": 24,
+      "polygons": 16
+    },
+    {
+      "name": "Tree branch 06",
+      "vertices": 24,
+      "polygons": 16
+    },
+    {
+      "name": "Tree branch 07",
+      "vertices": 24,
+      "polygons": 16
+    },
+    {
+      "name": "Tree branch 08",
+      "vertices": 24,
+      "polygons": 16
+    },
+    {
+      "name": "Tree branch 09",
+      "vertices": 24,
+      "polygons": 16
+    },
+    {
+      "name": "Tree fine leaf canopy",
+      "vertices": 42000,
+      "polygons": 10500
+    }
+  ],
+  "wind": "Blender UV.y root0/tip1; glTF export flips V to root1/tip0. Runtime weight=(1-uv.y)^2.",
+  "sky": "Procedural sky and stars excluded from GLB; included in Blender poster scene",
+  "provenance": "Original procedurally authored geometry, no third-party assets or film imagery",
+  "poster": {
+    "file": "magic-hour-poster.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 197824,
+    "sha256": "2572a174df839dff3458a47f2e12ccf6da69dbcb09c700e64ab7510420fb78ee",
+    "renderer": "Blender Cycles, 48 samples, AgX"
+  },
+  "source": {
+    "file": "magic-hour-meadow.blend",
+    "bytes": 5451054
+  },
+  "generatorSha256": "e76a4283c0740dcc9cc4487e28c5b833f0840ed7d02ce1dd129c49a21e99879c",
+  "quantization": {
+    "positions": "float32 unchanged",
+    "normals": "signed normalized int16",
+    "colors": "normalized RGBA8",
+    "windUV": "normalized unsigned int16",
+    "extension": "KHR_mesh_quantization",
+    "externalDecoder": false
+  }
+}

@@ -145,6 +145,20 @@ The sheet gives a `<link>` tag. Use it exactly; do not swap in a face you prefer
   did not load, the screenshots show a fallback and nothing you judge from them is real. Fix the link
   first.
 
+### Mixed-script and localized editions
+
+Separate the language choice from glyph ownership. When the brief keeps a Latin identity and asks for a different Hangul face, preserve that Latin family, its weights and tracking in both editions. Do not replace the whole Korean page's font stack with an unrestricted Korean family that also supplies Latin letters and digits. Set the appropriate document or content `lang` independently.
+
+Define the licensed Hangul resource through a distinct `@font-face` with verified weight/style coverage and a Hangul-only `unicode-range`. Put that restricted face before the existing Latin family in the applicable stack. For syllables, Jamo, compatibility Jamo and extended Jamo, the relevant ranges are:
+
+```css
+unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF;
+```
+
+These ranges deliberately exclude Latin letters, digits, punctuation and Hanja. Include other characters only when the typography contract requires them. The descriptor restricts which glyphs a face may supply; it does not create missing glyphs or shrink an existing font file. Check the actual resource and subset coverage. See the [unicode-range reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/unicode-range).
+
+Compare a mixed sample such as `IRIS 2026 / 디자인 · API` in both editions. Check actual rendered fonts where available, Latin widths, Hangul word breaks, punctuation, focus labels and enlarged text after font loading. Do not infer glyph ownership from `font-family` or a successful font-loading promise alone. A paired Latin/Hangul stack serving different scripts is compatible with the single-identity guidance below.
+
 ## 6. One family or two
 
 A third of the studied sites use a single family for everything, and it is the safest way to look

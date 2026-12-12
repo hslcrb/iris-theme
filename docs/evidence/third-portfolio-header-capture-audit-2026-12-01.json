@@ -1,0 +1,847 @@
+{
+  "recordedAt": "2026-12-01T10:11:37.119083+00:00",
+  "sourceBeforeWordmarkSimplification": "72b6d0c08de0c1ea0787f55539561cdeca2392aa",
+  "method": "Decode each original JPEG to RGB and compare exact pixel bytes in observed header rectangles. No screenshots are edited or generated. Pixel equality contradicts the initially reported omissions in those same regions. It does not identify a browser or capture-system cause.",
+  "records": {
+    "integrated-desktop": {
+      "path": "docs/images/development/third-portfolio-integrated-desktop-2026-12-01.jpg",
+      "fileSha256": "b1e6dfe67b545cfb0fabf4180fdf5c09590afc7a27dedb19ddf90b9f7dccd3b7",
+      "size": [
+        1359,
+        933
+      ],
+      "regions": {
+        "wordmark": {
+          "box": [
+            45,
+            20,
+            95,
+            56
+          ],
+          "decodedRgbSha256": "022b5ed4ea8800b237c475bb8fb23640003160d10ba52779a0712670a5ca740d",
+          "pixelsWithAnyChannelOver80": 490
+        },
+        "arrow": {
+          "box": [
+            97,
+            26,
+            120,
+            50
+          ],
+          "decodedRgbSha256": "f2886e46094fc11826330813eb6506f1a6d04b433c017d0052d5b53f1e618899",
+          "pixelsWithAnyChannelOver80": 56
+        },
+        "nav_left": {
+          "box": [
+            580,
+            25,
+            650,
+            50
+          ],
+          "decodedRgbSha256": "dc765e58d4dc646a75be711b3f3cbb3b9de07a943de83decbc45caaa65bfe92b",
+          "pixelsWithAnyChannelOver80": 147
+        },
+        "nav_mid": {
+          "box": [
+            651,
+            25,
+            707,
+            50
+          ],
+          "decodedRgbSha256": "5f6270260795134d98f0bc2fef37260a51da24abb336c5e209cfa3e60d37b854",
+          "pixelsWithAnyChannelOver80": 157
+        },
+        "nav_right": {
+          "box": [
+            710,
+            25,
+            775,
+            50
+          ],
+          "decodedRgbSha256": "24f2e5fdfd983b18d1b3e34c6018e73eaca5787b8c27827f0613ec367bcef180",
+          "pixelsWithAnyChannelOver80": 197
+        },
+        "EN": {
+          "box": [
+            1208,
+            25,
+            1240,
+            50
+          ],
+          "decodedRgbSha256": "ae3f37ab1affe0e52e9a7f6c2817945bce2d01bd1d6f2a48e9c4d246a42028d3",
+          "pixelsWithAnyChannelOver80": 124
+        },
+        "KO": {
+          "box": [
+            1252,
+            25,
+            1304,
+            50
+          ],
+          "decodedRgbSha256": "2372f213b29a20ed74460f8c53fa8356d7c413eed209e6765d10361ec5230fe2",
+          "pixelsWithAnyChannelOver80": 161
+        }
+      }
+    },
+    "integrated-korean": {
+      "path": "docs/images/development/third-portfolio-integrated-korean-2026-12-01.jpg",
+      "fileSha256": "0aa7aa6c3f118860fb8ec7d7bda03f7007412c729a6609dd5594856450d376ee",
+      "size": [
+        1359,
+        933
+      ],
+      "regions": {
+        "wordmark": {
+          "box": [
+            45,
+            20,
+            95,
+            56
+          ],
+          "decodedRgbSha256": "30f709fb2ecb8b18a4ddcb4db9f750d7af6d2cbd75886906ca422432372255dd",
+          "pixelsWithAnyChannelOver80": 490
+        },
+        "arrow": {
+          "box": [
+            97,
+            26,
+            120,
+            50
+          ],
+          "decodedRgbSha256": "7c8799f6f4efc569cd799102418d4fd66deae870278fa3387e709d36d9eb2d04",
+          "pixelsWithAnyChannelOver80": 63
+        },
+        "nav_left": {
+          "box": [
+            580,
+            25,
+            650,
+            50
+          ],
+          "decodedRgbSha256": "2446863ee97037078c4fa720793d4ef191a44921cec28303cb4714b19cc9ce9e",
+          "pixelsWithAnyChannelOver80": 219
+        },
+        "nav_mid": {
+          "box": [
+            651,
+            25,
+            707,
+            50
+          ],
+          "decodedRgbSha256": "59cc814f6d24ddc0415c3577451cd933857798adac1ef7d7291c0120797fe82d",
+          "pixelsWithAnyChannelOver80": 110
+        },
+        "nav_right": {
+          "box": [
+            710,
+            25,
+            775,
+            50
+          ],
+          "decodedRgbSha256": "ccf93b059c2fced7b5b9740adbf9a1b3b9785812960770d0bcc3400e0cf47a2c",
+          "pixelsWithAnyChannelOver80": 159
+        },
+        "EN": {
+          "box": [
+            1208,
+            25,
+            1240,
+            50
+          ],
+          "decodedRgbSha256": "b1527bc61c05962c28ef7bcdc68509c9abb38bef56d84d8dbb82f1cec5398c40",
+          "pixelsWithAnyChannelOver80": 74
+        },
+        "KO": {
+          "box": [
+            1252,
+            25,
+            1304,
+            50
+          ],
+          "decodedRgbSha256": "54894fe8bedd2499b6a63510b6fa270c9752d2ace956ad84d4bc3fa221c14570",
+          "pixelsWithAnyChannelOver80": 240
+        }
+      }
+    },
+    "header-candidate-failure": {
+      "path": "docs/images/development/third-portfolio-header-candidate-failure-2026-12-01.jpg",
+      "fileSha256": "0b93dfbc5174bd68ca4925227f0e9a348944142d7d434c86d786d919de8262cb",
+      "size": [
+        1359,
+        933
+      ],
+      "regions": {
+        "wordmark": {
+          "box": [
+            45,
+            20,
+            95,
+            56
+          ],
+          "decodedRgbSha256": "7bbffda1ea73834fabbec9e402fb4760c66cd4e676dff3493a845849c8767b70",
+          "pixelsWithAnyChannelOver80": 490
+        },
+        "arrow": {
+          "box": [
+            97,
+            26,
+            120,
+            50
+          ],
+          "decodedRgbSha256": "07f3f329032329e145da0d2bb6202b2feafb653fc758d67729f2bb9328690df0",
+          "pixelsWithAnyChannelOver80": 66
+        },
+        "nav_left": {
+          "box": [
+            580,
+            25,
+            650,
+            50
+          ],
+          "decodedRgbSha256": "dc765e58d4dc646a75be711b3f3cbb3b9de07a943de83decbc45caaa65bfe92b",
+          "pixelsWithAnyChannelOver80": 147
+        },
+        "nav_mid": {
+          "box": [
+            651,
+            25,
+            707,
+            50
+          ],
+          "decodedRgbSha256": "5f6270260795134d98f0bc2fef37260a51da24abb336c5e209cfa3e60d37b854",
+          "pixelsWithAnyChannelOver80": 157
+        },
+        "nav_right": {
+          "box": [
+            710,
+            25,
+            775,
+            50
+          ],
+          "decodedRgbSha256": "24f2e5fdfd983b18d1b3e34c6018e73eaca5787b8c27827f0613ec367bcef180",
+          "pixelsWithAnyChannelOver80": 197
+        },
+        "EN": {
+          "box": [
+            1208,
+            25,
+            1240,
+            50
+          ],
+          "decodedRgbSha256": "ae3f37ab1affe0e52e9a7f6c2817945bce2d01bd1d6f2a48e9c4d246a42028d3",
+          "pixelsWithAnyChannelOver80": 124
+        },
+        "KO": {
+          "box": [
+            1252,
+            25,
+            1304,
+            50
+          ],
+          "decodedRgbSha256": "2372f213b29a20ed74460f8c53fa8356d7c413eed209e6765d10361ec5230fe2",
+          "pixelsWithAnyChannelOver80": 161
+        }
+      }
+    },
+    "header-layer-failure": {
+      "path": "docs/images/development/third-portfolio-header-layer-failure-2026-12-01.jpg",
+      "fileSha256": "8aa64809d510aa526168b2307114046f732ea8887777ebaf233fc7fb81d2f772",
+      "size": [
+        1359,
+        933
+      ],
+      "regions": {
+        "wordmark": {
+          "box": [
+            45,
+            20,
+            95,
+            56
+          ],
+          "decodedRgbSha256": "7bbffda1ea73834fabbec9e402fb4760c66cd4e676dff3493a845849c8767b70",
+          "pixelsWithAnyChannelOver80": 490
+        },
+        "arrow": {
+          "box": [
+            97,
+            26,
+            120,
+            50
+          ],
+          "decodedRgbSha256": "07f3f329032329e145da0d2bb6202b2feafb653fc758d67729f2bb9328690df0",
+          "pixelsWithAnyChannelOver80": 66
+        },
+        "nav_left": {
+          "box": [
+            580,
+            25,
+            650,
+            50
+          ],
+          "decodedRgbSha256": "2446863ee97037078c4fa720793d4ef191a44921cec28303cb4714b19cc9ce9e",
+          "pixelsWithAnyChannelOver80": 219
+        },
+        "nav_mid": {
+          "box": [
+            651,
+            25,
+            707,
+            50
+          ],
+          "decodedRgbSha256": "59cc814f6d24ddc0415c3577451cd933857798adac1ef7d7291c0120797fe82d",
+          "pixelsWithAnyChannelOver80": 110
+        },
+        "nav_right": {
+          "box": [
+            710,
+            25,
+            775,
+            50
+          ],
+          "decodedRgbSha256": "ccf93b059c2fced7b5b9740adbf9a1b3b9785812960770d0bcc3400e0cf47a2c",
+          "pixelsWithAnyChannelOver80": 159
+        },
+        "EN": {
+          "box": [
+            1208,
+            25,
+            1240,
+            50
+          ],
+          "decodedRgbSha256": "b1527bc61c05962c28ef7bcdc68509c9abb38bef56d84d8dbb82f1cec5398c40",
+          "pixelsWithAnyChannelOver80": 74
+        },
+        "KO": {
+          "box": [
+            1252,
+            25,
+            1304,
+            50
+          ],
+          "decodedRgbSha256": "54894fe8bedd2499b6a63510b6fa270c9752d2ace956ad84d4bc3fa221c14570",
+          "pixelsWithAnyChannelOver80": 240
+        }
+      }
+    },
+    "opaque-links-failure": {
+      "path": "docs/images/development/third-portfolio-opaque-links-failure-2026-12-01.jpg",
+      "fileSha256": "ec9268668f1e14bb21e222ea5f186f58f1ff122c1d57687d49ff3750bf572e50",
+      "size": [
+        1359,
+        933
+      ],
+      "regions": {
+        "wordmark": {
+          "box": [
+            45,
+            20,
+            95,
+            56
+          ],
+          "decodedRgbSha256": "7bbffda1ea73834fabbec9e402fb4760c66cd4e676dff3493a845849c8767b70",
+          "pixelsWithAnyChannelOver80": 490
+        },
+        "arrow": {
+          "box": [
+            97,
+            26,
+            120,
+            50
+          ],
+          "decodedRgbSha256": "07f3f329032329e145da0d2bb6202b2feafb653fc758d67729f2bb9328690df0",
+          "pixelsWithAnyChannelOver80": 66
+        },
+        "nav_left": {
+          "box": [
+            580,
+            25,
+            650,
+            50
+          ],
+          "decodedRgbSha256": "2446863ee97037078c4fa720793d4ef191a44921cec28303cb4714b19cc9ce9e",
+          "pixelsWithAnyChannelOver80": 219
+        },
+        "nav_mid": {
+          "box": [
+            651,
+            25,
+            707,
+            50
+          ],
+          "decodedRgbSha256": "59cc814f6d24ddc0415c3577451cd933857798adac1ef7d7291c0120797fe82d",
+          "pixelsWithAnyChannelOver80": 110
+        },
+        "nav_right": {
+          "box": [
+            710,
+            25,
+            775,
+            50
+          ],
+          "decodedRgbSha256": "ccf93b059c2fced7b5b9740adbf9a1b3b9785812960770d0bcc3400e0cf47a2c",
+          "pixelsWithAnyChannelOver80": 159
+        },
+        "EN": {
+          "box": [
+            1208,
+            25,
+            1240,
+            50
+          ],
+          "decodedRgbSha256": "062007831d94235778ebe2536f12c724ea6b1d982bd0ea53319b4f7067ce3365",
+          "pixelsWithAnyChannelOver80": 74
+        },
+        "KO": {
+          "box": [
+            1252,
+            25,
+            1304,
+            50
+          ],
+          "decodedRgbSha256": "54894fe8bedd2499b6a63510b6fa270c9752d2ace956ad84d4bc3fa221c14570",
+          "pixelsWithAnyChannelOver80": 240
+        }
+      }
+    },
+    "header-clock-recovered-frame": {
+      "path": "docs/images/development/third-portfolio-header-clock-recovered-frame-2026-12-01.jpg",
+      "fileSha256": "446cfd7dff244cf6c9cd0c92685585045565f60c2a344ea082ff4958a1d5bf0d",
+      "size": [
+        1359,
+        933
+      ],
+      "regions": {
+        "wordmark": {
+          "box": [
+            45,
+            20,
+            95,
+            56
+          ],
+          "decodedRgbSha256": "7bbffda1ea73834fabbec9e402fb4760c66cd4e676dff3493a845849c8767b70",
+          "pixelsWithAnyChannelOver80": 490
+        },
+        "arrow": {
+          "box": [
+            97,
+            26,
+            120,
+            50
+          ],
+          "decodedRgbSha256": "9bdfa32a378b4503897e2b0ae350fb2320ab5ae33016e25c1ddf9480304a2021",
+          "pixelsWithAnyChannelOver80": 77
+        },
+        "nav_left": {
+          "box": [
+            580,
+            25,
+            650,
+            50
+          ],
+          "decodedRgbSha256": "2446863ee97037078c4fa720793d4ef191a44921cec28303cb4714b19cc9ce9e",
+          "pixelsWithAnyChannelOver80": 219
+        },
+        "nav_mid": {
+          "box": [
+            651,
+            25,
+            707,
+            50
+          ],
+          "decodedRgbSha256": "59cc814f6d24ddc0415c3577451cd933857798adac1ef7d7291c0120797fe82d",
+          "pixelsWithAnyChannelOver80": 110
+        },
+        "nav_right": {
+          "box": [
+            710,
+            25,
+            775,
+            50
+          ],
+          "decodedRgbSha256": "ccf93b059c2fced7b5b9740adbf9a1b3b9785812960770d0bcc3400e0cf47a2c",
+          "pixelsWithAnyChannelOver80": 159
+        },
+        "EN": {
+          "box": [
+            1208,
+            25,
+            1240,
+            50
+          ],
+          "decodedRgbSha256": "795fabc3f83e97cfff64ccd5c22b8f1b57423ef0d275b6fc324ca2fd84103fcd",
+          "pixelsWithAnyChannelOver80": 74
+        },
+        "KO": {
+          "box": [
+            1252,
+            25,
+            1304,
+            50
+          ],
+          "decodedRgbSha256": "e7992e8f238c8ff8cb38668331b5c5d66221843325ab0f5be031a484b82f662a",
+          "pixelsWithAnyChannelOver80": 240
+        }
+      }
+    },
+    "restored-hero-en": {
+      "path": "docs/images/development/third-portfolio-restored-hero-en-2026-12-01.jpg",
+      "fileSha256": "1545a4afe4c9a5613e6de7b260f5a3dee2403fd7133c4fc8bb730453c6d83916",
+      "size": [
+        1359,
+        933
+      ],
+      "regions": {
+        "wordmark": {
+          "box": [
+            45,
+            20,
+            95,
+            56
+          ],
+          "decodedRgbSha256": "7bbffda1ea73834fabbec9e402fb4760c66cd4e676dff3493a845849c8767b70",
+          "pixelsWithAnyChannelOver80": 490
+        },
+        "arrow": {
+          "box": [
+            97,
+            26,
+            120,
+            50
+          ],
+          "decodedRgbSha256": "07f3f329032329e145da0d2bb6202b2feafb653fc758d67729f2bb9328690df0",
+          "pixelsWithAnyChannelOver80": 66
+        },
+        "nav_left": {
+          "box": [
+            580,
+            25,
+            650,
+            50
+          ],
+          "decodedRgbSha256": "dc765e58d4dc646a75be711b3f3cbb3b9de07a943de83decbc45caaa65bfe92b",
+          "pixelsWithAnyChannelOver80": 147
+        },
+        "nav_mid": {
+          "box": [
+            651,
+            25,
+            707,
+            50
+          ],
+          "decodedRgbSha256": "5f6270260795134d98f0bc2fef37260a51da24abb336c5e209cfa3e60d37b854",
+          "pixelsWithAnyChannelOver80": 157
+        },
+        "nav_right": {
+          "box": [
+            710,
+            25,
+            775,
+            50
+          ],
+          "decodedRgbSha256": "24f2e5fdfd983b18d1b3e34c6018e73eaca5787b8c27827f0613ec367bcef180",
+          "pixelsWithAnyChannelOver80": 197
+        },
+        "EN": {
+          "box": [
+            1208,
+            25,
+            1240,
+            50
+          ],
+          "decodedRgbSha256": "ae3f37ab1affe0e52e9a7f6c2817945bce2d01bd1d6f2a48e9c4d246a42028d3",
+          "pixelsWithAnyChannelOver80": 124
+        },
+        "KO": {
+          "box": [
+            1252,
+            25,
+            1304,
+            50
+          ],
+          "decodedRgbSha256": "2372f213b29a20ed74460f8c53fa8356d7c413eed209e6765d10361ec5230fe2",
+          "pixelsWithAnyChannelOver80": 161
+        }
+      }
+    },
+    "restored-hero-ko": {
+      "path": "docs/images/development/third-portfolio-restored-hero-ko-2026-12-01.jpg",
+      "fileSha256": "dbab071d92bf31934fdb0d4f57fe6e40fe90154c0235e3f21095388a07c9315a",
+      "size": [
+        1359,
+        933
+      ],
+      "regions": {
+        "wordmark": {
+          "box": [
+            45,
+            20,
+            95,
+            56
+          ],
+          "decodedRgbSha256": "7bbffda1ea73834fabbec9e402fb4760c66cd4e676dff3493a845849c8767b70",
+          "pixelsWithAnyChannelOver80": 490
+        },
+        "arrow": {
+          "box": [
+            97,
+            26,
+            120,
+            50
+          ],
+          "decodedRgbSha256": "07f3f329032329e145da0d2bb6202b2feafb653fc758d67729f2bb9328690df0",
+          "pixelsWithAnyChannelOver80": 66
+        },
+        "nav_left": {
+          "box": [
+            580,
+            25,
+            650,
+            50
+          ],
+          "decodedRgbSha256": "2446863ee97037078c4fa720793d4ef191a44921cec28303cb4714b19cc9ce9e",
+          "pixelsWithAnyChannelOver80": 219
+        },
+        "nav_mid": {
+          "box": [
+            651,
+            25,
+            707,
+            50
+          ],
+          "decodedRgbSha256": "59cc814f6d24ddc0415c3577451cd933857798adac1ef7d7291c0120797fe82d",
+          "pixelsWithAnyChannelOver80": 110
+        },
+        "nav_right": {
+          "box": [
+            710,
+            25,
+            775,
+            50
+          ],
+          "decodedRgbSha256": "ccf93b059c2fced7b5b9740adbf9a1b3b9785812960770d0bcc3400e0cf47a2c",
+          "pixelsWithAnyChannelOver80": 159
+        },
+        "EN": {
+          "box": [
+            1208,
+            25,
+            1240,
+            50
+          ],
+          "decodedRgbSha256": "b1527bc61c05962c28ef7bcdc68509c9abb38bef56d84d8dbb82f1cec5398c40",
+          "pixelsWithAnyChannelOver80": 74
+        },
+        "KO": {
+          "box": [
+            1252,
+            25,
+            1304,
+            50
+          ],
+          "decodedRgbSha256": "54894fe8bedd2499b6a63510b6fa270c9752d2ace956ad84d4bc3fa221c14570",
+          "pixelsWithAnyChannelOver80": 240
+        }
+      }
+    },
+    "restored-work": {
+      "path": "docs/images/development/third-portfolio-restored-work-2026-12-01.jpg",
+      "fileSha256": "dbe7e29edae0d50bd10d846dc1943bedf8d245e6db13930f191a2c534da1caf0",
+      "size": [
+        1359,
+        933
+      ],
+      "regions": {
+        "wordmark": {
+          "box": [
+            45,
+            20,
+            95,
+            56
+          ],
+          "decodedRgbSha256": "7bbffda1ea73834fabbec9e402fb4760c66cd4e676dff3493a845849c8767b70",
+          "pixelsWithAnyChannelOver80": 490
+        },
+        "arrow": {
+          "box": [
+            97,
+            26,
+            120,
+            50
+          ],
+          "decodedRgbSha256": "07f3f329032329e145da0d2bb6202b2feafb653fc758d67729f2bb9328690df0",
+          "pixelsWithAnyChannelOver80": 66
+        },
+        "nav_left": {
+          "box": [
+            580,
+            25,
+            650,
+            50
+          ],
+          "decodedRgbSha256": "dc765e58d4dc646a75be711b3f3cbb3b9de07a943de83decbc45caaa65bfe92b",
+          "pixelsWithAnyChannelOver80": 147
+        },
+        "nav_mid": {
+          "box": [
+            651,
+            25,
+            707,
+            50
+          ],
+          "decodedRgbSha256": "5f6270260795134d98f0bc2fef37260a51da24abb336c5e209cfa3e60d37b854",
+          "pixelsWithAnyChannelOver80": 157
+        },
+        "nav_right": {
+          "box": [
+            710,
+            25,
+            775,
+            50
+          ],
+          "decodedRgbSha256": "24f2e5fdfd983b18d1b3e34c6018e73eaca5787b8c27827f0613ec367bcef180",
+          "pixelsWithAnyChannelOver80": 197
+        },
+        "EN": {
+          "box": [
+            1208,
+            25,
+            1240,
+            50
+          ],
+          "decodedRgbSha256": "ae3f37ab1affe0e52e9a7f6c2817945bce2d01bd1d6f2a48e9c4d246a42028d3",
+          "pixelsWithAnyChannelOver80": 124
+        },
+        "KO": {
+          "box": [
+            1252,
+            25,
+            1304,
+            50
+          ],
+          "decodedRgbSha256": "2372f213b29a20ed74460f8c53fa8356d7c413eed209e6765d10361ec5230fe2",
+          "pixelsWithAnyChannelOver80": 161
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "group": "svg_arrow",
+      "region": "arrow",
+      "frames": [
+        "header-candidate-failure",
+        "header-layer-failure",
+        "opaque-links-failure",
+        "restored-hero-en",
+        "restored-hero-ko",
+        "restored-work"
+      ],
+      "identicalDecodedPixels": true
+    },
+    {
+      "group": "svg_arrow",
+      "region": "wordmark",
+      "frames": [
+        "header-candidate-failure",
+        "header-layer-failure",
+        "opaque-links-failure",
+        "restored-hero-en",
+        "restored-hero-ko",
+        "restored-work"
+      ],
+      "identicalDecodedPixels": true
+    },
+    {
+      "group": "english_navigation",
+      "region": "nav_left",
+      "frames": [
+        "integrated-desktop",
+        "header-candidate-failure",
+        "restored-hero-en",
+        "restored-work"
+      ],
+      "identicalDecodedPixels": true
+    },
+    {
+      "group": "english_navigation",
+      "region": "nav_mid",
+      "frames": [
+        "integrated-desktop",
+        "header-candidate-failure",
+        "restored-hero-en",
+        "restored-work"
+      ],
+      "identicalDecodedPixels": true
+    },
+    {
+      "group": "english_navigation",
+      "region": "nav_right",
+      "frames": [
+        "integrated-desktop",
+        "header-candidate-failure",
+        "restored-hero-en",
+        "restored-work"
+      ],
+      "identicalDecodedPixels": true
+    },
+    {
+      "group": "english_navigation",
+      "region": "EN",
+      "frames": [
+        "integrated-desktop",
+        "header-candidate-failure",
+        "restored-hero-en",
+        "restored-work"
+      ],
+      "identicalDecodedPixels": true
+    },
+    {
+      "group": "english_navigation",
+      "region": "KO",
+      "frames": [
+        "integrated-desktop",
+        "header-candidate-failure",
+        "restored-hero-en",
+        "restored-work"
+      ],
+      "identicalDecodedPixels": true
+    },
+    {
+      "group": "korean_navigation",
+      "region": "nav_left",
+      "frames": [
+        "integrated-korean",
+        "header-layer-failure",
+        "opaque-links-failure",
+        "header-clock-recovered-frame",
+        "restored-hero-ko"
+      ],
+      "identicalDecodedPixels": true
+    },
+    {
+      "group": "korean_navigation",
+      "region": "nav_mid",
+      "frames": [
+        "integrated-korean",
+        "header-layer-failure",
+        "opaque-links-failure",
+        "header-clock-recovered-frame",
+        "restored-hero-ko"
+      ],
+      "identicalDecodedPixels": true
+    },
+    {
+      "group": "korean_navigation",
+      "region": "nav_right",
+      "frames": [
+        "integrated-korean",
+        "header-layer-failure",
+        "opaque-links-failure",
+        "header-clock-recovered-frame",
+        "restored-hero-ko"
+      ],
+      "identicalDecodedPixels": true
+    }
+  ],
+  "conclusion": "The inspected post-SVG saved frames do not support the previously alleged navigation or arrow omissions. Their wordmark, arrow and locale-specific navigation regions match complete reference frames exactly. Earlier inline and direct visual interpretations are retracted where contradicted by these bytes."
+}

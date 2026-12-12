@@ -1,7 +1,21 @@
+@font-face {
+    font-family: "IRIS Wanted Hangul";
+    src: url("/fonts/wanted-sans/WantedSansVariable.woff2") format("woff2");
+    font-weight: 400 1000;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF;
+}
+
 .journal-page {
     --journal-gutter: clamp(22px, 4.6vw, 88px);
     background: var(--paper);
     color: var(--ink);
+}
+
+.journal-page:lang(ko) {
+    font-family: "IRIS Wanted Hangul", var(--font-sans), sans-serif;
+    word-break: keep-all;
 }
 
 .journal-skip {
@@ -19,11 +33,11 @@
 
 .journal-header {
     position: sticky;
-    top: 0;
+    top: var(--iris-announcement-height, 0px);
     z-index: 20;
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
     gap: 24px;
     min-height: 90px;
     padding: 18px var(--journal-gutter);
@@ -44,6 +58,42 @@
     font-size: 12px;
 }
 
+.journal-header > nav {
+    min-width: 0;
+    justify-self: end;
+    justify-content: flex-end;
+}
+
+.journal-language-links {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 3px;
+    border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+    border-radius: 10px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.journal-language-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.journal-language-links a[aria-current="page"] {
+    background: color-mix(in srgb, var(--ink) 10%, var(--paper));
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.journal-language-links a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
 .journal-header nav a,
 .journal-footer nav a {
     padding-block: 8px;
@@ -62,8 +112,8 @@
 
 .journal-sidebar {
     position: sticky;
-    top: 130px;
-    max-height: calc(100svh - 155px);
+    top: calc(130px + var(--iris-announcement-height, 0px));
+    max-height: calc(100svh - 155px - var(--iris-announcement-height, 0px));
     overflow-y: auto;
     font-size: 12px;
     line-height: 1.75;
@@ -75,24 +125,56 @@
     letter-spacing: 0.16em;
 }
 
+.journal-contents {
+    scroll-margin-top: 126px;
+    overflow-wrap: anywhere;
+}
+
+.journal-contents h2 {
+    margin: 0 0 8px;
+    font-weight: 550;
+    font-size: 18px;
+}
+
+.journal-contents summary,
+.journal-contents a {
+    min-block-size: 44px;
+    padding: 10px 4px;
+    line-height: 1.45;
+}
+
 .journal-contents summary {
-    width: fit-content;
-    padding: 8px 4px 8px 0;
     cursor: pointer;
-    font-size: 13px;
+    font-weight: 600;
+}
+
+.journal-task-count {
+    margin-inline-start: 8px;
+    font-size: 0.82em;
+    font-weight: 400;
 }
 
 .journal-contents ol {
-    display: grid;
-    gap: 18px;
-    margin: 24px 0 36px;
-    padding: 0;
+    margin: 0 0 12px;
+    padding: 0 0 0 14px;
     list-style: none;
 }
 
 .journal-contents a {
-    display: block;
-    padding-block: 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.journal-task-time {
+    font-size: 0.82em;
+    font-variant-numeric: tabular-nums;
+}
+
+.journal-ledger-link {
+    margin-block: 10px 4px;
 }
 
 .journal-source {
@@ -180,6 +262,7 @@
 
 .journal-prose img {
     width: 100%;
+    height: auto;
     margin-block: 40px;
 }
 
@@ -190,7 +273,9 @@
 }
 
 .journal-table-scroll:focus-visible,
-.journal-contents summary:focus-visible {
+.journal-contents summary:focus-visible,
+.journal-contents a:focus-visible,
+.journal-contents:focus-visible {
     outline: none;
     background: var(--focus-background);
     color: var(--focus-foreground);
@@ -248,6 +333,23 @@
     color: var(--panel-focus-foreground);
 }
 
+.journal-page:lang(ko) .journal-prose :is(h1, h2),
+.journal-page:lang(ko) .journal-footer p {
+    font-family: "IRIS Wanted Hangul", var(--font-sans), sans-serif;
+    font-weight: 550;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+}
+
+.journal-page:lang(ko) .journal-prose h1 {
+    max-width: 14ch;
+    font-size: clamp(44px, 5.5vw, 82px);
+}
+
+.journal-page:lang(ko) .journal-prose h2 {
+    font-size: clamp(32px, 3.6vw, 52px);
+}
+
 @media (max-width: 850px) {
     .journal-layout {
         grid-template-columns: minmax(0, 1fr);
@@ -265,21 +367,36 @@
         margin-bottom: 16px;
     }
 
-    .journal-contents ol {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px 24px;
-        margin-block: 20px;
-    }
-
     .journal-source {
         margin-top: 8px;
+    }
+}
+
+@media (max-width: 640px) {
+    .journal-header {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 8px 16px;
+        padding-block: 12px;
+    }
+
+    .journal-header > nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: start;
+        justify-content: flex-start;
+    }
+
+    .journal-language-links {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
     }
 }
 
 @media (max-width: 460px) {
     .journal-header {
         min-height: 80px;
-        gap: 16px;
+        column-gap: 12px;
     }
 
     .journal-header nav {
@@ -289,10 +406,6 @@
 
     .journal-layout {
         padding-bottom: 80px;
-    }
-
-    .journal-contents ol {
-        grid-template-columns: minmax(0, 1fr);
     }
 
     .journal-prose {
@@ -313,3 +426,20 @@
         font-size: 21px;
     }
 }
+
+/* The source-language notice occupies the article column without changing native scrolling. */
+.journal-article-column { min-width: 0; }
+.journal-source-language-note { max-width: 70ch; margin: 0 0 28px; padding: 12px 16px; border-inline-start: 2px solid currentColor; font-size: 0.875rem; line-height: 1.65; }
+
+/* A record notice is a localized annotation, not another heading or sticky banner. */
+.journal-prose .journal-record-announcement {
+    margin: -8px 0 24px;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 5%, var(--paper));
+    padding: 8px 12px;
+    font-family: "IRIS Announcement GOV", "Pretendard GOV", sans-serif;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.journal-prose .journal-record-announcement [aria-hidden] { opacity: .7; }

@@ -1,0 +1,223 @@
+{
+  "record_kind": "Observed documentation release verification",
+  "recorded_at": "2026-12-01T03:33:51.182411+00:00",
+  "source_commit": "cf982886df1abab242355d5a99f7931033052ebd",
+  "source_tree": "f0d7470fb8dc17f6c97514230d78674b008ed9c0",
+  "release": {
+    "id": "31317de2-bc6f-499b-a2df-2ba4e4ca6499",
+    "source": "api",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/message": "Release the full illustrated development journal from cf982886",
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "b8caeead-39ac-411e-b1a7-d76333575e61",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-12-01T03:28:21.310734Z"
+  },
+  "export_verification": {
+    "kind": "current documentation export verification",
+    "checked_at": "2026-12-01T03:26:06.965Z",
+    "prior_dated_prose_and_ledger_preserved": true,
+    "journal_sha256": "04b2c8b7b3e7742d0b321dd092f2437cfbc69d1b539bca7d09a4354681855552",
+    "total_words": 25116,
+    "new_chapter_words": 9644,
+    "new_chapter_sections": 31,
+    "new_chapter_figures": 10,
+    "headings": 88,
+    "tasks": 78,
+    "date_groups": [
+      {
+        "date": "29 November 2026",
+        "tasks": 6
+      },
+      {
+        "date": "30 November 2026",
+        "tasks": 33
+      },
+      {
+        "date": "1 December 2026",
+        "tasks": 39
+      }
+    ],
+    "article_images": 15,
+    "unique_article_images": 12,
+    "checked_local_source_paths": 34,
+    "checked_immutable_source_paths": 13,
+    "full_export_body_exact": true,
+    "referenced_image_bytes_exact": true,
+    "evidence_hashes_match": true,
+    "export_files": 124,
+    "export_bytes": 10652769
+  },
+  "browser": {
+    "full_article_text_matches": true,
+    "normalized_characters": 170636,
+    "normalized_text_sha256": "8f8e1104705abf3dd914daf597ba058cacaf83168f435f2db3fe17b218ab5f40",
+    "normalization": "Article textContent, whitespace collapsed to single spaces and outer whitespace trimmed; compared with the complete canonical HTML text.",
+    "broken_fragment_links": [],
+    "heading_count": 88,
+    "horizontal_overflow": false,
+    "image_elements": [
+      {
+        "height": 1000,
+        "loaded": true,
+        "src": "/images/development/initial-portal.png",
+        "width": 1440
+      },
+      {
+        "height": 1000,
+        "loaded": true,
+        "src": "/images/development/portfolio-introduction.png",
+        "width": 1440
+      },
+      {
+        "height": 917,
+        "loaded": true,
+        "src": "/images/development/ai-native-hero-city.jpg",
+        "width": 1916
+      },
+      {
+        "height": 917,
+        "loaded": true,
+        "src": "/images/development/ai-native-hero-desktop.jpg",
+        "width": 1916
+      },
+      {
+        "height": 740,
+        "loaded": true,
+        "src": "/images/development/ai-native-hero-narrow.jpg",
+        "width": 320
+      },
+      {
+        "height": 1446,
+        "loaded": true,
+        "src": "/images/development/ai-native-renderer-studies.jpg",
+        "width": 1440
+      },
+      {
+        "height": 917,
+        "loaded": true,
+        "src": "/images/development/ai-native-hero-city.jpg",
+        "width": 1916
+      },
+      {
+        "height": 917,
+        "loaded": true,
+        "src": "/images/development/ai-native-hero-desktop.jpg",
+        "width": 1916
+      },
+      {
+        "height": 917,
+        "loaded": true,
+        "src": "/images/development/ai-native-hero-partner.jpg",
+        "width": 1916
+      },
+      {
+        "height": 917,
+        "loaded": true,
+        "src": "/images/development/ai-native-hero-talent.jpg",
+        "width": 1916
+      },
+      {
+        "height": 844,
+        "loaded": true,
+        "src": "/images/development/ai-native-hero-mobile.jpg",
+        "width": 390
+      },
+      {
+        "height": 740,
+        "loaded": true,
+        "src": "/images/development/ai-native-hero-narrow.jpg",
+        "width": 320
+      },
+      {
+        "height": 1024,
+        "loaded": true,
+        "src": "/images/development/ai-native-hero-tablet.jpg",
+        "width": 768
+      },
+      {
+        "height": 663,
+        "loaded": true,
+        "src": "/images/development/ai-native-hero-reference-size.jpg",
+        "width": 1024
+      },
+      {
+        "height": 703,
+        "loaded": true,
+        "src": "/images/development/ai-native-hero-comparison.jpg",
+        "width": 2048
+      }
+    ],
+    "task_index_navigation": {
+      "decemberTasks": 39,
+      "focused": "1-december-2026-expanding-the-account-into-a-record-another-contributor-can-follow",
+      "url": "https://iristheme.rhee.life/development/#1-december-2026-expanding-the-account-into-a-record-another-contributor-can-follow"
+    },
+    "console_observed": [
+      {
+        "level": "error",
+        "message": "SyntaxError: Identifier 'pickerOverlay' has already been declared",
+        "timestamp": "2026-12-01T03:30:05.771Z",
+        "url": "chrome-extension://goklmhedcldfclngbchkbokhepnaoegc/content.js"
+      },
+      {
+        "level": "error",
+        "message": "SyntaxError: Identifier 'pickerOverlay' has already been declared",
+        "timestamp": "2026-12-01T03:30:34.727Z",
+        "url": "chrome-extension://goklmhedcldfclngbchkbokhepnaoegc/content.js"
+      },
+      {
+        "level": "error",
+        "message": "SyntaxError: Identifier 'pickerOverlay' has already been declared",
+        "timestamp": "2026-12-01T03:31:39.392Z",
+        "url": "chrome-extension://goklmhedcldfclngbchkbokhepnaoegc/content.js"
+      },
+      {
+        "level": "error",
+        "message": "SyntaxError: Identifier 'pickerOverlay' has already been declared",
+        "timestamp": "2026-12-01T03:31:57.046Z",
+        "url": "chrome-extension://goklmhedcldfclngbchkbokhepnaoegc/content.js"
+      },
+      {
+        "level": "error",
+        "message": "SyntaxError: Identifier 'pickerOverlay' has already been declared",
+        "timestamp": "2026-12-01T03:32:35.679Z",
+        "url": "chrome-extension://goklmhedcldfclngbchkbokhepnaoegc/content.js"
+      }
+    ],
+    "console_scope": "All five entries recorded at the checkpoint come from the browser extension; no site-origin warning/error was recorded. Later navigation is not claimed to have an empty console.",
+    "capture": {
+      "path": "docs/evidence/development-journal-2026-12-01.jpg",
+      "format": "JPEG",
+      "pixels": [
+        1916,
+        917
+      ],
+      "bytes": 114999,
+      "sha256": "2c1e6c33aa1d618ee0feffc98488cc280129b36bc8276fa295438bf19c5db797",
+      "description": "Actual published Development Journal with its date/task index and labeled offline-renderer montage. The page is a browser capture; the montage inside remains offline artwork evidence."
+    }
+  },
+  "checks": {
+    "journal_tests": {
+      "passed": 5,
+      "failed": 0
+    },
+    "build": "passed; all 11 reported static outputs generated",
+    "diff_check": "passed",
+    "independent_technical_review": "three narrative corrections applied; no remaining blocker",
+    "independent_evidence_review": "no mismatch or publication blocker",
+    "application_code_changed": false
+  },
+  "limits": [
+    "This release reused the verified hero implementation; no new hero-device or performance certification is claimed.",
+    "The earlier failed non-browser origin probe was not repeated and is not reported as a passing check.",
+    "Browser text equality and image decoding do not certify every HTTP response byte or every edge cache."
+  ]
+}

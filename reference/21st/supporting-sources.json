@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "packages": {
+    "xubohuah-flow-button": {
+      "demoExport": [
+        "default",
+        "FlowButtonDemo"
+      ]
+    },
+    "dillionverma-interactive-hover-button": {
+      "demoExport": [
+        "InteractiveHoverButtonDemo"
+      ]
+    },
+    "isaiahbjork-profile-hover-card": {
+      "licenseEvidence": {
+        "value": "MIT License",
+        "source": "https://21st.dev/@isaiahbjork/components/profile-hover-card",
+        "method": "Observed full-page License section alongside the author registry Source link"
+      },
+      "registries": [
+        {
+          "path": "reference/21st/registries/isaiahbjork-profile-hover-card.json",
+          "source": "https://ui.isaiahbjork.com/profile-hover-card.json"
+        }
+      ],
+      "files": [
+        {
+          "registry": "reference/21st/registries/isaiahbjork-profile-hover-card.json",
+          "path": "components/bjork-ui/primitives/button.tsx"
+        },
+        {
+          "registry": "reference/21st/registries/isaiahbjork-profile-hover-card.json",
+          "path": "lib/utils.ts"
+        }
+      ],
+      "aliases": {
+        "@/components/ui/profile-hover-card-utils/button": "components/bjork-ui/primitives/button.tsx"
+      },
+      "cssRegistries": [
+        "reference/21st/registries/isaiahbjork-profile-hover-card.json"
+      ]
+    },
+    "lavikatiyar-freelancer-profile-card": {
+      "acquisitionNote": "Public official shadcn support acquired independently. This does not establish the source revision used by the 21st author.",
+      "registries": [
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-avatar.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/avatar.json"
+        },
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-button.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/button.json"
+        },
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-utils.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/utils.json"
+        }
+      ],
+      "files": [
+        {
+          "registry": "reference/21st/registries/shadcn-new-york-v4-avatar.json",
+          "path": "registry/new-york-v4/ui/avatar.tsx"
+        },
+        {
+          "registry": "reference/21st/registries/shadcn-new-york-v4-button.json",
+          "path": "registry/new-york-v4/ui/button.tsx"
+        },
+        {
+          "registry": "reference/21st/registries/shadcn-new-york-v4-utils.json",
+          "path": "registry/new-york-v4/lib/utils.ts"
+        }
+      ],
+      "aliases": {
+        "@/components/ui/avatar": "registry/new-york-v4/ui/avatar.tsx",
+        "@/components/ui/button": "registry/new-york-v4/ui/button.tsx",
+        "@/lib/utils": "registry/new-york-v4/lib/utils.ts"
+      }
+    },
+    "ravikatiyar162-expandable-skill-tags": {
+      "acquisitionNote": "Public official shadcn support acquired independently. This does not establish the source revision used by the 21st author.",
+      "registries": [
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-badge.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/badge.json"
+        },
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-button.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/button.json"
+        },
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-utils.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/utils.json"
+        }
+      ],
+      "files": [
+        {
+          "registry": "reference/21st/registries/shadcn-new-york-v4-badge.json",
+          "path": "registry/new-york-v4/ui/badge.tsx"
+        },
+        {
+          "registry": "reference/21st/registries/shadcn-new-york-v4-button.json",
+          "path": "registry/new-york-v4/ui/button.tsx"
+        },
+        {
+          "registry": "reference/21st/registries/shadcn-new-york-v4-utils.json",
+          "path": "registry/new-york-v4/lib/utils.ts"
+        }
+      ],
+      "aliases": {
+        "@/components/ui/badge": "registry/new-york-v4/ui/badge.tsx",
+        "@/components/ui/button": "registry/new-york-v4/ui/button.tsx",
+        "@/lib/utils": "registry/new-york-v4/lib/utils.ts"
+      }
+    },
+    "skyleen77-flip-card": {
+      "acquisitionNote": "The observed Animate UI registry corroborates the primary component but supplies no Button. The Button is independent public official shadcn integration support; the copied primary component remains canonical.",
+      "registries": [
+        {
+          "path": "reference/21st/registries/animate-ui-flip-card.json",
+          "source": "https://animate-ui.com/r/components-community-flip-card.json"
+        },
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-button.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/button.json"
+        }
+      ],
+      "files": [
+        {
+          "registry": "reference/21st/registries/shadcn-new-york-v4-button.json",
+          "path": "registry/new-york-v4/ui/button.tsx"
+        }
+      ],
+      "aliases": {
+        "@/components/ui/button": "registry/new-york-v4/ui/button.tsx"
+      },
+      "npmAliases": {
+        "lucide-react": "lucide-react-originals"
+      },
+      "dependencyCompatibility": [
+        {
+          "requestedModule": "lucide-react",
+          "runtimeAlias": "lucide-react-originals",
+          "package": "lucide-react",
+          "version": "0.468.0",
+          "source": "https://registry.npmjs.org/lucide-react/0.468.0",
+          "reason": "The first production build found missing Github, Linkedin, Twitter and Youtube brand exports in the installed main lucide-react 1.83.0. Only these two original packages bind to the compatible alias; original imports and the main dependency stay unchanged."
+        }
+      ]
+    },
+    "arunachalam-profile-card-testimonial-carousel": {
+      "npmAliases": {
+        "lucide-react": "lucide-react-originals"
+      },
+      "dependencyCompatibility": [
+        {
+          "requestedModule": "lucide-react",
+          "runtimeAlias": "lucide-react-originals",
+          "package": "lucide-react",
+          "version": "0.468.0",
+          "source": "https://registry.npmjs.org/lucide-react/0.468.0",
+          "reason": "The first production build found missing Github, Linkedin, Twitter and Youtube brand exports in the installed main lucide-react 1.83.0. Only these two original packages bind to the compatible alias; original imports and the main dependency stay unchanged."
+        }
+      ]
+    }
+  }
+}

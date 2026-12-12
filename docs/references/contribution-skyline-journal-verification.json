@@ -1,0 +1,181 @@
+{
+    "baseline": "5a441ad82855a600613069923d51c49569571c41",
+    "sourceBytes": 755935,
+    "sourceSha256": "9431a40c9844767e49a350c9d3e27be9734725d4e378629572d8105feee9faec",
+    "previousHeadingCount": 310,
+    "journals": {
+        "en": {
+            "fullRenderedArticleIncluded": true,
+            "articleCharacters": 824100,
+            "headingCount": 312,
+            "allPreviousHeadingIdsPreserved": true,
+            "partXXVIIncluded": true,
+            "exportSha256": "558101a5984fc76f3e5676688f4470fd61eed5c598821b8d03476158f219ceb3",
+            "taskGroups": 5,
+            "taskCount": 284,
+            "allPreviousArticleIdsPreserved": true,
+            "previousArticleIdCount": 336,
+            "articleImageOccurrences": 93,
+            "uniqueArticleImages": 90,
+            "allImageDimensionsAndSourceBytesMatch": true
+        },
+        "ko": {
+            "fullRenderedArticleIncluded": true,
+            "articleCharacters": 502976,
+            "headingCount": 312,
+            "allPreviousHeadingIdsPreserved": true,
+            "partXXVIIncluded": true,
+            "exportSha256": "02af5d1de54f2938d99a7aaa5686abad55ed19cf12ddff06f704c58ed6bfe50a",
+            "taskGroups": 5,
+            "taskCount": 284,
+            "allPreviousArticleIdsPreserved": true,
+            "previousArticleIdCount": 336,
+            "articleImageOccurrences": 93,
+            "uniqueArticleImages": 90,
+            "allImageDimensionsAndSourceBytesMatch": true
+        }
+    },
+    "verifiedAt": "2026-12-03T01:27:22.271447+00:00",
+    "method": "Independent lxml DOM inspection of frozen production exports, exact full-article comparison with getDevelopmentJournal, and Pillow image metadata comparison.",
+    "pages": {
+        "/third-portfolio/en/": {
+            "sha256": "ca264101a699aa09e3237de4a9516c35b3a4e540347013bdad5c1787f3dcfa52",
+            "mainLandmarks": 1,
+            "h1Count": 1,
+            "uniqueIds": 24,
+            "duplicateIds": [],
+            "ariaTargetsChecked": 12,
+            "localLinksChecked": 13,
+            "localFragmentsChecked": 9,
+            "localImagesChecked": 170,
+            "unnamedButtons": []
+        },
+        "/third-portfolio/ko/": {
+            "sha256": "b2740a6a6d94e41abd7f1955280796c2869f80ddcba716c162aa70baafbd26ce",
+            "mainLandmarks": 1,
+            "h1Count": 1,
+            "uniqueIds": 24,
+            "duplicateIds": [],
+            "ariaTargetsChecked": 12,
+            "localLinksChecked": 13,
+            "localFragmentsChecked": 9,
+            "localImagesChecked": 170,
+            "unnamedButtons": []
+        },
+        "/development/en/": {
+            "sha256": "558101a5984fc76f3e5676688f4470fd61eed5c598821b8d03476158f219ceb3",
+            "mainLandmarks": 1,
+            "h1Count": 1,
+            "uniqueIds": 347,
+            "duplicateIds": [],
+            "ariaTargetsChecked": 2,
+            "localLinksChecked": 322,
+            "localFragmentsChecked": 315,
+            "localImagesChecked": 93,
+            "unnamedButtons": []
+        },
+        "/development/ko/": {
+            "sha256": "02af5d1de54f2938d99a7aaa5686abad55ed19cf12ddff06f704c58ed6bfe50a",
+            "mainLandmarks": 1,
+            "h1Count": 1,
+            "uniqueIds": 347,
+            "duplicateIds": [],
+            "ariaTargetsChecked": 2,
+            "localLinksChecked": 322,
+            "localFragmentsChecked": 315,
+            "localImagesChecked": 93,
+            "unnamedButtons": []
+        }
+    },
+    "contributions": {
+        "en": {
+            "actualCells": 368,
+            "nativeTableRows": 368,
+            "sourceTotal": 25455,
+            "serverRenderedTotal": "25,455",
+            "first": "2025-11-30",
+            "last": "2026-12-02",
+            "allDatesCountsAndOfficialLevelsMatch": true,
+            "noUnknownOrFutureCells": true,
+            "palette": [
+                "#171c1a",
+                "#193d30",
+                "#2c6d50",
+                "#58aa7b",
+                "#a6e3bd"
+            ],
+            "sameTabProfileLink": true
+        },
+        "ko": {
+            "actualCells": 368,
+            "nativeTableRows": 368,
+            "sourceTotal": 25455,
+            "serverRenderedTotal": "25,455",
+            "first": "2025-11-30",
+            "last": "2026-12-02",
+            "allDatesCountsAndOfficialLevelsMatch": true,
+            "noUnknownOrFutureCells": true,
+            "palette": [
+                "#171c1a",
+                "#193d30",
+                "#2c6d50",
+                "#58aa7b",
+                "#a6e3bd"
+            ],
+            "sameTabProfileLink": true
+        }
+    },
+    "limitations": [
+        "Static exported HTML inspection is not a browser interaction test or a complete HTML conformance validator.",
+        "External destinations and the runtime contribution service were not requested by this static audit."
+    ],
+    "failures": [],
+    "passed": true,
+    "automaticJournal": {
+        "fullEnglishArticleIncluded": true,
+        "articleCharacters": 824100,
+        "exportSha256": "a29f691d04b2bbdb2cbe2319840bf62e6195c3214125ed9d0f75b9ce27231f55"
+    },
+    "publication": {
+        "pullRequest": 26,
+        "reviewedHead": "f704367bb36b76f5e45723fd636ff468c988a13d",
+        "assistedCommentReview": 6162144441,
+        "mergeCommit": "f4c3480260aaeccdeb5876240dbd3dc29086dc7e",
+        "tree": "8cefab6ba883cd4d28b955781299dfbdff83c277",
+        "nativeBuild": "1477e874-36dc-4605-8b31-1184f83430e6",
+        "outcome": "success",
+        "created": "2026-12-03T01:30:42.795Z",
+        "completed": "2026-12-03T01:33:01.558Z",
+        "loggedWorkerVersion": "bc2842b0-0248-4294-a8ed-1ec1314f839e",
+        "activeDeployment": "39e8840d-7e02-4ccc-b5fb-849db2487ad3",
+        "deploymentCreated": "2026-12-03T01:32:55.27823Z",
+        "observedTrafficPercentage": 100
+    },
+    "liveReader": {
+        "locale": "ko",
+        "viewport": {
+            "width": 1920,
+            "height": 855
+        },
+        "clientWidth": 1916,
+        "documentWidth": 1916,
+        "fragment": "3-december-2026-observing-hover-selection-and-responsive-behavior-in-production",
+        "headingText": "2026년 12월 3일: 실제 서비스에서 호버·선택·반응형 동작 관찰하기",
+        "intermediateTargetTop": 73205.84375,
+        "settledTargetTop": 125.84375,
+        "headerBottom": 90,
+        "articleImages": 93,
+        "newImagesSuccessfullyLoaded": 4,
+        "newImagesNaturalSizesMatchDeclaredSizes": true,
+        "desktopImageSize": [
+            1916,
+            853
+        ],
+        "compactImageSize": [
+            386,
+            835
+        ],
+        "markedForReview": true,
+        "method": "Actual connected Chrome navigation, DOM-backed inspection and native scrolling; no injected events or forced image loads."
+    }
+}

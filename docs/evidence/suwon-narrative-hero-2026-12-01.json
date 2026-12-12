@@ -1,0 +1,458 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Seoul",
+  "repository": "hslcrb/iris-theme",
+  "branch": "feat/suwon-narrative-interactions",
+  "baseline_main": "99aa1670b614722d2617df6442df5e73b87a713f",
+  "scope": [
+    "Third Portfolio hero",
+    "canonical development journal and evidence",
+    "release records"
+  ],
+  "timeline": {
+    "intro_ms": 13200,
+    "role_ms": 2800,
+    "previous_role_ms": 4200,
+    "speed_multiplier": 1.5,
+    "handoff_ms": 480,
+    "role_cycle_ms": 11200,
+    "phases": [
+      {
+        "phase": "build",
+        "start_ms": 0,
+        "end_ms": 1600
+      },
+      {
+        "phase": "restore",
+        "start_ms": 1600,
+        "end_ms": 4300
+      },
+      {
+        "phase": "connect",
+        "start_ms": 4300,
+        "end_ms": 7000
+      },
+      {
+        "phase": "ascend",
+        "start_ms": 7000,
+        "end_ms": 9200
+      },
+      {
+        "phase": "celebrate",
+        "start_ms": 9200,
+        "end_ms": 10800
+      },
+      {
+        "phase": "reveal",
+        "start_ms": 10800,
+        "end_ms": 13200
+      }
+    ],
+    "shared_firework_origins": 600
+  },
+  "automated_checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "hero": {
+      "passed": 12,
+      "failed": 0
+    },
+    "journal": {
+      "passed": 5,
+      "failed": 0
+    },
+    "presentation": {
+      "passed": 6,
+      "failed": 0
+    },
+    "build": {
+      "result": "passed",
+      "reported_static_outputs": 11
+    }
+  },
+  "instrumented_renderer_review": {
+    "frames": 85,
+    "phase_boundary_times_per_viewport": 17,
+    "viewports": [
+      [
+        320,
+        640
+      ],
+      [
+        390,
+        778
+      ],
+      [
+        834,
+        680
+      ],
+      [
+        1440,
+        850
+      ],
+      [
+        3840,
+        2160
+      ]
+    ],
+    "finite_coordinates_and_alpha": true,
+    "reduced_commands_identical": true,
+    "narrative_buffers_released_and_recreated": true,
+    "scope": "Instrumented transpiled Canvas renderer; not browser appearance or FPS"
+  },
+  "browser_candidate": {
+    "browser": "user-connected Chrome",
+    "origin": "https://iristheme.rhee.life",
+    "responsive_method": "real same-origin route in measured temporary iframe",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        740
+      ]
+    ],
+    "document_sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        1020,
+        786
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        740
+      ]
+    ],
+    "horizontal_overflow": false,
+    "all_four_role_images_decoded": true,
+    "controls_observed": [
+      "skip from paused intro preserves pause",
+      "replay",
+      "pause",
+      "resume",
+      "keyboard pause and resume",
+      "pointer movement",
+      "primary click ripple"
+    ],
+    "narrative_phases_captured": [
+      "connect",
+      "ascend",
+      "celebrate"
+    ],
+    "role_texts_observed": [
+      "Publisher",
+      "Developer",
+      "(your) Partner",
+      "A-HumanResource"
+    ],
+    "warning_error_logs": [],
+    "headline_paint_issue": {
+      "status": "Historical inspected pass; acceptance later revoked after production recurrence.",
+      "condition": "Latest detached-filter candidate with old review iframe closed; fresh single-page reload and fresh narrow iframe with desktop paused",
+      "cause": "Not established; the final combined code and review-condition changes cannot be assigned to one isolated fix",
+      "fresh_start_observed": true,
+      "live_pointer_and_role_changes_observed": true,
+      "corrected_viewports": [
+        [
+          1916,
+          917
+        ],
+        [
+          320,
+          740
+        ]
+      ],
+      "diagnostic_dom_changes_used_in_final_check": false,
+      "all_10_built_entry_scripts_present_in_browser": true,
+      "additional_runtime_scripts": [
+        "/_next/static/chunks/0fafu_w2vz_40.js",
+        "/_next/static/chunks/1pu4bbfrolp4m.js",
+        "/_next/static/chunks/3zt_16xndew4w.js"
+      ],
+      "additional_scripts_exist_in_export": true
+    },
+    "scope_note": "Historical candidate inspection before the reopened headline investigation and final Canvas text architecture."
+  },
+  "browser_timing_samples": {
+    "interpretation": "Inconclusive for renderer FPS; the paused baseline is also delayed while document and iframe report visible and focused",
+    "running_desktop": {
+      "duration_ms": 5038.3,
+      "intervals": 16,
+      "average_ms": 314.89375,
+      "p95_ms": 750.7
+    },
+    "running_mobile": {
+      "duration_ms": 5121.9,
+      "intervals": 20,
+      "average_ms": 256.095,
+      "p95_ms": 1001
+    },
+    "paused_baseline": {
+      "duration_ms": 5422,
+      "intervals": 9,
+      "average_ms": 602.4444444444445,
+      "p95_ms": 1001.1,
+      "paused": true,
+      "visibility": "visible",
+      "focus": true,
+      "iframe_visibility": "visible"
+    },
+    "final_isolated_running_320": {
+      "duration_ms": 5038.4,
+      "intervals": 77,
+      "average_ms": 65.43376623376616,
+      "p95_ms": 233.6,
+      "roles": [
+        "talent",
+        "publisher"
+      ]
+    },
+    "final_isolated_paused_320": {
+      "duration_ms": 5105,
+      "intervals": 7,
+      "average_ms": 729.2857142857143,
+      "p95_ms": 1001.1,
+      "paused": true
+    }
+  },
+  "software_performance": {
+    "scope": "Node/Napi software renderer with pixel-read flush; not browser FPS",
+    "viewport": [
+      1440,
+      850
+    ],
+    "dpr": 1.75,
+    "path_batch_before_ms": [
+      579.1,
+      444.7,
+      414.6,
+      410.1,
+      410.8,
+      419.6
+    ],
+    "path_batch_after_ms": [
+      270.3,
+      230.5,
+      219.1,
+      214.1,
+      210.7,
+      220.6
+    ],
+    "last_four_mean_before_ms": 413.79,
+    "last_four_mean_after_ms": 216.15,
+    "reduction_percent": 47.8,
+    "rss_before_mb": 237.7,
+    "rss_after_mb": 238.1,
+    "memory_improvement_claimed": false,
+    "per_circle_geometry_color_alpha_identical": true,
+    "max_path_circles_after": 8,
+    "mean_absolute_rgb_delta_out_of_255": 0.169,
+    "pixels_above_three_levels_percent": 1.264,
+    "aggregate_brightness_delta_percent": 0.605,
+    "detached_blur_followup": {
+      "warm_mean_before_ms": 206.31,
+      "warm_mean_after_ms": 164.7,
+      "reduction_percent": 20.2,
+      "rss_before_mb": 207,
+      "rss_after_mb": 122.7,
+      "same_geometry_color_alpha": true,
+      "filter_on_main_canvas": false,
+      "glow_buffers": 2,
+      "max_pixels_each": 400000,
+      "both_released_on_resize": true
+    }
+  },
+  "limits": [
+    "No physical phone or Safari test",
+    "No independent OS-level reduced-motion or JavaScript-disabled browser session",
+    "No reliable browser FPS or battery measurement",
+    "No full cross-browser or assistive-technology certification",
+    "No bulk public-asset hash pass claimed",
+    "The underlying browser headline paint failure remains unproven; acceptance of each attempted correction is recorded separately."
+  ],
+  "figures": [
+    {
+      "path": "docs/images/development/suwon-ascent-browser-2026-12-01.jpg",
+      "dimensions": [
+        1440,
+        834
+      ],
+      "bytes": 61554,
+      "sha256": "d2eb536488e2f897bfac2cac9ba67ee797d94835ba333f68d4f2f1e6adf9b6a1",
+      "kind": "browser-screenshot",
+      "pre_headline_correction": true
+    },
+    {
+      "path": "docs/images/development/suwon-city-browser-2026-12-01.jpg",
+      "dimensions": [
+        1440,
+        834
+      ],
+      "bytes": 164589,
+      "sha256": "b797bffeabfbf7f0ec14baf44ddd6060d1290ece72609729b0384140eb8138f2",
+      "kind": "browser-screenshot",
+      "pre_headline_correction": true
+    },
+    {
+      "path": "docs/images/development/suwon-fireworks-browser-2026-12-01.jpg",
+      "dimensions": [
+        1440,
+        834
+      ],
+      "bytes": 63721,
+      "sha256": "3ae2270f625d44551d821a06c5fc29b053bc2f71cd5f7e216d5e0908ffae767a",
+      "kind": "browser-screenshot",
+      "pre_headline_correction": true
+    },
+    {
+      "path": "docs/images/development/suwon-living-dots-browser-2026-12-01.jpg",
+      "dimensions": [
+        1916,
+        917
+      ],
+      "bytes": 323996,
+      "sha256": "171bc8f909fa233db25943dd436c1ca0ee9a60173c9ee0516eeaf0d750844d24",
+      "kind": "browser-screenshot",
+      "pre_headline_correction": true
+    },
+    {
+      "path": "docs/images/development/suwon-mobile-fireworks-browser-2026-12-01.jpg",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 36922,
+      "sha256": "0e905ce2c0abbd8079e5949caadce3bd72a114573bc942dc42ad1da777631864",
+      "kind": "browser-screenshot",
+      "pre_headline_correction": true
+    },
+    {
+      "path": "docs/images/development/suwon-narrative-study-2026-12-01.png",
+      "dimensions": [
+        1862,
+        1630
+      ],
+      "bytes": 648035,
+      "sha256": "869a367b192d0eef6eb1d756ee5fce570a9754a577154b4fa0c1b1857085c680",
+      "kind": "offline-canvas-study",
+      "pre_headline_correction": true
+    },
+    {
+      "path": "docs/images/development/suwon-narrow-partner-browser-2026-12-01.jpg",
+      "dimensions": [
+        320,
+        740
+      ],
+      "bytes": 55304,
+      "sha256": "8d707e5b288265151748f7347fc02046079c8407e0c82c1dd25b7ce4d65b20b2",
+      "kind": "browser-screenshot",
+      "pre_headline_correction": true
+    },
+    {
+      "path": "docs/images/development/suwon-pointer-ripple-browser-2026-12-01.jpg",
+      "dimensions": [
+        1916,
+        917
+      ],
+      "bytes": 342793,
+      "sha256": "237d1de03e21453efa788ccf63efcd74471064e8ab242ff6343f088d2d3ef50d",
+      "kind": "browser-screenshot",
+      "pre_headline_correction": true
+    },
+    {
+      "path": "docs/images/development/suwon-corrected-desktop-browser-2026-12-01.jpg",
+      "dimensions": [
+        1916,
+        917
+      ],
+      "bytes": 358150,
+      "sha256": "1b7588e8d2e78238260f3e50c054079419e3af5df5e62d9c233d9445f0324a96",
+      "kind": "browser-screenshot",
+      "pre_headline_correction": false
+    },
+    {
+      "path": "docs/images/development/suwon-corrected-narrow-browser-2026-12-01.jpg",
+      "dimensions": [
+        320,
+        740
+      ],
+      "bytes": 55551,
+      "sha256": "5cc87a6947836af4cf4c7406f3a3a7ac847bd51e5e597c2acda13e2cad87d9e1",
+      "kind": "browser-screenshot",
+      "pre_headline_correction": false
+    }
+  ],
+  "release": {
+    "status": "unaccepted_candidate",
+    "version_id": "9c751047-118a-45db-9522-cbdc23de782d",
+    "deployment_id": "df7af037-27dc-43d4-b73f-f213c7830328",
+    "version_created_at": "2026-12-01T06:26:03.835668Z",
+    "initial_source_commit": "0e37a735a8152d643ea2f61d083ac1192dbc5f1e",
+    "branch": "feat/suwon-narrative-interactions",
+    "main_merged": false,
+    "final_journal_stop_entry_deployed": false,
+    "temporary_public_review_page_removed": true
+  },
+  "review_status": {
+    "state": "stopped_by_owner_draft_not_accepted",
+    "previous_headline_acceptance_superseded": true,
+    "remaining_issue": "Repeated live pointer input can still produce a capture with the decorative headline missing despite intact semantic text.",
+    "last_experiment": "Complete-frame buffer build failed TS18047; patch reverted, never deployed.",
+    "further_development_or_deployment_after_stop": false
+  },
+  "previous_exports": [
+    {
+      "application_commit": "0e37a735a8152d643ea2f61d083ac1192dbc5f1e",
+      "sourceSha256": "a8796b9865be84bdf6dddabc52ef0aa54619c748f5eaaccf3c3b594ed1f73816",
+      "words": 36553,
+      "headings": 130,
+      "taskGroups": [
+        {
+          "date": "29 November 2026",
+          "tasks": 6
+        },
+        {
+          "date": "30 November 2026",
+          "tasks": 33
+        },
+        {
+          "date": "1 December 2026",
+          "tasks": 80
+        }
+      ],
+      "imageElements": 25,
+      "uniqueImages": 22,
+      "fullHtmlMatch": true,
+      "reviewHarnessAbsent": true,
+      "normalizedTextCharacters": 246782,
+      "normalizedTextSha256": "7d45c1debe54fbb0f90db0659e7911564305af3dc94460c79dd6d8e1fc51fb35",
+      "staticFiles": 135,
+      "staticBytes": 13291635
+    }
+  ]
+}

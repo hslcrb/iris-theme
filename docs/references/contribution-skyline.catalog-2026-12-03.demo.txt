@@ -1,0 +1,10 @@
+import ContributionSkyline from "@/components/ui/contribution-skyline";
+
+export default function DefaultDemo() {
+  return (
+    <div className="flex min-h-screen w-full items-center justify-center bg-[#f5f5f7] p-4 sm:p-8">
+      <ContributionSkyline />
+    </div>
+  );
+}
+

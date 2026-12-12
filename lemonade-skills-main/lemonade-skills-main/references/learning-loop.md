@@ -31,6 +31,9 @@ adopted decision / counterexample / limits / asset rights
 ```
 
 Record access denial, empty client rendering, and tool errors as they occurred. Do not describe unsuccessful access as live verification.
+Track the evidence state of a change: proposed, implemented, inspected, accepted, or reopened. Record the source revision, rendered candidate, viewport and input sequence needed to identify a result. A passing source check, a paused screenshot and a running interaction are separate observations.
+When a later reproduction contradicts an earlier acceptance, mark that acceptance as superseded and retain its historical evidence. Reopen the affected condition; do not average the failure away with earlier passing captures. A diagnostic modification that briefly removes a symptom is a hypothesis until the unmodified implementation passes the relevant sequence again.
+Keep a regression's mechanism uncertain until it is isolated. If code, viewport, active tabs or capture conditions changed together, report the observed combination instead of crediting one change as the cause. Do not transplant a failed workaround into reusable guidance merely because its unit tests passed.
 Do not reuse prices or dates in static material as current facts. Do not assume permission to redistribute reference captures.
 The inherited research count of 247, the 181 bundled entries, and the 12 GDWEB static reviews from this update are separate. Do not describe them as conversion analysis or revalidation of all 247 sites.
 Do not add automatic Git updates or remote reconnection to the skill.

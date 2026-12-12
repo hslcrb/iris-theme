@@ -1,0 +1,328 @@
+{
+  "trace": [
+    {
+      "after": {
+        "beat": 1,
+        "slide": 0
+      },
+      "at": 11992.299999713898,
+      "before": {
+        "beat": 0,
+        "slide": 0
+      },
+      "classification": "deck",
+      "composing": false,
+      "defaultPrevented": true,
+      "direction": 1,
+      "gap": null,
+      "key": "ArrowRight",
+      "native": false,
+      "repeat": false,
+      "target": "main",
+      "transitionRemaining": 0,
+      "trusted": true,
+      "type": "keydown",
+      "wheelGap": null
+    },
+    {
+      "after": {
+        "beat": 2,
+        "slide": 0
+      },
+      "at": 16867.599999904633,
+      "before": {
+        "beat": 1,
+        "slide": 0
+      },
+      "classification": "deck",
+      "composing": false,
+      "defaultPrevented": true,
+      "direction": 1,
+      "gap": 4875.300000190735,
+      "key": "ArrowRight",
+      "native": false,
+      "repeat": false,
+      "target": "main",
+      "transitionRemaining": 0,
+      "trusted": true,
+      "type": "keydown",
+      "wheelGap": null
+    },
+    {
+      "after": {
+        "beat": 0,
+        "slide": 1
+      },
+      "at": 21553.599999904633,
+      "before": {
+        "beat": 2,
+        "slide": 0
+      },
+      "classification": "deck",
+      "composing": false,
+      "defaultPrevented": true,
+      "direction": 1,
+      "gap": 4686,
+      "key": "ArrowRight",
+      "native": false,
+      "repeat": false,
+      "target": "main",
+      "transitionRemaining": 0,
+      "trusted": true,
+      "type": "keydown",
+      "wheelGap": null
+    },
+    {
+      "after": {
+        "beat": 1,
+        "slide": 1
+      },
+      "at": 26947.099999904633,
+      "before": {
+        "beat": 0,
+        "slide": 1
+      },
+      "classification": "deck",
+      "composing": false,
+      "defaultPrevented": true,
+      "direction": 1,
+      "gap": 5393.5,
+      "key": "ArrowRight",
+      "native": false,
+      "repeat": false,
+      "target": "main",
+      "transitionRemaining": 0,
+      "trusted": true,
+      "type": "keydown",
+      "wheelGap": null
+    },
+    {
+      "after": {
+        "beat": 2,
+        "slide": 1
+      },
+      "at": 31866.299999713898,
+      "before": {
+        "beat": 1,
+        "slide": 1
+      },
+      "classification": "deck",
+      "composing": false,
+      "defaultPrevented": true,
+      "direction": 1,
+      "gap": 4919.199999809265,
+      "key": "ArrowRight",
+      "native": false,
+      "repeat": false,
+      "target": "main",
+      "transitionRemaining": 0,
+      "trusted": true,
+      "type": "keydown",
+      "wheelGap": null
+    },
+    {
+      "after": {
+        "beat": 1,
+        "slide": 1
+      },
+      "at": 42834.7999997139,
+      "before": {
+        "beat": 2,
+        "slide": 1
+      },
+      "classification": "deck",
+      "defaultPrevented": true,
+      "deltaMode": 0,
+      "deltaX": 0,
+      "deltaY": -59,
+      "direction": -1,
+      "gap": 10968.5,
+      "native": false,
+      "target": "div",
+      "transitionRemaining": 0,
+      "trusted": true,
+      "type": "wheel",
+      "wheelAfter": {
+        "consumed": true,
+        "direction": -1,
+        "distance": 0,
+        "lastAt": 42835.199999809265,
+        "native": false
+      },
+      "wheelBefore": {
+        "consumed": false,
+        "direction": 0,
+        "distance": 0,
+        "lastAt": null,
+        "native": false
+      },
+      "wheelGap": null
+    },
+    {
+      "after": {
+        "beat": 0,
+        "slide": 1
+      },
+      "at": 43837,
+      "before": {
+        "beat": 1,
+        "slide": 1
+      },
+      "classification": "deck",
+      "defaultPrevented": true,
+      "deltaMode": 0,
+      "deltaX": 0,
+      "deltaY": -91,
+      "direction": -1,
+      "gap": 1002.2000002861023,
+      "native": false,
+      "target": "div",
+      "transitionRemaining": 0,
+      "trusted": true,
+      "type": "wheel",
+      "wheelAfter": {
+        "consumed": true,
+        "direction": -1,
+        "distance": 0,
+        "lastAt": 43837.199999809265,
+        "native": false
+      },
+      "wheelBefore": {
+        "consumed": true,
+        "direction": -1,
+        "distance": 0,
+        "lastAt": 42835.199999809265,
+        "native": false
+      },
+      "wheelGap": 1001.8000001907349
+    },
+    {
+      "after": {
+        "beat": 1,
+        "slide": 1
+      },
+      "at": 103452.7999997139,
+      "before": {
+        "beat": 0,
+        "slide": 1
+      },
+      "classification": "deck",
+      "composing": false,
+      "defaultPrevented": true,
+      "direction": 1,
+      "gap": 59615.7999997139,
+      "key": "ArrowRight",
+      "native": false,
+      "repeat": false,
+      "target": "main",
+      "transitionRemaining": 0,
+      "trusted": true,
+      "type": "keydown",
+      "wheelGap": null
+    },
+    {
+      "after": {
+        "beat": 2,
+        "slide": 1
+      },
+      "at": 113414.89999961853,
+      "before": {
+        "beat": 1,
+        "slide": 1
+      },
+      "classification": "deck",
+      "composing": false,
+      "defaultPrevented": true,
+      "direction": 1,
+      "gap": 9962.099999904633,
+      "key": "ArrowRight",
+      "native": false,
+      "repeat": false,
+      "target": "main",
+      "transitionRemaining": 0,
+      "trusted": true,
+      "type": "keydown",
+      "wheelGap": null
+    },
+    {
+      "after": {
+        "beat": 1,
+        "slide": 1
+      },
+      "at": 131589.69999980927,
+      "before": {
+        "beat": 2,
+        "slide": 1
+      },
+      "classification": "deck",
+      "defaultPrevented": true,
+      "deltaMode": 0,
+      "deltaX": 0,
+      "deltaY": -68,
+      "direction": -1,
+      "gap": 18174.800000190735,
+      "native": false,
+      "target": "mark",
+      "transitionRemaining": 0,
+      "trusted": true,
+      "type": "wheel",
+      "wheelAfter": {
+        "consumed": true,
+        "direction": -1,
+        "distance": 0,
+        "lastAt": 131590.09999990463,
+        "native": false
+      },
+      "wheelBefore": {
+        "consumed": true,
+        "direction": -1,
+        "distance": 0,
+        "lastAt": 43837.199999809265,
+        "native": false
+      },
+      "wheelGap": 87752.5
+    },
+    {
+      "after": {
+        "beat": 0,
+        "slide": 1
+      },
+      "at": 132592.2999997139,
+      "before": {
+        "beat": 1,
+        "slide": 1
+      },
+      "classification": "deck",
+      "defaultPrevented": true,
+      "deltaMode": 0,
+      "deltaX": 0,
+      "deltaY": -82,
+      "direction": -1,
+      "gap": 1002.5999999046326,
+      "native": false,
+      "target": "mark",
+      "transitionRemaining": 0,
+      "trusted": true,
+      "type": "wheel",
+      "wheelAfter": {
+        "consumed": true,
+        "direction": -1,
+        "distance": 0,
+        "lastAt": 132592.5,
+        "native": false
+      },
+      "wheelBefore": {
+        "consumed": true,
+        "direction": -1,
+        "distance": 0,
+        "lastAt": 131590.09999990463,
+        "native": false
+      },
+      "wheelGap": 1002.1999998092651
+    }
+  ],
+  "viewport": [
+    1280,
+    720
+  ]
+}

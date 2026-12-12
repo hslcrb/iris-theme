@@ -7,10 +7,11 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Asterisk, Minus, Plus, 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { chapters, projects } from "@/lib/content";
+import type { PublicRouteGroup } from "@/lib/public-route-index";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function IrisExperience() {
+export function IrisExperience({ routeGroups }: { routeGroups: PublicRouteGroup[] }) {
     const root = useRef<HTMLDivElement>(null);
     const menu = useRef<HTMLDialogElement>(null);
     const gallery = useRef<HTMLDivElement>(null);
@@ -289,6 +290,8 @@ export function IrisExperience() {
                 </a>
                 <span className="header-caption">THE WORLD OF RHEE</span>
                 <nav className="desktop-nav" aria-label="Main navigation">
+                    <Link href="/third-portfolio/ko/" prefetch={false}>Third Portfolio</Link>
+                    <Link href="/old-third-portfolio/ko/" prefetch={false}>Archived Third Portfolio</Link>
                     <a href="/portfolio-shows/">Portfolio shows</a>
                     <a href="#selected-work">Selected work</a>
                     <a href="#about">About</a>
@@ -300,7 +303,7 @@ export function IrisExperience() {
                     className="index-button"
                     type="button"
                     onClick={() => menu.current?.showModal()}
-                    aria-label="Open chapter index"
+                    aria-label="Open chapter and page index"
                 >
                     Index <Plus size={17} />
                 </button>
@@ -310,7 +313,7 @@ export function IrisExperience() {
             <dialog
                 ref={menu}
                 className="index-dialog"
-                aria-label="Chapter index"
+                aria-label="Chapter and page index"
                 onClick={(event) => {
                     if (event.target === menu.current) closeMenu();
                 }}
@@ -330,9 +333,32 @@ export function IrisExperience() {
                                 <ArrowUpRight />
                             </a>
                         ))}
-                        <Link className="index-journal" href="/development/" onNavigate={closeMenu}>
-                            Development journal <ArrowUpRight aria-hidden="true" />
-                        </Link>
+                    </nav>
+                    <nav className="index-route-nav" aria-labelledby="index-route-heading">
+                        <div className="index-route-heading">
+                            <h2 id="index-route-heading">All pages</h2>
+                            <span>{routeGroups.reduce((count, group) => count + group.links.length, 0)} links</span>
+                        </div>
+                        <div className="index-route-groups">
+                            {routeGroups.map((group) => (
+                                <section className="index-route-group" key={group.title}>
+                                    <h3>{group.title}</h3>
+                                    <ul>
+                                        {group.links.map((route) => (
+                                            <li key={route.href}>
+                                                <a href={route.href}>
+                                                    <span className="index-route-copy">
+                                                        <span className="index-route-label">{route.label}</span>
+                                                        <span className="index-route-path">{route.href}</span>
+                                                    </span>
+                                                    <ArrowUpRight aria-hidden="true" />
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            ))}
+                        </div>
                     </nav>
                     <div className="index-bottom">
                         <span>RHEE CREATIVE</span>
@@ -609,6 +635,10 @@ export function IrisExperience() {
                             <br />
                             Making is how I follow it through.
                             <br />
+                            <Link href="/third-portfolio/ko/" prefetch={false}>
+                                THIRD PORTFOLIO / 2026 <ArrowUpRight size={17} />
+                            </Link>
+                            <br />
                             <a href="/portfolio-shows/">
                                 WATCH THE PORTFOLIO / 3:00 <ArrowUpRight size={17} />
                             </a>
@@ -776,10 +806,12 @@ export function IrisExperience() {
                                 for questions to stay a little longer.
                             </p>
                             <div className="writing-development">
+                                <Link className="text-link development-link" href="/third-portfolio/ko/">Third Portfolio</Link>
                                 <Link className="text-link development-link" href="/development/">
                                     Development journal <ArrowUpRight size={22} aria-hidden="true" />
                                 </Link>
                                 <p>The decisions, experiments and checks behind IRIS.</p>
+                                <Link className="text-link development-link" href="/docs/" prefetch={false}>Repository documents <ArrowUpRight size={22} aria-hidden="true" /></Link>
                             </div>
                             <a
                                 className="text-link"

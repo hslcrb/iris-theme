@@ -1,0 +1,366 @@
+{
+  "taskDate": "2026-12-02",
+  "timezone": "Asia/Seoul",
+  "status": "Outline structure deployed; new 21st component import remains blocked",
+  "source": "03c614a92623f265a534fbfc36669e4308899326",
+  "tree": "da746fe5c368cc41322d4c4b191fcec76a31ee87",
+  "version": "9344d362-316c-422a-8fce-94fe03264406",
+  "deployment": "cc19ca6f-1e42-4dff-ae94-ee617b90398b",
+  "createdAt": "2026-12-01T17:47:25.311954Z",
+  "trafficPercentage": 100,
+  "export": {
+    "paths": 226,
+    "bytes": 24869694,
+    "routes": 15
+  },
+  "checks": {
+    "lintErrors": 0,
+    "lintWarnings": 2,
+    "typecheck": "passed",
+    "tests": {
+      "journal": 5,
+      "hero": 17,
+      "locale": 4,
+      "presentation": 6,
+      "totalDistinct": 32
+    },
+    "productionBuild": "passed",
+    "finalJournalTests": "5 passed"
+  },
+  "sourceAcquisition": {
+    "outline": "docs/reference/third-portfolio-page-2026-12-02.md",
+    "componentCandidate": "https://21st.dev/@waleedkibhen/components/profile-card",
+    "copyAction": "Copy code",
+    "observedResult": "Paid-plan dialog; empty clipboard",
+    "newBundlesCopied": 0,
+    "browserWorkAfterProhibition": false,
+    "accessRestrictionBypassed": false
+  },
+  "deploymentVerification": {
+    "expectedPrevious": "e680d08c-2e7b-48de-80ef-5ea9bd4f553f",
+    "freshGuardPassed": true,
+    "confirmedCurrent": true,
+    "missingAssetsUploaded": 51,
+    "uploadGroups": [
+      17,
+      17,
+      17
+    ],
+    "credentialFilesRemoved": true,
+    "publicHttpProbe": "Not rerun; prior blocked surface is historical, not verification for this release"
+  },
+  "staticReview": {
+    "checkedAtUtc": "2026-12-01T17:45:56.540700+00:00",
+    "basis": "Static export and repository source only; no browser, screenshot, viewport, live layout, or interaction verification.",
+    "baselineHead": "2706af63e7b15d05d2135d90b880c5955836e56a",
+    "routes": {
+      "third-portfolio/index.html": {
+        "mtimeUtc": "2026-12-01T17:44:53.772771+00:00",
+        "sectionOrder": [
+          "introduction",
+          "about",
+          "projects",
+          "presentation",
+          "credentials",
+          "work",
+          "skills",
+          "glass-tiles",
+          "portrait"
+        ],
+        "orderMatches": true,
+        "mainCount": 1,
+        "h1Count": 1,
+        "h1Text": [
+          "Hose Rhee — a new-generation AI nativeA new-generationAI native"
+        ],
+        "idCount": 20,
+        "duplicateIds": [],
+        "requiredLinkCounts": {
+          "https://www.rheehose.com/": 1,
+          "https://www.rhee.life/": 1,
+          "https://first.sangse.rhee.life/": 1,
+          "https://iristheme.rhee.life/third-portfolio/pres": 1,
+          "https://github.com/hslcrb/my_FormsandResumes/blob/main/Certificating/cert.md": 1,
+          "https://github.com/hslcrb/my_FormsandResumes/blob/main/2026-1_KakaoTalk_20260522_171942204%20(1).png": 1
+        },
+        "missingFragmentTargets": [],
+        "portrait": [
+          {
+            "alt": "Portrait of Hose Rhee",
+            "loading": "lazy",
+            "width": "413",
+            "height": "531",
+            "decoding": "async",
+            "data-nimg": "1",
+            "class": "c6sK2W_portraitImage",
+            "style": "color:transparent",
+            "src": "/images/third-portfolio/hose-rhee-portrait.png"
+          }
+        ],
+        "portraitDimensionsMatch": true,
+        "retainedGlassCaption": true,
+        "figmaServerUseCount": 64,
+        "reviewLang": "en",
+        "glassLang": "en",
+        "sectionHeadingTexts": {
+          "introduction": [],
+          "about": [
+            "Introduction"
+          ],
+          "projects": [
+            "Projects"
+          ],
+          "presentation": [
+            "Presentation"
+          ],
+          "credentials": [
+            "Qualifications↗"
+          ],
+          "work": [],
+          "skills": [
+            "Programs and AI"
+          ],
+          "glass-tiles": [],
+          "portrait": [
+            "Portrait"
+          ]
+        }
+      },
+      "third-portfolio/en/index.html": {
+        "mtimeUtc": "2026-12-01T17:44:53.772561+00:00",
+        "sectionOrder": [
+          "introduction",
+          "about",
+          "projects",
+          "presentation",
+          "credentials",
+          "work",
+          "skills",
+          "glass-tiles",
+          "portrait"
+        ],
+        "orderMatches": true,
+        "mainCount": 1,
+        "h1Count": 1,
+        "h1Text": [
+          "Hose Rhee — a new-generation AI nativeA new-generationAI native"
+        ],
+        "idCount": 20,
+        "duplicateIds": [],
+        "requiredLinkCounts": {
+          "https://www.rheehose.com/": 1,
+          "https://www.rhee.life/": 1,
+          "https://first.sangse.rhee.life/": 1,
+          "https://iristheme.rhee.life/third-portfolio/pres": 1,
+          "https://github.com/hslcrb/my_FormsandResumes/blob/main/Certificating/cert.md": 1,
+          "https://github.com/hslcrb/my_FormsandResumes/blob/main/2026-1_KakaoTalk_20260522_171942204%20(1).png": 1
+        },
+        "missingFragmentTargets": [],
+        "portrait": [
+          {
+            "alt": "Portrait of Hose Rhee",
+            "loading": "lazy",
+            "width": "413",
+            "height": "531",
+            "decoding": "async",
+            "data-nimg": "1",
+            "class": "c6sK2W_portraitImage",
+            "style": "color:transparent",
+            "src": "/images/third-portfolio/hose-rhee-portrait.png"
+          }
+        ],
+        "portraitDimensionsMatch": true,
+        "retainedGlassCaption": true,
+        "figmaServerUseCount": 64,
+        "reviewLang": "en",
+        "glassLang": "en",
+        "sectionHeadingTexts": {
+          "introduction": [],
+          "about": [
+            "Introduction"
+          ],
+          "projects": [
+            "Projects"
+          ],
+          "presentation": [
+            "Presentation"
+          ],
+          "credentials": [
+            "Qualifications↗"
+          ],
+          "work": [],
+          "skills": [
+            "Programs and AI"
+          ],
+          "glass-tiles": [],
+          "portrait": [
+            "Portrait"
+          ]
+        }
+      },
+      "third-portfolio/ko/index.html": {
+        "mtimeUtc": "2026-12-01T17:44:53.772628+00:00",
+        "sectionOrder": [
+          "introduction",
+          "about",
+          "projects",
+          "presentation",
+          "credentials",
+          "work",
+          "skills",
+          "glass-tiles",
+          "portrait"
+        ],
+        "orderMatches": true,
+        "mainCount": 1,
+        "h1Count": 1,
+        "h1Text": [
+          "호세 — 새로운 세대의 AI 네이티브새로운 세대의AI 네이티브"
+        ],
+        "idCount": 20,
+        "duplicateIds": [],
+        "requiredLinkCounts": {
+          "https://www.rheehose.com/": 1,
+          "https://www.rhee.life/": 1,
+          "https://first.sangse.rhee.life/": 1,
+          "https://iristheme.rhee.life/third-portfolio/pres": 1,
+          "https://github.com/hslcrb/my_FormsandResumes/blob/main/Certificating/cert.md": 1,
+          "https://github.com/hslcrb/my_FormsandResumes/blob/main/2026-1_KakaoTalk_20260522_171942204%20(1).png": 1
+        },
+        "missingFragmentTargets": [],
+        "portrait": [
+          {
+            "alt": "이호세의 증명사진",
+            "loading": "lazy",
+            "width": "413",
+            "height": "531",
+            "decoding": "async",
+            "data-nimg": "1",
+            "class": "c6sK2W_portraitImage",
+            "style": "color:transparent",
+            "src": "/images/third-portfolio/hose-rhee-portrait.png"
+          }
+        ],
+        "portraitDimensionsMatch": true,
+        "retainedGlassCaption": true,
+        "figmaServerUseCount": 64,
+        "reviewLang": "en",
+        "glassLang": "en",
+        "sectionHeadingTexts": {
+          "introduction": [],
+          "about": [
+            "자기소개"
+          ],
+          "projects": [
+            "프로젝트"
+          ],
+          "presentation": [
+            "발표"
+          ],
+          "credentials": [
+            "자격증↗"
+          ],
+          "work": [],
+          "skills": [
+            "프로그램과 AI 활용"
+          ],
+          "glass-tiles": [],
+          "portrait": [
+            "공개 증명사진"
+          ]
+        }
+      }
+    },
+    "preservedFiles": {
+      "app/third-portfolio/AiNativeHero.tsx": {
+        "sha256": "1dbce9ed5d4c9e4b805232dce7699d5b863dcefa73ac49265f24bfde013b135a",
+        "bytes": 17033,
+        "equalsHead": true
+      },
+      "app/third-portfolio/AiNativeHero.module.css": {
+        "sha256": "45b2ce8dc1893962c85b2ee2f483a0897f7a07e4cb485764645f3e82b2d2f43d",
+        "bytes": 6980,
+        "equalsHead": true
+      },
+      "app/third-portfolio/hero-scene.ts": {
+        "sha256": "0a417bddbe8e59d535b89a5bc00266c7a18a1e962b54d39da6a4154f72b6ca91",
+        "bytes": 9488,
+        "equalsHead": true
+      },
+      "app/third-portfolio/hero-timeline.ts": {
+        "sha256": "f8731cf73c5da76fa80a59933827b8ea0925818c7c5acc9739d8d117ce2e59f0",
+        "bytes": 5470,
+        "equalsHead": true
+      },
+      "app/third-portfolio/ReviewDriftDemo.tsx": {
+        "sha256": "fae1a7b646b2c2e8dfb6f955b36f871c7f4d68185875ec0a6dfcf8afe5bd2f65",
+        "bytes": 509,
+        "equalsHead": true
+      },
+      "app/third-portfolio/review-drift.css": {
+        "sha256": "e928287ad5a0ad13996aa9d06ae184bed7722e86101406a21e4ac4eef82c5745",
+        "bytes": 11174,
+        "equalsHead": true
+      },
+      "components/ui/diagonal-review-drift.tsx": {
+        "sha256": "c6786050cc5bca8145f38dbae751de63ab782aba262354d66bb4b43f943c7a29",
+        "bytes": 18342,
+        "equalsHead": true
+      },
+      "components/ui/glass-tiles.tsx": {
+        "sha256": "791eea0ce90054b15afb0dff190d9ae147b6e65541a5bcaef9e3712022932f53",
+        "bytes": 12932,
+        "equalsHead": true
+      },
+      "components/ui/glass-tiles-utils/glass-tiles.css": {
+        "sha256": "55aebcae2b14c34614002a80bd274ce416ce9b3379b65be6e79da0d6a170dcb0",
+        "bytes": 2106,
+        "equalsHead": true
+      },
+      "app/third-portfolio/glass-tiles-demo.css": {
+        "sha256": "5ee2f637c1dc6499b12194871f7e5b14f5ec1138c09d70f4c986ba5caee7bc8f",
+        "bytes": 2521,
+        "equalsHead": true
+      },
+      "public/images/third-portfolio/figma.svg": {
+        "sha256": "2e18bbf5225a80e8b4305c7fad4856ada0dc929e694794184c9ce76b3fe2c19e",
+        "bytes": 700,
+        "equalsHead": true
+      }
+    },
+    "portrait": {
+      "width": 413,
+      "height": 531,
+      "bytes": 326016,
+      "sha256": "188cfd301b26452ca178dbc02fdbc992dcfc6722450906b7d23ce2ea0a6ad83d",
+      "exportBytesIdentical": true
+    },
+    "priorJournalPreservedAfterRemovingOnlyNewPartAndToc": true,
+    "presentationRouteExists": false,
+    "journal": {
+      "canonicalMarkdownBytes": 463284,
+      "renderedJsStringCharacters": 505263,
+      "renderedUtf8Bytes": 505780,
+      "renderedSha256": "cdba834f26c4fb8e8e543b36fcd02062327e01561db20038edc5e30ff28ab73c",
+      "fullRenderedHtmlPresentVerbatim": true,
+      "headings": 203,
+      "imageElements": 58,
+      "missingExportedImages": [],
+      "partXvAnchorInExport": true,
+      "partXvHeading": [
+        {
+          "id": "part-xv-arranging-the-portfolio-from-the-supplied-page-outline",
+          "text": "Part XV — arranging the portfolio from the supplied page outline",
+          "depth": 2
+        }
+      ],
+      "sourceSnapshotHrefPresent": true
+    }
+  },
+  "limits": [
+    "New 21st component bundles were not received or imported.",
+    "No Browser actions, screenshots, responsive visual acceptance or interaction verification after the user's prohibition.",
+    "The exact presentation href is installed; /third-portfolio/pres is not implemented.",
+    "Cloudflare API activation and frozen static export are verified; public-page rendering and remote byte equality are not claimed."
+  ]
+}

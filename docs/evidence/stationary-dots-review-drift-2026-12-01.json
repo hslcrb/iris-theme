@@ -1,0 +1,802 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Seoul",
+  "candidateSource": "d0961d3e60d92eb3abd8e70e84a1265264cf346f",
+  "candidateVersion": "c00a2085-d75a-4d1f-86a8-aa2ea7004b56",
+  "candidateDeployment": "d09603f7-46ab-4fb6-b054-a79799613fa5",
+  "restorationSource": "0c40a472a7bfb303fddf92dca9b4a526cc47b234",
+  "componentSourceSha256": "c6786050cc5bca8145f38dbae751de63ab782aba262354d66bb4b43f943c7a29",
+  "tests": {
+    "total": 32,
+    "journal": 5,
+    "historicalHeroAndRoleClock": 12,
+    "stationaryDots": 5,
+    "locale": 4,
+    "presentationAndStaticSegments": 6
+  },
+  "images": [
+    {
+      "path": "docs/images/development/stationary-dots/hero-desktop.jpg",
+      "sha256": "1009dc0d10b8221381858deabf1eba423753a478fd438ce7891e1c18b91d03b9",
+      "width": 1532,
+      "height": 740,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    },
+    {
+      "path": "docs/images/development/stationary-dots/hero-contact.jpg",
+      "sha256": "da30a05222a2718d7c76c57eebc5473cb0044e0bcd0a318ef7cb867481c21ad2",
+      "width": 1532,
+      "height": 740,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    },
+    {
+      "path": "docs/images/development/stationary-dots/reviews-start.jpg",
+      "sha256": "f0179b636397fcbea852ff92d4d7c5f592a0f50f07d95a151bd4adafd3c9e176",
+      "width": 1532,
+      "height": 740,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    },
+    {
+      "path": "docs/images/development/stationary-dots/reviews-middle.jpg",
+      "sha256": "c8fa780bda2af831c06d3fe9accb0b9dd8be7bede44693bf9113daa1cda350d4",
+      "width": 1532,
+      "height": 740,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    },
+    {
+      "path": "docs/images/development/stationary-dots/reviews-end.jpg",
+      "sha256": "cb4352734d288234f7bf5a2bc3c0c44352e13bbbfa97d22c079968a3e1bc626d",
+      "width": 1532,
+      "height": 740,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    },
+    {
+      "path": "docs/images/development/stationary-dots/reviews-mobile.jpg",
+      "sha256": "96f72c349c2d7bfe1d29bc18c0dff09fbf9066e910d0e3286d44ebcdca4c640e",
+      "width": 386,
+      "height": 834,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    },
+    {
+      "path": "docs/images/development/stationary-dots/reviews-landscape-before.jpg",
+      "sha256": "fa7535ee1f8c1f52ea664591b35c6784a45ce9735ae8dbdc74e36fa700c40392",
+      "width": 896,
+      "height": 398,
+      "source": "d0961d3e60d92eb3abd8e70e84a1265264cf346f"
+    }
+  ],
+  "browser": {
+    "desktopViewport": [
+      1536,
+      742
+    ],
+    "desktopDocumentWidth": 1532,
+    "mobileViewport": [
+      390,
+      844
+    ],
+    "mobileDocumentWidth": 386,
+    "reviewStages": [
+      "start",
+      "middle",
+      "end"
+    ],
+    "mobilePhotoDirection": "column",
+    "mobilePhotoWidth": 304.4,
+    "languageSwitch": "/third-portfolio/ko/#work",
+    "sampleLanguage": "en",
+    "consoleWarningsAndErrors": [],
+    "landscape": {
+      "viewport": [
+        900,
+        400
+      ],
+      "headerBottom": 74,
+      "cardTop": 40,
+      "quoteTop": 62,
+      "problem": "Sticky header overlaps quote by 12 CSS pixels",
+      "correction": "Use a normally scrolling header at viewport heights of 500px or less; supplied card component remains unchanged",
+      "correctionStatus": "verified on final deployed source; see finalAcceptance.landscape"
+    }
+  },
+  "pixelChecks": {
+    "rectangle": {
+      "left": 10,
+      "top": 90,
+      "right": 290,
+      "bottom": 520
+    },
+    "idleSamplesEqual": true,
+    "contactChangedPixels": 50551,
+    "headerBrightPixels": {
+      "hero-desktop": 1535,
+      "hero-idle": 1535,
+      "hero-contact": 1535,
+      "hero-departed": 1535
+    },
+    "departureCapture": "Candidate same-call capture was inconclusive. Final separately settled capture exactly matches idle baseline; see finalAcceptance.pixelCheck."
+  },
+  "limits": [
+    "Chrome desktop with viewport emulation; no physical-device or Safari claim",
+    "Reduced-motion branch retained and renderer tested, but browser media emulation was unavailable",
+    "First browser DOM read timed out; subsequent documented tab selection succeeded",
+    "Clipped screenshot returned a black crop while full capture retained the field; raw complete captures are used as evidence"
+  ],
+  "finalAcceptance": {
+    "status": "accepted in production Chrome",
+    "source": "afd55364f732ae7e7a05f4ef977de997da0f4068",
+    "tree": "35ddee48180d891e58bdfd3c25c3a810ca7c4fb9",
+    "version": "e401cba6-986e-4351-8621-597ea2ed5bb7",
+    "deployment": "ebe64e0c-c3a8-4c32-a0b5-3a130d4b20de",
+    "deploymentCreatedAt": "2026-12-01T14:49:21.716405Z",
+    "trafficPercentage": 100,
+    "export": {
+      "paths": 220,
+      "bytes": 23949949,
+      "routes": 15
+    },
+    "landscape": {
+      "viewport": [
+        900,
+        400
+      ],
+      "documentWidth": 896,
+      "headerPosition": "relative",
+      "headerTop": -896,
+      "headerBottom": -822,
+      "cardTop": 40,
+      "cardBottom": 360,
+      "quoteTop": 62,
+      "quoteBottom": 110.3,
+      "bylineTop": 302.25,
+      "bylineBottom": 338,
+      "obscured": false
+    },
+    "desktop": {
+      "viewport": [
+        1536,
+        742
+      ],
+      "documentWidth": 1532,
+      "headerPosition": "sticky",
+      "headerTop": 0,
+      "headerBottom": 74,
+      "phase": "live",
+      "mainLandmarks": 1
+    },
+    "pixelCheck": {
+      "region": [
+        10,
+        90,
+        290,
+        520
+      ],
+      "checks": {
+        "hero-final-idle": {
+          "changed_pixels": 0,
+          "total_pixels": 120400,
+          "exact_match": true
+        },
+        "hero-final-contact": {
+          "changed_pixels": 50551,
+          "total_pixels": 120400,
+          "exact_match": false
+        },
+        "hero-final-release": {
+          "changed_pixels": 0,
+          "total_pixels": 120400,
+          "exact_match": true
+        }
+      },
+      "files": [
+        "docs/evidence/stationary-dots/hero-final-baseline.jpg",
+        "docs/evidence/stationary-dots/hero-final-idle.jpg",
+        "docs/evidence/stationary-dots/hero-final-contact.jpg",
+        "docs/evidence/stationary-dots/hero-final-release.jpg",
+        "docs/evidence/stationary-dots/reviews-landscape-final.jpg"
+      ]
+    },
+    "journal": {
+      "normalizedCharacters": 409447,
+      "liveCharacters": 409447,
+      "equal": true,
+      "sha256": "77ebf0757f4f871c373b9c2d434a41bc82bef84358cdbe1b232c6f0ecaedd637",
+      "liveSha256": "77ebf0757f4f871c373b9c2d434a41bc82bef84358cdbe1b232c6f0ecaedd637",
+      "headings": 191,
+      "newImagesLoaded": 7
+    },
+    "consoleWarningsAndErrors": [],
+    "originalImages": [
+      {
+        "path": "docs/evidence/stationary-dots/hero-final-baseline.jpg",
+        "sha256": "e58a20c30bb17646fe104c1b7166ae987bf0a35c3d6ea4897c3d876c127854d0",
+        "format": "JPEG",
+        "width": 1532,
+        "height": 740,
+        "bytes": 350763,
+        "source": "afd55364f732ae7e7a05f4ef977de997da0f4068"
+      },
+      {
+        "path": "docs/evidence/stationary-dots/hero-final-contact.jpg",
+        "sha256": "5b01dad0d550264fd9ab7760af214d8214a863d4c464a010f18cb17f457cfc6b",
+        "format": "JPEG",
+        "width": 1532,
+        "height": 740,
+        "bytes": 350961,
+        "source": "afd55364f732ae7e7a05f4ef977de997da0f4068"
+      },
+      {
+        "path": "docs/evidence/stationary-dots/hero-final-idle.jpg",
+        "sha256": "ae208188df41a76e5dc33f2edc911ec441a4334461ddb55ef17c296d73695493",
+        "format": "JPEG",
+        "width": 1532,
+        "height": 740,
+        "bytes": 350433,
+        "source": "afd55364f732ae7e7a05f4ef977de997da0f4068"
+      },
+      {
+        "path": "docs/evidence/stationary-dots/hero-final-release.jpg",
+        "sha256": "efdb4fcb39c6eb867b62d37a76f285f22ca02f0f835a08d7c588de2eae57d53e",
+        "format": "JPEG",
+        "width": 1532,
+        "height": 740,
+        "bytes": 349469,
+        "source": "afd55364f732ae7e7a05f4ef977de997da0f4068"
+      },
+      {
+        "path": "docs/evidence/stationary-dots/journal-final.jpg",
+        "sha256": "d1c73e647ba4f52b5b7bad608afd4f5a953c5bfabe4422890c18bae2e11dd4e4",
+        "format": "JPEG",
+        "width": 1532,
+        "height": 740,
+        "bytes": 137144,
+        "source": "afd55364f732ae7e7a05f4ef977de997da0f4068"
+      },
+      {
+        "path": "docs/evidence/stationary-dots/reviews-landscape-final.jpg",
+        "sha256": "b7aa1aa2eb1baf4f41a7d2188930525cf9e47e953c747ed8af93ad66620281f5",
+        "format": "JPEG",
+        "width": 896,
+        "height": 398,
+        "bytes": 34311,
+        "source": "afd55364f732ae7e7a05f4ef977de997da0f4068"
+      }
+    ],
+    "receiptOnlyPublication": true,
+    "canonicalJournalChangedAfterFreeze": false,
+    "recordedAtUtc": "2026-12-01T15:02:44.768663+00:00",
+    "recordedAtAsiaSeoul": "2026-12-02T00:02:44.768663+09:00"
+  },
+  "finalHttpVerification": {
+    "checkedAt": "2026-12-01T14:56:45.446004+00:00",
+    "origin": "https://iristheme.rhee.life",
+    "sourceCommit": "afd55364f732ae7e7a05f4ef977de997da0f4068",
+    "version": "e401cba6-986e-4351-8621-597ea2ed5bb7",
+    "deployment": "ebe64e0c-c3a8-4c32-a0b5-3a130d4b20de",
+    "method": "ordinary urllib GET, identity encoding, no retries, no cache-busting or access-control changes",
+    "checks": [
+      {
+        "path": "/",
+        "localBytes": 37881,
+        "localSha256": "33ff28c16f9312777261f73c9f7af4e7d3e4b66b6f3c5534799bf9c04cd76ea1",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632efffee7499a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/third-portfolio/",
+        "localBytes": 40657,
+        "localSha256": "f91347269563fdd8217b18fe07594e37c778900626989475aa5a1d8706ff1b0d",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/third-portfolio/",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632efffee6c99a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/third-portfolio/en/",
+        "localBytes": 40536,
+        "localSha256": "69f91efb57902bec9e8772bc7a229ea8c6f91d2b8a386a4aa569184ac3580b88",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/third-portfolio/en/",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632efffee7699a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/third-portfolio/ko/",
+        "localBytes": 40975,
+        "localSha256": "e1321e9a28f92e89135ef458482460acff98cd11c73233120e8070d1cd6da166",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/third-portfolio/ko/",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632efffee6d99a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/development/",
+        "localBytes": 1094737,
+        "localSha256": "ec4f480dcf72692c0705e4037fc357a998afc01b170005ed955fa572f0d699f1",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/development/",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f01c298b99a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/_next/static/chunks/12isjk2ro_7uj.css",
+        "localBytes": 30765,
+        "localSha256": "54e32333cb1f7fd6fd547198c2d83ad7a51566decafdcd8a794a280228953427",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/_next/static/chunks/12isjk2ro_7uj.css",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f01bf87699a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/_next/static/chunks/0t1k0ut7sc1aw.css",
+        "localBytes": 44257,
+        "localSha256": "dcd302c9390a325a4bedad1cf559ff95e65fba222f62a190af2712550f5976a5",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/_next/static/chunks/0t1k0ut7sc1aw.css",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f01be86f99a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/_next/static/chunks/1wnov70f88xjy.js",
+        "localBytes": 29127,
+        "localSha256": "279a2bc6537b1cdd6b489788ca91ab8582f1a7d1a4c34b94a0cf0b75ee0784b1",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/_next/static/chunks/1wnov70f88xjy.js",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f01bf87199a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/_next/static/chunks/092r-mewpaf3q.js",
+        "localBytes": 229052,
+        "localSha256": "30b1a7afdc2b4c18dbed0c12b4cbb9ca6e3b1b048440715e434664cb534d6f11",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/_next/static/chunks/092r-mewpaf3q.js",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f0354b5399a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/_next/static/chunks/0c98xzjfks9hq.js",
+        "localBytes": 169973,
+        "localSha256": "b88c90eab0168f0d183a364bc2b7cd65ca72995d1344f3a32224719e2ef6e409",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/_next/static/chunks/0c98xzjfks9hq.js",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f0354b5899a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+        "localBytes": 9974,
+        "localSha256": "439be7f075d69bbf510ceca09cbc0856956be6f1268f40948a2566148e13de07",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f034fa9899a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/_next/static/chunks/0dy4_sxorxnrv.js",
+        "localBytes": 17884,
+        "localSha256": "2c39f1ebd0ba0bc379d322a76528504dcb47816e73a53e1604a39c4b70a3f2fd",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/_next/static/chunks/0dy4_sxorxnrv.js",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f0354b5d99a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/_next/static/chunks/1e8vln652tf-o.js",
+        "localBytes": 806,
+        "localSha256": "cf1486b917b403573758e1d38eb566e480640d0b535b2e0954635da00771076a",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/_next/static/chunks/1e8vln652tf-o.js",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f04d9f8d99a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/_next/static/chunks/12y13jrsoxx14.js",
+        "localBytes": 25931,
+        "localSha256": "5823a22401dbb42d19c5167644c3a39504650446cf44aa913411f1f6dfb3b2b4",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/_next/static/chunks/12y13jrsoxx14.js",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f04d9f8f99a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/_next/static/chunks/1qbzgoioqigg-.js",
+        "localBytes": 37234,
+        "localSha256": "366e7d37d3b0436a396285c7780c641d71de9d1fcaef7be21e05f175059c25c2",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/_next/static/chunks/1qbzgoioqigg-.js",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f04d9f9699a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/_next/static/chunks/3dpmf_580skl8.js",
+        "localBytes": 148297,
+        "localSha256": "f07fce846104ac57c505e4c096b2cb85d3c70d6eaf2a8eca0e1539e9554de5d4",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/_next/static/chunks/3dpmf_580skl8.js",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f04d9f9899a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "localBytes": 112594,
+        "localSha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f0655d7999a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/_next/static/chunks/1pcw6gskne7pf.js",
+        "localBytes": 5600,
+        "localSha256": "6dbc40a359da7b95b1b5d62b81884098dc2a8bc342bb4493b87712049f4fac08",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/_next/static/chunks/1pcw6gskne7pf.js",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f0655d8199a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/images/development/stationary-dots/hero-contact.jpg",
+        "localBytes": 350792,
+        "localSha256": "da30a05222a2718d7c76c57eebc5473cb0044e0bcd0a318ef7cb867481c21ad2",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/images/development/stationary-dots/hero-contact.jpg",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f0655d7599a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/images/development/stationary-dots/hero-desktop.jpg",
+        "localBytes": 347209,
+        "localSha256": "1009dc0d10b8221381858deabf1eba423753a478fd438ce7891e1c18b91d03b9",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/images/development/stationary-dots/hero-desktop.jpg",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f0655d7b99a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/images/development/stationary-dots/reviews-end.jpg",
+        "localBytes": 46767,
+        "localSha256": "cb4352734d288234f7bf5a2bc3c0c44352e13bbbfa97d22c079968a3e1bc626d",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/images/development/stationary-dots/reviews-end.jpg",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f07dcd5499a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/images/development/stationary-dots/reviews-landscape-before.jpg",
+        "localBytes": 33950,
+        "localSha256": "fa7535ee1f8c1f52ea664591b35c6784a45ce9735ae8dbdc74e36fa700c40392",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/images/development/stationary-dots/reviews-landscape-before.jpg",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f07e1e2699a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/images/development/stationary-dots/reviews-middle.jpg",
+        "localBytes": 66027,
+        "localSha256": "c8fa780bda2af831c06d3fe9accb0b9dd8be7bede44693bf9113daa1cda350d4",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/images/development/stationary-dots/reviews-middle.jpg",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f07dcd5399a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/images/development/stationary-dots/reviews-mobile.jpg",
+        "localBytes": 30337,
+        "localSha256": "96f72c349c2d7bfe1d29bc18c0dff09fbf9066e910d0e3286d44ebcdca4c640e",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/images/development/stationary-dots/reviews-mobile.jpg",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f07d8c8999a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      },
+      {
+        "path": "/images/development/stationary-dots/reviews-start.jpg",
+        "localBytes": 82332,
+        "localSha256": "f0179b636397fcbea852ff92d4d7c5f592a0f50f07d95a151bd4adafd3c9e176",
+        "status": 403,
+        "finalUrl": "https://iristheme.rhee.life/images/development/stationary-dots/reviews-start.jpg",
+        "headers": {
+          "content-type": "text/plain; charset=UTF-8",
+          "content-length": "17",
+          "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+          "server": "envoy",
+          "cf-ray": "a632f0bbcbae99a0-SJC"
+        },
+        "errorBodyPreview": "error code: 1010\n",
+        "remoteBytes": 17,
+        "remoteSha256": "2938e9f1284180959e33ab1718d0793a72ff6e4cdb8108c34dcd14e69446de5c",
+        "hashMatch": false,
+        "verificationOutcome": "blocked_by_http_403_1010"
+      }
+    ],
+    "totals": {
+      "requested": 25,
+      "status200": 0,
+      "hashMatches": 0,
+      "status403": 25,
+      "identicalBlockBodies": true
+    },
+    "journal": {
+      "renderedCharacters": 472184,
+      "renderedBytes": 472623,
+      "headingCount": 191,
+      "taskCount": 176,
+      "dateGroups": [
+        {
+          "date": "29 November 2026",
+          "count": 6
+        },
+        {
+          "date": "30 November 2026",
+          "count": 33
+        },
+        {
+          "date": "1 December 2026",
+          "count": 137
+        }
+      ],
+      "wholeRenderedArticleInExport": true,
+      "renderedSha256": "8aea659ae8547d13908712c86df0a868fa980d7c4e07351258d16a1c3c3a8e94",
+      "imageCount": 54
+    },
+    "preservation": {
+      "priorCommit": "294e27b4a76285245831c358bfd221902b638d3b",
+      "priorBytes": 413565,
+      "currentBytes": 432983,
+      "removedLineCount": 0,
+      "insertedLineCount": 89,
+      "noPreviousLinesRemovedOrChanged": true,
+      "tocAndChapterRemovalExactMatch": true
+    },
+    "outcome": "The direct HTTP surface returned 403 error code 1010 for all 25 ordinary requests. No live byte-match is established by this probe.",
+    "cloudflareObservation": {
+      "deployment": "ebe64e0c-c3a8-4c32-a0b5-3a130d4b20de",
+      "createdOn": "2026-12-01T14:49:21.716405Z",
+      "version": "e401cba6-986e-4351-8621-597ea2ed5bb7",
+      "percentage": 100,
+      "sourceCommitInDeploymentMessage": "afd55364f732ae7e7a05f4ef977de997da0f4068"
+    }
+  }
+}

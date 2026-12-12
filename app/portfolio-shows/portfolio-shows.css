@@ -13,7 +13,7 @@ html.fp-enabled {
 .show-header {
     position: fixed;
     z-index: 60;
-    inset: 0 0 auto;
+    inset: var(--iris-announcement-height, 0px) 0 auto;
     height: 76px;
     display: flex;
     align-items: center;
@@ -491,7 +491,7 @@ html.fp-enabled {
 .show-fallback-message {
     position: fixed;
     z-index: 80;
-    top: 76px;
+    top: calc(76px + var(--iris-announcement-height, 0px));
     width: 100%;
     padding: 20px;
     background: var(--paper);
@@ -842,3 +842,6 @@ html.fp-enabled {
         clip-path: none !important;
     }
 }
+
+/* Reserve the global announcement above the fixed presentation navigation. */
+.show-frame { padding-top: calc(110px + var(--iris-announcement-height, 0px)); }

@@ -1,0 +1,335 @@
+.edition:lang(ko) {
+    word-break: keep-all;
+}
+
+.edition {
+    --ink: #090909;
+    --white: #fff;
+    --panel: #151515;
+    --panel-deep: #080808;
+    --panel-muted: #bdbdbd;
+    --round: 1rem;
+    --mono: "Courier New", monospace;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 5vw, 5rem);
+    color: inherit;
+    line-height: 1.6;
+}
+
+.edition nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 1.25rem;
+    align-items: center;
+}
+
+.edition nav a[aria-current="page"] {
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+}
+
+.edition nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.edition h1 {
+    margin: 1.8rem 0 .4rem;
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 8vw, 6rem);
+    line-height: 1;
+}
+
+.edition > p {
+    margin: 0 0 1.6rem;
+    max-width: 57ch;
+}
+
+.edition button {
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.edition :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.work {
+    margin-top: clamp(3rem, 9vw, 8rem);
+}
+
+.work h2 {
+    font-size: clamp(1.55rem, 4vw, 3.1rem);
+}
+
+.work > p {
+    margin-block: .5rem 1rem;
+}
+
+.detail-strip img {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+}
+
+.detail-strip figure {
+    margin: 0;
+}
+
+.ascii-panel {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .45rem;
+    padding: clamp(.9rem, 2.5vw, 2rem);
+    border-radius: var(--round);
+    background: var(--panel);
+    color: var(--white);
+    -webkit-tap-highlight-color: #ffffff24;
+}
+
+.ascii-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+}
+
+.ascii-caption h2 {
+    font-size: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+.ascii-caption span {
+    color: var(--panel-muted);
+    font-size: .8rem;
+}
+
+.ascii-viewport {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    container-type: inline-size;
+    overflow: hidden;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 2.02;
+    max-height: 37rem;
+    border-radius: calc(var(--round) * .51);
+    background: var(--panel-deep);
+    color: var(--white);
+}
+
+.ascii-viewport pre {
+    width: max-content;
+    margin: 0;
+    font-family: var(--mono);
+    font-variant-ligatures: none;
+    font-size: min(15.1px, calc(135cqw / var(--ascii-columns, 108)));
+    line-height: 1.008;
+    letter-spacing: 0;
+    white-space: pre;
+    overflow-wrap: normal;
+}
+
+.ascii-controls,
+.ascii-phases {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+/* Keep the static frame and reserve space, but never advertise controls without their handlers. */
+.ascii-controls[inert] {
+    visibility: hidden;
+}
+
+.ascii-controls {
+    justify-content: space-between;
+    gap: .65rem;
+    padding-top: .45rem;
+}
+
+.ascii-controls button {
+    min-height: 2.75rem;
+    padding: .35rem .8rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    font-size: .89rem;
+    font-weight: 700;
+}
+
+.ascii-controls .play-button {
+    min-width: min(100%, 9.25rem);
+    color: var(--ink);
+    background: var(--white);
+}
+
+.ascii-controls .play-button:focus-visible {
+    outline-color: var(--white);
+}
+
+.ascii-phases button[aria-pressed="true"] {
+    border-color: var(--white);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ascii-phases button:hover {
+        border-color: var(--white);
+    }
+}
+
+.detail-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.7rem, 2vw, 1.5rem);
+    padding: 0;
+    list-style: none;
+}
+
+.detail-strip figure {
+    display: grid;
+    gap: .5rem;
+}
+
+.detail-strip img {
+    border-radius: calc(var(--round) * .44);
+    background: var(--paper);
+}
+
+.art-inspect {
+    display: block;
+    border-radius: calc(var(--round) * .44);
+    cursor: zoom-in;
+}
+
+.art-dialog {
+    position: fixed;
+    inline-size: min(calc(100% - 2rem), 60rem);
+    max-inline-size: none;
+    max-block-size: calc(100dvh - 2rem);
+    margin: auto;
+    padding: clamp(.85rem, 2.4vw, 1.65rem);
+    border: 0;
+    border-radius: var(--round);
+    background: var(--panel);
+    color: var(--white);
+    overflow: auto;
+    overscroll-behavior: contain;
+    -webkit-tap-highlight-color: #ffffff24;
+}
+
+.art-dialog[open] {
+    display: grid;
+    gap: .85rem;
+}
+
+.art-dialog::backdrop {
+    background: #000000bc;
+}
+
+.art-dialog-header,
+.art-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .45rem;
+}
+
+.art-dialog-header h4 {
+    font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+}
+
+.art-dialog button {
+    min-height: 2.75rem;
+    padding: .42rem .68rem;
+    border: 1px solid var(--panel-muted);
+    border-radius: 999px;
+    background: transparent;
+    font-weight: 700;
+}
+
+.art-dialog button[aria-pressed="true"] {
+    color: var(--ink);
+    background: var(--white);
+}
+
+.art-dialog button:focus-visible {
+    outline-color: var(--white);
+}
+
+.art-viewport {
+    inline-size: 100%;
+    max-block-size: min(58vh, 36rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: .6rem;
+    background: var(--panel-deep);
+}
+
+.art-viewport img {
+    width: 100%;
+    height: auto;
+}
+
+.art-viewport[data-zoomed="true"] img {
+    width: max(150%, 640px);
+    max-width: none;
+}
+
+.art-caption {
+    font-size: .92rem;
+    color: var(--panel-muted);
+}
+
+.detail-strip figcaption span {
+    margin-right: .45rem;
+    font-family: var(--mono);
+    font-weight: 700;
+}
+
+.sr-only {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+
+@media (max-width: 720px) {
+    .ascii-viewport {
+        aspect-ratio: 1.7;
+    }
+
+    .detail-strip {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (forced-colors: active) {
+    .ascii-phases button[aria-pressed="true"],
+    .art-dialog button[aria-pressed="true"] {
+        text-decoration: underline;
+        border-color: Highlight;
+    }
+
+    .art-dialog {
+        border: 1px solid CanvasText;
+    }
+}
