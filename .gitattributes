@@ -1,2 +1,2 @@
-# Keep announcement records LF-delimited on Windows checkouts too.
-docs/portfolio-development-log.md text eol=lf
+# Preserve the supplied skill archive byte for byte, including original line endings.
+lemonade-skills-main/** -text

@@ -6,10 +6,7 @@ import { readJournalAnnouncements } from "@/lib/journal-announcements.mjs";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { DeepModeEasterEgg } from "@/components/deep-mode-easter-egg";
 import { automaticThemeColors, deepModeBootstrap } from "@/lib/color-mode";
-import { getBlogPosts } from "@/lib/blog";
 import "./globals.css";
-import "./development/development.css";
-import "./blog.css";
 
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const serif = Cormorant_Garamond({
@@ -26,32 +23,32 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-    metadataBase: new URL("https://blog.rhee.life"),
-    title: { default: "IRIS Journal / 아이리스 블로그", template: "%s / IRIS" },
+    metadataBase: new URL("https://iristheme.rhee.life"),
+    title: "IRIS — The world of Rhee",
     description:
-        "글을 쓰고, 화면을 고치고, 공개하기까지. 아이리스 블로그를 만드는 과정을 한국어와 영어로 기록합니다.",
+        "Thought, art, and things made real. An unfolding introduction to Rhee Creative, also known as IRIS — a thinker, artist, and maker.",
     alternates: { canonical: "/" },
-    icons: { icon: "/icon.svg" },
+    icons: { icon: "/images/iris-hero.webp" },
     openGraph: {
-        title: "IRIS Journal",
-        description: "아이리스 블로그를 만드는 과정과 그때의 선택을 기록합니다.",
+        title: "IRIS — The world of Rhee",
+        description: "A mind in motion. A world in the making.",
         type: "website",
-        locale: "ko_KR",
+        locale: "en_US",
+        images: [{ url: "/images/iris-color.webp", width: 2000, height: 3000, alt: "An iris in bloom" }],
     },
-    twitter: { card: "summary", title: "IRIS Journal" },
+    twitter: { card: "summary_large_image", title: "IRIS — The world of Rhee" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     const source = readFileSync(join(process.cwd(), "docs", "portfolio-development-log.md"), "utf8");
     const announcement = readJournalAnnouncements(source).latest;
-    const postLanguages = Object.fromEntries(getBlogPosts().map(post => [`/${post.slug}/`, post.lang]));
     return (
-        <html lang="ko" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+        <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
             <head>
                 <script id="iris-color-mode" dangerouslySetInnerHTML={{ __html: deepModeBootstrap }} />
             </head>
             <body>
-                <SiteAnnouncement announcement={announcement} postLanguages={postLanguages} />
+                <SiteAnnouncement announcement={announcement} />
                 <DeepModeEasterEgg />
                 {children}
             </body>

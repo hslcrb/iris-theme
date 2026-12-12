@@ -1,0 +1,829 @@
+{
+  "version": 1,
+  "extraction": "Exact source blocks between the captured Component and Demo markers; the two separator newlines are packaging, not module source.",
+  "packages": [
+    {
+      "id": "unlumen-github-graph",
+      "title": "GitHub Graph",
+      "source": "https://21st.dev/@unlumen/components/github-graph",
+      "observedLicense": null,
+      "licenseEvidence": null,
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-01.json",
+      "captureMethod": "Copy all files",
+      "raw": {
+        "bytes": 24602,
+        "sha256": "376b4e8e1f64dd9944bdd4f887c80e773b4ce302ab713e880fa398e7bf66063f"
+      },
+      "componentImport": "@/components/ui/github-graph",
+      "observedDependencies": [
+        "motion"
+      ],
+      "registry": "https://ui.unlumen.com/r/github-graph.json",
+      "acquisitionNote": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "npmAliases": {},
+        "dependencyCompatibility": [],
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/github-graph.tsx",
+          "path": "reference/21st/packages/unlumen-github-graph/components/ui/github-graph.tsx",
+          "bytes": 21722,
+          "sha256": "78d4ea961178d99d401ca48d778d3177f9ed298b2511c3aa5954e2ac55d4c5d5"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/unlumen-github-graph/demo.tsx",
+          "bytes": 2841,
+          "sha256": "7ea6de62a450a3dffd044ea7ed23777fb48daecb6a3c1da4f9caae2b8caf0e76"
+        }
+      ]
+    },
+    {
+      "id": "lavikatiyar-freelancer-profile-card",
+      "title": "Freelancer Profile Card",
+      "source": "https://21st.dev/@lavikatiyar/components/freelancer-profile-card",
+      "observedLicense": null,
+      "licenseEvidence": null,
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-02.json",
+      "captureMethod": "Copy all files",
+      "raw": {
+        "bytes": 7234,
+        "sha256": "ee820dfc841561de73d10d191496ee2b29e1ba185599eed72e38039c53f6a3b6"
+      },
+      "componentImport": "@/components/ui/freelancer-profile-card",
+      "observedDependencies": null,
+      "registry": null,
+      "acquisitionNote": "Public official shadcn support acquired independently. This does not establish the source revision used by the 21st author.",
+      "supportingRegistries": [
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-avatar.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/avatar.json",
+          "bytes": 3358,
+          "sha256": "f843fc6e2d2fea1337bdcdc8b70c5189f84562d87f8e852e994f4bbdd7cd229d",
+          "declaredDependencies": [
+            "cn",
+            "radix-ui"
+          ]
+        },
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-button.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/button.json",
+          "bytes": 2795,
+          "sha256": "4b8d7d848742727973c1b088af8d15f0b628272a1316f2d2fa344e73ddff9e9c",
+          "declaredDependencies": [
+            "cn",
+            "radix-ui"
+          ]
+        },
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-utils.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/utils.json",
+          "bytes": 303,
+          "sha256": "c22651d566e943525910eb81a31a84eed9ad8ae24c6cdfa3ec609cc0fb04b0d5",
+          "declaredDependencies": [
+            "cn"
+          ]
+        }
+      ],
+      "integration": {
+        "aliases": {
+          "@/components/ui/avatar": "registry/new-york-v4/ui/avatar.tsx",
+          "@/components/ui/button": "registry/new-york-v4/ui/button.tsx",
+          "@/lib/utils": "registry/new-york-v4/lib/utils.ts"
+        },
+        "npmAliases": {},
+        "dependencyCompatibility": [],
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/freelancer-profile-card.tsx",
+          "path": "reference/21st/packages/lavikatiyar-freelancer-profile-card/components/ui/freelancer-profile-card.tsx",
+          "bytes": 5788,
+          "sha256": "fb36b37d437eae9b4b2cf8d031f94726e50df3853fadd565dcd822fb4b622de9"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/lavikatiyar-freelancer-profile-card/demo.tsx",
+          "bytes": 1407,
+          "sha256": "814e457266d4135de4c7e0d22ed41b65b9accfa5796834584a783bc72f81e371"
+        },
+        {
+          "role": "support",
+          "target": "registry/new-york-v4/ui/avatar.tsx",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/avatar.json",
+          "registry": "reference/21st/registries/shadcn-new-york-v4-avatar.json",
+          "registryPath": "registry/new-york-v4/ui/avatar.tsx",
+          "path": "reference/21st/packages/lavikatiyar-freelancer-profile-card/registry/new-york-v4/ui/avatar.tsx",
+          "bytes": 2906,
+          "sha256": "0c5c48b8a1dff4fdc5ff9b6cb79cc9cd138682b7d86868068f571befe9675e88"
+        },
+        {
+          "role": "support",
+          "target": "registry/new-york-v4/ui/button.tsx",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/button.json",
+          "registry": "reference/21st/registries/shadcn-new-york-v4-button.json",
+          "registryPath": "registry/new-york-v4/ui/button.tsx",
+          "path": "reference/21st/packages/lavikatiyar-freelancer-profile-card/registry/new-york-v4/ui/button.tsx",
+          "bytes": 2382,
+          "sha256": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb"
+        },
+        {
+          "role": "support",
+          "target": "registry/new-york-v4/lib/utils.ts",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/utils.json",
+          "registry": "reference/21st/registries/shadcn-new-york-v4-utils.json",
+          "registryPath": "registry/new-york-v4/lib/utils.ts",
+          "path": "reference/21st/packages/lavikatiyar-freelancer-profile-card/registry/new-york-v4/lib/utils.ts",
+          "bytes": 24,
+          "sha256": "14300d758170c270c75b057f38fedb3793a5920ea872f0477e29fb131185e8a7"
+        }
+      ]
+    },
+    {
+      "id": "isaiahbjork-profile-hover-card",
+      "title": "Profile Hover Card",
+      "source": "https://21st.dev/@isaiahbjork/components/profile-hover-card",
+      "observedLicense": "MIT License",
+      "licenseEvidence": {
+        "value": "MIT License",
+        "source": "https://21st.dev/@isaiahbjork/components/profile-hover-card",
+        "method": "Observed full-page License section alongside the author registry Source link"
+      },
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-02.json",
+      "captureMethod": "Copy all files",
+      "raw": {
+        "bytes": 6892,
+        "sha256": "b5c5c57908fe912692a315bc08801015debdc1b45b3372122e47f0e3a3187393"
+      },
+      "componentImport": "@/components/ui/profile-hover-card",
+      "observedDependencies": null,
+      "registry": null,
+      "acquisitionNote": null,
+      "supportingRegistries": [
+        {
+          "path": "reference/21st/registries/isaiahbjork-profile-hover-card.json",
+          "source": "https://ui.isaiahbjork.com/profile-hover-card.json",
+          "bytes": 19785,
+          "sha256": "0c5fef8813bff89b407064a530313ca200337abdd1803694380b9dc08fec427c",
+          "declaredDependencies": [
+            "class-variance-authority",
+            "clsx",
+            "framer-motion",
+            "lucide-react",
+            "tailwind-merge",
+            "web-haptics"
+          ]
+        }
+      ],
+      "integration": {
+        "aliases": {
+          "@/components/ui/profile-hover-card-utils/button": "components/bjork-ui/primitives/button.tsx"
+        },
+        "npmAliases": {},
+        "dependencyCompatibility": [],
+        "cssRegistries": [
+          "reference/21st/registries/isaiahbjork-profile-hover-card.json"
+        ],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/profile-hover-card.tsx",
+          "path": "reference/21st/packages/isaiahbjork-profile-hover-card/components/ui/profile-hover-card.tsx",
+          "bytes": 6572,
+          "sha256": "b3ca0b5843b4787003cde45c73b61a538c97238a0f4b1d8db7501ac32df89629"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/isaiahbjork-profile-hover-card/demo.tsx",
+          "bytes": 281,
+          "sha256": "760e8229499b47c1caa0fcec0b13558523af385160ffa5933fa48ddc520ac455"
+        },
+        {
+          "role": "support",
+          "target": "components/bjork-ui/primitives/button.tsx",
+          "source": "https://ui.isaiahbjork.com/profile-hover-card.json",
+          "registry": "reference/21st/registries/isaiahbjork-profile-hover-card.json",
+          "registryPath": "components/bjork-ui/primitives/button.tsx",
+          "path": "reference/21st/packages/isaiahbjork-profile-hover-card/components/bjork-ui/primitives/button.tsx",
+          "bytes": 3952,
+          "sha256": "91b5845d6779552e24ad252ed2815f9f264d64b0378d37cfcfdc54f20b25176d"
+        },
+        {
+          "role": "support",
+          "target": "lib/utils.ts",
+          "source": "https://ui.isaiahbjork.com/profile-hover-card.json",
+          "registry": "reference/21st/registries/isaiahbjork-profile-hover-card.json",
+          "registryPath": "lib/utils.ts",
+          "path": "reference/21st/packages/isaiahbjork-profile-hover-card/lib/utils.ts",
+          "bytes": 166,
+          "sha256": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d"
+        }
+      ]
+    },
+    {
+      "id": "maudbenaddi-notched-project-card",
+      "title": "Notched Project Card",
+      "source": "https://21st.dev/@maudbenaddi/components/notched-project-card",
+      "observedLicense": "MIT License",
+      "licenseEvidence": {
+        "value": "MIT License",
+        "source": "https://21st.dev/@maudbenaddi/components/notched-project-card",
+        "method": "Observed 21st component page License section"
+      },
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-03.json",
+      "captureMethod": "Separate Component Copy code and Usage Copy controls",
+      "raw": {
+        "bytes": 8477,
+        "sha256": "09fc8edafd4e39914990b915abce046253eddf0565d2a12324d576a8e366f85f"
+      },
+      "componentImport": "@/components/ui/notched-project-card",
+      "observedDependencies": [
+        "lucide-react"
+      ],
+      "registry": null,
+      "acquisitionNote": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "npmAliases": {},
+        "dependencyCompatibility": [],
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/notched-project-card.tsx",
+          "path": "reference/21st/packages/maudbenaddi-notched-project-card/components/ui/notched-project-card.tsx",
+          "bytes": 6406,
+          "sha256": "f9d4af8b572a8b9b24a2ec7eb8b3574a86248de75b6036e96da2b9f28e0d962e"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/maudbenaddi-notched-project-card/demo.tsx",
+          "bytes": 2032,
+          "sha256": "25f881bee55159c2d03a456ff7c9462ad942ba2265369423ac1e6fd0e0617023"
+        }
+      ]
+    },
+    {
+      "id": "xubohuah-flow-button",
+      "title": "FlowButton",
+      "source": "https://21st.dev/@xubohuah/components/flow-button",
+      "observedLicense": null,
+      "licenseEvidence": null,
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-04.json",
+      "captureMethod": "Copy all files",
+      "raw": {
+        "bytes": 2042,
+        "sha256": "476f6dc20547f9c976a611862c7fa2230fa73847a4e3d8fa938dd88c32b4f14b"
+      },
+      "componentImport": "@/components/ui/flow-button",
+      "observedDependencies": null,
+      "registry": null,
+      "acquisitionNote": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "npmAliases": {},
+        "dependencyCompatibility": [],
+        "cssRegistries": [],
+        "demoExport": [
+          "default",
+          "FlowButtonDemo"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/flow-button.tsx",
+          "path": "reference/21st/packages/xubohuah-flow-button/components/ui/flow-button.tsx",
+          "bytes": 1632,
+          "sha256": "51ea98e2fbeec07accb3b74f3c6edd45b86e10ceec323d832ea84c4d6e32fb35"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/xubohuah-flow-button/demo.tsx",
+          "bytes": 371,
+          "sha256": "55c44cfcfda9fe45d1916577f13477dc1be7d1707d9f4122cfefbb4fd664c136"
+        }
+      ]
+    },
+    {
+      "id": "dillionverma-interactive-hover-button",
+      "title": "Interactive Hover Button",
+      "source": "https://21st.dev/@dillionverma/components/interactive-hover-button",
+      "observedLicense": null,
+      "licenseEvidence": null,
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-04.json",
+      "captureMethod": "Copy all files",
+      "raw": {
+        "bytes": 1750,
+        "sha256": "c3dda7950d260aa0e754b8c9994b869952a090f538cf890a46032c5bab5376e0"
+      },
+      "componentImport": "@/components/ui/interactive-hover-button",
+      "observedDependencies": null,
+      "registry": null,
+      "acquisitionNote": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "npmAliases": {},
+        "dependencyCompatibility": [],
+        "cssRegistries": [],
+        "demoExport": [
+          "InteractiveHoverButtonDemo"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/interactive-hover-button.tsx",
+          "path": "reference/21st/packages/dillionverma-interactive-hover-button/components/ui/interactive-hover-button.tsx",
+          "bytes": 1439,
+          "sha256": "7f38ae89b2da59a3d4fa37280f28806cc016c2ad65eb263b12ecdd9bcbea8648"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/dillionverma-interactive-hover-button/demo.tsx",
+          "bytes": 272,
+          "sha256": "9034646a5f9ce5b4abd7e8f3b8fe7ae6cfa3dfa683903acf031b5b456deaf482"
+        }
+      ]
+    },
+    {
+      "id": "dev-yadhakim-animated-state-icons",
+      "title": "Animated State Icons",
+      "source": "https://21st.dev/@dev.yadhakim/components/animated-state-icons",
+      "observedLicense": null,
+      "licenseEvidence": null,
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-04.json",
+      "captureMethod": "Copy all files",
+      "raw": {
+        "bytes": 15967,
+        "sha256": "1ff89294621fe747ca8b190772f90d4033fa7eabaa9ef33147effe0dca449e29"
+      },
+      "componentImport": "@/components/ui/animated-state-icons",
+      "observedDependencies": null,
+      "registry": null,
+      "acquisitionNote": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "npmAliases": {},
+        "dependencyCompatibility": [],
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/animated-state-icons.tsx",
+          "path": "reference/21st/packages/dev-yadhakim-animated-state-icons/components/ui/animated-state-icons.tsx",
+          "bytes": 15698,
+          "sha256": "0bf375882fcd8344a244d7e642e969bfe5609bab21f66a01ab1006e5f5273cf0"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/dev-yadhakim-animated-state-icons/demo.tsx",
+          "bytes": 230,
+          "sha256": "c015a31b5e93f993a89057a2e0f321c1e68b86d632baefb4c76def38f7252739"
+        }
+      ]
+    },
+    {
+      "id": "ravikatiyar162-expandable-skill-tags",
+      "title": "Expandable Skill Tags",
+      "source": "https://21st.dev/@ravikatiyar162/components/expandable-skill-tags",
+      "observedLicense": null,
+      "licenseEvidence": null,
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-05.json",
+      "captureMethod": "Separate source tabs Copy controls",
+      "raw": {
+        "bytes": 4477,
+        "sha256": "6f326c901cd85ab8d51c02e0370ce6cf8bd32deeb9cd6a4473489883aca58205"
+      },
+      "componentImport": "@/components/ui/expandable-skill-tags",
+      "observedDependencies": [
+        "framer-motion"
+      ],
+      "registry": null,
+      "acquisitionNote": "Public official shadcn support acquired independently. This does not establish the source revision used by the 21st author.",
+      "supportingRegistries": [
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-badge.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/badge.json",
+          "bytes": 2135,
+          "sha256": "0f988b37cf1c56e7ecc83b1dcf24c9af4e73ce4341da5caf2c9d9b07a551319b",
+          "declaredDependencies": [
+            "cn",
+            "radix-ui"
+          ]
+        },
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-button.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/button.json",
+          "bytes": 2795,
+          "sha256": "4b8d7d848742727973c1b088af8d15f0b628272a1316f2d2fa344e73ddff9e9c",
+          "declaredDependencies": [
+            "cn",
+            "radix-ui"
+          ]
+        },
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-utils.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/utils.json",
+          "bytes": 303,
+          "sha256": "c22651d566e943525910eb81a31a84eed9ad8ae24c6cdfa3ec609cc0fb04b0d5",
+          "declaredDependencies": [
+            "cn"
+          ]
+        }
+      ],
+      "integration": {
+        "aliases": {
+          "@/components/ui/badge": "registry/new-york-v4/ui/badge.tsx",
+          "@/components/ui/button": "registry/new-york-v4/ui/button.tsx",
+          "@/lib/utils": "registry/new-york-v4/lib/utils.ts"
+        },
+        "npmAliases": {},
+        "dependencyCompatibility": [],
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/expandable-skill-tags.tsx",
+          "path": "reference/21st/packages/ravikatiyar162-expandable-skill-tags/components/ui/expandable-skill-tags.tsx",
+          "bytes": 3116,
+          "sha256": "00a1aaf2291282f622a1ac824fbe8ba779ee77799bec723bc05e2c86f3c393d2"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/ravikatiyar162-expandable-skill-tags/demo.tsx",
+          "bytes": 1322,
+          "sha256": "697ed9fa356f9bd6183b5d7e401d84627ffdd3748ef7196722e48cbc503aaac5"
+        },
+        {
+          "role": "support",
+          "target": "registry/new-york-v4/ui/badge.tsx",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/badge.json",
+          "registry": "reference/21st/registries/shadcn-new-york-v4-badge.json",
+          "registryPath": "registry/new-york-v4/ui/badge.tsx",
+          "path": "reference/21st/packages/ravikatiyar162-expandable-skill-tags/registry/new-york-v4/ui/badge.tsx",
+          "bytes": 1766,
+          "sha256": "13a9380dfff853ee730c14a52df49f22aecd31f40f2998d7c1e7ec458b6e1650"
+        },
+        {
+          "role": "support",
+          "target": "registry/new-york-v4/ui/button.tsx",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/button.json",
+          "registry": "reference/21st/registries/shadcn-new-york-v4-button.json",
+          "registryPath": "registry/new-york-v4/ui/button.tsx",
+          "path": "reference/21st/packages/ravikatiyar162-expandable-skill-tags/registry/new-york-v4/ui/button.tsx",
+          "bytes": 2382,
+          "sha256": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb"
+        },
+        {
+          "role": "support",
+          "target": "registry/new-york-v4/lib/utils.ts",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/utils.json",
+          "registry": "reference/21st/registries/shadcn-new-york-v4-utils.json",
+          "registryPath": "registry/new-york-v4/lib/utils.ts",
+          "path": "reference/21st/packages/ravikatiyar162-expandable-skill-tags/registry/new-york-v4/lib/utils.ts",
+          "bytes": 24,
+          "sha256": "14300d758170c270c75b057f38fedb3793a5920ea872f0477e29fb131185e8a7"
+        }
+      ]
+    },
+    {
+      "id": "jatin-yadav05-skills-showcase",
+      "title": "Skills Showcase",
+      "source": "https://21st.dev/@jatin-yadav05/components/skills-showcase",
+      "observedLicense": null,
+      "licenseEvidence": null,
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-05.json",
+      "captureMethod": "Separate source tabs Copy controls",
+      "raw": {
+        "bytes": 5533,
+        "sha256": "d07ffebb0fe1d05cf7985166a9699a6c6f14c7de3507c42f74927123ba91a0b8"
+      },
+      "componentImport": "@/components/ui/skills-showcase",
+      "observedDependencies": null,
+      "registry": null,
+      "acquisitionNote": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "npmAliases": {},
+        "dependencyCompatibility": [],
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/skills-showcase.tsx",
+          "path": "reference/21st/packages/jatin-yadav05-skills-showcase/components/ui/skills-showcase.tsx",
+          "bytes": 5161,
+          "sha256": "1498d0360adc8a0a0110cc5473520c31a4f3dbd937decfb431d4e28b5594e881"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/jatin-yadav05-skills-showcase/demo.tsx",
+          "bytes": 333,
+          "sha256": "791d8679a62090eef64c65f1665b3536b4cd89d2a318831a69c61da11229a5e5"
+        }
+      ]
+    },
+    {
+      "id": "olovajs-orbiting-skills",
+      "title": "Orbiting Skills",
+      "source": "https://21st.dev/@olovajs/components/orbiting-skills",
+      "observedLicense": null,
+      "licenseEvidence": null,
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-05.json",
+      "captureMethod": "Separate source tabs Copy controls",
+      "raw": {
+        "bytes": 13473,
+        "sha256": "dee64170bce41006b4ca0a2074066141909a96f4771c3c5157c0f8f5c00b4323"
+      },
+      "componentImport": "@/components/ui/orbiting-skills",
+      "observedDependencies": null,
+      "registry": null,
+      "acquisitionNote": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "npmAliases": {},
+        "dependencyCompatibility": [],
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/orbiting-skills.tsx",
+          "path": "reference/21st/packages/olovajs-orbiting-skills/components/ui/orbiting-skills.tsx",
+          "bytes": 13303,
+          "sha256": "851d7bc78766dd6f2b5a5ac2d1e086ca531c0af134ec035be4ab836f9d3062a2"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/olovajs-orbiting-skills/demo.tsx",
+          "bytes": 131,
+          "sha256": "4ff4ee678a921d578e846ed8913fdf70398ed863900333180123d76afb3a1d05"
+        }
+      ]
+    },
+    {
+      "id": "jatin-yadav05-project-showcase",
+      "title": "Project Showcase",
+      "source": "https://21st.dev/@jatin-yadav05/components/project-showcase",
+      "observedLicense": null,
+      "licenseEvidence": null,
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-06.json",
+      "captureMethod": "Separate source tabs Copy controls",
+      "raw": {
+        "bytes": 7845,
+        "sha256": "3bd9f4748f78da6acd0961a2a2d47ce75bc13e8f1884bfa08b77320426619eb0"
+      },
+      "componentImport": "@/components/ui/project-showcase",
+      "observedDependencies": [
+        "lucide-react"
+      ],
+      "registry": null,
+      "acquisitionNote": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "npmAliases": {},
+        "dependencyCompatibility": [],
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/project-showcase.tsx",
+          "path": "reference/21st/packages/jatin-yadav05-project-showcase/components/ui/project-showcase.tsx",
+          "bytes": 7550,
+          "sha256": "25173850f2aae79b6d2a35033a9594b9ccc6803072d60145a9cb98d09bd04324"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/jatin-yadav05-project-showcase/demo.tsx",
+          "bytes": 256,
+          "sha256": "80525ebe8b6cc184ccec414a35e90c40276cd63f73beb6aab334b7b08dc676fd"
+        }
+      ]
+    },
+    {
+      "id": "arunachalam-profile-card-testimonial-carousel",
+      "title": "Profile Card Testimonial Carousel",
+      "source": "https://21st.dev/@arunachalam/components/profile-card-testimonial-carousel",
+      "observedLicense": null,
+      "licenseEvidence": null,
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-06.json",
+      "captureMethod": "Separate source tabs Copy controls",
+      "raw": {
+        "bytes": 10245,
+        "sha256": "e6462c31587126a8e388c416ef98143147c2bdc0226bd383c7f4784f69914f48"
+      },
+      "componentImport": "@/components/ui/profile-card-testimonial-carousel",
+      "observedDependencies": [
+        "next",
+        "lucide-react",
+        "framer-motion"
+      ],
+      "registry": null,
+      "acquisitionNote": null,
+      "supportingRegistries": [],
+      "integration": {
+        "aliases": {},
+        "npmAliases": {
+          "lucide-react": "lucide-react-originals"
+        },
+        "dependencyCompatibility": [
+          {
+            "requestedModule": "lucide-react",
+            "runtimeAlias": "lucide-react-originals",
+            "package": "lucide-react",
+            "version": "0.468.0",
+            "source": "https://registry.npmjs.org/lucide-react/0.468.0",
+            "reason": "The first production build found missing Github, Linkedin, Twitter and Youtube brand exports in the installed main lucide-react 1.83.0. Only these two original packages bind to the compatible alias; original imports and the main dependency stay unchanged."
+          }
+        ],
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/profile-card-testimonial-carousel.tsx",
+          "path": "reference/21st/packages/arunachalam-profile-card-testimonial-carousel/components/ui/profile-card-testimonial-carousel.tsx",
+          "bytes": 9937,
+          "sha256": "92a5b93b55be40ade49e35aa6db9364d144afec865b4a9d03432ead6b9826c98"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/arunachalam-profile-card-testimonial-carousel/demo.tsx",
+          "bytes": 269,
+          "sha256": "c2f9698f5c52daa809f15f551a2b5a879996f9682d4c73f0b6967b070bc59fab"
+        }
+      ]
+    },
+    {
+      "id": "skyleen77-flip-card",
+      "title": "Flip Card",
+      "source": "https://21st.dev/@skyleen77/components/flip-card",
+      "observedLicense": "MIT License",
+      "licenseEvidence": {
+        "value": "MIT License",
+        "source": "https://21st.dev/@skyleen77/components/flip-card",
+        "method": "Observed 21st component page License section"
+      },
+      "saved": true,
+      "capture": "reference/21st/originals/capture-batch-06.json",
+      "captureMethod": "Separate source tabs Copy controls",
+      "raw": {
+        "bytes": 5239,
+        "sha256": "4465fe32d2b400e2e034f81b513f6c1395c48dfd40e1686d48034e6d4b2faee4"
+      },
+      "componentImport": "@/components/ui/flip-card",
+      "observedDependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registry": "https://animate-ui.com/r/components-community-flip-card.json",
+      "acquisitionNote": "The observed Animate UI registry corroborates the primary component but supplies no Button. The Button is independent public official shadcn integration support; the copied primary component remains canonical.",
+      "supportingRegistries": [
+        {
+          "path": "reference/21st/registries/animate-ui-flip-card.json",
+          "source": "https://animate-ui.com/r/components-community-flip-card.json",
+          "bytes": 5282,
+          "sha256": "4ba0f67b9fd2f9c37a0c63bcf4184fc9742181b3a2c21ead23b65b6876b2cee3",
+          "declaredDependencies": [
+            "motion",
+            "class-variance-authority",
+            "lucide-react"
+          ]
+        },
+        {
+          "path": "reference/21st/registries/shadcn-new-york-v4-button.json",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/button.json",
+          "bytes": 2795,
+          "sha256": "4b8d7d848742727973c1b088af8d15f0b628272a1316f2d2fa344e73ddff9e9c",
+          "declaredDependencies": [
+            "cn",
+            "radix-ui"
+          ]
+        }
+      ],
+      "integration": {
+        "aliases": {
+          "@/components/ui/button": "registry/new-york-v4/ui/button.tsx"
+        },
+        "npmAliases": {
+          "lucide-react": "lucide-react-originals"
+        },
+        "dependencyCompatibility": [
+          {
+            "requestedModule": "lucide-react",
+            "runtimeAlias": "lucide-react-originals",
+            "package": "lucide-react",
+            "version": "0.468.0",
+            "source": "https://registry.npmjs.org/lucide-react/0.468.0",
+            "reason": "The first production build found missing Github, Linkedin, Twitter and Youtube brand exports in the installed main lucide-react 1.83.0. Only these two original packages bind to the compatible alias; original imports and the main dependency stay unchanged."
+          }
+        ],
+        "cssRegistries": [],
+        "demoExport": [
+          "default"
+        ]
+      },
+      "files": [
+        {
+          "role": "component",
+          "target": "components/ui/flip-card.tsx",
+          "path": "reference/21st/packages/skyleen77-flip-card/components/ui/flip-card.tsx",
+          "bytes": 4555,
+          "sha256": "f9e8bdbe8ce37f5a8e68bc7fed304090b19f3da8bddd35a2c32e3134081e1c76"
+        },
+        {
+          "role": "demo",
+          "target": "demo.tsx",
+          "path": "reference/21st/packages/skyleen77-flip-card/demo.tsx",
+          "bytes": 645,
+          "sha256": "1d57e7bd2bdb7a2f7d41172bf4e2d5ae8d22e6b8b1dfaf4d14ee500a50657057"
+        },
+        {
+          "role": "support",
+          "target": "registry/new-york-v4/ui/button.tsx",
+          "source": "https://ui.shadcn.com/r/styles/new-york-v4/button.json",
+          "registry": "reference/21st/registries/shadcn-new-york-v4-button.json",
+          "registryPath": "registry/new-york-v4/ui/button.tsx",
+          "path": "reference/21st/packages/skyleen77-flip-card/registry/new-york-v4/ui/button.tsx",
+          "bytes": 2382,
+          "sha256": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb"
+        }
+      ]
+    }
+  ]
+}

@@ -29,9 +29,7 @@ test("the complete canonical journal renders all headings, anchors, images and t
 
 test("source-relative links resolve against docs, while images use published paths", () => {
     assert.equal(journalDestination("content-sources.md"), "https://github.com/hslcrb/iris-theme/blob/main/docs/content-sources.md");
-    assert.equal(journalDestination("../lib/content.ts#test"), "https://github.com/hslcrb/iris-theme/blob/b346d8b2dd27405d4935f70c194716965811bbee/lib/content.ts#test");
-    assert.equal(journalDestination("../lib/blog.ts"), "https://github.com/hslcrb/iris-theme/blob/main/lib/blog.ts");
-    assert.equal(journalDestination("https://github.com/hslcrb/iris-theme/blob/main/components/iris-experience.tsx"), "https://github.com/hslcrb/iris-theme/blob/b346d8b2dd27405d4935f70c194716965811bbee/components/iris-experience.tsx");
+    assert.equal(journalDestination("../lib/content.ts#test"), "https://github.com/hslcrb/iris-theme/blob/main/lib/content.ts#test");
     assert.equal(journalDestination("images/development/initial-portal.png", true), "/images/development/initial-portal.png");
     assert.equal(journalDestination("#original-portal"), "#original-portal");
     assert.equal(journalDestination("https://rhee.life/"), "https://rhee.life/");
@@ -92,7 +90,8 @@ test("the canonical index reaches every task once and leaves the long-form sourc
     const allIds = taskGroups.flatMap(({ tasks }) => tasks.map(({ id }) => id));
     assert.equal(allIds.length, new Set(allIds).size);
     assert.equal(allIds.length, headings.filter(({ depth }) => depth === 3).length);
-    assert.ok(taskGroups.some(({ date }) => date === "12 December 2026"));
+    assert.ok(taskGroups.some(({ date }) => date === "29 November 2026"));
+    assert.ok(taskGroups.some(({ date }) => date === "30 November 2026"));
     assert.ok(html.includes('id="recorded-commit-sequence"'));
 });
 
