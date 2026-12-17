@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 6ceebb8ab425b11b57e6ea6fa1ba93812cc79690 -->
+<!-- announcement:revision 5a1de7064c263687fe3746c6c64d933821adb1f2 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -8445,6 +8445,35 @@ After the journal changed, a direct Next.js build refused the stale article. We 
 ![렌즈가 화면을 채우기 직전 정면을 바라보는 카메라](images/development/atlas-20261217-camera.jpg)
 
 개발기를 고친 뒤 Next.js 빌드를 바로 실행하자 이전 글이 남아 있어 빌드가 멈췄다. 수정본을 등록하고 `npm run prepare:journal`로 다시 생성한 뒤 `npm run build`로 전체 과정을 확인했다. 검사 166개를 통과했고 정적 페이지 48개가 만들어졌다. 타입 검사도 통과했다. 린트에는 `diagonal-review-drift.tsx`의 기존 경고 두 건이 남았다. Chromium의 렌더링에는 SwiftShader를 썼다. 캡처로 확인한 범위는 로컬 화면과 배치다. 실물 휴대폰에서의 성능과 운영 사이트 반영 여부는 별도로 확인해야 한다.
+<!-- journal:end -->
+
+<a id="motion-atlas-delivery-20261217"></a>
+<!-- announcement:entry {"anchor":"motion-atlas-delivery-20261217","en":"Motion Atlas is live. Follow a photograph of Gwangan Bridge through fourteen scenes.","ko":"광안대교 사진으로 시작하는 이호세의 모션 아틀라스를 공개했습니다. 열네 장면과 제작 과정을 만나 보세요."} -->
+<!-- journal:en -->
+<!-- announcement:record {"en":"How we checked that all seven 3D files reached the live exhibition.","ko":"운영 사이트에 일곱 개의 3D 파일이 온전히 도착했는지 확인한 과정입니다."} -->
+### December 17, 2026 · Did the camera reach the last scene?
+
+The opening image in [Motion Atlas](https://iristheme.rhee.life/third-portfolio/motion-atlas/) can travel on its own. A visitor sees the photograph of Gwangan Bridge long before the page asks for the camera in the last chapter. Even if that request fails, an illustration holds its place. That was a deliberate choice in [the studio](#motion-atlas-blender-20261217). It also meant that a successful request for the opening page told us very little about the lens.
+
+After the owner asked us to integrate the work, we opened [issue 105](https://github.com/hslcrb/iris-theme/issues/105) to follow the files all the way to the public address. The [review of PR 104](https://github.com/hslcrb/iris-theme/pull/104#pullrequestreview-6384413313) covers the first rendered frame, the return trip through the animation and the last link under reduced motion. We checked all 48 paths against the reviewed branch and merged the three commits. The resulting [source](https://github.com/hslcrb/iris-theme/commit/74addc01944844ddcf77eb306bf5bf34ea73f917) had the same Git tree as the review.
+
+During the build the site still served the previous version. We waited for Cloudflare to finish, then compared the version in the deployment log with the one receiving traffic. At 12:13 KST they matched. We took the script names from the live page and its route data. The first twelve scripts and styles led us to five more scripts, including the module that asks for the models.
+
+We downloaded the seven models from the public site and compared every byte to the files in the repository. The camera weighed 366,076 bytes. The complete set came to 3,063,164 bytes. The five prints, six journal images and the previous entry in all three editions of the reader also matched. All 41 requests returned HTTP 200. These checks establish what reached the public address. The touch and motion tests in the previous entry ran locally in Chromium. Performance on a physical phone remains unmeasured.
+
+The [deployment record](https://github.com/hslcrb/iris-theme/blob/main/docs/deployment.md#motion-atlas-20261217) identifies the first live version. The [verification record](https://github.com/hslcrb/iris-theme/blob/main/docs/verification.md#motion-atlas-20261217) lists the file digests. Publishing this account triggers another build, so [the issue](https://github.com/hslcrb/iris-theme/issues/105) carries the final readback.
+<!-- journal:ko -->
+### 2026년 12월 17일 · 마지막 장면까지 카메라가 도착했을까
+
+[모션 아틀라스](https://iristheme.rhee.life/third-portfolio/motion-atlas/)를 열면 광안대교 사진이 먼저 보인다. 마지막 장의 카메라를 불러오는 건 한참 뒤다. 파일을 받지 못해도 그 자리에 그림이 남는다. [제작 과정](#motion-atlas-blender-20261217)에서 의도한 동작이다. 덕분에 첫 화면을 여는 것만으로는 마지막 장의 렌즈가 제대로 도착했는지 알기 어려웠다.
+
+병합 요청을 받고 [이슈 105](https://github.com/hslcrb/iris-theme/issues/105)를 열어 운영 주소까지 파일을 따라가기로 했다. [PR 104 리뷰](https://github.com/hslcrb/iris-theme/pull/104#pullrequestreview-6384413313)에는 첫 프레임이 그려지는 시점과 애니메이션을 거꾸로 돌렸을 때의 자세, 모션 줄이기를 켜고 마지막 링크에 닿는 과정을 남겼다. 검토한 브랜치와 변경 경로 48개를 대조한 다음 커밋 세 개를 병합했다. [병합된 소스](https://github.com/hslcrb/iris-theme/commit/74addc01944844ddcf77eb306bf5bf34ea73f917)의 Git 트리가 검토본과 일치했다.
+
+빌드 중에는 이전 버전이 계속 서비스됐다. Cloudflare 작업이 끝나기를 기다렸다가 배포 로그에 적힌 버전과 실제 트래픽을 받는 버전을 대조했다. 한국 시각 낮 12시 13분에 두 값이 일치했다. 운영 페이지와 경로 데이터에서 스크립트 이름을 읽었다. 처음 불러오는 스크립트와 스타일시트 열두 개를 따라가니 스크립트 다섯 개가 더 나왔다. 여기에 모델을 요청하는 모듈이 있었다.
+
+운영 주소에서 모델 일곱 개를 내려받아 저장소의 원본과 한 바이트씩 대조했다. 카메라는 366,076바이트, 일곱 파일을 합치면 3,063,164바이트였다. 작업 이미지 다섯 장과 개발기 이미지 여섯 장, 기본·영어·한국어 세 경로에 실린 앞 글의 본문도 일치했다. 요청 41건 모두 HTTP 200으로 응답했다. 여기서 확인한 범위는 운영 주소에 도착한 파일까지다. 앞 글의 터치와 모션 검사는 로컬 Chromium에서 진행했다. 실물 휴대폰에서의 성능은 아직 측정하지 않았다.
+
+[배포 기록](https://github.com/hslcrb/iris-theme/blob/main/docs/deployment.md#motion-atlas-20261217)에 첫 운영 버전을, [검증 기록](https://github.com/hslcrb/iris-theme/blob/main/docs/verification.md#motion-atlas-20261217)에 파일별 해시를 남겼다. 이 글을 공개하면 빌드가 한 번 더 실행되므로 마지막 확인 결과는 [이슈](https://github.com/hslcrb/iris-theme/issues/105)에 이어서 남긴다.
 <!-- journal:end -->
 
 ## Recorded commit sequence

@@ -1508,3 +1508,38 @@ The user rejected the personalized result despite its earlier automated checks. 
 Compared the known historical browser-verified source 0a159e9b101c1f6605bdd7cd00a37cbb7de8ce5f to main b2e0aea0b5ee8ab4998727dce634eec4660cd608 by the complete recursive Git trees. Both trees were untruncated. All 3,108 files outside docs matched; the only differences were the canonical journal, deployment and verification records, and the later poster photograph. The latest main had zero open pull requests and a successful native deployment at the recorded readback. Direct live HTML retrieval from this execution environment failed, and current browser motion was not independently observed. The user's missing-motion report remains unresolved by those checks.
 
 한국어 확인. 당시 브라우저에서 검증된 원천과 최신 main의 앱 소스가 동일하다는 사실은 현재 모션 정상 동작의 증거가 아니다. 소스 복사 및 재배포를 진행하되 실제 사용자 증상을 확인하지 못한 점을 명시한다.
+
+<a id="motion-atlas-20261217"></a>
+
+## Motion Atlas · 17 December 2026
+
+[PR 104](https://github.com/hslcrb/iris-theme/pull/104) merged as [74addc01944844ddcf77eb306bf5bf34ea73f917](https://github.com/hslcrb/iris-theme/commit/74addc01944844ddcf77eb306bf5bf34ea73f917). The reviewed and merged Git trees matched across all 48 changed paths. The [first release](https://github.com/hslcrb/iris-theme/blob/main/docs/deployment.md#motion-atlas-20261217) ran through the native main trigger.
+
+| Check | Result |
+| --- | --- |
+| Reviewed branch and first native build | 166 passing tests each, 48 static pages, zero lint errors, two existing warnings |
+| Article compiler | 565 headings per language, zero untranslated source fragments reported |
+| Motion Atlas export | 14 scenes, 9 initial scripts, 3 stylesheets, 7 models |
+| Local interaction work before merge | Chromium with SwiftShader at 1360 × 820 and 390 × 844, 26 sampled positions per viewport, eight project dialogs, portrait drag and context recovery, reduced motion and fallback checks |
+| Production HTTPS at 12:13:47 KST | 41 responses with HTTP 200 |
+| Page and routing | 14 ordered scene markers, owner name and ASCII LAND present, both Next route payloads nonempty |
+| Runtime | 12 JS and CSS files discovered in the public page and route data, then five asynchronous chunks including the model loader |
+| Art and evidence | 5 print sources and 6 journal images equal to the repository bytes |
+| Journal | The [studio article](https://iristheme.rhee.life/development/ko/#motion-atlas-blender-20261217) from its anchor through the text before the commit ledger matched the local export at the default, English and Korean routes |
+| Models | All 7 responses carried `model/gltf-binary`, started with the glTF signature and matched their source bytes |
+
+The following SHA-256 values come from the public response bodies under [the exhibition](https://iristheme.rhee.life/third-portfolio/motion-atlas/). The model set totalled 3,063,164 bytes.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `bottle.glb` | 256564 | `3afce6ac0b5ac00c7be13a9705a1b5fd0078863d20e2d275717c249a7d6c590b` |
+| `camera.glb` | 366076 | `aeffdfe748474f69d5da061cd014564f752cfff3685f3c9a68868ea913549f1c` |
+| `iris.glb` | 152312 | `b3e37e70a43274d464180c9aca9ab3e599819a3c9233cfb367c3827f3c232e21` |
+| `kitchen.glb` | 311724 | `100bff5fa2d6496afc1301611aba4370195c627e6d8c1615beec97a8d9c395ec` |
+| `portrait.glb` | 1596984 | `9e1cb5733e5e6ec68c86c11c92c5f041f799992719daec7cdc0b16a5fba727bf` |
+| `prism.glb` | 4312 | `ba8c092a555141175c4b2075f03eb9ad04c6f05e2a5993a84904d96ba9acf618` |
+| `tower.glb` | 375192 | `b1e6a899a7ecb664cc902b0454232762effd32a220154fb04ee9aa1216a88b11` |
+
+These observations describe the first deployment. Publishing the [English](https://iristheme.rhee.life/development/en/#motion-atlas-delivery-20261217) and [Korean](https://iristheme.rhee.life/development/ko/#motion-atlas-delivery-20261217) follow-up creates a new build. [Issue 105](https://github.com/hslcrb/iris-theme/issues/105) records its independent confirmation.
+
+첫 배포에서 카메라를 포함한 일곱 모델의 원본과 운영 파일이 일치했다. 웹 화면 조작은 로컬 Chromium에서, 운영 파일 전달은 HTTPS로 확인했다. 실물 휴대폰의 그래픽 성능은 측정하지 않았다.
