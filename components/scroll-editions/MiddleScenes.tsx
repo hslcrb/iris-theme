@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSceneSeek } from "./useSceneSeek";
+import { AtlasObject } from "./AtlasObject";
+import { atlasWorks } from "./atlas-works";
 import { paintLens } from "./mechanical-eye";
 import "./middle-scenes.css";
 
@@ -21,16 +23,18 @@ function curve(value: number, points: readonly (readonly [number, number])[]) {
     }
     return points[points.length - 1][1];
 }
-const residences = [
-    ["Lumen Residence", "villa", "$ 840,000"],
-    ["Sage Terrace", "retreat", "$ 720,000"],
-    ["Cedar Retreat", "garden", "$ 695,000"],
-    ["Stonewood House", "loft", "$ 915,000"],
+const prints = "/third-portfolio/motion-atlas/prints/";
+const views = [
+    ["Woljeonggyo", "woljeonggyo.webp", "Dusk at the bridge", "Gyeongju · 3D still"],
+    ["Songdaemal", "songdaemal.webp", "Light on the reef", "Gyeongju · 3D still"],
+    ["Gwangan Bridge", "boat.webp", "From the boat", "Busan · Photograph"],
+    ["ASCII LAND", "gwangan.jpg", "A sky in type", "Busan · Reconstruction"],
 ];
+const viewImage = (file: string) => ({ backgroundImage: `url("${prints + file}")` });
 
 function Tower() {
     return (
-        <svg className="me-tower" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true">
+        <svg viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true">
             <defs>
                 <linearGradient id="me-tower-steel">
                     <stop stopColor="#101931" />
@@ -58,7 +62,7 @@ function Tower() {
     );
 }
 
-export function Five({ progress: p }: Scene) {
+export function Five({ progress: p, active }: Scene) {
     const seek = useSceneSeek();
     const [detail, setDetail] = useState<number | null>(null);
     const frame = p * 209;
@@ -67,7 +71,7 @@ export function Five({ progress: p }: Scene) {
     const title = phase(frame, 47, 69) * (1 - phase(frame, 116, 132));
     const nav = phase(frame, 24, 33);
     const cards = phase(frame, 158, 175);
-    const selected = detail === null ? null : residences[detail];
+    const selected = detail === null ? null : views[detail];
     return (
         <div className="me-stage me-estate">
             <div className="me-estate-backdrop" style={{ opacity: 1 - room }} />
@@ -82,7 +86,7 @@ export function Five({ progress: p }: Scene) {
                 }}
             >
                 <div className="me-city" />
-                <Tower />
+                <div className="me-tower"><Tower /><AtlasObject subject="tower" active={active} pose={p} /></div>
                 <div className="me-view-pane" style={{ opacity: room }} />
             </div>
             <div
@@ -105,9 +109,9 @@ export function Five({ progress: p }: Scene) {
                 ))}
             </div>
             <div className="me-estate-head" style={{ opacity: nav }} inert={nav < 0.4}>
-                <strong>VERANE</strong>
+                <strong>IRIS</strong>
                 <div>
-                    {["Home", "Overview", "Property List", "Featured"].map((s, i) => (
+                    {["Skyline", "Light", "Views", "Bridge"].map((s, i) => (
                         <button
                             key={s}
                             onClick={() => {
@@ -119,30 +123,30 @@ export function Five({ progress: p }: Scene) {
                         </button>
                     ))}
                 </div>
-                <span>◎ &nbsp; Eng</span>
+                <span>◎ &nbsp; 05</span>
             </div>
             <div
                 className="me-estate-notes"
                 style={{ opacity: phase(frame, 76, 88) * (1 - phase(frame, 115, 127)) }}
             >
-                <i style={background("villa")} />
+                <i style={viewImage("woljeonggyo.webp")} />
                 <span>
-                    Shape Your
+                    Walk to the
                     <br />
-                    Future.
+                    sea.
                 </span>
                 <small>
-                    Discover remarkable homes and towers set over a calm landscape. From quiet garden villas to
-                    lively sky suites with sweeping views, find the place that fits.
+                    In my model of Gyeongju, I wanted to walk from a tiled roof to the coast. I kept pulling
+                    the camera back until I could see the route.
                 </small>
             </div>
             <div className="me-invest" style={{ opacity: title, transform: `translateY(${(1 - title) * 45}%)` }}>
-                <em>Invest in</em>
+                <em>Read the</em>
                 <div>
                     SKY<span>LINE</span>
                 </div>
             </div>
-            {residences.map(([name, img, price], i) => (
+            {views.map(([name, img, caption, medium], i) => (
                 <button
                     key={name}
                     className={`me-house me-house-${i}`}
@@ -150,19 +154,19 @@ export function Five({ progress: p }: Scene) {
                     tabIndex={cards > 0.8 ? 0 : -1}
                     onClick={() => setDetail(i)}
                 >
-                    <i style={background(img)} />
+                    <i style={viewImage(img)} />
                     <b>{name}</b>
-                    <small>{price}</small>
-                    <span>⌂ &nbsp; 3 &nbsp; | &nbsp; 2 baths</span>
+                    <small>{caption}</small>
+                    <span>{medium}</span>
                 </button>
             ))}
             {selected && room > 0.9 && (
                 <button
                     className="me-estate-detail"
                     onClick={() => setDetail(null)}
-                    aria-label="Close residence details"
+                    aria-label="Close image"
                 >
-                    <i style={background(selected[1])} />
+                    <i style={viewImage(selected[1])} />
                     <strong>{selected[0]}</strong>
                     <span>{selected[2]} &nbsp; · &nbsp; Close ×</span>
                 </button>
@@ -191,7 +195,7 @@ const prismKeys = [
     [160, 1],
 ] as const;
 const palette = ["#ff3127", "#ff9123", "#fff328", "#8dff2a", "#0dffc6", "#12cfff", "#2075ff", "#5330ff"];
-export function Six({ progress }: Scene) {
+export function Six({ progress, active }: Scene) {
     const seek = useSceneSeek();
     const [point, setPoint] = useState<number | null>(null);
     const [panel, setPanel] = useState<"Docs" | "Palettes" | null>(null);
@@ -219,7 +223,7 @@ export function Six({ progress }: Scene) {
         >
             <div className="me-prism-header">
                 <span>
-                    ▲ &nbsp; / &nbsp; <b>halo</b>
+                    ▲ &nbsp; / &nbsp; <b>iris</b>
                 </span>
                 <button aria-expanded={panel === "Docs"} onClick={() => setPanel(panel === "Docs" ? null : "Docs")}>
                     Docs
@@ -239,8 +243,8 @@ export function Six({ progress }: Scene) {
                     <b>{panel}</b>
                     {panel === "Docs" ? (
                         <p>
-                            Scroll to trace the ray through the glass. Move the pointer up and down to bend the
-                            light.
+                            I drew the beam in eight bands and placed it across a glass prism. Scroll to follow
+                            its path, or choose a colour to jump to a frame.
                         </p>
                     ) : (
                         <div>
@@ -261,16 +265,17 @@ export function Six({ progress }: Scene) {
                 </aside>
             )}
             <div className="me-prism-copy">
-                <h2>halo</h2>
+                <h2>iris</h2>
                 <p>
-                    The P3 palette kit,
+                    One ray of light,
                     <br />
-                    crafted for screens.
+                    eight bands of colour.
                 </p>
-                <small>Tokens &nbsp; CSS &nbsp; Figma &nbsp; API</small>
+                <small>IRIS &nbsp; / &nbsp; Light study &nbsp; 06</small>
                 <hr />
-                <small>Install halo in any site, then run halo.</small>
+                <small>Move up or down to bend the beam.</small>
             </div>
+            <div className="me-prism-housing"><AtlasObject subject="prism" active={active} pose={angle} /></div>
             <svg className="me-prism-optics" viewBox="0 0 720 438" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
                     <linearGradient id="me-glass-a" x2=".92" y2=".95">
@@ -292,6 +297,7 @@ export function Six({ progress }: Scene) {
                         <feGaussianBlur stdDeviation="3.5" />
                     </filter>
                 </defs>
+                <g className="me-glass-fallback">
                 <path d="M477 64 624 319 331 319Z" fill="url(#me-glass-a)" stroke="#676568" strokeWidth="1.2" />
                 <path d="M477 88 603 304 352 304Z" fill="url(#me-glass-b)" stroke="#363536" strokeWidth="3" />
                 <path d="M331 319 352 304 603 304 624 319Z" fill="#94949e" opacity=".3" />
@@ -300,6 +306,7 @@ export function Six({ progress }: Scene) {
                     fill="#c1c1c4"
                     opacity=".42"
                 />
+                </g>
                 <g style={{ mixBlendMode: "screen" }}>
                     <path
                         d={light}
@@ -332,7 +339,7 @@ export function Six({ progress }: Scene) {
                     />
                 </g>
                 <path
-                    d="M478 64 622 318 M333 318 466 88"
+                    className="me-glass-fallback" d="M478 64 622 318 M333 318 466 88"
                     stroke="#bbb6bd"
                     strokeWidth="1.1"
                     fill="none"
@@ -343,25 +350,15 @@ export function Six({ progress }: Scene) {
     );
 }
 
-const works = [
-    ["Motion", "/third-portfolio/projects/hetras/01-product.webp"],
-    ["Chimères", photo("portrait")],
-    ["Try The Look", "/images/portfolio/hetras-desktop.webp"],
-    ["Show Reel", "/images/portfolio/sejong-home-ilmu.webp"],
-    ["Identity System", "/images/portfolio/figma-hetras-before.webp"],
-    ["Orbit Study", photo("helmet")],
-    ["Digital Room", photo("loft")],
-    ["Editions", "/images/portfolio/sejong-programs.webp"],
-    ["Motion Design", "/images/portfolio/figma-hetras-scents.webp"],
-    ["River Walk", photo("river")],
-    ["Soft Structures", photo("villa")],
-    ["Midnight", photo("rock")],
-];
+// Use photographs, renders and process plates in pairs. The index opens the corresponding work.
+const works = atlasWorks.flatMap(work => work.pair.flatMap(print =>
+    print.src && !print.src.endsWith(".png") ? [{ title: print.caption, url: print.src, work }] : [],
+));
 const orbitTiles = Array.from({ length: 32 }, (_, i) => {
     const y = 1 - (2 * (i + 0.5)) / 32;
     return { y, r: Math.sqrt(1 - y * y), angle: i * Math.PI * (3 - Math.sqrt(5)) };
 });
-export function Seven({ progress: p }: Scene) {
+export function Seven({ progress: p, active }: Scene) {
     const seek = useSceneSeek();
     const frame = p * 209;
     const opening = 1 - phase(frame, 39, 54);
@@ -385,7 +382,7 @@ export function Seven({ progress: p }: Scene) {
                 className="me-orbit-mark"
                 style={{ opacity: (1 - phase(frame, 15, 26)) * (0.3 + 0.7 * phase(frame, 0, 8)) }}
             >
-                KR.ST
+                IRIS
             </span>
             <div
                 className="me-orbit-sides"
@@ -395,8 +392,8 @@ export function Seven({ progress: p }: Scene) {
                         phase(frame, 55, 64) * (1 - phase(frame, 79, 89)),
                 }}
             >
-                <span>Est. Seoul</span>
-                <span>Motion &amp; Brand Designer</span>
+                <span>Suwon, Korea</span>
+                <span>Hose Rhee · Design &amp; code</span>
             </div>
             <div className="me-orbit-space" style={{ opacity: orbitOpacity }}>
                 {orbitTiles.map(({ angle, y, r }, i) => {
@@ -414,7 +411,7 @@ export function Seven({ progress: p }: Scene) {
                                 width: `${(2.5 + (z + 1) * 2.4) * (1 - 0.14 * opening)}%`,
                                 zIndex: Math.round((z + 1) * 100),
                                 opacity: phase(frame, 12 + i * 0.6, 20 + i * 0.6) * (0.53 + (0.47 * (z + 1)) / 2),
-                                backgroundImage: `url("${works[i % works.length][1]}")`,
+                                backgroundImage: `url("${works[i % works.length].url}")`,
                             }}
                         />
                     );
@@ -425,14 +422,14 @@ export function Seven({ progress: p }: Scene) {
                 style={{ opacity: grid, transform: `translateY(-${shift * 93}cqh)` }}
                 inert={grid < 0.2}
             >
-                <small>A Curated Selection of Motion and Interactive Sites.</small>
+                <small>Choose a print to open the project.</small>
                 <div>
-                    {works.map(([title, url], i) => (
-                        <button key={title} onClick={() => seek(0.7)}>
+                    {works.map(({title, url, work}) => (
+                        <a key={title} href={work.href} target="_blank" rel="noopener noreferrer">
                             <i style={{ backgroundImage: `url("${url}")` }} />
                             <b>{title}</b>
-                            <small>{i % 2 ? "Independent" : "Motion"}, 2026</small>
-                        </button>
+                            <small>{work.medium} ↗</small>
+                        </a>
                     ))}
                 </div>
             </div>
@@ -440,10 +437,10 @@ export function Seven({ progress: p }: Scene) {
                 className="me-orbit-statement"
                 style={{ opacity: statement, transform: `translateX(-${about * 47}%)` }}
             >
-                Shaping quiet systems into
+                I can still hear the boat.
                 <br />
-                restless, precise and wildly kinetic
-                <br /> Motion<sup>®</sup> that people remember.<small>Currently at Independent Studio</small>
+                So I took the lights on the bridge
+                <br /> and set them in type.<small>ASCII LAND · Busan, 15 October 2025</small>
             </div>
             <div
                 className="me-orbit-about"
@@ -453,37 +450,37 @@ export function Seven({ progress: p }: Scene) {
                     Profile
                     <br />
                     <b>
-                        Designer, creative developer
+                        Hose Rhee · Suwon
                         <br />
-                        and curious observer.
+                        Designer and developer.
                     </b>
                 </span>
                 <span>
-                    Manifesto &nbsp; FI:01
+                    At Hanbom High
                     <br />
-                    <em>I</em>
+                    <em>Noon</em>
                     <br />
-                    Tools change every season.
+                    What’s for lunch?
                     <br />
-                    The habit of looking stays.
+                    I built a tool to answer that.
                 </span>
                 <span>
                     Selected notes
                     <br />
-                    01 &nbsp; Sites of the Day
+                    01 &nbsp; Hanbom Data
                     <br />
-                    02 &nbsp; Motion awards
+                    02 &nbsp; Gyeongju in 3D
                     <br />
-                    03 &nbsp; Type in motion
+                    03 &nbsp; ASCII LAND
                 </span>
-                <i>“Loud is easy. Calm takes work.”</i>
+                <i>A school day, a city, a night at sea.</i>
             </div>
             <div
                 className="me-orbit-chrome"
-                style={{ opacity: sphere, transform: `translate(-50%,-50%) scale(${0.2 + 0.8 * sphere})` }}
-            />
+                style={{ opacity: sphere, top: `${17 + 48 * about}%`, transform: `translate(-50%,-50%) scale(${0.2 + 0.8 * sphere})` }}
+            ><AtlasObject subject="iris" active={active && frame > 110} pose={phase(frame, 143, 209)} /></div>
             <div className="me-orbit-dock" style={{ opacity: phase(frame, 56, 65) }} inert={frame < 60}>
-                <b>KR.ST</b>
+                <b>IRIS</b>
                 {["Projects", "Motion", "About"].map((s, i) => (
                     <button key={s} onClick={() => seek([0.48, 0.73, 0.97][i])}>
                         {s}
@@ -495,25 +492,19 @@ export function Seven({ progress: p }: Scene) {
 }
 
 const travelStops = [
-    ["WELCOME TO BANGKOK", "Discover Bangkok", "river"],
-    ["FIND PLACE TO STAY", "Places to stay", "garden"],
-    ["EXPLORE BANGKOK", "Places to go", "shrine"],
+    ["BANGKOK", "Three views", "river"],
+    ["INSIDE THE GREEN", "Places to stay", "garden"],
+    ["ABOVE THE ROOFS", "Places to go", "shrine"],
 ];
 const stays = [
-    ["Riverside Thai Villa", "retreat"],
-    ["Baan Suan Teak House", "garden"],
-    ["Sathorn City Escape", "loft"],
-    ["Vintage Sky Suite", "river"],
-    ["Island Pavilion", "thai"],
-    ["Temple Courtyard", "shrine"],
-    ["White Pool House", "villa"],
-    ["Evening Retreat", "city"],
-];
-const blurbs = [
-    "A riverside retreat with open verandas.",
-    "A teak house surrounded by tropical gardens.",
-    "A sunlit apartment above the city.",
-    "A skyline suite for golden-hour views.",
+    ["River verandas", "retreat", "I start with the widest view. It gives the river a direction before I add any type."],
+    ["A green courtyard", "garden", "The path through the leaves points to the centre. I leave that strip clear."],
+    ["A quiet interior", "loft", "I move indoors here to see how much of the skyline a single window can hold."],
+    ["Water after sunset", "river", "The light on the water repeats the colour of the heading. I lower the text until they meet."],
+    ["A roof by the sea", "thai", "The low roof keeps the horizon visible, even in a narrow crop."],
+    ["Temple courtyard", "shrine", "The roof has the busiest edge in the photograph. I keep the title in the sky."],
+    ["The white facade", "villa", "I try a small caption in the shadow and let the building take the rest of the frame."],
+    ["Last light", "city", "I end on the skyline. It brings the eye back to the first evening by the river."],
 ];
 export function Eight({ progress: p }: Scene) {
     const seek = useSceneSeek();
@@ -547,9 +538,9 @@ export function Eight({ progress: p }: Scene) {
                         <div className="me-travel-caption" style={{ opacity: phase(f, 32, 45) }}>
                             <strong>{caption}</strong>
                             <small>
-                                Explore the city by the river
+                                A travel interface I sketched
                                 <br />
-                                and find a place of your own.
+                                in three moving panels.
                             </small>
                         </div>
                     </div>
@@ -578,10 +569,10 @@ export function Eight({ progress: p }: Scene) {
                     color: scroll > 0.65 || details > 0.6 ? "#4b342e" : "#fff4eb",
                 }}
             >
-                <b>Krung Travel</b>
-                <button onClick={() => browse(0.78)}>Apartments</button>
-                <button onClick={() => browse(0.59)}>Where to go</button>
-                <button onClick={() => browse(0.96)}>Stay details</button>
+                <b>IRIS / Travel study</b>
+                <button onClick={() => browse(0.78)}>Photo index</button>
+                <button onClick={() => browse(0.59)}>Three views</button>
+                <button onClick={() => browse(0.96)}>My notes</button>
             </div>
             <div
                 className="me-booking"
@@ -590,7 +581,7 @@ export function Eight({ progress: p }: Scene) {
             >
                 <button onClick={() => browse(0.23)}>
                     <b>Bangkok</b>
-                    <small>Choose the destination</small>
+                    <small>Interface prototype</small>
                 </button>
                 <label>
                     <b>Check in</b>
@@ -623,7 +614,7 @@ export function Eight({ progress: p }: Scene) {
                         <option value="4">4 guests</option>
                     </select>
                 </label>
-                <button aria-label="Browse stays" onClick={() => browse(0.8)}>
+                <button aria-label="Browse image studies" onClick={() => browse(0.8)}>
                     ↗
                 </button>
             </div>
@@ -633,8 +624,8 @@ export function Eight({ progress: p }: Scene) {
                 style={{ opacity: 1 - details, top: `${84 - scroll * 50}%` }}
             >
                 <div>
-                    <h3>Recommended Places to Stay</h3>
-                    <button onClick={() => browse(0.81)}>See All</button>
+                    <h3>Eight crops from my travel prototype</h3>
+                    <button onClick={() => {setChosen(0); browse(0.98);}}>First note</button>
                 </div>
                 <section>
                     {stays.map(([title, img], i) => (
@@ -646,9 +637,9 @@ export function Eight({ progress: p }: Scene) {
                             }}
                             style={background(img)}
                         >
-                            <small>${[130, 120, 79, 90][i % 4]}/night</small>
+                            <small>Plate 0{i + 1}</small>
                             <b>{title}</b>
-                            <span>☆ ☆ ☆ ☆ ☆</span>
+                            <span>Open note ↗</span>
                         </button>
                     ))}
                 </section>
@@ -667,13 +658,13 @@ export function Eight({ progress: p }: Scene) {
                     </div>
                 </div>
                 <aside>
-                    <button onClick={() => browse(0.8)}>← &nbsp; All stays</button>
+                    <button onClick={() => browse(0.8)}>← &nbsp; All studies</button>
                     <h3>{name}</h3>
-                    <small>⌖ &nbsp; Bangkok</small>
-                    <h4>About {name}</h4>
-                    <p>{blurbs[chosen % 4]}</p>
+                    <small>Photo study 0{chosen+1}</small>
+                    <h4>On framing</h4>
+                    <p>{stays[chosen][2]}</p>
                     <b>
-                        ${[130, 120, 79, 90][chosen % 4]} <small>/ night</small>
+                        IRIS <small>/ Travel UI concept</small>
                     </b>
                 </aside>
             </div>
@@ -682,9 +673,9 @@ export function Eight({ progress: p }: Scene) {
 }
 
 const magazines = [
-    ["VOLT", "portrait"],
-    ["SCAN", "helmet"],
-    ["ECHO", "rock"],
+    ["LOOK", "portrait"],
+    ["FOCUS", "helmet"],
+    ["PRINT", "rock"],
 ];
 export function Nine({ progress: p, active }: Scene) {
     const seek = useSceneSeek();
@@ -718,7 +709,7 @@ export function Nine({ progress: p, active }: Scene) {
                 <button onClick={() => seek(0.18)}>Home</button>
             </div>
             <h2 className="me-mag-name" style={{ clipPath: `inset(0 ${(1 - masthead) * 100}% 0 0)` }}>
-                UNIT/0
+                IRIS/9
             </h2>
             <div className="me-magazines" style={{ opacity: covers }}>
                 {magazines.map(([name, img], i) => (
@@ -731,7 +722,7 @@ export function Nine({ progress: p, active }: Scene) {
                         }}
                     >
                         <b>{name}</b>
-                        <small>{["WHAT FOR A CIRCULAR MOMENT?", "NEW BODIES", "THE LAST SIGNAL"][i]}</small>
+                        <small>{["A FACE IN THE LIGHT", "THE LENS BETWEEN US", "A FIELD OF LETTERS"][i]}</small>
                     </div>
                 ))}
             </div>

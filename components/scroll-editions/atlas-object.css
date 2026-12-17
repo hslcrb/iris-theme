@@ -1,0 +1,23 @@
+.atlas-object, .atlas-object canvas {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.atlas-object canvas:not([data-drawn]) { visibility: hidden; }
+.se-shop-cooker .atlas-object { left: -40%; width: 180%; }
+:is(.se-shop-cooker, .se-shop-pots, .me-tower, .le-camera):has(canvas[data-drawn]) > svg,
+.le-product:has(canvas[data-drawn]) .le-bottle:not(.le-model-bottle),
+.me-prism:has(canvas[data-drawn]) .me-glass-fallback { visibility: hidden; }
+.le-portraitstage:has(canvas[data-drawn]), .me-orbit-chrome:has(canvas[data-drawn]) { background-image: none; }
+.me-tower svg { width: 100%; height: 100%; }
+.me-prism-housing { position: absolute; inset: 0; pointer-events: none; }
+.me-prism-housing .atlas-object {
+    /* Map the 3.6 × 3.6 box to the old 720 × 438 optical plate. */
+    left: 41.25%; top: 12.329%; width: 50%; height: 82.192%;
+}
+@container (max-aspect-ratio: 1/1) {
+    .me-prism-housing { height: 63%; top: 21%; }
+}

@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { ease, type EditionProps } from "./first-scene-math";
+import { AtlasObject } from "./AtlasObject";
 import { useSceneSeek } from "./useSceneSeek";
 
 function Cooker({open,uid}:{open:number;uid:string}) {
@@ -34,7 +35,7 @@ function Pots({spread,uid}:{spread:number;uid:string}) {
     </svg>;
 }
 
-export function Four({progress}:EditionProps) {
+export function Four({progress,active}:EditionProps) {
     const frame=progress*209;const uid=useId().replace(/:/g,"");
     const seek=useSceneSeek();
     const [menu,setMenu]=useState<string|null>(null);
@@ -42,29 +43,29 @@ export function Four({progress}:EditionProps) {
     const open=Math.sin(Math.PI*descent);
     const strings=1-ease(frame,63,76)*(1-ease(frame,190,200));
     const spread=(1-ease(frame,16,53))*.95+ease(frame,127,154)*.92;
-    const menuItems=["Shop","olla","olla PRO","Simply Good","Recipes","Journal"];
+    const menuItems=["Views","Stack","Hinge","Counter","Lift"];
     function jump(fraction:number){seek(fraction);setMenu(null);}
     return <div className="se-first se-shop">
-        <header><b>olla</b><nav aria-label="Kitchenware exhibit">{menuItems.map((m,i)=><button key={m} onClick={()=>i===0?setMenu(menu===m?null:m):jump([0,.2,.41,.65,.72,.88][i])}>{m}{!i?" ﹀":""}</button>)}</nav><button aria-label="Find a kitchenware view" onClick={()=>setMenu(menu==="Find"?null:"Find")}>⌕</button></header>
-        {menu && <div className="se-shop-menu">{["Pans","Stack-smart","On the counter","Suspended"].map((m,i)=><button key={m} onClick={()=>jump([.12,.23,.68,.95][i])}>{m}</button>)}</div>}
+        <header><b>IRIS</b><nav aria-label="Kitchenware exhibit">{menuItems.map((m,i)=><button key={m} onClick={()=>i===0?setMenu(menu===m?null:m):jump([0,.2,.45,.65,.88][i])}>{m}{!i?" ﹀":""}</button>)}</nav><button aria-label="Find a kitchenware view" onClick={()=>setMenu(menu==="Find"?null:"Find")}>⌕</button></header>
+        {menu && <div className="se-shop-menu">{["Pans","Stack","On the counter","Suspended"].map((m,i)=><button key={m} onClick={()=>jump([.12,.23,.68,.95][i])}>{m}</button>)}</div>}
         <div className="se-shop-story">
             <div className="se-shop-sheet" style={{transform:`translateY(${-descent*50}%)`}}>
                 <article className="se-shop-hero">
-                    <div className="se-shop-sky"><div className="se-shop-stars"/><small>Stack-smart<sup>™</sup><br/>kitchenware</small><b>olla</b></div>
-                    <div className="se-shop-yellow"><div><em>NEW</em><p>Say hello to simplicity.<br/>Introducing Stack-smart<sup>™</sup><br/>kitchenware.</p></div><div className="se-shop-pots"><Pots spread={spread} uid={uid}/></div><button onClick={()=>jump(.68)}>Shop Stack-smart™</button></div>
+                    <div className="se-shop-sky"><div className="se-shop-stars"/><small>Hose Rhee<br/>Object study</small><b>fold</b></div>
+                    <div className="se-shop-yellow"><div><em>04</em><p>Four pans.<br/>Two lids.<br/>One small shelf.</p></div><div className="se-shop-pots"><Pots spread={spread} uid={uid}/><AtlasObject subject="pots" active={active} pose={spread}/></div><button onClick={()=>jump(.68)}>Lower the cooker ↓</button></div>
                 </article>
                 <article className="se-shop-kitchen">
-                    <div><strong>Cooks for your family. Fits your space.</strong><span>A stack-smart kitchenware system designed<br/> to save up to 50% more cupboard space.</span></div>
+                    <div style={{opacity:ease(descent,.77,.95)}}><strong>Where does the hinge go?</strong><span>I pin the two halves at the base.<br/>Scroll back to see them open.</span></div>
                 </article>
             </div>
-            <svg className="se-shop-balloons" aria-hidden="true" viewBox="0 0 150 200" style={{opacity:strings,transform:`translateY(${-130*(1-strings)-descent*45}%)`}}>
+            <svg className="se-shop-balloons" aria-hidden="true" viewBox="0 0 150 200" preserveAspectRatio="xMidYMax meet" style={{opacity:strings,transform:`translateY(${-130*(1-strings)-descent*45}%)`}}>
                 <defs><radialGradient id={uid+"-gold"} cx=".72" cy=".28" r=".85"><stop stopColor="#fff48e"/><stop offset=".22" stopColor="#ffdf23"/><stop offset=".72" stopColor="#f7c503"/><stop offset="1" stopColor="#c99000"/></radialGradient></defs>
                 {[[28,20,26],[55,4,29],[77,23,27],[102,5,30],[121,23,26],[74,-4,28]].map(([x,y,r],i)=><g key={i}>
-                    <path stroke="#f3e8cb" strokeWidth="1" d={`M${x} ${y+r*1.2}L75 177`}/>
+                    <path stroke="#f3e8cb" strokeWidth="1" d={`M${x} ${y+r*1.2}L75 200`}/>
                     <ellipse cx={x} cy={y} rx={r} ry={r*1.27} fill={`url(#${uid}-gold)`}/><path fill="#dbac04" d={`M${x} ${y+r*1.2}l-2 5h5z`}/>
                 </g>)}
             </svg>
-            <div className="se-shop-cooker" style={{left:`${57.6-descent*8.7}%`,top:`${54+descent*1.4}%`,transform:`translate(-50%,-50%) scale(${1-descent*.42}) rotate(${-6*open}deg)`}}><Cooker open={open} uid={uid}/></div>
+            <div className="se-shop-cooker" style={{left:`${57.6-descent*8.7}%`,top:`${54+descent*1.4}%`,transform:`translate(-50%,-50%) scale(${1-descent*.42}) rotate(${-6*open}deg)`}}><Cooker open={open} uid={uid}/><AtlasObject subject="cooker" active={active} pose={open}/></div>
         </div>
     </div>;
 }

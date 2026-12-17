@@ -1,5 +1,6 @@
 "use client";
 
+import { AtlasObject } from "./AtlasObject";
 import { useEffect, useRef } from "react";
 
 const columns = 200;
@@ -144,7 +145,8 @@ export function Sculpture({progress,active}: {progress:number;active:boolean}) {
   },[active,progress]);
   useEffect(() => {
     const canvas=surface.current;
-    if (!canvas || !active) return;
+    // Keep the existing relief renderer on older WebGL 1 devices.
+    if (!canvas || !active || window.WebGL2RenderingContext) return;
     let disposed=false;
     let renderer: ReturnType<typeof canvasSurface>=null;
     const controller=new AbortController();
@@ -172,5 +174,5 @@ export function Sculpture({progress,active}: {progress:number;active:boolean}) {
       canvas.removeEventListener("webglcontextlost",lost);canvas.removeEventListener("webglcontextrestored",restore);
     };
   },[active]);
-  return <canvas ref={surface} className="le-sculpture" aria-label="Rotating rose-coloured halftone bust"/>;
+  return <><AtlasObject subject="portrait" active={active} pose={progress}/><canvas ref={surface} className="le-sculpture" aria-label="Rotating rose-coloured halftone bust"/></>;
 }

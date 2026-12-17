@@ -5,6 +5,8 @@ import { pathToFileURL } from 'node:url';
 
 const route = '/third-portfolio/motion-atlas/';
 const origin = 'https://export.invalid';
+// These public files are fetched on demand and do not appear in the initial HTML or Flight payloads.
+export const atlasModels = ['kitchen', 'tower', 'prism', 'iris', 'bottle', 'portrait', 'camera'];
 
 export async function verifyMotionAtlasExport(directory) {
     const root = resolve(directory);
@@ -40,12 +42,17 @@ export async function verifyMotionAtlasExport(directory) {
             addAsset(value.startsWith('/_next/') ? value : '/_next/' + value);
         }
     }
+    for (const model of atlasModels) assets.add(`${route}models/${model}.glb`);
     const checked = [];
     for (const pathname of [...assets].sort()) {
         const bytes = await readFile(join(root, decodeURIComponent(pathname.slice(1)))).catch(error => {
             throw new Error(`Motion Atlas export: missing referenced asset ${pathname}`, { cause: error });
         });
         if (!bytes.length) throw new Error(`Motion Atlas export: empty referenced asset ${pathname}`);
+        if (pathname.endsWith('.glb')) {
+            const source = await readFile(new URL(`../public${pathname}`, import.meta.url));
+            if (!bytes.equals(source)) throw new Error(`Motion Atlas export: model differs from source ${pathname}`);
+        }
         checked.push({ path: pathname, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
     }
     return { scenes: scenes.length, scripts, styles, assets: checked };
