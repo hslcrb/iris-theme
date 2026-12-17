@@ -1165,3 +1165,25 @@ The independent source comparison between the pre-personalization commit and the
 PR 96 was merged as [b2e0aea](https://github.com/hslcrb/iris-theme/commit/b2e0aea0b5ee8ab4998727dce634eec4660cd608). Native main build d32c8e60-a037-4e5e-9fdc-1baf8777278d succeeded at 2026-12-11T16:04:41.983+09:00. Deployment 5edec308-ac27-4c2c-884f-2558ee1379f8 served version 6a305fa1-59d5-4203-9e7b-b1122c7b62a7 at 100 percent at readback. The owner subsequently reported missing motion, so this deployment receipt does not establish restoration of the interaction.
 
 한국어 확인. 남은 증빙 PR까지 main에 통합하고 해당 커밋의 네이티브 배포 성공 및 트래픽 100퍼센트를 확인했다. 이후 보고된 모션 문제와 기술적 배포 결과는 구분한다.
+
+<a id="motion-atlas-20261217"></a>
+
+## Motion Atlas · 17 December 2026
+
+[PR 104](https://github.com/hslcrb/iris-theme/pull/104) delivered [Motion Atlas](https://iristheme.rhee.life/third-portfolio/motion-atlas/) and the bilingual production diary. The [review](https://github.com/hslcrb/iris-theme/pull/104#pullrequestreview-6384413313) and [issue 105](https://github.com/hslcrb/iris-theme/issues/105) separate integration from the public delivery check.
+
+| Field | Observed value |
+| --- | --- |
+| Reviewed head | `f8a93899d8b624531493b3516a2d80d1bb35d5c6` |
+| Merged main source | [74addc01944844ddcf77eb306bf5bf34ea73f917](https://github.com/hslcrb/iris-theme/commit/74addc01944844ddcf77eb306bf5bf34ea73f917) |
+| Tree of both revisions | `800f60b21c08321283abe7ccd2163300825160e0` |
+| Native main push trigger | `6954d2e4-f3a7-42af-bdb0-f0d84e5625bc` |
+| Build | `1b013292-098d-4680-b303-54b07eca8b36` succeeded at 2026-12-17T03:13:10.426Z |
+| Build and deploy commands | `npm ci && npm run build` then `npx --yes cf@1.0.0-rc.6 deploy ./out` |
+| Worker and domain | `iris-theme` on `iristheme.rhee.life` |
+| Deployment | `4c5af5b3-1743-4ca4-b9b1-cedab427f227` |
+| Version at first readback | `db30b1a3-3f9c-4172-83c8-bad51894dc5b` at 100% |
+
+Cloudflare's build record was a GitHub push event on main. The version in its deploy log matched the independent deployment readback. All paths were included. The [verification results](verification.md#motion-atlas-20261217) cover the 41 requests completed at 12:13:47 KST. See the [English report](https://iristheme.rhee.life/development/en/#motion-atlas-delivery-20261217) and [Korean report](https://iristheme.rhee.life/development/ko/#motion-atlas-delivery-20261217).
+
+한국 시각 12시 13분에 첫 배포가 완료됐다. 빌드 로그에 나온 버전이 트래픽 전부를 받았다. 이 기록을 병합하면 다음 배포가 실행된다. 두 배포를 구별할 수 있도록 마지막 배포 정보는 [이슈 105](https://github.com/hslcrb/iris-theme/issues/105)에 남긴다.
