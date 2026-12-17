@@ -35,7 +35,10 @@
 .index {
     padding: clamp(32px, 6vw, 96px); background: #151512; color: #f5f1eb;
 }
-.index h2 { margin: 0 0 1em; font: 450 clamp(44px, 8vw, 110px)/1 Georgia, serif; letter-spacing: -.065em; }
+.index h2 { margin: 0 0 .32em; font: 450 clamp(44px, 8vw, 110px)/1 Georgia, serif; letter-spacing: -.065em; }
+.index p { font-size: clamp(17px,1.75vw,26px); line-height: 1.6; max-width: 36em; margin: 0 0 3em; word-break: keep-all; }
+.index li small { display: block; margin-top: .45em; color: #bbb9af; line-height: 1.6; word-break: keep-all; }
+.index > a { display: inline-block; margin: 0 1.8em .8em 0; }
 .index ol { list-style: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 5vw; margin: 0 0 2.5rem; padding: 0; }
 .index li { border-top: 1px solid #494941; }
 .index a { color: inherit; text-decoration: none; }
