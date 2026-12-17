@@ -89,7 +89,7 @@ export function Ten({progress}:SceneProps) {
 }
 
 const fruitPositions=[[33,21,8,-27],[69,33,11,14],[30,61,12,-26],[83,57,10,26],[69,77,9,35],[13,79,18,-17],[92,12,15,11]];
-const stops=[0,85,135,189];
+const stops=[30,85,135,189];
 const ProductLayer=memo(function ProductLayer({index}: {index:number}) {
   return <><strong className="le-flavour" style={{fontSize:index===3?"14.8cqw":index===2?"22cqw":"27cqw"}}>{blends[index].name}</strong>
     {fruitPositions.map(([x,y,size,angle],j)=><span key={j} className={"le-floating-fruit le-fruit-"+j} style={css({"--fx":x+"%","--fy":y+"%","--size":size+"cqw","--rotation":angle+"deg","--step":j+1})}><Fruit flavour={index} variation={j}/></span>)}
@@ -127,7 +127,7 @@ const orbitCount=32;
 export function Twelve({progress}: SceneProps) {
   const f=progress*209, seek=useSceneSeek(), enter=span(f,0,28), stack=span(f,98,124), flatten=span(f,146,180), end=span(f,161,184);
   return <div className="le-stage le-design">
-    <header className="le-artnav" inert={stack>.9} style={{opacity:(1-stack)*enter}}><b>◎ IRIS</b><nav aria-label="Artwork views"><button onClick={()=>seek(.23)}>Orbit</button><button onClick={()=>seek(.65)}>Stack</button><button onClick={()=>seek(.96)}>Prints</button></nav><button onClick={()=>seek(.96)}>Open collection →</button></header>
+    <header className="le-artnav" inert={enter<.5 || end>.9} style={{opacity:(1-end)*enter}}><b>◎ IRIS</b><nav aria-label="Artwork views"><button onClick={()=>seek(.23)}>Orbit</button><button onClick={()=>seek(.65)}>Stack</button><button onClick={()=>seek(.96)}>Prints</button></nav><button onClick={()=>seek(.96)}>Open collection →</button></header>
     <div className="le-artintro" style={{opacity:enter*(1-stack)}}><h3>Nine<br/>prints</h3><h3>Two<br/>orbits</h3></div>
     <div className="le-artnote" style={{opacity:span(f,16,29)*(1-stack)}}>Watch the sea pass a fig on the next turn.<span>Scroll back to unwind the stack.</span></div>
     <div className="le-orbit" style={{opacity:1-end}} aria-hidden="true">{Array.from({length:orbitCount},(_,i)=>{
@@ -172,7 +172,7 @@ const symbols=["✧","♜","⚓","◒","◇","✧"];
 export function Fourteen({progress,active}:SceneProps) {
   const q=sample(progress), seek=useSceneSeek();
   return <div className={"le-stage le-shore"+(q.dark>.55?" le-night":"")}>
-    <header className="le-minihead le-shorenav"><button aria-label="Return to opening fan" onClick={()=>seek(0)}>≋</button><nav aria-label="Coastal scenes">{["Shore","Boat","Prints","Camera","Lens","Credits"].map((v,i)=><button key={v} onClick={()=>seek([2,82,112,156,177,201][i]/209)}>{v}</button>)}</nav><button onClick={()=>seek(112/209)}>The story &nbsp; →</button></header>
+    <header className="le-minihead le-shorenav"><button aria-label="Return to opening fan" onClick={()=>seek(0)}>≋</button><nav aria-label="Coastal scenes">{["Shore","Boat","Prints","Camera","Lens","Credits"].map((v,i)=><button key={v} onClick={()=>seek([2,82,112,156,177,209][i]/209)}>{v}</button>)}</nav><button onClick={()=>seek(112/209)}>The story &nbsp; →</button></header>
     <div className="le-shoretitle" aria-label={coastalTitle} style={{opacity:q.title}}>{Array.from(coastalTitle).map((l,i)=><span key={i} aria-hidden="true">{q.letters*coastalTitle.length-i>.65?l:q.letters*coastalTitle.length-i>-5?symbols[i%6]:""}</span>)}</div>
     {q.cards.map((p,i)=><div className="le-coastcard" aria-hidden="true" key={i} style={{left:p.x+"%",top:p.y+"%",opacity:p.opacity,transform:`translate(-50%,-50%) perspective(80cqw) rotateZ(${p.angle}deg) rotateY(${-p.angle*.32}deg) scale(${p.scale})`,backgroundImage:image(coast[i])}}><span style={{opacity:q.reorder,backgroundImage:image(coast[coastOrder[i]])}}/></div>)}
     <div className="le-shorepitch" inert={q.pitch<.7} style={{opacity:q.pitch,filter:`blur(${(1-q.pitch)*4}px)`}}><h3>I took this <span style={{backgroundImage:image("bridge")}}/> from a boat.<br/>I kept the night in type.</h3><p>Gwangan Bridge, Busan · 15 October 2025</p><button onClick={()=>seek(156/209)}>Look through the lens →</button></div>
@@ -182,5 +182,7 @@ export function Fourteen({progress,active}:SceneProps) {
     </div>
     <div className="le-black" style={{opacity:q.dark}}/>
     <div className="le-marquee" style={{opacity:q.marquee,transform:`translate(${98-190*q.travel}cqw,-50%)`}}>✺ From <i>Suwon</i> to Busan. <b>Hose Rhee</b> · IRIS</div>
+    <a className="le-watch" href="https://asciiland.rhee.life/gwangan/" target="_blank" rel="noopener noreferrer"
+      inert={q.travel < .9} style={{opacity:span(q.travel,.86,1)}}>Watch Gwangan Bridge ↗</a>
   </div>;
 }

@@ -492,7 +492,7 @@ export function Seven({ progress: p, active }: Scene) {
 }
 
 const travelStops = [
-    ["BANGKOK", "Three cuts", "river"],
+    ["BANGKOK", "Three views", "river"],
     ["INSIDE THE GREEN", "Places to stay", "garden"],
     ["ABOVE THE ROOFS", "Places to go", "shrine"],
 ];

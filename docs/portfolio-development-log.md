@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision fb0744834497331d4d5f50312cae02e4bc8af29d -->
+<!-- announcement:revision 6ceebb8ab425b11b57e6ea6fa1ba93812cc79690 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -8347,6 +8347,104 @@ Cloudflare 재조회에서 기존 운영 Worker와 사용자 지정 도메인, R
 원본 모션을 바꾸지 않고 오래된 문서 재사용 가능성을 완화하기 위해 기존 Cloudflare 범위 제한 응답 헤더 규칙 집합에 새 규칙을 추가했다. iristheme.rhee.life의 정확한 아틀라스 문서 경로 및 __next.*.txt 경로 데이터만 대상으로 한다. 규칙 40b1f70d3ee34131943fb8a09ab2314c, 참조명 iris-motion-atlas-document-revalidation-20261211은 Cache-Control을 no-store, no-cache, max-age=0, must-revalidate로 설정한다. 재조회에서 기존 비공개 사이트 검색 제외 규칙이 보존된 것을 확인했다. iristheme.rhee.life/third-portfolio/motion-atlas/ 접두사에 한정한 캐시 삭제도 성공했다. 후속 요청 추적에서 문서와 전체 경로 데이터는 200 및 규칙 일치를 반환했고, 아틀라스 이미지와 제3 포트폴리오 한국어 루트는 200이면서 규칙 불일치를 반환했다. 전역 캐시·접근 정책은 바꾸지 않았다. 새 정책 아래에서 이후 문서의 캐시 재사용을 방지하되 방문자 브라우저에 이미 저장된 캐시 자체를 지우지는 못한다.
 
 기존 네이티브 빌드는 경로 존재와 소스 시험을 검사했지만 내보낸 아틀라스의 정확한 자바스크립트·스타일시트 참조를 보고하지 않았다. 새 검증 관문은 HTML과 두 경로 데이터를 읽어 순서가 맞는 열네 장면, 초기 JS·CSS를 요구하고, 식별 가능한 Next 정적 JS·CSS 참조가 내보내기 파일에 존재하며 비어 있지 않은지 확인한다. 각 경로와 바이트 수, SHA-256을 로그에 남긴다. 로컬 Node 표본 시험 네 개는 모두 통과했으며 누락된 경로 데이터 청크, 초기 스크립트 부재, 잘못된 장면 순서를 각각 거부하는 것을 확인했다. 게시 전에 표본 시험에 사용한 코드 블롭 해시와 대조했다. 기존 내보내기 검증 뒤에 관문을 추가하고 prebuild에서 표본 시험을 실행한다. 아틀라스 디자인과 원본 코드는 바꾸지 않는 검증 변경이며 모든 동적 import 경로나 브라우저 상호작용을 검증하는 것은 아니다. 병합 후 네이티브 산출물과 운영 자산 응답을 확인해야 하며, 현재 근본 원인과 모션 복구 자체는 미확인으로 기록한다.
+<!-- journal:end -->
+
+<a id="motion-atlas-blender-20261217"></a>
+<!-- announcement:entry {"anchor":"motion-atlas-blender-20261217","en":"Explore Hose Rhee’s work in Motion Atlas, with seven Blender models animated through WebGL and GSAP.","ko":"이호세의 작업을 모션 아틀라스에 담고 Blender 모델 일곱 개를 WebGL과 GSAP으로 움직였습니다."} -->
+<!-- journal:en -->
+<!-- announcement:record {"en":"How a photograph of Gwangan Bridge and seven Blender models found their places in fourteen scenes.","ko":"열네 장면의 구도를 지키며 광안대교 사진과 Blender 모델 일곱 개를 배치한 과정을 기록했습니다."} -->
+### December 17, 2026 · From a boat off Busan to the lens in Motion Atlas
+
+On October 15, 2025, Hose Rhee photographed Gwangan Bridge from a boat on a school trip. When he returned to the image for [ASCII LAND](https://asciiland.rhee.life/gwangan/), he opened a gap in the clouds for the Milky Way and rebuilt the night in characters. Those two versions of the same view gave us a place to start. The ink ring in the opening scene now holds the photograph. As the reader scrolls, the reconstructed sky comes through.
+
+The brief was to keep the look of the fourteen scenes, build the objects in Blender and let the work reveal more of the person who made it. We started at [0ca46d2](https://github.com/hslcrb/iris-theme/commit/0ca46d21baa25dc3a3d1b0dbd49e20dd756eec0c) and reread the [December 11 restoration](#motion-atlas-restore-20261211). The earlier personalization had passed its automated checks and still disappointed its author. The restored studio introduced a fictional designer and listed invented awards. This time we kept its orbit of sixteen prints and gave each of eight projects two places on it.
+
+In `atlas-works.ts`, a pair can show a change in the work or two different needs that shaped it. [Hanbom Data](https://github.com/hslcrb/mcp-for-hanbom) starts with the questions a student asks before lunch and between classes. The Sejong Center study follows a visitor booking a seat and a producer hiring a hall. Two [Gyeongju renders](https://github.com/hslcrb/gyeongju-digital-twin/tree/main/docs/renders/photo-essay) carry the reader from the riverbank at Woljeonggyo to the rocks at Songdaemal. Select a print or a row in the index to open the same project, switch views and follow the link to the work. Captions distinguish photographs, reconstructions, renders and design studies.
+
+The view out of the window in chapter five used to lead to a list of properties for sale. Now it opens onto four ways of looking at a city, with the two views of Gyeongju next to the photograph and reconstruction of Busan. The Bangkok spreads in chapter eight presented a different editorial question. They belong to a travel interface exercise. We kept the photographs and gave each crop a note about placing type, such as leaving the sky above a temple roof clear for a title.
+
+The original portrait already used WebGL. Its shape came from 185 rows of 200 samples in `portrait.relief`. We brought those samples into Blender, softened the steps in the surface and carved the contours of the eyelids and lips. Part of the original shading now lives in the vertex colors. The embroidered collar and the band across the hair have their own geometry, so the threads turn with the face. We kept the fourteen original angles from −52° to 97° and the height of the old print, which keeps the shoulders in place as the profile comes into view.
+
+Six scripts under `artwork/motion-atlas/` build seven binary glTF files in Blender 4.3.2. The kitchen file holds both halves of the cooker, four pans and two lids. The tower catches the evening light in alternating panes. The prism has a polished bevel and the silver sphere has twelve shallow grooves. The bottle label follows the curve of the glass. On the camera we placed the focus ring around the point where the original drawing zoomed into the lens. The barrel turns and extends as the camera faces the reader, lining up the final dive.
+
+The trickiest part of fitting solid objects into a printed layout was deciding who controls the motion. A running animation could move the lens past its mark while the reader paused. In `atlas-rig.ts` each GSAP timeline stays paused and takes its position from the scene. Dragging the bust backwards and scrolling back to the same frame give it the same angle. `AtlasObject.tsx` loads the Three.js renderer when the subject is active. Its WebGL canvas takes over after a frame has been drawn. The original drawing or poster stays visible during loading and if graphics are unavailable. Leaving the scene cancels pending work and releases the view.
+
+The camera grows to 44 times its original size during the last cut. Measuring it after that transform could ask a phone to draw an enormous image. In `atlas-studio.ts` we measure the unscaled canvas and limit its drawing resolution. We also use the same SVG label for the bottle illustration and its curved surface. That way a reader sees the same print while the model loads. On the portrait, a shader places the original pattern of ink dots over the newly lit surface.
+
+The [earlier delivery investigation](#motion-atlas-runtime-delivery-20261211) exposed a gap in what a successful page check could tell us. Models requested during interaction can be missing even when the HTML and its initial scripts arrive intact. The export check now compares all seven files byte for byte with their sources and records their SHA-256 hashes. We removed the camera from a test export, then put the bottle in its place under the camera filename. Both cases failed as intended.
+
+All 20 checks in `node --test scripts/test-motion-atlas-export.mjs` passed locally. Three.js loaded the seven models and found the parts needed for animation, including the label’s texture coordinates and the portrait’s vertex colors. We sampled each of the eight timelines at the start, halfway and at the end, then stepped back through halfway to the start. Every subject moved. The visible meshes returned to the same world transforms to five decimal places. These checks cover pose and file integrity. Lighting, text legibility and the feel of a scroll need separate visual checks.
+
+The [editable Blender studio](https://github.com/hslcrb/iris-theme/blob/faf345e241f0c8452987386bff3fa56b18942fd5/artwork/motion-atlas/atlas.blend) gathers the eight subjects in one file. We reopened it to check that the joints survived and that the studio could stand on its own. This first image is a Blender render. The prism and label have studio materials here. The browser draws the light and the lettering as part of the page.
+
+![Eight subjects rendered together in the Blender studio](images/development/atlas-20261217-blender.jpg)
+
+We served the local static export and stopped at 26 points across fourteen chapters in Chromium, once at 1360 × 820 and again at 390 × 844. The next five images are browser captures. On the smaller screen the menu obscured Suwon. Moving the location to the left of the menu kept it next to the name. A wheel scroll took us into the prints. We opened each of the eight projects, switched to its second view and closed it with Escape. Each local destination responded with HTTP 200.
+
+![The original photograph of Gwangan Bridge inside the opening ink ring](images/development/atlas-20261217-opening.jpg)
+
+![The second ASCII LAND print alongside the story of the photograph](images/development/atlas-20261217-prints.jpg)
+
+The balloon strings ended in midair on the first pass. We adjusted where the cooker meets the strands and checked it again with the pans beside it. Elsewhere the prism beam crossed a caption and the silver sphere covered the end of a sentence. We changed the order of the layers and checked that the links in the moving gallery could receive a click.
+
+![The cooker suspended from yellow balloons on a narrow screen](images/development/atlas-20261217-mobile.jpg)
+
+The opening requested no models. Visiting the chapters brought in all seven files. We dragged the portrait, forced its WebGL context to shut down, restored it and saw the surface return. We also disabled WebGL for a separate mobile session and checked the illustrated alternatives. Under reduced motion the face held its starting angle until we selected another view.
+
+![Lit relief and the gold collar in the browser](images/development/atlas-20261217-portrait.jpg)
+
+The last test was whether the reader could reach the work that started the story. The Credits button stopped eight frames early, before the link came to life. The narrow layout hid that button altogether. We moved its destination to the last frame and put it back in the mobile header. We checked the link with a mouse, with reduced motion enabled and with an emulated touch screen.
+
+![A camera facing the reader before the lens fills the frame](images/development/atlas-20261217-camera.jpg)
+
+After the journal changed, a direct Next.js build refused the stale article. We registered the revision, regenerated the article with `npm run prepare:journal` and checked the complete `npm run build` path. All 166 tests passed and the export produced 48 pages. Type checking passed. Lint reported two existing warnings in `diagonal-review-drift.tsx`. Chromium used SwiftShader. The captures show local rendering and layout. Physical phone performance and production delivery still need separate verification.
+
+<!-- journal:ko -->
+### 2026년 12월 17일 · 부산 앞바다에서 모션 아틀라스의 카메라 렌즈까지
+
+2025년 10월 15일, 이호세는 수학여행으로 찾은 부산에서 배를 타고 광안대교를 찍었다. [ASCII LAND](https://asciiland.rhee.life/gwangan/)를 만들며 그 사진을 다시 꺼냈을 때는 구름 사이로 은하수가 보이게 하늘을 조금 열고 밤 풍경을 글자로 옮겼다. 같은 바다를 담은 두 장에서 이번 작업을 시작했다. 첫 장면의 잉크 자국 안에 그날 찍은 사진을 넣었다. 스크롤을 내리면 구름 사이로 은하수를 더한 복원본이 나타난다.
+
+이번 요청은 열네 장면의 인상을 지키면서 사물은 Blender로 만들고, 작업 속에 만든 사람의 여러 면이 드러나게 해 달라는 것이었다. [0ca46d2](https://github.com/hslcrb/iris-theme/commit/0ca46d21baa25dc3a3d1b0dbd49e20dd756eec0c)에서 출발해 [12월 11일 복원 기록](#motion-atlas-restore-20261211)을 다시 읽었다. 앞선 개인화 작업은 자동 검사를 통과했지만 호세가 기대한 완성도에는 미치지 못했다. 복원된 스튜디오에는 가상의 디자이너와 수상 이력이 남아 있었다. 이번에는 인쇄물 열여섯 장이 돌던 궤도를 그대로 두고 실제 프로젝트 여덟 편에 두 자리씩 내줬다.
+
+`atlas-works.ts`에서 두 장을 짝지을 때는 작업이 달라지는 과정이나 하나의 설계에 담긴 서로 다른 필요를 골랐다. [한봄 데이터](https://github.com/hslcrb/mcp-for-hanbom)는 점심을 앞두고 식단을 묻거나 쉬는 시간에 다음 수업을 찾는 학생의 하루에서 출발한다. 세종문화회관 과제는 객석을 예매하는 관람객과 공연장을 빌리는 기획자의 동선을 보여 준다. [경주 렌더 두 장](https://github.com/hslcrb/gyeongju-digital-twin/tree/main/docs/renders/photo-essay)은 월정교 강변에서 송대말 바위 해안까지 이어진다. 궤도 위 인쇄물과 목록의 해당 행에서 같은 프로젝트를 열 수 있다. 두 장을 번갈아 보고 링크를 따라 작품으로 갈 수 있게 했다. 사진과 복원본, 3D 렌더와 디자인 과제는 캡션에서 구분했다.
+
+다섯 번째 장면에서 창밖을 내다보면 예전에는 부동산 매물 목록이 나왔다. 지금은 경주를 그린 두 장 옆에 부산의 원본 사진과 복원본을 놓고, 도시를 바라보는 네 가지 시선을 한자리에서 펼쳐 본다. 여덟 번째 장면의 방콕 지면은 다른 접근이 필요했다. 여행 인터페이스를 설계한 습작이기 때문이다. 사진은 그대로 두고 사원 지붕 위 하늘을 제목 자리로 비워 두는 식으로, 각 사진을 자르고 글자를 배치하면서 내린 판단을 적었다.
+
+기존 초상도 WebGL로 그렸다. 그 바탕인 `portrait.relief`에는 한 줄에 점 200개씩 총 185줄의 단면이 들어 있었다. 이 점을 Blender로 가져와 표면의 계단을 다듬고 눈꺼풀과 입술 윤곽을 새겼다. 원래 명암의 일부는 꼭짓점 색상에 담았다. 옷깃의 자수와 머리띠는 실을 따라 입체로 빚어 얼굴을 돌리면 함께 돌아간다. 옆모습이 드러날 때 어깨가 원래 자리에 머물도록 기존 인쇄물의 높이와 −52°에서 97°까지 이어지는 열네 각도를 유지했다.
+
+`artwork/motion-atlas/` 아래 스크립트 여섯 개로 Blender 4.3.2에서 바이너리 glTF 파일 일곱 개를 만들었다. 주방 파일 하나에 양쪽으로 열리는 조리기와 팬 네 개, 뚜껑 두 개를 담았다. 건물에는 저녁빛을 다르게 받는 유리창을 번갈아 두었다. 프리즘은 모서리를 깎아 광택을 냈고 은빛 구에는 얕은 홈을 열두 개 팠다. 병의 라벨은 유리의 곡면을 따라 감긴다. 카메라에서는 원래 그림이 렌즈 안으로 확대되던 지점을 초점 링의 중심으로 잡았다. 카메라가 정면으로 돌아오면서 렌즈 경통이 회전해 앞으로 나오고, 그 자리에 마지막 확대 장면이 맞물린다.
+
+인쇄물의 구도에 입체를 넣으면서 가장 신경 쓴 부분은 움직임의 기준이었다. 독자가 멈춘 사이 애니메이션이 혼자 흘러가면 렌즈가 정해 둔 지점을 지나칠 수 있었다. `atlas-rig.ts`에서는 GSAP 타임라인을 일시 정지한 채 장면의 진행률에 맞춰 재생 위치를 지정했다. 초상을 반대로 끌어도 스크롤을 거슬러 같은 프레임에 가면 같은 각도가 나온다. `AtlasObject.tsx`는 사물이 활성화될 때 Three.js 렌더러를 불러온다. WebGL 캔버스가 첫 프레임을 그리면 기존 그림을 가린다. 불러오는 동안이나 그래픽을 쓸 수 없는 환경에서는 원래 그림이나 포스터가 보인다. 장면을 벗어나면 대기 중인 요청을 취소하고 렌더링 자원을 정리한다.
+
+마지막 전환에서 카메라는 원래 크기의 44배까지 커진다. 확대된 크기를 그대로 재면 휴대폰에 지나치게 큰 그림을 그리도록 요구할 수 있다. `atlas-studio.ts`에서는 확대 전 캔버스를 기준으로 크기를 재고 그릴 해상도에 상한을 뒀다. 병은 평면 그림과 입체 표면에 같은 SVG 라벨을 쓴다. 모델을 기다리는 동안에도 같은 인쇄물이 보이게 하려는 선택이다. 초상에는 조명을 받은 표면 위로 원래 인쇄물의 망점을 찍는 셰이더를 적용했다.
+
+[지난 전달 문제 조사](#motion-atlas-runtime-delivery-20261211)를 돌아보며 페이지 검사만으로 확인하기 어려운 부분을 짚었다. HTML과 첫 스크립트가 온전히 도착해도 조작 도중 불러올 모델이 빠질 수 있다. 이제 내보낸 일곱 파일을 원본과 바이트 단위로 대조하고 SHA-256 해시를 기록한다. 시험용 내보내기에서 카메라를 지운 뒤 한 번, 카메라 파일명으로 병 모델을 넣고 다시 한 번 검사했다. 두 경우 모두 의도대로 오류를 잡았다.
+
+로컬에서 `node --test scripts/test-motion-atlas-export.mjs`를 실행해 20개 검사를 모두 통과했다. Three.js로 모델 일곱 개를 읽고 움직일 부품과 병 라벨의 텍스처 좌표, 초상의 꼭짓점 색상을 확인했다. 여덟 타임라인은 각각 시작과 중간, 끝을 거쳐 다시 중간과 시작으로 되돌렸다. 모든 사물이 움직였고, 화면에 표시하는 각 메시의 월드 변환 행렬은 같은 지점에서 소수점 다섯째 자리까지 일치했다. 이 검사는 자세와 파일의 무결성을 확인한다. 조명과 글자의 가독성, 스크롤을 손으로 움직였을 때의 감각은 별도로 화면에서 살펴야 한다.
+
+[편집할 수 있는 Blender 원본](https://github.com/hslcrb/iris-theme/blob/faf345e241f0c8452987386bff3fa56b18942fd5/artwork/motion-atlas/atlas.blend)에는 여덟 피사체를 함께 담았다. 파일을 다시 열어 움직이는 부품의 연결이 유지되는지, 외부 파일 없이 열리는지 살폈다. 첫 이미지는 Blender에서 렌더링했다. 프리즘과 라벨에는 촬영용 재질을 입혔다. 웹에서는 페이지 안에서 빛과 글자를 그린다.
+
+![Blender에서 여덟 피사체를 한자리에 놓고 렌더링한 모습](images/development/atlas-20261217-blender.jpg)
+
+정적 사이트를 로컬에서 띄우고 Chromium으로 열네 장의 26개 지점에 멈춰 봤다. 1360 × 820과 390 × 844 두 크기에서 같은 곳을 살폈다. 여기부터 다섯 장은 브라우저에서 캡처한 화면이다. 좁은 화면에서 메뉴가 수원이라는 지명을 가려서 메뉴 왼쪽으로 옮겼다. 이제 첫 장에서 이름과 사는 곳을 함께 읽을 수 있다. 휠을 내려 작업 목록으로 들어갔다. 여덟 프로젝트를 하나씩 열어 두 번째 장으로 바꾼 뒤 Esc로 닫았다. 사이트 내부로 이어지는 링크는 모두 HTTP 200을 돌려줬다.
+
+![첫 장면 잉크 자국 속에 들어간 광안대교 원본 사진](images/development/atlas-20261217-opening.jpg)
+
+![광안대교 사진을 작품으로 만든 이야기와 ASCII LAND의 두 번째 인쇄물](images/development/atlas-20261217-prints.jpg)
+
+처음에는 풍선 줄이 허공에서 끊겼다. 줄 끝과 조리기가 만나는 위치를 맞추고 옆에 팬이 함께 보일 때 다시 확인했다. 프리즘의 빛이 설명을 가로지르고 은빛 구가 문장 끝을 가리는 곳도 있었다. 그리는 순서를 조정하고 움직이는 갤러리의 링크까지 클릭이 닿는지 확인했다.
+
+![좁은 화면에서 노란 풍선 줄에 매달린 조리기](images/development/atlas-20261217-mobile.jpg)
+
+첫 화면에서는 모델을 하나도 요청하지 않았다. 각 장을 찾아가자 일곱 파일을 모두 불러왔다. 초상을 옆으로 끌어 본 뒤 WebGL 컨텍스트를 강제로 끊었다가 복구하니 입체 표면이 돌아왔다. 별도의 모바일 세션에서는 WebGL을 끄고 대체 그림이 보이는지 살폈다. 모션 줄이기를 켜면 다른 각도를 직접 고를 때까지 초상이 처음 자세를 지켰다.
+
+![웹에서 조명을 받은 부조와 금빛 옷깃](images/development/atlas-20261217-portrait.jpg)
+
+끝으로 첫 장에 담긴 작품까지 독자가 직접 갈 수 있는지 확인했다. Credits 버튼을 누르면 마지막 프레임보다 여덟 프레임 앞에서 멈춰 링크가 아직 비활성 상태였다. 좁은 화면에서는 버튼 자체가 숨겨졌다. 버튼이 마지막 프레임을 가리키도록 바꾸고 모바일 상단에도 다시 넣었다. 마우스를 쓸 때와 모션 줄이기를 켰을 때, 터치 화면을 모의한 환경에서 링크를 누를 수 있는지 확인했다.
+
+![렌즈가 화면을 채우기 직전 정면을 바라보는 카메라](images/development/atlas-20261217-camera.jpg)
+
+개발기를 고친 뒤 Next.js 빌드를 바로 실행하자 이전 글이 남아 있어 빌드가 멈췄다. 수정본을 등록하고 `npm run prepare:journal`로 다시 생성한 뒤 `npm run build`로 전체 과정을 확인했다. 검사 166개를 통과했고 정적 페이지 48개가 만들어졌다. 타입 검사도 통과했다. 린트에는 `diagonal-review-drift.tsx`의 기존 경고 두 건이 남았다. Chromium의 렌더링에는 SwiftShader를 썼다. 캡처로 확인한 범위는 로컬 화면과 배치다. 실물 휴대폰에서의 성능과 운영 사이트 반영 여부는 별도로 확인해야 한다.
 <!-- journal:end -->
 
 ## Recorded commit sequence

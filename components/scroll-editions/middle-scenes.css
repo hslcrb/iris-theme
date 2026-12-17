@@ -533,6 +533,7 @@
     font-size: 9.4cqw;
 }
 .me-travel-caption {
+    text-shadow: 0 1px 6px #2b1714, 0 0 1em #2b1714aa;
     position: absolute;
     left: 56%;
     width: 22%;
@@ -1013,7 +1014,7 @@
     line-height: 1.35;
 }
 
-.me-grid-reel a { color: inherit; text-decoration: none; }
+.me-grid-reel a { color: inherit; text-decoration: none; min-width: 0; }
 .me-grid-reel a:focus-visible { outline: 2px solid white; }
 .me-orbit-chrome { pointer-events: none; }
 .me-orbit-statement, .me-orbit-about { pointer-events: none; }
@@ -1051,5 +1052,9 @@
     .me-travel-selector button[aria-pressed=true] { width: 14cqw; }
     .me-travel-navbar { font-size: max(9px,2.3cqw); }
     .me-travel-caption small { font-size: max(11px,2.4cqw); }
-    .me-stay-grid section button { aspect-ratio: 1.55; font-size: max(10px,2.4cqw); }
+    .me-stay-grid section button { aspect-ratio: auto; height: min(26cqw,13cqh); font-size: max(10px,2.4cqw); }
+    .me-stay-grid section button b { bottom: 1.8em; }
+    .me-booking { width: 94%; left: 3%; }
+    .me-booking label, .me-booking button { font-size: max(10px,2.15cqw); }
+    .me-prism-panel { width: 68%; }
 }

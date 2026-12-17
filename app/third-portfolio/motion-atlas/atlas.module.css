@@ -33,6 +33,7 @@
     z-index: 100; background: white; color: black; padding: .7em 1em;
 }
 .index {
+    scroll-margin-top: var(--iris-announcement-height, 40px);
     padding: clamp(32px, 6vw, 96px); background: #151512; color: #f5f1eb;
 }
 .index h2 { margin: 0 0 .32em; font: 450 clamp(44px, 8vw, 110px)/1 Georgia, serif; letter-spacing: -.065em; }
