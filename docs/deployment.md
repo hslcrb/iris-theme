@@ -1,5 +1,19 @@
 # Deployment
 
+## 3D Worlds index · 20 December 2026
+
+[PR #107](https://github.com/hslcrb/iris-theme/pull/107) integrated the bilingual [3D Worlds index](https://iristheme.rhee.life/3d-worlds/) after owner authorization. The existing `iris-theme` native Git trigger built and deployed automatically from the `main` push. No manual deployment was used.
+
+| Release field | Observed value |
+| --- | --- |
+| Source commit | [8eaa875d9a649ab65a13e375ad2e0f1cfb6467ca](https://github.com/hslcrb/iris-theme/commit/8eaa875d9a649ab65a13e375ad2e0f1cfb6467ca) |
+| Native main push build | `3641e0c2-588d-4dc8-ab08-2a28c01aef34`, success |
+| Build completion (UTC) | 2026-12-20T07:49:51.942Z |
+| Active deployment | `cecf27f7-1d07-4ba1-8d21-9504885405f2` |
+| Active Worker version | `0df74076-ee88-4586-971c-5e887dabfff6`, 100% traffic |
+
+Independent HTTPS readback returned HTTP 200 on the homepage and catalog. The homepage linked to the catalog, and the catalog returned 24 unique canonical project links without invitation paths or query tokens. [Verification](verification.md#3d-worlds-index--20-december-2026).
+
 ## Quasar detailed development account · 7 December 2026
 
 [PR 90](https://github.com/hslcrb/iris-theme/pull/90) added the complete expanded Quasar account in [Korean](https://iristheme.rhee.life/development/ko/#quasar-detailed-engineering-record-20261207) and [English](https://iristheme.rhee.life/development/en/#quasar-detailed-engineering-record-20261207). The twelve sections explain the frame measurements, two timing schedules, scroll controller, particle and water renderer, resource lifecycle, motion preferences, corrected defects, verification conditions and original release trail.
