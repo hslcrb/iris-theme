@@ -1,0 +1,218 @@
+[
+    {
+        "group": "worlds",
+        "id": "spirited-away",
+        "ko": "센과 치히로 풍 월드",
+        "en": "Spirited Away-inspired world",
+        "url": "https://twin.spritedaway.rhee.life/",
+        "summaryKo": "일본 애니메이션의 분위기에서 출발한 가상 공간",
+        "summaryEn": "An imagined environment inspired by Japanese animation"
+    },
+    {
+        "group": "worlds",
+        "id": "hanging-gardens",
+        "ko": "바빌로니아 공중정원",
+        "en": "Hanging Gardens of Babylonia",
+        "url": "https://twin.skygardenofbabylonia.rhee.life/",
+        "summaryKo": "테라스와 정원을 쌓아 올린 고대 도시의 상상도",
+        "summaryEn": "An imagined ancient city of gardens and terraces"
+    },
+    {
+        "group": "worlds",
+        "id": "babel",
+        "ko": "바벨탑",
+        "en": "Tower of Babel",
+        "url": "https://threed.babeltower.rhee.life/",
+        "summaryKo": "항구 위에 솟은 미완성 탑과 공사장",
+        "summaryEn": "An unfinished tower and construction site above a harbor"
+    },
+    {
+        "group": "worlds",
+        "id": "youthhostel",
+        "ko": "청소년 인성 수련원",
+        "en": "Youth training hostel",
+        "url": "https://threed.creepyyouthhostel.rhee.life/",
+        "summaryKo": "AI 영상에서 공간을 추정해 만든 공포 월드",
+        "summaryEn": "A horror environment interpreted from an AI video"
+    },
+    {
+        "group": "worlds",
+        "id": "anmuryeong",
+        "ko": "안무령",
+        "en": "Anmuryeong",
+        "url": "https://threed.creepyeight.rhee.life/",
+        "summaryKo": "산 사이 깊은 분지에 숨은 폐장례식장",
+        "summaryEn": "An abandoned funeral hall hidden in a mountain basin"
+    },
+    {
+        "group": "twins",
+        "id": "silla-palace",
+        "ko": "경주 동궁과 월지",
+        "en": "Donggung Palace & Wolji Pond",
+        "url": "https://twin.sinragongju.rhee.life/",
+        "summaryKo": "고대 신라 궁궐과 연못을 해석한 3D 공간",
+        "summaryEn": "A 3D interpretation of the historic Silla palace and pond"
+    },
+    {
+        "group": "twins",
+        "id": "hanbom",
+        "ko": "다시한봄",
+        "en": "Hanbom High School",
+        "url": "https://live.hanbom.rhee.life/",
+        "summaryKo": "한봄고 교정과 건축을 살펴보는 공간",
+        "summaryEn": "A view of the Hanbom High School campus and architecture"
+    },
+    {
+        "group": "twins",
+        "id": "suwon-atlas",
+        "ko": "수원 지형 아틀라스",
+        "en": "Suwon terrain atlas",
+        "url": "https://live.hanbom.rhee.life/suwon/",
+        "summaryKo": "한봄고와 별개의 수원 전역 표고 지도",
+        "summaryEn": "A citywide elevation study, separate from the campus"
+    },
+    {
+        "group": "twins",
+        "id": "suwon",
+        "ko": "수원 화성과 화성행궁",
+        "en": "Suwon Hwaseong & Haenggung",
+        "url": "https://twin.suwon.rhee.life/",
+        "summaryKo": "성곽과 화성행궁을 살펴보는 디지털 트윈",
+        "summaryEn": "A digital twin of the fortress and temporary palace"
+    },
+    {
+        "group": "twins",
+        "id": "gyeongju",
+        "ko": "경주 디지털 트윈",
+        "en": "Gyeongju digital twin",
+        "url": "https://twin.gyeongju.rhee.life/",
+        "summaryKo": "경주의 지형과 숲, 건축을 둘러보는 월드",
+        "summaryEn": "A world for exploring Gyeongju’s terrain, forest and buildings"
+    },
+    {
+        "group": "twins",
+        "id": "chiba",
+        "ko": "치바현 디지털 트윈",
+        "en": "Chiba digital twin",
+        "url": "https://twin.chibaken.rhee.life/",
+        "summaryKo": "치바의 도시와 해안을 바라보는 지형 작업",
+        "summaryEn": "A terrain study of Chiba’s cities and coast"
+    },
+    {
+        "group": "twins",
+        "id": "everland",
+        "ko": "에버랜드 디지털 트윈",
+        "en": "Everland digital twin",
+        "url": "https://twin.everland.rhee.life/",
+        "summaryKo": "테마파크의 지형과 정원, 놀이기구",
+        "summaryEn": "The theme park’s terrain, gardens and rides"
+    },
+    {
+        "group": "twins",
+        "id": "sejong",
+        "ko": "세종문화회관 디지털 트윈",
+        "en": "Sejong Center digital twin",
+        "url": "https://live.renewsejongpac.rhee.life/",
+        "summaryKo": "도심 공연장 외관을 중심으로 한 공간 작업",
+        "summaryEn": "A spatial study centered on the performing arts venue"
+    },
+    {
+        "group": "twins",
+        "id": "korail",
+        "ko": "무궁화호 디지털 트윈",
+        "en": "Mugunghwa train digital twin",
+        "url": "https://twin.korail.mugunghwaho.rhee.life/",
+        "summaryKo": "코레일 무궁화호 차량을 살펴보는 모델",
+        "summaryEn": "A model of Korail’s Mugunghwa rolling stock"
+    },
+    {
+        "group": "twins",
+        "id": "sycc",
+        "ko": "수원청소년문화센터",
+        "en": "Suwon Youth Culture Center",
+        "url": "https://twin.sycc.rhee.life/",
+        "summaryKo": "청소년문화센터의 외관과 시설 공간",
+        "summaryEn": "The youth center’s exterior and facilities"
+    },
+    {
+        "group": "twins",
+        "id": "paldalmun",
+        "ko": "팔달문",
+        "en": "Paldalmun Gate",
+        "url": "https://hwaseongproject.paldalmun.rhee.life/",
+        "summaryKo": "수원 화성 남문의 별도 3D 작업",
+        "summaryEn": "A standalone 3D study of the fortress’s south gate"
+    },
+    {
+        "group": "twins",
+        "id": "uijeongbu",
+        "ko": "의정부 디지털 트윈",
+        "en": "Uijeongbu digital twin",
+        "url": "https://twin.uijeongbu.rhee.life/",
+        "summaryKo": "의정부를 대상으로 한 디지털 트윈",
+        "summaryEn": "A digital twin of Uijeongbu"
+    },
+    {
+        "group": "twins",
+        "id": "hiendy",
+        "ko": "하이엔디 건물 모델",
+        "en": "Hiendy building models",
+        "url": "https://hiendy-buildingmodels.rhee.life/",
+        "summaryKo": "건축 모델 컬렉션",
+        "summaryEn": "A collection of architectural models"
+    },
+    {
+        "group": "twins",
+        "id": "vamos",
+        "ko": "라이온즈파크",
+        "en": "Lions Park",
+        "url": "https://vamoslionspark.rhee.life/",
+        "summaryKo": "야구장을 둘러보는 3D 공간",
+        "summaryEn": "A 3D view of the baseball park"
+    },
+    {
+        "group": "twins",
+        "id": "jongno",
+        "ko": "종로 하이미디어 대일빌딩",
+        "en": "Jongno HiMedia Daeil Building",
+        "url": "https://jongno-himedia-daeilbuilding.rhee.life/",
+        "summaryKo": "종로의 대일빌딩 모델",
+        "summaryEn": "A building study in Jongno"
+    },
+    {
+        "group": "experiences",
+        "id": "moonlight",
+        "ko": "달빛 보스전과 달빛 골목",
+        "en": "Moonlight games",
+        "url": "https://game.actionkill.rhee.life/",
+        "summaryKo": "달빛을 배경으로 한 두 개의 브라우저 게임",
+        "summaryEn": "Two browser games set under moonlight"
+    },
+    {
+        "group": "experiences",
+        "id": "sewol",
+        "ko": "세월호 추모",
+        "en": "Sewol memorial",
+        "url": "https://memorial.sewol.rhee.life/",
+        "summaryKo": "세월호 참사를 기억하는 추모 공간",
+        "summaryEn": "A space to remember the Sewol ferry disaster"
+    },
+    {
+        "group": "experiences",
+        "id": "city-characters",
+        "ko": "한국 도시 캐릭터",
+        "en": "Korean city characters",
+        "url": "https://krcitychars.rhee.life/",
+        "summaryKo": "도시 마스코트 모델링 프로젝트",
+        "summaryEn": "A project modeling city mascots"
+    },
+    {
+        "group": "experiences",
+        "id": "fireworks",
+        "ko": "에버랜드 타임 오디세이",
+        "en": "Everland Time Odyssey",
+        "url": "https://fireworks.everland.rhee.life/",
+        "summaryKo": "불꽃놀이를 재구성한 디지털 실험",
+        "summaryEn": "A digital reconstruction of a fireworks show"
+    }
+]

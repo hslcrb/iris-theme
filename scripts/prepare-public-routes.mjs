@@ -61,6 +61,7 @@ export function expandRoute(segments, params) {
 function fallbackLabel(href) {
     if (href === "/docs/routes/") return "Automatic page directory · 자동 생성 전체 페이지 주소";
     if (href === "/") return "Main portal · 메인";
+    if (href === "/3d-worlds/") return "3D Worlds · 3D 월드";
     const parts = href.split("/").filter(Boolean).map(part => decodeURIComponent(part).replace(/-/g, " ").replace(/[|\r\n\x60]/g, " "));
     return parts.join(" / ");
 }

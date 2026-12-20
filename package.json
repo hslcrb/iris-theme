@@ -28,7 +28,7 @@
         "prepare:docs": "node scripts/prepare-repository-documents.mjs",
         "test:docs": "node --test scripts/test-repository-documents.mjs scripts/test-repository-document-history.mjs",
         "prepare:routes": "node scripts/prepare-public-routes.mjs",
-        "test:routes": "npm run prepare:routes && node --test scripts/test-public-route-index.mjs && node scripts/verify-public-route-index.mjs"
+        "test:routes": "npm run prepare:routes && node --test scripts/test-public-route-index.mjs app/3d-worlds/projects.test.mjs && node scripts/verify-public-route-index.mjs"
     },
     "dependencies": {
         "class-variance-authority": "0.7.1",

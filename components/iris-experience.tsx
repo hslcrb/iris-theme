@@ -293,6 +293,7 @@ export function IrisExperience({ routeGroups }: { routeGroups: PublicRouteGroup[
                     <Link href="/third-portfolio/ko/" prefetch={false}>Third Portfolio</Link>
                     <Link href="/old-third-portfolio/ko/" prefetch={false}>Archived Third Portfolio</Link>
                     <a href="/portfolio-shows/">Portfolio shows</a>
+                    <a href="/3d-worlds/">3D Worlds</a>
                     <a href="#selected-work">Selected work</a>
                     <a href="#about">About</a>
                     <a href="#elsewhere">
@@ -334,6 +335,7 @@ export function IrisExperience({ routeGroups }: { routeGroups: PublicRouteGroup[
                             </a>
                         ))}
                     </nav>
+                    <a href="/3d-worlds/">3D Worlds · 3D 월드</a>
                     <nav className="index-route-nav" aria-labelledby="index-route-heading">
                         <div className="index-route-heading">
                             <h2 id="index-route-heading">All pages</h2>
