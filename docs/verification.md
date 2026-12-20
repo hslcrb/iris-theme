@@ -1,5 +1,11 @@
 # Verification
 
+## 3D Worlds index · 20 December 2026
+
+The native Cloudflare production build for [PR #107](https://github.com/hslcrb/iris-theme/pull/107) passed 168 Node tests, TypeScript and 49/49 static page generation. Lint reported zero errors and two warnings. The native build succeeded without the temporary local font fixture used during branch validation. [Deployment receipt](deployment.md#3d-worlds-index--20-december-2026).
+
+Separate production HTTPS requests returned 200 for the homepage and `/3d-worlds/`. Parsed HTML confirmed the homepage index link, the catalog's canonical URL, 24 unique external HTTPS project links, and no invitation paths or query tokens on those links. This verifies the deployed documents, not interactive browser rendering or authorization to each destination.
+
 ## Quasar detailed development account · 7 December 2026
 
 The expanded bilingual entry was reviewed on tree `df12ff01cb0c6f4df994966384511b87f543d8f3`, then merged in [PR 90](https://github.com/hslcrb/iris-theme/pull/90) as source `606321690569ec74dc63f44da39e7ff35b3763cb`. The complete local build and the native production build both passed. The earlier Quasar graphics, simulated interaction and font measurements are identified as historical inside the entry; the results here concern the expanded documentation and its publication.
