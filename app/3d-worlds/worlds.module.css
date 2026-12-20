@@ -1,0 +1,28 @@
+.page { max-width: 1280px; padding: 2rem clamp(1.25rem, 6vw, 5.5rem) 4rem; margin-inline: auto; background: var(--paper); color: var(--ink); }
+.masthead { display:flex; justify-content:space-between; gap:1rem; align-items:center; padding-block:1rem; border-bottom:1px solid color-mix(in srgb, currentColor 22%, transparent); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; }
+.masthead a { text-decoration:underline; text-underline-offset:.3em; }
+.hero { position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(4rem, 12vw, 10rem); }
+.hero h1 { margin:0 0 1rem; line-height:.94; font-size:clamp(3.1rem, 11vw, 9.5rem); letter-spacing:-.085em; font-weight:700; }
+.hero h1 span { opacity:.45; }
+.hero p { max-width:36rem; margin:.25rem 0; }
+.eyebrow { font-size:.72rem; letter-spacing:.19em; font-weight:600; padding-bottom:1rem; }
+.diagram { position:absolute; width:min(49vw, 32rem); aspect-ratio:1; right:-3%; top:50%; transform:translateY(-50%); pointer-events:none; z-index:-1; opacity:.22; }
+.diagram i { position:absolute; inset:13%; border:1px solid currentColor; border-radius:48%; transform:rotate(30deg) scaleX(.55); }
+.diagram i:nth-child(2) { transform:rotate(90deg) scaleX(.55); }
+.diagram i:nth-child(3) { transform:rotate(150deg) scaleX(.55); }
+.contents { display:flex; flex-wrap:wrap; gap:.65rem; }
+.contents a { border:1px solid currentColor; border-radius:100vw; padding:.45rem .85rem; font-size:.83rem; text-decoration:none; }
+.contents span { opacity:.75; margin-inline-start:.2rem; }
+.notice { margin-block:1rem 3rem; font-size:.84rem; }
+.notice p { margin:.25rem 0; }
+.section { margin-block:3rem; scroll-margin-top:calc(var(--iris-announcement-height, 40px) + 1rem); }
+.sectionHead { display:flex; gap:.9rem; align-items:baseline; }
+.sectionHead h2 { margin:0 0 1rem; font-size:clamp(1.3rem, 3.8vw, 2.4rem); letter-spacing:-.04em; }
+.sectionHead small { font-size:.52em; padding-inline-start:.25rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap:.8rem; margin:0; padding:0; list-style:none; }
+.card { min-height:100%; display:grid; align-content:start; gap:.36rem; padding:1.05rem; border:1px solid color-mix(in srgb,currentColor 24%,transparent); border-radius:1rem; text-decoration:none; color:inherit; overflow-wrap:anywhere; }
+.cardTitle { display:flex; justify-content:space-between; gap:.5rem; font-weight:700; font-size:1.06rem; }
+.description { font-size:.84rem; }
+.card:hover, .contents a:hover { background: color-mix(in srgb,currentColor 7%,transparent); }
+.page a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media (max-width: 42rem) { .diagram { right:-5%; opacity:.12; } }

@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 5a1de7064c263687fe3746c6c64d933821adb1f2 -->
+<!-- announcement:revision 1a869f546ff5decd7979c557d6cce259f83f1d41 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -8474,6 +8474,31 @@ The [deployment record](https://github.com/hslcrb/iris-theme/blob/main/docs/depl
 운영 주소에서 모델 일곱 개를 내려받아 저장소의 원본과 한 바이트씩 대조했다. 카메라는 366,076바이트, 일곱 파일을 합치면 3,063,164바이트였다. 작업 이미지 다섯 장과 개발기 이미지 여섯 장, 기본·영어·한국어 세 경로에 실린 앞 글의 본문도 일치했다. 요청 41건 모두 HTTP 200으로 응답했다. 여기서 확인한 범위는 운영 주소에 도착한 파일까지다. 앞 글의 터치와 모션 검사는 로컬 Chromium에서 진행했다. 실물 휴대폰에서의 성능은 아직 측정하지 않았다.
 
 [배포 기록](https://github.com/hslcrb/iris-theme/blob/main/docs/deployment.md#motion-atlas-20261217)에 첫 운영 버전을, [검증 기록](https://github.com/hslcrb/iris-theme/blob/main/docs/verification.md#motion-atlas-20261217)에 파일별 해시를 남겼다. 이 글을 공개하면 빌드가 한 번 더 실행되므로 마지막 확인 결과는 [이슈](https://github.com/hslcrb/iris-theme/issues/105)에 이어서 남긴다.
+<!-- journal:end -->
+
+<a id="spatial-index-20261220"></a>
+<!-- announcement:entry {"anchor":"spatial-index-20261220","en":"IRIS gains a bilingual index for 3D worlds, models and interactive studies.","ko":"아이리스에 3D 월드·모델·인터랙티브 작업을 모은 한영 인덱스를 추가했습니다."} -->
+<!-- journal:en -->
+<!-- announcement:record {"en":"A lightweight directory points each visitor to the project’s own entrance.","ko":"가벼운 디렉터리에서 각 프로젝트가 관리하는 입구로 연결합니다."} -->
+### 2026-12-20 · One index, separate entrances
+
+The portal had links to the portfolio and selected work but no single way to browse the 3D applications. The new [3D Worlds directory](/3d-worlds/) collects discovered deployed projects while keeping their own websites, release cycles and access controls. Its sections distinguish imagined worlds, digital twins and models, and interactive studies. The list is a dated deployment inventory, not a guarantee that every experimental repository has a live viewer.
+
+The canonical custom domains came from the Cloudflare Pages inventory and the Workers domain inventory. The directory gives the Hanging Gardens one card rather than one card per alias. Hanbom’s campus and the Suwon terrain atlas are separate destinations, matching the separate experiences in deployment. Each card has separate English and Korean text and a single native link. The page is rendered without a WebGL scene, embedded visitor analytics or a client-side catalog fetch. Typography, shape and the three-line orbital illustration use the existing light, dark and Deep appearance tokens.
+
+Because IRIS is a public site, the cards hold clean project addresses, never share secrets or links carrying session grants. Visitors may still encounter the target project’s login. Issuing and opening invitations is separate from this public index; the catalog does not change any access policy. The destination checks assert unique IDs and URLs, first-party HTTPS hosts, no query strings, fragments or credentials, bilingual text and a homepage link.
+
+The first full checkout did not fit in the workspace filesystem, so verification moved to a fresh temporary checkout. The first lint pass rejected internal raw anchors at the top and bottom of the directory. Those three links now use the router’s Link component without prefetching; external project links remain native anchors. The branch is submitted for review, not described as production. A real browser or device result is not implied by the source checks.
+<!-- journal:ko -->
+### 2026년 12월 20일 · 목록은 한곳에, 입구는 프로젝트마다
+
+포털에는 포트폴리오와 대표 작업으로 가는 링크가 있었지만 3D 앱을 한곳에서 둘러볼 방법이 없었다. [3D 월드 인덱스](/3d-worlds/)는 배포를 찾아낸 프로젝트를 모으면서 각 사이트 주소와 배포 흐름, 접근통제를 유지한다. 상상 속 월드, 디지털 트윈과 모델, 인터랙티브 작업을 세 구역으로 구분했다. 날짜가 있는 배포 목록이며 실험용 저장소에 모두 운영 뷰어가 있다는 뜻은 아니다.
+
+Cloudflare Pages와 Workers의 도메인 목록에서 대표 운영 주소를 가져왔다. 바빌로니아 공중정원은 별칭마다 중복해서 넣지 않고 카드 하나로 묶었다. 한봄고 교정과 수원 지형 아틀라스는 배포와 같이 별도 주소로 둔다. 카드에는 한글과 영어 설명을 따로 붙이고 기본 링크 하나만 두었다. 목록을 보려면 WebGL 장면을 실행하거나 외부 추적기·별도 목록 데이터를 불러올 필요가 없다. 타이포그래피와 윤곽선, 궤도 세 줄은 기존 밝은 테마·어두운 테마·Deep 모드의 색을 따른다.
+
+아이리스는 공개 사이트이므로 카드에 공유 비밀값이나 세션 권한을 부여하는 링크를 넣지 않았다. 방문자는 대상 사이트에서 로그인을 요구받을 수 있다. 초대 발급과 열람은 공개 목록과 별개이며, 이 작업은 접근 정책을 바꾸지 않는다. 목록 검사는 주소와 식별자 중복, 자체 HTTPS 도메인, 쿼리·프래그먼트·자격 증명 부재, 한영 문구와 홈페이지 링크를 확인한다.
+
+첫 전체 체크아웃 중 작업 디스크 공간이 부족해 별도 임시 작업 공간에서 검증을 이어갔다. 첫 린트에서는 목록 위아래의 내부 이동 링크 세 개가 기본 앵커라는 지적이 나왔다. 이 링크는 사전 로딩을 끈 라우터 Link로 바꾸고, 외부 프로젝트 링크는 기본 앵커로 유지했다. 브랜치는 검토 대상으로 제출하며 운영 반영으로 간주하지 않는다. 소스 검사를 실제 브라우저나 단말 시험으로 내세우지 않는다.
 <!-- journal:end -->
 
 ## Recorded commit sequence
