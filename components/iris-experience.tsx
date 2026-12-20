@@ -335,8 +335,8 @@ export function IrisExperience({ routeGroups }: { routeGroups: PublicRouteGroup[
                             </a>
                         ))}
                     </nav>
+                    <a href="/3d-worlds/">3D Worlds · 3D 월드</a>
                     <nav className="index-route-nav" aria-labelledby="index-route-heading">
-                        <a href="/3d-worlds/">3D Worlds · 3D 월드</a>
                         <div className="index-route-heading">
                             <h2 id="index-route-heading">All pages</h2>
                             <span>{routeGroups.reduce((count, group) => count + group.links.length, 0)} links</span>

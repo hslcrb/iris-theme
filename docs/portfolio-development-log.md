@@ -4707,7 +4707,7 @@ IRIS는 개발 기록을 일회성 릴리스 노트가 아니라 지속적으로
 
 <!-- journal:end -->
 
-<!-- announcement:revision 1a869f546ff5decd7979c557d6cce259f83f1d41 -->
+<!-- announcement:revision 74d8c379e1cf593d3db70f4d77acec445aa78d26 -->
 
 <a id="global-journal-announcement-system"></a>
 
@@ -8488,7 +8488,7 @@ The canonical custom domains came from the Cloudflare Pages inventory and the Wo
 
 Because IRIS is a public site, the cards hold clean project addresses, never share secrets or links carrying session grants. Visitors may still encounter the target project’s login. Issuing and opening invitations is separate from this public index; the catalog does not change any access policy. The destination checks assert unique IDs and URLs, first-party HTTPS hosts, no query strings, fragments or credentials, bilingual text and a homepage link.
 
-The first full checkout did not fit in the workspace filesystem, so verification moved to a fresh temporary checkout. The first lint pass rejected internal raw anchors at the top and bottom of the directory. Those three links now use the router’s Link component without prefetching; external project links remain native anchors. The branch is submitted for review, not described as production. A real browser or device result is not implied by the source checks.
+The first full checkout did not fit in the workspace filesystem, so verification moved to a fresh temporary checkout. The first lint pass rejected internal raw anchors at the top and bottom of the directory. Those three links now use the router’s Link component without prefetching; external project links remain native anchors. The first local export found that the promoted link duplicated the same URL inside the generated directory. The promoted link now sits before that navigation, and the automatic list keeps its one route entry. The normal build could not fetch the unchanged root layout’s Google fonts in this environment, so the export check used a local font fixture instead. The branch is submitted for review, not described as production. A real browser or device result is not implied by the source checks.
 <!-- journal:ko -->
 ### 2026년 12월 20일 · 목록은 한곳에, 입구는 프로젝트마다
 
@@ -8498,7 +8498,7 @@ Cloudflare Pages와 Workers의 도메인 목록에서 대표 운영 주소를 �
 
 아이리스는 공개 사이트이므로 카드에 공유 비밀값이나 세션 권한을 부여하는 링크를 넣지 않았다. 방문자는 대상 사이트에서 로그인을 요구받을 수 있다. 초대 발급과 열람은 공개 목록과 별개이며, 이 작업은 접근 정책을 바꾸지 않는다. 목록 검사는 주소와 식별자 중복, 자체 HTTPS 도메인, 쿼리·프래그먼트·자격 증명 부재, 한영 문구와 홈페이지 링크를 확인한다.
 
-첫 전체 체크아웃 중 작업 디스크 공간이 부족해 별도 임시 작업 공간에서 검증을 이어갔다. 첫 린트에서는 목록 위아래의 내부 이동 링크 세 개가 기본 앵커라는 지적이 나왔다. 이 링크는 사전 로딩을 끈 라우터 Link로 바꾸고, 외부 프로젝트 링크는 기본 앵커로 유지했다. 브랜치는 검토 대상으로 제출하며 운영 반영으로 간주하지 않는다. 소스 검사를 실제 브라우저나 단말 시험으로 내세우지 않는다.
+첫 전체 체크아웃 중 작업 디스크 공간이 부족해 별도 임시 작업 공간에서 검증을 이어갔다. 첫 린트에서는 목록 위아래의 내부 이동 링크 세 개가 기본 앵커라는 지적이 나왔다. 이 링크는 사전 로딩을 끈 라우터 Link로 바꾸고, 외부 프로젝트 링크는 기본 앵커로 유지했다. 첫 로컬 내보내기에서는 바로 가기와 자동 목록이 같은 주소를 목록 안에 중복해 넣었다는 것을 발견했다. 바로 가기를 탐색 영역 앞에 두고 자동 목록에는 주소를 하나만 남겼다. 이 환경의 일반 빌드는 바꾸지 않은 루트 레이아웃의 Google Fonts를 받지 못해, 내보내기 확인에만 로컬 글꼴 시험 파일을 사용했다. 브랜치는 검토 대상으로 제출하며 운영 반영으로 간주하지 않는다. 소스 검사를 실제 브라우저나 단말 시험으로 내세우지 않는다.
 <!-- journal:end -->
 
 ## Recorded commit sequence
